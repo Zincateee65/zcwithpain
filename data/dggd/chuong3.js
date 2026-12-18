@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Ngân hàng câu hỏi COMM005 — Chương III (100 MCQ • Đã kiểm định & nâng cấp tâm trắc học)
+   Ngân hàng câu hỏi COMM005 — Chương III (100 MCQ • Đã nâng cấp chuẩn 4 mức độ nhận thức & tâm trắc học)
+   Phân bố: 20 NB – 30 TH – 35 VD – 15 VDC | Đáp án cân bằng 25A – 25B – 25C – 25D
    ========================================================================== */
 window.QUIZ_DATA = window.QUIZ_DATA || {};
 window.QUIZ_DATA.dggd = window.QUIZ_DATA.dggd || [];
@@ -12,29 +13,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 1,
     "tag": "cong-cu",
+    "cognitiveLevel": "nhan-biet",
     "question": "Trong phân loại câu hỏi trắc nghiệm khách quan, năm dạng thức cơ bản thường dùng trong kiểm tra, đánh giá là gì?",
     "options": [
+      "Nhiều lựa chọn, Đúng/Sai, tự luận giới hạn, ghép đôi và trả lời ngắn",
+      "Nhiều lựa chọn, Đúng/Sai, điền vào chỗ trống, vấn đáp và ghép đôi",
       "Nhiều lựa chọn, Đúng/Sai, điền vào chỗ trống, ghép đôi và trả lời ngắn",
-      "Tự luận mở, tự luận đóng, vấn đáp gợi mở, bảng kiểm và thang đo",
-      "Nhiều lựa chọn, báo cáo dự án, thuyết trình, nhật kí và hồ sơ học tập",
-      "Đúng/Sai, quan sát hành vi, phiếu hỏi thái độ, sơ đồ tư duy và bài luận"
-   ],
-    "answer": 0,
-    "explanation": "Năm dạng thức câu hỏi trắc nghiệm khách quan cơ bản gồm: nhiều lựa chọn, Đúng/Sai, điền vào chỗ trống, ghép đôi (nối cột) và trả lời ngắn (A). Các phương án B, C và D đều trộn lẫn câu hỏi trắc nghiệm với hình thức tự luận, vấn đáp hoặc các công cụ đánh giá khác như bảng kiểm, thang đo, hồ sơ học tập và bài luận.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "nhan-biet",
+      "Đúng/Sai, điền vào chỗ trống, ghép đôi, trả lời ngắn và tự luận mở"
+    ],
+    "answer": 2,
+    "explanation": "Năm dạng thức cơ bản của câu hỏi trắc nghiệm khách quan gồm: nhiều lựa chọn, Đúng/Sai, điền vào chỗ trống, ghép đôi và trả lời ngắn (phương án C). Phương án A thay điền vào chỗ trống bằng tự luận giới hạn; phương án B thay trả lời ngắn bằng vấn đáp; phương án D thay nhiều lựa chọn bằng tự luận mở. Khi phân loại, cần phân biệt rạch ròi nhóm trắc nghiệm khách quan (có đáp án chốt đơn nghĩa) với nhóm tự luận và vấn đáp.",
     "optionRationales": [
-      "Đúng: liệt kê đầy đủ và chính xác 5 dạng thức cơ bản của câu hỏi trắc nghiệm khách quan.",
-      "Sai: gộp lẫn câu hỏi tự luận mở, tự luận đóng, vấn đáp với công cụ quan sát (bảng kiểm, thang đo).",
-      "Sai: trộn lẫn câu hỏi nhiều lựa chọn với các công cụ đánh giá qua sản phẩm và hồ sơ học tập.",
-      "Sai: gộp lẫn câu hỏi Đúng/Sai với phương pháp quan sát, phiếu hỏi thái độ và bài luận."
-   ],
+      "Sai: tự luận giới hạn (tự luận đóng) thuộc nhóm câu hỏi tự luận, không phải dạng thức trắc nghiệm khách quan.",
+      "Sai: vấn đáp là phương pháp hỏi – đáp trực tiếp, không thuộc năm dạng thức câu hỏi trắc nghiệm khách quan.",
+      "Đúng: liệt kê đầy đủ và chính xác cả năm dạng thức cơ bản của câu hỏi trắc nghiệm khách quan.",
+      "Sai: tự luận mở thuộc nhóm câu hỏi tự luận, không nằm trong năm dạng thức trắc nghiệm khách quan."
+    ],
     "misconceptionTags": [
+      "classification-error",
+      "classification-error",
       null,
-      "classification-error",
-      "classification-error",
       "classification-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-002",
@@ -43,29 +44,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 1,
     "tag": "cong-cu",
-    "question": "Theo khung ba mức độ tư duy trong thiết kế câu hỏi đánh giá hiện hành, ba mức độ nhận thức gồm những mức nào?",
-    "options": [
-      "Ghi nhớ, phân tích và sáng tạo",
-      "Nhận biết, thông hiểu và vận dụng",
-      "Biết, hiểu, vận dụng thấp và vận dụng cao",
-      "Khởi đầu, đang phát triển và vượt trội"
-   ],
-    "answer": 1,
-    "explanation": "Trong thiết kế câu hỏi và ma trận đề kiểm tra theo Chương trình GDPT 2018, câu hỏi đánh giá được xây dựng theo ba mức độ tư duy: Nhận biết, Thông hiểu và Vận dụng (B). Phương án A ghép rời rạc các bậc nhận thức không theo khung hiện hành; phương án C là khung 4 mức độ cũ (tách Vận dụng thấp/cao); phương án D là nhãn mức độ mô tả trong Phiếu đánh giá theo tiêu chí (Rubric).",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "nhan-biet",
+    "question": "Trong thiết kế câu hỏi và ma trận đề kiểm tra định kì theo Chương trình GDPT 2018 (Công văn 7991/BGDĐT-GDTrH), thang phân loại mức độ nhận thức gồm những mức nào?",
+    "options": [
+      "Ba mức độ: Nhận biết, thông hiểu và vận dụng",
+      "Bốn mức độ: Nhận biết, thông hiểu, vận dụng, sáng tạo",
+      "Bốn mức độ: Biết, hiểu, vận dụng thấp và vận dụng cao",
+      "Ba mức độ: Ghi nhớ, phân tích và đánh giá khái quát"
+    ],
+    "answer": 0,
+    "explanation": "Theo Chương trình GDPT 2018 và Công văn 7991/BGDĐT-GDTrH, đề kiểm tra định kì được thiết kế theo khung ba mức độ nhận thức: Nhận biết, thông hiểu và vận dụng (phương án A). Phương án C phản ánh khung bốn mức độ cũ (tách vận dụng thấp và vận dụng cao); phương án B và D ghép rời rạc các bậc tư duy không khớp quy định hiện hành. Nắm chắc khung ba mức độ giúp giáo viên lập ma trận và bản đặc tả đúng chuẩn pháp lí.",
     "optionRationales": [
-      "Sai: ghép rời rạc 3 bậc nhận thức không liên tiếp thay vì khung 3 mức độ nhận thức hiện hành.",
-      "Đúng: xác định đúng ba mức độ nhận thức hiện hành gồm Nhận biết, Thông hiểu và Vận dụng.",
-      "Sai: sử dụng khung 4 mức độ cũ tách riêng vận dụng thấp và vận dụng cao.",
-      "Sai: nhầm lẫn mức độ tư duy của câu hỏi với nhãn mức chất lượng trong Phiếu đánh giá theo tiêu chí (Rubric)."
-   ],
+      "Đúng: nêu chính xác khung ba mức độ nhận thức hiện hành gồm Nhận biết, thông hiểu và vận dụng.",
+      "Sai: thêm mức sáng tạo thành bốn mức độ, không khớp cấu trúc ma trận theo Công văn 7991/BGDĐT-GDTrH.",
+      "Sai: sử dụng khung bốn mức độ cũ tách riêng vận dụng thấp và vận dụng cao đã được điều chỉnh.",
+      "Sai: ghép rời rạc ba bậc tư duy không liên tiếp thay vì khung ba mức độ nhận thức hiện hành."
+    ],
     "misconceptionTags": [
-      "classification-error",
       null,
+      "classification-error",
       "scope-confusion",
-      "concept-confusion"
-   ]
+      "classification-error"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3; Công văn 7991/BGDĐT-GDTrH"
   },
   {
     "id": "COMM005-C3-MCQ-003",
@@ -74,29 +75,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 2,
     "tag": "cong-cu",
+    "cognitiveLevel": "thong-hieu",
     "question": "Điểm khác biệt cốt lõi giữa câu hỏi tự luận đóng (giới hạn) và câu hỏi tự luận mở (mở rộng) là gì?",
     "options": [
-      "Loại giới hạn thường dùng trong kiểm tra vấn đáp trực tiếp, còn loại mở rộng thiên về bài làm trên máy tính",
-      "Loại giới hạn ít đòi hỏi tiêu chí chấm chi tiết, còn loại mở rộng quy về một đáp án ngắn cố định theo khung",
-      "Loại giới hạn khoanh vùng chặt phạm vi trả lời giúp chấm nhất quán, còn loại mở rộng tạo không gian lập luận",
-      "Loại giới hạn chuyên đo mức Vận dụng cao, còn loại mở rộng thiên về kiểm tra mức độ Nhận biết kiến thức nền"
-   ],
-    "answer": 2,
-    "explanation": "Tự luận đóng (giới hạn) quy định rõ phạm vi, độ dài hoặc khuôn mẫu trả lời nên chấm khách quan và nhất quán hơn; tự luận mở (mở rộng) cho phép học sinh tự do triển khai cấu trúc, lập luận và sáng tạo (C). Phương án A nhầm lẫn về phương thức tổ chức; phương án B đảo ngược bản chất hướng dẫn chấm và phạm vi đáp án; phương án D đảo ngược mức độ tư duy đặc trưng của hai dạng tự luận.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "thong-hieu",
+      "Tự luận đóng chỉ kiểm tra mức Nhận biết, còn tự luận mở đo trọn vẹn cả ba mức độ tư duy",
+      "Tự luận đóng không cần hướng dẫn chấm chi tiết, còn tự luận mở đòi hỏi đáp án chốt sẵn",
+      "Tự luận đóng yêu cầu học sinh viết ngắn gọn, còn tự luận mở bắt buộc chấm theo thang số",
+      "Tự luận đóng giới hạn chặt phạm vi trả lời, còn tự luận mở tạo không gian tự do lập luận"
+    ],
+    "answer": 3,
+    "explanation": "Bản chất khác biệt giữa hai dạng tự luận nằm ở mức độ mở của phạm vi trả lời: tự luận đóng khoanh vùng chặt nội dung, độ dài hoặc khuôn mẫu nên chấm nhất quán hơn, còn tự luận mở cho phép người học tự tổ chức cấu trúc và triển khai lập luận độc lập (phương án D). Phương án A thu hẹp sai mức tư duy của tự luận đóng (vẫn đo được thông hiểu, vận dụng); phương án B đảo ngược vai trò hướng dẫn chấm; phương án C nhầm đặc trưng chấm điểm vì tự luận mở thường dùng Phiếu đánh giá theo tiêu chí (Rubric) mô tả.",
     "optionRationales": [
-      "Sai: nhầm lẫn ranh giới giữa tự luận đóng/mở với hình thức tổ chức thi vấn đáp hay trên máy tính.",
-      "Sai: đảo ngược hoàn toàn đặc điểm tiêu chí chấm và phạm vi đáp án của hai dạng câu hỏi tự luận.",
-      "Đúng: nêu trúng sự khác biệt cốt lõi về giới hạn phạm vi trả lời, độ nhất quán khi chấm và không gian lập luận.",
-      "Sai: đảo ngược mức độ tư duy đặc trưng vì tự luận mở mới có ưu thế đo tư duy bậc cao, lập luận phức hợp."
-   ],
+      "Sai: câu hỏi tự luận đóng vẫn đo hiệu quả mức thông hiểu và vận dụng có định hướng, không chỉ mức Nhận biết.",
+      "Sai: đảo ngược đặc điểm chấm điểm vì cả hai dạng đều cần hướng dẫn chấm tường minh, riêng tự luận mở khó chốt một đáp án duy nhất.",
+      "Sai: sai về công cụ chấm vì tự luận mở thường phù hợp với Phiếu đánh giá theo tiêu chí (Rubric) hơn là bắt buộc chấm thang số đơn thuần.",
+      "Đúng: phân biệt trúng bản chất giới hạn phạm vi trả lời của tự luận đóng với không gian tự do tổ chức lập luận của tự luận mở."
+    ],
     "misconceptionTags": [
-      "classification-error",
+      "scope-confusion",
       "reversal",
-      null,
-      "reversal"
-   ]
+      "concept-confusion",
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-004",
@@ -105,29 +106,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Khi thiết kế câu hỏi trắc nghiệm dạng ghép đôi (nối cột A và cột B), nguyên tắc kĩ thuật nào giúp hạn chế tối đa việc học sinh đoán mò bằng phép loại trừ?",
-    "options": [
-      "Bố trí số lượng mục ở cột A bằng đúng số phương án ở cột B và gộp chung nhiều nhóm chủ đề khác nhau",
-      "Sắp xếp các phương án ở cột trả lời theo đúng trình tự bài học trong sách giáo khoa để học sinh dễ đối chiếu",
-      "Đặt các cụm từ mô tả dài ở cột trả lời và không quy định rõ một phương án có thể được chọn tối đa mấy lần",
-      "Bảo đảm các mục cùng một nhóm nội dung đồng nhất và bố trí số phương án ở cột trả lời nhiều hơn số mục ở cột dẫn"
-   ],
-    "answer": 3,
-    "explanation": "Trong câu ghép đôi, các mục cần đồng nhất về loại nội dung (tránh gợi ý ngữ pháp/chủ đề), sắp xếp hợp lí theo logic độc lập với thứ tự học thuộc, và nên có số phương án ở cột trả lời nhiều hơn cột dẫn (hoặc quy định rõ quyền dùng lại) để giảm xác suất đoán mò bằng phép loại trừ (D). Các phương án A, B và C đều làm tăng manh mối đoán mò hoặc gây rối khi đối chiếu.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "Khi thiết kế câu hỏi trắc nghiệm dạng ghép đôi (nối cột), nguyên tắc kĩ thuật nào giúp hạn chế hiệu quả nhất việc học sinh đoán mò bằng phép loại trừ và manh mối hình thức?",
+    "options": [
+      "Giữ số mục ở hai cột bằng nhau nhưng bảo đảm toàn bộ nội dung thuộc cùng một chủ đề đồng nhất",
+      "Giữ nội dung cùng nhóm đồng nhất và bố trí số phương án ở cột trả lời nhiều hơn số mục cột dẫn",
+      "Bố trí số phương án cột trả lời nhiều hơn cột dẫn và ghép nhiều chủ đề khác nhau vào chung cột",
+      "Đặt cụm mô tả dài ở cột trả lời và sắp xếp thứ tự các mục khớp với trình tự bài học trong sách"
+    ],
+    "answer": 1,
+    "explanation": "Để bịt kín hai nguồn đoán mò phổ biến trong câu ghép đôi, cần đồng thời bảo đảm tính đồng nhất nội dung (tránh lộ manh mối ngữ nghĩa/chủ đề) và bố trí số phương án ở cột trả lời nhiều hơn số mục ở cột dẫn (hoặc quy định rõ quyền dùng lại) nhằm triệt tiêu phép loại trừ cơ học ở mục cuối (phương án B). Phương án A và C đều chỉ đáp ứng một nửa điều kiện cần; phương án D gây mất thời gian đọc lặp lại và vô tình tạo quy luật đoán theo thứ tự sách giáo khoa.",
     "optionRationales": [
-      "Sai: đặt số lượng hai cột bằng nhau tạo điều kiện loại trừ cơ học ở mục cuối, còn trộn khác chủ đề gây lộ manh mối.",
-      "Sai: sắp xếp theo đúng trình tự sách giáo khoa vô tình tạo quy luật đoán đáp án mà không cần hiểu bài.",
-      "Sai: đặt mệnh đề dài ở cột trả lời làm tốn thời gian đọc lại nhiều lần và thiếu quy tắc chọn gây mơ hồ.",
-      "Đúng: tính đồng nhất nội dung kết hợp số phương án trả lời nhiều hơn số mục dẫn giúp hạn chế tối đa phép loại trừ."
-   ],
+      "Sai: đúng về tính đồng nhất chủ đề nhưng đặt số mục hai cột bằng nhau tạo cơ hội đoán mò bằng phép loại trừ ở cặp cuối.",
+      "Đúng: kết hợp đủ cả hai điều kiện cần là tính đồng nhất nội dung và số phương án trả lời nhiều hơn số mục dẫn.",
+      "Sai: đúng về số lượng cột trả lời nhiều hơn nhưng ghép nhiều chủ đề khác nhau sẽ làm lộ manh mối ngữ nghĩa khi ghép.",
+      "Sai: đặt cụm mô tả dài ở cột trả lời làm chậm tốc độ đối chiếu, còn xếp theo trình tự sách giáo khoa dễ gây đoán theo quy luật."
+    ],
     "misconceptionTags": [
-      "reversal",
-      "contextual-misapplication",
-      "contextual-misapplication",
-      null
-   ]
+      "partial-truth",
+      null,
+      "partial-truth",
+      "contextual-misapplication"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-005",
@@ -136,29 +137,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 2,
     "tag": "cong-cu",
+    "cognitiveLevel": "thong-hieu",
     "question": "Ưu điểm nổi bật của câu hỏi trắc nghiệm trả lời ngắn so với câu hỏi trắc nghiệm nhiều lựa chọn là gì?",
     "options": [
-      "Giảm đáng kể khả năng đoán mò đáp án vì học sinh phải tự tính toán hoặc tự viết ra kết quả chính xác",
-      "Giảm bớt yêu cầu nêu rõ đơn vị đo và quy ước làm tròn kết quả khi biên soạn phần câu dẫn câu hỏi",
-      "Đánh giá được đầy đủ năng lực viết bài nghị luận dài và kĩ năng thuyết trình trước đám đông",
-      "Tăng xác suất chọn đúng ngẫu nhiên lên 50% giúp học sinh giảm áp lực khi làm bài kiểm tra"
-   ],
+      "Hạn chế rõ rệt xác suất đoán đúng ngẫu nhiên do học sinh phải tự kiến tạo kết quả chính xác",
+      "Loại bỏ nhu cầu quy định rõ đơn vị đo và quy tắc làm tròn số khi xây dựng phần câu dẫn đề thi",
+      "Cho phép chấm điểm tự động nhanh hơn và tránh mọi sai khác cách viết đáp án giữa các học sinh",
+      "Đo lường hiệu quả hơn năng lực lập luận đa chiều và cấu trúc bài viết dài so với câu chọn ý"
+    ],
     "answer": 0,
-    "explanation": "Câu hỏi trả lời ngắn yêu cầu học sinh tự tạo ra kết quả (con số, thuật ngữ, công thức ngắn) thay vì chọn trong các phương án có sẵn, nên giảm đáng kể hiện tượng đoán mò so với câu hỏi nhiều lựa chọn và Đúng/Sai (A). Phương án B sai vì đề trả lời ngắn càng phải quy định rõ đơn vị và quy ước làm tròn; phương án C nhầm sang tự luận mở và vấn đáp; phương án D nhầm sang xác suất đoán mò của câu Đúng/Sai.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "thong-hieu",
+    "explanation": "Vì học sinh phải tự tính toán hoặc tự viết ra con số, thuật ngữ hay công thức thay vì chọn trong các phương án cho sẵn, câu trả lời ngắn giảm mạnh xác suất đoán đúng ngẫu nhiên so với câu nhiều lựa chọn (phương án A). Ngược lại, dạng câu này đòi hỏi phần câu dẫn quy định rất chặt đơn vị đo và quy ước làm tròn (B sai), dễ phát sinh biến thể cách viết đáp án khi chấm tự động (C sai), và không dùng để đo lập luận dài như tự luận mở (D sai).",
     "optionRationales": [
-      "Đúng: yêu cầu tự kiến tạo đáp án giúp hạn chế mạnh khả năng chọn đúng ngẫu nhiên như câu nhiều lựa chọn.",
-      "Sai: câu trả lời ngắn trái lại đòi hỏi quy định rất chặt về đơn vị đo và quy ước làm tròn để chấm thống nhất.",
-      "Sai: nhầm lẫn phạm vi đo lường của câu trả lời ngắn với câu hỏi tự luận mở và hoạt động thuyết trình.",
-      "Sai: nhầm với xác suất đoán đúng ngẫu nhiên 50% của câu hỏi Đúng/Sai, vốn là nhược điểm chứ không phải ưu điểm."
-   ],
+      "Đúng: yêu cầu tự kiến tạo đáp án giúp giảm rõ rệt hiện tượng chọn đúng ngẫu nhiên so với câu nhiều lựa chọn.",
+      "Sai: đảo ngược yêu cầu kĩ thuật vì câu trả lời ngắn càng cần nêu rõ đơn vị đo và quy ước làm tròn để chấm nhất quán.",
+      "Sai: thực tế câu trả lời ngắn khó chấm tự động hơn câu nhiều lựa chọn do học sinh có thể viết nhiều cách tương đương.",
+      "Sai: nhầm phạm vi đo lường của câu trả lời ngắn với câu hỏi tự luận mở."
+    ],
     "misconceptionTags": [
       null,
       "reversal",
-      "scope-confusion",
-      "concept-confusion"
-   ]
+      "reversal",
+      "scope-confusion"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-006",
@@ -167,93 +168,93 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Một giáo viên biên soạn câu hỏi trắc nghiệm nhiều lựa chọn môn Địa lí với 4 phương án: ba phương án nhiễu đều dài khoảng 8 từ và chứa các từ \"luôn luôn\", \"hoàn toàn không\", còn đáp án đúng dài 32 từ, diễn đạt đầy đủ điều kiện và kèm chú thích trong ngoặc đơn.",
-    "question": "Câu hỏi trắc nghiệm nhiều lựa chọn trên vi phạm trực tiếp những nguyên tắc biên soạn nào khiến đề mất độ tin cậy đo lường?",
-    "options": [
-      "Vi phạm quy tắc số lượng lựa chọn chuẩn và yêu cầu gắn bối cảnh thực tiễn cho mọi câu hỏi trắc nghiệm",
-      "Tạo manh mối đoán đúng do mất cân xứng dung lượng, xuất hiện từ cực đoan và phần giải thích lệch pha",
-      "Vi phạm yêu cầu sử dụng phủ định kép trong phần câu dẫn và bỏ sót phương án tổng hợp \"Tất cả đều đúng\"",
-      "Chưa phân tách ranh giới kĩ thuật giữa câu hỏi điền vào chỗ trống và câu hỏi trắc nghiệm trả lời ngắn trong đề"
-   ],
-    "answer": 1,
-    "explanation": "Nguyên tắc biên soạn câu hỏi trắc nghiệm nhiều lựa chọn yêu cầu các phương án tương đương về độ dài và cấu trúc ngữ pháp, tránh đưa từ cực đoan (\"luôn luôn\", \"hoàn toàn không\") vào phương án nhiễu hay gắn chú thích dài ở riêng đáp án đúng vì tạo manh mối đoán đúng không cần hiểu bài (B). Phương án A nêu yêu cầu không bị vi phạm; phương án C hiểu ngược nguyên tắc (nên tránh phủ định kép và \"Tất cả đều đúng\"); phương án D lạc sang dạng câu hỏi khác.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
+    "context": "Một giáo viên biên soạn câu hỏi trắc nghiệm nhiều lựa chọn môn Địa lí gồm 4 phương án: ba phương án nhiễu đều dài khoảng 8 từ và chứa các từ ngữ khẳng định hoặc phủ định cực đoan, còn đáp án đúng dài 32 từ, nêu đầy đủ điều kiện giới hạn và kèm chú thích trong ngoặc đơn.",
     "cognitiveLevel": "van-dung",
+    "question": "Tổ hợp lỗi kĩ thuật biên soạn nào trong tình huống trên trực tiếp làm lộ manh mối đáp án và suy giảm độ tin cậy đo lường?",
+    "options": [
+      "Thiếu phương án tổng hợp ý đúng và chưa gắn dữ liệu bảng biểu thực tiễn vào phần câu dẫn",
+      "Dùng câu dẫn dạng khẳng định đơn giản và chưa đặt các phương án theo thứ tự độ dài tăng dần",
+      "Mất cân xứng độ dài giữa các phương án, dùng từ cực đoan ở nhiễu và kèm chú thích riêng ở đáp án",
+      "Vượt quá số lượng phương án chuẩn và trộn lẫn yêu cầu của dạng câu trả lời ngắn vào câu chọn ý"
+    ],
+    "answer": 2,
+    "explanation": "Nguyên tắc biên soạn câu hỏi nhiều lựa chọn đòi hỏi 4 phương án phải tương đương về dung lượng, cấu trúc ngữ pháp và mức độ cụ thể; việc để đáp án đúng dài gấp 4 lần phương án nhiễu, kèm chú thích riêng và dùng từ cực đoan ở ba nhiễu tạo ra manh mối giúp thí sinh chọn đúng mà không cần hiểu bài (phương án C). Phương án A sai vì cần tránh phương án tổng hợp ý đúng; phương án B nêu sai bản chất lỗi; phương án D không khớp dữ kiện tình huống.",
     "optionRationales": [
-      "Sai: câu hỏi đã đủ 4 lựa chọn và không bắt buộc mọi câu trắc nghiệm đều phải gắn bối cảnh thực tiễn.",
-      "Đúng: nhận diện chính xác cả ba lỗi gây lộ đáp án là lệch độ dài, dùng từ cực đoan ở nhiễu và chú thích riêng ở đáp án đúng.",
-      "Sai: đảo ngược nguyên tắc kĩ thuật vì biên soạn đề cần tránh phủ định kép và tránh phương án 'Tất cả đều đúng'.",
-      "Sai: đánh lạc hướng sang hai dạng thức khác (điền vào chỗ trống và trả lời ngắn) không liên quan tình huống."
-   ],
+      "Sai: biên soạn trắc nghiệm cần tránh phương án tổng hợp ý đúng và không bắt buộc mọi câu dẫn đều có bảng biểu.",
+      "Sai: dùng câu dẫn khẳng định là đúng chuẩn kĩ thuật và xếp thứ tự độ dài không khắc phục được lỗi chênh lệch dung lượng gấp 4 lần.",
+      "Đúng: chỉ trúng cả ba lỗi tạo manh mối đoán đáp án là lệch độ dài, từ cực đoan ở nhiễu và chú thích riêng ở đáp án đúng.",
+      "Sai: câu hỏi có đúng 4 phương án chuẩn và không trộn lẫn dạng thức trả lời ngắn."
+    ],
     "misconceptionTags": [
+      "reversal",
       "contextual-misapplication",
       null,
-      "reversal",
       "classification-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-007",
     "type": "mcq",
     "topic": "chuong3",
     "sub": "cau-hoi-ktdg",
-    "difficulty": 3,
+    "difficulty": 2,
     "tag": "cong-cu",
-    "context": "Trong đề kiểm tra Khoa học tự nhiên 7 chủ đề Tốc độ, giáo viên có hai câu hỏi: Câu X yêu cầu \"Viết công thức tính tốc độ và nêu đơn vị đo chuẩn\"; Câu Y cho bảng giờ tàu thực tế và yêu cầu học sinh tính toán, so sánh để đề xuất chuyến tàu phù hợp nhất cho gia đình kịp giờ hẹn.",
-    "question": "Cặp mức độ tư duy tương ứng chính xác với Câu X và Câu Y là gì?",
-    "options": [
-      "Câu X ở mức Thông hiểu; Câu Y ở mức Nhận biết",
-      "Câu X ở mức Vận dụng; Câu Y ở mức Thông hiểu",
-      "Câu X ở mức Nhận biết; Câu Y ở mức Vận dụng",
-      "Cả Câu X và Câu Y đều thuộc mức Thông hiểu"
-   ],
-    "answer": 2,
-    "explanation": "Câu X yêu cầu tái hiện công thức và đơn vị đo đã học nên thuộc mức Nhận biết; Câu Y đòi hỏi xử lí bảng giờ tàu thực tế, tính toán và đề xuất lựa chọn phù hợp nên thuộc mức Vận dụng (C). Phương án A và B gán sai mức độ nhận thức của cả hai câu; phương án D đánh đồng thao tác tái hiện công thức và giải quyết vấn đề thực tiễn cùng về mức Thông hiểu.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
+    "context": "Trong đề kiểm tra Khoa học tự nhiên 7 chủ đề Tốc độ, giáo viên thiết kế hai câu hỏi: Câu X yêu cầu \"Viết công thức tính tốc độ và nêu đơn vị đo chuẩn\"; Câu Y cung cấp bảng giờ tàu thực tế kèm thời gian di chuyển ra ga, yêu cầu học sinh tính toán và đề xuất chuyến tàu phù hợp nhất để gia đình kịp giờ hẹn.",
     "cognitiveLevel": "van-dung",
+    "question": "Cặp mức độ nhận thức nào phản ánh chính xác yêu cầu tư duy của Câu X và Câu Y theo khung đánh giá hiện hành?",
+    "options": [
+      "Câu X ở mức Thông hiểu; Câu Y ở mức Vận dụng giải quyết vấn đề",
+      "Câu X ở mức Nhận biết; Câu Y ở mức Vận dụng giải quyết vấn đề",
+      "Câu X ở mức Nhận biết; Câu Y ở mức Thông hiểu áp dụng công thức",
+      "Câu X ở mức Thông hiểu; Câu Y ở mức Thông hiểu tính toán cơ bản"
+    ],
+    "answer": 1,
+    "explanation": "Câu X chỉ yêu cầu tái hiện công thức và đơn vị đo đã học nên thuộc mức Nhận biết; Câu Y đòi hỏi khai thác bảng giờ tàu thực tế, phối hợp nhiều dữ kiện thời gian để tính toán và ra quyết định lựa chọn tối ưu nên thuộc mức Vận dụng (phương án B). Phương án A nâng quá mức Câu X khi nhầm việc nhắc lại công thức với Thông hiểu; phương án C hạ thấp Câu Y vì đây không phải phép thay số đơn thuần mà là bài toán ra quyết định thực tiễn; phương án D sai ở cả hai vế.",
     "optionRationales": [
-      "Sai: đánh giá cao quá mức Câu X (chỉ tái hiện công thức) và hạ thấp Câu Y xuống Nhận biết.",
-      "Sai: đảo ngược hoàn toàn bậc nhận thức của hai câu hỏi trong tình huống.",
-      "Đúng: Câu X chỉ đòi hỏi nhớ công thức, đơn vị (Nhận biết); Câu Y yêu cầu xử lí bảng giờ thực tế để ra quyết định (Vận dụng).",
-      "Sai: gom cả thao tác tái hiện thuần túy và thao tác giải quyết vấn đề thực tiễn về cùng mức Thông hiểu."
-   ],
+      "Sai: Câu X chỉ đòi hỏi tái hiện công thức và đơn vị đo nên ở mức Nhận biết, chưa đạt mức Thông hiểu.",
+      "Đúng: Câu X kiểm tra khả năng tái hiện (Nhận biết), còn Câu Y yêu cầu xử lí dữ kiện thực tế để ra quyết định (Vận dụng).",
+      "Sai: Câu Y đòi hỏi đối chiếu lịch trình, tính toán và đề xuất lựa chọn phù hợp tình huống thực tế nên thuộc mức Vận dụng.",
+      "Sai: gộp cả hai yêu cầu có độ phức tạp tư duy chênh lệch rõ rệt vào cùng mức Thông hiểu."
+    ],
     "misconceptionTags": [
-      "reversal",
-      "reversal",
+      "partial-truth",
       null,
+      "partial-truth",
       "classification-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3; Công văn 7991/BGDĐT-GDTrH"
   },
   {
     "id": "COMM005-C3-MCQ-008",
     "type": "mcq",
     "topic": "chuong3",
     "sub": "bai-tap-de-kt",
-    "difficulty": 1,
+    "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Trong cấu trúc sáu thành phần của một bài tập dùng trong đánh giá, thành phần nào đóng vai trò quyết định chuyển một nhiệm vụ học tập thông thường thành công cụ đánh giá?",
+    "cognitiveLevel": "thong-hieu",
+    "question": "Trong cấu trúc sáu thành phần của bài tập đánh giá, vì sao \"tiêu chí hoặc chuẩn đánh giá\" giữ vai trò quyết định chuyển một nhiệm vụ học tập thông thường thành công cụ đánh giá?",
     "options": [
-      "Điều kiện về thời gian làm bài và hình thức nộp sản phẩm",
-      "Ngữ cảnh tình huống hoặc bảng số liệu đầu vào của bài tập",
-      "Tên chủ đề dạy học và vị trí bài học trong sách giáo khoa",
-      "Tiêu chí hoặc chuẩn đánh giá gắn với sản phẩm đầu ra"
-   ],
+      "Vì thành phần này cung cấp bối cảnh thực tiễn và bảng số liệu đầu vào để học sinh xử lí",
+      "Vì thành phần này quy định thời lượng làm bài và hình thức nộp sản phẩm bảo đảm khả thi",
+      "Vì thành phần này định danh chủ đề môn học và xác định vị trí bài học trong chương trình",
+      "Vì thành phần này xác lập căn cứ tường minh để phán đoán mức độ đạt mục tiêu qua sản phẩm"
+    ],
     "answer": 3,
-    "explanation": "Một bài tập đánh giá gồm 6 thành phần: mục tiêu/YCCĐ, ngữ cảnh/dữ liệu, yêu cầu thực hiện, sản phẩm đầu ra, tiêu chí/chuẩn đánh giá và điều kiện thực hiện; trong đó tiêu chí/chuẩn đánh giá là yếu tố quyết định biến nhiệm vụ học tập thành công cụ đánh giá (D). Phương án A và B là các thành phần hỗ trợ bối cảnh và tính khả thi nhưng chưa đủ để chấm mức đạt; phương án C chỉ là thông tin hành chính.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "nhan-biet",
+    "explanation": "Một nhiệm vụ học tập dù có ngữ cảnh hấp dẫn hay thời lượng hợp lí nhưng thiếu tiêu chí/chuẩn đánh giá gắn với sản phẩm đầu ra thì giáo viên vẫn không có căn cứ khách quan để phán đoán mức độ đạt yêu cầu cần đạt của người học (phương án D). Phương án A mô tả chức năng của thành phần ngữ cảnh/dữ liệu; phương án B mô tả thành phần điều kiện thực hiện; phương án C chỉ là thông tin định danh hành chính của bài học.",
     "optionRationales": [
-      "Sai: điều kiện thời gian và hình thức nộp chỉ bảo đảm tính khả thi khi tổ chức, chưa đủ để đánh giá mức đạt.",
-      "Sai: ngữ cảnh và số liệu tạo bối cảnh nhiệm vụ nhưng chưa cung cấp căn cứ phán đoán chất lượng sản phẩm.",
-      "Sai: tên chủ đề và vị trí sách giáo khoa chỉ là thông tin định danh hành chính.",
-      "Đúng: tiêu chí hoặc chuẩn đánh giá gắn với sản phẩm đầu ra là yếu tố cốt lõi biến nhiệm vụ học tập thành công cụ đánh giá."
-   ],
+      "Sai: cung cấp bối cảnh và số liệu đầu vào là vai trò của thành phần ngữ cảnh/dữ liệu, chưa tạo căn cứ chấm mức đạt.",
+      "Sai: quy định thời lượng và hình thức nộp thuộc thành phần điều kiện thực hiện, chỉ bảo đảm tính khả thi tổ chức.",
+      "Sai: định danh chủ đề và vị trí chương trình là thông tin hành chính, không tạo ra chức năng đo lường.",
+      "Đúng: tiêu chí hoặc chuẩn đánh giá xác lập căn cứ tường minh để phán đoán mức độ đạt mục tiêu thông qua sản phẩm đầu ra."
+    ],
     "misconceptionTags": [
-      "partial-truth",
-      "partial-truth",
+      "concept-confusion",
+      "concept-confusion",
       "concept-confusion",
       null
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-009",
@@ -262,29 +263,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "bai-tap-de-kt",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Sự khác biệt chức năng giữa ma trận đề kiểm tra và bản đặc tả đề kiểm tra trong quy trình thiết kế đề đánh giá định kì là gì?",
-    "options": [
-      "Ma trận nêu cấu trúc số câu và tỉ lệ điểm tổng thể, còn bản đặc tả mô tả chi tiết yêu cầu cần đạt và hành vi đo lường",
-      "Ma trận chỉ dùng cho câu hỏi tự luận cuối năm, còn bản đặc tả chỉ dùng cho bài kiểm tra trắc nghiệm 15 phút",
-      "Ma trận được xây dựng sau khi đã chấm xong bài thi, còn bản đặc tả được phát cho học sinh cùng lúc với đề kiểm tra",
-      "Ma trận quy định đáp án và biểu điểm chi tiết từng ý, còn bản đặc tả chỉ liệt kê danh sách tên các chương trong sách giáo khoa"
-   ],
-    "answer": 0,
-    "explanation": "Ma trận đề kiểm tra lập khung phân bổ tổng thể số câu, dạng thức, mức độ nhận thức và tỉ lệ điểm theo chủ đề; bản đặc tả cụ thể hóa yêu cầu cần đạt, biểu hiện hành vi cần đo và dạng câu tương ứng làm căn cứ biên soạn đề (A). Phương án B sai vì cả hai đều dùng trong kiểm tra định kì; phương án C đảo ngược trình tự thời điểm lập ma trận và mục đích bản đặc tả; phương án D nhầm ma trận với hướng dẫn chấm.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "Trong quy trình xây dựng đề kiểm tra định kì, điểm khác biệt chức năng cốt lõi giữa ma trận đề kiểm tra và bản đặc tả đề kiểm tra là gì?",
+    "options": [
+      "Ma trận phân bổ tổng thể số câu, mức độ và tỉ lệ điểm; bản đặc tả cụ thể hóa yêu cầu cần đạt và hành vi đo",
+      "Ma trận mô tả chi tiết từng biểu hiện hành vi cần đo; bản đặc tả quy định đáp án và biểu điểm chi tiết từng ý",
+      "Ma trận dùng cho khâu rà soát cấu trúc sau khi soạn đề; bản đặc tả dùng để thông báo giới hạn ôn tập trước thi",
+      "Ma trận áp dụng riêng cho phần trắc nghiệm khách quan; bản đặc tả áp dụng riêng cho phần tự luận tính điểm cao"
+    ],
+    "answer": 0,
+    "explanation": "Ma trận đề kiểm tra đóng vai trò khung cấu trúc tổng thể (phân bổ mạch nội dung, số lượng câu, dạng thức, mức độ nhận thức và tỉ lệ điểm), còn bản đặc tả đi sâu cụ thể hóa từng yêu cầu cần đạt và biểu hiện hành vi đo lường tương ứng làm cơ sở trực tiếp biên soạn câu hỏi (phương án A). Phương án B đảo vai trò và nhầm bản đặc tả với hướng dẫn chấm; phương án C sai thời điểm và mục đích; phương án D chia tách sai phạm vi áp dụng.",
     "optionRationales": [
-      "Đúng: phân biệt rõ vai trò khung phân bổ tổng thể của Ma trận đề kiểm tra với mô tả chi tiết yêu cầu cần đạt và hành vi đo lường của Bản đặc tả đề kiểm tra.",
-      "Sai: giới hạn sai phạm vi áp dụng vì cả hai công cụ đều dùng chung cho thiết kế đề kiểm tra định kì.",
-      "Sai: sai thời điểm lập ma trận (phải lập trước khi ra đề) và sai đối tượng sử dụng bản đặc tả.",
-      "Sai: nhầm lẫn Ma trận đề kiểm tra với hướng dẫn chấm và thu hẹp Bản đặc tả thành mục lục chương."
-   ],
+      "Đúng: phân biệt chính xác vai trò khung phân bổ tổng thể của ma trận với mô tả chi tiết yêu cầu cần đạt và hành vi đo của bản đặc tả.",
+      "Sai: đảo chức năng mô tả hành vi sang ma trận và nhầm lẫn bản đặc tả với hướng dẫn chấm, biểu điểm.",
+      "Sai: ma trận phải xây dựng trước khi biên soạn đề, còn bản đặc tả là tài liệu kĩ thuật cho người ra đề chứ không chỉ là đề cương ôn tập.",
+      "Sai: cả ma trận và bản đặc tả đều bao quát đồng thời cả phần trắc nghiệm khách quan và phần tự luận của đề định kì."
+    ],
     "misconceptionTags": [
       null,
-      "scope-confusion",
+      "reversal",
       "sequence-error",
-      "concept-confusion"
-   ]
+      "scope-confusion"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3; Công văn 7991/BGDĐT-GDTrH"
   },
   {
     "id": "COMM005-C3-MCQ-010",
@@ -293,29 +294,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "bai-tap-de-kt",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Trong quy trình thiết kế bài tập đánh giá, việc xác định minh chứng và sản phẩm đầu ra cần được thực hiện ở thời điểm nào?",
-    "options": [
-      "Sau khi học sinh đã hoàn thành và nộp toàn bộ sản phẩm học tập về cho giáo viên chấm điểm",
-      "Ngay sau bước đề ra mục tiêu và trước khâu xây dựng bối cảnh, lệnh làm bài cụ thể",
-      "Khi giáo viên nhận thấy đa số học sinh gặp lúng túng trong quá trình đọc hiểu yêu cầu đề bài",
-      "Ở bước cuối cùng trong quy trình sau khi đã tổ chức thử nghiệm bài tập trên một nhóm học sinh"
-   ],
-    "answer": 1,
-    "explanation": "Theo quy trình 7 bước thiết kế bài tập đánh giá (logic thiết kế ngược), ngay sau Bước 1 (Xác định mục tiêu) là Bước 2 (Xác định minh chứng và sản phẩm đầu ra), rồi mới xây dựng ngữ cảnh, yêu cầu thực hiện và tiêu chí (B). Các phương án A, C và D đều đẩy việc xác định minh chứng về giai đoạn sau hoặc cuối quy trình, làm mất tính định hướng mục tiêu của bài tập.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "Theo logic thiết kế ngược trong quy trình bảy bước thiết kế bài tập đánh giá, vì sao giáo viên phải xác định minh chứng và sản phẩm đầu ra ngay sau bước xác định mục tiêu?",
+    "options": [
+      "Để chốt trước định mức điểm số hành chính rồi mới chọn ngữ cảnh bài tập phù hợp với quỹ điểm đã định",
+      "Để hoàn tất bước thử nghiệm trên nhóm nhỏ học sinh trước khi xây dựng tiêu chí chấm sản phẩm đầu ra",
+      "Để định hướng chính xác cho việc xây dựng ngữ cảnh, lệnh thực hiện và tiêu chí đo đúng mục tiêu đề ra",
+      "Để rút gọn quy trình thiết kế bằng cách thay thế bước rà soát độ khó và bước hiệu chỉnh lệnh bài tập"
+    ],
+    "answer": 2,
+    "explanation": "Theo logic thiết kế ngược, khi làm rõ học sinh cần tạo ra minh chứng và sản phẩm gì để chứng tỏ đã đạt mục tiêu (Bước 2), giáo viên mới xây dựng được ngữ cảnh, yêu cầu thực hiện và tiêu chí đánh giá đồng nhất, tránh tình trạng bài tập hay nhưng lệch mục tiêu (phương án C). Phương án A thiên lệch mục tiêu hành chính; phương án B đảo trình tự vì thử nghiệm diễn ra sau khi có dự thảo bài tập và tiêu chí; phương án D sai vì bước này không thay thế khâu rà soát, hiệu chỉnh.",
     "optionRationales": [
-      "Sai: xác định minh chứng sau khi học sinh đã nộp bài làm mất định hướng thiết kế nhiệm vụ ngay từ đầu.",
-      "Đúng: theo logic thiết kế ngược, xác định minh chứng và sản phẩm đầu ra diễn ra ở Bước 2, ngay sau bước xác định mục tiêu.",
-      "Sai: biến bước thiết kế nền tảng thành thao tác xử lí tình huống bị động khi học sinh lúng túng.",
-      "Sai: đẩy khâu xác định minh chứng xuống bước cuối sau thử nghiệm là đảo ngược trình tự quy trình."
-   ],
+      "Sai: thiết kế bài tập đánh giá xuất phát từ yêu cầu cần đạt và minh chứng năng lực, không xuất phát từ quỹ điểm hành chính.",
+      "Sai: thử nghiệm bài tập là bước ở giai đoạn sau, khi đã có đầy đủ lệnh thực hiện và tiêu chí đánh giá.",
+      "Đúng: xác định trước minh chứng và sản phẩm đầu ra tạo kim chỉ nam để thiết kế ngữ cảnh, lệnh thực hiện và tiêu chí khớp mục tiêu.",
+      "Sai: không thể thay thế bước rà soát độ khó và hiệu chỉnh lệnh bài tập sau khi hoàn thiện dự thảo."
+    ],
     "misconceptionTags": [
+      "concept-confusion",
       "sequence-error",
       null,
-      "timing-error",
       "sequence-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-011",
@@ -324,29 +325,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "bai-tap-de-kt",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Khi xây dựng hướng dẫn chấm và thang điểm cho bài kiểm tra định kì có câu tự luận, yêu cầu nào giúp bảo đảm độ tin cậy giữa nhiều giáo viên cùng chấm?",
+    "context": "Sau kì kiểm tra giữa kì môn Ngữ văn lớp 9, hai giáo viên cùng chấm độc lập một xấp bài tự luận theo bản hướng dẫn chỉ ghi tổng điểm tối đa 4,0 điểm cho câu nghị luận, dẫn tới nhiều bài bị chấm lệch nhau từ 1,5 đến 2,0 điểm.",
+    "cognitiveLevel": "van-dung",
+    "question": "Biện pháp điều chỉnh hướng dẫn chấm nào sau đây giải quyết trúng nguyên nhân làm suy giảm độ tin cậy giữa các người chấm trong tình huống trên?",
     "options": [
-      "Chỉ ghi tổng điểm tối đa của mỗi câu hỏi và để từng giáo viên tự cân nhắc mức trừ điểm theo kinh nghiệm",
-      "Ưu tiên cộng điểm trình bày cho những bài viết sạch đẹp dù lập luận khoa học còn thiếu các bước căn bản",
-      "Phân rã các ý cốt lõi kèm mức điểm thành phần rõ ràng và dự kiến sẵn các hướng giải hợp lệ khác",
-      "Chỉ công nhận cách diễn đạt bám sát nguyên văn sách giáo khoa và trừ hết điểm nếu học sinh diễn đạt khác"
-   ],
-    "answer": 2,
-    "explanation": "Hướng dẫn chấm cần tường minh, phân bổ điểm theo từng ý hoặc tiêu chí mức độ và dự kiến các cách giải, lập luận đúng khác nhau để bảo đảm sự nhất quán giữa nhiều người chấm (C). Phương án A gây chủ quan, lệch thang chấm giữa các giáo viên; phương án B đưa yếu tố ngoài mục tiêu (chữ viết) làm nhiễu kết quả; phương án D quá cứng nhắc, triệt tiêu khả năng diễn đạt độc lập của học sinh.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "thong-hieu",
+      "Quy định thống nhất cộng thêm điểm trình bày sạch đẹp để thu hẹp khoảng cách điểm giữa hai người chấm",
+      "Yêu cầu mọi bài viết phải bám sát nguyên văn lập luận mẫu trong tài liệu để loại bỏ cách diễn đạt khác",
+      "Chuyển toàn bộ câu nghị luận sang dạng trắc nghiệm Đúng/Sai để rút ngắn thời gian chấm bài của tổ bộ môn",
+      "Phân rã các tiêu chí hoặc ý cốt lõi kèm mức điểm thành phần tường minh và dự kiến hướng lập luận hợp lệ"
+    ],
+    "answer": 3,
+    "explanation": "Chênh lệch 1,5–2,0 điểm giữa hai người chấm phát sinh vì hướng dẫn chấm chỉ nêu tổng điểm 4,0 mà thiếu chuẩn phân bổ chi tiết. Phân rã các tiêu chí hoặc ý cốt lõi kèm điểm thành phần rõ ràng và dự kiến các hướng lập luận hợp lệ sẽ nâng cao độ tin cậy giữa các người chấm mà vẫn tôn trọng tư duy độc lập của học sinh (phương án D). Phương án A đưa yếu tố ngoài mục tiêu gây nhiễu; phương án B quá cứng nhắc, triệt tiêu sáng tạo; phương án C phá vỡ tính giá trị vì câu Đúng/Sai không đo được năng lực viết nghị luận.",
     "optionRationales": [
-      "Sai: chỉ ghi tổng điểm mà không phân ý khiến mỗi giáo viên chấm theo chuẩn chủ quan khác nhau, giảm độ tin cậy.",
-      "Sai: cộng điểm cho hình thức trình bày làm nhiễu kết quả đo lường năng lực chuyên môn.",
-      "Đúng: phân rã ý cốt lõi kèm điểm thành phần rõ ràng và dự kiến các hướng giải hợp lệ giúp nhiều người chấm thống nhất.",
-      "Sai: chỉ chấp nhận nguyên văn sách giáo khoa là cứng nhắc và phủ nhận cách diễn đạt đúng nhưng độc lập của học sinh."
-   ],
+      "Sai: cộng điểm trình bày đưa yếu tố hình thức ngoài mục tiêu đo lường vào điểm số, làm giảm tính giá trị.",
+      "Sai: ép bám nguyên văn lập luận mẫu là cứng nhắc, phủ nhận cách diễn đạt đúng nhưng độc lập của học sinh.",
+      "Sai: chuyển sang Đúng/Sai làm mất tính giá trị đo lường năng lực tạo lập văn bản nghị luận.",
+      "Đúng: phân rã tiêu chí kèm điểm thành phần tường minh và mở hướng lập luận hợp lệ giúp thống nhất chuẩn chấm giữa nhiều giáo viên."
+    ],
     "misconceptionTags": [
-      "contextual-misapplication",
       "concept-confusion",
-      null,
-      "scope-confusion"
-   ]
+      "scope-confusion",
+      "contextual-misapplication",
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-012",
@@ -355,30 +357,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "bai-tap-de-kt",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Một giáo viên thiết kế bài tập đánh giá theo khung GRASPS cho chủ đề Tiết kiệm điện ở lớp 8: nêu rõ mục tiêu giảm hóa đơn điện gia đình (G), học sinh đóng vai tư vấn viên năng lượng (R), tình huống hóa đơn tháng hè tăng đột biến (S), sản phẩm là bản kế hoạch 1 trang (P) và công bố Phiếu đánh giá theo tiêu chí (Rubric) 4 tiêu chí (S), nhưng yêu cầu nộp thẳng cho giáo viên chấm mà không xác định đối tượng thụ hưởng thực tế.",
-    "question": "Nhiệm vụ GRASPS trên còn thiếu thành phần nào và cần bổ sung ra sao để tăng tính xác thực?",
-    "options": [
-      "Thiếu yếu tố Role (R); cần yêu cầu học sinh đóng thêm vai kĩ sư điện lực tại địa phương khi viết báo cáo",
-      "Thiếu yếu tố Standards (S); cần thay Rubric 4 tiêu chí bằng bài kiểm tra trắc nghiệm khách quan cuối giờ",
-      "Thiếu yếu tố Product (P); cần yêu cầu học sinh chế tạo thêm mô hình mạch điện tiết kiệm năng lượng thực tế",
-      "Thiếu yếu tố Audience (A); cần xác định đối tượng tiếp nhận thực tế như gia đình học sinh"
-   ],
-    "answer": 3,
-    "explanation": "Trong 6 yếu tố GRASPS, tình huống đã đủ G (mục tiêu), R (tư vấn viên), S (hóa đơn tăng), P (kế hoạch 1 trang) và S (Rubric 4 tiêu chí), nhưng thiếu A (Audience — đối tượng tiếp nhận thực tế) nên cần xác định rõ người thụ hưởng như gia đình (D). Các phương án A, B và C đều nhận diện sai thành phần bị thiếu vì vai trò, chuẩn đánh giá và sản phẩm đã được nêu rõ trong tình huống.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1 & 3",
+    "context": "Một giáo viên thiết kế bài tập đánh giá theo khung GRASPS cho chủ đề Tiết kiệm điện ở lớp 8: nêu rõ mục tiêu giảm hóa đơn điện gia đình (G), học sinh đóng vai tư vấn viên năng lượng (R), bối cảnh hóa đơn tháng hè tăng đột biến (S), sản phẩm là bản kế hoạch 1 trang (P) và công bố Phiếu đánh giá theo tiêu chí (Rubric) 4 tiêu chí (S), nhưng yêu cầu nộp thẳng cho giáo viên chấm mà chưa xác định người thụ hưởng thực tế.",
     "cognitiveLevel": "van-dung",
+    "question": "Nhiệm vụ GRASPS trên còn thiếu thành phần nào và cần điều chỉnh ra sao để nâng cao tính xác thực của bài tập?",
+    "options": [
+      "Thiếu thành phần Vai trò (R); cần đổi sang vai kĩ sư điện lực địa phương để tăng tính chuyên môn",
+      "Thiếu Đối tượng tiếp nhận (A); cần gắn người thụ hưởng thực tế như hộ gia đình của học sinh",
+      "Thiếu Tiêu chuẩn đánh giá (S); cần bổ sung bài trắc nghiệm khách quan để đối chiếu kết quả chấm",
+      "Thiếu Sản phẩm đầu ra (P); cần yêu cầu chế tạo thêm mô hình mạch điện thực tế thay cho bản kế hoạch"
+    ],
+    "answer": 1,
+    "explanation": "Đối chiếu 6 thành phần của khung GRASPS, nhiệm vụ đã xác định rõ Mục tiêu (G), Vai trò (R), Bối cảnh (S), Sản phẩm (P) và Tiêu chuẩn đánh giá (S), nhưng còn thiếu Đối tượng tiếp nhận (A) khi sản phẩm chỉ nộp cho giáo viên chấm. Gắn đối tượng thụ hưởng thực tế như hộ gia đình giúp học sinh điều chỉnh ngôn ngữ, tính khả thi của giải pháp và tăng tính xác thực (phương án B). Các phương án A, C và D đều chỉ nhầm những thành phần đã có sẵn trong đề bài.",
     "optionRationales": [
-      "Sai: yếu tố Role (R) đã có rõ trong tình huống là vai tư vấn viên năng lượng.",
-      "Sai: yếu tố Standards (S) đã có rõ qua Phiếu đánh giá theo tiêu chí (Rubric) 4 tiêu chí.",
-      "Sai: yếu tố Product (P) đã được xác định là bản kế hoạch tiết kiệm điện 1 trang.",
-      "Đúng: nhiệm vụ chỉ nộp cho giáo viên chấm mà thiếu Audience (A) — đối tượng tiếp nhận thực tế như gia đình học sinh."
-   ],
+      "Sai: thành phần Vai trò (R) đã được xác định rõ trong tình huống là tư vấn viên năng lượng.",
+      "Đúng: nhiệm vụ chỉ nộp giáo viên mà thiếu Đối tượng tiếp nhận (A) thực tế như hộ gia đình của học sinh.",
+      "Sai: thành phần Tiêu chuẩn đánh giá (S) đã có rõ qua Phiếu đánh giá theo tiêu chí (Rubric) 4 tiêu chí.",
+      "Sai: thành phần Sản phẩm đầu ra (P) đã được xác định là bản kế hoạch tiết kiệm điện 1 trang."
+    ],
     "misconceptionTags": [
       "contextual-misapplication",
+      null,
       "contextual-misapplication",
-      "contextual-misapplication",
-      null
-   ]
+      "contextual-misapplication"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1 & 3"
   },
   {
     "id": "COMM005-C3-MCQ-013",
@@ -387,30 +389,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "bai-tap-de-kt",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Khi rà soát đề kiểm tra cuối kì I môn Toán 8, tổ chuyên môn phát hiện bản ma trận quy định 30% mức Vận dụng nhưng thực tế các câu gắn nhãn Vận dụng trong đề chỉ yêu cầu thay số trực tiếp vào hằng đẳng thức quen thuộc đã làm trên lớp.",
-    "question": "Lỗi kĩ thuật cốt lõi mà tổ chuyên môn vừa phát hiện ở bước rà soát đề kiểm tra là gì?",
+    "context": "Khi thẩm định đề kiểm tra cuối kì I môn Toán 8 (90 phút), tổ chuyên môn thấy bản ma trận và bản đặc tả ghi 30% điểm mức Vận dụng theo Công văn 7991/BGDĐT-GDTrH. Tuy nhiên, cả ba câu gắn nhãn Vận dụng trong đề thực chất chỉ yêu cầu thay số trực tiếp vào hằng đẳng thức đã luyện nhiều lần trên lớp; nếu bổ sung thêm bài toán thực tiễn mới mà giữ nguyên số câu cũ sẽ khiến đề vượt quá 90 phút.",
+    "cognitiveLevel": "van-dung-cao",
+    "question": "Chẩn đoán nào phản ánh đúng bản chất sai sót ẩn của đề kiểm tra trên và xác định giải pháp điều chỉnh tối ưu nhất?",
     "options": [
-      "Lệch pha giữa mức độ tư duy trong ma trận với yêu cầu thực tế của câu hỏi đã soạn",
-      "Thiếu số lượng câu hỏi trắc nghiệm nhiều lựa chọn so với tỉ lệ quy định của đề kiểm tra định kì",
-      "Hướng dẫn chấm chưa tách riêng điểm thành phần cho bước ghi giả thiết và bước kết luận bài toán",
-      "Thời lượng làm bài 90 phút chưa tương thích với dung lượng kiến thức của một đề kiểm tra cuối kì"
-   ],
+      "Đề suy giảm tính giá trị nội dung do lệch pha nhận thức; cần thay thế trực tiếp các câu gắn nhãn sai bằng tình huống mới",
+      "Đề suy giảm độ tin cậy chấm điểm do thiếu hướng dẫn chấm; cần tách nhỏ thang điểm chi tiết hơn cho ba câu thay số hiện có",
+      "Đề bảo đảm tính giá trị nhờ khớp tỉ lệ ma trận; cần giữ nguyên ba câu thay số và bổ sung thêm một câu thực tiễn lấy điểm cộng",
+      "Đề vi phạm tính công bằng do vượt quá 90 phút; cần giữ nguyên nội dung ba câu cũ và điều chỉnh nhãn ma trận xuống Thông hiểu"
+    ],
     "answer": 0,
-    "explanation": "Ở bước rà soát đề kiểm tra, cần đối chiếu từng câu hỏi với ma trận và bản đặc tả; các câu chỉ yêu cầu thay số trực tiếp vào công thức quen thuộc thực chất mới đạt mức Nhận biết hoặc Thông hiểu, gây lệch pha với nhãn Vận dụng trong ma trận (A). Các phương án B, C và D nêu những lỗi không liên quan đến sai lệch mức độ nhận thức được phát hiện trong tình huống.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "van-dung",
+    "explanation": "Sai sót ẩn cốt lõi ở đây là sự lệch pha giữa nhãn ma trận (30% Vận dụng) với yêu cầu tư duy thực tế của câu hỏi (chỉ thay số quen thuộc ở mức Nhận biết/Thông hiểu), trực tiếp làm suy giảm tính giá trị nội dung của đề kiểm tra. Để giữ đúng chuẩn tỉ lệ Công văn 7991/BGDĐT-GDTrH mà không làm vượt quỹ thời lượng 90 phút, giải pháp tối ưu là thay thế trực tiếp các câu gắn nhãn sai bằng bài toán tình huống mới đòi hỏi vận dụng thực sự (phương án A). Phương án B chẩn đoán nhầm sang độ tin cậy chấm điểm; phương án C gây quá tải thời lượng và giữ nguyên sai lệch; phương án D hạ nhãn ma trận làm đề thiếu hẳn tỉ lệ Vận dụng theo quy định.",
     "optionRationales": [
-      "Đúng: câu hỏi chỉ yêu cầu thay số vào hằng đẳng thức quen thuộc mới ở mức Nhận biết/Thông hiểu, lệch so với nhãn Vận dụng trong ma trận.",
-      "Sai: tình huống không nêu vấn đề thiếu tỉ lệ câu hỏi trắc nghiệm nhiều lựa chọn.",
-      "Sai: không đề cập bất kì thiếu sót nào trong phần hướng dẫn chấm hay biểu điểm giả thiết – kết luận.",
-      "Sai: tình huống không nêu thời lượng 90 phút hay sự mất cân đối thời gian làm bài."
-   ],
+      "Đúng: chẩn đoán trúng lỗi suy giảm tính giá trị nội dung do lệch pha nhận thức và chọn cách thay thế trực tiếp để giữ đúng chuẩn 30% Vận dụng trong 90 phút.",
+      "Sai: nhầm lẫn giữa vấn đề tính giá trị nội dung của câu hỏi với độ tin cậy của hướng dẫn chấm điểm.",
+      "Sai: ngộ nhận khớp nhãn ma trận là đạt tính giá trị, đồng thời thêm câu điểm cộng sẽ phá vỡ quỹ thời lượng 90 phút.",
+      "Sai: chỉ hạ nhãn trong ma trận xuống Thông hiểu sẽ khiến đề kiểm tra thiếu tỉ lệ Vận dụng theo hướng dẫn hiện hành."
+    ],
     "misconceptionTags": [
       null,
-      "contextual-misapplication",
+      "concept-confusion",
       "contextual-misapplication",
       "contextual-misapplication"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3; Công văn 7991/BGDĐT-GDTrH"
   },
   {
     "id": "COMM005-C3-MCQ-014",
@@ -419,29 +421,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 1,
     "tag": "cong-cu",
-    "question": "Ba dạng thể hiện cơ bản của Thang đo trong đánh giá giáo dục gồm những dạng nào?",
-    "options": [
-      "Thang đo cá nhân, thang đo nhóm và thang đo toàn trường",
-      "Thang đo dạng số, thang đo dạng đồ thị và thang đo dạng mô tả",
-      "Thang đo đầu vào, thang đo thường xuyên và thang đo tổng kết",
-      "Thang đo tự luận, thang đo trắc nghiệm và thang đo thực hành"
-   ],
-    "answer": 1,
-    "explanation": "Thang đo trong đánh giá giáo dục có ba dạng thể hiện cơ bản: dạng số, dạng đồ thị và dạng mô tả (B). Phương án A nhầm với quy mô đối tượng được đánh giá; phương án C nhầm với phân loại đánh giá theo thời điểm và mục đích; phương án D nhầm với các hình thức bài kiểm tra.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "nhan-biet",
+    "question": "Ba dạng thể hiện phổ biến của thang đánh giá trong kiểm tra, đánh giá giáo dục gồm những dạng nào?",
+    "options": [
+      "Thang đánh giá cá nhân, thang đánh giá nhóm và thang lớp học",
+      "Thang đánh giá đầu vào, thang thường xuyên và thang tổng kết",
+      "Thang đánh giá tự luận, thang trắc nghiệm và thang thực hành",
+      "Thang đánh giá dạng số, thang dạng đồ thị và thang dạng mô tả"
+    ],
+    "answer": 3,
+    "explanation": "Theo giáo trình Đánh giá trong giáo dục, thang đánh giá có ba dạng thể hiện phổ biến gồm: thang đánh giá dạng số, thang đánh giá dạng đồ thị và thang đánh giá dạng mô tả (phương án D). Phương án A nhầm với quy mô đối tượng được đánh giá; phương án B nhầm với phân loại đánh giá theo thời điểm tiến hành; phương án C nhầm với các hình thức bài kiểm tra viết và thực hành.",
     "optionRationales": [
-      "Sai: nhầm lẫn phân loại hình thức thể hiện của Thang đo với quy mô đối tượng đánh giá.",
-      "Đúng: nêu chính xác ba dạng thể hiện cơ bản của Thang đo là dạng số, dạng đồ thị và dạng mô tả.",
-      "Sai: nhầm lẫn với phân loại hoạt động đánh giá theo thời điểm (đầu vào, thường xuyên, tổng kết).",
-      "Sai: nhầm lẫn với các hình thức kiểm tra viết và thực hành."
-   ],
+      "Sai: nhầm lẫn hình thức thể hiện của thang đánh giá với quy mô đối tượng (cá nhân, nhóm, lớp học).",
+      "Sai: nhầm lẫn với phân loại hoạt động đánh giá theo thời điểm và mục đích (đầu vào, thường xuyên, tổng kết).",
+      "Sai: nhầm lẫn với các hình thức bài kiểm tra tự luận, trắc nghiệm và thực hành.",
+      "Đúng: nêu chính xác ba dạng thể hiện phổ biến của thang đánh giá là dạng số, dạng đồ thị và dạng mô tả."
+    ],
     "misconceptionTags": [
       "classification-error",
-      null,
       "classification-error",
-      "classification-error"
-   ]
+      "classification-error",
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-015",
@@ -450,29 +452,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 1,
     "tag": "cong-cu",
-    "question": "Trong phân loại hồ sơ học tập theo mục đích đánh giá, dạng hồ sơ nào chủ yếu phục vụ Đánh giá kết quả học tập thông qua tập hợp các sản phẩm tiêu biểu nhất?",
-    "options": [
-      "Hồ sơ tiến bộ",
-      "Hồ sơ quá trình",
-      "Hồ sơ thành tích",
-      "Hồ sơ mục tiêu học tập"
-   ],
-    "answer": 2,
-    "explanation": "Hồ sơ thành tích tập hợp những sản phẩm tiêu biểu, xuất sắc nhất thể hiện thành tựu nổi bật của người học cuối giai đoạn nên chủ yếu phục vụ Đánh giá kết quả học tập (C). Phương án A (hồ sơ tiến bộ), phương án B (hồ sơ quá trình) và phương án D (hồ sơ mục tiêu học tập) đều thiên về theo dõi diễn biến học tập và phục vụ Đánh giá vì học tập và Đánh giá là học tập.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "nhan-biet",
+    "question": "Trong phân loại hồ sơ học tập theo mục đích đánh giá, dạng hồ sơ nào chủ yếu phục vụ Đánh giá kết quả học tập vào cuối học kì hoặc năm học?",
+    "options": [
+      "Hồ sơ tiến bộ của học sinh",
+      "Hồ sơ thành tích học tập",
+      "Hồ sơ quá trình học tập",
+      "Hồ sơ mục tiêu học tập"
+    ],
+    "answer": 1,
+    "explanation": "Hồ sơ thành tích tuyển chọn những sản phẩm tiêu biểu, xuất sắc nhất thể hiện mức độ đạt được hoặc thành tựu nổi bật của người học sau một giai đoạn nên chủ yếu phục vụ Đánh giá kết quả học tập (phương án B). Trong khi đó, hồ sơ tiến bộ (A), hồ sơ quá trình (C) và hồ sơ mục tiêu học tập (D) đều tập trung theo dõi quỹ đạo phát triển, phản tư và tự điều chỉnh nhằm phục vụ Đánh giá vì học tập và Đánh giá là học tập.",
     "optionRationales": [
-      "Sai: hồ sơ tiến bộ tập trung minh chứng sự thay đổi năng lực theo thời gian (phục vụ Đánh giá vì học tập và Đánh giá là học tập).",
-      "Sai: hồ sơ quá trình lưu giữ bản nháp, nhật kí và các bước thực hiện để phản tư trong tiến trình học.",
-      "Đúng: hồ sơ thành tích tuyển chọn các sản phẩm tiêu biểu, xuất sắc nhất để xác nhận kết quả cuối giai đoạn.",
-      "Sai: hồ sơ mục tiêu học tập gắn với việc học sinh tự đặt đích phấn đấu và theo dõi kế hoạch tự học."
-   ],
+      "Sai: hồ sơ tiến bộ thu thập minh chứng qua nhiều thời điểm để theo dõi sự thay đổi năng lực (Đánh giá vì học tập).",
+      "Đúng: hồ sơ thành tích tập hợp các sản phẩm tiêu biểu nhất để xác nhận kết quả đạt được cuối giai đoạn.",
+      "Sai: hồ sơ quá trình ghi nhận toàn bộ diễn biến, bản nháp và nhật kí để hỗ trợ tự điều chỉnh trong tiến trình học.",
+      "Sai: hồ sơ mục tiêu học tập nhấn mạnh việc người học tự đặt mục tiêu cá nhân và theo dõi kế hoạch cải thiện."
+    ],
     "misconceptionTags": [
       "classification-error",
-      "classification-error",
       null,
+      "classification-error",
       "classification-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-016",
@@ -481,29 +483,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Điểm khác biệt quan trọng nhất giữa Bảng kiểm và Phiếu đánh giá theo tiêu chí (Rubric) khi đánh giá hoạt động của học sinh là gì?",
-    "options": [
-      "Bảng kiểm phù hợp hơn với các môn Khoa học tự nhiên, còn Rubric thiên về đánh giá môn Ngữ văn và Lịch sử",
-      "Bảng kiểm mô tả chi tiết nhiều mức chất lượng, còn Rubric ghi nhận có hoặc không xuất hiện của từng tiêu chí",
-      "Bảng kiểm dùng để đánh giá sản phẩm cuối khóa học, còn Rubric chủ yếu dùng để ghi nhận sự kiện bất thường",
-      "Bảng kiểm xác nhận sự hiện diện dạng Có/Không, còn Rubric phân định nhiều mức độ chất lượng theo tiêu chí"
-   ],
-    "answer": 3,
-    "explanation": "Bảng kiểm xác nhận một hành vi hoặc đặc điểm có xuất hiện hay không (Có/Không, Đạt/Chưa đạt), phù hợp theo dõi quy trình thao tác; Phiếu đánh giá theo tiêu chí (Rubric) mô tả cụ thể các mức độ chất lượng từ thấp đến cao của từng tiêu chí, phù hợp sản phẩm mở và năng lực phức hợp (D). Phương án A phân chia sai theo nhóm môn học; phương án B đảo ngược hoàn toàn chức năng hai công cụ; phương án C sai mục đích sử dụng của cả hai.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "Điểm khác biệt bản chất giữa Bảng kiểm và Phiếu đánh giá theo tiêu chí (Rubric) khi đánh giá hoạt động hoặc sản phẩm của học sinh là gì?",
+    "options": [
+      "Bảng kiểm xác nhận sự hiện diện dạng Có/Không, còn Rubric mô tả phân bậc nhiều mức độ chất lượng",
+      "Bảng kiểm phân định nhiều mức độ chất lượng chi tiết, còn Rubric chỉ ghi nhận tiêu chí có xuất hiện",
+      "Bảng kiểm dùng riêng cho môn Khoa học tự nhiên, còn Rubric dùng riêng cho môn Khoa học xã hội",
+      "Bảng kiểm chỉ dùng để tổng kết điểm cuối học kì, còn Rubric chỉ dùng để ghi chép sự kiện bất thường"
+    ],
+    "answer": 0,
+    "explanation": "Bảng kiểm hoạt động theo cơ chế nhị phân (Có/Không, Đạt/Chưa đạt) nhằm xác nhận một hành vi hay thành phần có xuất hiện hay không, rất gọn nhẹ khi theo dõi quy trình thao tác; còn Phiếu đánh giá theo tiêu chí (Rubric) mô tả tường minh nhiều mức độ chất lượng từ thấp đến cao của từng tiêu chí, phù hợp với sản phẩm mở và năng lực phức hợp (phương án A). Phương án B đảo ngược hoàn toàn đặc trưng hai công cụ; phương án C chia sai theo nhóm môn; phương án D sai mục đích sử dụng.",
     "optionRationales": [
-      "Sai: hai công cụ phân biệt theo mục đích đo lường (hiện diện hành vi hay mức chất lượng), không chia theo môn tự nhiên hay xã hội.",
-      "Sai: đảo ngược hoàn toàn đặc trưng thiết kế của Bảng kiểm và Phiếu đánh giá theo tiêu chí (Rubric).",
-      "Sai: gán sai chức năng vì Bảng kiểm thường dùng theo dõi quá trình, còn ghi nhận sự kiện bất thường thuộc sổ ghi chép sự kiện.",
-      "Đúng: nêu chính xác khác biệt bản chất giữa xác nhận nhị phân (Có/Không) của Bảng kiểm và phân bậc chất lượng theo tiêu chí của Rubric."
-   ],
+      "Đúng: phân biệt trúng cơ chế xác nhận nhị phân (Có/Không) của Bảng kiểm với phân bậc mức chất lượng theo tiêu chí của Rubric.",
+      "Sai: đảo ngược hoàn toàn cấu trúc thiết kế và chức năng đo lường của Bảng kiểm và Rubric.",
+      "Sai: hai công cụ được lựa chọn theo bản chất yêu cầu cần đạt và sản phẩm, không phân chia cứng theo nhóm môn học.",
+      "Sai: Bảng kiểm thường dùng theo dõi quá trình, còn ghi chép sự kiện bất thường thuộc sổ ghi chép các sự kiện thường nhật."
+    ],
     "misconceptionTags": [
-      "classification-error",
+      null,
       "reversal",
-      "concept-confusion",
-      null
-   ]
+      "classification-error",
+      "concept-confusion"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-017",
@@ -512,29 +514,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Bảng KWLH (Know – Want to know – Learned – How) mang lại giá trị nổi bật nào khi sử dụng làm kĩ thuật đánh giá quá trình trong dạy học một chủ đề?",
+    "context": "Khi dạy một chủ đề Khoa học tự nhiên, giáo viên phát bảng KWLH cho học sinh điền hai cột đầu (điều đã biết và điều muốn biết) ở đầu tiết 1 rồi thu lại ngay để lưu hồ sơ, không trả lại cho học sinh hoàn thiện hai cột sau ở cuối chủ đề.",
+    "cognitiveLevel": "van-dung",
+    "question": "Cách sử dụng trên làm mất đi giá trị cốt lõi nào của kĩ thuật bảng KWLH trong đánh giá quá trình và cần điều chỉnh ra sao?",
     "options": [
-      "Kích hoạt kiến thức nền, định hướng nhu cầu học, tự kiểm chứng và mở rộng cách tìm hiểu",
-      "Thay thế trực tiếp bài kiểm tra viết cuối học kì để xếp loại kết quả học tập chính thức vào học bạ",
-      "Đo lường chính xác tốc độ thao tác thí nghiệm của từng học sinh theo đơn vị thời gian cụ thể trên lớp",
-      "Hỗ trợ chấm điểm tự động hàng loạt câu hỏi trắc nghiệm khách quan trên hệ thống quản lí trực tuyến"
-   ],
-    "answer": 0,
-    "explanation": "Bảng KWLH được xây dựng trên hệ thống câu hỏi định hướng trước, trong và sau chủ đề, giúp học sinh tự rà soát điều đã biết (K), muốn biết (W), đã học (L) và cách tiếp tục tìm hiểu (H), thúc đẩy tự đánh giá và tự học (A). Phương án B sai chức năng vì KWLH phục vụ đánh giá quá trình, không thay thế kiểm tra định kì; phương án C và D nhầm sang đo thao tác thực hành và chấm trắc nghiệm tự động.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "thong-hieu",
+      "Làm mất chức năng xếp loại điểm định kì; cần quy đổi hai cột đầu sang thang điểm 10 để ghi vào sổ điểm",
+      "Làm mất khả năng đo tốc độ thao tác thí nghiệm; cần gắn thêm đồng hồ bấm giờ khi học sinh điền hai cột",
+      "Làm đứt gãy khâu tự kiểm chứng điều đã học và định hướng mở rộng; cần cho học sinh đối chiếu tiếp ở cuối bài",
+      "Làm giảm tính khách quan của đánh giá đồng đẳng; cần yêu cầu các nhóm chấm chéo hai cột đầu ngay đầu tiết"
+    ],
+    "answer": 2,
+    "explanation": "Sức mạnh của bảng KWLH trong đánh giá quá trình nằm ở chu trình khép kín trước – trong – sau bài học: kích hoạt kiến thức nền (K), xác lập nhu cầu tìm hiểu (W), rồi quay lại tự kiểm chứng điều đã học được (L) và dự kiến cách tiếp tục mở rộng (H). Thu lại ngay sau hai cột đầu làm đứt gãy khâu tự đánh giá và siêu nhận thức của học sinh, do đó cần trả lại để học sinh hoàn thiện và đối chiếu ở cuối chủ đề (phương án C). Phương án A sai mục đích đánh giá quá trình; phương án B và D nhầm sang kĩ thuật đo khác.",
     "optionRationales": [
-      "Đúng: phản ánh đầy đủ bốn chức năng cốt lõi của KWLH trong đánh giá quá trình (đã biết, muốn biết, đã học, cách tiếp tục tìm hiểu).",
-      "Sai: KWLH là kĩ thuật đánh giá quá trình, không thay thế bài kiểm tra định kì để xếp loại chính thức.",
-      "Sai: đo tốc độ thao tác thí nghiệm cần phương pháp quan sát kèm đồng hồ và bảng kiểm/thang đo.",
-      "Sai: chấm tự động câu hỏi trắc nghiệm là chức năng của hệ thống kiểm tra trực tuyến, không phải bảng KWLH."
-   ],
+      "Sai: bảng KWLH phục vụ Đánh giá vì học tập và Đánh giá là học tập, không dùng để quy đổi thành điểm định kì.",
+      "Sai: đo tốc độ thao tác thí nghiệm cần phương pháp quan sát kết hợp bảng kiểm hoặc thang đo, không phải bảng KWLH.",
+      "Đúng: chỉ rõ sự đứt gãy ở khâu tự kiểm chứng điều đã học (L) và mở rộng cách tìm hiểu (H), đồng thời nêu đúng cách điều chỉnh.",
+      "Sai: hai cột đầu chủ yếu phản ánh kiến thức nền và nhu cầu cá nhân nên không phù hợp để chấm chéo lấy điểm khách quan."
+    ],
     "misconceptionTags": [
-      null,
       "scope-confusion",
       "concept-confusion",
-      "concept-confusion"
-   ]
+      null,
+      "contextual-misapplication"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-018",
@@ -543,30 +546,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Trong giờ thực hành đo pH 6 dung dịch bằng giấy chỉ thị màu ở môn Khoa học tự nhiên 8, giáo viên cần kiểm tra nhanh xem mỗi nhóm học sinh có thực hiện đủ 5 bước thao tác an toàn và đúng thứ tự hay không.",
-    "question": "Công cụ nào là lựa chọn phù hợp và khả thi nhất cho mục đích đánh giá trực tiếp trên lớp trong tình huống này?",
-    "options": [
-      "Hồ sơ thành tích tập hợp toàn bộ bài kiểm tra học kì của học sinh",
-      "Bảng kiểm liệt kê tường minh 5 bước thao tác theo cột Đạt/Chưa đạt",
-      "Bài kiểm tra tự luận mở yêu cầu viết đoạn văn cảm nhận về vai trò của độ pH",
-      "Thẻ kiểm tra kiến thức nền phát ở đầu buổi học trước khi vào phòng thí nghiệm"
-   ],
-    "answer": 1,
-    "explanation": "Để kiểm tra nhanh sự hiện diện và tuân thủ đúng trình tự 5 bước thao tác thực hành an toàn ngay trong tiết thí nghiệm, Bảng kiểm với các chỉ báo quan sát được theo dạng Đạt/Chưa đạt là công cụ gọn nhẹ, chính xác và khả thi nhất (B). Phương án A là công cụ tổng hợp cuối giai đoạn; phương án C đo diễn đạt lí thuyết chứ không đo thao tác; phương án D chỉ kiểm tra kiến thức đầu vào.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
+    "context": "Trong giờ thực hành đo độ pH của 6 dung dịch bằng giấy chỉ thị màu ở môn Khoa học tự nhiên 8, giáo viên cần kiểm tra nhanh tại chỗ xem từng nhóm học sinh có thực hiện đủ 5 bước thao tác an toàn và đúng trình tự quy định hay không.",
     "cognitiveLevel": "van-dung",
+    "question": "Công cụ nào bảo đảm đồng thời tính giá trị đo lường và tính khả thi cao nhất để giáo viên sử dụng trực tiếp trong tiết thực hành này?",
+    "options": [
+      "Hồ sơ thành tích tổng hợp các bài báo cáo thí nghiệm tiêu biểu của nhóm vào cuối học kì",
+      "Bài kiểm tra tự luận mở yêu cầu học sinh viết đoạn giải thích ý nghĩa khoa học của thang pH",
+      "Phiếu đánh giá theo tiêu chí (Rubric) phân tích 5 mức độ cho từng thao tác cầm ống nghiệm",
+      "Bảng kiểm liệt kê tường minh 5 bước thao tác an toàn theo hai mức xác nhận Đạt và Chưa đạt"
+    ],
+    "answer": 3,
+    "explanation": "Mục tiêu của giáo viên là xác nhận nhanh tại chỗ việc tuân thủ đủ và đúng trình tự 5 bước thao tác an toàn, tức là kiểm tra sự hiện diện của quy trình chuẩn chứ không phân bậc chất lượng sản phẩm mở. Vì vậy, Bảng kiểm với 5 chỉ báo tường minh theo cột Đạt/Chưa đạt vừa đo đúng kĩ năng thực hành (tính giá trị) vừa gọn nhẹ để quan sát nhiều nhóm trong 1 tiết (tính khả thi) (phương án D). Phương án A sai thời điểm; phương án B đo kiến thức lí thuyết thay vì thao tác; phương án C dùng Rubric 5 mức quá cồng kềnh, kém khả thi cho thao tác nhị phân.",
     "optionRationales": [
-      "Sai: hồ sơ thành tích tổng hợp minh chứng cuối giai đoạn, không dùng để kiểm tra thao tác trực tiếp ngay trong giờ thí nghiệm.",
-      "Đúng: Bảng kiểm theo cột Đạt/Chưa đạt phù hợp nhất để xác nhận nhanh từng bước thao tác an toàn theo đúng trình tự.",
-      "Sai: bài viết cảm nhận đo khả năng diễn đạt ngôn ngữ chứ không xác nhận được kĩ năng thực hành an toàn.",
-      "Sai: thẻ kiểm tra kiến thức nền chỉ phục vụ đánh giá chẩn đoán trước thực hành, không quan sát được 5 bước thao tác."
-   ],
+      "Sai: hồ sơ thành tích dùng để tổng hợp sản phẩm cuối giai đoạn, không đáp ứng nhu cầu kiểm tra trực tiếp trong giờ thí nghiệm.",
+      "Sai: bài viết tự luận mở đo hiểu biết lí thuyết và diễn đạt, không xác nhận được thao tác an toàn thực tế.",
+      "Sai: thiết kế Rubric phân tích 5 mức cho từng thao tác quy chuẩn là quá cồng kềnh, làm giảm tính khả thi khi quan sát nhanh nhiều nhóm.",
+      "Đúng: Bảng kiểm 5 bước theo cột Đạt/Chưa đạt đo đúng quy trình thao tác an toàn và bảo đảm tốc độ quan sát khả thi trên lớp."
+    ],
     "misconceptionTags": [
       "timing-error",
-      null,
       "contextual-misapplication",
-      "timing-error"
-   ]
+      "contextual-misapplication",
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-019",
@@ -575,61 +578,61 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Giáo viên môn Công nghệ thiết kế một Phiếu đánh giá theo tiêu chí (Rubric) sản phẩm mô hình nhà chống lũ nhưng ở phần mô tả các mức độ chỉ ghi ngắn gọn: \"Mức 3: Rất tốt; Mức 2: Khá tốt; Mức 1: Chưa tốt\" mà không nêu biểu hiện cụ thể của từng tiêu chí.",
-    "question": "Nhược điểm lớn nhất của Rubric trên khiến công cụ mất giá trị hướng dẫn và tính khách quan là gì?",
+    "context": "Một giáo viên môn Công nghệ thiết kế Phiếu đánh giá theo tiêu chí (Rubric) chấm mô hình nhà chống lũ gồm 3 mức nhưng chỉ ghi nhãn \"Mức 3: Rất tốt; Mức 2: Khá tốt; Mức 1: Chưa tốt\", đồng thời gán 50% tổng điểm cho tiêu chí \"trang trí đẹp mắt\" và chỉ 20% cho tiêu chí \"nguyên lí chịu lực và chống ngập\".",
+    "cognitiveLevel": "van-dung-cao",
+    "question": "Phân tích nào chỉ ra đúng đồng thời hai sai sót ẩn của Rubric trên và đề xuất hướng tái thiết kế tối ưu nhất?",
     "options": [
-      "Số mức đánh giá chỉ có 3 bậc là quá ít so với quy chuẩn thiết kế của một Rubric chấm sản phẩm",
-      "Không sử dụng thang điểm 10 trực tiếp nên khó quy đổi sang điểm kiểm tra định kì cuối môn học",
-      "Mô tả mức độ mơ hồ, thiếu chỉ báo hành vi hay sản phẩm quan sát được để phân biệt bậc",
-      "Không thiết kế thêm cột đánh giá của phụ huynh bên cạnh cột nhận xét đánh giá của giáo viên"
-   ],
-    "answer": 2,
-    "explanation": "Yêu cầu cốt lõi ở bước 3 thiết kế Rubric là mô tả cụ thể, đơn nghĩa, quan sát được biểu hiện của từng tiêu chí ở mỗi mức độ; các nhãn chung chung như \"Rất tốt / Khá tốt / Chưa tốt\" gây chấm cảm tính và khiến học sinh không biết cách cải thiện (C). Phương án A sai vì Rubric 3–5 mức đều hợp lệ; phương án B sai vì Rubric vẫn quy đổi điểm được; phương án D không phải lỗi kĩ thuật cấu trúc Rubric.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "van-dung",
+      "Rubric thiếu bậc phân hóa vì chỉ có 3 mức và chưa có cột phụ huynh chấm; cần tăng lên 6 mức và thêm nhận xét gia đình",
+      "Mô tả cảm tính làm giảm độ tin cậy và trọng số lệch làm giảm tính giá trị; cần cụ thể hóa chỉ báo, nâng tỉ trọng nguyên lí",
+      "Rubric không dùng thang điểm 10 trực tiếp nên khó vào sổ điểm; cần bỏ mô tả mức độ và chuyển sang chấm trừ lỗi theo cảm nhận",
+      "Trọng số trang trí giúp tăng động lực sáng tạo nên hợp lí; chỉ cần giữ nguyên tỉ trọng và thay nhãn mức bằng các con số 1–3"
+    ],
+    "answer": 1,
+    "explanation": "Rubric trong tình huống mắc hai lỗi tâm trắc học nghiêm trọng: (1) dùng nhãn định tính chung chung (\"Rất tốt / Khá tốt / Chưa tốt\") thay vì chỉ báo sản phẩm quan sát được khiến việc chấm cảm tính, suy giảm độ tin cậy và học sinh không biết cách cải thiện; (2) gán 50% điểm cho trang trí và chỉ 20% cho nguyên lí chịu lực, chống ngập làm lệch trọng tâm yêu cầu cần đạt, suy giảm tính giá trị cấu trúc. Hướng tối ưu là viết mô tả mức độ đơn nghĩa gắn biểu hiện cụ thể và nâng trọng số tiêu chí năng lực công nghệ cốt lõi (phương án B). Phương án A sai vì Rubric 3–5 mức đều hợp lệ; phương án C phá bỏ bản chất Rubric; phương án D giữ nguyên trọng số lệch và càng làm mất chỉ báo.",
     "optionRationales": [
-      "Sai: Phiếu đánh giá theo tiêu chí (Rubric) có 3 đến 5 mức đều hợp lệ, 3 mức không phải lỗi kĩ thuật.",
-      "Sai: Rubric vẫn có thể quy đổi sang thang điểm 10 theo tỉ lệ phần trăm điểm đạt được.",
-      "Đúng: dùng nhãn cảm tính mà thiếu mô tả chỉ báo quan sát được khiến việc chấm thiếu khách quan và học sinh không biết cách cải thiện.",
-      "Sai: không bắt buộc mọi Rubric sản phẩm trên lớp phải có thêm cột đánh giá của phụ huynh."
-   ],
+      "Sai: Rubric 3 đến 5 mức đều đạt chuẩn kĩ thuật và không bắt buộc có cột phụ huynh chấm.",
+      "Đúng: chẩn đoán trúng tác động kép đến độ tin cậy (do mô tả cảm tính) và tính giá trị (do trọng số lệch), đồng thời đề xuất đúng hướng tái thiết kế.",
+      "Sai: Rubric vẫn quy đổi điểm 10 dễ dàng, còn bỏ mô tả để chấm cảm nhận sẽ triệt tiêu tính khách quan.",
+      "Sai: để tiêu chí thẩm mĩ chiếm 50% làm lệch trọng tâm năng lực kĩ thuật, còn thay nhãn bằng số 1–3 không giải quyết lỗi thiếu chỉ báo."
+    ],
     "misconceptionTags": [
       "threshold-error",
-      "concept-confusion",
       null,
-      "scope-confusion"
-   ]
+      "reversal",
+      "contextual-misapplication"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-020",
     "type": "mcq",
     "topic": "chuong3",
     "sub": "lap-ke-hoach",
-    "difficulty": 1,
+    "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Theo quy trình bốn bước lập kế hoạch đánh giá cho một chủ đề dạy học, bước đầu tiên giáo viên cần thực hiện là gì?",
+    "cognitiveLevel": "thong-hieu",
+    "question": "Trong quy trình bốn bước lập kế hoạch đánh giá cho một chủ đề dạy học, vì sao giáo viên phải liệt kê và phân loại yêu cầu cần đạt thành các đơn vị đo lường được ngay ở Bước 1?",
     "options": [
-      "Bố trí thời điểm kiểm tra thường xuyên và định kì trên phân phối chương trình dạy học",
-      "Tổng hợp bảng kế hoạch đánh giá và rà soát tính khả thi tương ứng với sĩ số lớp học",
-      "Thiết kế ngay đề kiểm tra viết và bảng kiểm chi tiết cho toàn bộ các tiết trong chủ đề",
-      "Liệt kê và phân loại yêu cầu cần đạt của chủ đề thành đơn vị đo lường được"
-   ],
-    "answer": 3,
-    "explanation": "Quy trình 4 bước lập kế hoạch đánh giá một chủ đề gồm: (1) Liệt kê và phân loại YCCĐ thành đơn vị quan sát, đo lường được; (2) Dự kiến phương pháp và công cụ; (3) Bố trí thời điểm và hình thức; (4) Tổng hợp bảng kế hoạch và rà soát (D). Phương án A thuộc Bước 3; phương án B thuộc Bước 4; phương án C nhảy cóc sang khâu biên soạn công cụ trước khi xác định mục tiêu.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "nhan-biet",
+      "Để tạo danh mục mục tiêu đầy đủ, tránh bỏ sót năng lực và làm căn cứ chọn phương pháp, công cụ phù hợp",
+      "Để xác định ngay số cột điểm kiểm tra định kì và ấn định sẵn lịch thi cuối kì cho toàn bộ khối lớp",
+      "Để rút ngắn khâu rà soát tính khả thi ở Bước 4 bằng cách gộp toàn bộ hoạt động kiểm tra vào cuối chủ đề",
+      "Để biên soạn ngay bộ câu hỏi trắc nghiệm và hướng dẫn chấm trước khi cân nhắc đặc thù của từng hoạt động"
+    ],
+    "answer": 0,
+    "explanation": "Bước 1 (liệt kê và phân loại yêu cầu cần đạt theo thành phần năng lực, phẩm chất thành đơn vị quan sát, đo lường được) tạo nên bản đồ mục tiêu đầy đủ cho toàn chủ đề, bảo đảm tính bao phủ và là cơ sở khoa học để sang Bước 2 chọn phương pháp, công cụ tương thích bản chất minh chứng (phương án A). Phương án B thuộc phạm vi quản lí kế hoạch năm học/Bước 3; phương án C làm đứt gãy đánh giá thường xuyên; phương án D là quy trình nhảy cóc dễ gây lệch công cụ.",
     "optionRationales": [
-      "Sai: bố trí thời điểm kiểm tra thuộc Bước 3 của quy trình lập kế hoạch đánh giá chủ đề.",
-      "Sai: tổng hợp bảng kế hoạch và rà soát tính khả thi là nhiệm vụ ở Bước 4 (bước cuối).",
-      "Sai: thiết kế ngay đề kiểm tra và bảng kiểm là nhảy cóc trước khi xác định rõ yêu cầu cần đạt.",
-      "Đúng: Bước 1 luôn bắt đầu bằng việc liệt kê và phân loại yêu cầu cần đạt thành các đơn vị đo lường được."
-   ],
+      "Đúng: giải thích trúng vai trò nền tảng của Bước 1 là lập danh mục mục tiêu đầy đủ, tránh sót năng lực và dẫn đường cho Bước 2.",
+      "Sai: bố trí thời điểm kiểm tra thuộc Bước 3, còn số cột điểm định kì tuân theo quy định khung của Thông tư hiện hành.",
+      "Sai: dồn mọi kiểm tra vào cuối chủ đề làm mất sự gắn kết với tiến trình dạy học và không thay thế được Bước 4.",
+      "Sai: biên soạn ngay câu hỏi trắc nghiệm trước khi phân tích đặc thù yêu cầu cần đạt dễ gây chọn sai phương pháp và công cụ."
+    ],
     "misconceptionTags": [
+      null,
       "sequence-error",
-      "sequence-error",
-      "sequence-error",
-      null
-   ]
+      "contextual-misapplication",
+      "sequence-error"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-021",
@@ -638,29 +641,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "lap-ke-hoach",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Khi đối chiếu bản chất yêu cầu cần đạt với phương pháp và công cụ ở Bước 2 lập kế hoạch đánh giá chủ đề, cặp ghép nối nào sau đây là phù hợp nhất?",
+    "context": "Ở Bước 2 lập kế hoạch đánh giá chủ đề \"Chất và sự biến đổi của chất\", tổ chuyên môn đối chiếu bốn yêu cầu cần đạt với các cặp phương pháp – công cụ dự kiến tương ứng.",
+    "cognitiveLevel": "van-dung",
+    "question": "Phương án ghép nối nào sau đây thể hiện sự tương thích cao nhất giữa bản chất yêu cầu cần đạt với phương pháp và công cụ đánh giá?",
     "options": [
-      "Sản phẩm học tập (báo cáo, mô hình) -> Đánh giá qua sản phẩm bằng Rubric hoặc phiếu tiêu chí",
-      "Kĩ năng thực hành thao tác thí nghiệm -> Kiểm tra viết bằng câu hỏi trắc nghiệm nhiều lựa chọn",
-      "Quá trình hợp tác và thái độ tham gia nhóm -> Bài kiểm tra điền vào chỗ trống tổ chức vào cuối học kì",
-      "Ghi nhớ và thông hiểu khái niệm cơ bản -> Hồ sơ thành tích dự án học tập kéo dài suốt năm học"
-   ],
-    "answer": 0,
-    "explanation": "Ở Bước 2 lập kế hoạch đánh giá, phương pháp và công cụ phải tương thích bản chất minh chứng: sản phẩm học tập (báo cáo, mô hình, áp phích) đánh giá qua sản phẩm bằng Phiếu đánh giá theo tiêu chí (Rubric) hoặc phiếu tiêu chí (A). Phương án B sai vì thao tác thực hành cần quan sát kết hợp bảng kiểm; phương án C sai vì hợp tác nhóm cần quan sát kết hợp thang đo hoặc đánh giá đồng đẳng; phương án D sai vì khái niệm cơ bản phù hợp kiểm tra viết hoặc vấn đáp ngắn hơn là hồ sơ cả năm.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "thong-hieu",
+      "Thao tác pha chế dung dịch đúng quy trình -> Kiểm tra viết bằng câu hỏi trắc nghiệm nhiều lựa chọn",
+      "Phối hợp nhóm và chia sẻ nhiệm vụ thí nghiệm -> Bài kiểm tra điền vào chỗ trống ở tiết cuối chủ đề",
+      "Thiết kế áp phích tuyên truyền sử dụng hóa chất an toàn -> Đánh giá qua sản phẩm bằng phiếu Rubric",
+      "Nêu khái niệm và phân biệt biến đổi vật lí, hóa học -> Hồ sơ thành tích dự án kéo dài suốt năm học"
+    ],
+    "answer": 2,
+    "explanation": "Ở Bước 2 lập kế hoạch đánh giá, cặp phương pháp – công cụ phải khớp với bản chất minh chứng của yêu cầu cần đạt: yêu cầu thiết kế áp phích tuyên truyền tạo ra sản phẩm học tập mở, nên tương thích nhất với phương pháp đánh giá qua sản phẩm kết hợp Phiếu đánh giá theo tiêu chí (Rubric) (phương án C). Thao tác pha chế (A) cần quan sát kèm bảng kiểm; phối hợp nhóm (B) cần quan sát kèm thang đo hoặc đánh giá đồng đẳng; nêu và phân biệt khái niệm cơ bản (D) phù hợp kiểm tra viết hoặc vấn đáp ngắn hơn là hồ sơ dự án cả năm.",
     "optionRationales": [
-      "Đúng: sản phẩm học tập như báo cáo, mô hình phù hợp nhất với phương pháp đánh giá qua sản phẩm và công cụ Rubric.",
-      "Sai: kĩ năng thao tác thí nghiệm cần phương pháp quan sát trực tiếp kèm bảng kiểm, không đo đúng bằng trắc nghiệm viết.",
-      "Sai: quá trình hợp tác và thái độ nhóm cần quan sát hoặc đánh giá đồng đẳng trong tiến trình, không dùng bài điền vào chỗ trống cuối kì.",
-      "Sai: ghi nhớ và thông hiểu khái niệm cơ bản phù hợp câu hỏi kiểm tra viết hoặc vấn đáp ngắn, không cần hồ sơ thành tích cả năm."
-   ],
+      "Sai: kĩ năng thao tác pha chế thực hành phải đo bằng quan sát trực tiếp kèm bảng kiểm, không đo đúng bằng trắc nghiệm viết.",
+      "Sai: quá trình hợp tác và thái độ nhóm cần quan sát hoặc đánh giá đồng đẳng trong tiến trình, không thể đo bằng bài điền khuyết cuối chủ đề.",
+      "Đúng: áp phích tuyên truyền là sản phẩm học tập mở, phù hợp nhất với phương pháp đánh giá qua sản phẩm và công cụ Rubric.",
+      "Sai: mục tiêu nhận biết và thông hiểu khái niệm cơ bản phù hợp câu hỏi kiểm tra viết hoặc vấn đáp, dùng hồ sơ cả năm là không tương xứng."
+    ],
     "misconceptionTags": [
+      "contextual-misapplication",
+      "contextual-misapplication",
       null,
-      "contextual-misapplication",
-      "contextual-misapplication",
       "contextual-misapplication"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-022",
@@ -669,29 +673,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "lap-ke-hoach",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Ở Bước 4 lập kế hoạch đánh giá chủ đề, tiêu chí rà soát \"tính giá trị\" yêu cầu giáo viên kiểm tra điều gì?",
+    "context": "Khi rà soát bản kế hoạch đánh giá chủ đề Giáo dục công dân ở Bước 4, giáo viên nhận thấy yêu cầu cần đạt trọng tâm là \"vận dụng quy tắc ứng xử văn minh để giải quyết tình huống xung đột học đường\", nhưng công cụ dự kiến duy nhất lại là 10 câu trắc nghiệm tái hiện định nghĩa các phẩm chất đạo đức.",
+    "cognitiveLevel": "van-dung",
+    "question": "Việc điều chỉnh công cụ đánh giá trong tình huống trên nhằm khắc phục trực tiếp sự suy giảm của tiêu chí rà soát nào?",
     "options": [
-      "Mọi tiết học trong chủ đề đều cần bố trí tối thiểu một bài kiểm tra lấy điểm số chính thức",
-      "Phương pháp và công cụ dự kiến thực sự đo đúng năng lực, phẩm chất và YCCĐ cần đánh giá",
-      "Kế hoạch đánh giá bảo đảm tiết kiệm tối đa kinh phí in ấn đề kiểm tra của tổ chuyên môn",
-      "Tỉ lệ học sinh đạt mức hoàn thành tốt phải đạt ngưỡng cao nhất sau khi triển khai kế hoạch"
-   ],
+      "Tiêu chí tính khả thi vì 10 câu trắc nghiệm tái hiện làm tốn quá nhiều kinh phí in ấn đề thi",
+      "Tiêu chí tính giá trị vì công cụ dự kiến chưa đo đúng năng lực giải quyết tình huống cần đạt",
+      "Tiêu chí tính thường xuyên vì kế hoạch chưa bố trí bài kiểm tra lấy điểm ở từng tiết lên lớp",
+      "Tiêu chí tính công bằng vì câu hỏi tái hiện định nghĩa không cho phép học sinh tự chấm chéo"
+    ],
     "answer": 1,
-    "explanation": "Trong 5 tiêu chí rà soát kế hoạch đánh giá chủ đề ở Bước 4, tính giá trị yêu cầu kiểm tra xem phương pháp và công cụ dự kiến có thực sự đo đúng năng lực, phẩm chất và YCCĐ cần đánh giá hay không (B). Phương án A làm tăng áp lực kiểm tra, trái tính khả thi; phương án C thiên về chi phí vật chất chứ không phải tính giá trị đo lường; phương án D nhầm lẫn tính giá trị công cụ với chỉ tiêu kết quả thi.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "thong-hieu",
+    "explanation": "Trong năm tiêu chí rà soát kế hoạch đánh giá ở Bước 4, tính giá trị bảo đảm phương pháp và công cụ thực sự đo đúng năng lực, phẩm chất và yêu cầu cần đạt đặt ra. Dùng câu hỏi tái hiện định nghĩa để đánh giá yêu cầu giải quyết tình huống xung đột học đường tạo ra sự lệch chuẩn đo lường, làm suy giảm trực tiếp tính giá trị (phương án B). Phương án A nhầm sang điều kiện nguồn lực; phương án C hiểu sai về đánh giá thường xuyên; phương án D nhầm bản chất tính công bằng.",
     "optionRationales": [
-      "Sai: kiểm tra lấy điểm ở mọi tiết học gây quá tải và vi phạm tính khả thi, không phải tính giá trị.",
-      "Đúng: tính giá trị đòi hỏi phương pháp và công cụ thực sự đo đúng năng lực, phẩm chất và yêu cầu cần đạt đặt ra.",
-      "Sai: tiết kiệm kinh phí in ấn liên quan đến điều kiện nguồn lực (tính khả thi), không phải tính giá trị đo lường.",
-      "Sai: nhầm lẫn tính giá trị của kế hoạch đánh giá với chỉ tiêu tỉ lệ học sinh đạt điểm cao."
-   ],
+      "Sai: chi phí in ấn thuộc khía cạnh nguồn lực của tính khả thi, không phải vấn đề lệch mục tiêu đo trong tình huống.",
+      "Đúng: công cụ chỉ kiểm tra tái hiện định nghĩa nên không đo đúng năng lực vận dụng giải quyết tình huống, trực tiếp vi phạm tính giá trị.",
+      "Sai: đánh giá thường xuyên nhằm phản hồi hỗ trợ tiến bộ, không đòi hỏi lấy điểm ở mọi tiết học.",
+      "Sai: tính công bằng liên quan đến cơ hội thể hiện năng lực và chuẩn chấm không thiên vị, không phụ thuộc việc tự chấm chéo câu định nghĩa."
+    ],
     "misconceptionTags": [
       "concept-confusion",
       null,
       "concept-confusion",
       "concept-confusion"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-023",
@@ -700,30 +705,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "lap-ke-hoach",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Trong bản kế hoạch đánh giá một chủ đề kéo dài 4 tiết cho lớp sĩ số 48 học sinh, giáo viên dự kiến tổ chức đồng thời 1 bài kiểm tra viết 30 phút, 1 dự án quay video nhóm, 1 hồ sơ học tập cá nhân và phỏng vấn vấn đáp riêng từng học sinh trong 4 tiết đó.",
-    "question": "Khi rà soát theo năm tiêu chí ở Bước 4, bản kế hoạch đánh giá trên vi phạm rõ rệt nhất tiêu chí nào?",
+    "context": "Trong kế hoạch đánh giá chủ đề 4 tiết cho lớp 48 học sinh, giáo viên dự kiến tổ chức đồng thời: bài kiểm tra viết 30 phút, dự án quay video nhóm, hồ sơ học tập cá nhân và vấn đáp riêng từng học sinh. Nếu cắt bỏ hết chỉ giữ lại bài kiểm tra viết 30 phút thì lại không đo được kĩ năng hợp tác và thuyết trình trong yêu cầu cần đạt.",
+    "cognitiveLevel": "van-dung-cao",
+    "question": "Giải pháp tái cấu trúc kế hoạch đánh giá nào cân bằng tối ưu giữa tính khả thi, tính giá trị và tính công bằng trong bối cảnh trên?",
     "options": [
-      "Tiêu chí tính đa dạng về phương pháp, công cụ và chủ thể tham gia đánh giá",
-      "Tiêu chí tính bao phủ đầy đủ các yêu cầu cần đạt trọng tâm của cả chủ đề",
-      "Tiêu chí tính khả thi so với quỹ thời lượng 4 tiết và sĩ số 48 học sinh",
-      "Tiêu chí phân loại yêu cầu cần đạt theo thành phần năng lực ở bước đầu"
-   ],
-    "answer": 2,
-    "explanation": "Kế hoạch dồn quá nhiều hoạt động đánh giá nặng (kiểm tra viết, dự án video, hồ sơ cá nhân, vấn đáp riêng từng em) vào 4 tiết với lớp 48 học sinh là bất khả thi về thời lượng và nguồn lực, vi phạm rõ rệt tiêu chí tính khả thi (C). Phương án A sai vì kế hoạch đã thừa đa dạng; phương án B và D không phải điểm tắc nghẽn chính trong tình huống quá tải này.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "van-dung",
+      "Giữ nguyên cả bốn công cụ nhưng thu gọn thời lượng vấn đáp xuống 30 giây mỗi em và đẩy dự án quay video về nhà",
+      "Bỏ các hoạt động nhóm và vấn đáp, chỉ giữ bài kiểm tra viết 30 phút rồi dùng điểm bài viết suy ra mức hợp tác",
+      "Chỉ tổ chức vấn đáp cá nhân cho nhóm 10 học sinh xung phong, còn 38 học sinh khác lấy điểm theo bài kiểm tra viết",
+      "Tích hợp một nhiệm vụ nhóm chấm bằng Rubric kèm bảng kiểm tự đánh giá và chọn lọc câu hỏi viết ngắn cuối chủ đề"
+    ],
+    "answer": 3,
+    "explanation": "Kế hoạch ban đầu quá tải nặng nề (vi phạm tính khả thi với 4 tiết và 48 học sinh), nhưng nếu rút về duy nhất bài viết 30 phút lại đánh mất tính giá trị đối với kĩ năng hợp tác và thuyết trình. Giải pháp tối ưu là tinh gọn và tích hợp: tổ chức một nhiệm vụ nhóm đánh giá bằng Phiếu đánh giá theo tiêu chí (Rubric) kết hợp bảng kiểm tự đánh giá/đồng đẳng (đo hợp tác, trình bày khả thi cho lớp đông) cùng bộ câu hỏi viết ngắn chọn lọc cuối chủ đề (phương án D). Phương án A vẫn quá tải và vấn đáp 30 giây thiếu độ tin cậy; phương án B suy diễn sai từ điểm viết sang kĩ năng hợp tác (mất tính giá trị); phương án C áp dụng chuẩn và hình thức khác nhau cho các nhóm học sinh (vi phạm tính công bằng).",
     "optionRationales": [
-      "Sai: kế hoạch đã dùng nhiều phương pháp và công cụ nên không thiếu tính đa dạng.",
-      "Sai: tình huống không cho thấy kế hoạch bỏ sót yêu cầu cần đạt của chủ đề.",
-      "Đúng: dồn bốn hoạt động đánh giá nặng vào 4 tiết với lớp 48 học sinh vượt quá quỹ thời lượng và sức thực hiện, vi phạm tính khả thi.",
-      "Sai: tình huống phản ánh bất cập ở khâu cân đối thời lượng triển khai, không phải lỗi phân loại yêu cầu cần đạt ở Bước 1."
-   ],
+      "Sai: vấn đáp 30 giây mỗi em quá hời hợt nên giảm độ tin cậy, còn dồn thêm dự án quay video về nhà vẫn gây quá tải cho lớp 48 học sinh.",
+      "Sai: dùng điểm kiểm tra viết để suy ra năng lực hợp tác và thuyết trình là sai bản chất đo lường, vi phạm nghiêm trọng tính giá trị.",
+      "Sai: đánh giá 10 học sinh bằng vấn đáp và 38 học sinh bằng bài viết tạo bất bình đẳng về nhiệm vụ và chuẩn chấm, vi phạm tính công bằng.",
+      "Đúng: tích hợp nhiệm vụ nhóm chấm bằng Rubric kèm bảng kiểm và câu hỏi viết ngắn giúp vừa khả thi cho lớp đông, vừa giữ trọn tính giá trị và công bằng."
+    ],
     "misconceptionTags": [
       "contextual-misapplication",
+      "concept-confusion",
       "contextual-misapplication",
-      null,
-      "sequence-error"
-   ]
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-024",
@@ -732,30 +737,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "lap-ke-hoach",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Bản kế hoạch đánh giá chủ đề \"Da và điều hòa thân nhiệt ở người\" gồm 4 yêu cầu cần đạt (trong đó có yêu cầu thực hành sơ cứu bỏng nhẹ), nhưng bảng kế hoạch của giáo viên chỉ bố trí đánh giá cho 3 yêu cầu lí thuyết vào cuối chủ đề bằng trắc nghiệm và bỏ trống hoàn toàn phần thực hành.",
-    "question": "Khi rà soát kế hoạch đánh giá trên, hai tiêu chí nào bị vi phạm đồng thời và cần điều chỉnh ngay?",
-    "options": [
-      "Vi phạm tiêu chí tính bao phủ YCCĐ và tiêu chí tính khả thi về trang thiết bị dạy học",
-      "Vi phạm tiêu chí tính khả thi về thời lượng và tiêu chí bảo mật kết quả học tập lớp học",
-      "Vi phạm tiêu chí phân hóa xếp hạng học sinh và tiêu chí chuẩn hóa đề kiểm tra diện rộng",
-      "Vi phạm tính bao phủ yêu cầu cần đạt và sự gắn kết với tiến trình dạy học"
-   ],
-    "answer": 3,
-    "explanation": "Bỏ trống yêu cầu cần đạt trọng tâm về thực hành sơ cứu khiến kế hoạch vi phạm tính bao phủ; đồng thời dồn toàn bộ đánh giá vào cuối chủ đề bằng một bài trắc nghiệm làm mất sự gắn kết với tiến trình dạy học (D). Phương án A sai vì tình huống không nêu thiếu thiết bị; phương án B sai vì bảo mật không thuộc 5 tiêu chí rà soát; phương án C nhầm sang tiêu chuẩn kì thi chuẩn hóa.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
+    "context": "Kế hoạch đánh giá chủ đề \"Da và điều hòa thân nhiệt ở người\" có 4 yêu cầu cần đạt (gồm 3 yêu cầu lí thuyết và 1 yêu cầu thực hành sơ cứu bỏng nhẹ), nhưng giáo viên chỉ bố trí một bài trắc nghiệm vào cuối chủ đề để kiểm tra 3 yêu cầu lí thuyết và bỏ trống phần thực hành.",
     "cognitiveLevel": "van-dung",
+    "question": "Khi rà soát theo năm tiêu chí ở Bước 4, bản kế hoạch trên vi phạm đồng thời hai tiêu chí cốt lõi nào?",
+    "options": [
+      "Vi phạm tính bao phủ yêu cầu cần đạt và tính khả thi về điều kiện trang thiết bị thực hành",
+      "Vi phạm tính khả thi về quỹ thời lượng dạy học và yêu cầu bảo mật kết quả chấm bài trên lớp",
+      "Vi phạm tính bao phủ yêu cầu cần đạt và sự gắn kết đánh giá với tiến trình dạy học chủ đề",
+      "Vi phạm tính chuẩn hóa kì thi diện rộng và sự đồng bộ giữa ma trận với bảng điểm học bạ"
+    ],
+    "answer": 2,
+    "explanation": "Đối chiếu năm tiêu chí rà soát Bước 4 (tính bao phủ, tính giá trị, tính đa dạng, tính khả thi và sự gắn kết với tiến trình dạy học): việc bỏ trống yêu cầu thực hành sơ cứu bỏng nhẹ vi phạm trực tiếp tính bao phủ yêu cầu cần đạt; còn việc dồn toàn bộ hoạt động kiểm tra vào một bài trắc nghiệm duy nhất cuối chủ đề làm đứt gãy sự gắn kết giữa đánh giá với tiến trình dạy học (phương án C). Phương án A đúng một nửa nhưng tình huống không nêu thiếu thiết bị; phương án B và D đưa các yếu tố ngoài năm tiêu chí rà soát.",
     "optionRationales": [
-      "Sai: nhận diện đúng lỗi thiếu bao phủ nhưng tình huống không nêu thiếu trang thiết bị thực hành.",
-      "Sai: tình huống không quá tải thời lượng và bảo mật không nằm trong 5 tiêu chí rà soát Bước 4.",
-      "Sai: nhầm lẫn sang yêu cầu của kì thi chuẩn hóa diện rộng thay vì tiêu chí rà soát kế hoạch chủ đề.",
-      "Đúng: bỏ trống yêu cầu thực hành sơ cứu vi phạm tính bao phủ, còn dồn hết vào bài trắc nghiệm cuối chủ đề làm đứt gãy sự gắn kết tiến trình."
-   ],
+      "Sai: nhận diện đúng lỗi thiếu tính bao phủ nhưng tình huống không có dữ kiện nào về việc thiếu trang thiết bị thực hành.",
+      "Sai: kế hoạch không bị quá tải thời lượng và yêu cầu bảo mật không thuộc năm tiêu chí rà soát ở Bước 4.",
+      "Đúng: bỏ sót yêu cầu thực hành sơ cứu vi phạm tính bao phủ, còn dồn hết vào bài trắc nghiệm cuối chủ đề phá vỡ sự gắn kết tiến trình dạy học.",
+      "Sai: nhầm lẫn sang chuẩn kĩ thuật của kì thi trên diện rộng thay vì năm tiêu chí rà soát kế hoạch đánh giá chủ đề."
+    ],
     "misconceptionTags": [
       "partial-truth",
       "concept-confusion",
-      "scope-confusion",
-      null
-   ]
+      null,
+      "scope-confusion"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-025",
@@ -764,29 +769,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 1,
     "tag": "cong-cu",
+    "cognitiveLevel": "nhan-biet",
     "question": "Trong phân loại câu hỏi tự luận mở theo giáo trình Đánh giá trong giáo dục, bốn kiểu câu hỏi mở cơ bản bao gồm những kiểu nào?",
     "options": [
-      "Lấy thông tin, hỏi ý kiến, giả định và hành động",
-      "Tái hiện, thông hiểu, vận dụng và sáng tạo",
-      "Chẩn đoán, quá trình, tổng kết và định hướng",
-      "Khẳng định, phủ định, hoàn thiện và lựa chọn"
-   ],
+      "Câu hỏi lấy thông tin, hỏi ý kiến, giả định và hành động",
+      "Câu hỏi tái hiện, thông hiểu, vận dụng và tư duy sáng tạo",
+      "Câu hỏi chẩn đoán, quá trình, tổng kết và định hướng học",
+      "Câu hỏi khẳng định, phủ định, hoàn thiện và chọn ý đúng"
+    ],
     "answer": 0,
-    "explanation": "Giáo trình phân loại câu hỏi tự luận mở thành bốn kiểu: lấy thông tin, hỏi ý kiến, giả định và hành động. Phương án B là các mức độ nhận thức; phương án C là phân loại theo mục đích đánh giá; phương án D là các kiểu cấu trúc câu hỏi trắc nghiệm nhiều lựa chọn.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "nhan-biet",
+    "explanation": "Theo giáo trình Đánh giá trong giáo dục, câu hỏi tự luận mở được phân chia thành bốn kiểu cơ bản: câu hỏi lấy thông tin, câu hỏi hỏi ý kiến, câu hỏi giả định và câu hỏi hành động (phương án A). Phương án B nhầm sang các mức độ tư duy nhận thức; phương án C nhầm sang phân loại đánh giá theo mục đích và thời điểm; phương án D nhầm sang các dạng cấu trúc câu dẫn của câu hỏi nhiều lựa chọn.",
     "optionRationales": [
-      "Đúng: nêu chính xác bốn kiểu câu hỏi tự luận mở cơ bản là lấy thông tin, hỏi ý kiến, giả định và hành động.",
-      "Sai: nhầm lẫn với các mức độ tư duy nhận thức (tái hiện, thông hiểu, vận dụng, sáng tạo).",
-      "Sai: nhầm lẫn với phân loại hoạt động đánh giá theo mục đích và thời điểm.",
-      "Sai: nhầm lẫn với các kiểu cấu trúc câu hỏi trắc nghiệm nhiều lựa chọn."
-   ],
+      "Đúng: liệt kê đầy đủ và chính xác bốn kiểu câu hỏi tự luận mở cơ bản là lấy thông tin, hỏi ý kiến, giả định và hành động.",
+      "Sai: nhầm lẫn với hệ thống phân loại các mức độ tư duy nhận thức.",
+      "Sai: nhầm lẫn với phân loại hoạt động đánh giá theo mục đích và thời điểm thực hiện.",
+      "Sai: nhầm lẫn với các dạng cấu trúc phần câu dẫn của câu hỏi trắc nghiệm nhiều lựa chọn."
+    ],
     "misconceptionTags": [
       null,
       "classification-error",
       "classification-error",
       "classification-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-026",
@@ -795,29 +800,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 1,
     "tag": "cong-cu",
-    "question": "Trong cấu trúc hai phần của câu hỏi trắc nghiệm nhiều lựa chọn, các phương án nhiễu có vai trò chính là",
-    "options": [
-      "làm tăng độ dài văn bản đề kiểm tra để phân hóa tốc độ đọc hiểu của học sinh",
-      "cung cấp các đáp án đúng phụ để học sinh có thể lựa chọn nhiều hơn một phương án",
-      "bổ sung thêm dữ liệu nền nhằm giải thích chi tiết hơn yêu cầu đặt ra ở phần câu dẫn",
-      "đưa ra những lựa chọn có vẻ hợp lí với vấn đề nêu ra nhưng thực chất chưa chính xác"
-   ],
-    "answer": 3,
-    "explanation": "Trong câu hỏi trắc nghiệm nhiều lựa chọn, phương án nhiễu là những lựa chọn có vẻ hợp lí với vấn đề nêu trong phần câu dẫn nhưng không chính xác, thường phản ánh sai lầm điển hình của học sinh (D). Phương án A sai vì phương án nhiễu không nhằm kéo dài văn bản; phương án B sai vì câu hỏi nhiều lựa chọn chuẩn có một đáp án đúng nhất; phương án C nhầm lẫn chức năng của phương án nhiễu với phần câu dẫn.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "nhan-biet",
+    "question": "Trong cấu trúc hai phần của câu hỏi trắc nghiệm nhiều lựa chọn, các phương án nhiễu giữ vai trò cốt lõi nào sau đây?",
+    "options": [
+      "Mở rộng ngữ liệu đọc hiểu nhằm kéo dài thời gian xử lí và phân hóa tốc độ làm bài của học sinh",
+      "Bổ sung các phương án đúng thứ cấp để người học linh hoạt chọn nhiều hơn một kết quả phù hợp",
+      "Cung cấp thêm dữ kiện nền nhằm làm rõ yêu cầu trọng tâm và bối cảnh nêu ở phần câu dẫn",
+      "Đưa ra các lựa chọn có vẻ hợp lí với vấn đề đặt ra nhưng thực chất chưa chính xác về học thuật"
+    ],
+    "answer": 3,
+    "explanation": "Trong câu hỏi trắc nghiệm nhiều lựa chọn, phương án nhiễu là những lựa chọn có vẻ hợp lí với vấn đề ở phần câu dẫn nhưng thực chất chưa chính xác, thường phản ánh các sai lầm hoặc ngộ nhận điển hình của người học nhằm phân hóa mức độ nắm vững kiến thức (D). Phương án A nhầm mục đích đo năng lực với tốc độ đọc; phương án B nhầm với dạng câu chọn nhiều đáp án; phương án C nhầm chức năng của phương án nhiễu với vai trò cung cấp bối cảnh của phần câu dẫn.",
     "optionRationales": [
-      "Sai: phương án nhiễu dùng để phân hóa mức hiểu bài, không nhằm kéo dài đề kiểm tra tốc độ đọc.",
-      "Sai: câu hỏi trắc nghiệm nhiều lựa chọn chuẩn chỉ có một đáp án đúng nhất, phương án nhiễu không phải đáp án đúng phụ.",
-      "Sai: cung cấp dữ liệu nền và làm rõ yêu cầu là chức năng của phần câu dẫn, không phải phương án nhiễu.",
-      "Đúng: phương án nhiễu đưa ra lựa chọn có vẻ hợp lí (phản ánh ngộ nhận phổ biến) nhưng không chính xác."
-   ],
+      "Sai: phương án nhiễu phục vụ phân hóa mức độ hiểu bài chứ không nhằm kéo dài văn bản hay đo tốc độ đọc.",
+      "Sai: câu hỏi trắc nghiệm nhiều lựa chọn chuẩn chỉ có một đáp án đúng hoặc đúng nhất, không có đáp án đúng phụ.",
+      "Sai: cung cấp dữ kiện nền và định hướng vấn đề là chức năng của phần câu dẫn, không phải phương án nhiễu.",
+      "Đúng: phương án nhiễu tạo ra các lựa chọn có vẻ hợp lí dựa trên ngộ nhận phổ biến nhưng không chính xác."
+    ],
     "misconceptionTags": [
       "concept-confusion",
-      "concept-confusion",
+      "classification-error",
       "concept-confusion",
       null
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-027",
@@ -826,29 +831,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 1,
     "tag": "cong-cu",
-    "question": "Dạng nào sau đây **KHÔNG** thuộc các biến thể của câu hỏi trắc nghiệm khách quan dạng Đúng/Sai?",
-    "options": [
-      "Câu hỏi Có/Không sử dụng cách diễn đạt khẳng định hoặc phủ định",
-      "Câu hỏi Đúng/Sai kèm giải thích lí do chọn phương án của học sinh",
-      "Câu hỏi nối cặp nội dung tương ứng giữa hai cột thông tin cho sẵn",
-      "Câu hỏi Đúng/Sai yêu cầu chỉnh sửa lại nhận định sai cho chính xác"
-   ],
-    "answer": 2,
-    "explanation": "Bốn biến thể của câu hỏi Đúng/Sai gồm: Đúng/Sai cơ bản, Có/Không, Đúng/Sai kèm giải thích và Đúng/Sai yêu cầu chỉnh sửa. Phương án C mô tả dạng câu hỏi ghép đôi, không thuộc nhóm biến thể của câu hỏi Đúng/Sai.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "nhan-biet",
+    "question": "Dạng câu hỏi nào sau đây **không** thuộc nhóm các biến thể của câu hỏi trắc nghiệm khách quan dạng Đúng/Sai?",
+    "options": [
+      "Câu hỏi Có/Không sử dụng mệnh đề khẳng định hoặc phủ định ngắn gọn về đối tượng cần xét",
+      "Câu hỏi Đúng/Sai có yêu cầu học sinh nêu ngắn gọn lí do biện minh cho lựa chọn đã đánh dấu",
+      "Câu hỏi nối cặp nội dung tương ứng giữa cột thông tin dẫn và cột thông tin trả lời cho sẵn",
+      "Câu hỏi Đúng/Sai có yêu cầu chỉnh sửa phần sai trong mệnh đề để trở thành nhận định đúng"
+    ],
+    "answer": 2,
+    "explanation": "Các biến thể của câu hỏi Đúng/Sai gồm: Đúng/Sai cơ bản, Có/Không, Đúng/Sai kèm giải thích lí do và Đúng/Sai yêu cầu chỉnh sửa mệnh đề sai cho đúng. Phương án C mô tả đặc trưng của câu hỏi ghép đôi giữa hai cột thông tin nên không thuộc nhóm biến thể Đúng/Sai. Các phương án A, B và D đều là những biến thể hợp lệ giúp nâng cao độ tin cậy và giảm xác suất đoán mò của dạng Đúng/Sai.",
     "optionRationales": [
-      "Sai: câu hỏi Có/Không là một biến thể trực tiếp của câu hỏi Đúng/Sai.",
-      "Sai: câu hỏi Đúng/Sai kèm giải thích là biến thể nâng cao giúp giảm đoán mò.",
-      "Đúng: nối cặp nội dung giữa hai cột thuộc dạng câu hỏi ghép đôi, không phải biến thể Đúng/Sai.",
-      "Sai: câu hỏi Đúng/Sai yêu cầu sửa lại nhận định sai là một biến thể chuẩn của dạng Đúng/Sai."
-   ],
+      "Sai: câu hỏi Có/Không là biến thể trực tiếp của dạng Đúng/Sai dùng cho mệnh đề xác nhận.",
+      "Sai: câu hỏi Đúng/Sai kèm giải thích lí do là biến thể giúp kiểm tra thực chất sự thông hiểu và giảm đoán mò.",
+      "Đúng: nối cặp giữa cột dẫn và cột trả lời là dạng câu hỏi ghép đôi, không thuộc nhóm biến thể Đúng/Sai.",
+      "Sai: câu hỏi Đúng/Sai yêu cầu chỉnh sửa phần sai thành nhận định đúng là một biến thể chuẩn trong giáo trình."
+    ],
     "misconceptionTags": [
       "classification-error",
       "classification-error",
       null,
       "classification-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-028",
@@ -857,29 +862,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Điểm phân biệt chủ yếu giữa câu hỏi tự luận mở kiểu giả định và câu hỏi tự luận mở kiểu hành động là gì?",
-    "options": [
-      "Câu giả định chỉ có một đáp án cố định, còn câu hành động cho phép nhiều đáp án khác nhau",
-      "Câu giả định suy luận hệ quả vượt hiện tại, còn câu hành động đề xuất giải pháp thực tiễn",
-      "Câu giả định dùng để kiểm tra mức nhận biết kiến thức, còn câu hành động kiểm tra mức thông hiểu",
-      "Câu giả định yêu cầu nêu quan điểm đồng tình hay phản đối, còn câu hành động tóm tắt sự kiện"
-   ],
-    "answer": 1,
-    "explanation": "Câu hỏi mở giả định giúp học sinh suy nghĩ vượt khỏi khuôn khổ hiện tại (Điều gì sẽ xảy ra nếu...), còn câu hỏi mở hành động yêu cầu đưa ra giải pháp, ý tưởng thực tiễn. Phương án A đánh tráo sang tự luận đóng; C sai về mức độ nhận thức; D đánh tráo sang câu hỏi mở hỏi ý kiến và lấy thông tin.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "Tiêu chí bản chất giúp phân biệt câu hỏi tự luận mở kiểu giả định với câu hỏi tự luận mở kiểu hành động là gì?",
+    "options": [
+      "Câu giả định giới hạn chặt phạm vi một đáp án chuẩn, còn câu hành động cho phép nhiều cách trả lời mở",
+      "Câu giả định yêu cầu suy luận hệ quả vượt hiện tại, còn câu hành động đòi hỏi đề xuất giải pháp thực tiễn",
+      "Câu giả định tập trung kiểm tra mức độ thông hiểu khái niệm, còn câu hành động đánh giá mức nhận biết",
+      "Câu giả định hướng tới bày tỏ thái độ đồng tình hay phản đối, còn câu hành động dùng để tóm tắt dữ kiện"
+    ],
+    "answer": 1,
+    "explanation": "Cả hai đều là câu hỏi tự luận mở kích hoạt tư duy bậc cao, nhưng khác nhau ở định hướng thao tác tư duy: câu hỏi mở kiểu giả định đặt người học vào tình huống giả thiết để suy luận hệ quả vượt khỏi khuôn khổ hiện tại, còn câu hỏi mở kiểu hành động yêu cầu đề xuất giải pháp, phương án can thiệp thực tiễn (B). Phương án A nhầm câu giả định với tự luận đóng; phương án C gán sai bậc nhận thức; phương án D đánh tráo đặc trưng của câu hỏi ý kiến và câu hỏi lấy thông tin.",
     "optionRationales": [
-      "Sai: nhầm câu giả định (vốn là tự luận mở) với đặc trưng một đáp án cố định của câu hỏi tự luận đóng.",
-      "Đúng: phân biệt chính xác câu giả định (suy luận hệ quả nếu tình huống thay đổi) và câu hành động (đề xuất giải pháp thực tiễn).",
-      "Sai: gán thấp sai mức độ tư duy vì cả hai kiểu câu hỏi mở này đều kích hoạt tư duy bậc cao.",
-      "Sai: đánh tráo đặc trưng của câu hỏi ý kiến và câu hỏi lấy thông tin sang câu giả định và câu hành động."
-   ],
+      "Sai: cả hai đều thuộc nhóm tự luận mở, không phải một bên đóng một bên mở.",
+      "Đúng: phân biệt trúng trọng tâm giữa suy luận hệ quả trong tình huống giả thiết (giả định) và đề xuất phương án giải quyết (hành động).",
+      "Sai: cả câu giả định và câu hành động đều hướng đến tư duy phân tích, sáng tạo bậc cao thay vì nhận biết.",
+      "Sai: bày tỏ thái độ thuộc câu hỏi ý kiến, còn tóm tắt dữ kiện gần với câu hỏi lấy thông tin."
+    ],
     "misconceptionTags": [
       "classification-error",
       null,
       "classification-error",
       "concept-confusion"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-029",
@@ -888,29 +893,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Khi biên soạn câu hỏi trắc nghiệm khách quan dạng điền vào chỗ trống, nguyên tắc kĩ thuật nào sau đây là **KHÔNG** phù hợp?",
-    "options": [
-      "Chỉ để trống những từ khóa quan trọng và bảo đảm mỗi chỗ trống xác định rõ một đáp án chuẩn",
-      "Giữ số lượng khoảng trống ở mức hợp lí, thường khoảng từ 3 đến 5 chỗ trống trong một câu",
-      "Có thể cung cấp thêm danh sách từ khóa gợi ý nếu cần thiết để tránh gây bối rối cho học sinh",
-      "Trích dẫn nguyên văn câu chữ trong sách giáo khoa để học sinh dễ dàng điền đúng từ ngữ"
-   ],
-    "answer": 3,
-    "explanation": "Khi biên soạn câu điền vào chỗ trống, không nên trích dẫn nguyên văn câu chữ trong sách giáo khoa vì dễ khuyến khích học vẹt và giảm giá trị đo lường mức hiểu bài (D). Các phương án A, B và C đều là những nguyên tắc kĩ thuật phù hợp được hướng dẫn trong giáo trình để bảo đảm tính khách quan và độ tin cậy của câu điền vào chỗ trống.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "Khi biên soạn câu hỏi trắc nghiệm khách quan dạng điền vào chỗ trống, cách làm nào sau đây **không** bảo đảm nguyên tắc kĩ thuật?",
+    "options": [
+      "Trích dẫn nguyên văn câu định nghĩa trong sách giáo khoa để học sinh dễ dàng điền khớp từ khóa",
+      "Chỉ đặt khoảng trống tại các từ khóa trọng tâm và bảo đảm mỗi chỗ trống ứng với một đáp án rõ",
+      "Giới hạn mật độ chỗ trống ở mức hợp lí, thường từ ba đến năm vị trí để giữ trọn nghĩa ngữ cảnh",
+      "Bổ sung danh sách từ khóa gợi ý trong một số trường hợp cần thiết nhằm giảm nhiễu về ngôn ngữ"
+    ],
+    "answer": 0,
+    "explanation": "Trong câu hỏi điền vào chỗ trống, việc trích dẫn nguyên văn câu chữ sách giáo khoa làm câu hỏi trượt sang kiểm tra trí nhớ máy móc, khuyến khích học vẹt và suy giảm tính giá trị đo lường sự thông hiểu (A). Các phương án B, C và D đều là nguyên tắc kĩ thuật phù hợp giúp câu điền khuyết rõ nghĩa, tập trung vào kiến thức cốt lõi và chấm điểm khách quan.",
     "optionRationales": [
-      "Sai: đây là nguyên tắc đúng giúp câu điền vào chỗ trống tập trung vào kiến thức trọng tâm và chấm khách quan.",
-      "Sai: đây là nguyên tắc đúng nhằm tránh quá nhiều chỗ trống làm vỡ nghĩa câu văn.",
-      "Sai: cung cấp ngân hàng từ gợi ý là kĩ thuật phù hợp khi cần giảm nhiễu ngôn ngữ.",
-      "Đúng: trích dẫn nguyên văn sách giáo khoa là điều cần tránh vì khuyến khích học vẹt thay vì đo hiểu bài."
-   ],
+      "Đúng: trích nguyên văn sách giáo khoa là lỗi cần tránh vì khuyến khích học thuộc lòng máy móc thay vì đo sự thông hiểu.",
+      "Sai: đặt chỗ trống vào từ khóa trọng tâm với đáp án xác định là nguyên tắc đúng giúp chấm khách quan.",
+      "Sai: giữ mật độ chỗ trống hợp lí giúp người học nắm trọn ngữ cảnh để suy luận đúng kiến thức.",
+      "Sai: cung cấp danh sách từ gợi ý là kĩ thuật phù hợp khi cần tránh nhiễu từ đồng nghĩa hoặc sai chính tả ngoài mục tiêu."
+    ],
     "misconceptionTags": [
+      null,
       "reversal",
       "reversal",
-      "reversal",
-      null
-   ]
+      "reversal"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-030",
@@ -919,29 +924,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Trong kĩ thuật biên soạn phần câu dẫn của câu hỏi trắc nghiệm nhiều lựa chọn, cách xử lí nào sau đây bảo đảm đúng yêu cầu sư phạm?",
-    "options": [
-      "Gộp các cụm từ lặp lại vào phần câu dẫn và làm nổi bật từ phủ định nếu bắt buộc dùng câu phủ định",
-      "Lặp lại từ khóa đặc trưng của phần câu dẫn trong phương án đúng để giúp học sinh xác định nhanh đáp án",
-      "Thiết kế câu dẫn móc xích liên tiếp nhau để kiểm tra tính hệ thống của chuỗi kiến thức trong chương",
-      "Chia nhỏ phần câu dẫn thành nhiều vế ngắn rời rạc và chuyển phần lớn nội dung sang bốn phương án lựa chọn"
-   ],
-    "answer": 0,
-    "explanation": "Phần câu dẫn cần gộp các cụm từ lặp lại để các phương án ngắn gọn, đồng thời in đậm/gạch chân/in hoa từ phủ định khi buộc phải dùng câu phủ định. Các phương án B, C, D đều vi phạm trực tiếp nguyên tắc biên soạn phần câu dẫn (lộ manh mối từ khóa, câu dẫn móc xích, phần câu dẫn thiếu ý hoàn chỉnh).",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "Khi biên soạn phần câu dẫn của câu hỏi trắc nghiệm nhiều lựa chọn, biện pháp kĩ thuật nào sau đây đáp ứng đúng yêu cầu sư phạm?",
+    "options": [
+      "Lặp lại một thuật ngữ đặc trưng ở câu dẫn vào đúng đáp án chuẩn để định hướng học sinh nhận diện",
+      "Đưa các cụm từ lặp lại lên phần câu dẫn và làm nổi bật từ phủ định nếu buộc phải hỏi phủ định",
+      "Thiết kế các câu dẫn liên kết móc xích theo chuỗi để kiểm tra khả năng vận dụng kiến thức hệ thống",
+      "Viết phần câu dẫn thật ngắn gọn rời rạc rồi chuyển phần lớn nội dung trọng tâm sang bốn lựa chọn"
+    ],
+    "answer": 1,
+    "explanation": "Phần câu dẫn cần nêu trọn vẹn vấn đề trung tâm, gộp các từ ngữ lặp lại lên câu dẫn để bốn phương án ngắn gọn, đồng thời in đậm hoặc gạch chân từ phủ định khi bắt buộc dùng câu hỏi phủ định để tránh học sinh đọc sót (B). Phương án A tạo manh mối ngôn ngữ làm lộ đáp án; phương án C mắc lỗi câu dẫn móc xích khiến sai một câu kéo theo sai câu sau; phương án D làm tăng gánh nặng đọc lặp và giảm hiệu quả đo lường.",
     "optionRationales": [
-      "Đúng: gộp từ lặp vào phần câu dẫn giúp phương án gọn, đồng thời làm nổi bật từ phủ định tránh đọc sót.",
-      "Sai: lặp từ khóa đặc trưng vào đáp án đúng tạo manh mối đoán mò không cần hiểu bài.",
-      "Sai: câu dẫn móc xích khiến sai một câu kéo theo sai câu sau, làm giảm độ tin cậy đo lường.",
-      "Sai: phần câu dẫn cần diễn đạt trọn ý để học sinh hiểu vấn đề trước khi đọc bốn phương án."
-   ],
+      "Sai: lặp từ khóa đặc trưng chỉ ở đáp án đúng tạo manh mối đoán mò mà không cần hiểu bản chất.",
+      "Đúng: gộp từ lặp lên câu dẫn giúp các lựa chọn gọn, đồng thời nhấn mạnh từ phủ định tránh lỗi đọc sót ngoài ý muốn.",
+      "Sai: câu dẫn móc xích gây phụ thuộc điểm số giữa các câu, làm giảm độ tin cậy và tính công bằng.",
+      "Sai: phần câu dẫn phải diễn đạt trọn ý để người học hình dung được hướng trả lời trước khi đọc bốn phương án."
+    ],
     "misconceptionTags": [
-      null,
       "reversal",
+      null,
       "contextual-misapplication",
       "reversal"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-031",
@@ -950,29 +955,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "So với câu hỏi trắc nghiệm khách quan, điểm hạn chế đặc trưng của câu hỏi tự luận là gì?",
-    "options": [
-      "Rất khó đánh giá khả năng diễn đạt ngôn ngữ và quá trình tư duy lập luận của học sinh",
-      "Biên soạn đề kiểm tra phức tạp, tốn nhiều thời gian và cần phần mềm chuyên dụng để trộn đề",
-      "Phạm vi bao quát kiến thức hẹp, dễ gây học tủ và khó ứng dụng công nghệ để chấm bài tự động",
-      "Giới hạn sự suy nghĩ của học sinh trong khuôn khổ có sẵn nên không đo được tư duy sáng tạo"
-   ],
-    "answer": 2,
-    "explanation": "Câu hỏi tự luận có hạn chế đặc trưng là khó bao quát phạm vi kiến thức rộng, dễ dẫn đến học tủ/dạy tủ, chấm tốn thời gian, thiếu khách quan và khó ứng dụng công nghệ chấm bài. Các phương án A, B, D thực chất là hạn chế của câu hỏi trắc nghiệm khách quan.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "So sánh với câu hỏi trắc nghiệm khách quan, hạn chế đặc trưng gắn liền với bản chất của câu hỏi tự luận là gì?",
+    "options": [
+      "Gặp nhiều trở ngại khi đo lường năng lực diễn đạt ngôn ngữ và tiến trình lập luận của người học",
+      "Đòi hỏi quy trình biên soạn công phu, tốn nhiều công sức và cần phần mềm chuyên dụng để trộn đề",
+      "Diện bao quát nội dung kiến thức hẹp, dễ dẫn đến học tủ và khó triển khai chấm điểm tự động",
+      "Đóng khung tư duy của học sinh vào các phương án có sẵn nên hạn chế bộc lộ năng lực sáng tạo"
+    ],
+    "answer": 2,
+    "explanation": "Do thời lượng làm bài có hạn và mỗi câu tự luận đòi hỏi nhiều thời gian trình bày, đề tự luận thường chỉ kiểm tra được một số ít đơn vị kiến thức nên diện bao quát hẹp, dễ nảy sinh học tủ và khó tự động hóa khâu chấm bài (C). Các phương án A, B và D thực chất đảo ngược ưu – nhược điểm vì đó đều là đặc trưng hạn chế của câu hỏi trắc nghiệm khách quan.",
     "optionRationales": [
-      "Sai: đánh giá khả năng diễn đạt và lập luận là ưu điểm của tự luận, còn khó đánh giá chúng là hạn chế của trắc nghiệm.",
-      "Sai: biên soạn phức tạp và cần phần mềm trộn đề là đặc điểm của trắc nghiệm khách quan, không phải tự luận.",
-      "Đúng: câu hỏi tự luận có diện phủ kiến thức hẹp, dễ gây học tủ và khó chấm tự động bằng công nghệ.",
-      "Sai: giới hạn suy nghĩ trong khuôn khổ có sẵn là hạn chế của trắc nghiệm khách quan, trái ngược với tự luận."
-   ],
+      "Sai: đo năng lực diễn đạt và tiến trình lập luận là ưu điểm của tự luận, còn hạn chế này thuộc về trắc nghiệm khách quan.",
+      "Sai: biên soạn công phu và cần phần mềm trộn đề là đặc điểm của trắc nghiệm khách quan, không phải tự luận.",
+      "Đúng: phạm vi bao phủ kiến thức hẹp, nguy cơ học tủ và khó chấm tự động là hạn chế đặc trưng của tự luận.",
+      "Sai: đóng khung tư duy trong phương án có sẵn là hạn chế của trắc nghiệm khách quan, trái ngược với tự luận."
+    ],
     "misconceptionTags": [
       "reversal",
       "concept-confusion",
       null,
       "reversal"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-032",
@@ -981,29 +986,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Trong khung ba mức độ nhận thức của đánh giá giáo dục hiện hành, dấu hiệu cốt lõi phân biệt câu hỏi mức Vận dụng với câu hỏi mức Thông hiểu là gì?",
-    "options": [
-      "Câu mức Vận dụng yêu cầu học sinh nhắc lại chính xác khái niệm, còn mức Thông hiểu yêu cầu so sánh đối tượng",
-      "Câu mức Vận dụng đặt ra tình huống mới khác hướng dẫn, còn mức Thông hiểu áp dụng trong tình huống quen thuộc",
-      "Câu mức Vận dụng chỉ được biên soạn bằng hình thức tự luận mở, còn mức Thông hiểu chỉ dùng trắc nghiệm",
-      "Câu mức Vận dụng đòi hỏi ghi nhớ nhiều công thức liên môn, còn mức Thông hiểu chỉ dùng một công thức bài học"
-   ],
-    "answer": 1,
-    "explanation": "Trong khung ba mức độ nhận thức, mức Thông hiểu yêu cầu diễn đạt lại, phân tích, giải thích, so sánh và áp dụng trực tiếp trong tình huống học tập quen thuộc; mức Vận dụng đòi hỏi xử lí tình huống/vấn đề mới, khác với những gì đã hướng dẫn, gắn với thực tiễn. Phương án A, C, D đều mô tả sai bản chất hai mức độ này.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "Trong khung ba mức độ nhận thức hiện hành, dấu hiệu bản chất phân biệt câu hỏi mức Vận dụng với câu hỏi mức Thông hiểu là gì?",
+    "options": [
+      "Mức Vận dụng yêu cầu tái hiện chính xác định nghĩa, còn mức Thông hiểu đòi hỏi so sánh đối tượng",
+      "Mức Vận dụng bắt buộc thiết kế theo hình thức tự luận mở, còn mức Thông hiểu dùng trắc nghiệm",
+      "Mức Vận dụng đòi hỏi ghi nhớ nhiều công thức liên môn, còn mức Thông hiểu chỉ dùng một công thức",
+      "Mức Vận dụng xử lí tình huống mới khác hướng dẫn, còn mức Thông hiểu giải quyết bối cảnh quen thuộc"
+    ],
+    "answer": 3,
+    "explanation": "Điểm phân ranh cốt lõi giữa hai mức nằm ở tính mới của bối cảnh và yêu cầu chuyển giao tri thức: mức Thông hiểu kiểm tra khả năng diễn đạt lại, giải thích, so sánh hoặc áp dụng trong tình huống học tập quen thuộc; mức Vận dụng yêu cầu giải quyết tình huống, vấn đề mới khác với mẫu đã hướng dẫn, gắn với thực tiễn (D). Phương án A nhầm với mức Nhận biết; phương án B đồng nhất sai mức nhận thức với dạng câu hỏi; phương án C nhầm bản chất vận dụng với việc học thuộc nhiều công thức.",
     "optionRationales": [
-      "Sai: nhắc lại khái niệm thuộc mức Nhận biết, không phải dấu hiệu của mức Vận dụng.",
-      "Đúng: mức Vận dụng đặt học sinh vào tình huống mới khác hướng dẫn, còn mức Thông hiểu xử lí trong tình huống quen thuộc.",
-      "Sai: mức độ tư duy không bị khóa cứng vào một dạng câu hỏi (trắc nghiệm vẫn có thể đo mức Vận dụng).",
-      "Sai: Vận dụng không đồng nghĩa với việc học thuộc nhiều công thức liên môn mà ở khả năng giải quyết tình huống mới."
-   ],
+      "Sai: tái hiện chính xác định nghĩa là biểu hiện của mức Nhận biết, không phải mức Vận dụng.",
+      "Sai: mức độ nhận thức không bị khóa cứng vào một dạng câu hỏi vì trắc nghiệm vẫn có thể đo mức Vận dụng.",
+      "Sai: ghi nhớ nhiều công thức liên môn vẫn thiên về tái hiện nếu không đặt trong tình huống giải quyết vấn đề mới.",
+      "Đúng: phân biệt chính xác dựa trên tính mới của tình huống cần xử lí so với bối cảnh quen thuộc đã hướng dẫn."
+    ],
     "misconceptionTags": [
       "reversal",
-      null,
       "classification-error",
-      "concept-confusion"
-   ]
+      "concept-confusion",
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-033",
@@ -1012,30 +1017,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Trong đề kiểm tra Tin học 8, giáo viên ra một câu hỏi trắc nghiệm trả lời ngắn: \"Cho dãy số 4, 9, 2, 7. Hãy mô tả các bước thực hiện thuật toán sắp xếp nổi bọt để sắp xếp dãy số theo thứ tự tăng dần và nhận xét hiệu quả của thuật toán.\"",
-    "question": "Lỗi kĩ thuật nghiêm trọng nhất của câu hỏi trả lời ngắn trên là gì?",
-    "options": [
-      "Không cung cấp bốn phương án nhiễu để học sinh lựa chọn nên làm giảm tính khách quan khi chấm bài",
-      "Kết hợp hai phép toán khác nhau trong cùng đề bài khiến học sinh khó xác định công thức cần dùng",
-      "Sử dụng dãy số quá ngắn gồm bốn phần tử nên chưa đủ độ khó để phân hóa trình độ học sinh lớp 8",
-      "Đòi hỏi trình bày nhiều bước và bình luận mở vượt khuôn khổ câu ngắn, thiếu quy ước hình thức đáp án"
-   ],
-    "answer": 3,
-    "explanation": "Câu hỏi trả lời ngắn chỉ nên hỏi vấn đề có đáp án xác định, ngắn gọn (một từ, vài từ, con số, kí tự hoặc câu đơn giản) kèm quy định rõ hình thức và độ dài; câu trên yêu cầu mô tả nhiều bước và nhận xét mở nên thực chất là câu tự luận (D). Phương án A nhầm sang đặc trưng của câu hỏi nhiều lựa chọn; phương án B và C không trúng lỗi kĩ thuật cốt lõi của dạng trả lời ngắn.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "context": "Trong đề kiểm tra định kì Tin học 8, giáo viên thiết kế một câu hỏi ở phần Trả lời ngắn như sau: \"Cho dãy số 4, 9, 2, 7. Hãy mô tả chi tiết từng bước thực hiện thuật toán sắp xếp nổi bọt theo thứ tự tăng dần và nhận xét ưu, nhược điểm của thuật toán này.\"",
+    "question": "Lỗi kĩ thuật nghiêm trọng nhất của câu hỏi trên xét theo đặc trưng dạng thức trả lời ngắn là gì?",
+    "options": [
+      "Yêu cầu trình bày nhiều bước kèm bình luận mở vượt khuôn khổ đáp án ngắn xác định, thiếu quy ước trả lời",
+      "Thiếu bốn phương án nhiễu cho sẵn để học sinh khoanh chọn nên làm suy giảm tính khách quan khi chấm bài",
+      "Đưa ra dãy số chỉ gồm bốn phần tử quá ngắn nên không đủ độ phân hóa năng lực tư duy của học sinh lớp 8",
+      "Gộp hai thao tác sắp xếp và nhận xét của hai thuật toán khác nhau khiến học sinh nhầm lẫn hướng trả lời"
+    ],
+    "answer": 0,
+    "explanation": "Câu hỏi trả lời ngắn đòi hỏi đáp án thật gọn, xác định rõ ràng (một con số, một từ, cụm từ hoặc câu đơn) kèm quy ước trình bày để chấm khách quan. Câu trên yêu cầu mô tả chi tiết từng bước và bình luận ưu, nhược điểm nên thực chất mang bản chất câu tự luận, khiến việc chấm theo cơ chế trả lời ngắn mất độ tin cậy (A). Phương án B nhầm với câu nhiều lựa chọn; phương án C và D chẩn đoán lệch nguyên nhân kĩ thuật cốt lõi.",
     "optionRationales": [
-      "Sai: câu trả lời ngắn bản chất không có 4 phương án nhiễu (đó là đặc trưng của câu nhiều lựa chọn).",
-      "Sai: đề bài chỉ xoay quanh một thuật toán sắp xếp nổi bọt, không kết hợp hai phép toán gây nhiễu.",
-      "Sai: độ dài dãy 4 phần tử đủ để minh họa thuật toán, không phải lỗi kĩ thuật chính của câu hỏi.",
-      "Đúng: yêu cầu mô tả nhiều bước và nhận xét mở vượt quá phạm vi đáp án xác định ngắn gọn của dạng trả lời ngắn."
-   ],
+      "Đúng: yêu cầu mô tả nhiều bước và bình luận mở phá vỡ cấu trúc đáp án ngắn xác định của dạng trả lời ngắn.",
+      "Sai: dạng trả lời ngắn vốn không cung cấp phương án lựa chọn nhằm loại trừ khả năng đoán mò.",
+      "Sai: dãy bốn phần tử đủ để kiểm tra thuật toán, không phải nguyên nhân gây lỗi dạng thức câu hỏi.",
+      "Sai: đề bài chỉ tập trung vào một thuật toán sắp xếp nổi bọt, không trộn hai thuật toán khác nhau."
+    ],
     "misconceptionTags": [
+      null,
       "classification-error",
       "contextual-misapplication",
-      "contextual-misapplication",
-      null
-   ]
+      "contextual-misapplication"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-034",
@@ -1044,30 +1049,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Một giáo viên Ngữ văn 11 dự định ra câu hỏi tự luận: \"Em hãy trình bày suy nghĩ của mình về giá trị nhân đạo trong văn học trung đại Việt Nam.\" Tổ chuyên môn góp ý câu hỏi này còn mơ hồ, quá rộng và khó chấm thống nhất.",
-    "question": "Phương án chỉnh sửa nào sau đây khắc phục tốt nhất hạn chế kĩ thuật của câu hỏi tự luận trên?",
-    "options": [
-      "\"Phân tích hai biểu hiện giá trị nhân đạo trong đoạn trích đã cho, có dẫn chứng cụ thể trong 200 chữ.\"",
-      "\"Hãy viết một bài văn thật hay và sâu sắc về chủ nghĩa nhân đạo trong văn học Việt Nam từ xưa đến nay.\"",
-      "\"Giá trị nhân đạo có phải là đặc trưng quan trọng của văn học trung đại Việt Nam hay không? Trả lời Có/Không.\"",
-      "\"Kể tên toàn bộ các tác phẩm văn học trung đại Việt Nam có nội dung thể hiện tinh thần nhân đạo đã học.\""
-   ],
-    "answer": 0,
-    "explanation": "Khi cải thiện câu tự luận mơ hồ, cần xác định rõ thao tác nhận thức (phân tích), phạm vi cụ thể (hai biểu hiện trong đoạn trích đã cho), yêu cầu dẫn chứng và giới hạn độ dài (khoảng 200 chữ). Phương án B vẫn mơ hồ, chung chung; phương án C biến thành câu Đúng/Sai bậc thấp; phương án D hạ xuống mức nhận biết thuần túy.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "context": "Giáo viên Ngữ văn 11 dự kiến ra câu hỏi tự luận: \"Em hãy nêu cảm nhận sâu sắc của mình về giá trị nhân đạo trong văn học trung đại Việt Nam.\" Khi thẩm định, tổ chuyên môn nhận xét lệnh hỏi còn quá rộng, mơ hồ về thao tác và khó xây dựng hướng dẫn chấm nhất quán.",
+    "question": "Phương án biên tập lại nào sau đây khắc phục hiệu quả nhất hạn chế kĩ thuật của câu hỏi tự luận trên?",
+    "options": [
+      "\"Viết một bài nghị luận thật hay và giàu cảm xúc về tinh thần nhân đạo trong văn học dân tộc.\"",
+      "\"Phân tích hai biểu hiện giá trị nhân đạo trong đoạn trích đã cho, có dẫn chứng trong khoảng 200 chữ.\"",
+      "\"Giá trị nhân đạo có phải là đặc trưng cốt lõi của văn học trung đại Việt Nam không? Trả lời Có/Không.\"",
+      "\"Liệt kê đầy đủ tên các tác phẩm văn học trung đại Việt Nam đã học có thể hiện giá trị nhân đạo.\""
+    ],
+    "answer": 1,
+    "explanation": "Để khắc phục câu tự luận mơ hồ và tăng độ tin cậy khi chấm mà vẫn giữ được năng lực lập luận, giáo viên cần cụ thể hóa động từ thao tác nhận thức (phân tích), khoanh vùng ngữ liệu (hai biểu hiện trong đoạn trích đã cho), nêu yêu cầu minh chứng và giới hạn dung lượng khoảng 200 chữ (B). Phương án A tiếp tục dùng cụm từ định tính mơ hồ; phương án C chuyển sang dạng Có/Không nên mất mục tiêu đo lập luận; phương án D hạ bậc tư duy xuống tái hiện Nhận biết.",
     "optionRationales": [
-      "Đúng: cụ thể hóa rõ thao tác (phân tích), phạm vi (hai biểu hiện trong đoạn trích), yêu cầu dẫn chứng và giới hạn dung lượng (200 chữ).",
-      "Sai: vẫn dùng yêu cầu mơ hồ ('thật hay và sâu sắc') và phạm vi quá rộng ('từ xưa đến nay').",
-      "Sai: thu hẹp thành câu hỏi Có/Không nên không còn là câu hỏi tự luận đo năng lực lập luận.",
-      "Sai: hạ thấp yêu cầu xuống thao tác liệt kê thuần túy ở mức Nhận biết thay vì phân tích."
-   ],
+      "Sai: vẫn dùng yêu cầu cảm tính ('thật hay và giàu cảm xúc') và phạm vi quá rộng, chưa khắc phục tính mơ hồ.",
+      "Đúng: xác định rõ thao tác phân tích, giới hạn ngữ liệu hai biểu hiện, yêu cầu dẫn chứng và dung lượng giúp chấm thống nhất.",
+      "Sai: biến câu tự luận thành câu hỏi Có/Không làm triệt tiêu mục tiêu đánh giá năng lực lập luận văn học.",
+      "Sai: yêu cầu liệt kê tên tác phẩm hạ thấp mức độ nhận thức xuống bậc Nhận biết thuần túy."
+    ],
     "misconceptionTags": [
-      null,
       "partial-truth",
+      null,
       "classification-error",
       "scope-confusion"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-035",
@@ -1076,30 +1081,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Trong đề kiểm tra Toán 5, giáo viên thiết kế một câu hỏi Đúng/Sai gồm 4 ý a, b, c, d dựa trên bảng số liệu tiền điện 4 tháng của một hộ gia đình: ý a yêu cầu đọc số điện tháng 3; ý b so sánh mức tiêu thụ giữa tháng 2 và tháng 4; ý c tính trung bình mỗi tháng; ý d kiểm tra nhận định về việc gia đình có vượt định mức tiết kiệm đề ra hay không.",
-    "question": "Thiết kế câu hỏi Đúng/Sai theo cấu trúc trên thể hiện ưu thế nổi bật nào của đánh giá định hướng năng lực?",
-    "options": [
-      "Triệt tiêu xác suất đoán mò ngẫu nhiên nhờ yêu cầu học sinh tự viết ra con số kết quả thay vì lựa chọn",
-      "Đảm nhiệm vai trò của câu hỏi tự luận mở trong đánh giá năng lực diễn đạt ngôn ngữ và lập luận sáng tạo",
-      "Đánh giá đồng thời nhiều mức độ tư duy và thành tố năng lực trong cùng một bối cảnh thực tiễn có dữ liệu",
-      "Giúp giáo viên không cần xây dựng ma trận hay bản đặc tả đề kiểm tra vì một câu đã bao phủ nhiều mức độ"
-   ],
-    "answer": 2,
-    "explanation": "Cấu trúc câu Đúng/Sai gắn với ngữ cảnh và bảng số liệu gồm 4 ý a, b, c, d cho phép đo đồng thời nhiều mức độ tư duy (Nhận biết – Thông hiểu – Vận dụng) và nhiều thành tố năng lực trong cùng một tình huống thực tiễn (C). Phương án A nhầm sang ưu điểm của câu trả lời ngắn; phương án B gán nhầm chức năng của tự luận mở sang trắc nghiệm; phương án D sai quy trình thiết kế đề kiểm tra.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "context": "Trong đề kiểm tra Toán 5, giáo viên thiết kế một câu hỏi Đúng/Sai gồm bốn ý a, b, c, d gắn với bảng số liệu tiền điện bốn tháng của một hộ gia đình: ý a đọc số liệu tháng 3; ý b so sánh mức tiêu thụ giữa tháng 2 và tháng 4; ý c tính mức tiêu thụ trung bình mỗi tháng; ý d nhận xét gia đình có vượt định mức tiết kiệm đặt ra hay không.",
+    "question": "Thiết kế câu hỏi Đúng/Sai nhiều ý bám cùng ngữ cảnh dữ liệu như trên mang lại ưu thế nổi bật nào cho đánh giá năng lực?",
+    "options": [
+      "Loại trừ xác suất đoán mò ngẫu nhiên nhờ yêu cầu người học tự tính và viết ra con số kết quả",
+      "Thay thế chức năng của tự luận mở trong đánh giá năng lực trình bày lập luận và diễn đạt ngôn ngữ",
+      "Đo lường liên hoàn nhiều mức độ tư duy và thành tố năng lực trong cùng một bối cảnh thực tiễn",
+      "Giúp giảm tải khâu lập ma trận và bản đặc tả đề kiểm tra do một câu đã phủ đủ các bậc nhận thức"
+    ],
+    "answer": 2,
+    "explanation": "Cấu trúc câu hỏi Đúng/Sai bốn ý cùng khai thác một bảng số liệu thực tiễn cho phép đánh giá liên hoàn từ Nhận biết (đọc số liệu), Thông hiểu (so sánh, tính trung bình) đến Vận dụng (đối chiếu định mức thực tiễn) trong cùng bối cảnh, tăng tính xác thực và hiệu quả đo lường năng lực (C). Phương án A nhầm với cơ chế của câu trả lời ngắn; phương án B gán sai ưu thế của tự luận mở; phương án D sai nguyên tắc vì mọi câu hỏi vẫn phải bám sát ma trận và bản đặc tả.",
     "optionRationales": [
-      "Sai: tự viết kết quả là cơ chế của câu trả lời ngắn, còn câu Đúng/Sai vẫn có xác suất đoán mò nhất định.",
-      "Sai: câu Đúng/Sai không thể đo trực tiếp khả năng tạo lập văn bản và lập luận sáng tạo như tự luận mở.",
-      "Đúng: 4 ý a, b, c, d bám cùng một bảng số liệu thực tiễn giúp đánh giá liên hoàn nhiều mức độ tư duy và thành tố năng lực.",
-      "Sai: câu hỏi Đúng/Sai nhiều ý vẫn phải bám sát Ma trận đề kiểm tra và Bản đặc tả đề kiểm tra."
-   ],
+      "Sai: tự viết kết quả là cơ chế của câu trả lời ngắn, còn câu Đúng/Sai vẫn tồn tại xác suất đoán mò nhất định.",
+      "Sai: câu Đúng/Sai không đo trực tiếp được năng lực tạo lập văn bản và lập luận sáng tạo như tự luận mở.",
+      "Đúng: bốn ý tăng dần độ phức tạp trong cùng bảng dữ liệu thực tiễn giúp đánh giá đồng thời nhiều bậc tư duy và thành tố năng lực.",
+      "Sai: cấu trúc câu hỏi đa mức độ càng cần được hoạch định chặt chẽ trong ma trận và bản đặc tả, không thể bỏ qua."
+    ],
     "misconceptionTags": [
       "concept-confusion",
       "scope-confusion",
       null,
       "sequence-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-036",
@@ -1108,30 +1113,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Trong đề kiểm tra Khoa học tự nhiên 8, Câu 5 hỏi: \"Dung dịch X có pH = 3 thuộc loại môi trường nào?\". Ngay sau đó, Câu 6 hỏi: \"Với môi trường của dung dịch X xác định ở Câu 5, giấy quỳ tím nhúng vào X sẽ đổi sang màu gì?\" với 4 phương án: A. Đỏ; B. Không đổi thành đỏ; C. Xanh; D. Tím.",
-    "question": "Hai lỗi kĩ thuật biên soạn câu hỏi trắc nghiệm nhiều lựa chọn nào xuất hiện trực tiếp trong đoạn đề kiểm tra trên?",
+    "cognitiveLevel": "van-dung-cao",
+    "context": "Khi thẩm định bản dự thảo đề kiểm tra Khoa học tự nhiên 8, tổ chuyên môn gặp cặp câu hỏi nhiều lựa chọn liền kề: Câu 5 hỏi \"Dung dịch X có pH = 3 thuộc môi trường nào?\"; Câu 6 hỏi \"Với môi trường của dung dịch X đã xác định ở Câu 5, giấy quỳ tím nhúng vào X sẽ đổi sang màu gì?\" kèm bốn phương án: A. Đỏ; B. Không đổi thành đỏ; C. Xanh; D. Tím.",
+    "question": "Chẩn đoán nào sau đây chỉ đúng hai lỗi kĩ thuật ẩn trong cặp câu hỏi trên và xác định đúng hướng chỉnh sửa bảo đảm độ tin cậy?",
     "options": [
-      "Dùng câu dẫn phủ định hai lần và thiếu tính đồng nhất về độ dài giữa bốn phương án trả lời",
-      "Thiếu dữ liệu định lượng ở phần câu dẫn và sử dụng các từ ngữ cực đoan gây lộ nhiễu ở ba phương án sai",
-      "Trích dẫn nguyên văn định nghĩa trong sách giáo khoa và bố trí vượt quá năm lựa chọn trong một câu",
-      "Gắn kết quả câu sau vào câu trước theo kiểu móc xích và đặt cặp lựa chọn mâu thuẫn nhau trong cùng mục"
-   ],
+      "Mắc lỗi phủ định kép ở Câu 6 và lệch độ dài phương án; cần viết lại toàn bộ bốn lựa chọn cùng độ dài",
+      "Mắc lỗi thiếu dữ kiện định lượng ở Câu 5 và lộ từ khóa ở Câu 6; cần bổ sung nồng độ mol vào câu dẫn",
+      "Mắc lỗi trích nguyên văn định nghĩa và dư số phương án; cần gộp hai câu thành một câu Đúng/Sai bốn ý",
+      "Mắc lỗi câu dẫn móc xích và cặp lựa chọn mâu thuẫn; cần tách độc lập dữ kiện Câu 6 và thay phương án B"
+    ],
     "answer": 3,
-    "explanation": "Câu 6 phụ thuộc vào kết quả Câu 5 (lỗi câu dẫn móc xích), đồng thời hai lựa chọn \"Đỏ\" và \"Không đổi thành đỏ\" tạo thành cặp phương án đối lập trực tiếp giúp học sinh dễ đoán đáp án nằm trong cặp này (D). Các phương án A, B và C đều nêu những lỗi kĩ thuật biên soạn câu hỏi trắc nghiệm nhiều lựa chọn không xuất hiện trong hai câu hỏi minh họa.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "van-dung",
+    "explanation": "Cặp câu hỏi chứa đồng thời hai lỗi tâm trắc học nghiêm trọng: (1) Câu 6 lệ thuộc kết quả Câu 5 (lỗi câu dẫn móc xích), khiến học sinh sai Câu 5 bị phạt kép ở Câu 6, làm giảm độ tin cậy và công bằng; (2) cặp phương án \"Đỏ\" và \"Không đổi thành đỏ\" mâu thuẫn trực tiếp theo logic loại trừ, giúp người học thu hẹp xác suất đoán đúng từ 25% lên 50%. Hướng sửa chuẩn là cung cấp độc lập dữ kiện cho Câu 6 (hoặc nêu trực tiếp dung dịch có pH = 3) và thay phương án B bằng một màu nhiễu thực tế như \"Không đổi màu\" (D). Các phương án A, B và C đều chẩn đoán sai lỗi thực tế xuất hiện trong ngữ liệu.",
     "optionRationales": [
-      "Sai: cả hai câu đều không dùng phủ định kép và độ dài bốn phương án tương đối đồng đều.",
-      "Sai: phần câu dẫn đã có dữ liệu pH = 3 và các phương án không chứa từ cực đoan.",
-      "Sai: đề không trích nguyên văn định nghĩa sách giáo khoa và chỉ có đúng 4 lựa chọn.",
-      "Đúng: Câu 6 lệ thuộc kết quả Câu 5 (móc xích) và cặp 'Đỏ' – 'Không đổi thành đỏ' mâu thuẫn trực tiếp làm lộ đáp án."
-   ],
+      "Sai: ngữ liệu không chứa phủ định kép ở câu dẫn và chênh lệch độ dài không phải lỗi tâm trắc cốt lõi.",
+      "Sai: Câu 5 đã có đủ dữ kiện định lượng pH = 3 để xác định môi trường axit, không cần thêm nồng độ mol.",
+      "Sai: đề không trích nguyên văn định nghĩa sách giáo khoa và mỗi câu vẫn có đúng bốn lựa chọn.",
+      "Đúng: chẩn đoán chính xác cả lỗi câu dẫn móc xích lẫn cặp phương án đối lập loại trừ, đồng thời nêu đúng giải pháp tách độc lập và thay nhiễu."
+    ],
     "misconceptionTags": [
       "contextual-misapplication",
       "contextual-misapplication",
       "contextual-misapplication",
       null
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-037",
@@ -1140,30 +1145,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 2,
     "tag": "cong-cu",
-    "context": "Khi dạy chủ đề Bảo vệ môi trường môn Giáo dục công dân 9, giáo viên đặt câu hỏi tự luận: \"Nếu em là đại diện học sinh phát biểu trước hội nghị của phường về giảm thiểu rác thải nhựa, em sẽ đề xuất những giải pháp khả thi nào và lí giải vì sao chọn các giải pháp đó?\"",
-    "question": "Câu hỏi trên thuộc loại câu hỏi tự luận nào theo cách phân loại trong giáo trình?",
-    "options": [
-      "Câu hỏi tự luận đóng vì đã giới hạn rõ bối cảnh phát biểu tại hội nghị cấp phường",
-      "Câu hỏi tự luận mở kiểu hành động vì yêu cầu đề xuất và lí giải giải pháp cho vấn đề thực tiễn",
-      "Câu hỏi tự luận mở kiểu lấy thông tin vì yêu cầu học sinh nêu hiện trạng rác thải nhựa",
-      "Câu hỏi tự luận mở kiểu hỏi ý kiến vì chỉ yêu cầu bày tỏ thái độ đồng tình hay phản đối"
-   ],
-    "answer": 1,
-    "explanation": "Dù có từ \"Nếu em là...\", trọng tâm lệnh hỏi yêu cầu học sinh nhập vai để đề xuất các giải pháp khả thi và lí giải lựa chọn trước vấn đề cộng đồng — đây là đặc trưng của câu hỏi tự luận mở kiểu hành động. Phương án A nhầm với tự luận đóng; C và D nhầm kiểu câu hỏi mở.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "context": "Khi tổ chức dạy học chủ đề Bảo vệ môi trường môn Giáo dục công dân 9, giáo viên nêu câu hỏi tự luận: \"Nếu em là đại diện học sinh phát biểu tại hội nghị của phường về giảm thiểu rác thải nhựa, em sẽ đề xuất những giải pháp khả thi nào và lí giải vì sao chọn các giải pháp đó?\"",
+    "question": "Xét theo mục đích và trọng tâm lệnh hỏi, câu hỏi trên thuộc loại câu hỏi tự luận nào trong giáo trình?",
+    "options": [
+      "Câu hỏi tự luận mở kiểu giả định vì câu dẫn mở đầu bằng cụm từ giả thiết nhập vai đại diện học sinh",
+      "Câu hỏi tự luận mở kiểu hành động vì trọng tâm yêu cầu đề xuất và lí giải giải pháp thực tiễn cụ thể",
+      "Câu hỏi tự luận đóng có cấu trúc vì đã giới hạn rõ bối cảnh phát biểu trong phạm vi hội nghị cấp phường",
+      "Câu hỏi tự luận mở kiểu hỏi ý kiến vì yêu cầu học sinh nêu quan điểm cá nhân về vấn đề rác thải nhựa"
+    ],
+    "answer": 1,
+    "explanation": "Dù câu dẫn mở đầu bằng cấu trúc nhập vai \"Nếu em là...\" dễ gây nhầm với câu giả định (bẫy dấu hiệu bề mặt ở A), trọng tâm lệnh hỏi yêu cầu người học đề xuất các giải pháp khả thi và lập luận bảo vệ lựa chọn đó trước một vấn đề cộng đồng có thật — đây chính là đặc trưng của câu hỏi tự luận mở kiểu hành động (B). Phương án C nhầm giới hạn bối cảnh với tự luận đóng; phương án D nhầm sang câu hỏi ý kiến vốn chủ yếu hỏi mức độ đồng tình hay phản đối.",
     "optionRationales": [
-      "Sai: giới hạn bối cảnh phát biểu không biến câu hỏi thành tự luận đóng vì học sinh vẫn tự do đề xuất nhiều giải pháp khác nhau.",
-      "Đúng: trọng tâm yêu cầu là đề xuất các giải pháp khả thi và lí giải lựa chọn trước vấn đề cộng đồng — đặc trưng của tự luận mở kiểu hành động.",
-      "Sai: câu hỏi không dừng ở việc thu thập dữ kiện hiện trạng mà yêu cầu đề xuất hành động giải quyết.",
-      "Sai: câu hỏi không chỉ hỏi thái độ đồng tình hay phản đối mà đòi hỏi giải pháp cụ thể."
-   ],
+      "Sai: bị đánh lừa bởi cụm từ bề mặt 'Nếu em là...'; câu giả định tập trung suy luận hệ quả khi giả thiết thay đổi chứ không trọng tâm vào đề xuất giải pháp.",
+      "Đúng: yêu cầu đề xuất giải pháp khả thi và lí giải lựa chọn trước vấn đề thực tiễn là dấu hiệu bản chất của tự luận mở kiểu hành động.",
+      "Sai: khoanh vùng bối cảnh hội nghị phường không biến câu hỏi thành tự luận đóng vì người học vẫn tự do kiến tạo nhiều phương án.",
+      "Sai: câu hỏi không dừng ở việc bày tỏ thái độ đồng tình hay phản đối mà đòi hỏi hệ thống giải pháp hành động cụ thể."
+    ],
     "misconceptionTags": [
-      "classification-error",
+      "surface-cue-trap",
       null,
       "classification-error",
       "classification-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-038",
@@ -1172,30 +1177,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Trong đề kiểm tra Lịch sử 10 chủ đề Cách mạng công nghiệp, giáo viên gán mức độ tư duy cho ba câu hỏi như sau: Câu 1 (Nhận biết): Nêu ba thành tựu tiêu biểu của Cách mạng công nghiệp lần thứ nhất. Câu 2 (Thông hiểu): Giải thích vì sao Cách mạng công nghiệp lần thứ nhất khởi phát từ nước Anh. Câu 3 (Vận dụng): Lập bảng so sánh hai đặc điểm cơ bản giữa Cách mạng công nghiệp lần thứ nhất và lần thứ hai dựa trên nội dung đã học.",
-    "question": "Nhận xét nào sau đây đánh giá chính xác nhất việc phân mức độ nhận thức các câu hỏi của giáo viên trong tình huống trên?",
+    "cognitiveLevel": "van-dung-cao",
+    "context": "Khi thẩm định bản đặc tả và đề kiểm tra Lịch sử 10 chủ đề Cách mạng công nghiệp, tổ trưởng xem xét ba câu hỏi: Câu 1 (Nhận biết): Nêu ba thành tựu tiêu biểu của Cách mạng công nghiệp lần thứ nhất. Câu 2 (Thông hiểu): Giải thích vì sao Cách mạng công nghiệp lần thứ nhất khởi phát ở nước Anh. Câu 3 (Vận dụng): Lập bảng so sánh hai đặc điểm cơ bản giữa Cách mạng công nghiệp lần thứ nhất và lần thứ hai dựa trên bài đã học.",
+    "question": "Nhận định thẩm định nào sau đây đánh giá chính xác nhất sự khớp lệnh giữa bản đặc tả và câu hỏi, đồng thời chỉ ra hệ quả đo lường?",
     "options": [
-      "Câu 3 bị phân sai bậc vì thao tác đối chiếu hai sự kiện đã học thực chất vẫn nằm ở bậc Thông hiểu",
-      "Câu 2 bị gán sai vì yêu cầu giải thích nguyên nhân lịch sử phải thuộc mức độ Vận dụng thực tiễn",
-      "Cả ba câu đều được gán đúng mức độ vì Câu 3 yêu cầu lập bảng nên đòi hỏi thao tác kĩ năng bậc cao",
-      "Câu 1 bị gán sai vì yêu cầu nêu ba thành tựu đòi hỏi tổng hợp kiến thức nên thuộc mức Thông hiểu"
-   ],
+      "Câu 3 bị gán nâng bậc sai vì so sánh kiến thức đã học thuộc Thông hiểu, làm lệch tính giá trị đề",
+      "Câu 2 bị gán hạ bậc sai vì giải thích nguyên nhân lịch sử thuộc Vận dụng, làm đề thiếu câu Thông hiểu",
+      "Cả ba câu đều khớp bản đặc tả vì yêu cầu lập bảng ở Câu 3 đã thể hiện thao tác kĩ năng mức Vận dụng",
+      "Câu 1 bị gán hạ bậc sai vì tổng hợp ba thành tựu thuộc Thông hiểu, làm giảm tỉ trọng mức Nhận biết"
+    ],
     "answer": 0,
-    "explanation": "Theo khung ba mức độ nhận thức, so sánh hai đối tượng dựa trên nội dung đã học là biểu hiện của mức Thông hiểu, chưa phải mức Vận dụng (đòi hỏi giải quyết tình huống mới hoặc liên hệ thực tiễn), nên Câu 3 bị phân sai bậc (A). Phương án B sai vì giải thích nguyên nhân thuộc mức Thông hiểu; phương án C nhầm hình thức lập bảng với mức độ tư duy bậc cao; phương án D sai vì nêu lại thành tựu thuộc mức Nhận biết.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "van-dung",
+    "explanation": "Trong khung ba mức độ nhận thức theo GDPT 2018 và Công văn 7991, thao tác so sánh hai sự kiện dựa hoàn toàn trên kiến thức đã học vẫn thuộc mức Thông hiểu; việc gán Câu 3 vào ô Vận dụng tạo ra sự \"lạm phát bậc nhận thức\", làm bản đặc tả không khớp thực tế đo lường và suy giảm tính giá trị nội dung của đề kiểm tra (A). Phương án B sai vì giải thích nguyên nhân đã học thuộc Thông hiểu; phương án C mắc bẫy hình thức khi đồng nhất thao tác lập bảng với mức Vận dụng; phương án D sai vì nêu lại ba thành tựu tiêu biểu là thao tác tái hiện chuẩn mức Nhận biết.",
     "optionRationales": [
-      "Đúng: đối chiếu hai sự kiện đã học dựa trên kiến thức có sẵn thuộc mức Thông hiểu, chưa đạt mức Vận dụng.",
-      "Sai: giải thích nguyên nhân dựa trên kiến thức đã học được xếp đúng ở mức Thông hiểu.",
-      "Sai: thao tác lập bảng chỉ là hình thức trình bày, không tự động nâng mức độ tư duy lên Vận dụng.",
-      "Sai: nêu lại ba thành tựu tiêu biểu đã học là thao tác tái hiện chuẩn ở mức Nhận biết."
-   ],
+      "Đúng: đối chiếu hai sự kiện dựa trên nội dung đã học chỉ đạt mức Thông hiểu; gán nhầm vào Vận dụng khiến đề mất câu Vận dụng thực chất và giảm tính giá trị.",
+      "Sai: giải thích nguyên nhân lịch sử dựa trên bài đã học là biểu hiện điển hình của mức Thông hiểu, không phải Vận dụng.",
+      "Sai: hình thức trình bày bằng bảng biểu không tự động nâng mức độ tư duy lên Vận dụng nếu không có tình huống mới hoặc liên hệ thực tiễn.",
+      "Sai: nêu ba thành tựu tiêu biểu đã học là thao tác ghi nhớ – tái hiện ở mức Nhận biết."
+    ],
     "misconceptionTags": [
       null,
       "classification-error",
-      "concept-confusion",
+      "surface-cue-trap",
       "classification-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-039",
@@ -1204,29 +1209,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "bai-tap-de-kt",
     "difficulty": 1,
     "tag": "cong-cu",
-    "question": "Trong khung GRASPS dùng để thiết kế nhiệm vụ đánh giá xác thực, sáu yếu tố tương ứng lần lượt là gì?",
+    "cognitiveLevel": "nhan-biet",
+    "question": "Trong khung GRASPS dùng để thiết kế nhiệm vụ đánh giá xác thực, sáu yếu tố cấu thành tương ứng lần lượt là gì?",
     "options": [
       "Ngữ cảnh, Dữ liệu, Yêu cầu, Thời lượng, Thang điểm, Hướng dẫn chấm chi tiết",
       "Mục tiêu, Quy trình, Phương pháp, Công cụ, Sản phẩm đầu ra, Điều kiện thực hiện",
-      "Mục tiêu, Vai trò, Đối tượng, Bối cảnh, Sản phẩm/Thực hiện, Tiêu chí/Chuẩn đánh giá",
-      "Chủ đề, Yêu cầu cần đạt, Ma trận, Bản đặc tả, Câu hỏi, Biểu điểm chuẩn hóa"
-   ],
+      "Mục tiêu, Vai trò, Đối tượng, Bối cảnh, Sản phẩm hoặc thực hiện, Tiêu chí đánh giá",
+      "Chủ đề, Yêu cầu cần đạt, Ma trận, Bản đặc tả, Hệ thống câu hỏi, Biểu điểm chuẩn"
+    ],
     "answer": 2,
-    "explanation": "Khung GRASPS viết tắt của Goal (Mục tiêu), Role (Vai trò), Audience (Đối tượng), Situation (Bối cảnh), Product/Performance (Sản phẩm/Thực hiện) và Standards (Tiêu chí/Chuẩn đánh giá). Các phương án B, A, D trộn lẫn với cấu trúc bài tập thông thường hoặc quy trình thiết kế đề kiểm tra.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "nhan-biet",
+    "explanation": "Khung GRASPS gồm sáu yếu tố theo đúng trình tự: Mục tiêu, Vai trò, Đối tượng tiếp nhận, Bối cảnh thực hiện, Sản phẩm hoặc hành động thực hiện và Tiêu chí hay chuẩn đánh giá (C). Các phương án A, B và D đều đánh tráo sang cấu trúc bài tập thông thường hoặc các thành phần trong quy trình xây dựng đề kiểm tra định kì.",
     "optionRationales": [
-      "Sai: liệt kê các thành phần của bài tập và đề kiểm tra thông thường thay vì 6 yếu tố GRASPS.",
-      "Sai: trộn lẫn yếu tố quy trình thiết kế với cấu trúc bài tập đánh giá 6 thành phần.",
-      "Đúng: tương ứng chính xác 6 chữ cái GRASPS: Goal, Role, Audience, Situation, Product/Performance và Standards.",
-      "Sai: liệt kê các bước và công cụ thuộc quy trình thiết kế đề kiểm tra định kì."
-   ],
+      "Sai: liệt kê các yếu tố kĩ thuật của một bài tập hoặc đề kiểm tra thông thường, không tương ứng sáu chữ cái GRASPS.",
+      "Sai: pha trộn yếu tố quy trình tổ chức đánh giá với cấu trúc sáu thành phần bài tập đánh giá.",
+      "Đúng: tương ứng chính xác và đầy đủ sáu yếu tố cấu thành của khung thiết kế nhiệm vụ xác thực GRASPS.",
+      "Sai: đây là chuỗi thành phần thuộc quy trình thiết kế đề kiểm tra định kì, không phải khung GRASPS."
+    ],
     "misconceptionTags": [
       "concept-confusion",
       "concept-confusion",
       null,
       "classification-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-040",
@@ -1235,29 +1240,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "bai-tap-de-kt",
     "difficulty": 1,
     "tag": "cong-cu",
-    "question": "Khi phân tích cấu trúc biểu hiện bề mặt của một đề kiểm tra hoàn chỉnh, thành phần nào sau đây **KHÔNG** xuất hiện trực tiếp trong sản phẩm đề mà thuộc giai đoạn thiết kế trước đó?",
-    "options": [
-      "Phần thông tin chung quy định môn học, thời gian và hình thức tổ chức làm bài",
-      "Phần nội dung đề gồm hệ thống câu hỏi hoặc nhiệm vụ đánh giá cụ thể cho học sinh",
-      "Phần đáp án, hướng dẫn chấm và biểu điểm kèm theo để diễn giải kết quả bài làm",
-      "Phần ma trận hai chiều phân bổ tỉ lệ phần trăm nội dung và mức độ tư duy"
-   ],
-    "answer": 3,
-    "explanation": "Ma trận hai chiều phân bổ tỉ lệ nội dung và mức độ tư duy (D) là công cụ thuộc giai đoạn thiết kế kĩ thuật trước đó, không xuất hiện trực tiếp trên sản phẩm đề phát cho học sinh. Các phương án A, B và C đều sai vì thông tin chung, nội dung đề và đáp án – hướng dẫn chấm đều thuộc bốn thành phần cấu trúc biểu hiện trực tiếp của đề kiểm tra hoàn chỉnh.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "nhan-biet",
+    "question": "Khi phân tích cấu trúc biểu hiện trực tiếp của một bộ đề kiểm tra hoàn chỉnh, yếu tố nào sau đây **không** hiện diện trên sản phẩm đề mà thuộc khâu thiết kế trước đó?",
+    "options": [
+      "Phần thông tin chung quy định rõ môn học, thời lượng và hình thức tổ chức làm bài",
+      "Phần nội dung đề bao gồm hệ thống câu hỏi hoặc nhiệm vụ đánh giá dành cho học sinh",
+      "Phần đáp án, hướng dẫn chấm và biểu điểm đi kèm để diễn giải thống nhất kết quả bài làm",
+      "Phần ma trận hai chiều phân bổ tỉ trọng đơn vị kiến thức và các mức độ nhận thức"
+    ],
+    "answer": 3,
+    "explanation": "Trong lí luận đo lường và đánh giá, ma trận đề kiểm tra là công cụ kĩ thuật ở giai đoạn thiết kế nhằm bảo đảm sự liên kết giữa mục tiêu, nội dung và mức độ nhận thức; nó được chuyển hóa thành câu hỏi chứ không xuất hiện trực tiếp trên sản phẩm đề kiểm tra (D). Ba thành phần ở A, B và C đều thuộc cấu trúc biểu hiện trực tiếp của bộ đề kiểm tra hoàn chỉnh.",
     "optionRationales": [
-      "Sai: phần thông tin chung xuất hiện trực tiếp ở đầu đề kiểm tra phát cho học sinh.",
-      "Sai: phần nội dung câu hỏi/nhiệm vụ là thân bài trực tiếp của sản phẩm đề kiểm tra.",
-      "Sai: phần đáp án, hướng dẫn chấm và biểu điểm là thành phần cấu trúc đi kèm hoàn chỉnh của bộ đề.",
-      "Đúng: Ma trận đề kiểm tra thuộc giai đoạn thiết kế kĩ thuật trước đó, không in trực tiếp trên đề phát cho học sinh."
-   ],
+      "Sai: phần thông tin chung hiện diện trực tiếp ở đầu đề kiểm tra để định hướng học sinh làm bài.",
+      "Sai: hệ thống câu hỏi hoặc nhiệm vụ là bộ phận trung tâm trực tiếp của sản phẩm đề kiểm tra.",
+      "Sai: đáp án, hướng dẫn chấm và biểu điểm là thành phần đi kèm trực tiếp của bộ đề hoàn chỉnh.",
+      "Đúng: ma trận hai chiều thuộc giai đoạn thiết kế kĩ thuật trước đó, không in trực tiếp như thành phần bề mặt của đề."
+    ],
     "misconceptionTags": [
       "classification-error",
       "classification-error",
       "classification-error",
       null
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-041",
@@ -1266,29 +1271,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "bai-tap-de-kt",
     "difficulty": 2,
     "tag": "ly-thuyet",
-    "question": "Nguyên tắc \"thiết kế ngược\" kết hợp với yêu cầu xây dựng tiêu chí đánh giá đòi hỏi điều gì khi thiết kế bài tập đánh giá?",
-    "options": [
-      "Xuất phát từ mục tiêu và minh chứng cần đo, đồng thời xây dựng tiêu chí song song với nhiệm vụ",
-      "Xây dựng ngữ cảnh thú vị trước rồi mới tìm yêu cầu cần đạt tương ứng để gán vào bài tập đánh giá",
-      "Tổ chức cho học sinh hoàn thành sản phẩm trước rồi giáo viên mới xây dựng Rubric dựa trên bài tốt nhất",
-      "Ưu tiên thiết kế các bài tập đóng có đáp án cố định trước khi cân nhắc mục tiêu năng lực chủ đề"
-   ],
-    "answer": 0,
-    "explanation": "Thiết kế ngược yêu cầu bắt đầu từ mục tiêu và minh chứng mong muốn rồi mới thiết kế nhiệm vụ, đồng thời tiêu chí hay Phiếu đánh giá theo tiêu chí (Rubric) cần được xây dựng song song với thiết kế nhiệm vụ để bảo đảm nhất quán và độ tin cậy (A). Các phương án B, C và D đều đảo ngược trình tự thiết kế ngược hoặc tách rời khâu xây dựng tiêu chí khỏi thiết kế nhiệm vụ.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "Sự kết hợp giữa nguyên tắc \"thiết kế ngược\" và yêu cầu xây dựng tiêu chí đánh giá đòi hỏi giáo viên thực hiện trình tự nào khi xây dựng bài tập đánh giá?",
+    "options": [
+      "Bắt đầu từ mục tiêu và minh chứng cần đo, đồng thời xây dựng tiêu chí song song với nhiệm vụ",
+      "Chọn trước ngữ cảnh thực tiễn hấp dẫn rồi mới đối chiếu yêu cầu cần đạt tương ứng để gán vào đề",
+      "Cho học sinh hoàn thiện sản phẩm trước rồi căn cứ bài làm nổi trội nhất để lập thang tiêu chí chấm",
+      "Thiết kế xong hệ thống bài tập đóng có đáp án cố định rồi mới xác định mục tiêu năng lực chủ đề"
+    ],
+    "answer": 0,
+    "explanation": "Nguyên tắc \"thiết kế ngược\" yêu cầu đi từ kết quả mong đợi (mục tiêu, yêu cầu cần đạt) sang xác định minh chứng đánh giá rồi mới thiết kế nhiệm vụ; đồng thời, việc xây dựng tiêu chí hay phiếu đánh giá theo tiêu chí phải tiến hành song song với thiết kế nhiệm vụ để bảo đảm sự nhất quán, minh bạch và độ tin cậy (A). Các phương án B, C và D đều đảo ngược trình tự thiết kế hoặc tách rời tiêu chí khỏi quá trình thiết kế nhiệm vụ.",
     "optionRationales": [
-      "Đúng: kết hợp đúng tinh thần thiết kế ngược (mục tiêu -> minh chứng -> nhiệm vụ) với yêu cầu xây dựng tiêu chí đánh giá song song với nhiệm vụ.",
-      "Sai: đi từ ngữ cảnh trước rồi mới gán yêu cầu cần đạt là đảo ngược hoàn toàn quy trình thiết kế ngược.",
-      "Sai: xây dựng Rubric sau khi học sinh đã làm xong sản phẩm làm mất tính minh bạch và định hướng học tập.",
-      "Sai: ưu tiên chọn dạng bài tập đóng trước khi cân nhắc mục tiêu năng lực đi ngược nguyên tắc xuất phát từ mục tiêu."
-   ],
+      "Đúng: tuân thủ đúng logic thiết kế ngược (mục tiêu → minh chứng → nhiệm vụ) và tích hợp xây dựng tiêu chí song song với nhiệm vụ.",
+      "Sai: đi từ ngữ cảnh trước rồi mới gán yêu cầu cần đạt là làm ngược quy trình, dễ dẫn đến đánh giá lệch mục tiêu.",
+      "Sai: xây dựng tiêu chí sau khi học sinh nộp bài làm mất tính minh bạch và không định hướng được quá trình học tập.",
+      "Sai: chọn dạng bài tập trước khi xác định mục tiêu năng lực vi phạm nguyên tắc xuất phát từ yêu cầu cần đạt."
+    ],
     "misconceptionTags": [
       null,
       "sequence-error",
       "sequence-error",
       "sequence-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-042",
@@ -1297,60 +1302,60 @@ window.QUIZ_DATA.dggd.push(
     "sub": "bai-tap-de-kt",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Trong phân loại bài tập đánh giá theo mức độ mở và tính xác thực, đặc trưng nổi bật giúp phân biệt bài tập thực tiễn với bài tập đóng là gì?",
-    "options": [
-      "Bài tập thực tiễn thiên về yêu cầu điền tên các bộ phận còn thiếu vào sơ đồ mẫu theo đáp án cố định",
-      "Bài tập thực tiễn gắn với vấn đề có thật ở địa phương và đòi hỏi giải thích hoặc đề xuất giải pháp hữu ích",
-      "Bài tập thực tiễn thường được triển khai bằng trắc nghiệm khách quan trên máy tính nhằm chấm nhanh",
-      "Bài tập thực tiễn không cần tiêu chí đánh giá cụ thể vì sản phẩm mang tính cá nhân hóa rất cao của học sinh"
-   ],
-    "answer": 1,
-    "explanation": "Bài tập thực tiễn gắn với tình huống, vấn đề có thật trong đời sống, lao động, sản xuất ở địa phương, yêu cầu học sinh vận dụng kiến thức để giải thích hiện tượng hoặc đề xuất, thực hiện giải pháp hữu ích (B). Phương án A mô tả đặc trưng bài tập đóng; phương án C sai vì bài tập thực tiễn thường là nhiệm vụ mở/thực hành; phương án D sai vì sản phẩm mở càng cần tiêu chí/Rubric rõ ràng.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "Trong phân loại bài tập đánh giá theo mức độ mở và tính xác thực, đặc trưng bản chất phân biệt bài tập thực tiễn với bài tập đóng là gì?",
+    "options": [
+      "Bài tập thực tiễn yêu cầu điền đúng tên các bộ phận còn thiếu vào sơ đồ mẫu theo đáp án duy nhất",
+      "Bài tập thực tiễn gắn với vấn đề có thật ở địa phương, đòi hỏi giải thích hoặc đề xuất giải pháp",
+      "Bài tập thực tiễn được tổ chức chủ yếu bằng trắc nghiệm nhiều lựa chọn trên máy để chấm nhanh",
+      "Bài tập thực tiễn hạn chế dùng tiêu chí chấm tường minh nhằm khuyến khích tính cá nhân hóa tối đa"
+    ],
+    "answer": 1,
+    "explanation": "Bài tập thực tiễn đặt người học trước những vấn đề có thật trong đời sống, lao động hoặc cộng đồng địa phương, yêu cầu vận dụng kiến thức để giải thích hiện tượng hoặc đề xuất, triển khai giải pháp hữu ích (B). Phương án A mô tả bài tập đóng; phương án C nhầm về phương thức tổ chức vì bài tập thực tiễn thường mang tính mở hoặc thực hành; phương án D sai vì nhiệm vụ càng mở càng cần tiêu chí đánh giá rõ ràng để bảo đảm công bằng và độ tin cậy.",
     "optionRationales": [
-      "Sai: điền tên bộ phận vào sơ đồ mẫu theo đáp án cố định là đặc trưng của bài tập đóng.",
-      "Đúng: bài tập thực tiễn gắn với vấn đề có thật ở địa phương và yêu cầu giải thích hoặc đề xuất giải pháp hữu ích.",
-      "Sai: bài tập thực tiễn thường mang tính mở hoặc thực hành, không thu hẹp vào trắc nghiệm khách quan trên máy.",
-      "Sai: sản phẩm cá nhân hóa càng đòi hỏi tiêu chí đánh giá rõ ràng để bảo đảm tính khách quan."
-   ],
+      "Sai: điền từ vào sơ đồ theo đáp án cố định là đặc trưng điển hình của bài tập đóng.",
+      "Đúng: gắn với vấn đề có thật của đời sống địa phương và yêu cầu giải thích hoặc đề xuất giải pháp là cốt lõi của bài tập thực tiễn.",
+      "Sai: bài tập thực tiễn thường là nhiệm vụ mở hoặc thực hành, không thu hẹp vào trắc nghiệm nhiều lựa chọn trên máy.",
+      "Sai: tính mở và cá nhân hóa đòi hỏi phiếu đánh giá theo tiêu chí càng tường minh để tránh chấm cảm tính."
+    ],
     "misconceptionTags": [
       "concept-confusion",
       null,
       "classification-error",
       "reversal"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-043",
     "type": "mcq",
     "topic": "chuong3",
     "sub": "bai-tap-de-kt",
-    "difficulty": 2,
+    "difficulty": 1,
     "tag": "tt-27-22",
-    "question": "Theo hướng dẫn xây dựng ma trận đề kiểm tra định kì bậc trung học (Công văn 7991/BGDĐT-GDTrH) minh họa trong giáo trình, một câu trắc nghiệm Đúng/Sai gồm 4 ý (tối đa 1,0 điểm) được tính điểm theo mức độ chính xác như thế nào?",
-    "options": [
-      "Mỗi ý trả lời đúng được tính đều 0,25 điểm, không phụ thuộc tổng số ý trả lời đúng trong câu",
-      "Đúng từ 2 ý trở xuống không có điểm; đúng 3 ý được 0,5 và đúng cả 4 ý được 1,0 điểm",
-      "Đúng 1 ý được 0,1; 2 ý được 0,25; 3 ý được 0,5 và đúng cả 4 ý được 1,0 điểm",
-      "Đúng 1 ý được 0,2; 2 ý được 0,4; 3 ý được 0,7 và đúng cả 4 ý được 1,0 điểm"
-   ],
-    "answer": 2,
-    "explanation": "Theo hướng dẫn định dạng đề kiểm tra định kì (Công văn 7991) trong giáo trình, câu Đúng/Sai 4 ý có điểm lũy tiến nhằm hạn chế đoán mò: đúng 1 ý = 0,1 điểm; 2 ý = 0,25 điểm; 3 ý = 0,5 điểm; 4 ý = 1,0 điểm. Các phương án A, B, D đều sai thang quy đổi điểm.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "nhan-biet",
+    "question": "Theo hướng dẫn xây dựng đề kiểm tra định kì bậc trung học tại Công văn 7991/BGDĐT-GDTrH, điểm số của một câu trắc nghiệm Đúng/Sai gồm bốn ý (tối đa 1,0 điểm) được tính như thế nào?",
+    "options": [
+      "Mỗi ý trả lời đúng được tính đều 0,25 điểm, không phụ thuộc tổng số ý làm đúng trong cùng câu",
+      "Làm đúng từ hai ý trở xuống không ghi điểm; đúng ba ý được 0,5 và đúng cả bốn ý được 1,0 điểm",
+      "Đúng một ý được 0,1; hai ý được 0,25; ba ý được 0,5 và đúng cả bốn ý được trọn vẹn 1,0 điểm",
+      "Đúng một ý được 0,2; hai ý được 0,4; ba ý được 0,7 và đúng cả bốn ý được trọn vẹn 1,0 điểm"
+    ],
+    "answer": 2,
+    "explanation": "Theo hướng dẫn tại Công văn 7991/BGDĐT-GDTrH, câu trắc nghiệm Đúng/Sai bốn ý áp dụng cơ chế điểm lũy tiến nhằm hạn chế tác động của đoán mò ngẫu nhiên: đúng 1 ý đạt 0,1 điểm; 2 ý đạt 0,25 điểm; 3 ý đạt 0,5 điểm và 4 ý đạt 1,0 điểm (C). Phương án A tính tuyến tính làm tăng điểm kì vọng khi đoán mò; phương án B và D sai các mốc quy đổi theo quy định hiện hành.",
     "optionRationales": [
-      "Sai: tính đều 0,25 điểm/ý không tạo cơ chế lũy tiến để hạn chế đoán mò theo Công văn 7991.",
-      "Sai: quy định sai ngưỡng tối thiểu vì đúng 1 ý hoặc 2 ý vẫn được ghi nhận điểm tương ứng.",
-      "Đúng: Công văn 7991 quy định thang điểm lũy tiến cho câu Đúng/Sai 4 ý là 0,1; 0,25; 0,5 và 1,0 điểm.",
-      "Sai: sai các mốc quy đổi điểm trung gian (0,2 / 0,4 / 0,7 không phải quy ước của Công văn 7991)."
-   ],
+      "Sai: cách chia đều 0,25 điểm mỗi ý không tạo cơ chế lũy tiến để hạn chế đoán mò theo Công văn 7991.",
+      "Sai: quy định hiện hành vẫn ghi nhận điểm khi học sinh trả lời đúng một ý (0,1) hoặc hai ý (0,25).",
+      "Đúng: thang điểm lũy tiến chuẩn theo Công văn 7991 cho câu Đúng/Sai bốn ý là 0,1 – 0,25 – 0,5 – 1,0 điểm.",
+      "Sai: các mốc 0,2 – 0,4 – 0,7 không đúng với quy ước tính điểm của Công văn 7991."
+    ],
     "misconceptionTags": [
       "threshold-error",
       "threshold-error",
       null,
       "threshold-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-044",
@@ -1359,29 +1364,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "bai-tap-de-kt",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Khi thiết kế hướng dẫn chấm cho câu hỏi tự luận hoặc nhiệm vụ mở trong đề kiểm tra định kì, yêu cầu nào sau đây giúp bảo đảm vừa khách quan vừa đánh giá đúng năng lực?",
+    "cognitiveLevel": "van-dung",
+    "context": "Khi chấm bài kiểm tra tự luận môn Giáo dục kinh tế và pháp luật 10, hai giáo viên cùng chấm một bài lập luận về giải pháp tiêu dùng tiết kiệm nhưng lệch nhau 1,5 điểm vì một người chỉ chấm khớp câu chữ đáp án mẫu, còn người kia cho điểm theo cảm nhận tổng thể.",
+    "question": "Biện pháp thiết kế hướng dẫn chấm nào sau đây khắc phục được cả hai sai lệch trên mà vẫn bảo đảm đánh giá đúng năng lực?",
     "options": [
-      "Chấm theo đáp án mẫu cố định, đòi hỏi học sinh diễn đạt trùng khớp từng câu chữ với bài mẫu của giáo viên",
-      "Chia nhỏ điểm đến từng lỗi chính tả để tổng điểm phản ánh đầy đủ mức độ cẩn thận trong trình bày bài làm",
-      "Giao toàn quyền quyết định điểm số theo cảm nhận tổng thể của giáo viên chấm mà không cần biểu điểm kèm theo",
-      "Kết hợp mô tả tiêu chí/ý chính rõ ràng với nguyên tắc ghi nhận các cách lập luận hợp lí khác"
-   ],
+      "Quy định đáp án mẫu chi tiết từng câu chữ và yêu cầu mọi giáo viên trừ điểm nếu diễn đạt khác mẫu",
+      "Chia nhỏ khung điểm theo số lượng lỗi chính tả và trình bày để thống nhất con số chấm giữa giáo viên",
+      "Giao mỗi giáo viên tự quyết định điểm dựa trên ấn tượng tổng thể rồi lấy trung bình cộng hai lần chấm",
+      "Mô tả tường minh các tiêu chí hoặc ý chính kèm nguyên tắc ghi nhận những cách lập luận hợp lí khác"
+    ],
     "answer": 3,
-    "explanation": "Dù chấm theo ý hay theo Rubric, hướng dẫn chấm tự luận cần mô tả tiêu chí đủ rõ để định hướng chấm thống nhất, đồng thời ghi nhận các cách lập luận hợp lí khác nhau (D). Phương án A quá cứng nhắc, triệt tiêu tư duy độc lập; phương án B làm lệch mục tiêu đánh giá năng lực sang lỗi hình thức; phương án C gây chủ quan và làm giảm độ tin cậy.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "thong-hieu",
+    "explanation": "Độ lệch điểm phát sinh từ hai thái cực: chấm máy móc theo câu chữ (làm giảm tính giá trị đo năng lực lập luận) và chấm cảm tính không tiêu chí (làm giảm độ tin cậy giữa các người chấm). Hướng dẫn chấm chuẩn cần mô tả tường minh các tiêu chí hoặc ý cốt lõi theo mức độ, đồng thời nêu rõ nguyên tắc công nhận các phương án lập luận hợp lí khác ngoài bài mẫu (D). Phương án A cứng nhắc; phương án B đánh lệch trọng tâm sang hình thức; phương án C vẫn duy trì cảm tính dù lấy trung bình.",
     "optionRationales": [
-      "Sai: ép học sinh diễn đạt trùng khớp từng chữ với bài mẫu làm triệt tiêu tư duy độc lập và tính mở của nhiệm vụ.",
-      "Sai: trừ điểm chi li theo lỗi chính tả làm lệch trọng tâm đánh giá năng lực chuyên môn sang hình thức.",
-      "Sai: chấm hoàn toàn theo cảm nhận tổng thể không có biểu điểm làm giảm nghiêm trọng độ tin cậy.",
-      "Đúng: kết hợp tiêu chí hoặc ý chính tường minh với nguyên tắc công nhận lập luận hợp lí khác bảo đảm cả khách quan lẫn đánh giá đúng năng lực."
-   ],
+      "Sai: chấm khớp từng câu chữ triệt tiêu tư duy độc lập và không phù hợp bản chất câu hỏi tự luận mở.",
+      "Sai: tập trung vào lỗi chính tả và trình bày làm chệch mục tiêu đo năng lực giải quyết vấn đề kinh tế – pháp luật.",
+      "Sai: lấy trung bình hai cảm nhận chủ quan không tạo ra chuẩn chung để bảo đảm độ tin cậy và phản hồi tiến bộ.",
+      "Đúng: kết hợp tiêu chí tường minh với nguyên tắc công nhận lập luận hợp lí khác bảo đảm đồng thời độ tin cậy và tính giá trị."
+    ],
     "misconceptionTags": [
       "scope-confusion",
       "concept-confusion",
       "contextual-misapplication",
       null
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-045",
@@ -1390,30 +1396,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "bai-tap-de-kt",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Trong môn Tự nhiên và Xã hội 3, giáo viên giao nhiệm vụ: \"Lấy hai chậu đất trồng 5 cây đậu xanh giống nhau, đặt một chậu ở nơi đủ ánh sáng và một chậu ở nơi thiếu ánh sáng, giữ ẩm như nhau trong một tuần. Ghi chép chiều cao, đặc điểm thân và lá của hai chậu cây, so sánh và rút ra nhận xét.\"",
-    "question": "Nhiệm vụ trên thuộc dạng bài tập đánh giá năng lực nào và cần kết hợp công cụ nào để đánh giá trọn vẹn cả quá trình lẫn sản phẩm?",
-    "options": [
-      "Nhiệm vụ thực nghiệm; phối hợp bảng kiểm hoặc Rubric theo dõi tiến trình và kết quả",
-      "Bài tập tái hiện kiến thức; phối hợp câu hỏi trắc nghiệm nhiều lựa chọn vào cuối tuần",
-      "Bài tập tình huống ra quyết định; phối hợp đề kiểm tra tự luận đóng trong 15 phút cuối",
-      "Bài tập đóng chuẩn hóa; phối hợp đáp án mẫu cố định về chiều cao tiêu chuẩn của cây đậu"
-   ],
-    "answer": 0,
-    "explanation": "Nhiệm vụ yêu cầu tiến hành thí nghiệm đối chứng (đủ sáng – thiếu sáng), quan sát, ghi chép dữ liệu và rút nhận xét nên thuộc dạng bài tập thực nghiệm, cần phối hợp bảng kiểm hoặc Rubric để đánh giá cả quá trình lẫn sản phẩm (A). Các phương án B, C và D đều phân loại sai dạng bài tập và đề xuất công cụ không đo được tiến trình thực hành.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "context": "Trong môn Tự nhiên và Xã hội 3, giáo viên giao nhiệm vụ: \"Trồng 5 hạt đậu xanh vào hai chậu đất giống nhau, đặt một chậu nơi đủ ánh sáng và một chậu nơi thiếu ánh sáng, tưới ẩm như nhau trong một tuần. Đo và ghi chép chiều cao, màu lá của hai chậu cây, so sánh và rút ra nhận xét.\"",
+    "question": "Nhiệm vụ trên thuộc dạng bài tập đánh giá nào và cần phối hợp công cụ nào để đánh giá trọn vẹn cả tiến trình lẫn kết quả?",
+    "options": [
+      "Bài tập thực nghiệm; kết hợp bảng kiểm hoặc phiếu đánh giá theo tiêu chí theo dõi quá trình và sản phẩm",
+      "Bài tập tái hiện kiến thức; kết hợp bộ câu hỏi trắc nghiệm nhiều lựa chọn vào tiết ôn tập cuối tuần",
+      "Bài tập tình huống ra quyết định; kết hợp câu hỏi tự luận đóng thực hiện trong mười lăm phút cuối",
+      "Bài tập đóng chuẩn hóa; kết hợp đáp án mẫu quy định con số chiều cao chuẩn cố định của cây đậu xanh"
+    ],
+    "answer": 0,
+    "explanation": "Nhiệm vụ yêu cầu học sinh tự thiết lập thí nghiệm đối chứng (đủ sáng – thiếu sáng), kiểm soát biến số giữ ẩm, quan sát ghi chép số liệu trong một tuần và rút ra kết luận khoa học nên thuộc dạng bài tập thực nghiệm. Để đo trọn vẹn cả thao tác thực hành lẫn bản ghi chép nhận xét, giáo viên cần phối hợp bảng kiểm hoặc phiếu đánh giá theo tiêu chí (A). Các phương án B, C và D đều phân loại sai dạng bài tập và chọn công cụ không nắm bắt được tiến trình thực nghiệm.",
     "optionRationales": [
-      "Đúng: thí nghiệm đối chứng ánh sáng kèm ghi chép và nhận xét là nhiệm vụ thực nghiệm, cần bảng kiểm hoặc Rubric để đánh giá cả tiến trình và sản phẩm.",
-      "Sai: không phải bài tập tái hiện kiến thức và câu hỏi nhiều lựa chọn không quan sát được tiến trình thực nghiệm.",
-      "Sai: đây là thí nghiệm kiểm chứng khoa học chứ không phải tình huống ra quyết định bằng tự luận đóng.",
-      "Sai: chiều cao cây đậu biến thiên tự nhiên nên không thể dùng đáp án mẫu cố định như bài tập đóng chuẩn hóa."
-   ],
+      "Đúng: thí nghiệm đối chứng ánh sáng kèm ghi chép và nhận xét là bài tập thực nghiệm, cần bảng kiểm hoặc phiếu đánh giá theo tiêu chí cho cả quá trình và sản phẩm.",
+      "Sai: đây không phải bài tập tái hiện và trắc nghiệm nhiều lựa chọn không quan sát được kĩ năng tiến hành thí nghiệm.",
+      "Sai: nhiệm vụ kiểm chứng quy luật tự nhiên này không phải tình huống ra quyết định đo bằng tự luận đóng.",
+      "Sai: chiều cao sinh trưởng của cây đậu biến thiên tự nhiên nên không thể áp đặt con số chuẩn cố định kiểu bài tập đóng."
+    ],
     "misconceptionTags": [
       null,
       "classification-error",
       "classification-error",
       "contextual-misapplication"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-046",
@@ -1422,30 +1428,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "bai-tap-de-kt",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Giáo viên Ngữ văn 8 thiết kế một bài tập đánh giá gồm đầy đủ mục tiêu, ngữ liệu trích đoạn, yêu cầu phân tích, dạng sản phẩm (đoạn văn nghị luận) và bảng Rubric 4 mức. Tuy nhiên, giáo viên không nêu rõ thời gian thực hiện, làm cá nhân hay theo nhóm và có được dùng tài liệu hay không.",
-    "question": "Thiếu sót trên thuộc thành phần nào trong cấu trúc sáu thành phần của bài tập đánh giá và ảnh hưởng trực tiếp tới đặc tính nào?",
-    "options": [
-      "Thiếu thành phần Ngữ cảnh đầu vào; làm mất tính xác thực của bài tập đối với thực tiễn",
-      "Thiếu thành phần Điều kiện thực hiện; làm suy giảm tính khả thi và tính công bằng khi đánh giá",
-      "Thiếu thành phần Sản phẩm đầu ra; khiến giáo viên không có minh chứng trực tiếp để chấm điểm",
-      "Thiếu thành phần Tiêu chí đánh giá; khiến nhiệm vụ học tập không thể trở thành công cụ đánh giá"
-   ],
-    "answer": 1,
-    "explanation": "Thời gian, hình thức (cá nhân/nhóm), phương tiện và tài liệu được phép sử dụng thuộc thành phần thứ 6 là Điều kiện thực hiện, có vai trò bảo đảm tính khả thi, công bằng và phù hợp bối cảnh dạy học (B). Các phương án A, C và D đều sai vì ngữ cảnh đầu vào, sản phẩm đầu ra và tiêu chí đánh giá đã có đầy đủ trong đề bài.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "context": "Giáo viên Ngữ văn 8 thiết kế bài tập đánh giá gồm đầy đủ mục tiêu, trích đoạn văn bản, yêu cầu phân tích, dạng sản phẩm là đoạn văn nghị luận và phiếu đánh giá theo tiêu chí bốn mức. Tuy nhiên, đề bài bỏ trống quy định về thời lượng, hình thức làm cá nhân hay nhóm và quyền sử dụng tài liệu.",
+    "question": "Thiếu sót này thuộc thành phần nào trong cấu trúc sáu thành phần của bài tập đánh giá và tác động trực tiếp tới đặc tính nào?",
+    "options": [
+      "Thiếu thành phần Ngữ cảnh đầu vào; làm suy giảm tính xác thực và sự gần gũi thực tiễn của đề bài",
+      "Thiếu thành phần Điều kiện thực hiện; làm suy giảm tính khả thi và tính công bằng trong đánh giá",
+      "Thiếu thành phần Sản phẩm đầu ra; khiến giáo viên không thu được minh chứng cụ thể để chấm điểm",
+      "Thiếu thành phần Tiêu chí đánh giá; khiến nhiệm vụ học tập chưa đủ căn cứ để trở thành công cụ đo"
+    ],
+    "answer": 1,
+    "explanation": "Thời gian làm bài, hình thức tổ chức (cá nhân hay nhóm), phương tiện và tài liệu được phép sử dụng thuộc thành phần thứ sáu là Điều kiện thực hiện. Thiếu quy định này dễ khiến học sinh thực hiện trong những điều kiện khác nhau (người dùng tài liệu, người không; làm quá giờ), trực tiếp làm suy giảm tính khả thi và tính công bằng khi đánh giá (B). Các thành phần ở A, C và D đều đã xuất hiện đầy đủ trong mô tả tình huống.",
     "optionRationales": [
-      "Sai: bài tập đã có ngữ liệu trích đoạn nên không thiếu thành phần Ngữ cảnh đầu vào.",
-      "Đúng: thời gian, hình thức làm bài và quyền dùng tài liệu thuộc thành phần Điều kiện thực hiện, tác động trực tiếp đến tính khả thi và công bằng.",
-      "Sai: sản phẩm đầu ra đã được xác định rõ là đoạn văn nghị luận.",
-      "Sai: tiêu chí đánh giá đã có đầy đủ thông qua bảng Rubric 4 mức."
-   ],
+      "Sai: bài tập đã có trích đoạn văn bản làm ngữ cảnh đầu vào nên không thiếu thành phần này.",
+      "Đúng: thời lượng, hình thức làm việc và quyền dùng tài liệu thuộc Điều kiện thực hiện, ảnh hưởng trực tiếp tới tính khả thi và công bằng.",
+      "Sai: sản phẩm đầu ra đã được xác định tường minh là đoạn văn nghị luận.",
+      "Sai: tiêu chí đánh giá đã được thiết kế sẵn dưới dạng phiếu đánh giá theo tiêu chí bốn mức."
+    ],
     "misconceptionTags": [
       "contextual-misapplication",
       null,
       "contextual-misapplication",
       "contextual-misapplication"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-047",
@@ -1454,30 +1460,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "bai-tap-de-kt",
     "difficulty": 3,
     "tag": "tt-27-22",
-    "context": "Khi kiểm tra ma trận đề kiểm tra cuối học kì I môn Toán 9 của một giáo viên, tổ trưởng chuyên môn nhận thấy phân bố tỉ lệ điểm theo mức độ tư duy là: Nhận biết 65%, Thông hiểu 25%, Vận dụng 10% (trong đó toàn bộ câu hỏi chỉ là trắc nghiệm nhiều lựa chọn).",
-    "question": "Hạn chế cốt lõi nhất của bản ma trận đề kiểm tra trên so với yêu cầu kĩ thuật hiện hành là gì?",
+    "cognitiveLevel": "van-dung-cao",
+    "context": "Khi thẩm định ma trận đề kiểm tra cuối học kì I môn Toán 9 để chấm nhanh trên máy, một giáo viên xây dựng đề 100% trắc nghiệm nhiều lựa chọn với cơ cấu điểm: Nhận biết 65%, Thông hiểu 25%, Vận dụng 10%, không có câu Đúng/Sai, Trả lời ngắn và Tự luận.",
+    "question": "Xét theo hướng dẫn của Công văn 7991/BGDĐT-GDTrH và quan hệ giữa các yêu cầu đo lường, sai lệch cốt lõi của bản ma trận này là gì?",
     "options": [
-      "Điểm số không chia hết cho bốn nên không thể quy đổi chính xác sang thang điểm mười",
-      "Tỉ lệ mức Thông hiểu quá cao khiến học sinh trung bình không đủ thời gian hoàn thành bài thi",
-      "Thiếu câu hỏi dạng ghép đôi nên không thể bao quát đủ các đơn vị kiến thức của học kì I",
-      "Trọng số câu tái hiện quá lớn làm suy giảm độ phân hóa và chưa đo được năng lực giải quyết vấn đề"
-   ],
+      "Tổng tỉ lệ phần trăm theo ba mức độ không chia hết cho bốn nên khó quy đổi chính xác sang thang mười",
+      "Tỉ trọng mức Thông hiểu chiếm 25% là quá lớn khiến học sinh trung bình không kịp hoàn thành trong giờ",
+      "Thiếu dạng câu hỏi ghép đôi làm đề không thể bao phủ đủ các mạch kiến thức trọng tâm của học kì I",
+      "Đánh đổi tính giá trị đo năng lực để lấy tính khả thi chấm nhanh, lệch xa tỉ lệ 40/30/30 và cơ cấu dạng thức"
+    ],
     "answer": 3,
-    "explanation": "Theo định hướng Công văn 7991 minh họa trong giáo trình (tỉ lệ tham chiếu Biết 40% – Hiểu 30% – Vận dụng 30% và kết hợp nhiều dạng thức), ma trận để mức Nhận biết tới 65% và Vận dụng chỉ 10% sẽ làm đề thiếu tính phân hóa, nặng tái hiện và chưa đo được năng lực giải quyết vấn đề (D). Các phương án A, B và C đều không phản ánh đúng lỗi cấu trúc mức độ nhận thức của ma trận.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "van-dung",
+    "explanation": "Theo hướng dẫn tham chiếu của Công văn 7991/BGDĐT-GDTrH trong giáo trình, đề kiểm tra định kì bậc trung học cần cân đối tỉ lệ mức độ khoảng 40% Nhận biết – 30% Thông hiểu – 30% Vận dụng và phối hợp đa dạng dạng thức (nhiều lựa chọn 30%, Đúng/Sai 20%, trả lời ngắn 20%, tự luận 30%). Việc đẩy Nhận biết lên 65%, ép Vận dụng xuống 10% và chỉ dùng một dạng trắc nghiệm để chấm nhanh đã hi sinh nghiêm trọng tính giá trị đo năng lực giải quyết vấn đề và độ phân hóa để lấy sự tiện lợi chấm bài (D). Các phương án A, B và C đều nhận định sai về kĩ thuật ma trận và quy định hiện hành.",
     "optionRationales": [
-      "Sai: tỉ lệ phần trăm 65% – 25% – 10% vẫn cộng đủ 100% và quy đổi được sang thang điểm 10.",
-      "Sai: tỉ lệ Thông hiểu 25% không hề quá cao so với mức tham chiếu 30%.",
-      "Sai: không bắt buộc mọi đề kiểm tra Toán phải có câu hỏi dạng ghép đôi.",
-      "Đúng: tỉ trọng Nhận biết tới 65% và Vận dụng chỉ 10% làm đề nặng tái hiện, kém phân hóa và thiếu minh chứng năng lực giải quyết vấn đề."
-   ],
+      "Sai: cơ cấu 65% – 25% – 10% vẫn cộng đủ 100% và hoàn toàn quy đổi được sang thang điểm mười.",
+      "Sai: mức Thông hiểu 25% thực chất thấp hơn mức tham chiếu 30% chứ không quá cao.",
+      "Sai: Công văn 7991 không bắt buộc sử dụng dạng câu hỏi ghép đôi trong đề kiểm tra định kì môn Toán.",
+      "Đúng: chỉ rõ bản chất sự đánh đổi bất hợp lí giữa tính khả thi chấm nhanh với tính giá trị đo năng lực, đồng thời đối chiếu trúng chuẩn 40/30/30 và đa dạng dạng thức của Công văn 7991."
+    ],
     "misconceptionTags": [
       "threshold-error",
       "threshold-error",
       "scope-confusion",
       null
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-048",
@@ -1486,30 +1492,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "bai-tap-de-kt",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Ở Bước 6 rà soát đề kiểm tra Vật lí 11, tổ chuyên môn phát hiện một câu tự luận dùng bối cảnh kĩ thuật điều khiển tuabin máy bay phản lực với nhiều thuật ngữ chuyên ngành hàng không chưa giải thích, khiến đa số học sinh không hiểu đề dù nắm vững định luật bảo toàn động lượng.",
-    "question": "Câu hỏi trên vi phạm trực tiếp nguyên tắc biên soạn câu hỏi nào trong quy trình thiết kế đề kiểm tra?",
-    "options": [
-      "Vi phạm nguyên tắc bảo đảm tính chuẩn hóa đồng bộ như các kì thi diện rộng cấp quốc gia",
-      "Vi phạm nguyên tắc sắp xếp câu hỏi theo thứ tự từ nhận biết đến vận dụng trong cấu trúc đề",
-      "Vi phạm nguyên tắc tránh các yếu tố ngoài mục tiêu đánh giá làm nhiễu kết quả đo lường",
-      "Vi phạm nguyên tắc xây dựng phương án nhiễu phản ánh các sai lầm điển hình của học sinh"
-   ],
-    "answer": 2,
-    "explanation": "Giáo trình nhấn mạnh câu hỏi cần tránh các yếu tố không thuộc mục tiêu đánh giá nhưng ảnh hưởng đến kết quả như ngôn ngữ quá phức tạp, bối cảnh xa lạ hoặc thuật ngữ chuyên sâu chưa giải thích — gây nhiễu và giảm tính giá trị (C). Phương án A nhầm sang yêu cầu kì thi chuẩn hóa; phương án B nói về thứ tự câu hỏi; phương án D nhầm sang kĩ thuật viết phương án nhiễu của câu hỏi nhiều lựa chọn.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "context": "Ở bước rà soát đề kiểm tra Vật lí 11, tổ chuyên môn phát hiện một câu tự luận đưa bối cảnh kĩ thuật điều khiển tuabin máy bay phản lực kèm nhiều thuật ngữ chuyên ngành hàng không chưa giải thích, khiến nhiều học sinh nắm vững định luật bảo toàn động lượng vẫn không hiểu yêu cầu đề.",
+    "question": "Câu hỏi trên vi phạm trực tiếp nguyên tắc kĩ thuật nào trong biên soạn câu hỏi kiểm tra, đánh giá?",
+    "options": [
+      "Nguyên tắc bảo đảm quy trình chuẩn hóa đồng bộ như các kì khảo sát diện rộng cấp quốc gia",
+      "Nguyên tắc sắp xếp thứ tự câu hỏi tăng dần từ mức nhận biết đến mức vận dụng trong toàn đề",
+      "Nguyên tắc loại trừ yếu tố ngoài mục tiêu đánh giá gây nhiễu ngôn ngữ và giảm tính giá trị",
+      "Nguyên tắc thiết kế phương án nhiễu bám sát các sai lầm phổ biến thường gặp ở học sinh"
+    ],
+    "answer": 2,
+    "explanation": "Một nguyên tắc cốt lõi khi biên soạn câu hỏi là tránh để các yếu tố ngoài mục tiêu đánh giá (như từ ngữ quá phức tạp, bối cảnh xa lạ hoặc thuật ngữ chuyên ngành chưa giải thích) cản trở việc hiểu đề. Khi học sinh nắm vững kiến thức Vật lí nhưng mất điểm vì không hiểu thuật ngữ hàng không, điểm số đã bị nhiễu bởi yếu tố ngoài mục tiêu và suy giảm tính giá trị (C). Phương án A nhầm với kì thi chuẩn hóa diện rộng; phương án B nói về bố cục đề; phương án D thuộc kĩ thuật viết phương án nhiễu của câu nhiều lựa chọn.",
     "optionRationales": [
-      "Sai: kiểm tra định kì tại lớp không bắt buộc chuẩn hóa đồng bộ như kì thi diện rộng cấp quốc gia.",
-      "Sai: lỗi nằm ở rào cản thuật ngữ chuyên ngành hàng không, không phải thứ tự sắp xếp câu hỏi trong đề.",
-      "Đúng: thuật ngữ hàng không chưa giải thích là yếu tố ngoài mục tiêu (định luật bảo toàn động lượng), gây nhiễu và làm giảm tính giá trị đo lường.",
-      "Sai: tình huống là câu tự luận nên không liên quan đến kĩ thuật viết phương án nhiễu trắc nghiệm."
-   ],
+      "Sai: kiểm tra định kì tại lớp không đòi hỏi quy trình chuẩn hóa đồng bộ như đánh giá diện rộng cấp quốc gia.",
+      "Sai: vấn đề nằm ở rào cản thuật ngữ hàng không trong câu hỏi, không phải thứ tự sắp xếp câu trong đề.",
+      "Đúng: thuật ngữ chuyên ngành chưa giải thích là yếu tố ngoài mục tiêu định luật bảo toàn động lượng, gây nhiễu và làm giảm tính giá trị.",
+      "Sai: ngữ liệu là câu hỏi tự luận nên không liên quan đến nguyên tắc xây dựng phương án nhiễu trắc nghiệm."
+    ],
     "misconceptionTags": [
       "scope-confusion",
       "contextual-misapplication",
       null,
       "classification-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-049",
@@ -1518,30 +1524,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "bai-tap-de-kt",
     "difficulty": 2,
     "tag": "phuong-phap",
-    "context": "Trước khi dạy chủ đề \"Dân tộc và dân số\" (Lịch sử và Địa lí 9), giáo viên giao bài tập yêu cầu học sinh kể tên các dân tộc mình biết và nêu vùng sinh sống quen thuộc của các dân tộc đó để chuẩn bị phân công buổi triển lãm lớp.",
-    "question": "Mục đích sư phạm chính của việc sử dụng bài tập ở thời điểm này là gì?",
-    "options": [
-      "Đánh giá chẩn đoán nhằm nhận diện kiến thức nền và quan niệm ban đầu để điều chỉnh dạy học",
-      "Đánh giá tổng hợp nhằm xác nhận mức độ đạt yêu cầu cần đạt của học sinh sau khi học xong chủ đề",
-      "Đánh giá định kì nhằm lấy điểm số chính thức xếp loại học lực giữa học kì cho từng học sinh",
-      "Đánh giá đồng đẳng nhằm rèn luyện kĩ năng chấm chéo sản phẩm dự án hoàn chỉnh theo Rubric"
-   ],
-    "answer": 0,
-    "explanation": "Sử dụng bài tập trước bài học hoặc chủ đề phục vụ đánh giá chẩn đoán, giúp giáo viên xác định kiến thức nền, kinh nghiệm và quan niệm ban đầu của người học để dẫn dắt và điều chỉnh hoạt động dạy học. Các phương án B, C, D đều sai thời điểm và mục đích đánh giá.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "context": "Trước khi dạy chủ đề \"Dân tộc và dân số\" môn Lịch sử và Địa lí 9, giáo viên giao bài tập nhanh yêu cầu học sinh kể tên các dân tộc mình biết và nêu vùng cư trú quen thuộc của các dân tộc đó để làm cơ sở phân nhóm chuẩn bị triển lãm lớp.",
+    "question": "Mục đích sư phạm chủ yếu của việc sử dụng bài tập ở thời điểm này là gì?",
+    "options": [
+      "Đánh giá chẩn đoán nhằm xác định kiến thức nền và quan niệm ban đầu để điều chỉnh kế hoạch dạy",
+      "Đánh giá tổng hợp nhằm xác nhận mức độ đạt yêu cầu cần đạt của học sinh sau khi kết thúc chủ đề",
+      "Đánh giá định kì nhằm thu thập điểm số chính thức phục vụ xếp loại kết quả học tập giữa học kì",
+      "Đánh giá đồng đẳng nhằm hướng dẫn học sinh chấm chéo sản phẩm dự án triển lãm theo tiêu chí sẵn"
+    ],
+    "answer": 0,
+    "explanation": "Triển khai bài tập ở thời điểm trước khi dạy chủ đề mới phục vụ chức năng đánh giá chẩn đoán, giúp giáo viên nhận diện vốn kiến thức nền, trải nghiệm và những quan niệm ban đầu của học sinh để tổ chức phân nhóm và điều chỉnh tiến trình dạy học phù hợp (A). Các phương án B, C và D đều sai thời điểm thực hiện và mục đích sử dụng kết quả đánh giá.",
     "optionRationales": [
-      "Đúng: giao bài tập trước khi dạy chủ đề để nắm kiến thức nền và quan niệm ban đầu nhằm điều chỉnh dạy học là đánh giá chẩn đoán.",
-      "Sai: đánh giá tổng hợp diễn ra sau khi kết thúc chủ đề để xác nhận mức đạt yêu cầu cần đạt.",
-      "Sai: bài tập khởi động không nhằm lấy điểm định kì xếp loại học lực giữa học kì.",
-      "Sai: học sinh chưa tạo sản phẩm dự án hoàn chỉnh để tổ chức chấm chéo đồng đẳng theo Rubric."
-   ],
+      "Đúng: dùng bài tập trước chủ đề để nắm kiến thức nền và quan niệm ban đầu phục vụ điều chỉnh dạy học là đánh giá chẩn đoán.",
+      "Sai: đánh giá tổng hợp được thực hiện sau khi hoàn tất chủ đề nhằm xác nhận mức đạt yêu cầu cần đạt.",
+      "Sai: bài tập khởi đầu trước bài học không dùng để lấy điểm định kì xếp loại kết quả học tập.",
+      "Sai: học sinh chưa tạo ra sản phẩm triển lãm hoàn chỉnh để tiến hành chấm chéo đồng đẳng theo tiêu chí."
+    ],
     "misconceptionTags": [
       null,
       "timing-error",
       "timing-error",
       "subject-confusion"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-050",
@@ -1550,30 +1556,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "bai-tap-de-kt",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Trong kì kiểm tra cuối học kì môn Mĩ thuật 7, giáo viên ra đề thực hành yêu cầu học sinh thiết kế một bưu thiếp chủ đề bảo vệ thiên nhiên trong 45 phút. Giáo viên chỉ phát tờ đề nêu yêu cầu vẽ mà không kèm theo tiêu chí đánh giá hay thang mô tả mức độ nào khi chấm sản phẩm.",
-    "question": "Thiếu sót này gây ra hệ quả nghiêm trọng nhất nào đối với chất lượng đo lường của đề kiểm tra thực hành?",
+    "cognitiveLevel": "van-dung-cao",
+    "context": "Trong kì kiểm tra cuối học kì môn Mĩ thuật 7 (45 phút), giáo viên ra đề thực hành thiết kế bưu thiếp chủ đề bảo vệ thiên nhiên nhưng chỉ phát lệnh vẽ mà không xây dựng tiêu chí hay thang mô tả mức độ kèm theo, vì lo ngại việc công bố tiêu chí sẽ bó buộc sáng tạo của học sinh.",
+    "question": "Thẩm định nào sau đây phân tích đúng hệ quả đo lường của cách làm trên và đề xuất phương án cân bằng hợp lí nhất?",
     "options": [
-      "Làm mất tính hệ thống về thời gian vì học sinh không biết phải hoàn thành trong 45 phút",
-      "Làm cho đề kiểm tra không còn phù hợp với phương thức tổ chức kiểm tra thực hành tại lớp",
-      "Làm mất cơ hội sáng tạo của học sinh vì bài thực hành bị gò bó vào một đáp án mẫu cố định",
-      "Làm giảm mạnh độ tin cậy, tính minh bạch và khả năng giải trình khi chấm các sản phẩm mở"
-   ],
-    "answer": 3,
-    "explanation": "Đề kiểm tra thực hành gắn với sản phẩm mở bắt buộc phải đi kèm Rubric hoặc bảng kiểm làm thành phần hướng dẫn chấm; thiếu tiêu chí tường minh sẽ dẫn đến chấm cảm tính, giảm độ tin cậy, tính nhất quán và minh bạch (D). Phương án A sai vì đề đã nêu rõ 45 phút; phương án B sai vì đề vẫn tổ chức thực hành được; phương án C trái với tình huống đề mở.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "van-dung",
+      "Gây thiếu công bằng về thời gian thực hiện; cần rút ngắn thời lượng làm bài còn 30 phút để thống nhất",
+      "Làm giảm độ tin cậy và khả năng giải trình; cần bổ sung phiếu đánh giá theo tiêu chí mở về chất lượng",
+      "Làm mất tính thực hành của đề kiểm tra; cần chuyển toàn bộ sang trắc nghiệm nhiều lựa chọn về bố cục",
+      "Gây gò bó ý tưởng sáng tạo của học sinh; cần bổ sung một mẫu bưu thiếp chuẩn để cả lớp vẽ theo đúng mẫu"
+    ],
+    "answer": 1,
+    "explanation": "Lập luận của giáo viên mắc ngộ nhận phổ biến khi đối lập tiêu chí đánh giá với sự sáng tạo. Việc chấm sản phẩm thực hành mở mà không có tiêu chí tường minh làm điểm số lệ thuộc cảm tính, suy giảm nghiêm trọng độ tin cậy, tính minh bạch và khả năng giải trình phản hồi cho người học. Giải pháp cân bằng tốt nhất giữa độ tin cậy và tính giá trị (giữ không gian sáng tạo) là xây dựng phiếu đánh giá theo tiêu chí tập trung vào các chiều cạnh chất lượng (thông điệp, bố cục, hài hòa màu sắc, nét độc đáo) thay vì áp đặt mẫu cố định (B). Phương án A sai vì thời lượng 45 phút đã rõ; phương án C làm mất tính giá trị đo năng lực tạo hình; phương án D mới thực sự triệt tiêu sáng tạo.",
     "optionRationales": [
-      "Sai: đề kiểm tra đã quy định rõ thời lượng thực hiện là 45 phút.",
-      "Sai: thiếu tiêu chí chấm không làm thay đổi hình thức tổ chức kiểm tra thực hành tại lớp.",
-      "Sai: ngược lại, đề không gò bó đáp án mẫu cố định mà đang thiếu chuẩn mô tả để chấm công bằng.",
-      "Đúng: chấm sản phẩm mở mà không có tiêu chí hay thang mô tả khiến việc cho điểm dễ cảm tính, giảm mạnh độ tin cậy và minh bạch."
-   ],
+      "Sai: đề kiểm tra đã quy định rõ thời lượng 45 phút; rút ngắn thời gian không giải quyết được lỗ hổng thiếu tiêu chí chấm.",
+      "Đúng: chỉ rõ hệ quả suy giảm độ tin cậy, khả năng giải trình và đề xuất phiếu đánh giá theo tiêu chí mở để cân bằng cả khách quan lẫn sáng tạo.",
+      "Sai: chuyển sang trắc nghiệm nhiều lựa chọn làm mất tính giá trị đo năng lực thực hành sáng tạo nghệ thuật.",
+      "Sai: đưa một mẫu bưu thiếp cố định để vẽ theo mới là cách làm triệt tiêu tính sáng tạo của nhiệm vụ thực hành mở."
+    ],
     "misconceptionTags": [
       "contextual-misapplication",
-      "concept-confusion",
-      "reversal",
-      null
-   ]
+      null,
+      "validity-reliability-tradeoff",
+      "reversal"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-051",
@@ -1582,29 +1588,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 1,
     "tag": "cong-cu",
-    "question": "Trong ba thành phần chính của Phiếu đánh giá theo tiêu chí (Rubric), thành phần nào được xem là quan trọng nhất vì giải thích rõ lí do một sản phẩm đạt mức độ cụ thể?",
-    "options": [
-      "Danh mục thông tin hành chính về tên học sinh và ngày đánh giá",
-      "Mô tả chi tiết biểu hiện cho từng mức độ của mỗi tiêu chí",
-      "Các mức độ số học từ thấp đến cao trên trục thang đo tổng thể",
-      "Tên các tiêu chí khái quát cần quan sát của hoạt động học tập"
-   ],
-    "answer": 1,
-    "explanation": "Phiếu đánh giá theo tiêu chí (Rubric) gồm 3 thành phần: Tiêu chí, Thang đo mức độ và Mô tả cho từng mức độ; trong đó Mô tả chi tiết từng mức độ là quan trọng nhất vì giải thích rõ vì sao sản phẩm đạt mức đó (B). Phương án A chỉ là thông tin hành chính; phương án C và D là hai thành phần cấu trúc cần thiết nhưng nếu thiếu phần mô tả mức độ thì vẫn không thể chấm khách quan.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "nhan-biet",
+    "question": "Trong cấu trúc ba thành phần cốt lõi của Phiếu đánh giá theo tiêu chí (Rubric), thành phần nào giữ vai trò quan trọng nhất trong việc làm rõ căn cứ xếp mức cho một sản phẩm học tập?",
+    "options": [
+      "Hệ thống tiêu chí xác định các phương diện trọng tâm cần quan sát của hoạt động",
+      "Lời mô tả cụ thể biểu hiện chất lượng ứng với từng mức độ của mỗi tiêu chí",
+      "Thang đo mức độ phân bậc chất lượng từ thấp lên cao theo chữ hoặc theo số",
+      "Bảng trọng số quy đổi điểm giữa các tiêu chí sang thang điểm mười tổng kết"
+    ],
+    "answer": 1,
+    "explanation": "Phiếu đánh giá theo tiêu chí (Rubric) gồm ba thành phần chính: tiêu chí, thang đo mức độ và mô tả cho từng mức độ. Trong đó, lời mô tả chi tiết biểu hiện ở từng mức độ của mỗi tiêu chí (B) là thành phần quan trọng nhất vì giải thích tường minh lí do sản phẩm hay quá trình đạt mức đó, giúp giảm chủ quan và định hướng cải thiện. Tiêu chí (A) và thang đo mức độ (C) là hai thành phần cần thiết nhưng chưa phân định được ranh giới chất lượng cụ thể; bảng trọng số quy đổi (D) chỉ là yếu tố bổ trợ khi lượng hóa điểm số.",
     "optionRationales": [
-      "Sai: tên học sinh và ngày đánh giá chỉ là thông tin hành chính, không thuộc ba thành phần cốt lõi của Rubric.",
-      "Đúng: mô tả chi tiết biểu hiện cho từng mức độ của mỗi tiêu chí là phần quan trọng nhất vì làm rõ căn cứ xếp mức.",
-      "Sai: trục mức độ số học mới cho biết thứ bậc mà chưa giải thích biểu hiện chất lượng để đạt mức đó.",
-      "Sai: tên tiêu chí mới xác định nội dung cần quan sát, chưa phân định ranh giới giữa các mức chất lượng."
-   ],
+      "Sai: hệ thống tiêu chí mới xác định những phương diện cần quan sát, chưa chỉ rõ ngưỡng chất lượng để xếp vào từng bậc.",
+      "Đúng: lời mô tả biểu hiện cho từng mức độ là thành phần quan trọng nhất vì cung cấp căn cứ tường minh để đối chiếu, xếp mức và phản hồi.",
+      "Sai: thang đo mức độ mới nêu nhãn thứ bậc (như 1–4 hay Đạt–Tốt), chưa giải thích đặc điểm sản phẩm ở mỗi bậc.",
+      "Sai: bảng trọng số quy đổi chỉ phục vụ đánh giá định lượng khi tính điểm, không thuộc ba thành phần cốt lõi của Rubric."
+    ],
     "misconceptionTags": [
-      "classification-error",
+      "partial-truth",
       null,
       "partial-truth",
-      "partial-truth"
-   ]
+      "classification-error"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-052",
@@ -1613,29 +1619,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 1,
     "tag": "cong-cu",
-    "question": "Khi viết các mục tiêu chí trong Bảng kiểm, giáo viên **KHÔNG** nên thực hiện thao tác kĩ thuật nào sau đây?",
-    "options": [
-      "Diễn đạt mỗi mục tập trung vào một khía cạnh hoặc hành vi quan sát được tách biệt rõ ràng",
-      "Sắp xếp các tiêu chí theo trình tự thời gian hợp lí đối với một quy trình thực hành cụ thể",
-      "Dùng các tính từ khái quát như \"tốt\", \"đầy đủ\", \"phù hợp\" để bao quát nhiều hành vi",
-      "Thiết kế bố cục rõ ràng kèm cột đánh dấu Có/Không và cột ghi chú bổ sung khi cần thiết"
-   ],
-    "answer": 2,
-    "explanation": "Khi thiết kế bảng kiểm, cần tránh các từ ngữ mơ hồ, cảm tính như \"tốt\", \"đầy đủ\", \"phù hợp\" vì không thể xác nhận rõ ràng bằng \"Có\" hoặc \"Không\" (C). Các phương án A, B và D đều là những yêu cầu kĩ thuật chuẩn khi xây dựng bảng kiểm (đơn tiêu chí, theo trình tự quy trình và có bố cục đánh dấu kèm ghi chú).",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "nhan-biet",
+    "question": "Khi biên soạn các mục tiêu chí cho Bảng kiểm quan sát quy trình thực hành, giáo viên **không** nên áp dụng kĩ thuật diễn đạt nào sau đây?",
+    "options": [
+      "Tách mỗi mục tiêu chí thành một hành vi đơn lẻ có thể quan sát trực tiếp được",
+      "Sắp xếp thứ tự các mục theo đúng tiến trình thời gian của quy trình thực hành",
+      "Sử dụng các tính từ khái quát như tốt, đầy đủ, phù hợp để bao quát nhiều bước",
+      "Bố trí rõ cột đánh dấu Có hoặc Không đi kèm cột ghi chú bổ sung khi cần thiết"
+    ],
+    "answer": 2,
+    "explanation": "Khi xây dựng Bảng kiểm, người thiết kế cần tránh các tính từ mơ hồ, cảm tính như \"tốt\", \"đầy đủ\", \"phù hợp\" (C) vì chúng hàm chứa phán đoán mức độ chất lượng và bao gộp nhiều hành vi, khiến người quan sát không thể xác nhận rạch ròi Có/Không. Các thao tác ở A (đơn hành vi quan sát được), B (theo trình tự quy trình) và D (bố cục cột Có/Không kèm ghi chú) đều là chuẩn kĩ thuật thiết kế Bảng kiểm trong giáo trình.",
     "optionRationales": [
-      "Sai: mỗi mục chỉ tập trung vào một hành vi quan sát được tách biệt là yêu cầu kĩ thuật chuẩn của Bảng kiểm.",
-      "Sai: sắp xếp tiêu chí theo trình tự thời gian của quy trình là nguyên tắc đúng giúp quan sát thuận lợi.",
-      "Đúng: dùng các tính từ mơ hồ như 'tốt', 'đầy đủ', 'phù hợp' khiến người quan sát không thể xác nhận khách quan Có/Không.",
-      "Sai: thiết kế cột Có/Không kèm cột ghi chú bổ sung là bố cục chuẩn của Bảng kiểm."
-   ],
+      "Sai: mỗi mục chỉ phản ánh một hành vi quan sát được tách biệt là yêu cầu bắt buộc giúp đánh dấu Có/Không chính xác.",
+      "Sai: sắp xếp các mục theo trình tự thời gian của quy trình giúp người quan sát theo dõi thao tác thuận lợi và ít bỏ sót.",
+      "Đúng: dùng các tính từ mơ hồ như \"tốt\", \"đầy đủ\", \"phù hợp\" làm mất tính đơn nghĩa nhị phân Có/Không và giảm độ tin cậy của Bảng kiểm.",
+      "Sai: thiết kế cột Có/Không cùng cột ghi chú bổ sung là bố cục chuẩn để ghi nhận nhanh tình huống phát sinh."
+    ],
     "misconceptionTags": [
       "reversal",
       "reversal",
       null,
       "reversal"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-053",
@@ -1644,29 +1650,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 1,
     "tag": "cong-cu",
-    "question": "Trong phân loại hồ sơ học tập theo mục đích đánh giá, dạng hồ sơ nào tập trung vào việc học sinh tự đặt ra đích phấn đấu cá nhân, theo dõi tiến độ đạt được và lập kế hoạch cải thiện?",
-    "options": [
-      "Hồ sơ mục tiêu học tập",
-      "Hồ sơ thành tích học tập",
-      "Hồ sơ dự án học tập",
-      "Hồ sơ học tập điện tử"
-   ],
-    "answer": 0,
-    "explanation": "Hồ sơ mục tiêu học tập tập trung vào việc người học tự đặt ra đích phấn đấu cá nhân, theo dõi tiến độ đạt được và xây dựng kế hoạch cải thiện, gắn đánh giá với phát triển năng lực tự học (A). Phương án B phục vụ xác nhận thành tựu nổi bật cuối giai đoạn; phương án C gắn với nhiệm vụ dự án phức hợp; phương án D chỉ hình thức lưu trữ trên nền tảng số.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "nhan-biet",
+    "question": "Trong hệ thống phân loại hồ sơ học tập theo mục đích đánh giá, dạng hồ sơ nào hướng trực tiếp vào việc học sinh tự xác lập đích phấn đấu cá nhân, theo dõi tiến độ đạt được và điều chỉnh kế hoạch tự học?",
+    "options": [
+      "Hồ sơ mục tiêu học tập gắn với theo dõi tiến độ tự học",
+      "Hồ sơ tiến bộ học tập lưu chuỗi bản nháp qua thời gian",
+      "Hồ sơ thành tích học tập tuyển chọn sản phẩm xuất sắc",
+      "Hồ sơ dự án học tập tổng hợp minh chứng nhiệm vụ mở"
+    ],
+    "answer": 0,
+    "explanation": "Hồ sơ mục tiêu học tập (A) tập trung vào việc học sinh tự đặt ra đích phấn đấu cá nhân, theo dõi mức độ tiến gần mục tiêu và lập kế hoạch cải thiện, gắn đánh giá với phát triển năng lực tự học. Hồ sơ tiến bộ (B) thiên về so sánh chuỗi minh chứng theo thời gian (nháp → sửa → hoàn thiện) để thấy sự phát triển; hồ sơ thành tích (C) tuyển chọn sản phẩm tiêu biểu nhất để xác nhận kết quả cuối giai đoạn; hồ sơ dự án (D) tập hợp minh chứng triển khai một dự án cụ thể.",
     "optionRationales": [
-      "Đúng: hồ sơ mục tiêu học tập hướng trực tiếp vào việc học sinh tự đặt mục tiêu cá nhân, theo dõi tiến độ và lập kế hoạch cải thiện.",
-      "Sai: hồ sơ thành tích tập hợp các sản phẩm xuất sắc nhất để xác nhận kết quả cuối giai đoạn.",
-      "Sai: hồ sơ dự án học tập gắn với minh chứng triển khai một nhiệm vụ dự án cụ thể.",
-      "Sai: hồ sơ học tập điện tử là cách phân loại theo phương tiện lưu trữ số, không phải theo mục đích đặt đích phấn đấu."
-   ],
+      "Đúng: hồ sơ mục tiêu học tập nhấn mạnh việc người học tự xác lập đích phấn đấu cá nhân, tự theo dõi tiến độ và điều chỉnh kế hoạch học tập.",
+      "Sai: hồ sơ tiến bộ tập trung vào chuỗi sản phẩm qua các thời điểm để minh họa sự phát triển hơn là cấu trúc xoay quanh đích phấn đấu tự đặt.",
+      "Sai: hồ sơ thành tích tuyển chọn các sản phẩm xuất sắc nhất nhằm chứng minh và xác nhận thành quả ở cuối giai đoạn học tập.",
+      "Sai: hồ sơ dự án học tập thu thập minh chứng gắn với quá trình và sản phẩm của một nhiệm vụ dự án cụ thể."
+    ],
     "misconceptionTags": [
       null,
       "classification-error",
       "classification-error",
       "classification-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-054",
@@ -1675,29 +1681,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Ưu điểm nổi bật của Phiếu đánh giá theo tiêu chí (Rubric) phân tích so với Rubric tổng thể trong Đánh giá vì học tập là gì?",
-    "options": [
-      "Giúp giáo viên chấm điểm nhanh hơn trên quy mô lớn nhờ chỉ đưa ra một mức xếp loại tổng thể chung",
-      "Cung cấp phản hồi chi tiết điểm mạnh và hạn chế ở từng tiêu chí riêng để học sinh tự cải thiện",
-      "Loại bỏ nhu cầu phải công bố trước tiêu chí cho học sinh nhờ cách mô tả tổng quát toàn bộ sản phẩm",
-      "Chỉ ghi nhận sự xuất hiện Có hoặc Không của hành vi nên dễ sử dụng hơn khi quan sát nhanh trên lớp"
-   ],
-    "answer": 1,
-    "explanation": "Phiếu đánh giá theo tiêu chí (Rubric) phân tích đánh giá tách biệt từng tiêu chí nên cung cấp phản hồi chẩn đoán chi tiết về điểm mạnh, điểm yếu ở từng khía cạnh để học sinh tự điều chỉnh (B). Phương án A là ưu điểm của Rubric tổng thể; phương án C sai nguyên tắc công khai tiêu chí của Rubric; phương án D mô tả đặc trưng của Bảng kiểm.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "Trong Đánh giá vì học tập, vì sao Phiếu đánh giá theo tiêu chí (Rubric) phân tích thường phát huy giá trị phản hồi tốt hơn so với Rubric tổng thể?",
+    "options": [
+      "Gộp toàn bộ biểu hiện thành một mức xếp loại chung nên giúp giáo viên chấm điểm nhanh hơn trên lớp đông",
+      "Giới hạn kết quả quan sát ở hai trạng thái Có hoặc Không nên giúp học sinh dễ đối chiếu thiếu sót bề mặt",
+      "Chuyển trực tiếp nhận xét định tính thành điểm xếp hạng lớp nên tạo động lực thi đua mạnh mẽ cho học sinh",
+      "Đánh giá tách biệt từng tiêu chí nên chỉ rõ điểm mạnh và hạn chế cụ thể ở mỗi phương diện để học sinh cải thiện"
+    ],
+    "answer": 3,
+    "explanation": "Phiếu đánh giá theo tiêu chí (Rubric) phân tích tách riêng từng tiêu chí kèm mô tả mức độ tương ứng, nhờ đó chỉ rõ học sinh mạnh ở tiêu chí nào và cần điều chỉnh cụ thể điều gì ở tiêu chí nào để tiến bộ (D). Chấm nhanh theo một mức tổng thể (A) là ưu thế của Rubric tổng thể, vốn ít giá trị chẩn đoán chi tiết; đánh dấu nhị phân Có/Không (B) thuộc bản chất Bảng kiểm; dùng kết quả để xếp hạng thi đua (C) đi ngược tinh thần Đánh giá vì học tập.",
     "optionRationales": [
-      "Sai: chấm nhanh theo một mức xếp loại tổng thể chung là ưu điểm của Rubric tổng thể, không phải Rubric phân tích.",
-      "Đúng: Rubric phân tích tách riêng từng tiêu chí nên chỉ rõ điểm mạnh và hạn chế cụ thể để học sinh tự cải thiện.",
-      "Sai: mọi dạng Rubric đều cần công bố trước tiêu chí cho học sinh để định hướng quá trình làm bài.",
-      "Sai: ghi nhận sự xuất hiện Có/Không của hành vi là đặc trưng của Bảng kiểm, không phải Rubric."
-   ],
+      "Sai: gộp chung vào một mức xếp loại để chấm nhanh là đặc trưng và ưu điểm của Rubric tổng thể, không phải Rubric phân tích.",
+      "Sai: chỉ ghi nhận hai trạng thái Có/Không là đặc trưng của Bảng kiểm, không phản ánh được các mức chất lượng của Rubric.",
+      "Sai: Đánh giá vì học tập hướng tới phản hồi cải thiện cá nhân chứ không nhằm chuyển nhận xét thành bảng xếp hạng thi đua.",
+      "Đúng: Rubric phân tích chấm tách biệt từng tiêu chí nên cung cấp phản hồi chẩn đoán cụ thể về điểm mạnh và điểm cần sửa."
+    ],
     "misconceptionTags": [
       "reversal",
-      null,
-      "reversal",
-      "concept-confusion"
-   ]
+      "concept-confusion",
+      "contextual-misapplication",
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-055",
@@ -1706,29 +1712,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "So với Thang đo dạng số rời rạc, điểm ưu thế riêng của Thang đo dạng đồ thị khi quan sát hành vi trên lớp là gì?",
-    "options": [
-      "Chỉ sử dụng hai mức Đạt và Chưa đạt nên giúp học sinh tiểu học dễ dàng tự đánh giá nhất",
-      "Cho phép tự động quy đổi trực tiếp các nhận xét định tính thành điểm trung bình môn học kì",
-      "Yêu cầu mô tả bằng một đoạn văn dài cho từng mức độ nên giảm tối đa thời gian biên soạn",
-      "Cho phép đánh dấu tại vị trí trung gian nằm giữa hai mức độ kế tiếp trên trục đường thẳng"
-   ],
-    "answer": 3,
-    "explanation": "Thang đo dạng đồ thị biểu diễn các mức độ trên một trục đường thẳng liên tục, cho phép người quan sát đánh dấu (×) ngay tại một mốc hoặc ở vị trí nằm giữa hai mốc nếu biểu hiện của học sinh ở mức trung gian (D). Phương án A nhầm sang Bảng kiểm; phương án B không chính xác về chức năng quy đổi tự động; phương án C nhầm sang Thang đo dạng mô tả.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "So với thang đánh giá dạng số rời rạc, ưu thế đo lường đặc trưng của thang đánh giá dạng đồ thị khi giáo viên quan sát hành vi trên lớp là gì?",
+    "options": [
+      "Chỉ dùng hai mốc Đạt và Chưa đạt nên giảm bớt gánh nặng phân biệt khi quan sát nhanh nhiều học sinh",
+      "Biểu diễn mức độ trên trục liên tục nên cho phép đánh dấu cả vị trí trung gian nằm giữa hai mốc kế tiếp",
+      "Trình bày đoạn văn mô tả chi tiết cho từng bậc nên giúp thống nhất cách hiểu giữa nhiều người cùng chấm",
+      "Quy đổi trực tiếp các dấu đánh dấu trên trục sang điểm trung bình học kì mà không cần tính tổng trọng số"
+    ],
+    "answer": 1,
+    "explanation": "Thang đánh giá dạng đồ thị thể hiện các mức độ trên một trục đường thẳng liên tục; người quan sát có thể đánh dấu (×) ngay tại một mốc hoặc ở khoảng giữa hai mốc nếu biểu hiện của học sinh ở mức trung gian (B), điều mà thang số rời rạc khó ghi nhận linh hoạt. Phương án A nhầm sang Bảng kiểm; phương án C mô tả ưu thế của thang đánh giá dạng mô tả; phương án D gán chức năng quy đổi tự động không có trong bản chất thang đồ thị.",
     "optionRationales": [
-      "Sai: chỉ dùng hai mức Đạt/Chưa đạt là đặc trưng của Bảng kiểm, không phải Thang đo dạng đồ thị.",
-      "Sai: Thang đo dạng đồ thị không có chức năng tự động quy đổi nhận xét định tính thành điểm trung bình học kì.",
-      "Sai: mô tả chi tiết bằng lời cho từng mức thuộc Thang đo dạng mô tả và thường tốn nhiều công biên soạn hơn.",
-      "Đúng: trục đường thẳng liên tục của Thang đo dạng đồ thị cho phép đánh dấu linh hoạt ở vị trí trung gian giữa hai mốc."
-   ],
+      "Sai: cấu trúc hai mức Đạt/Chưa đạt là đặc trưng của Bảng kiểm, không phải thang đánh giá dạng đồ thị.",
+      "Đúng: trục đường thẳng liên tục của thang đồ thị cho phép đánh dấu linh hoạt ở cả vị trí nằm giữa hai mốc liền kề.",
+      "Sai: dùng lời mô tả cụ thể cho từng bậc là ưu điểm đặc trưng của thang đánh giá dạng mô tả.",
+      "Sai: thang đồ thị dùng ghi nhận mức độ biểu hiện trực quan khi quan sát, không tự động quy đổi thành điểm trung bình học kì."
+    ],
     "misconceptionTags": [
       "concept-confusion",
-      "concept-confusion",
+      null,
       "classification-error",
-      null
-   ]
+      "concept-confusion"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-056",
@@ -1737,60 +1743,60 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Trong quy trình thiết kế Phiếu đánh giá theo tiêu chí (Rubric), trình tự khuyến nghị khi viết lời mô tả cho các mức độ của từng tiêu chí ở Bước 3 là gì?",
+    "cognitiveLevel": "thong-hieu",
+    "question": "Khi viết lời mô tả các mức độ của từng tiêu chí trong Phiếu đánh giá theo tiêu chí (Rubric), vì sao quy trình thiết kế khuyến nghị viết mức cao nhất trước, tiếp đến mức thấp nhất rồi mới hoàn thiện các mức trung gian?",
     "options": [
-      "Viết từ mức trung bình trước để làm mốc chuẩn, sau đó mới mở rộng dần lên mức cao và xuống mức thấp",
-      "Viết từ mức thấp nhất trước để liệt kê hết lỗi sai, sau đó tăng dần lên đến mức xuất sắc nhất",
-      "Viết mức cao nhất trước, tiếp đến mức thấp nhất, rồi mới hoàn thiện các mức trung gian",
-      "Viết ngẫu nhiên từng mức độ tùy theo sản phẩm mẫu của học sinh thu được sau khi hoàn thành bài tập"
-   ],
+      "Để giữ nguyên số lượng lỗi sai đếm được ở mức thấp nhất làm chuẩn duy nhất khi chia đều điểm giữa các bậc",
+      "Để căn chỉnh độ dài câu chữ ở các mức trung gian theo sản phẩm thực tế thu được sau khi học sinh đã nộp bài",
+      "Để định vị rõ hai cực chất lượng chuẩn tích cực và hạn chế chủ yếu, giúp các bậc trung gian phân hóa mạch lạc",
+      "Để ưu tiên phân loại nhóm học sinh xuất sắc trước rồi mới điều chỉnh ngưỡng đạt yêu cầu cho phù hợp mặt bằng lớp"
+    ],
     "answer": 2,
-    "explanation": "Giáo trình hướng dẫn việc mô tả các mức độ trong Rubric nên bắt đầu từ mức cao nhất (xuất sắc/thành thạo) với biểu hiện tích cực, tiếp đến mức thấp nhất (cần cải thiện), sau đó mới hoàn thiện các mức trung gian để thể hiện rõ tiến triển chất lượng (C). Các phương án A, B và D đều dễ khiến ranh giới giữa các bậc mô tả thiếu mạch lạc hoặc thiếu chuẩn tham chiếu ngay từ đầu.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "nhan-biet",
+    "explanation": "Theo giáo trình, viết mức cao nhất trước (biểu hiện cụ thể, tích cực), tiếp đến mức thấp nhất (hạn chế chủ yếu), rồi mới viết các mức trung gian giúp xác lập rõ hai cực tham chiếu của phổ chất lượng, từ đó xây dựng bậc tiến triển mượt mà, mạch lạc và tránh diễn đạt thiên về đếm lỗi cơ học (C). Phương án A sai vì Rubric tránh cách viết chỉ đếm lỗi từ đáy lên; B sai nguyên tắc thiết kế và công bố trước khi làm bài; D sai vì Rubric đánh giá theo tiêu chí chuẩn chứ không kéo ngưỡng theo phân bố lớp.",
     "optionRationales": [
-      "Sai: bắt đầu từ mức trung bình khiến khó xác lập rõ hai cực chất lượng chuẩn để phân bậc đều.",
-      "Sai: bắt đầu từ mức thấp nhất dễ dẫn đến cách diễn đạt nặng về đếm lỗi thay vì định hướng chất lượng tích cực.",
-      "Đúng: viết mức cao nhất trước để xác lập chuẩn đích, tiếp đến mức thấp nhất, rồi mới hoàn thiện các mức trung gian.",
-      "Sai: viết ngẫu nhiên sau khi thu sản phẩm học sinh làm mất chuẩn tham chiếu công khai ngay từ đầu."
-   ],
+      "Sai: xây dựng Rubric từ đáy lên bằng cách đếm lỗi dễ làm lời mô tả nặng tính phủ định và thiếu định hướng chất lượng tích cực.",
+      "Sai: Rubric cần được thiết kế và thử nghiệm trước khi giao nhiệm vụ, không phải chờ thu bài học sinh mới viết các mức trung gian.",
+      "Đúng: xác lập rõ cực xuất sắc (tích cực) và cực cần cải thiện giúp phân bậc các mức trung gian theo tiến triển chất lượng mạch lạc.",
+      "Sai: Rubric là công cụ đánh giá theo tiêu chí, không dùng để điều chỉnh ngưỡng đạt theo mặt bằng phân loại nhóm của lớp."
+    ],
     "misconceptionTags": [
       "sequence-error",
-      "sequence-error",
+      "timing-error",
       null,
-      "sequence-error"
-   ]
+      "concept-confusion"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-057",
     "type": "mcq",
     "topic": "chuong3",
     "sub": "cong-cu-qua-trinh",
-    "difficulty": 2,
+    "difficulty": 1,
     "tag": "cong-cu",
-    "question": "Kĩ thuật đánh giá quá trình nào yêu cầu học sinh phản hồi nhanh bằng ba nhóm thông tin cấu trúc (ví dụ: ba điều đã học được, ba điều muốn tìm hiểu thêm, ba câu hỏi hoặc hành động tiếp theo) để tự rà soát nhận thức?",
-    "options": [
-      "Kĩ thuật 3×3 (ba nhân ba)",
-      "Kĩ thuật thẻ nhớ kiểm tra",
-      "Kĩ thuật bài tập 1 phút",
-      "Kĩ thuật bảng kiểm quy trình"
-   ],
-    "answer": 0,
-    "explanation": "Kĩ thuật 3×3 tổ chức phản hồi của học sinh theo cấu trúc ba khía cạnh, mỗi khía cạnh nêu ba ý cụ thể (ví dụ 3 điều nắm vững – 3 điều còn băn khoăn – 3 việc cần làm) nhằm rà soát nhanh và kích hoạt siêu nhận thức (A). Các phương án B, C và D đều sai vì thẻ nhớ dùng ôn tập khái niệm nhanh, bài tập 1 phút chỉ gồm 1–2 câu mở rất ngắn, còn bảng kiểm dùng đánh dấu Có/Không.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "nhan-biet",
+    "question": "Kĩ thuật đánh giá quá trình nào tổ chức cho học sinh phản hồi nhanh theo cấu trúc ba nhóm thông tin, mỗi nhóm nêu ba ý cụ thể (như ba điều nắm vững, ba điều còn băn khoăn, ba hành động tiếp theo) để tự rà soát nhận thức?",
+    "options": [
+      "Kĩ thuật 3×3 theo ba nhóm thông tin cấu trúc",
+      "Kĩ thuật thẻ nhớ kiểm tra theo cặp hỏi đáp",
+      "Kĩ thuật bài tập 1 phút với hai câu mở ngắn",
+      "Kĩ thuật bảng KWLH theo bốn cột tiến trình"
+    ],
+    "answer": 0,
+    "explanation": "Kĩ thuật 3×3 (A) yêu cầu học sinh phản hồi nhanh theo ba khía cạnh, mỗi khía cạnh nêu ba ý cụ thể nhằm hệ thống hóa hiểu biết, phát hiện điểm vướng mắc và kích hoạt năng lực siêu nhận thức. Thẻ nhớ kiểm tra (B) dùng ôn tập khái niệm theo cặp hỏi – đáp ngắn; bài tập 1 phút (C) chỉ gồm 1–2 câu mở rất ngắn cuối tiết; bảng KWLH (D) gồm 4 cột triển khai xuyên suốt từ đầu đến cuối chủ đề.",
     "optionRationales": [
-      "Đúng: kĩ thuật 3×3 yêu cầu học sinh phản hồi nhanh theo 3 nhóm thông tin, mỗi nhóm 3 ý cụ thể.",
-      "Sai: thẻ nhớ kiểm tra dùng để rà soát nhanh từng khái niệm hoặc câu hỏi ngắn theo cặp hỏi – đáp.",
-      "Sai: bài tập 1 phút chỉ gồm 1–2 câu hỏi mở rất ngắn cuối giờ, không theo cấu trúc 3×3.",
-      "Sai: bảng kiểm quy trình dùng đánh dấu Có/Không các bước thao tác, không phải phiếu phản hồi 3 nhóm thông tin."
-   ],
+      "Đúng: kĩ thuật 3×3 tổ chức phản hồi nhanh theo đúng cấu trúc ba nhóm thông tin, mỗi nhóm gồm ba ý cụ thể.",
+      "Sai: kĩ thuật thẻ nhớ kiểm tra dùng để rà soát nhanh khái niệm hoặc công thức theo cặp mặt trước – mặt sau.",
+      "Sai: bài tập 1 phút chỉ yêu cầu trả lời 1–2 câu mở rất ngắn cuối giờ, không theo khung ba nhóm × ba ý.",
+      "Sai: bảng KWLH cấu trúc theo bốn cột (Đã biết – Muốn biết – Đã học – Cách tìm hiểu thêm) trải dài cả chủ đề."
+    ],
     "misconceptionTags": [
       null,
       "classification-error",
       "classification-error",
-      "concept-confusion"
-   ]
+      "classification-error"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-058",
@@ -1799,29 +1805,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 2,
     "tag": "cong-cu",
-    "question": "Điều kiện cốt lõi để hồ sơ học tập thực sự là một công cụ đánh giá chứ không trở thành \"kho lưu trữ\" hình thức là gì?",
-    "options": [
-      "Lưu giữ đầy đủ toàn bộ bài kiểm tra, vở ghi và nháp của học sinh trong suốt cả năm học",
-      "Xác định rõ mục đích sử dụng, nguyên tắc chọn minh chứng và tiêu chí đánh giá",
-      "Trình bày hồ sơ trên nền tảng số kèm nhiều hình ảnh, video minh họa sinh động và đẹp mắt",
-      "Để giáo viên trực tiếp chọn lọc và sắp xếp các bài làm đạt điểm cao nhất của học sinh"
-   ],
-    "answer": 1,
-    "explanation": "Hồ sơ học tập chỉ trở thành công cụ đánh giá thực sự khi có mục đích sử dụng rõ ràng, nguyên tắc lựa chọn minh chứng và hệ thống tiêu chí đánh giá tường minh (B). Phương án A biến hồ sơ thành kho lưu trữ tràn lan; phương án C thiên về hình thức trình bày; phương án D loại bỏ vai trò chủ động tự lựa chọn và phản tư của học sinh.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "Điều kiện quyết định để hồ sơ học tập thực sự vận hành như một công cụ đánh giá có giá trị đo lường thay vì trở thành \"kho lưu trữ\" mang tính hình thức là gì?",
+    "options": [
+      "Thu gom đầy đủ mọi vở ghi, bản nháp và bài kiểm tra của học sinh suốt cả năm học để không bỏ sót dữ liệu",
+      "Chuyển đổi sang định dạng e-Portfolio trực tuyến có tích hợp nhiều hình ảnh, âm thanh và giao diện bắt mắt",
+      "Giao toàn quyền tuyển chọn và sắp xếp những bài làm đạt điểm cao nhất cho giáo viên để bảo đảm khách quan",
+      "Xác định tường minh mục đích sử dụng, nguyên tắc lựa chọn minh chứng và hệ thống tiêu chí đánh giá đi kèm"
+    ],
+    "answer": 3,
+    "explanation": "Về bản chất, hồ sơ học tập không phải nơi gom giữ mọi tài liệu mà là hệ thống minh chứng có chọn lọc. Hồ sơ chỉ thực sự trở thành công cụ đánh giá khi xác định rõ mục đích sử dụng, nguyên tắc lựa chọn minh chứng và tiêu chí đánh giá (D). Gom giữ không chọn lọc (A) biến hồ sơ thành kho lưu trữ; hình thức số hóa đẹp mắt (B) không tạo nên giá trị đo lường; để giáo viên chọn thay (C) làm mất vai trò tự lựa chọn và phản tư của học sinh.",
     "optionRationales": [
-      "Sai: gom giữ mọi bài kiểm tra, vở ghi và nháp không chọn lọc chính là biến hồ sơ thành kho lưu trữ tràn lan.",
-      "Đúng: theo lí luận đánh giá (1992), hồ sơ học tập chỉ trở thành công cụ đánh giá khi rõ mục đích, nguyên tắc chọn minh chứng và tiêu chí đánh giá.",
-      "Sai: hình thức trình bày trên nền tảng số hay hình ảnh đẹp không bảo đảm giá trị đo lường nếu thiếu tiêu chí.",
-      "Sai: để giáo viên tự chọn thay học sinh làm mất vai trò chủ động tự lựa chọn và phản tư của người học."
-   ],
+      "Sai: lưu trữ toàn bộ vở ghi, bản nháp và bài kiểm tra không theo tiêu chí chọn lọc chính là lỗi biến hồ sơ thành \"kho lưu trữ\".",
+      "Sai: e-Portfolio chỉ là phương tiện lưu trữ số; hình thức sinh động không thay thế được mục đích và tiêu chí đo lường.",
+      "Sai: tước quyền tham gia chọn lọc minh chứng của học sinh làm mất chức năng phát triển năng lực tự đánh giá và phản tư.",
+      "Đúng: sự rõ ràng về mục đích, nguyên tắc chọn minh chứng và hệ thống tiêu chí đánh giá là điều kiện cốt lõi tạo nên giá trị đo lường của hồ sơ."
+    ],
     "misconceptionTags": [
       "concept-confusion",
-      null,
       "partial-truth",
-      "subject-confusion"
-   ]
+      "subject-confusion",
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-059",
@@ -1830,30 +1836,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Trong giờ Giáo dục thể chất 6 với sĩ số 42 học sinh, giáo viên cần quan sát và xác nhận nhanh xem từng học sinh có thực hiện đủ và đúng trình tự 5 thao tác kĩ thuật xuất phát thấp trong chạy cự li ngắn hay không để kịp thời chỉnh sửa ngay trên sân tập.",
-    "question": "Công cụ đánh giá nào phù hợp và khả thi nhất trong tình huống sư phạm này?",
-    "options": [
-      "Hồ sơ học tập thành tích tổng hợp các video quay chậm cuối học kì của từng học sinh",
-      "Rubric phân tích gồm 8 tiêu chí và 5 mức mô tả chi tiết cho từng thao tác cơ thể",
-      "Bảng kiểm liệt kê lần lượt 5 bước vận động theo thứ tự chuẩn với hai mức Đạt/Chưa đạt",
-      "Bảng KWLH phát cho học sinh tự điền trước và sau khi kết thúc tiết chạy trên sân"
-   ],
-    "answer": 2,
-    "explanation": "Khi cần xác nhận sự hiện diện/vắng mặt của từng bước trong quy trình vận động 5 thao tác và phản hồi tức thời trên lớp đông 42 học sinh, Bảng kiểm sắp xếp theo thứ tự chuẩn là lựa chọn phù hợp và khả thi nhất (C). Phương án A sai thời điểm vì hồ sơ tổng hợp cuối kì không giúp chỉnh sửa ngay trên sân; phương án B quá cồng kềnh (8×5) khi quan sát tức thời; phương án D (KWLH) sai mục đích đo thao tác vận động.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "context": "Trong tiết Giáo dục thể chất 6 với sĩ số 42 học sinh, giáo viên cần quan sát trực tiếp và xác nhận nhanh xem từng em có thực hiện đủ và đúng trình tự 5 thao tác kĩ thuật xuất phát thấp trong chạy cự li ngắn hay không để kịp thời chỉnh sửa ngay trên sân tập.",
+    "question": "Phương án lựa chọn công cụ đánh giá nào bảo đảm đồng thời tính giá trị và tính khả thi cao nhất trong tình huống này?",
+    "options": [
+      "Hồ sơ thành tích lưu các đoạn ghi hình chạy ngắn cuối học kì kèm nhận xét tổng hợp của giáo viên",
+      "Rubric phân tích gồm 8 tiêu chí chia 5 mức mô tả chi tiết cho từng tư thế tay, chân và thân người",
+      "Bảng kiểm liệt kê 5 bước thao tác theo đúng trình tự chuẩn với hai mức đánh dấu Đạt hoặc Chưa đạt",
+      "Bảng KWLH phát cho học sinh tự điền kiến thức nền trước khi khởi động và rút kinh nghiệm cuối tiết"
+    ],
+    "answer": 2,
+    "explanation": "Mục tiêu đánh giá ở đây là xác nhận sự hiện diện/vắng mặt theo đúng trình tự của 5 thao tác vận động và phản hồi chỉnh sửa tức thời cho lớp đông 42 học sinh. Bảng kiểm sắp xếp 5 bước theo trình tự chuẩn với hai mức Đạt/Chưa đạt (C) đáp ứng tối ưu cả tính giá trị lẫn tính khả thi. Hồ sơ thành tích cuối học kì (A) sai thời điểm phản hồi; Rubric 8×5 mức (B) quá cồng kềnh khi quan sát trực tiếp 42 học sinh trong một tiết; bảng KWLH (D) dùng tự rà soát nhận thức chứ không đo trực tiếp thao tác vận động.",
     "optionRationales": [
-      "Sai: hồ sơ thành tích cuối học kì không đáp ứng nhu cầu chỉnh sửa thao tác tức thời ngay trên sân tập.",
-      "Sai: Rubric 8 tiêu chí × 5 mức quá cồng kềnh, bất khả thi khi quan sát nhanh 42 học sinh trong một tiết.",
-      "Đúng: Bảng kiểm liệt kê 5 bước theo trình tự chuẩn với hai mức Đạt/Chưa đạt vừa chính xác vừa khả thi cho lớp đông.",
-      "Sai: bảng KWLH dùng tự rà soát nhận thức trước và sau chủ đề, không đo được trình tự thao tác vận động."
-   ],
+      "Sai: hồ sơ thành tích tổng hợp cuối kì không phục vụ mục tiêu phát hiện lỗi và chỉnh sửa thao tác ngay trên sân tập.",
+      "Sai: Rubric 8 tiêu chí × 5 mức quá phức tạp, không khả thi để quan sát và phản hồi nhanh 42 học sinh trong một tiết thực hành.",
+      "Đúng: Bảng kiểm 5 bước theo trình tự chuẩn (Đạt/Chưa đạt) vừa đo đúng yêu cầu đủ – đúng bước vừa khả thi với sĩ số lớp đông.",
+      "Sai: bảng KWLH khai thác nhận thức và nhu cầu tìm hiểu kiến thức, không đo được trình tự thao tác kĩ thuật vận động."
+    ],
     "misconceptionTags": [
       "timing-error",
       "contextual-misapplication",
       null,
       "concept-confusion"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-060",
@@ -1862,62 +1868,62 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Giáo viên Ngữ văn 8 thiết kế một Rubric định lượng gồm 5 tiêu chí có trọng số ngang nhau để đánh giá bài thuyết trình về vấn đề đời sống; mỗi tiêu chí gồm 4 mức độ tương ứng từ 1 đến 4 điểm. Học sinh Minh đạt các mức lần lượt là 3, 4, 3, 2 và 3 ở năm tiêu chí.",
-    "question": "Theo cách quy đổi đánh giá định lượng từ Rubric trong giáo trình, điểm số của học sinh Minh trên thang điểm 10 là bao nhiêu?",
-    "options": [
-      "7,0 điểm (tương ứng 70% tổng điểm tối đa)",
-      "8,5 điểm (tương ứng 85% tổng điểm tối đa)",
-      "8,0 điểm (tương ứng 80% tổng điểm tối đa)",
-      "7,5 điểm (tương ứng 75% tổng điểm tối đa)"
-   ],
-    "answer": 3,
-    "explanation": "Tổng điểm tối đa của Rubric là 5 × 4 = 20 điểm. Tổng điểm học sinh Minh đạt được là 3 + 4 + 3 + 2 + 3 = 15 điểm. Quy đổi sang phần trăm: 15 / 20 × 100 = 75%, tương ứng 7,5 điểm trên thang điểm 10. Các phương án A, C, B tính sai tổng hoặc tỉ lệ quy đổi.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "context": "Giáo viên Ngữ văn 8 xây dựng một Phiếu đánh giá theo tiêu chí (Rubric) định lượng gồm 5 tiêu chí có trọng số ngang nhau để đánh giá bài thuyết trình; mỗi tiêu chí có 4 mức tương ứng từ 1 đến 4 điểm. Kết quả chấm cho thấy học sinh Minh đạt lần lượt các mức: 3, 4, 3, 2 và 3 ở năm tiêu chí.",
+    "question": "Theo công thức quy đổi định lượng từ Rubric sang thang điểm 10 trong giáo trình, kết quả của học sinh Minh là bao nhiêu?",
+    "options": [
+      "7,0 điểm, tương ứng tỉ lệ đạt 70% tổng điểm tối đa của Rubric",
+      "7,5 điểm, tương ứng tỉ lệ đạt 75% tổng điểm tối đa của Rubric",
+      "8,0 điểm, tương ứng tỉ lệ đạt 80% tổng điểm tối đa của Rubric",
+      "6,5 điểm, tương ứng tỉ lệ đạt 65% tổng điểm tối đa của Rubric"
+    ],
+    "answer": 1,
+    "explanation": "Vì 5 tiêu chí có trọng số ngang nhau và mỗi tiêu chí tối đa 4 điểm, tổng điểm tối đa là $5 \\times 4 = 20$ điểm. Tổng điểm học sinh Minh đạt được là $3 + 4 + 3 + 2 + 3 = 15$ điểm. Quy đổi sang tỉ lệ phần trăm: $(15 / 20) \\times 100\\% = 75\\%$, tương ứng $7,5$ điểm trên thang điểm 10 (B). Các phương án A (14/20), C (16/20) và D (13/20) đều mắc lỗi cộng sai tổng điểm hoặc quy đổi sai tỉ lệ.",
     "optionRationales": [
-      "Sai: tính sai tổng điểm đạt được (nhầm thành 14/20 thay vì 15/20).",
-      "Sai: tính sai tổng điểm hoặc quy đổi quá mức so với 15/20 điểm tối đa.",
-      "Sai: tính sai tổng điểm (nhầm thành 16/20 thay vì 15/20).",
-      "Đúng: tổng điểm đạt 3 + 4 + 3 + 2 + 3 = 15 trên tối đa 5 × 4 = 20 điểm (75%), quy đổi sang thang 10 là 7,5 điểm."
-   ],
+      "Sai: kết quả 7,0 điểm tương ứng 14/20 điểm, do cộng thiếu 1 điểm ở tổng năm tiêu chí.",
+      "Đúng: tổng điểm đạt 3 + 4 + 3 + 2 + 3 = 15 trên tối đa 5 × 4 = 20 điểm (75%), quy đổi sang thang 10 là 7,5 điểm.",
+      "Sai: kết quả 8,0 điểm tương ứng 16/20 điểm, do cộng thừa 1 điểm ở tổng năm tiêu chí.",
+      "Sai: kết quả 6,5 điểm tương ứng 13/20 điểm, sai lệch so với tổng thực đạt 15/20 điểm."
+    ],
     "misconceptionTags": [
       "threshold-error",
+      null,
       "threshold-error",
-      "threshold-error",
-      null
-   ]
+      "threshold-error"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-061",
     "type": "mcq",
     "topic": "chuong3",
     "sub": "cong-cu-qua-trinh",
-    "difficulty": 3,
+    "difficulty": 2,
     "tag": "cong-cu",
-    "context": "Trong Hoạt động trải nghiệm, hướng nghiệp 10 kéo dài một học kì, giáo viên yêu cầu mỗi học sinh duy trì một sổ ghi chép hằng tuần về mục tiêu bản thân, cách thức thực hiện nhiệm vụ, khó khăn gặp phải và điều chỉnh chiến lược học tập, đồng thời lưu kèm các bản nháp và phản hồi.",
-    "question": "Sự kết hợp công cụ trên phát huy giá trị đánh giá đặc thù nhất đối với đối tượng nào?",
-    "options": [
-      "Đo lường tốc độ ghi nhớ kiến thức sự kiện và công thức trong thời gian ngắn",
-      "Theo dõi tiến trình tự học, khả năng phản tư và năng lực siêu nhận thức của học sinh",
-      "So sánh và xếp hạng chính xác vị thứ thành tích giữa các học sinh trong cùng khối lớp",
-      "Đảm nhiệm vai trò của bài kiểm tra định kì lấy điểm số chính thức để xét lên lớp cuối năm học"
-   ],
-    "answer": 1,
-    "explanation": "Sổ ghi nhật kí học tập kết hợp hồ sơ quá trình giúp ghi nhận diễn biến học tập, khó khăn, phản hồi và điều chỉnh theo thời gian, qua đó phát huy thế mạnh đánh giá năng lực tự chủ, tự học, tính phản tư và năng lực siêu nhận thức (B). Các phương án A, C và D đều trái với bản chất và mục đích sử dụng của bộ công cụ này.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "context": "Trong Hoạt động trải nghiệm, hướng nghiệp 10 suốt một học kì, giáo viên tổ chức cho học sinh duy trì sổ ghi chép hằng tuần về mục tiêu cá nhân, cách giải quyết khó khăn và điều chỉnh chiến lược thực hiện, đồng thời lưu kèm các bản nháp và phản hồi của bạn học.",
+    "question": "Sự phối hợp giữa sổ ghi nhật kí học tập và hồ sơ quá trình trong tình huống trên phát huy thế mạnh đặc thù nhất đối với mục tiêu đánh giá nào?",
+    "options": [
+      "Theo dõi diễn biến tự học, khả năng phản tư và năng lực siêu nhận thức theo thời gian",
+      "Đo lường độ chính xác khi ghi nhớ kiến thức sự kiện và khái niệm trong thời gian ngắn",
+      "Xếp hạng chính xác vị thứ thành tích giữa các học sinh cùng khối để chọn đội tuyển",
+      "Thay thế vai trò của bài kiểm tra định kì viết trên giấy khi xét kết quả lên lớp cuối năm"
+    ],
+    "answer": 0,
+    "explanation": "Sổ ghi chép hằng tuần (nhật kí học tập) kết hợp hồ sơ quá trình (bản nháp, phản hồi, điều chỉnh chiến lược) tạo chuỗi minh chứng dọc theo thời gian, phát huy thế mạnh đặc thù trong việc theo dõi tiến trình tự chủ, tự học, tính phản tư và năng lực siêu nhận thức của người học (A). Phương án B phù hợp kiểm tra nhanh kiến thức; C trái nguyên tắc cá nhân hóa của hồ sơ; D sai vì hồ sơ quá trình không nên là nguồn thông tin thay thế bài kiểm tra định kì xét lên lớp.",
     "optionRationales": [
-      "Sai: đo tốc độ ghi nhớ sự kiện trong thời gian ngắn phù hợp câu hỏi trắc nghiệm nhanh, không phải nhật kí học kì.",
-      "Đúng: nhật kí hằng tuần kèm bản nháp và phản hồi là bộ công cụ đặc thù để theo dõi tiến trình tự học, phản tư và siêu nhận thức.",
-      "Sai: hồ sơ quá trình mang tính cá nhân hóa theo tiến bộ riêng, không dùng để xếp hạng vị thứ giữa các học sinh.",
-      "Sai: bộ công cụ này phục vụ đánh giá quá trình, không thay thế bài kiểm tra định kì xét lên lớp."
-   ],
+      "Đúng: kết hợp nhật kí học tập và hồ sơ quá trình cho phép quan sát tiến trình tự học, phản tư và điều chỉnh chiến lược siêu nhận thức.",
+      "Sai: đo tốc độ và độ chính xác ghi nhớ kiến thức sự kiện phù hợp câu hỏi trắc nghiệm ngắn, không cần bộ công cụ kéo dài cả học kì.",
+      "Sai: hồ sơ và nhật kí phản ánh tiến bộ cá nhân hóa, không dùng để so sánh và xếp hạng vị thứ giữa các học sinh.",
+      "Sai: bộ công cụ này phục vụ cốt lõi cho đánh giá quá trình; trong đánh giá tổng kết cần phối hợp nhiều công cụ khác."
+    ],
     "misconceptionTags": [
-      "concept-confusion",
       null,
+      "concept-confusion",
       "contextual-misapplication",
       "scope-confusion"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-062",
@@ -1926,30 +1932,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Khi thiết kế Bảng kiểm (Có/Không) đánh giá sản phẩm bài trình chiếu môn Tin học 7, giáo viên viết mục số 3 như sau: \"Các trang chiếu được thiết kế thẩm mĩ, sáng tạo và học sinh thuyết trình hấp dẫn, rõ ràng.\"",
-    "question": "Mục tiêu chí trên mắc đồng thời hai lỗi kĩ thuật nào trong quy trình xây dựng Bảng kiểm?",
+    "cognitiveLevel": "van-dung-cao",
+    "context": "Khi chấm sản phẩm bài trình chiếu môn Tin học 7 (sĩ số 40 học sinh), giáo viên dùng Bảng kiểm (Có/Không) và viết mục số 3: \"Các trang chiếu có tính thẩm mĩ, sáng tạo và học sinh thuyết trình hấp dẫn, rõ ràng\". Sau buổi học, hai giáo viên dự giờ chấm thử cùng một nhóm nhưng cho kết quả trái ngược nhau (một người đánh Có, một người đánh Không).",
+    "question": "Chẩn đoán nguyên nhân gốc rễ làm suy giảm độ tin cậy giữa người chấm và hướng tái cấu trúc công cụ nào sau đây là tối ưu nhất?",
     "options": [
-      "Gộp nhiều hành vi khác nhau vào một mục và dùng các từ ngữ mơ hồ, cảm tính",
-      "Thiếu thang điểm phần trăm đi kèm và không sắp xếp theo thứ tự bảng chữ cái",
-      "Yêu cầu đánh giá quá nhiều mức độ và không có cột ghi tên người quan sát",
-      "Chưa liên kết với năng lực giao tiếp và đặt yêu cầu quá dễ đối với học sinh lớp 7"
-   ],
-    "answer": 0,
-    "explanation": "Mục số 3 vừa gộp hai khía cạnh tách biệt (thiết kế trang chiếu và kĩ năng thuyết trình) vào cùng một dòng, vừa sử dụng các tính từ cảm tính, mơ hồ (\"thẩm mĩ\", \"sáng tạo\", \"hấp dẫn\") nên không thể đánh dấu khách quan Có/Không. Các phương án B, C, D không đúng với lỗi kĩ thuật của bảng kiểm.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "van-dung",
+      "Do thiếu cột điểm phần trăm nên chỉ cần bổ sung trọng số 40% cho mục số 3 và giữ nguyên hai mức Có hoặc Không",
+      "Do Bảng kiểm quá ít mục nên cần mở rộng thành Rubric 12 tiêu chí nhân 7 mức mô tả để chấm trực tiếp từng trang chiếu",
+      "Do học sinh chưa được báo trước tiêu chí nên chỉ cần giữ nguyên lời mục số 3 và phát cho cả lớp đọc trước một tuần",
+      "Do mục số 3 gộp hai hành vi tách biệt và dùng tính từ mơ hồ nên cần tách tiêu chí cụ thể, chuyển phần chất lượng sang thang đo"
+    ],
+    "answer": 3,
+    "explanation": "Mục số 3 mắc đồng thời hai lỗi ẩn kinh điển của Bảng kiểm: (1) gộp hai đối tượng/hành vi khác bản chất (thiết kế trang chiếu và kĩ năng thuyết trình) vào một dòng; (2) dùng tính từ cảm tính, định tính mức độ (\"thẩm mĩ\", \"sáng tạo\", \"hấp dẫn\") không thể xác nhận nhị phân Có/Không, dẫn đến độ tin cậy giữa người chấm thấp. Hướng tái cấu trúc tối ưu (D) là tách riêng tiêu chí hành vi quan sát được cho Bảng kiểm (như đủ bố cục, cỡ chữ đọc rõ) và chuyển khía cạnh chất lượng trình bày/thuyết trình sang thang đánh giá hoặc Rubric gọn (3–4 mức) để cân bằng độ tin cậy và tính khả thi. Phương án A giữ nguyên lỗi diễn đạt; B gây quá tải (12×7) bất khả thi cho lớp 40 học sinh; C công bố trước một tiêu chí mơ hồ vẫn không giải quyết được bất đồng khi chấm.",
     "optionRationales": [
-      "Đúng: mục số 3 vừa gộp hai hành vi tách biệt (thiết kế trang chiếu và thuyết trình) vừa dùng từ mơ hồ ('thẩm mĩ', 'sáng tạo', 'hấp dẫn').",
-      "Sai: Bảng kiểm không bắt buộc có thang phần trăm hay sắp xếp theo bảng chữ cái.",
-      "Sai: Bảng kiểm vốn chỉ có 2 mức Có/Không và tình huống không nêu lỗi thiếu cột tên người quan sát.",
-      "Sai: lỗi nằm ở kĩ thuật diễn đạt mục tiêu chí, không phải do yêu cầu quá dễ hay thiếu liên kết năng lực."
-   ],
+      "Sai: gán thêm trọng số phần trăm cho một tiêu chí gộp và mơ hồ không khắc phục được nguyên nhân hai người chấm hiểu khác nhau.",
+      "Sai: mở rộng lên Rubric 12 tiêu chí × 7 mức vi phạm nguyên tắc giới hạn 3–8 tiêu chí, 3–5 mức, làm mất tính khả thi với 40 học sinh.",
+      "Sai: công bố trước tiêu chí là cần thiết nhưng nếu bản thân mục số 3 vẫn gộp hành vi và cảm tính thì độ tin cậy chấm vẫn thấp.",
+      "Đúng: chỉ rõ đúng lỗi kép (gộp hành vi + tính từ mơ hồ) và đề xuất tách tiêu chí quan sát được, dùng thang đo/Rubric gọn cho phần chất lượng."
+    ],
     "misconceptionTags": [
-      null,
-      "concept-confusion",
       "contextual-misapplication",
-      "contextual-misapplication"
-   ]
+      "threshold-error",
+      "partial-truth",
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-063",
@@ -1958,30 +1964,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 2,
     "tag": "cong-cu",
-    "context": "Kết thúc tiết học môn Khoa học tự nhiên 9 về chủ đề Di truyền học, chỉ còn khoảng 3 phút cuối giờ. Giáo viên muốn thu thập nhanh phản hồi từ toàn bộ học sinh về một nội dung các em hiểu rõ nhất và một điểm còn băn khoăn nhất để kịp điều chỉnh tiết dạy hôm sau.",
-    "question": "Kĩ thuật đánh giá quá trình nào đáp ứng tốt nhất yêu cầu về mục đích và thời lượng trong tình huống trên?",
-    "options": [
-      "Tổ chức cho học sinh hoàn thiện Hồ sơ tiến bộ kèm chú giải toàn bộ minh chứng",
-      "Xây dựng bảng ma trận và bản đặc tả cho bài kiểm tra viết tự luận theo mức độ",
-      "Triển khai Bài tập 1 phút với hai câu gợi ý ghi nhanh vào phiếu giấy cuối tiết",
-      "Áp dụng kĩ thuật bảng KWLH từ khâu khởi động kiến thức nền đến mở rộng sau chủ đề"
-   ],
-    "answer": 2,
-    "explanation": "Bài tập 1 phút được thiết kế chuyên biệt cho vài phút cuối giờ nhằm thu thập nhanh hai thông tin cốt lõi: điều hiểu rõ nhất và điểm còn băn khoăn nhất để giáo viên điều chỉnh ngay tiết sau (C). Phương án A (Hồ sơ tiến bộ) và phương án D (KWLH) cần triển khai xuyên suốt chủ đề chứ không gói gọn trong 3 phút; phương án B (Ma trận đề kiểm tra và Bản đặc tả đề kiểm tra) thuộc khâu thiết kế đề kiểm tra định kì.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "context": "Cuối tiết Khoa học tự nhiên 9 về Di truyền học chỉ còn khoảng 3 phút. Giáo viên cần thu thập nhanh phản hồi từ cả lớp về một nội dung hiểu rõ nhất và một điểm còn băn khoăn nhất để kịp thời điều chỉnh kế hoạch dạy học ở tiết kế tiếp.",
+    "question": "Kĩ thuật đánh giá quá trình nào tương thích nhất với cả mục đích chẩn đoán lẫn quỹ thời gian 3 phút cuối tiết?",
+    "options": [
+      "Yêu cầu học sinh hoàn thiện Hồ sơ tiến bộ kèm lời chú giải toàn bộ minh chứng của chủ đề",
+      "Xây dựng Ma trận đề kiểm tra và Bản đặc tả đề kiểm tra cho bài tự luận 15 phút tiết sau",
+      "Tổ chức Bài tập 1 phút với hai câu hỏi mở ngắn cho học sinh ghi nhanh vào phiếu cuối tiết",
+      "Triển khai bảng KWLH từ khâu huy động kiến thức nền đến khâu đề xuất hướng tìm hiểu mở rộng"
+    ],
+    "answer": 2,
+    "explanation": "Bài tập 1 phút (C) được thiết kế chuyên biệt cho 2–3 phút cuối tiết nhằm thu nhận nhanh hai dữ liệu cốt lõi (điều nắm rõ nhất và điểm còn vướng mắc nhất) để giáo viên điều chỉnh ngay tiết học kế tiếp. Hồ sơ tiến bộ (A) và bảng KWLH (D) đòi hỏi triển khai dọc theo tiến trình chủ đề thay vì 3 phút cuối giờ; Ma trận và Bản đặc tả (B) là công cụ thiết kế đề kiểm tra định kì, không phải kĩ thuật thu phản hồi tức thời.",
     "optionRationales": [
-      "Sai: hoàn thiện Hồ sơ tiến bộ kèm chú giải đòi hỏi thời gian dài xuyên suốt giai đoạn, không khả thi trong 3 phút.",
-      "Sai: Ma trận và Bản đặc tả dùng để thiết kế đề kiểm tra định kì, không phải kĩ thuật thu phản hồi nhanh cuối tiết.",
-      "Đúng: Bài tập 1 phút đáp ứng chính xác mục đích lấy nhanh một điểm hiểu rõ nhất và một điểm băn khoăn nhất trong 3 phút cuối giờ.",
-      "Sai: bảng KWLH triển khai từ đầu đến cuối chủ đề, không gói gọn chỉ trong 3 phút cuối một tiết học."
-   ],
+      "Sai: hoàn thiện và chú giải Hồ sơ tiến bộ cần nhiều thời gian xuyên suốt chủ đề, bất khả thi trong 3 phút cuối tiết.",
+      "Sai: Ma trận và Bản đặc tả dùng để thiết kế đề kiểm tra định kì, không phải kĩ thuật chẩn đoán nhanh cuối giờ dạy.",
+      "Đúng: Bài tập 1 phút đáp ứng chính xác mục tiêu lấy nhanh điểm hiểu rõ nhất và điểm băn khoăn nhất trong quỹ thời gian 3 phút.",
+      "Sai: bảng KWLH cần triển khai theo chu trình từ đầu đến cuối chủ đề, không phù hợp để tổ chức trọn vẹn trong 3 phút cuối."
+    ],
     "misconceptionTags": [
       "timing-error",
       "concept-confusion",
       null,
       "timing-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-064",
@@ -1990,30 +1996,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cong-cu-qua-trinh",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Sau một tháng triển khai hồ sơ học tập môn Lịch sử và Địa lí 6, giáo viên chấm điểm cao nhất cho các quyển hồ sơ đóng bìa màu, vẽ trang trí cầu kì và công khai bảng xếp hạng thứ tự điểm hồ sơ của từng học sinh từ cao xuống thấp trước lớp.",
-    "question": "Cách sử dụng hồ sơ học tập của giáo viên trên đã vi phạm trực tiếp hai lưu ý quan trọng nào trong giáo trình?",
-    "options": [
-      "Thiếu sự tham gia của phụ huynh và không chuyển đổi hồ sơ sang định dạng điện tử",
-      "Không tách riêng hồ sơ quá trình với hồ sơ dự án và thu hồi hồ sơ trước khi kết thúc học kì",
-      "Yêu cầu số lượng minh chứng quá ít và không sử dụng câu hỏi trắc nghiệm khách quan đi kèm",
-      "Đánh giá thiên về hình thức trình bày và dùng hồ sơ để so sánh cơ học giữa các học sinh"
-   ],
-    "answer": 3,
-    "explanation": "Giáo trình nêu rõ bốn lưu ý khi sử dụng hồ sơ học tập, trong đó có: không đánh giá thiên về hình thức trình bày (làm sai lệch mục tiêu) và không dùng hồ sơ để so sánh cơ học giữa các học sinh (trái với bản chất cá nhân hóa). Các phương án A, C, B không phản ánh đúng sai lầm trong tình huống.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "context": "Sau một tháng triển khai hồ sơ học tập môn Lịch sử và Địa lí 6, giáo viên cộng điểm thưởng cao nhất cho những tập hồ sơ đóng bìa màu, vẽ trang trí cầu kì và dán công khai bảng xếp hạng điểm hồ sơ từ cao xuống thấp trên bảng tin lớp.",
+    "question": "Cách tổ chức đánh giá của giáo viên trên đã vi phạm trực tiếp cặp nguyên tắc lưu ý nào khi sử dụng hồ sơ học tập?",
+    "options": [
+      "Chưa số hóa hồ sơ sang định dạng e-Portfolio và chưa mời phụ huynh tham gia chấm điểm",
+      "Đánh giá thiên về hình thức trình bày và dùng hồ sơ để so sánh cơ học giữa các học sinh",
+      "Chưa tách riêng hồ sơ quá trình với hồ sơ dự án và thu chấm trước thời điểm cuối học kì",
+      "Yêu cầu số lượng minh chứng còn ít và chưa bổ sung đề trắc nghiệm khách quan đi kèm"
+    ],
+    "answer": 1,
+    "explanation": "Giáo trình chỉ rõ bốn lưu ý khi sử dụng hồ sơ học tập, trong đó nhấn mạnh: không đánh giá thiên về hình thức trình bày (làm lệch mục tiêu đo lường năng lực môn học) và không dùng hồ sơ để so sánh cơ học giữa các học sinh (trái bản chất cá nhân hóa của đánh giá vì tiến bộ) (B). Các phương án A, C, D đều nêu các yêu cầu không bắt buộc hoặc không phản ánh đúng sai lệch trong tình huống.",
     "optionRationales": [
-      "Sai: tình huống không đặt ra yêu cầu bắt buộc có phụ huynh hay chuyển sang hồ sơ điện tử.",
-      "Sai: sai lầm cốt lõi nằm ở tiêu chí chấm và cách sử dụng kết quả, không phải việc tách loại hồ sơ hay thời điểm thu.",
-      "Sai: tình huống không nêu lỗi thiếu minh chứng hay thiếu câu hỏi trắc nghiệm đi kèm.",
-      "Đúng: chấm điểm cao cho bìa trang trí cầu kì là thiên về hình thức, còn công khai xếp hạng là so sánh cơ học trái bản chất cá nhân hóa của hồ sơ."
-   ],
+      "Sai: hồ sơ học tập có thể làm trên giấy hoặc điện tử và không bắt buộc phụ huynh phải trực tiếp chấm điểm.",
+      "Đúng: ưu tiên điểm cho bìa trang trí cầu kì là thiên về hình thức, còn dán bảng xếp hạng lớp là so sánh cơ học trái bản chất cá nhân hóa.",
+      "Sai: sai phạm cốt lõi nằm ở tiêu chí chấm lệch mục tiêu và cách công khai xếp hạng, không phải ở thời điểm thu chấm.",
+      "Sai: tình huống không phản ánh lỗi thiếu số lượng minh chứng hay thiếu câu hỏi trắc nghiệm khách quan."
+    ],
     "misconceptionTags": [
       "contextual-misapplication",
+      null,
       "contextual-misapplication",
-      "contextual-misapplication",
-      null
-   ]
+      "contextual-misapplication"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-065",
@@ -2022,60 +2028,60 @@ window.QUIZ_DATA.dggd.push(
     "sub": "lap-ke-hoach",
     "difficulty": 1,
     "tag": "phuong-phap",
-    "question": "Ở Bước 4 của quy trình lập kế hoạch đánh giá cho một chủ đề dạy học, bảng kế hoạch đánh giá tổng hợp gồm năm cột cơ bản nào?",
-    "options": [
-      "Chủ đề; đơn vị kiến thức; câu nhiều lựa chọn; câu đúng/sai; tỉ lệ phần trăm điểm số",
-      "Năng lực/phẩm chất; yêu cầu cần đạt; phương pháp đánh giá; công cụ đánh giá; thời điểm đánh giá",
-      "Mục tiêu; vai trò học sinh; đối tượng tiếp nhận; sản phẩm đầu ra; điều kiện thực hiện",
-      "Tên học sinh; loại minh chứng; ngày nộp sản phẩm; tự đánh giá; phản hồi của giáo viên"
-   ],
-    "answer": 1,
-    "explanation": "Bảng kế hoạch đánh giá của một chủ đề dạy học ở Bước 4 gồm 5 cột cơ bản: năng lực (thành phần năng lực) và phẩm chất; yêu cầu cần đạt; phương pháp đánh giá; công cụ đánh giá; thời điểm đánh giá. Phương án A là khung ma trận đề kiểm tra; C là khung GRASPS/bài tập; D là cấu trúc hồ sơ học tập.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "nhan-biet",
+    "question": "Ở Bước 4 của quy trình lập kế hoạch đánh giá một chủ đề dạy học, bảng kế hoạch đánh giá tổng hợp gồm năm cột cơ bản nào?",
+    "options": [
+      "Năng lực và phẩm chất; yêu cầu cần đạt; phương pháp đánh giá; công cụ đánh giá; thời điểm đánh giá",
+      "Chủ đề nội dung; đơn vị kiến thức; câu hỏi nhiều lựa chọn; câu hỏi đúng sai; tỉ lệ phần trăm điểm",
+      "Mục tiêu nhiệm vụ; vai trò học sinh; đối tượng tiếp nhận; sản phẩm đầu ra; tiêu chuẩn thực hiện",
+      "Tên học sinh; danh mục minh chứng; thời điểm nộp sản phẩm; kết quả tự đánh giá; phản hồi giáo viên"
+    ],
+    "answer": 0,
+    "explanation": "Ở Bước 4 lập kế hoạch đánh giá chủ đề, giáo viên tổng hợp thành bảng kế hoạch gồm năm cột cơ bản: năng lực (thành phần năng lực) và phẩm chất; yêu cầu cần đạt; phương pháp đánh giá; công cụ đánh giá; thời điểm đánh giá (A). Phương án B là cấu trúc Ma trận đề kiểm tra định kì; phương án C là cấu trúc nhiệm vụ thực tiễn theo khung GRASPS; phương án D là bảng theo dõi minh chứng của hồ sơ học tập.",
     "optionRationales": [
-      "Sai: đây là các cột cấu trúc của Ma trận đề kiểm tra định kì.",
-      "Đúng: nêu đủ 5 cột cơ bản của bảng kế hoạch đánh giá chủ đề ở Bước 4.",
-      "Sai: đây là các yếu tố cấu thành khung GRASPS hoặc bài tập đánh giá.",
-      "Sai: đây là cấu trúc bảng theo dõi minh chứng trong hồ sơ học tập cá nhân."
-   ],
+      "Đúng: liệt kê chính xác năm cột cơ bản của bảng kế hoạch đánh giá chủ đề dạy học ở Bước 4.",
+      "Sai: đây là các cột đặc trưng của Ma trận đề kiểm tra viết định kì, không phải bảng kế hoạch đánh giá chủ đề.",
+      "Sai: đây là các yếu tố cấu thành khung GRASPS để thiết kế bài tập/nhiệm vụ gắn bối cảnh thực tiễn.",
+      "Sai: đây là cấu trúc bảng theo dõi và phản hồi minh chứng trong hồ sơ học tập cá nhân."
+    ],
     "misconceptionTags": [
-      "concept-confusion",
       null,
       "concept-confusion",
+      "concept-confusion",
       "concept-confusion"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-066",
     "type": "mcq",
     "topic": "chuong3",
     "sub": "lap-ke-hoach",
-    "difficulty": 1,
+    "difficulty": 2,
     "tag": "ly-thuyet",
-    "question": "Sự khác biệt cơ bản giữa \"quy trình đánh giá trong giáo dục\" (Chương 1) và \"bốn bước lập kế hoạch đánh giá chủ đề\" (Chương 3) là gì?",
-    "options": [
-      "Quy trình đánh giá nêu các bước tiến hành đánh giá chung, còn lập kế hoạch là thiết kế bảng tổng thể cho chủ đề",
-      "Quy trình đánh giá chỉ áp dụng cho kiểm tra định kì, còn lập kế hoạch chỉ áp dụng cho đánh giá thường xuyên",
-      "Quy trình đánh giá do nhà quản lí giáo dục thực hiện, còn lập kế hoạch đánh giá chủ đề chỉ do học sinh tự xây dựng",
-      "Quy trình đánh giá không bao gồm việc chọn công cụ, còn lập kế hoạch đánh giá chủ đề chỉ tập trung biên soạn đề thi"
-   ],
-    "answer": 0,
-    "explanation": "Giáo trình phân biệt rõ: quy trình đánh giá trong giáo dục nêu các bước tiến hành một hoạt động đánh giá nói chung, còn lập kế hoạch đánh giá chủ đề là thao tác thiết kế bảng tổng thể cho cả chủ đề qua bốn bước liệt kê, dự kiến, bố trí và tổng hợp (A). Phương án B sai vì lập kế hoạch bao gồm cả ĐGTX và ĐGĐK; phương án C sai về chủ thể thực hiện; phương án D sai về phạm vi công cụ của cả hai khái niệm.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "Điểm phân biệt bản chất giữa \"quy trình đánh giá trong giáo dục\" (Chương 1) và \"bốn bước lập kế hoạch đánh giá chủ đề\" (Chương 3) là gì?",
+    "options": [
+      "Quy trình đánh giá chỉ vận dụng cho kiểm tra định kì, còn lập kế hoạch chỉ phục vụ đánh giá thường xuyên",
+      "Quy trình đánh giá do cấp quản lí triển khai chung, còn lập kế hoạch đánh giá chủ đề do học sinh tự thiết kế",
+      "Quy trình đánh giá bỏ qua khâu chọn công cụ đo, còn lập kế hoạch chủ đề chỉ tập trung biên soạn đề kiểm tra",
+      "Quy trình đánh giá nêu các bước tiến hành đánh giá chung, còn lập kế hoạch là thiết kế bảng tổng thể cả chủ đề"
+    ],
+    "answer": 3,
+    "explanation": "Giáo trình phân biệt rõ: quy trình đánh giá trong giáo dục (Chương 1) trình bày các bước tiến hành một hoạt động đánh giá nói chung, còn bốn bước lập kế hoạch đánh giá (Chương 3) là thao tác thiết kế một bản kế hoạch tổng thể cho cả chủ đề dạy học (liệt kê, dự kiến, bố trí và tổng hợp thành bảng thống nhất) (D). Phương án A sai vì kế hoạch chủ đề cân đối cả đánh giá thường xuyên và định kì; B sai chủ thể thiết kế; C sai về vai trò công cụ ở cả hai khung.",
     "optionRationales": [
-      "Đúng: quy trình đánh giá (Chương 1) mô tả tiến trình thực hiện đánh giá nói chung, còn lập kế hoạch (Chương 3) thiết kế bảng tổng thể cho một chủ đề dạy học.",
-      "Sai: cả hai khung đều bao quát cả đánh giá thường xuyên và đánh giá định kì.",
-      "Sai: lập kế hoạch đánh giá chủ đề do giáo viên chủ trì thiết kế, không phải chỉ do học sinh xây dựng.",
-      "Sai: quy trình đánh giá có bước lựa chọn công cụ, còn lập kế hoạch chủ đề không chỉ tập trung soạn đề thi."
-   ],
+      "Sai: cả quy trình đánh giá lẫn kế hoạch đánh giá chủ đề đều bao quát cả đánh giá thường xuyên và đánh giá định kì.",
+      "Sai: lập kế hoạch đánh giá chủ đề là nhiệm vụ chuyên môn do giáo viên chủ trì thiết kế trước khi tổ chức dạy học.",
+      "Sai: quy trình đánh giá có bước lựa chọn phương pháp – công cụ, còn kế hoạch chủ đề bao quát nhiều hình thức chứ không chỉ soạn đề.",
+      "Đúng: quy trình đánh giá mô tả tiến trình thực hiện đánh giá nói chung, còn lập kế hoạch thiết kế bản đồ đánh giá tổng thể cho một chủ đề."
+    ],
     "misconceptionTags": [
-      null,
       "scope-confusion",
       "subject-confusion",
-      "scope-confusion"
-   ]
+      "scope-confusion",
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-067",
@@ -2084,29 +2090,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "lap-ke-hoach",
     "difficulty": 2,
     "tag": "phuong-phap",
-    "question": "Ở Bước 1 lập kế hoạch đánh giá chủ đề, vì sao giáo viên cần tách mỗi yêu cầu cần đạt thành đơn vị nhỏ quan sát được và phân loại theo từng thành phần năng lực, phẩm chất?",
-    "options": [
-      "Để rút gọn khâu xây dựng tiêu chí đánh giá và hướng dẫn chấm ở các bước tổ chức dạy học tiếp theo",
-      "Để tăng số lượng bài kiểm tra định kì viết trên giấy nhằm có nhiều đầu điểm trung bình môn hơn cho học sinh",
-      "Để chuyển toàn bộ các yêu cầu cần đạt về phẩm chất sang đánh giá bằng câu hỏi trắc nghiệm nhiều lựa chọn",
-      "Để bảo đảm tạo lập danh mục đầy đủ những gì cần đánh giá và không bỏ sót thành phần năng lực nào của chủ đề"
-   ],
-    "answer": 3,
-    "explanation": "Tách yêu cầu cần đạt thành các đơn vị nhỏ, quan sát/đo được và sắp xếp theo từng thành phần năng lực, phẩm chất ở Bước 1 giúp hình thành \"danh mục\" đầy đủ những gì cần đo, bảo đảm tính bao phủ và tránh bỏ sót năng lực. Các phương án B, C, A đều sai mục đích của Bước 1.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "Ở Bước 1 lập kế hoạch đánh giá chủ đề, việc tách mỗi yêu cầu cần đạt thành đơn vị nhỏ quan sát được và sắp xếp theo từng năng lực thành phần, phẩm chất nhằm giải quyết trực tiếp yêu cầu nền tảng nào?",
+    "options": [
+      "Giảm nhẹ khâu biên soạn tiêu chí đánh giá và hướng dẫn chấm chi tiết ở các hoạt động dạy học sau",
+      "Mở rộng số lượng bài kiểm tra viết định kì để có thêm nhiều cột điểm trung bình môn cho học sinh",
+      "Hình thành danh mục đầy đủ đối tượng cần đo, bảo đảm tính bao phủ và tránh bỏ sót thành phần năng lực",
+      "Chuyển hóa các yêu cầu cần đạt về phẩm chất sang dạng câu hỏi nhiều lựa chọn để chấm khách quan hơn"
+    ],
+    "answer": 2,
+    "explanation": "Ở Bước 1, tách nhỏ yêu cầu cần đạt thành các đơn vị quan sát/đo được và phân loại theo từng năng lực thành phần, phẩm chất giúp tạo lập \"danh mục\" đầy đủ những gì cần đánh giá của cả chủ đề, bảo đảm tính bao phủ và không bỏ sót năng lực (C). Thao tác này làm nền tảng cho các bước sau chứ không rút gọn khâu viết tiêu chí (A), không nhằm tăng số bài kiểm tra viết (B), và phẩm chất không thể quy giản sang câu hỏi nhiều lựa chọn (D).",
     "optionRationales": [
-      "Sai: tách yêu cầu cần đạt ở Bước 1 làm căn cứ cho các bước sau chứ không thay thế hay rút gọn khâu xây dựng tiêu chí chấm.",
-      "Sai: mục đích Bước 1 là bao phủ mục tiêu năng lực, không nhằm tăng số bài kiểm tra viết trên giấy.",
-      "Sai: yêu cầu cần đạt về phẩm chất chủ yếu đánh giá qua quan sát, thang đo và hành vi thực tế chứ không chuyển sang trắc nghiệm.",
-      "Đúng: tách nhỏ và phân loại yêu cầu cần đạt theo thành phần năng lực, phẩm chất giúp tạo danh mục đầy đủ, tránh bỏ sót."
-   ],
+      "Sai: Bước 1 tạo căn cứ mục tiêu cho việc chọn và thiết kế công cụ, không thay thế hay cắt giảm khâu xây dựng tiêu chí chấm.",
+      "Sai: phân tách yêu cầu cần đạt nhằm bao phủ đủ mục tiêu năng lực chứ không nhằm gia tăng số bài kiểm tra định kì.",
+      "Đúng: tách nhỏ và phân loại yêu cầu cần đạt tạo danh mục đối tượng cần đo đầy đủ, ngăn ngừa bỏ sót năng lực thành phần và phẩm chất.",
+      "Sai: phẩm chất biểu hiện qua hành vi và thái độ thực tiễn, không chuyển hóa sang câu hỏi nhiều lựa chọn để đo lường."
+    ],
     "misconceptionTags": [
       "sequence-error",
       "contextual-misapplication",
-      "contextual-misapplication",
-      null
-   ]
+      null,
+      "contextual-misapplication"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-068",
@@ -2115,29 +2121,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "lap-ke-hoach",
     "difficulty": 2,
     "tag": "phuong-phap",
-    "question": "Nội dung trọng tâm mà giáo viên cần giải quyết ở Bước 3 (Bố trí thời điểm và hình thức đánh giá theo tiến trình chủ đề) là gì?",
-    "options": [
-      "Đọc chương trình môn học để liệt kê đầy đủ yêu cầu cần đạt và gắn với các phẩm chất chủ yếu",
-      "Viết chi tiết từng câu hỏi trắc nghiệm, đáp án và biểu điểm cho bài kiểm tra tổng kết cuối kì",
-      "Phân bổ nhịp độ đầu – trong – cuối, cân đối ĐGTX với ĐGĐK và xác định chủ thể tham gia",
-      "Kiểm định lại bảng kế hoạch tổng thể theo năm tiêu chí bao phủ, giá trị, đa dạng và khả thi"
-   ],
-    "answer": 2,
-    "explanation": "Bước 3 tập trung phân bố thời điểm đánh giá dọc theo tiến trình chủ đề (đầu – trong – cuối), cân đối giữa đánh giá thường xuyên và đánh giá định kì, đồng thời xác định chủ thể tham gia (giáo viên, tự đánh giá, đồng đẳng) (C). Phương án A là nhiệm vụ của Bước 1; phương án B thuộc giai đoạn biên soạn đề kiểm tra; phương án D là thao tác rà soát ở Bước 4.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "question": "Nhiệm vụ chuyên môn trọng tâm mà giáo viên cần hoàn thành ở Bước 3 (Bố trí thời điểm và hình thức đánh giá theo tiến trình chủ đề) là gì?",
+    "options": [
+      "Phân bổ nhịp độ đầu – trong – cuối chủ đề, cân đối thường xuyên với định kì và xác định chủ thể tham gia",
+      "Đọc chương trình môn học để liệt kê đầy đủ yêu cầu cần đạt và phân loại theo năng lực thành phần, phẩm chất",
+      "Biên soạn hoàn chỉnh từng câu hỏi trắc nghiệm, đáp án mẫu và biểu điểm chi tiết cho đề kiểm tra cuối kì",
+      "Rà soát toàn bộ bảng kế hoạch tổng hợp theo năm tiêu chí bao phủ, giá trị, đa dạng, khả thi và gắn kết"
+    ],
+    "answer": 0,
+    "explanation": "Bước 3 tập trung bố trí thời điểm đánh giá dọc theo tiến trình dạy học chủ đề (đầu – trong – cuối), cân đối giữa đánh giá thường xuyên và đánh giá định kì, đồng thời xác định rõ chủ thể tham gia (giáo viên, học sinh tự đánh giá, đánh giá đồng đẳng) (A). Phương án B là nhiệm vụ của Bước 1; phương án C thuộc công đoạn biên soạn đề kiểm tra cụ thể sau khi lập kế hoạch; phương án D là thao tác rà soát của Bước 4.",
     "optionRationales": [
-      "Sai: liệt kê yêu cầu cần đạt và gắn với phẩm chất là nhiệm vụ của Bước 1.",
-      "Sai: viết chi tiết câu hỏi và biểu điểm thuộc giai đoạn biên soạn công cụ/đề kiểm tra cụ thể.",
-      "Đúng: Bước 3 tập trung bố trí nhịp độ đánh giá đầu – trong – cuối chủ đề, cân đối thường xuyên/định kì và xác định chủ thể tham gia.",
-      "Sai: kiểm định lại bảng kế hoạch theo các tiêu chí bao phủ, giá trị, đa dạng, khả thi thuộc Bước 4."
-   ],
+      "Đúng: Bước 3 giải quyết bài toán phân bổ thời điểm đầu – trong – cuối, cân đối đánh giá thường xuyên/định kì và phối hợp các chủ thể.",
+      "Sai: liệt kê và phân loại yêu cầu cần đạt theo năng lực thành phần, phẩm chất là nhiệm vụ của Bước 1.",
+      "Sai: biên soạn chi tiết câu hỏi và biểu điểm thuộc khâu xây dựng công cụ cụ thể, không phải trọng tâm của Bước 3.",
+      "Sai: rà soát bảng kế hoạch tổng hợp theo năm tiêu chí chất lượng là nhiệm vụ của Bước 4."
+    ],
     "misconceptionTags": [
+      null,
       "sequence-error",
       "scope-confusion",
-      null,
       "sequence-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-069",
@@ -2146,29 +2152,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "lap-ke-hoach",
     "difficulty": 2,
     "tag": "phuong-phap",
-    "question": "Khi rà soát kế hoạch đánh giá ở Bước 4, điểm khác nhau cốt lõi giữa tiêu chí \"tính đa dạng\" và tiêu chí \"sự gắn kết với tiến trình dạy học\" là gì?",
+    "cognitiveLevel": "van-dung",
+    "context": "Khi tổ chuyên môn rà soát kế hoạch đánh giá một chủ đề 8 tiết ở Bước 4, một giáo viên nhận xét kế hoạch \"chưa bảo đảm tính đa dạng\", trong khi giáo viên khác lại cho rằng kế hoạch \"thiếu sự gắn kết với tiến trình dạy học\".",
+    "question": "Cặp căn cứ phân biệt nào sau đây giúp tổ chuyên môn xác định chính xác hai tiêu chí rà soát trên?",
     "options": [
-      "Tính đa dạng kiểm tra mọi yêu cầu cần đạt có được đo không; sự gắn kết kiểm tra độ phù hợp sĩ số, thời lượng",
-      "Tính đa dạng phối hợp nhiều phương pháp, công cụ, chủ thể; sự gắn kết bố trí đồng bộ theo tiến trình học",
-      "Tính đa dạng yêu cầu mọi tiết đều tổ chức kiểm tra viết; sự gắn kết yêu cầu đề cuối chủ đề đủ năm dạng TNKQ",
-      "Tính đa dạng kiểm tra độ chính xác của đáp án chấm; sự gắn kết kiểm tra tỉ lệ giữa điểm thường xuyên và định kì"
-   ],
+      "Tính đa dạng xét mức độ bao phủ yêu cầu cần đạt; sự gắn kết xét sự phù hợp với sĩ số lớp và thiết bị",
+      "Tính đa dạng xét phối hợp phương pháp, công cụ, chủ thể; sự gắn kết xét sự đồng bộ theo tiến trình học",
+      "Tính đa dạng xét số lượng dạng câu hỏi trong đề cuối kì; sự gắn kết xét tỉ lệ điểm thường xuyên và định kì",
+      "Tính đa dạng xét độ tin cậy giữa các giáo viên cùng chấm; sự gắn kết xét mức độ khớp của công cụ với năng lực"
+    ],
     "answer": 1,
-    "explanation": "Tính đa dạng bảo đảm kế hoạch phối hợp nhiều phương pháp, công cụ và chủ thể đánh giá (GV, tự đánh giá, đồng đẳng); sự gắn kết bảo đảm các hoạt động đánh giá lồng ghép nhịp nhàng theo tiến trình dạy học của chủ đề. Phương án A nhầm sang tính bao phủ và tính khả thi; C và D đều sai định nghĩa.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "thong-hieu",
+    "explanation": "Trong năm tiêu chí rà soát kế hoạch ở Bước 4, tính đa dạng kiểm tra việc kế hoạch có phối hợp nhiều phương pháp, công cụ và chủ thể đánh giá (giáo viên, tự đánh giá, đồng đẳng) hay không; còn sự gắn kết kiểm tra các hoạt động đánh giá có lồng ghép đồng bộ theo tiến trình dạy học của chủ đề (đầu – trong – cuối) hay không (B). Phương án A nhầm sang tính bao phủ và tính khả thi; C thu hẹp sai vào cấu trúc đề và cơ cấu điểm; D nhầm sang độ tin cậy và tính giá trị.",
     "optionRationales": [
-      "Sai: mô tả lần lượt tiêu chí tính bao phủ và tiêu chí tính khả thi, không phải tính đa dạng và sự gắn kết.",
-      "Đúng: tính đa dạng nói về phối hợp nhiều phương pháp, công cụ, chủ thể; sự gắn kết nói về bố trí đồng bộ theo tiến trình học.",
-      "Sai: hiểu sai tính đa dạng thành kiểm tra viết mọi tiết và hiểu sai sự gắn kết thành đủ năm dạng trắc nghiệm.",
-      "Sai: nhầm sang độ chính xác đáp án và cơ cấu điểm số thay vì hai tiêu chí rà soát kế hoạch chủ đề."
-   ],
+      "Sai: đối chiếu mức độ bao phủ yêu cầu cần đạt thuộc tiêu chí tính bao phủ, còn sĩ số và thiết bị thuộc tiêu chí tính khả thi.",
+      "Đúng: tính đa dạng đánh giá sự phối hợp phương pháp – công cụ – chủ thể, còn sự gắn kết đánh giá độ đồng bộ với tiến trình dạy học.",
+      "Sai: nhầm lẫn giữa năm tiêu chí rà soát kế hoạch chủ đề với kĩ thuật thiết kế đề kiểm tra định kì và quy chế tính điểm.",
+      "Sai: độ tin cậy chấm điểm không phải tính đa dạng, còn mức độ khớp giữa công cụ và năng lực thuộc tiêu chí tính giá trị."
+    ],
     "misconceptionTags": [
       "concept-confusion",
       null,
-      "concept-confusion",
+      "scope-confusion",
       "concept-confusion"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-070",
@@ -2177,29 +2184,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "lap-ke-hoach",
     "difficulty": 2,
     "tag": "phuong-phap",
-    "question": "Ở Bước 2 lập kế hoạch đánh giá chủ đề, việc căn cứ vào các động từ hành động trong yêu cầu cần đạt (như \"nêu\", \"đo\", \"đề xuất\") nhằm mục đích trực tiếp nào?",
+    "cognitiveLevel": "van-dung",
+    "context": "Ở Bước 2 lập kế hoạch đánh giá chủ đề \"Chất và sự biến đổi của chất\" (Khoa học tự nhiên 8), giáo viên gặp ba yêu cầu cần đạt chứa các động từ hành động lần lượt là: (1) \"nêu được khái niệm pH\", (2) \"đo được pH của một số dung dịch bằng giấy chỉ thị\", (3) \"đề xuất được biện pháp cải tạo đất chua ở địa phương\".",
+    "question": "Cách ghép cặp phương pháp và công cụ đánh giá tương thích nhất với bản chất ba động từ hành động trên theo gợi ý trong giáo trình là phương án nào?",
     "options": [
-      "Nhận diện bản chất và mức độ của yêu cầu cần đạt để lựa chọn phương pháp và công cụ tương thích",
-      "Xác định chính xác tổng số tiết cần phân bổ cho phần thực hành và phần lí thuyết của chủ đề",
-      "Phân loại học sinh thành các nhóm học lực khác nhau trước khi bước vào hoạt động hình thành kiến thức",
-      "Quy định số lượng điểm kiểm tra định kì tối thiểu mà học sinh bắt buộc phải hoàn thành trong học kì"
-   ],
-    "answer": 0,
-    "explanation": "Động từ hành động trong yêu cầu cần đạt phản ánh bản chất và mức độ cần đo (\"nêu\" thiên về nhận thức → viết/vấn đáp; \"đo\" thiên về kĩ năng → quan sát với bảng kiểm; \"đề xuất\" → sản phẩm/dự án với Rubric), giúp chọn phương pháp và công cụ tương thích ở Bước 2 (A). Phương án B thuộc khâu phân phối chương trình dạy học; phương án C nhầm sang phân nhóm học lực; phương án D nhầm sang quy định số đầu điểm kiểm tra.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "thong-hieu",
+      "(1) Quan sát bằng bảng kiểm; (2) Viết bằng câu hỏi tự luận; (3) Vấn đáp bằng thẻ nhớ kiểm tra",
+      "(1) Dự án bằng hồ sơ học tập; (2) Vấn đáp bằng câu hỏi đóng; (3) Viết bằng câu hỏi nhiều lựa chọn",
+      "(1) Đánh giá sản phẩm bằng Rubric; (2) Viết bằng câu hỏi điền khuyết; (3) Quan sát bằng thang đo",
+      "(1) Viết hoặc vấn đáp bằng câu hỏi; (2) Quan sát bằng bảng kiểm; (3) Dự án hoặc sản phẩm bằng Rubric"
+    ],
+    "answer": 3,
+    "explanation": "Căn cứ bản chất động từ hành động ở Bước 2: (1) \"nêu\" thuộc ghi nhớ, thông hiểu kiến thức → phương pháp viết hoặc vấn đáp với câu hỏi/bài tập; (2) \"đo\" thuộc kĩ năng thực hành, thao tác → quan sát trực tiếp bằng bảng kiểm; (3) \"đề xuất biện pháp\" thuộc vận dụng giải quyết vấn đề thực tiễn → đánh giá qua dự án/sản phẩm bằng Rubric hoặc hồ sơ học tập (D). Các phương án A, B, C đều ghép lệch bản chất động từ hành động với phương pháp và công cụ.",
     "optionRationales": [
-      "Đúng: động từ hành động phản ánh bản chất nhận thức hay thực hành của yêu cầu cần đạt, làm cơ sở chọn phương pháp và công cụ tương thích.",
-      "Sai: phân bổ tổng số tiết lí thuyết và thực hành thuộc khâu xây dựng kế hoạch dạy học, không phải mục đích trực tiếp của Bước 2.",
-      "Sai: phân nhóm học lực học sinh không phải mục đích của việc phân tích động từ hành động trong yêu cầu cần đạt.",
-      "Sai: số lượng điểm kiểm tra định kì do văn bản quy định đánh giá ấn định, không suy ra từ động từ hành động."
-   ],
+      "Sai: \"nêu khái niệm\" không cần quan sát bằng bảng kiểm, còn \"đo dung dịch\" là thao tác thực hành không đo trực tiếp bằng bài viết tự luận.",
+      "Sai: dùng dự án cho mức nhận biết \"nêu khái niệm\" là quá cồng kềnh, còn dùng trắc nghiệm nhiều lựa chọn không đo được năng lực \"đề xuất biện pháp\".",
+      "Sai: dùng Rubric sản phẩm cho yêu cầu \"nêu\" là thiếu khả thi, còn dùng câu hỏi điền khuyết không đánh giá được kĩ năng thực hành đo pH.",
+      "Đúng: ghép tương thích hoàn chỉnh theo bảng gợi ý Bước 2 giữa bản chất nhận thức (nêu), thao tác thực hành (đo) và giải quyết vấn đề thực tiễn (đề xuất)."
+    ],
     "misconceptionTags": [
-      null,
-      "scope-confusion",
-      "subject-confusion",
-      "concept-confusion"
-   ]
+      "contextual-misapplication",
+      "contextual-misapplication",
+      "contextual-misapplication",
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-071",
@@ -2208,30 +2216,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "lap-ke-hoach",
     "difficulty": 3,
     "tag": "phuong-phap",
-    "context": "Trong kế hoạch đánh giá chủ đề \"Hình hộp chữ nhật và hình lập phương\" (Toán 5, kéo dài 6 tiết), giáo viên chỉ thiết kế duy nhất một bài kiểm tra viết trên giấy vào 15 phút cuối của tiết thứ 6 mà không bố trí bất kì hoạt động đánh giá nào trong 5 tiết học đầu tiên.",
-    "question": "Bản thiết kế đánh giá trong tình huống trên bộc lộ rõ nhất hạn chế ở cặp tiêu chí rà soát nào sau đây?",
-    "options": [
-      "Tính khả thi về thời lượng và tính giá trị của bài kiểm tra viết",
-      "Tính bảo mật của đề kiểm tra và tính chuẩn hóa của thang điểm chấm",
-      "Sự gắn kết với tiến trình dạy học và tính đa dạng về phương pháp, công cụ",
-      "Tính bao phủ về số lượng câu hỏi và tính khách quan của đáp án mẫu"
-   ],
-    "answer": 2,
-    "explanation": "Chỉ đánh giá một lần duy nhất ở cuối tiết 6 bằng một hình thức kiểm tra viết khiến đánh giá tách rời khỏi tiến trình 5 tiết dạy học trước đó (vi phạm sự gắn kết với tiến trình dạy học) và chỉ dùng một phương pháp/công cụ, một chủ thể (vi phạm tính đa dạng). Các phương án A, B, D không phản ánh đúng hai tiêu chí bị vi phạm.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "context": "Trong kế hoạch đánh giá chủ đề \"Hình hộp chữ nhật và hình lập phương\" (Toán 5, kéo dài 6 tiết), giáo viên không thiết kế bất kì hoạt động đánh giá nào trong 5 tiết học đầu mà chỉ tổ chức một bài kiểm tra viết trên giấy vào 15 phút cuối tiết thứ 6.",
+    "question": "Bản kế hoạch đánh giá trên bộc lộ hạn chế trực tiếp và rõ nét nhất ở cặp tiêu chí rà soát nào của Bước 4?",
+    "options": [
+      "Tính khả thi về quỹ thời gian thực hiện và tính giá trị của bài kiểm tra viết cuối chủ đề",
+      "Tính bảo mật của bộ câu hỏi kiểm tra và tính chuẩn hóa của biểu điểm chấm bài viết",
+      "Sự gắn kết với tiến trình dạy học và tính đa dạng về phương pháp, công cụ, chủ thể",
+      "Tính bao phủ về số lượng câu hỏi đề thi và tính khách quan khi chấm đáp án mẫu"
+    ],
+    "answer": 2,
+    "explanation": "Bỏ trống toàn bộ 5 tiết đầu và chỉ tổ chức kiểm tra một lần vào 15 phút cuối tiết 6 khiến đánh giá bị tách rời khỏi tiến trình dạy học (vi phạm sự gắn kết với tiến trình dạy học), đồng thời chỉ sử dụng một phương pháp viết, một công cụ đề kiểm tra và một chủ thể giáo viên (vi phạm tính đa dạng) (C). Bài kiểm tra 15 phút khả thi về thời gian nên A sai; B và D nêu các thuộc tính không thuộc năm tiêu chí rà soát kế hoạch chủ đề ở Bước 4.",
     "optionRationales": [
-      "Sai: bài kiểm tra 15 phút rất khả thi về thời lượng và tình huống chưa cho thấy đề kiểm tra viết đo sai mục tiêu.",
-      "Sai: tính bảo mật và tính chuẩn hóa không thuộc năm tiêu chí rà soát kế hoạch đánh giá chủ đề.",
-      "Đúng: bỏ trống 5 tiết đầu làm mất sự gắn kết với tiến trình dạy học và chỉ dùng duy nhất một bài viết làm thiếu tính đa dạng.",
-      "Sai: tình huống không nêu lỗi thiếu số lượng câu hỏi hay đáp án mẫu thiếu khách quan."
-   ],
+      "Sai: bài kiểm tra viết 15 phút hoàn toàn khả thi về thời lượng và tình huống chưa cung cấp dữ kiện cho thấy đề đo lệch yêu cầu cần đạt.",
+      "Sai: tính bảo mật và tính chuẩn hóa thuộc kĩ thuật tổ chức thi, không nằm trong năm tiêu chí rà soát kế hoạch đánh giá chủ đề.",
+      "Đúng: bỏ trống 5 tiết đầu làm mất sự gắn kết tiến trình và chỉ dùng một bài kiểm tra viết làm thiếu tính đa dạng về phương pháp, công cụ, chủ thể.",
+      "Sai: tình huống không đề cập thiếu số lượng câu hỏi hay sai sót ở đáp án mẫu của đề kiểm tra."
+    ],
     "misconceptionTags": [
       "contextual-misapplication",
       "scope-confusion",
       null,
       "contextual-misapplication"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-072",
@@ -2240,30 +2248,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "lap-ke-hoach",
     "difficulty": 3,
     "tag": "phuong-phap",
-    "context": "Ở môn Tin học 10, yêu cầu cần đạt của chủ đề là: \"Tạo được sản phẩm số là áp phích tuyên truyền đơn giản bằng phần mềm thiết kế đồ họa\". Trong bảng kế hoạch đánh giá, giáo viên dự kiến sử dụng phương pháp kiểm tra viết với công cụ là 15 câu hỏi trắc nghiệm nhiều lựa chọn về tên các công cụ trong phần mềm.",
-    "question": "Kế hoạch đánh giá trên mắc lỗi nghiêm trọng nhất ở tiêu chí rà soát nào của Bước 4?",
-    "options": [
-      "Vi phạm tiêu chí tính khả thi vì 15 câu trắc nghiệm không đủ thời gian thực hiện trên lớp",
-      "Vi phạm tiêu chí tính giá trị vì phương pháp và công cụ không đo đúng năng lực tạo sản phẩm số",
-      "Vi phạm tiêu chí sự gắn kết vì trắc nghiệm nhiều lựa chọn không thể tổ chức vào cuối chủ đề",
-      "Vi phạm tiêu chí tính bao phủ vì chỉ chọn một chủ đề riêng lẻ trong toàn bộ chương trình lớp 10"
-   ],
-    "answer": 1,
-    "explanation": "Yêu cầu cần đạt đòi hỏi năng lực tạo sản phẩm số thực tế (áp phích bằng phần mềm đồ họa), cần đánh giá qua sản phẩm/thực hành kết hợp Rubric hoặc bảng kiểm; chỉ hỏi tên công cụ bằng trắc nghiệm viết là đo lệch bản chất năng lực, vi phạm trực tiếp tiêu chí tính giá trị (B). Phương án A sai vì 15 câu trắc nghiệm hoàn toàn khả thi về thời gian; phương án C sai vì trắc nghiệm vẫn dùng được cuối chủ đề; phương án D sai vì kế hoạch đánh giá được lập theo từng chủ đề.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "context": "Ở môn Tin học 10, yêu cầu cần đạt trọng tâm của chủ đề là: \"Tạo được sản phẩm số là áp phích tuyên truyền đơn giản bằng phần mềm thiết kế đồ họa\". Trong bảng kế hoạch đánh giá, giáo viên chỉ bố trí phương pháp kiểm tra viết với 15 câu hỏi nhiều lựa chọn hỏi về tên và biểu tượng các công cụ trong phần mềm.",
+    "question": "Bản kế hoạch đánh giá trên vi phạm nghiêm trọng nhất tiêu chí rà soát nào của Bước 4?",
+    "options": [
+      "Tiêu chí tính giá trị vì công cụ trắc nghiệm tên lệnh không đo đúng năng lực tạo sản phẩm số",
+      "Tiêu chí tính khả thi vì 15 câu hỏi nhiều lựa chọn vượt quá quỹ thời gian một tiết thực hành",
+      "Tiêu chí sự gắn kết vì câu hỏi nhiều lựa chọn không được phép tổ chức vào cuối chủ đề học",
+      "Tiêu chí tính bao phủ vì bảng kế hoạch chỉ giới hạn trong một chủ đề riêng lẻ của lớp 10"
+    ],
+    "answer": 0,
+    "explanation": "Yêu cầu cần đạt đòi hỏi năng lực thực hành tạo sản phẩm số (áp phích bằng phần mềm đồ họa), tương ứng với phương pháp đánh giá qua sản phẩm/thực hành kết hợp Rubric hoặc bảng kiểm. Chỉ dùng câu hỏi nhiều lựa chọn về tên công cụ chỉ đo mức ghi nhớ kiến thức bề mặt chứ không đo đúng năng lực tạo sản phẩm, vi phạm trực tiếp tiêu chí tính giá trị (A). Phương án B sai vì 15 câu trắc nghiệm rất khả thi; C sai vì trắc nghiệm vẫn dùng được cuối chủ đề nếu phù hợp mục tiêu; D sai vì kế hoạch đánh giá được lập theo từng chủ đề.",
     "optionRationales": [
-      "Sai: 15 câu trắc nghiệm nhiều lựa chọn hoàn toàn khả thi về quỹ thời gian trên lớp.",
-      "Đúng: chỉ hỏi tên công cụ bằng trắc nghiệm viết không đo được năng lực thực hành tạo sản phẩm áp phích, vi phạm trực tiếp tính giá trị.",
-      "Sai: trắc nghiệm vẫn có thể tổ chức cuối chủ đề nếu phù hợp mục tiêu, nên đây không phải lỗi sự gắn kết.",
-      "Sai: kế hoạch đánh giá vốn được lập riêng cho từng chủ đề nên chọn một chủ đề không vi phạm tính bao phủ."
-   ],
+      "Đúng: hỏi tên công cụ bằng trắc nghiệm chỉ đo nhận biết lí thuyết, không đo đúng năng lực tạo sản phẩm áp phích, vi phạm trực tiếp tính giá trị.",
+      "Sai: 15 câu trắc nghiệm nhiều lựa chọn mất khoảng 10–15 phút, rất khả thi về quỹ thời gian thực hiện trên lớp.",
+      "Sai: câu hỏi nhiều lựa chọn hoàn toàn có thể tổ chức cuối chủ đề khi yêu cầu cần đạt thiên về nhận thức, nên đây không phải lỗi sự gắn kết.",
+      "Sai: lập kế hoạch đánh giá theo từng chủ đề dạy học là đúng quy trình, không phải lỗi vi phạm tính bao phủ."
+    ],
     "misconceptionTags": [
-      "contextual-misapplication",
       null,
+      "contextual-misapplication",
       "concept-confusion",
       "scope-confusion"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-073",
@@ -2272,30 +2280,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "lap-ke-hoach",
     "difficulty": 3,
     "tag": "phuong-phap",
-    "context": "Với tiết \"Nói và nghe: Trình bày ý kiến về một vấn đề trong đời sống\" (Ngữ văn 7), bản kế hoạch đánh giá ban đầu của giáo viên chỉ yêu cầu học sinh chép lại dàn ý bài nói vào vở để giáo viên thu chấm cuối tiết.",
-    "question": "Đề xuất điều chỉnh nào sau đây làm tăng đồng thời cả tính giá trị và tính đa dạng cho kế hoạch đánh giá tiết học trên?",
+    "cognitiveLevel": "van-dung-cao",
+    "context": "Trong tiết \"Nói và nghe: Trình bày ý kiến về một vấn đề trong đời sống\" (Ngữ văn 7, 1 tiết 45 phút, sĩ số 45 học sinh), bản kế hoạch ban đầu của giáo viên chỉ thu vở ghi dàn ý bài nói để chấm cuối tiết nhằm bảo đảm chấm đủ 100% học sinh trong một tiết học.",
+    "question": "Xét sự đánh đổi giữa tính giá trị, tính khả thi và tính đa dạng, phương án điều chỉnh kế hoạch nào sau đây là tối ưu nhất?",
     "options": [
-      "Thay việc chép dàn ý bằng bài kiểm tra trắc nghiệm 20 câu về quy tắc giao tiếp để chấm khách quan hơn",
-      "Giữ nguyên việc thu vở ghi dàn ý cuối tiết nhưng bổ sung thêm một câu tự luận mở về cảm nghĩ cá nhân",
-      "Yêu cầu mỗi học sinh quay video bài nói tại nhà dài 15 phút và để một mình giáo viên chấm vào cuối kì",
-      "Chuyển sang quan sát, vấn đáp ngay trong giờ bằng thang đo, kết hợp tự đánh giá và đánh giá đồng đẳng"
-   ],
+      "Chuyển sang bài kiểm tra 20 câu nhiều lựa chọn về kĩ thuật nói và nghe để chấm nhanh và khách quan cả 45 học sinh",
+      "Giữ việc thu vở ghi dàn ý cuối tiết nhưng thêm một câu tự luận phân tích vai trò của cử chỉ, điệu bộ khi giao tiếp",
+      "Yêu cầu cả 45 học sinh lần lượt lên bảng thuyết trình 3 phút để một mình giáo viên chấm bằng Rubric 6 tiêu chí",
+      "Tổ chức trình bày theo nhóm nhỏ kết hợp đại diện trước lớp, dùng thang đo gọn để giáo viên quan sát cùng tự đánh giá và đồng đẳng"
+    ],
     "answer": 3,
-    "explanation": "Kĩ năng nói diễn ra tức thời trong giờ học nên cần phương pháp quan sát kết hợp vấn đáp bằng thang đo (bảo đảm tính giá trị), đồng thời bổ sung tự đánh giá và đánh giá đồng đẳng giúp tăng tính đa dạng về chủ thể (D). Phương án A và B vẫn dùng bài viết hoặc trắc nghiệm nên không đo trực tiếp kĩ năng nói (mất tính giá trị); phương án C chỉ do một mình giáo viên chấm vào cuối kì nên thiếu đa dạng chủ thể và kém khả thi.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "van-dung",
+    "explanation": "Bài toán đặt ra sự đánh đổi giữa tính giá trị (phải đo trực tiếp hành vi nói và nghe, không thể thay bằng bài viết dàn ý hay trắc nghiệm lí thuyết) và tính khả thi (45 học sinh trong 45 phút không thể để từng em lên bảng trình bày 3 phút = 135 phút). Phương án D giải quyết tối ưu đồng thời cả ba tiêu chí: tổ chức nói trong nhóm nhỏ kết hợp đại diện trước lớp giúp mọi học sinh đều được thực hành nói – nghe trong 45 phút (tính khả thi và tính giá trị), dùng thang đo gọn gắn với quan sát của giáo viên, tự đánh giá và đánh giá đồng đẳng (tính đa dạng chủ thể và độ tin cậy). Các phương án A, B mất tính giá trị; phương án C bất khả thi nghiêm trọng về thời lượng và thiếu đa dạng chủ thể.",
     "optionRationales": [
-      "Sai: trắc nghiệm quy tắc giao tiếp chỉ đo hiểu biết lí thuyết, không đo trực tiếp kĩ năng nói và nghe (mất tính giá trị).",
-      "Sai: thu vở ghi và viết tự luận vẫn chỉ đánh giá kĩ năng viết thay vì hoạt động nói và nghe.",
-      "Sai: bắt quay video 15 phút và một mình giáo viên chấm cuối kì vừa kém khả thi vừa không tăng đa dạng chủ thể.",
-      "Đúng: quan sát và vấn đáp bằng thang đo đánh giá trực tiếp kĩ năng nói (tăng tính giá trị), kết hợp tự đánh giá và đồng đẳng (tăng tính đa dạng)."
-   ],
+      "Sai: trắc nghiệm về kĩ thuật nói – nghe chỉ đo hiểu biết lí thuyết, đánh mất tính giá trị đối với năng lực thực hành nói và nghe.",
+      "Sai: thu vở dàn ý và viết tự luận vẫn chỉ đánh giá kĩ năng viết thay vì hành vi nói – nghe trực tiếp.",
+      "Sai: 45 học sinh × 3 phút cần tới 135 phút, hoàn toàn bất khả thi trong một tiết 45 phút và thiếu sự tham gia của tự đánh giá, đồng đẳng.",
+      "Đúng: kết hợp nói theo nhóm nhỏ – đại diện lớp cùng thang đo gọn, quan sát giáo viên, tự đánh giá và đồng đẳng cân bằng tối ưu tính giá trị, khả thi và đa dạng."
+    ],
     "misconceptionTags": [
       "contextual-misapplication",
       "contextual-misapplication",
-      "contextual-misapplication",
+      "threshold-error",
       null
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-074",
@@ -2304,30 +2312,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "lap-ke-hoach",
     "difficulty": 3,
     "tag": "phuong-phap",
-    "context": "Khi lập kế hoạch đánh giá dự án \"Vấn đề việc làm ở địa phương em\" (Lịch sử và Địa lí 9), giáo viên đã xây dựng Rubric chi tiết để chấm báo cáo cuối cùng của các nhóm, nhưng chưa thiết kế công cụ nào để theo dõi quá trình khảo sát thực địa và mức độ hợp tác của từng thành viên.",
-    "question": "Để kế hoạch đánh giá dự án bảo đảm đầy đủ tính bao phủ và gắn kết tiến trình, giáo viên cần bổ sung phương án nào?",
+    "cognitiveLevel": "van-dung-cao",
+    "context": "Khi triển khai dự án 3 tuần \"Vấn đề việc làm ở địa phương em\" (Lịch sử và Địa lí 9), giáo viên chỉ thiết kế một Rubric chấm báo cáo sản phẩm cuối cùng và chia đều điểm nhóm cho mọi thành viên. Cuối dự án, một số học sinh phản ánh tình trạng có bạn ít tham gia khảo sát thực địa nhưng vẫn nhận điểm cao ngang nhóm trưởng.",
+    "question": "Để khắc phục tận gốc lỗ hổng về tính bao phủ, sự gắn kết tiến trình và tính công bằng cá nhân mà vẫn bảo đảm tính khả thi, giáo viên nên điều chỉnh kế hoạch theo hướng nào?",
     "options": [
-      "Thêm bảng kiểm tiến độ, hồ sơ lưu minh chứng trung gian và phiếu đánh giá đồng đẳng xuyên suốt dự án",
-      "Bổ sung thêm 10 câu hỏi trắc nghiệm đúng/sai về khái niệm thị trường lao động vào cuối buổi báo cáo",
-      "Tăng số mức độ của Rubric chấm báo cáo cuối cùng từ 4 mức lên 9 mức để phân loại kĩ hơn sản phẩm",
-      "Yêu cầu nhóm trưởng tự cho điểm tổng kết cho các thành viên mà không cần minh chứng quá trình"
-   ],
-    "answer": 0,
-    "explanation": "Dự án tạo ra cả quá trình (khảo sát, hợp tác nhóm) lẫn sản phẩm (báo cáo), nên bên cạnh Rubric chấm báo cáo cuối, giáo viên cần bổ sung bảng kiểm tiến độ, hồ sơ lưu minh chứng trung gian và phiếu đánh giá đồng đẳng xuyên suốt dự án để bảo đảm tính bao phủ và sự gắn kết tiến trình (A). Phương án B chỉ kiểm tra lí thuyết vào cuối buổi; phương án C làm Rubric quá cồng kềnh mà vẫn bỏ sót quá trình; phương án D thiếu minh chứng và làm mất tính khách quan.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "van-dung",
+      "Kéo giãn Rubric báo cáo cuối từ 4 mức lên 9 mức và cộng thêm 10 câu hỏi đúng sai về khái niệm lao động vào buổi báo cáo",
+      "Bổ sung bảng kiểm tiến độ, hồ sơ minh chứng trung gian có phân công rõ và phiếu đánh giá đồng đẳng theo tiêu chí xuyên suốt dự án",
+      "Giao nhóm trưởng toàn quyền cho điểm thành viên cuối dự án theo cảm nhận cá nhân mà không cần đối chiếu minh chứng quá trình",
+      "Bỏ hình thức đánh giá sản phẩm nhóm và chuyển sang yêu cầu từng học sinh tự thực hiện trọn bộ báo cáo khảo sát độc lập"
+    ],
+    "answer": 1,
+    "explanation": "Lỗ hổng gốc rễ của kế hoạch ban đầu là chỉ đánh giá sản phẩm cuối cùng ở cấp nhóm (bỏ sót quá trình khảo sát và đóng góp cá nhân), gây thiếu bao phủ, đứt gãy gắn kết tiến trình và mất công bằng khi cào bằng điểm. Điều chỉnh tối ưu (B) là tích hợp bảng kiểm tiến độ theo mốc tuần, hồ sơ lưu minh chứng trung gian gắn phân công nhiệm vụ cụ thể và phiếu đánh giá đồng đẳng theo tiêu chí tường minh suốt dự án để tách bạch đóng góp cá nhân trên nền sản phẩm chung mà vẫn khả thi. Phương án A vẫn bỏ trống quá trình và làm Rubric 9 mức kém tin cậy; C gây thiên vị, thiếu khách quan; D triệt tiêu mục tiêu phát triển năng lực hợp tác và gây quá tải thực địa.",
     "optionRationales": [
-      "Đúng: bổ sung bảng kiểm tiến độ, hồ sơ minh chứng trung gian và phiếu đánh giá đồng đẳng giúp bao phủ cả quá trình khảo sát lẫn hợp tác xuyên suốt dự án.",
-      "Sai: câu hỏi Đúng/Sai cuối buổi chỉ kiểm tra khái niệm lí thuyết, vẫn bỏ trống quá trình thực địa và hợp tác.",
-      "Sai: kéo giãn Rubric báo cáo cuối lên 9 mức vừa cồng kềnh vừa không giải quyết được phần quá trình bị thiếu.",
-      "Sai: để nhóm trưởng tự cho điểm tổng kết không cần minh chứng làm mất tính khách quan và thiếu dữ liệu quá trình."
-   ],
+      "Sai: tăng Rubric lên 9 mức vừa khó phân biệt rạch ròi vừa không đo được quá trình khảo sát; câu đúng/sai cuối buổi chỉ kiểm tra lí thuyết.",
+      "Đúng: kết hợp bảng kiểm tiến độ, hồ sơ minh chứng trung gian theo phân công và phiếu đồng đẳng có tiêu chí giải quyết đồng thời tính bao phủ, gắn kết và công bằng cá nhân.",
+      "Sai: để nhóm trưởng chấm cảm tính không cần minh chứng làm nảy sinh thiên vị, suy giảm độ tin cậy và tính công bằng.",
+      "Sai: bỏ làm việc nhóm đánh mất mục tiêu phát triển năng lực giao tiếp và hợp tác, đồng thời thiếu khả thi khi khảo sát thực địa."
+    ],
     "misconceptionTags": [
-      null,
-      "timing-error",
       "threshold-error",
-      "subject-confusion"
-   ]
+      null,
+      "subject-confusion",
+      "contextual-misapplication"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-075",
@@ -2336,30 +2344,30 @@ window.QUIZ_DATA.dggd.push(
     "sub": "cau-hoi-ktdg",
     "difficulty": 3,
     "tag": "cong-cu",
-    "context": "Sau khi phân tích câu hỏi số 12 của bài kiểm tra trắc nghiệm (đáp án đúng là B) trên 100 học sinh, giáo viên thu được các thông số: Độ khó của câu hỏi p = 0,88; Chỉ số phân biệt D = -0,14 (nhóm điểm thấp chọn đúng B nhiều hơn nhóm điểm cao); đồng thời phương án nhiễu D có tỉ lệ học sinh lựa chọn là 0%.",
-    "question": "Nhận định và hướng xử lí nào sau đây phù hợp nhất theo kĩ thuật phân tích câu hỏi trắc nghiệm?",
+    "cognitiveLevel": "van-dung-cao",
+    "context": "Phân tích câu hỏi nhiều lựa chọn số 12 (đáp án khóa là B) trên 100 học sinh cho kết quả: độ khó p = 0,88; chỉ số phân biệt D = -0,14 (tỉ lệ nhóm năng lực cao chọn phương án A nhiều hơn nhóm năng lực thấp, trong khi nhóm năng lực thấp lại chọn đúng B nhờ dấu hiệu từ khóa lặp lại ở phần câu dẫn); đồng thời phương án nhiễu D có 0% học sinh lựa chọn.",
+    "question": "Chẩn đoán tâm trắc học và quyết định biên tập nào sau đây là chính xác và triệt để nhất đối với câu hỏi số 12?",
     "options": [
-      "Câu hỏi đạt chuẩn tốt vì có tỉ lệ trả lời đúng cao, chỉ cần giữ nguyên cả bốn phương án cho các kì kiểm tra sau",
-      "Câu hỏi vừa quá dễ vừa phân biệt ngược và có phương án nhiễu D không hoạt động, cần rà soát lại phần câu dẫn và sửa nhiễu",
-      "Câu hỏi quá khó so với năng lực chung của lớp, cần tăng thêm gợi ý ở phần câu dẫn và chuyển đáp án đúng sang phương án D",
-      "Câu hỏi có độ phân biệt tốt giữa hai nhóm học sinh, chỉ cần bỏ bớt phương án nhiễu D để rút gọn còn ba lựa chọn"
-   ],
-    "answer": 1,
-    "explanation": "Trong phân tích câu hỏi trắc nghiệm, Độ khó của câu hỏi p = 0,88 cho thấy câu quá dễ; Chỉ số phân biệt D = -0,14 (âm) chứng tỏ câu phân biệt ngược (nhóm năng lực thấp trả lời đúng nhiều hơn nhóm năng lực cao — dấu hiệu lỗi phần câu dẫn, lỗi đáp án hoặc câu hỏi gây hiểu nhầm cho học sinh giỏi); và phương án nhiễu D có 0% người chọn là phương án nhiễu không hoạt động, nên cần rà soát lại phần câu dẫn, đáp án và thay thế nhiễu (B). Các phương án A, C và D đều diễn giải sai ngưỡng p và dấu của chỉ số D.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "van-dung",
+      "Câu hỏi đạt chuẩn tốt nhờ tỉ lệ làm đúng cao 88%, chỉ cần giữ nguyên cả bốn phương án cho các đợt kiểm tra tiếp theo",
+      "Câu hỏi quá khó so với năng lực lớp do p = 0,88, cần thêm gợi ý ở phần câu dẫn và hoán đổi đáp án đúng sang phương án D",
+      "Câu hỏi quá dễ, phân biệt ngược do lỗi câu dẫn gây hiểu nhầm cho nhóm giỏi và nhiễu D chết, cần viết lại câu dẫn, khử manh mối và thay nhiễu D",
+      "Câu hỏi phân biệt tốt giữa hai nhóm năng lực nhưng thừa một lựa chọn, chỉ cần xóa phương án D để rút gọn thành câu hỏi ba lựa chọn"
+    ],
+    "answer": 2,
+    "explanation": "Dữ liệu tâm trắc cho thấy ba vấn đề liên đới: (1) $p = 0,88$ chứng tỏ câu quá dễ; (2) chỉ số phân biệt âm $D = -0,14$ là phân biệt ngược — nguyên nhân ẩn thể hiện rõ qua mẫu lựa chọn: nhóm giỏi phân tích sâu bị đánh lạc hướng sang A do phần câu dẫn mơ hồ/lỗi diễn đạt, còn nhóm yếu lại đoán trúng B nhờ manh mối lặp từ khóa; (3) phương án D có 0% lựa chọn là phương án nhiễu không hoạt động (nhiễu chết). Do đó, quyết định triệt để nhất (C) là rà soát, viết lại phần câu dẫn cho đơn nghĩa, khử manh mối lặp từ khóa ở B và thay thế nhiễu D bằng một sai lầm phổ biến có sức hút. Phương án A bỏ qua lỗi phân biệt âm; B hiểu ngược chiều chỉ số $p$; D hiểu sai dấu chỉ số $D$ và không sửa lỗi gốc ở câu dẫn.",
     "optionRationales": [
-      "Sai: tỉ lệ đúng p = 0,88 đi kèm chỉ số phân biệt âm D = -0,14 là dấu hiệu câu hỏi có vấn đề nghiêm trọng, không thể giữ nguyên.",
-      "Đúng: nhận diện chính xác cả ba chỉ báo (p = 0,88 là quá dễ, D = -0,14 là phân biệt ngược, 0% chọn D là phương án nhiễu không hoạt động) và đề xuất chỉnh sửa đúng kĩ thuật.",
-      "Sai: hiểu ngược ý nghĩa Độ khó của câu hỏi p (p càng gần 1 câu càng dễ, không phải càng khó).",
-      "Sai: hiểu sai dấu của Chỉ số phân biệt D (D âm là phân biệt ngược, không phải phân biệt tốt)."
-   ],
+      "Sai: tỉ lệ đúng cao đi kèm chỉ số phân biệt âm D = -0,14 là cảnh báo lỗi nghiêm trọng về tính giá trị, tuyệt đối không thể giữ nguyên.",
+      "Sai: hiểu ngược ý nghĩa chỉ số độ khó p (p càng tiến gần 1 câu càng dễ, p = 0,88 là quá dễ chứ không phải quá khó).",
+      "Đúng: chẩn đoán trọn vẹn cả ba lỗi (quá dễ, phân biệt ngược do câu dẫn và manh mối từ khóa, nhiễu D không hoạt động) cùng giải pháp biên tập triệt để.",
+      "Sai: hiểu sai dấu chỉ số phân biệt (D âm là phân biệt ngược, không phải phân biệt tốt) và xóa phương án D không khắc phục lỗi câu dẫn."
+    ],
     "misconceptionTags": [
       "threshold-error",
-      null,
       "reversal",
+      null,
       "reversal"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-076",
@@ -2367,31 +2375,31 @@ window.QUIZ_DATA.dggd.push(
     "topic": "chuong3",
     "sub": "bai-tap-de-kt",
     "difficulty": 2,
+    "cognitiveLevel": "thong-hieu",
     "tag": "cong-cu",
-    "context": "Tổ chuyên môn dự định giao cho ba giáo viên cùng biên soạn ba mã đề kiểm tra cuối kì song song có độ tương đương cao. Hiện tổ mới chỉ thống nhất xong Ma trận đề kiểm tra ghi rõ số lượng câu hỏi, dạng thức và tỉ lệ điểm theo từng chủ đề và mức độ nhận thức.",
+    "context": "Tổ chuyên môn giao cho ba giáo viên cùng biên soạn ba mã đề kiểm tra cuối kì song song có độ tương đương cao. Hiện tổ mới thống nhất xong Ma trận đề kiểm tra ghi rõ số lượng câu hỏi, dạng thức và tỉ lệ điểm theo từng chủ đề và mức độ nhận thức.",
     "question": "Vì sao tổ chuyên môn vẫn cần xây dựng Bản đặc tả đề kiểm tra trước khi ba giáo viên bắt đầu biên soạn câu hỏi?",
     "options": [
-      "Vì Bản đặc tả đề kiểm tra quy định sẵn đáp án chi tiết và cách phân bổ điểm lẻ từng ý để thống nhất khâu chấm bài",
-      "Vì Ma trận đề kiểm tra chỉ áp dụng cho câu hỏi tự luận, còn Bản đặc tả đề kiểm tra mới dùng để bố trí câu trắc nghiệm",
-      "Vì Bản đặc tả đề kiểm tra cụ thể hóa yêu cầu cần đạt và hành vi đo lường ở từng mức độ để các đề song song cùng chuẩn",
-      "Vì Bản đặc tả đề kiểm tra thay thế toàn bộ kế hoạch dạy học chủ đề và được phát cho học sinh dùng ngay trong giờ thi"
-   ],
+      "Vì Bản đặc tả quy định sẵn đáp án mẫu và biểu điểm chi tiết từng ý để thống nhất khâu chấm bài giữa ba giáo viên",
+      "Vì Ma trận đề kiểm tra chỉ khái quát phân bố phần tự luận, còn Bản đặc tả mới chi tiết hóa khung câu trắc nghiệm",
+      "Vì Bản đặc tả cụ thể hóa yêu cầu cần đạt và hành vi đo lường ở từng mức độ để các đề song song bám cùng chuẩn",
+      "Vì Bản đặc tả xác định thứ tự sắp xếp câu hỏi và giới hạn thời gian làm bài cho từng phần thi trong ba mã đề"
+    ],
     "answer": 2,
-    "explanation": "Ma trận đề kiểm tra mới xác lập khung phân bổ số câu, dạng thức và tỉ lệ điểm tổng thể; muốn ba giáo viên biên soạn ba mã đề song song tương đương nhau về chuẩn đánh giá, tổ chuyên môn cần Bản đặc tả đề kiểm tra để mô tả cụ thể yêu cầu cần đạt và biểu hiện hành vi cần đo ở từng mức độ nhận thức (C). Phương án A nhầm sang hướng dẫn chấm; phương án B sai phạm vi áp dụng; phương án D sai chức năng và đối tượng sử dụng.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "thong-hieu",
+    "explanation": "Ma trận đề kiểm tra mới xác lập cấu trúc tổng thể về số câu, dạng thức và tỉ lệ điểm theo chủ đề và mức độ nhận thức. Để ba giáo viên biên soạn ba mã đề song song tương đương nhau về nội dung và độ khó đo lường, tổ chuyên môn cần Bản đặc tả đề kiểm tra nhằm mô tả rõ yêu cầu cần đạt và biểu hiện hành vi cần đánh giá ở từng ô ma trận (đáp án C). Phương án A nhầm sang hướng dẫn chấm; phương án B hiểu sai phạm vi của Ma trận và Bản đặc tả; phương án D nhầm sang kĩ thuật bố cục và phân bổ thời gian làm bài.",
     "optionRationales": [
-      "Sai: quy định đáp án chi tiết và điểm lẻ từng ý là chức năng của hướng dẫn chấm, không phải Bản đặc tả đề kiểm tra.",
-      "Sai: cả Ma trận đề kiểm tra và Bản đặc tả đề kiểm tra đều bao quát cả câu hỏi trắc nghiệm lẫn tự luận.",
-      "Đúng: Bản đặc tả đề kiểm tra cụ thể hóa yêu cầu cần đạt và hành vi đo lường cho từng ô ma trận, bảo đảm các đề song song đo cùng chuẩn.",
-      "Sai: Bản đặc tả đề kiểm tra là tài liệu kĩ thuật thiết kế đề, không thay thế kế hoạch dạy học và không phát kèm trong giờ thi."
-   ],
+      "Sai: quy định đáp án mẫu và biểu điểm từng ý là chức năng của đáp án – hướng dẫn chấm sau khi biên soạn câu hỏi, không phải chức năng của Bản đặc tả.",
+      "Sai: cả Ma trận đề kiểm tra lẫn Bản đặc tả đề kiểm tra đều bao quát đồng thời các dạng câu hỏi trắc nghiệm và tự luận.",
+      "Đúng: Bản đặc tả cụ thể hóa yêu cầu cần đạt và hành vi đo lường cho từng mức độ nhận thức, giúp các đề song song đo cùng một chuẩn.",
+      "Sai: thứ tự sắp xếp câu hỏi và phân bổ thời lượng làm bài thuộc khâu biên tập đề hoàn chỉnh, không phải mục đích cốt lõi của Bản đặc tả."
+    ],
     "misconceptionTags": [
       "concept-confusion",
       "scope-confusion",
       null,
-      "subject-confusion"
-   ]
+      "contextual-misapplication"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-077",
@@ -2399,31 +2407,31 @@ window.QUIZ_DATA.dggd.push(
     "topic": "chuong3",
     "sub": "cong-cu-qua-trinh",
     "difficulty": 3,
-    "tag": "cong-cu",
-    "context": "Trong một chủ đề dự án Khoa học tự nhiên kéo dài hai tuần, giáo viên thực hiện ba nhiệm vụ đánh giá riêng biệt: (1) Xác nhận từng nhóm có thực hiện đủ 6 thao tác an toàn bắt buộc khi dùng đèn cồn hay không; (2) Ghi nhận tần suất chủ động đóng góp ý kiến của mỗi học sinh trong thảo luận nhóm theo 5 mức từ Không bao giờ đến Thường xuyên; (3) Đánh giá sản phẩm báo cáo điều tra mở theo 4 tiêu chí có mô tả chi tiết chất lượng ở từng bậc.",
-    "question": "Bộ ba công cụ tương ứng chính xác nhất cho các nhiệm vụ (1), (2) và (3) lần lượt là gì?",
-    "options": [
-      "(1) Bảng kiểm; (2) Thang đo; (3) Phiếu đánh giá theo tiêu chí (Rubric)",
-      "(1) Thang đo; (2) Bảng kiểm; (3) Phiếu đánh giá theo tiêu chí (Rubric)",
-      "(1) Bảng kiểm; (2) Phiếu đánh giá theo tiêu chí (Rubric); (3) Thang đo",
-      "(1) Phiếu đánh giá theo tiêu chí (Rubric); (2) Thang đo; (3) Bảng kiểm"
-   ],
-    "answer": 0,
-    "explanation": "Nhiệm vụ (1) chỉ cần xác nhận sự hiện diện Có/Không của 6 thao tác an toàn bắt buộc nên dùng Bảng kiểm; nhiệm vụ (2) đo mức độ tần suất biểu hiện hành vi trên thang bậc từ thấp đến cao nên dùng Thang đo; nhiệm vụ (3) đánh giá sản phẩm mở đa tiêu chí có mô tả chất lượng chi tiết từng bậc nên dùng Phiếu đánh giá theo tiêu chí – Rubric (A). Các phương án B, C và D đều ghép sai chức năng đặc trưng của ba công cụ này.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "tag": "cong-cu",
+    "context": "Trong chủ đề dự án Khoa học tự nhiên kéo dài hai tuần, giáo viên thực hiện ba nhiệm vụ đánh giá riêng biệt: (1) Xác nhận từng nhóm có thực hiện đủ 6 thao tác an toàn bắt buộc khi dùng đèn cồn hay không; (2) Ghi nhận tần suất chủ động đóng góp ý kiến của mỗi học sinh trong thảo luận nhóm theo 5 bậc từ Chưa bao giờ đến Thường xuyên; (3) Đánh giá sản phẩm báo cáo điều tra mở theo 4 tiêu chí kèm mô tả chi tiết chất lượng ở từng mức.",
+    "question": "Bộ ba công cụ tương ứng phù hợp nhất cho các nhiệm vụ (1), (2) và (3) lần lượt là gì?",
+    "options": [
+      "(1) Bảng kiểm; (2) Thang đánh giá; (3) Phiếu đánh giá theo tiêu chí (Rubric)",
+      "(1) Thang đánh giá; (2) Bảng kiểm; (3) Phiếu đánh giá theo tiêu chí (Rubric)",
+      "(1) Bảng kiểm; (2) Phiếu đánh giá theo tiêu chí (Rubric); (3) Thang đánh giá",
+      "(1) Phiếu đánh giá theo tiêu chí (Rubric); (2) Thang đánh giá; (3) Bảng kiểm"
+    ],
+    "answer": 0,
+    "explanation": "Nhiệm vụ (1) chỉ cần xác nhận sự hiện diện nhị phân Có/Không của 6 thao tác an toàn bắt buộc nên dùng Bảng kiểm; nhiệm vụ (2) đo tần suất biểu hiện hành vi trên thang 5 bậc liên tiếp nên dùng Thang đánh giá; nhiệm vụ (3) đánh giá sản phẩm mở đa tiêu chí có mô tả chi tiết chất lượng từng mức nên dùng Phiếu đánh giá theo tiêu chí (Rubric) (đáp án A). Các phương án B, C, D đều ghép lệch đặc trưng kĩ thuật của ba công cụ đánh giá quá trình này.",
     "optionRationales": [
-      "Đúng: khớp chính xác chức năng của Bảng kiểm (xác nhận Có/Không), Thang đo (ghi nhận mức độ tần suất) và Phiếu đánh giá theo tiêu chí (Rubric – mô tả chi tiết chất lượng theo nhiều tiêu chí).",
-      "Sai: đảo ngược vai trò giữa Bảng kiểm và Thang đo ở hai nhiệm vụ (1) và (2).",
-      "Sai: ghép sai Rubric cho việc ghi nhận tần suất đơn lẻ ở (2) và ghép Thang đo cho sản phẩm mở đa tiêu chí cần mô tả chi tiết ở (3).",
-      "Sai: dùng Rubric cho thao tác nhị phân an toàn ở (1) là cồng kềnh, còn dùng Bảng kiểm cho sản phẩm mở ở (3) không phân định được mức chất lượng."
-   ],
+      "Đúng: khớp chính xác chức năng của Bảng kiểm (xác nhận Có/Không), Thang đánh giá (ghi nhận mức độ tần suất) và Phiếu đánh giá theo tiêu chí (Rubric – mô tả chất lượng đa tiêu chí).",
+      "Sai: đảo ngược vai trò giữa Bảng kiểm và Thang đánh giá ở hai nhiệm vụ (1) và (2).",
+      "Sai: dùng Rubric cho việc ghi nhận một chiều tần suất ở (2) là dư thừa, còn dùng Thang đánh giá cho sản phẩm mở đa tiêu chí ở (3) thiếu mô tả hành vi chi tiết.",
+      "Sai: dùng Rubric cho thao tác an toàn nhị phân ở (1) là cồng kềnh, còn dùng Bảng kiểm ở (3) không phân hóa được mức chất lượng của báo cáo mở."
+    ],
     "misconceptionTags": [
       null,
       "reversal",
       "classification-error",
       "contextual-misapplication"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-078",
@@ -2431,63 +2439,63 @@ window.QUIZ_DATA.dggd.push(
     "topic": "chuong3",
     "sub": "cau-hoi-ktdg",
     "difficulty": 2,
+    "cognitiveLevel": "van-dung",
     "tag": "cong-cu",
     "context": "Một giáo viên soạn câu hỏi trắc nghiệm nhiều lựa chọn: \"Phương án nào sau đây KHÔNG thể không được coi là một nguyên tắc của kiểm tra đánh giá?\" kèm các phương án: A. Tính khách quan; B. Không cần phản hồi; C. Tính công bằng; D. Một quy trình đánh giá liên tục.",
-    "question": "Hai lỗi kĩ thuật biên soạn câu hỏi trắc nghiệm nhiều lựa chọn nào thể hiện rõ nhất trong câu hỏi trên?",
+    "question": "Hai lỗi kĩ thuật biên soạn câu hỏi trắc nghiệm nhiều lựa chọn nào bộc lộ rõ nhất trong ví dụ trên?",
     "options": [
-      "Dùng cấu trúc phủ định kép gây nhiễu nghĩa ở phần câu dẫn và để lộ gợi ý ngữ pháp giữa phần câu dẫn với phương án lựa chọn.",
-      "Đặt nhiều phương án đúng trong cùng một câu hỏi và sử dụng từ ngữ cực đoan hóa ở các phương án nhiễu.",
-      "Trích nguyên văn đoạn văn dài từ sách giáo khoa vào phần câu dẫn và sắp xếp các phương án không theo thứ tự độ dài tăng dần.",
-      "Gộp hai mục tiêu đánh giá của hai môn học khác nhau vào phần câu dẫn và không đánh chữ cái in hoa cho các phương án."
-   ],
-    "answer": 0,
-    "explanation": "Cụm \"KHÔNG thể không được coi là\" là lỗi phủ định kép khiến người học dễ hiểu nhầm logic câu hỏi; đồng thời cụm \"một nguyên tắc\" kết hợp với cách diễn đạt ngữ pháp không đồng nhất giữa các phương án (chỉ một số phương án khớp danh từ chỉ nguyên tắc) tạo ra gợi ý ngữ pháp làm giảm độ tin cậy đo lường.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "van-dung",
+      "Sử dụng nhiều đáp án đúng đồng thời trong cùng một câu hỏi và dùng từ ngữ cực đoan hóa ở các phương án nhiễu",
+      "Dùng cấu trúc phủ định kép gây nhiễu nghĩa ở phần câu dẫn và để lộ gợi ý ngữ pháp không đồng nhất giữa các phương án",
+      "Diễn đạt phần câu dẫn quá ngắn khiến thiếu ngữ cảnh thực tiễn và sắp xếp độ dài các phương án không theo thứ tự tăng dần",
+      "Lặp lại nguyên văn từ khóa chuyên môn từ phần câu dẫn sang phương án nhiễu và không in đậm từ phủ định ở phần câu dẫn"
+    ],
+    "answer": 1,
+    "explanation": "Cụm \"KHÔNG thể không được coi là\" tạo ra cấu trúc phủ định kép làm học sinh dễ hiểu nhầm logic câu hỏi; đồng thời câu dẫn hỏi về \"một nguyên tắc\" nhưng các phương án không đồng nhất về cấu trúc danh ngữ (phương án B là cụm động từ phủ định, phương án D là \"một quy trình...\"), tạo gợi ý ngữ pháp giúp loại trừ nhanh (đáp án B). Các phương án A, C, D chẩn đoán sai hoặc nêu yếu tố không phải lỗi kĩ thuật trọng yếu ở đây.",
     "optionRationales": [
-      "Đúng: nhận diện chính xác cả lỗi phủ định kép ở phần câu dẫn lẫn lỗi không đồng nhất/gợi ý ngữ pháp ở phần lựa chọn.",
-      "Sai: câu hỏi không có lỗi dùng từ tuyệt đối hóa (\"luôn luôn\", \"không bao giờ\") ở tất cả các phương án nhiễu.",
-      "Sai: phần câu dẫn không trích nguyên văn đoạn văn dài từ sách giáo khoa và thứ tự độ dài không phải lỗi cốt lõi ở đây.",
-      "Sai: câu hỏi vẫn thuộc một lĩnh vực nội dung thống nhất và đã có kí hiệu phương án A, B, C, D đầy đủ."
-   ],
+      "Sai: mặc dù cả A và C đều là nguyên tắc đánh giá (lỗi đa đáp án), nhưng các phương án nhiễu không mắc lỗi dùng từ cực đoan hóa như \"luôn luôn\" hay \"tuyệt đối\".",
+      "Đúng: nhận diện chính xác cả lỗi phủ định kép gây nhiễu nghĩa ở phần câu dẫn lẫn lỗi không đồng nhất cấu trúc ngữ pháp giữa phần câu dẫn và bốn phương án.",
+      "Sai: câu hỏi trắc nghiệm kiến thức nền không bắt buộc có ngữ cảnh dài và không có quy tắc bắt buộc xếp độ dài phương án tăng dần.",
+      "Sai: từ \"KHÔNG\" đã được viết hoa và phần câu dẫn không lặp nguyên văn từ khóa đặc thù sang riêng phương án nhiễu."
+    ],
     "misconceptionTags": [
+      "partial-truth",
       null,
       "concept-confusion",
-      "contextual-misapplication",
       "scope-confusion"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-079",
     "type": "mcq",
     "topic": "chuong3",
     "sub": "cau-hoi-ktdg",
-    "difficulty": 1,
-    "tag": "cong-cu",
-    "context": "Trong đề kiểm tra 15 phút, giáo viên chép nguyên một đoạn văn trong sách giáo khoa rồi đục 8 chỗ trống liên tiếp chỉ cách nhau vài từ, khiến câu văn chỉ còn lại một số từ nối và dấu câu.",
-    "question": "Thiết kế câu hỏi điền vào chỗ trống trên mắc lỗi kĩ thuật cơ bản nào theo hướng dẫn biên soạn trong giáo trình?",
-    "options": [
-      "Chỉ giới hạn câu trả lời ở một từ khóa duy nhất nên không kiểm tra được khả năng lập luận mở rộng của học sinh.",
-      "Để quá nhiều chỗ trống và chép nguyên văn sách giáo khoa khiến câu mất ngữ cảnh, buộc học sinh học vẹt thay vì hiểu kiến thức.",
-      "Không cung cấp sẵn danh sách bốn phương án lựa chọn ở cuối đoạn văn để học sinh đối chiếu khi điền từ.",
-      "Sử dụng câu điền vào chỗ trống cho bài kiểm tra ngắn thay vì chỉ dành riêng cho bài thi cuối học kì có thời lượng dài."
-   ],
-    "answer": 1,
-    "explanation": "Theo nguyên tắc biên soạn câu hỏi điền vào chỗ trống trong giáo trình, giáo viên không nên trích nguyên văn sách giáo khoa và chỉ nên để từ 3 đến 5 khoảng trống tại các từ khóa trọng tâm để giữ nguyên ngữ cảnh rõ nghĩa, tránh biến bài kiểm tra thành bài đoán từ rời rạc.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
+    "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
+    "tag": "cong-cu",
+    "context": "Trong bài kiểm tra 15 phút, giáo viên chép nguyên một đoạn văn từ sách giáo khoa rồi đục 8 chỗ trống liên tiếp chỉ cách nhau vài từ, khiến câu văn gần như chỉ còn lại các từ nối và dấu câu.",
+    "question": "Thiết kế câu hỏi điền vào chỗ trống trên vi phạm nguyên tắc kĩ thuật cốt lõi nào theo giáo trình?",
+    "options": [
+      "Giới hạn mỗi chỗ trống ở một từ khóa ngắn gọn nên không đo được năng lực diễn đạt mạch lạc của học sinh",
+      "Chưa kèm theo bảng từ gợi ý có số lượng từ nhiều hơn số chỗ trống để hạn chế học sinh điền sai chính tả",
+      "Sử dụng câu điền vào chỗ trống cho bài kiểm tra thường xuyên thay vì dành riêng cho bài kiểm tra định kì",
+      "Chép nguyên văn sách giáo khoa và đục quá nhiều chỗ trống khiến câu mất ngữ cảnh, buộc học sinh học vẹt"
+    ],
+    "answer": 3,
+    "explanation": "Theo hướng dẫn biên soạn câu hỏi điền vào chỗ trống trong giáo trình, giáo viên cần tránh chép nguyên văn đoạn sách giáo khoa (dễ kích thích học thuộc lòng máy móc) và chỉ đục khoảng 3–5 chỗ trống tại các từ khóa trọng tâm để giữ trọn ngữ cảnh rõ nghĩa; đục tới 8 chỗ trống liên tiếp làm câu văn vỡ nghĩa (đáp án D). Phương án A đảo ngược ưu điểm của dạng câu hỏi; phương án B nêu tùy chọn không bắt buộc; phương án C sai phạm vi áp dụng.",
     "optionRationales": [
-      "Sai: mỗi chỗ trống có một đáp án ngắn gọn, duy nhất lại là yêu cầu đúng của câu điền vào chỗ trống.",
-      "Đúng: chỉ rõ hai lỗi cốt lõi là chép nguyên văn sách giáo khoa và đục quá nhiều chỗ trống (vượt ngưỡng khuyến nghị 3–5 chỗ trống).",
-      "Sai: câu điền vào chỗ trống không bắt buộc phải kèm bốn phương án lựa chọn như câu trắc nghiệm nhiều lựa chọn.",
-      "Sai: câu điền vào chỗ trống hoàn toàn phù hợp với bài kiểm tra ngắn để kiểm tra nhanh kiến thức nền tảng."
-   ],
+      "Sai: mỗi chỗ trống ứng với một từ khóa ngắn gọn, đơn nghĩa lại là yêu cầu kĩ thuật chuẩn của câu hỏi điền vào chỗ trống.",
+      "Sai: câu điền vào chỗ trống không bắt buộc phải cấp sẵn ngân hàng từ gợi ý, đặc biệt khi mục tiêu là kiểm tra khả năng nhớ lại chủ động.",
+      "Sai: câu điền vào chỗ trống rất phù hợp với các bài kiểm tra thường xuyên ngắn để rà soát nhanh kiến thức nền tảng.",
+      "Đúng: chỉ rõ hai lỗi kĩ thuật cốt lõi là sao chép nguyên văn sách giáo khoa và đục quá nhiều chỗ trống làm mất ngữ cảnh."
+    ],
     "misconceptionTags": [
       "reversal",
-      null,
       "concept-confusion",
-      "contextual-misapplication"
-   ]
+      "contextual-misapplication",
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-080",
@@ -2495,63 +2503,63 @@ window.QUIZ_DATA.dggd.push(
     "topic": "chuong3",
     "sub": "cau-hoi-ktdg",
     "difficulty": 2,
-    "tag": "cong-cu",
-    "context": "Một câu hỏi ghép đôi trong đề kiểm tra Lịch sử gồm cột A có 4 sự kiện (đánh số 1, 2, 3, 4) và cột B có đúng 4 mốc thời gian tương ứng (đánh chữ a, b, c, d), yêu cầu mỗi sự kiện nối với đúng một mốc thời gian.",
-    "question": "Hạn chế kĩ thuật lớn nhất của thiết kế câu ghép đôi trên là gì và cần chỉnh sửa như thế nào?",
-    "options": [
-      "Số lượng mục ở cột A quá ít nên không đo được năng lực; cần tăng lên tối thiểu 15 cặp ghép trong cùng một câu.",
-      "Đánh số ở cột A và chữ cái ở cột B gây rối mắt; cần đánh cùng số thứ tự 1–4 ở cả hai cột để học sinh dễ đối chiếu.",
-      "Số phương án ở cột B bằng đúng số vế hỏi ở cột A tạo điều kiện đoán mò bằng loại trừ; cần bổ sung thêm phương án nhiễu ở cột B.",
-      "Không cho phép dùng lặp lại một mốc thời gian ở cột B; cần xóa bớt cột B để chuyển toàn bộ thành câu hỏi tự luận mở."
-   ],
-    "answer": 2,
-    "explanation": "Khi cột B có số lượng phương án bằng đúng số vế hỏi ở cột A (4–4) và ghép 1–1, học sinh chỉ cần biết chắc 3 cặp là tự động suy ra cặp thứ tư bằng phương pháp loại trừ. Cách khắc phục chuẩn là thiết kế số phương án ở cột phải nhiều hơn số vấn đề ở cột trái (ví dụ 4 vấn đề – 5 hoặc 6 phương án).",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "van-dung",
+    "tag": "cong-cu",
+    "context": "Một câu hỏi ghép đôi trong đề kiểm tra Lịch sử gồm cột A có 4 sự kiện (đánh số 1, 2, 3, 4) và cột B có đúng 4 mốc thời gian tương ứng (đánh chữ a, b, c, d), yêu cầu nối mỗi sự kiện ở cột A với đúng một mốc thời gian ở cột B.",
+    "question": "Hạn chế kĩ thuật lớn nhất của thiết kế câu ghép đôi trên là gì và hướng chỉnh sửa nào chuẩn xác nhất?",
+    "options": [
+      "Số mục ở cột A quá ít nên độ phân hóa thấp; cần mở rộng lên tối thiểu 12 đến 15 cặp ghép trong cùng một câu hỏi",
+      "Đánh số ở cột A và chữ cái ở cột B gây rối mắt khi đối chiếu; cần thống nhất đánh cùng kí hiệu số ở cả hai cột",
+      "Số phương án ở cột B bằng đúng số vế hỏi ở cột A tạo khe hở đoán mò bằng loại trừ; cần thêm phương án nhiễu ở cột B",
+      "Các mốc thời gian ở cột B không được dùng lặp lại làm giảm độ khó; cần chuyển toàn bộ sang dạng câu hỏi tự luận mở"
+    ],
+    "answer": 2,
+    "explanation": "Khi hai cột có số lượng mục bằng nhau (4–4) theo quan hệ ghép 1–1, học sinh chỉ cần nắm chắc 3 cặp là tự động suy ra cặp cuối bằng loại trừ mà không cần hiểu thực chất. Cách khắc phục chuẩn là thiết kế số phương án ở cột B nhiều hơn số vế hỏi ở cột A (ví dụ 4 sự kiện – 5 hoặc 6 mốc thời gian) hoặc cho phép một số phương án dùng nhiều hơn một lần (đáp án C). Phương án A gây quá tải nhận thức; phương án B trái quy ước kí hiệu; phương án D cực đoan hóa giải pháp.",
     "optionRationales": [
-      "Sai: ghép quá nhiều mục (15 cặp) lại gây quá tải nhận thức và khó đọc cho học sinh.",
-      "Sai: đánh số ở cột trái và chữ cái ở cột phải chính là quy ước trình bày chuẩn để tránh nhầm lẫn.",
-      "Đúng: chỉ đúng lỗi số lượng hai cột bằng nhau dẫn đến loại trừ và nêu đúng giải pháp thêm phương án nhiễu ở cột phải.",
-      "Sai: không cần xóa bỏ dạng ghép đôi; chỉ cần điều chỉnh tỉ lệ số mục giữa hai cột."
-   ],
+      "Sai: tăng lên 12–15 cặp trong một câu ghép đôi gây quá tải trí nhớ làm việc và kéo dài thời gian đọc không cần thiết.",
+      "Sai: đánh số (1, 2, 3, 4) ở cột câu dẫn và chữ cái (a, b, c, d) ở cột lựa chọn là quy ước chuẩn giúp tránh nhầm cặp ghép.",
+      "Đúng: chỉ đúng lỗi cân bằng số mục dẫn tới đoán mò bằng loại trừ và nêu đúng biện pháp bổ sung phương án nhiễu ở cột B.",
+      "Sai: lỗi này khắc phục dễ dàng ngay trong dạng ghép đôi bằng cách thêm phương án nhiễu hoặc cho phép dùng lặp, không cần chuyển sang tự luận."
+    ],
     "misconceptionTags": [
       "threshold-error",
       "reversal",
       null,
       "contextual-misapplication"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-081",
     "type": "mcq",
     "topic": "chuong3",
     "sub": "cau-hoi-ktdg",
-    "difficulty": 1,
+    "difficulty": 2,
+    "cognitiveLevel": "thong-hieu",
     "tag": "ly-thuyet",
     "context": "Trong giờ Địa lí, giáo viên đặt hai câu hỏi tự luận mở cho học sinh thảo luận: (1) \"Điều gì sẽ xảy ra đối với hệ sinh thái ven biển nếu mực nước biển dâng thêm 1 mét trong 50 năm tới?\" và (2) \"Nếu là thành viên câu lạc bộ xanh của trường, em sẽ đề xuất và triển khai kế hoạch gì để giảm rác thải nhựa trong một học kì?\".",
-    "question": "Theo cách phân loại bốn kiểu câu hỏi tự luận mở trong giáo trình, câu (1) và câu (2) lần lượt thuộc hai kiểu nào?",
+    "question": "Đối chiếu bốn kiểu câu hỏi tự luận mở trong giáo trình, câu (1) và câu (2) lần lượt thuộc cặp kiểu nào?",
     "options": [
-      "Câu hỏi lấy thông tin và câu hỏi hỏi ý kiến.",
-      "Câu hỏi hỏi ý kiến và câu hỏi giả định.",
-      "Câu hỏi lấy thông tin và câu hỏi hành động.",
-      "Câu hỏi giả định và câu hỏi hành động."
-   ],
-    "answer": 3,
-    "explanation": "Giáo trình phân chia câu hỏi tự luận mở thành bốn kiểu: lấy thông tin, hỏi ý kiến, giả định và hành động. Câu (1) đặt tình huống \"Điều gì sẽ xảy ra nếu...\" thuộc kiểu câu hỏi giả định; câu (2) yêu cầu đề xuất giải pháp và kế hoạch triển khai cụ thể thuộc kiểu câu hỏi hành động.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "nhan-biet",
+      "Câu hỏi giả định và câu hỏi hành động",
+      "Câu hỏi lấy thông tin và câu hỏi hỏi ý kiến",
+      "Câu hỏi hỏi ý kiến và câu hỏi giả định",
+      "Câu hỏi lấy thông tin và câu hỏi hành động"
+    ],
+    "answer": 0,
+    "explanation": "Giáo trình phân loại câu hỏi tự luận mở thành bốn kiểu: lấy thông tin, hỏi ý kiến, giả định và hành động. Câu (1) đặt tình huống điều kiện tưởng tượng trong tương lai (\"Điều gì sẽ xảy ra nếu...\") nên thuộc kiểu câu hỏi giả định; câu (2) yêu cầu người học đề xuất giải pháp và kế hoạch thực thi cụ thể nên thuộc kiểu câu hỏi hành động (đáp án A). Các phương án B, C, D phân loại sai bản chất yêu cầu nhận thức của ít nhất một trong hai câu hỏi.",
     "optionRationales": [
-      "Sai: câu (1) không chỉ hỏi thông tin thực tế đã xảy ra mà đặt điều kiện giả định tương lai; câu (2) đòi hỏi kế hoạch hành động chứ không chỉ nêu cảm nhận.",
-      "Sai: xếp ngược và nhầm câu (1) thành hỏi ý kiến trong khi câu (2) mới hướng tới hành động giải quyết vấn đề.",
-      "Sai: câu (1) có cấu trúc giả định điển hình (\"Điều gì sẽ xảy ra nếu...\"), không phải câu hỏi lấy thông tin đơn thuần.",
-      "Đúng: khớp chính xác cặp câu hỏi giả định ở (1) và câu hỏi hành động ở (2)."
-   ],
+      "Đúng: khớp chính xác cặp câu hỏi giả định (dự đoán hệ quả từ điều kiện giả thiết) và câu hỏi hành động (đề xuất kế hoạch thực hiện).",
+      "Sai: câu (1) không hỏi thông tin sự kiện đã xảy ra, còn câu (2) yêu cầu xây dựng kế hoạch hành động cụ thể chứ không chỉ nêu quan điểm cá nhân.",
+      "Sai: đảo vị trí kiểu câu hỏi giả định sang câu (2) và nhận diện sai câu (1) thành câu hỏi ý kiến.",
+      "Sai: nhận diện đúng câu (2) là câu hỏi hành động nhưng xếp nhầm câu (1) vào nhóm câu hỏi lấy thông tin."
+    ],
     "misconceptionTags": [
+      null,
       "classification-error",
       "reversal",
-      "partial-truth",
-      null
-   ]
+      "partial-truth"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-082",
@@ -2559,31 +2567,31 @@ window.QUIZ_DATA.dggd.push(
     "topic": "chuong3",
     "sub": "bai-tap-de-kt",
     "difficulty": 2,
-    "tag": "cong-cu",
-    "context": "Một bài tập đánh giá môn Công nghệ chỉ ghi ngắn gọn: \"Em hãy làm một sản phẩm tái chế để nộp cho giáo viên\", không nêu tình huống sử dụng, vật liệu cho phép, thời hạn hoàn thành hay yêu cầu kĩ thuật của sản phẩm.",
-    "question": "Bài tập trên bộc lộ hạn chế rõ rệt nhất ở nhóm thành phần nào trong cấu trúc sáu thành phần của bài tập đánh giá?",
-    "options": [
-      "Chỉ thiếu tên tác giả biên soạn bài tập và bảng quy đổi điểm sang hệ chữ cái.",
-      "Chỉ thiếu phần đáp án trắc nghiệm khách quan để giáo viên chấm nhanh trên máy.",
-      "Chỉ thiếu thông tin hành chính về tên trường, tên lớp và chữ kí của tổ trưởng chuyên môn.",
-      "Thiếu ngữ cảnh đầu vào, sản phẩm đầu ra mong đợi cụ thể, tiêu chí đánh giá và điều kiện thực hiện."
-   ],
-    "answer": 3,
-    "explanation": "Cấu trúc chuẩn của một bài tập đánh giá gồm 6 thành phần: mục tiêu/YCCĐ, ngữ cảnh/dữ liệu đầu vào, yêu cầu thực hiện, sản phẩm đầu ra mong đợi, tiêu chí/chuẩn đánh giá và điều kiện thực hiện. Đề bài quá chung chung làm thiếu hụt hầu hết các thành phần định hướng chất lượng và điều kiện làm bài.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "tag": "cong-cu",
+    "context": "Một bài tập đánh giá môn Công nghệ chỉ ghi ngắn gọn: \"Em hãy làm một sản phẩm tái chế để nộp cho giáo viên\", mà không nêu bối cảnh sử dụng, vật liệu cho phép, thời hạn nộp hay tiêu chuẩn kĩ thuật của sản phẩm.",
+    "question": "Bài tập trên bộc lộ sự thiếu hụt rõ rệt nhất ở nhóm thành phần nào trong cấu trúc sáu thành phần của bài tập đánh giá?",
+    "options": [
+      "Thiếu khung phân bố câu hỏi theo ba mức độ nhận thức và bảng quy đổi điểm sang hệ đánh giá nhận xét",
+      "Thiếu ngân hàng đáp án chuẩn hóa để chấm tự động và hướng dẫn trừ điểm theo từng lỗi trình bày nhỏ",
+      "Thiếu thông tin quản lí hành chính của tổ chuyên môn và biên bản thẩm định độ khó trước khi giao bài",
+      "Thiếu ngữ cảnh đầu vào, sản phẩm đầu ra mong đợi cụ thể, tiêu chí đánh giá và điều kiện thực hiện"
+    ],
+    "answer": 3,
+    "explanation": "Cấu trúc chuẩn của một bài tập đánh giá năng lực gồm 6 thành phần: (1) Mục tiêu/Yêu cầu cần đạt, (2) Ngữ cảnh và dữ liệu đầu vào, (3) Yêu cầu thực hiện, (4) Sản phẩm đầu ra mong đợi, (5) Tiêu chí và chuẩn đánh giá, (6) Điều kiện thực hiện. Đề bài quá chung chung trên làm học sinh mơ hồ vì thiếu hẳn ngữ cảnh, đặc tả sản phẩm đầu ra, tiêu chí chất lượng và điều kiện thực hiện (đáp án D). Các phương án A, B, C đều nhầm sang quy trình thiết kế đề kiểm tra hoặc thủ tục quản lí.",
     "optionRationales": [
-      "Sai: tên tác giả và bảng quy đổi chữ cái không thuộc sáu thành phần cấu trúc của bài tập đánh giá.",
-      "Sai: bài tập thực hành tạo sản phẩm không sử dụng đáp án trắc nghiệm chấm máy.",
-      "Sai: thông tin hành chính là thành phần bề mặt của đề kiểm tra định kì, không giải quyết sự mơ hồ của nhiệm vụ bài tập.",
-      "Đúng: chỉ đúng các thành phần cốt lõi bị thiếu khiến học sinh không biết chuẩn chất lượng và giới hạn thực hiện."
-   ],
+      "Sai: khung phân bố mức độ nhận thức thuộc cấu trúc Ma trận đề kiểm tra, không phải thành phần trực tiếp của một bài tập thực hành đơn lẻ.",
+      "Sai: bài tập tạo sản phẩm mở được đánh giá bằng tiêu chí/Rubric chứ không chấm tự động theo ngân hàng đáp án đóng.",
+      "Sai: thủ tục hành chính và biên bản thẩm định không giúp học sinh biết rõ yêu cầu chất lượng và giới hạn khi thực hiện nhiệm vụ.",
+      "Đúng: chỉ rõ đúng bốn thành phần bị khuyết trong sáu thành phần cấu trúc chuẩn của bài tập đánh giá."
+    ],
     "misconceptionTags": [
       "concept-confusion",
       "contextual-misapplication",
       "scope-confusion",
       null
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-083",
@@ -2591,31 +2599,31 @@ window.QUIZ_DATA.dggd.push(
     "topic": "chuong3",
     "sub": "bai-tap-de-kt",
     "difficulty": 1,
+    "cognitiveLevel": "nhan-biet",
     "tag": "ly-thuyet",
     "context": "Trong phiếu bài tập thực hành môn Khoa học tự nhiên, giáo viên ghi rõ: \"Thời gian thực hiện: 30 phút; làm việc theo nhóm 4 học sinh; sử dụng bộ dụng cụ đo nhiệt độ và bảng ghi số liệu phát sẵn, không tra cứu tài liệu ngoài phòng thí nghiệm.\"",
-    "question": "Đoạn hướng dẫn trên đại diện cho thành phần nào trong cấu trúc sáu thành phần của một bài tập đánh giá?",
+    "question": "Đoạn hướng dẫn trên thuộc thành phần nào trong cấu trúc sáu thành phần của một bài tập đánh giá?",
     "options": [
-      "Điều kiện thực hiện.",
-      "Mục tiêu và yêu cầu cần đạt.",
-      "Ngữ cảnh và dữ liệu đầu vào.",
-      "Tiêu chí và chuẩn đánh giá."
-   ],
-    "answer": 0,
-    "explanation": "Các quy định về thời lượng, hình thức tổ chức (cá nhân/nhóm), phương tiện, học liệu được phép hoặc không được phép sử dụng thuộc thành phần \"Điều kiện thực hiện\", giúp bảo đảm tính công bằng và tính khả thi cho mọi học sinh.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "nhan-biet",
+      "Mục tiêu và yêu cầu cần đạt của bài tập",
+      "Điều kiện thực hiện nhiệm vụ đánh giá",
+      "Ngữ cảnh và dữ liệu đầu vào thực tiễn",
+      "Tiêu chí và chuẩn đánh giá sản phẩm"
+    ],
+    "answer": 1,
+    "explanation": "Các thông tin quy định về thời lượng làm bài (30 phút), hình thức tổ chức (nhóm 4 học sinh), thiết bị/học liệu được phép hoặc không được phép sử dụng thuộc thành phần \"Điều kiện thực hiện\" trong cấu trúc sáu thành phần của bài tập đánh giá (đáp án B). Thành phần này bảo đảm tính khả thi và tính công bằng cho mọi học sinh khi thực hiện nhiệm vụ.",
     "optionRationales": [
-      "Đúng: thời gian, quy mô nhóm và dụng cụ/học liệu cho phép chính là nội dung của thành phần điều kiện thực hiện.",
-      "Sai: mục tiêu/YCCĐ mô tả năng lực học sinh cần đạt được sau nhiệm vụ, không phải giới hạn thời gian hay dụng cụ.",
-      "Sai: ngữ cảnh/dữ liệu đầu vào cung cấp tình huống thực tiễn hoặc số liệu bài toán để học sinh xử lí.",
-      "Sai: tiêu chí/chuẩn đánh giá quy định các mức độ chất lượng để nhận xét hoặc chấm điểm sản phẩm."
-   ],
+      "Sai: mục tiêu và yêu cầu cần đạt mô tả năng lực, kiến thức, kĩ năng học sinh cần thể hiện chứ không quy định thời lượng hay dụng cụ.",
+      "Đúng: thời gian, quy mô nhóm và phạm vi dụng cụ/học liệu chính là các yếu tố cấu thành điều kiện thực hiện nhiệm vụ.",
+      "Sai: ngữ cảnh và dữ liệu đầu vào cung cấp tình huống thực tiễn, số liệu hoặc vấn đề cần giải quyết của bài tập.",
+      "Sai: tiêu chí và chuẩn đánh giá mô tả các mức chất lượng làm căn cứ nhận xét hoặc cho điểm sản phẩm đầu ra."
+    ],
     "misconceptionTags": [
-      null,
       "classification-error",
+      null,
       "concept-confusion",
       "scope-confusion"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-084",
@@ -2623,62 +2631,62 @@ window.QUIZ_DATA.dggd.push(
     "topic": "chuong3",
     "sub": "bai-tap-de-kt",
     "difficulty": 1,
+    "cognitiveLevel": "nhan-biet",
     "tag": "phuong-phap",
     "question": "Trong quy trình bảy bước thiết kế bài tập đánh giá năng lực, việc xây dựng tiêu chí và công cụ đánh giá (Bước 6) cần tuân thủ nguyên tắc trình tự nào?",
     "options": [
-      "Chỉ tiến hành sau khi toàn bộ học sinh đã nộp sản phẩm để điều chỉnh thang điểm cho phù hợp với mặt bằng chung của lớp.",
-      "Thực hiện ngay ở Bước 1 trước khi xác định mục tiêu đánh giá và minh chứng sản phẩm mong đợi.",
-      "Thiết kế song song và thống nhất với yêu cầu nhiệm vụ trước khi tiến hành bước rà soát, thử nghiệm và điều chỉnh (Bước 7).",
-      "Lược bỏ ở các bài tập thực hành và chỉ áp dụng khi biên soạn đề kiểm tra viết cuối học kì."
-   ],
+      "Triển khai sau khi học sinh đã nộp sản phẩm để điều chỉnh thang điểm theo mặt bằng thực tế của lớp học",
+      "Thực hiện ngay ở Bước 1 trước khi xác định mục tiêu đánh giá và mô tả sản phẩm minh chứng mong đợi",
+      "Thiết kế đồng bộ với yêu cầu nhiệm vụ trước khi tiến hành bước rà soát, thử nghiệm và điều chỉnh (Bước 7)",
+      "Chỉ xây dựng cho bài kiểm tra định kì cuối học kì và lược bỏ khi thiết kế bài tập thực hành thường xuyên"
+    ],
     "answer": 2,
-    "explanation": "Quy trình 7 bước thiết kế bài tập gồm: (1) Xác định mục tiêu -> (2) Xác định minh chứng và sản phẩm -> (3) Lựa chọn dạng bài tập -> (4) Xây dựng ngữ cảnh và dữ liệu -> (5) Xây dựng yêu cầu thực hiện -> (6) Xây dựng tiêu chí và công cụ đánh giá (thiết kế song song, gắn chặt với nhiệm vụ) -> (7) Rà soát, thử nghiệm và điều chỉnh.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "nhan-biet",
+    "explanation": "Quy trình 7 bước thiết kế bài tập gồm: (1) Xác định mục tiêu → (2) Xác định minh chứng và sản phẩm → (3) Lựa chọn dạng bài tập → (4) Xây dựng ngữ cảnh và dữ liệu → (5) Xây dựng yêu cầu thực hiện → (6) Xây dựng tiêu chí và công cụ đánh giá → (7) Rà soát, thử nghiệm và điều chỉnh. Do đó Bước 6 phải được thiết kế thống nhất với nhiệm vụ trước khi chuyển sang Bước 7 (đáp án C).",
     "optionRationales": [
-      "Sai: đợi học sinh nộp bài mới xây dựng tiêu chí làm mất tính minh bạch và định hướng học tập của bài tập.",
-      "Sai: không thể xây dựng tiêu chí trước khi xác định mục tiêu đánh giá và sản phẩm minh chứng.",
-      "Đúng: phản ánh chính xác vị trí Bước 6 và nguyên tắc thiết kế tiêu chí đồng bộ với nhiệm vụ trước Bước 7.",
-      "Sai: bài tập thực hành càng cần tiêu chí và công cụ đánh giá rõ ràng để bảo đảm tính khách quan."
-   ],
+      "Sai: đợi học sinh nộp sản phẩm mới lập tiêu chí làm mất tính minh bạch và chức năng định hướng học tập của đánh giá.",
+      "Sai: không thể xác lập tiêu chí và công cụ đánh giá khi chưa xác định mục tiêu và sản phẩm minh chứng cần thu thập.",
+      "Đúng: phản ánh chuẩn xác vị trí Bước 6 và nguyên tắc gắn kết chặt chẽ tiêu chí với yêu cầu nhiệm vụ trước Bước 7.",
+      "Sai: bài tập thực hành thường xuyên càng cần tiêu chí và công cụ rõ ràng để học sinh tự điều chỉnh và giáo viên phản hồi khách quan."
+    ],
     "misconceptionTags": [
       "timing-error",
       "sequence-error",
       null,
       "scope-confusion"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-085",
     "type": "mcq",
     "topic": "chuong3",
     "sub": "cong-cu-qua-trinh",
-    "difficulty": 2,
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung-cao",
     "tag": "cong-cu",
-    "context": "Một phiếu đánh giá theo tiêu chí (Rubric) chấm bài thuyết trình nhóm có 4 tiêu chí: Tiêu chí 1 \"Trình bày nội dung mạch lạc\", Tiêu chí 2 \"Nội dung chính xác\", Tiêu chí 3 \"Diễn đạt lưu loát, rõ ràng\", Tiêu chí 4 \"Thái độ tốt\". Các mức điểm chỉ ghi ngắn gọn: \"Xuất sắc\", \"Khá\", \"Trung bình\", \"Chưa đạt\" mà không có mô tả biểu hiện cụ thể.",
-    "question": "Hai lỗi kĩ thuật nghiêm trọng nhất của phiếu đánh giá theo tiêu chí (Rubric) trên là gì?",
+    "context": "Một phiếu đánh giá theo tiêu chí (Rubric) phân tích chấm bài thuyết trình dự án nhóm có 4 tiêu chí với trọng số bằng nhau (mỗi tiêu chí tối đa 2,5 điểm): (1) Trình bày nội dung mạch lạc; (2) Nội dung khoa học, chính xác; (3) Diễn đạt lưu loát, rõ ràng; (4) Thái độ tích cực. Các cột mức độ chỉ ghi nhãn \"Xuất sắc – Khá – Trung bình – Chưa đạt\" mà không có mô tả biểu hiện cụ thể. Khi hai giáo viên chấm thử cùng một nhóm, điểm lệch nhau tới 2,5 điểm.",
+    "question": "Nguyên nhân gốc rễ gây sai lệch độ tin cậy chấm điểm trên là gì và phương án tái cấu trúc Rubric nào khắc phục triệt để nhất?",
     "options": [
-      "Các tiêu chí bị chồng chéo về nội dung đo lường (Tiêu chí 1 và 3) và thiếu mô tả hành vi quan sát được ở từng mức độ.",
-      "Số lượng tiêu chí quá ít so với quy định tối thiểu 10 tiêu chí và số mức độ quá nhiều gây khó cộng điểm.",
-      "Sử dụng phiếu đánh giá theo tiêu chí cho bài thuyết trình nhóm thay vì dùng câu hỏi trắc nghiệm điền vào chỗ trống.",
-      "Không sắp xếp các mức chất lượng theo thứ tự tăng dần từ mức thấp nhất bên trái sang mức cao nhất bên phải."
-   ],
+      "Tiêu chí (1) và (3) chồng chéo, tiêu chí (4) mơ hồ, thiếu mô tả hành vi ở từng ô; cần gộp tiêu chí trùng, chuẩn hóa tiêu chí quan sát được và viết mô tả tường minh từng mức",
+      "Số tiêu chí quá ít so với ngưỡng chuẩn 10 tiêu chí và số mức độ quá nhiều; cần tách nhỏ thành 10 tiêu chí độc lập và rút gọn thang chất lượng xuống chỉ còn hai mức Đạt – Chưa đạt",
+      "Sử dụng Rubric phân tích cho bài thuyết trình nhóm khiến hai giáo viên khó thống nhất; cần thay thế bằng Bảng kiểm Có/Không kết hợp chấm điểm cảm tính tổng thể cuối buổi",
+      "Bốn tiêu chí đặt trọng số bằng nhau làm giảm điểm phần nội dung khoa học; chỉ cần nâng trọng số tiêu chí (2) lên 70% và giữ nguyên các nhãn mức độ ngắn gọn để chấm nhanh hơn"
+    ],
     "answer": 0,
-    "explanation": "Một Rubric chuẩn thường gồm 3–8 tiêu chí độc lập và 3–5 mức độ kèm mô tả hành vi quan sát được cho từng ô. Ở tình huống trên, Tiêu chí 1 và 3 trùng lặp về năng lực diễn đạt/trình bày (gây chấm trùng lỗi), Tiêu chí 4 mơ hồ (\"Thái độ tốt\"), và toàn bộ các mức thiếu mô tả cụ thể nên không bảo đảm độ tin cậy khi chấm.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "van-dung",
+    "explanation": "Độ tin cậy giữa các người chấm giảm mạnh do ba lỗi kĩ thuật cốt lõi: Tiêu chí (1) \"Trình bày mạch lạc\" và Tiêu chí (3) \"Diễn đạt lưu loát, rõ ràng\" chồng chéo nội hàm dẫn đến chấm trùng lỗi/điểm; Tiêu chí (4) \"Thái độ tích cực\" mơ hồ, khó quan sát trực tiếp; và toàn bộ các mức chỉ có nhãn định tính chung chung mà thiếu mô tả hành vi quan sát được cho từng ô. Tái cấu trúc đúng chuẩn là gộp tiêu chí trùng lặp để bảo đảm các tiêu chí độc lập (trong khung 3–8 tiêu chí), cụ thể hóa biểu hiện hợp tác/tương tác quan sát được và biên soạn mô tả hành vi tường minh cho từng mức độ (đáp án A).",
     "optionRationales": [
-      "Đúng: chỉ rõ cả lỗi chồng chéo giữa các tiêu chí lẫn lỗi thiếu mô tả hành vi quan sát được ở từng mức độ.",
-      "Sai: Rubric chuẩn chỉ nên có 3–8 tiêu chí và 3–5 mức độ, nên 4 tiêu chí × 4 mức là hoàn toàn hợp lí về số lượng.",
-      "Sai: bài thuyết trình nhóm là tình huống rất phù hợp để sử dụng Rubric phân tích.",
-      "Sai: chiều sắp xếp mức cao trước hay thấp trước đều chấp nhận được miễn nhất quán và có mô tả tường minh."
-   ],
+      "Đúng: chẩn đoán trọn vẹn cả lỗi chồng chéo tiêu chí, tiêu chí mơ hồ và thiếu mô tả hành vi, đồng thời đề xuất giải pháp tái cấu trúc đúng chuẩn kĩ thuật thiết kế Rubric.",
+      "Sai: Rubric chuẩn chỉ nên gồm 3–8 tiêu chí và 3–5 mức độ; tăng lên 10 tiêu chí và rút còn 2 mức làm mất khả năng phân hóa chất lượng thuyết trình.",
+      "Sai: bài thuyết trình là nhiệm vụ phức hợp rất phù hợp với Rubric phân tích; chuyển sang Bảng kiểm và chấm cảm tính càng làm giảm độ tin cậy.",
+      "Sai: chỉ điều chỉnh trọng số mà vẫn giữ tiêu chí trùng lặp, mơ hồ và thiếu mô tả hành vi ở từng mức thì hai giáo viên vẫn chấm lệch điểm."
+    ],
     "misconceptionTags": [
       null,
       "threshold-error",
       "contextual-misapplication",
-      "concept-confusion"
-   ]
+      "partial-truth"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-086",
@@ -2686,31 +2694,31 @@ window.QUIZ_DATA.dggd.push(
     "topic": "chuong3",
     "sub": "cong-cu-qua-trinh",
     "difficulty": 2,
+    "cognitiveLevel": "van-dung",
     "tag": "cong-cu",
-    "context": "Một phiếu đánh giá theo tiêu chí (Rubric) chấm sản phẩm dự án học tập gồm 5 tiêu chí với mức điểm tối đa khác nhau theo trọng số: Tiêu chí 1 tối đa 6 điểm (học sinh Lan đạt 5 điểm), Tiêu chí 2 tối đa 6 điểm (đạt 4 điểm), Tiêu chí 3 tối đa 5 điểm (đạt 4 điểm), Tiêu chí 4 tối đa 4 điểm (đạt 3 điểm), Tiêu chí 5 tối đa 4 điểm (đạt 3 điểm). Tổng điểm tối đa của Rubric là 25 điểm.",
-    "question": "Theo công thức quy đổi điểm định lượng từ Rubric sang thang điểm 10 trong giáo trình, kết quả của học sinh Lan là bao nhiêu?",
+    "context": "Một phiếu đánh giá theo tiêu chí (Rubric) chấm sản phẩm dự án học tập gồm 5 tiêu chí có mức điểm tối đa khác nhau theo trọng số: Tiêu chí 1 tối đa 6 điểm (học sinh Lan đạt 5 điểm), Tiêu chí 2 tối đa 6 điểm (đạt 4 điểm), Tiêu chí 3 tối đa 5 điểm (đạt 4 điểm), Tiêu chí 4 tối đa 4 điểm (đạt 3 điểm), Tiêu chí 5 tối đa 4 điểm (đạt 3 điểm). Tổng điểm tối đa của Rubric là 25 điểm.",
+    "question": "Áp dụng công thức quy đổi điểm định lượng từ Rubric sang thang điểm 10 trong giáo trình, kết quả của học sinh Lan là bao nhiêu?",
     "options": [
-      "7,2 điểm (tương đương 72% mức độ đạt được).",
-      "7,6 điểm (tương đương 76% mức độ đạt được).",
-      "8,0 điểm (tương đương 80% mức độ đạt được).",
-      "8,4 điểm (tương đương 84% mức độ đạt được)."
-   ],
+      "7,2 điểm (tương đương 72% mức độ đạt được)",
+      "7,6 điểm (tương đương 76% mức độ đạt được)",
+      "8,0 điểm (tương đương 80% mức độ đạt được)",
+      "8,4 điểm (tương đương 84% mức độ đạt được)"
+    ],
     "answer": 1,
-    "explanation": "Tổng điểm học sinh Lan đạt được là: 5 + 4 + 4 + 3 + 3 = 19 điểm trên tổng tối đa 25 điểm. Áp dụng công thức quy đổi sang thang điểm 10: (19 / 25) × 10 = 7,6 điểm (tương đương 76% mức tối đa).",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "thong-hieu",
+    "explanation": "Tổng điểm học sinh Lan đạt được trên 5 tiêu chí là: 5 + 4 + 4 + 3 + 3 = 19 điểm trên tổng điểm tối đa 25 điểm. Áp dụng công thức quy đổi sang thang điểm 10: (19 / 25) × 10 = 7,6 điểm, tương ứng 76% mức tối đa (đáp án B). Các phương án A (18/25), C (20/25) và D (21/25) đều xuất phát từ lỗi cộng nhầm điểm thành phần hoặc sai phép chia quy đổi.",
     "optionRationales": [
-      "Sai: 7,2 điểm tương ứng với 18/25 điểm, cộng thiếu 1 điểm ở các tiêu chí thành phần.",
-      "Đúng: tổng điểm đạt 19/25 quy đổi chính xác thành (19 / 25) × 10 = 7,6 điểm.",
-      "Sai: 8,0 điểm tương ứng với 20/25 điểm, cộng dư 1 điểm so với dữ liệu bảng điểm.",
-      "Sai: 8,4 điểm tương ứng với 21/25 điểm, tính sai tổng điểm hoặc mẫu số quy đổi."
-   ],
+      "Sai: 7,2 điểm tương ứng với 18/25 điểm, tức đã cộng thiếu 1 điểm ở các tiêu chí thành phần.",
+      "Đúng: tổng điểm đạt 19/25 quy đổi chính xác sang thang 10 bằng (19 / 25) × 10 = 7,6 điểm.",
+      "Sai: 8,0 điểm tương ứng với 20/25 điểm, tức đã cộng dư 1 điểm so với dữ liệu thực tế của học sinh.",
+      "Sai: 8,4 điểm tương ứng với 21/25 điểm, mắc lỗi cộng dồn hoặc chia nhầm tổng điểm tối đa."
+    ],
     "misconceptionTags": [
       "threshold-error",
       null,
       "threshold-error",
       "threshold-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-087",
@@ -2718,30 +2726,30 @@ window.QUIZ_DATA.dggd.push(
     "topic": "chuong3",
     "sub": "cong-cu-qua-trinh",
     "difficulty": 1,
+    "cognitiveLevel": "nhan-biet",
     "tag": "cong-cu",
     "question": "Điểm khác biệt đặc trưng nhất của thang đánh giá dạng đồ thị so với thang đánh giá dạng số và dạng mô tả là gì?",
     "options": [
-      "Chỉ sử dụng hai lựa chọn nhị phân Có hoặc Không nên không thể hiện được mức độ thực hiện hành vi.",
-      "Bắt buộc phải viết một đoạn văn phân tích chi tiết tối thiểu 50 từ cho mỗi ô giao giữa tiêu chí và mức độ.",
-      "Biểu diễn các mức độ trên một đoạn thẳng liên tục có các mốc gắn nhãn, cho phép người đánh giá đánh dấu cả vị trí trung gian giữa hai mức.",
-      "Chỉ dùng các con số nguyên từ 1 đến 5 đứng rời rạc mà không cần kèm theo bất kì nhãn từ ngữ hay mô tả nào."
-   ],
-    "answer": 2,
-    "explanation": "Trong ba loại thang đánh giá (dạng số, dạng đồ thị, dạng mô tả), thang dạng đồ thị bố trí các mức độ theo trục thẳng liên tục có khoảng chia đều và chú thích mốc, cho phép giáo viên đánh dấu chính xác vào cả khoảng trung gian giữa hai mức kế tiếp khi hành vi biểu hiện ở mức lửng.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "nhan-biet",
+      "Chỉ sử dụng hai mức ghi nhận nhị phân Có hoặc Không để xác nhận nhanh sự xuất hiện của hành vi quan sát",
+      "Yêu cầu biên soạn ma trận nhiều ô với đoạn văn mô tả chi tiết từng biểu hiện hành vi ở mọi tiêu chí thành phần",
+      "Chỉ liệt kê dãy số nguyên rời rạc từ 1 đến 5 kèm quy ước ngầm định mà không bố trí trục chia khoảng liên tục",
+      "Biểu diễn các mức trên một đoạn thẳng liên tục có mốc gắn nhãn, cho phép đánh dấu cả điểm trung gian giữa hai mức"
+    ],
+    "answer": 3,
+    "explanation": "Trong ba dạng thang đánh giá phổ biến (dạng số, dạng đồ thị, dạng mô tả), thang đánh giá dạng đồ thị biểu diễn các mức độ trên một trục đường thẳng liên tục có khoảng chia đều và nhãn mốc, nhờ đó người đánh giá có thể đánh dấu chính xác vào cả vị trí nằm giữa hai mức kế tiếp khi biểu hiện của học sinh ở mức trung gian (đáp án D). Phương án A là Bảng kiểm; phương án B mô tả Rubric; phương án C là thang dạng số.",
     "optionRationales": [
-      "Sai: ghi nhận nhị phân Có/Không là đặc trưng của bảng kiểm, không phải thang đánh giá.",
-      "Sai: mô tả chi tiết theo ma trận nhiều ô là đặc trưng của phiếu đánh giá theo tiêu chí (Rubric), không quy định bắt buộc 50 từ.",
-      "Đúng: nêu chính xác cấu trúc trục thẳng liên tục và khả năng đánh dấu điểm trung gian của thang đánh giá dạng đồ thị.",
-      "Sai: chỉ liệt kê các con số rời rạc là đặc điểm của thang đánh giá dạng số."
-   ],
+      "Sai: ghi nhận nhị phân Có/Không là đặc trưng của bảng kiểm, không phải thang đánh giá dạng đồ thị.",
+      "Sai: ma trận nhiều tiêu chí kèm đoạn mô tả chi tiết cho từng ô mức độ là đặc trưng của phiếu đánh giá theo tiêu chí (Rubric).",
+      "Sai: sử dụng dãy số nguyên rời rạc là đặc điểm của thang đánh giá dạng số, không cho phép đánh dấu vị trí lửng giữa hai mức.",
+      "Đúng: nêu chính xác cấu trúc trục thẳng liên tục và khả năng đánh dấu điểm trung gian của thang đánh giá dạng đồ thị."
+    ],
     "misconceptionTags": [
       "concept-confusion",
       "classification-error",
-      null,
-      "classification-error"
-   ]
+      "classification-error",
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-088",
@@ -2749,62 +2757,62 @@ window.QUIZ_DATA.dggd.push(
     "topic": "chuong3",
     "sub": "cong-cu-qua-trinh",
     "difficulty": 2,
-    "tag": "cong-cu",
-    "question": "Khi so sánh cấu trúc và mức độ cung cấp thông tin phản hồi giữa Bảng kiểm, Thang đánh giá và Phiếu đánh giá theo tiêu chí (Rubric), nhận định nào sau đây là chính xác nhất?",
-    "options": [
-      "Bảng kiểm và Thang đánh giá đều có cấu trúc ba thành phần bắt buộc gồm tiêu chí, thang đo và mô tả hành vi cho từng mức độ giống hệt Rubric.",
-      "Thang đánh giá chỉ ghi nhận sự xuất hiện nhị phân Có/Không, còn Bảng kiểm mới phân biệt được tần suất và chất lượng thực hiện theo nhiều mức.",
-      "Rubric không cần xác định tiêu chí trước khi chấm mà chỉ ghi nhận xét tự do, còn Bảng kiểm luôn dùng để tính điểm tổng kết cuối năm.",
-      "Bảng kiểm ghi nhận sự xuất hiện nhị phân (Có/Không), Thang đánh giá thể hiện mức độ hoặc tần suất, còn Rubric kết hợp 3–8 tiêu chí với 3–5 mức độ có mô tả hành vi tường minh ở từng mức."
-   ],
-    "answer": 3,
-    "explanation": "Ba công cụ tạo thành phổ tăng dần về độ chi tiết của thông tin phản hồi: Bảng kiểm xác nhận có/không thực hiện; Thang đánh giá lượng hóa mức độ/tần suất; Phiếu đánh giá theo tiêu chí (Rubric) gồm 3 thành phần (3–8 tiêu chí, 3–5 mức độ, và mô tả hành vi cụ thể cho từng mức) giúp chấm điểm khách quan và định hướng cải thiện rõ nhất.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "tag": "cong-cu",
+    "question": "Khi đối chiếu cấu trúc và mức độ thông tin phản hồi giữa Bảng kiểm, Thang đánh giá và Phiếu đánh giá theo tiêu chí (Rubric), nhận định nào chính xác nhất?",
+    "options": [
+      "Bảng kiểm ghi nhận Có/Không, Thang đánh giá đo mức độ hoặc tần suất, còn Rubric kết hợp tiêu chí, mức độ và mô tả hành vi",
+      "Bảng kiểm và Thang đánh giá đều có đủ ba thành phần gồm tiêu chí, thang bậc và đoạn mô tả hành vi chi tiết như Rubric",
+      "Thang đánh giá chỉ ghi nhận sự xuất hiện Có/Không của hành vi, còn Bảng kiểm mới lượng hóa mức độ chất lượng theo nhiều bậc",
+      "Rubric chỉ ghi nhận xét mở không có mức độ cố định, còn Bảng kiểm và Thang đánh giá chỉ dùng để tính điểm tổng kết cuối kì"
+    ],
+    "answer": 0,
+    "explanation": "Ba công cụ đánh giá quá trình này tạo thành dải tăng dần về độ chi tiết của thông tin phản hồi: Bảng kiểm ghi nhận nhị phân sự hiện diện của hành vi (Có/Không); Thang đánh giá thể hiện mức độ hoặc tần suất thực hiện; còn Phiếu đánh giá theo tiêu chí (Rubric) tích hợp đủ ba thành phần (3–8 tiêu chí, 3–5 mức độ và mô tả hành vi quan sát được ở từng mức) giúp chấm điểm minh bạch và phản hồi định hướng sâu nhất (đáp án A).",
     "optionRationales": [
-      "Sai: chỉ Rubric mới có cấu trúc đầy đủ ba thành phần kèm mô tả chi tiết cho từng mức độ của mỗi tiêu chí.",
-      "Sai: đảo ngược hoàn toàn đặc trưng giữa Bảng kiểm (nhị phân) và Thang đánh giá (nhiều mức độ/tần suất).",
-      "Sai: Rubric bắt buộc xác định tiêu chí và mức độ trước khi chấm; Bảng kiểm chủ yếu hỗ trợ kiểm tra quy trình hoặc đánh giá thường xuyên.",
-      "Đúng: phân biệt chính xác cấu trúc và mức độ thông tin của cả ba công cụ theo đúng giáo trình."
-   ],
+      "Đúng: phân biệt chính xác cấu trúc đặc trưng và chiều sâu thông tin phản hồi của cả ba công cụ theo giáo trình.",
+      "Sai: chỉ Phiếu đánh giá theo tiêu chí (Rubric) mới tích hợp đầy đủ cả ba thành phần kèm mô tả hành vi chi tiết cho từng mức.",
+      "Sai: đảo ngược đặc trưng giữa Bảng kiểm (nhị phân Có/Không) và Thang đánh giá (nhiều mức độ/tần suất).",
+      "Sai: Rubric có hệ thống mức độ và mô tả xác định trước; cả ba công cụ đều dùng mạnh cho đánh giá thường xuyên chứ không chỉ để tổng kết cuối kì."
+    ],
     "misconceptionTags": [
+      null,
       "concept-confusion",
       "reversal",
-      "concept-confusion",
-      null
-   ]
+      "scope-confusion"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-089",
     "type": "mcq",
     "topic": "chuong3",
     "sub": "cong-cu-qua-trinh",
-    "difficulty": 1,
+    "difficulty": 2,
+    "cognitiveLevel": "thong-hieu",
     "tag": "cong-cu",
-    "context": "Khi kiểm tra hồ sơ học tập môn Ngữ văn của học sinh, giáo viên thấy hồ sơ đã có: thông tin chung, bảng mục lục, mục tiêu hồ sơ, tiêu chí đánh giá và tập hợp các bản nháp bài viết, nhưng hoàn toàn không có lời giải thích lí do chọn từng sản phẩm cũng như không có bài viết nhìn lại quá trình tiến bộ của bản thân học sinh.",
-    "question": "Đối chiếu với chín thành phần cấu trúc của một hồ sơ học tập chuẩn, hồ sơ trên đang thiếu trực tiếp hai thành phần cốt lõi nào?",
+    "context": "Khi rà soát hồ sơ học tập môn Ngữ văn của học sinh, giáo viên thấy hồ sơ đã có: thông tin chung, bảng mục lục, mục tiêu hồ sơ, tiêu chí đánh giá và tập hợp các bản nháp bài viết, nhưng chưa có lời giải thích lí do lựa chọn từng sản phẩm cũng như bài viết nhìn lại quá trình tiến bộ của bản thân học sinh.",
+    "question": "Đối chiếu với chín thành phần cấu trúc của một hồ sơ học tập chuẩn, hồ sơ trên đang khuyết trực tiếp hai thành phần cốt lõi nào?",
     "options": [
-      "Thông tin hành chính của nhà trường và bảng điểm tổng kết các môn học khác.",
-      "Phần chú giải minh chứng và phần tự đánh giá, phản ánh của người học.",
-      "Hệ thống minh chứng học tập và bảng mục lục sắp xếp cấu trúc hồ sơ.",
-      "Đề kiểm tra định kì cuối năm và biên bản họp phụ huynh học sinh."
-   ],
-    "answer": 1,
-    "explanation": "Trong 9 thành phần cấu trúc của hồ sơ học tập, \"phần chú giải minh chứng\" giải thích vì sao sản phẩm được chọn và minh chứng cho năng lực nào, còn \"phần tự đánh giá và phản ánh của người học\" giúp học sinh tự nhận thức điểm mạnh, hạn chế và sự tiến bộ—đây là hai yếu tố phân biệt hồ sơ học tập với tập lưu trữ bài làm thông thường.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "nhan-biet",
+      "Bảng tổng hợp điểm số các bài kiểm tra định kì và nhận xét tổng kết cuối học kì của giáo viên bộ môn",
+      "Hệ thống sản phẩm minh chứng học tập theo tiến trình và bảng mục lục phân loại cấu trúc của hồ sơ",
+      "Phần chú giải lí do chọn minh chứng và phần tự đánh giá, phản ánh quá trình tiến bộ của người học",
+      "Kế hoạch dạy học chi tiết của giáo viên bộ môn và bản cam kết hỗ trợ học tập của cha mẹ học sinh"
+    ],
+    "answer": 2,
+    "explanation": "Trong chín thành phần cấu trúc của hồ sơ học tập chuẩn, \"phần chú giải minh chứng\" giúp học sinh lí giải vì sao chọn sản phẩm đó và sản phẩm minh chứng cho năng lực nào, còn \"phần tự đánh giá và phản ánh của người học\" giúp học sinh tự nhận diện điểm mạnh, hạn chế và bước tiến của mình (đáp án C). Đây là hai thành phần cốt lõi phân biệt hồ sơ học tập thực chất với một tập lưu trữ bài làm đơn thuần.",
     "optionRationales": [
-      "Sai: bảng điểm các môn học khác không nằm trong cấu trúc hồ sơ học tập của một môn/chủ đề.",
-      "Đúng: khớp chính xác hai thành phần bị thiếu được mô tả trong tình huống (chú giải minh chứng và tự đánh giá, phản ánh).",
-      "Sai: tình huống đã nêu rõ hồ sơ có sẵn bảng mục lục và hệ thống bản nháp minh chứng.",
-      "Sai: biên bản họp phụ huynh không thuộc chín thành phần cấu trúc của hồ sơ học tập."
-   ],
+      "Sai: bảng tổng hợp điểm kiểm tra định kì không phải thành phần bị khuyết được mô tả trong tình huống và không thay thế phần phản ánh của người học.",
+      "Sai: tình huống đã nêu rõ hồ sơ có sẵn bảng mục lục và tập hợp các bản nháp sản phẩm minh chứng.",
+      "Đúng: khớp chính xác hai thành phần bị thiếu trong mô tả tình huống là chú giải minh chứng và tự đánh giá, phản ánh của học sinh.",
+      "Sai: kế hoạch dạy học của giáo viên và cam kết của phụ huynh không nằm trong chín thành phần cấu trúc chuẩn của hồ sơ học tập."
+    ],
     "misconceptionTags": [
       "scope-confusion",
-      null,
       "partial-truth",
+      null,
       "concept-confusion"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-090",
@@ -2812,31 +2820,31 @@ window.QUIZ_DATA.dggd.push(
     "topic": "chuong3",
     "sub": "cong-cu-qua-trinh",
     "difficulty": 2,
-    "tag": "cong-cu",
-    "context": "Một trường THPT triển khai nền tảng số cho phép học sinh lưu trữ video thí nghiệm, tệp âm thanh thuyết trình, bản thiết kế 3D, nhật kí phản ánh theo từng giai đoạn dự án và nhận nhận xét trực tiếp từ giáo viên lẫn bạn học trong suốt học kì.",
-    "question": "Mô hình hồ sơ học tập trên thể hiện rõ nhất đặc trưng của loại hồ sơ nào trong sáu loại hồ sơ học tập theo giáo trình?",
-    "options": [
-      "Hồ sơ thành tích truyền thống chỉ dùng để nộp bản giấy cho kì thi tuyển sinh.",
-      "Hồ sơ tiến bộ giấy chỉ lưu giữ các bài kiểm tra viết trắc nghiệm khách quan.",
-      "Hồ sơ học tập điện tử (e-Portfolio) kết hợp dự án, hỗ trợ Đánh giá vì học tập và kết quả học tập.",
-      "Hồ sơ hành chính cá nhân dùng để lưu trữ hồ sơ sức khỏe và học bạ định kì."
-   ],
-    "answer": 2,
-    "explanation": "Trong 6 loại hồ sơ học tập (tiến bộ, quá trình, mục tiêu học tập, thành tích, dự án/sản phẩm và hồ sơ học tập điện tử — e-Portfolio), e-Portfolio cho phép tích hợp minh chứng đa phương tiện (video, âm thanh, bản thiết kế), phản hồi trực tuyến kịp thời và kết hợp linh hoạt giữa Đánh giá vì học tập (nhật kí, phản hồi quá trình) với Đánh giá kết quả học tập (sản phẩm hoàn thiện).",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "thong-hieu",
+    "tag": "cong-cu",
+    "context": "Một trường THPT triển khai nền tảng số cho phép học sinh lưu trữ video thí nghiệm, tệp âm thanh thuyết trình, bản thiết kế 3D, nhật kí phản ánh theo từng chặng dự án và nhận phản hồi trực tiếp từ giáo viên cùng bạn học trong suốt học kì.",
+    "question": "Mô hình hồ sơ học tập trên thể hiện rõ nét nhất đặc trưng của loại hồ sơ nào trong sáu loại hồ sơ học tập theo giáo trình?",
+    "options": [
+      "Hồ sơ thành tích truyền thống chỉ tuyển chọn sản phẩm xuất sắc nhất ở giai đoạn cuối kì để xét khen thưởng",
+      "Hồ sơ học tập điện tử (e-Portfolio) gắn với dự án, kết hợp Đánh giá vì học tập và Đánh giá kết quả học tập",
+      "Hồ sơ tiến bộ bản giấy chủ yếu lưu giữ các bài kiểm tra viết trắc nghiệm khách quan qua nhiều thời điểm khác nhau",
+      "Hồ sơ mục tiêu học tập cá nhân chỉ ghi nhận danh mục yêu cầu cần đạt mà không lưu trữ sản phẩm đa phương tiện"
+    ],
+    "answer": 1,
+    "explanation": "Trong sáu loại hồ sơ học tập (tiến bộ, quá trình, mục tiêu học tập, thành tích, dự án/sản phẩm và hồ sơ học tập điện tử — e-Portfolio), mô hình trên thể hiện rõ đặc trưng của e-Portfolio gắn với dự án: lưu trữ minh chứng đa phương tiện trên nền tảng số, duy trì nhật kí phản ánh và phản hồi liên tục (Đánh giá vì học tập) đồng thời tổng hợp sản phẩm hoàn thiện cuối học kì (Đánh giá kết quả học tập) (đáp án B).",
     "optionRationales": [
-      "Sai: hồ sơ trên lưu trữ đa phương tiện trên nền tảng số và theo dõi cả quá trình, không phải tập sản phẩm giấy chỉ dùng cho tuyển sinh.",
-      "Sai: hồ sơ không giới hạn ở bản giấy hay bài kiểm tra trắc nghiệm viết.",
-      "Đúng: nhận diện chính xác đặc trưng của e-Portfolio gắn với dự án và vai trò kết hợp đánh giá vì học tập và đánh giá kết quả học tập.",
-      "Sai: học bạ và hồ sơ sức khỏe là hồ sơ quản lí hành chính, không phải công cụ đánh giá học tập."
-   ],
+      "Sai: hồ sơ trong tình huống theo dõi xuyên suốt từng chặng dự án kèm nhật kí và phản hồi, không chỉ chọn sản phẩm cuối cùng để khen thưởng.",
+      "Đúng: nhận diện chính xác đặc trưng đa phương tiện trên nền tảng số của e-Portfolio gắn với dự án và vai trò kết hợp hai triết lí đánh giá.",
+      "Sai: mô hình triển khai trên nền tảng số với video, âm thanh, bản thiết kế 3D, không phải bản giấy lưu bài trắc nghiệm.",
+      "Sai: hồ sơ này lưu trữ trực tiếp hệ thống sản phẩm đa phương tiện phong phú chứ không chỉ liệt kê danh mục mục tiêu."
+    ],
     "misconceptionTags": [
       "classification-error",
-      "scope-confusion",
       null,
+      "scope-confusion",
       "concept-confusion"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-091",
@@ -2844,30 +2852,30 @@ window.QUIZ_DATA.dggd.push(
     "topic": "chuong3",
     "sub": "lap-ke-hoach",
     "difficulty": 1,
-    "tag": "phuong-phap",
-    "question": "Quy trình bốn bước xây dựng thang đánh giá trong giáo trình được sắp xếp theo trình tự đúng nào sau đây?",
-    "options": [
-      "Chọn hình thức thang -> Xác định số mức độ -> Xác định tiêu chí -> Giải thích rõ các mức độ.",
-      "Xác định số mức độ -> Xác định tiêu chí -> Giải thích rõ các mức độ -> Chọn hình thức thang.",
-      "Giải thích rõ các mức độ -> Chọn hình thức thang -> Xác định tiêu chí -> Xác định số mức độ.",
-      "Xác định tiêu chí đánh giá -> Chọn hình thức thang -> Xác định số mức độ -> Giải thích, mô tả rõ ràng từng mức độ."
-   ],
-    "answer": 3,
-    "explanation": "Quy trình chuẩn 4 bước xây dựng thang đánh giá bắt đầu từ việc xác định rõ tiêu chí cần đo (Bước 1), sau đó chọn hình thức thang phù hợp như số, đồ thị hoặc mô tả (Bước 2), xác định số lượng mức độ hợp lí thường từ 3–5 mức (Bước 3), và cuối cùng giải thích, mô tả đơn nghĩa, quan sát được cho từng mức độ (Bước 4).",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
     "cognitiveLevel": "nhan-biet",
+    "tag": "phuong-phap",
+    "question": "Quy trình bốn bước xây dựng thang đánh giá theo giáo trình COMM005 được sắp xếp theo trình tự đúng nào sau đây?",
+    "options": [
+      "Chọn hình thức thang đánh giá → Xác định số mức độ → Xác định tiêu chí đánh giá → Mô tả rõ từng mức độ",
+      "Xác định số mức độ phù hợp → Xác định tiêu chí đánh giá → Mô tả rõ từng mức độ → Chọn hình thức thang",
+      "Mô tả rõ biểu hiện từng mức độ → Chọn hình thức thang → Xác định tiêu chí đánh giá → Xác định số mức độ",
+      "Xác định tiêu chí đánh giá → Chọn hình thức thang đánh giá → Xác định số mức độ → Mô tả rõ từng mức độ"
+    ],
+    "answer": 3,
+    "explanation": "Quy trình bốn bước xây dựng thang đánh giá đi theo logic kĩ thuật chặt chẽ: (1) Xác định tiêu chí đánh giá cần đo; (2) Chọn hình thức thang phù hợp (dạng số, dạng đồ thị hoặc dạng mô tả); (3) Xác định số lượng mức độ hợp lí (thường 3–5 mức); (4) Giải thích, mô tả rõ ràng, quan sát được cho từng mức độ (đáp án D). Các phương án A, B, C đều đảo sai bước xuất phát từ tiêu chí hoặc đưa bước chọn hình thức thang về sai vị trí.",
     "optionRationales": [
-      "Sai: không thể chọn hình thức thang và số mức độ trước khi xác định rõ tiêu chí cần đánh giá.",
-      "Sai: đảo ngược Bước 1 và Bước 3, đồng thời đưa bước chọn hình thức thang xuống cuối là sai logic thiết kế.",
-      "Sai: không thể giải thích mô tả các mức độ khi chưa có tiêu chí, hình thức thang và số mức độ.",
-      "Đúng: trình tự chuẩn xác 4 bước thiết kế thang đánh giá trong giáo trình."
-   ],
+      "Sai: không thể chọn hình thức thang và số mức độ trước khi xác định rõ tiêu chí hành vi cần đánh giá.",
+      "Sai: đảo vị trí bước xác định tiêu chí và đưa bước chọn hình thức thang xuống cuối là sai trình tự thiết kế.",
+      "Sai: không thể viết mô tả biểu hiện cho từng mức độ khi chưa xác định tiêu chí, hình thức thang và số lượng mức.",
+      "Đúng: phản ánh chính xác trình tự bốn bước xây dựng thang đánh giá trong giáo trình."
+    ],
     "misconceptionTags": [
       "sequence-error",
       "sequence-error",
       "sequence-error",
       null
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-092",
@@ -2875,93 +2883,93 @@ window.QUIZ_DATA.dggd.push(
     "topic": "chuong3",
     "sub": "lap-ke-hoach",
     "difficulty": 1,
+    "cognitiveLevel": "nhan-biet",
     "tag": "phuong-phap",
     "question": "Trình tự bốn bước lập kế hoạch đánh giá cho một chủ đề dạy học theo giáo trình COMM005 là gì?",
     "options": [
-      "Liệt kê và phân loại YCCĐ -> Dự kiến phương pháp và công cụ -> Bố trí thời điểm, hình thức và chủ thể -> Tổng hợp bảng kế hoạch và rà soát theo năm tiêu chí.",
-      "Dự kiến phương pháp và công cụ -> Liệt kê và phân loại YCCĐ -> Tổng hợp bảng kế hoạch -> Bố trí thời điểm và chủ thể đánh giá.",
-      "Bố trí thời điểm kiểm tra định kì -> Chọn công cụ đánh giá -> Liệt kê YCCĐ còn thiếu -> Rà soát tính khả thi.",
-      "Tổng hợp bảng kế hoạch năm cột -> Biên soạn đề kiểm tra cuối chủ đề -> Dự kiến phương pháp -> Phân loại YCCĐ."
-   ],
+      "Liệt kê, phân loại YCCĐ → Dự kiến phương pháp, công cụ → Bố trí thời điểm, hình thức, chủ thể → Tổng hợp và rà soát",
+      "Dự kiến phương pháp, công cụ → Liệt kê, phân loại YCCĐ → Tổng hợp bảng kế hoạch → Bố trí thời điểm và chủ thể đánh giá",
+      "Bố trí thời điểm kiểm tra định kì → Chọn công cụ đánh giá → Liệt kê các YCCĐ còn thiếu → Rà soát tính khả thi kế hoạch",
+      "Tổng hợp bảng kế hoạch năm cột → Biên soạn đề kiểm tra cuối chủ đề → Dự kiến phương pháp → Phân loại các YCCĐ trọng tâm"
+    ],
     "answer": 0,
-    "explanation": "Lập kế hoạch đánh giá chủ đề đi theo logic thiết kế ngược từ mục tiêu: Bước 1 liệt kê và phân loại yêu cầu cần đạt; Bước 2 dự kiến phương pháp và công cụ tương ứng; Bước 3 bố trí thời điểm (đầu–trong–cuối), hình thức (thường xuyên/định kì) và chủ thể; Bước 4 tổng hợp bảng kế hoạch và rà soát theo 5 tiêu chí.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
-    "cognitiveLevel": "nhan-biet",
+    "explanation": "Lập kế hoạch đánh giá chủ đề tuân theo nguyên tắc thiết kế xuất phát từ mục tiêu: Bước 1 liệt kê và phân loại yêu cầu cần đạt (YCCĐ); Bước 2 dự kiến phương pháp và công cụ đánh giá tương ứng; Bước 3 bố trí thời điểm (đầu–trong–cuối), hình thức (thường xuyên/định kì) và chủ thể tham gia; Bước 4 tổng hợp thành bảng kế hoạch và rà soát theo năm tiêu chí chất lượng (đáp án A).",
     "optionRationales": [
-      "Đúng: phản ánh đầy đủ và đúng thứ tự bốn bước lập kế hoạch đánh giá chủ đề.",
-      "Sai: chọn phương pháp và công cụ trước khi xác định YCCĐ vi phạm nguyên tắc đánh giá xuất phát từ mục tiêu.",
-      "Sai: bắt đầu từ lịch kiểm tra định kì rồi mới tìm YCCĐ là quy trình đảo ngược và phiến diện.",
-      "Sai: bảng kế hoạch năm cột là sản phẩm tổng hợp ở Bước 4, không phải bước khởi đầu."
-   ],
+      "Đúng: thể hiện đầy đủ và đúng logic thiết kế ngược từ YCCĐ của bốn bước lập kế hoạch đánh giá chủ đề.",
+      "Sai: chọn phương pháp và công cụ trước khi phân loại YCCĐ vi phạm nguyên tắc công cụ phải phục vụ mục tiêu.",
+      "Sai: bắt đầu từ lịch kiểm tra định kì rồi mới đối chiếu YCCĐ là quy trình ngược và bỏ sót đánh giá thường xuyên.",
+      "Sai: tổng hợp bảng kế hoạch là bước hoàn thiện ở Bước 4, không thể thực hiện trước khi phân loại YCCĐ và chọn phương pháp."
+    ],
     "misconceptionTags": [
       null,
       "sequence-error",
       "sequence-error",
       "reversal"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-093",
     "type": "mcq",
     "topic": "chuong3",
     "sub": "lap-ke-hoach",
-    "difficulty": 1,
-    "tag": "ly-thuyet",
-    "question": "Trong năm tiêu chí rà soát bảng kế hoạch đánh giá chủ đề ở Bước 4 (tính bao phủ, tính giá trị, tính đa dạng, tính khả thi, sự gắn kết với tiến trình dạy học), tiêu chí \"tính bao phủ\" nhằm kiểm tra yêu cầu cốt lõi nào?",
-    "options": [
-      "Mỗi tiết học đều phải có tối thiểu một bài kiểm tra viết lấy điểm hệ số để lưu vào sổ điểm điện tử.",
-      "Tất cả các yêu cầu cần đạt trọng tâm về năng lực và phẩm chất của chủ đề đều được gắn phương pháp, công cụ đánh giá phù hợp, không bỏ sót.",
-      "Toàn bộ câu hỏi trong kế hoạch đều phải sử dụng một định dạng trắc nghiệm duy nhất để dễ so sánh kết quả giữa các lớp.",
-      "Thời lượng dành cho hoạt động kiểm tra đánh giá phải chiếm hơn một nửa tổng số tiết của toàn chủ đề."
-   ],
-    "answer": 1,
-    "explanation": "Tiêu chí \"tính bao phủ\" bảo đảm mọi yêu cầu cần đạt trọng tâm của chủ đề (cả kiến thức, kĩ năng, năng lực đặc thù và phẩm chất liên quan) đều có phương án thu thập minh chứng tương ứng trong kế hoạch, tránh tình trạng dạy một đằng nhưng chỉ đánh giá một phần hẹp.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3",
+    "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
+    "tag": "ly-thuyet",
+    "question": "Trong năm tiêu chí rà soát bảng kế hoạch đánh giá chủ đề ở Bước 4 (tính bao phủ, tính giá trị, tính đa dạng, tính khả thi, sự gắn kết với tiến trình dạy học), tiêu chí \"tính bao phủ\" kiểm tra yêu cầu cốt lõi nào?",
+    "options": [
+      "Mỗi tiết học trong chủ đề đều bố trí ít nhất một bài kiểm tra viết lấy điểm để ghi nhận đầy đủ vào sổ điểm điện tử",
+      "Mọi phương pháp và công cụ trong kế hoạch đều ưu tiên một dạng trắc nghiệm thống nhất để so sánh điểm giữa các lớp",
+      "Mọi yêu cầu cần đạt trọng tâm về năng lực và phẩm chất của chủ đề đều có phương pháp, công cụ đánh giá tương ứng",
+      "Tổng thời lượng dành cho hoạt động kiểm tra đánh giá chiếm quá nửa số tiết của chủ đề để tăng cường độ tin cậy"
+    ],
+    "answer": 2,
+    "explanation": "Tiêu chí \"tính bao phủ\" nhằm kiểm tra xem bảng kế hoạch đã gắn phương pháp và công cụ thu thập minh chứng cho đầy đủ các yêu cầu cần đạt trọng tâm về năng lực và phẩm chất của chủ đề hay chưa, tránh bỏ sót mục tiêu quan trọng (đáp án C). Phương án A và D gây quá tải, vi phạm tính khả thi; phương án B vi phạm tiêu chí tính đa dạng.",
     "optionRationales": [
-      "Sai: kiểm tra lấy điểm ở mọi tiết học gây quá tải, vi phạm tiêu chí tính khả thi.",
-      "Đúng: diễn đạt chính xác nội hàm của tiêu chí tính bao phủ trong rà soát kế hoạch đánh giá chủ đề.",
-      "Sai: dùng duy nhất một định dạng trắc nghiệm lại vi phạm tiêu chí tính đa dạng.",
-      "Sai: dành quá nửa thời lượng chỉ để kiểm tra làm mất cân đối tiến trình dạy học và vi phạm tính khả thi."
-   ],
+      "Sai: kiểm tra viết lấy điểm ở mọi tiết học gây áp lực và quá tải, đi ngược lại tiêu chí tính khả thi.",
+      "Sai: chỉ dùng một dạng trắc nghiệm thống nhất làm nghèo nàn minh chứng, vi phạm tiêu chí tính đa dạng.",
+      "Đúng: diễn đạt chuẩn xác nội hàm tiêu chí tính bao phủ là không bỏ sót các yêu cầu cần đạt trọng tâm của chủ đề.",
+      "Sai: dành quá nửa thời lượng chỉ để kiểm tra làm phá vỡ tiến trình dạy học và vi phạm tính khả thi."
+    ],
     "misconceptionTags": [
       "contextual-misapplication",
-      null,
       "reversal",
+      null,
       "threshold-error"
-   ]
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-094",
     "type": "mcq",
     "topic": "chuong3",
     "sub": "lap-ke-hoach",
-    "difficulty": 2,
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung-cao",
     "tag": "ly-thuyet",
-    "context": "Trong kế hoạch đánh giá chủ đề kéo dài 6 tiết, giáo viên bố trí: (1) đầu chủ đề dùng phiếu KWLH để nắm kiến thức nền; (2) trong quá trình học dùng bảng kiểm để học sinh tự rà soát và đánh giá đồng đẳng sản phẩm nháp kèm phản hồi điều chỉnh; (3) cuối chủ đề dùng bài kiểm tra kết hợp tự luận và trắc nghiệm để xác nhận mức độ đạt yêu cầu cần đạt.",
-    "question": "Bản kế hoạch đánh giá trên thể hiện sự kết nối chặt chẽ giữa lập kế hoạch chủ đề (Chương III) với nội dung nào của Chương I và Chương II?",
+    "context": "Trong kế hoạch đánh giá chủ đề kéo dài 6 tiết, giáo viên thiết kế chuỗi hoạt động: (1) Đầu chủ đề dùng phiếu KWLH để khảo sát kiến thức nền và điều chỉnh tiến độ dạy; (2) Trong quá trình học dùng bảng kiểm và Rubric rút gọn để học sinh tự rà soát, đánh giá đồng đẳng bản nháp rồi chỉnh sửa theo phản hồi; (3) Cuối chủ đề tổ chức bài kiểm tra viết kết hợp tự luận và trắc nghiệm nhằm xác nhận mức đạt yêu cầu cần đạt.",
+    "question": "Nếu tổ chuyên môn đề nghị cắt bỏ hoạt động (2) để tăng thời lượng luyện đề cho hoạt động (3), hệ quả sư phạm sâu sắc nhất xét theo sự kết nối liên chương (Chương I, II và III) là gì?",
     "options": [
-      "Thay thế Đánh giá thường xuyên bằng Đánh giá định kì để tăng tính chính xác của điểm số tổng kết.",
-      "Chỉ tập trung vào triết lí Đánh giá kết quả học tập ở cả ba giai đoạn đầu, trong và cuối chủ đề.",
-      "Kết hợp hài hòa đánh giá thường xuyên với định kì, đồng thời hiện thực hóa đủ ba triết lí đánh giá trong học tập.",
-      "Loại bỏ vai trò phản hồi của giáo viên trong quá trình học để chuyển toàn bộ trách nhiệm chấm điểm sang học sinh."
-   ],
-    "answer": 2,
-    "explanation": "Kế hoạch trên tích hợp mạch lạc cả ba chương: phiếu KWLH và phản hồi điều chỉnh trong quá trình học thực hiện Đánh giá thường xuyên theo triết lí Đánh giá vì học tập; tự rà soát và đánh giá đồng đẳng bằng bảng kiểm hiện thực hóa Đánh giá là học tập; bài kiểm tra cuối chủ đề thực hiện Đánh giá định kì theo triết lí Đánh giá kết quả học tập.",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1, 2 & 3",
-    "cognitiveLevel": "van-dung",
+      "Kế hoạch sẽ mất tính bao phủ ở khâu kiểm tra định kì cuối chủ đề và không còn đủ điểm số để tổng kết theo quy định",
+      "Kế hoạch sẽ vi phạm nguyên tắc tính khách quan của bài kiểm tra cuối chủ đề do học sinh không được làm quen dạng đề",
+      "Kế hoạch sẽ xóa bỏ vai trò kiểm soát chất lượng của giáo viên ở giai đoạn đầu chủ đề và làm tăng gánh nặng chấm bài",
+      "Kế hoạch bị đứt gãy mạch Đánh giá là học tập và suy yếu Đánh giá vì học tập, đẩy đánh giá lệch về xác nhận kết quả cuối"
+    ],
+    "answer": 3,
+    "explanation": "Bản kế hoạch ban đầu kết nối chặt chẽ ba chương: bố trí thời điểm–công cụ theo tiến trình (Chương III), phối hợp Đánh giá thường xuyên với Đánh giá định kì (Chương II) và hiện thực hóa đủ ba triết lí đánh giá (Chương I). Trong đó hoạt động (2) — học sinh tự rà soát, đánh giá đồng đẳng bằng bảng kiểm/Rubric và điều chỉnh sản phẩm nháp — là trục cốt lõi của Đánh giá là học tập và củng cố phản hồi Đánh giá vì học tập. Cắt bỏ (2) để dồn sang luyện đề cho (3) sẽ làm đứt gãy năng lực tự điều chỉnh của người học và đẩy cả chủ đề lệch về Đánh giá kết quả học tập (đáp án D).",
     "optionRationales": [
-      "Sai: kế hoạch không thay thế Đánh giá thường xuyên mà bố trí xuyên suốt đầu và trong quá trình học.",
-      "Sai: các hoạt động đầu và trong chủ đề phục vụ phản hồi, tự điều chỉnh (vì học tập và là học tập), không chỉ xác nhận kết quả cuối.",
-      "Đúng: kết nối chuẩn xác giữa bố trí thời điểm–công cụ (Chương III), hình thức ĐGTX–ĐGĐK (Chương II) và ba triết lí đánh giá (Chương I).",
-      "Sai: giáo viên vẫn tham gia phản hồi điều chỉnh và thiết kế công cụ, không loại bỏ vai trò chuyên môn."
-   ],
+      "Sai: hoạt động (3) vẫn được giữ nguyên nên không làm thiếu điểm số định kì hay mất khâu xác nhận cuối chủ đề.",
+      "Sai: tính khách quan của bài kiểm tra cuối chủ đề phụ thuộc vào ma trận, đặc tả và hướng dẫn chấm chứ không phụ thuộc vào việc luyện đề.",
+      "Sai: hoạt động (1) đầu chủ đề vẫn giữ nguyên, còn việc cắt bỏ tự đánh giá và đánh giá đồng đẳng không trực tiếp làm tăng gánh nặng chấm ở đầu chủ đề.",
+      "Đúng: chỉ rõ sự đứt gãy kết nối liên chương khi loại bỏ mắt xích Đánh giá là học tập và làm suy yếu Đánh giá vì học tập trong tiến trình chủ đề."
+    ],
     "misconceptionTags": [
+      "scope-confusion",
+      "concept-confusion",
       "reversal",
-      "partial-truth",
-      null,
-      "subject-confusion"
-   ]
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1, 2 & 3"
   },
   {
     "id": "COMM005-C3-MCQ-095",
@@ -2969,62 +2977,62 @@ window.QUIZ_DATA.dggd.push(
     "topic": "chuong3",
     "sub": "lap-ke-hoach",
     "difficulty": 2,
+    "cognitiveLevel": "van-dung",
     "tag": "ly-thuyet",
-    "question": "Việc xây dựng đầy đủ ma trận, bản đặc tả và hướng dẫn chấm chi tiết trước khi tổ chức kiểm tra định kì (Chương III) đóng góp trực tiếp nhất vào việc bảo đảm cặp yêu cầu chất lượng nào của đánh giá trong giáo dục (Chương I)?",
+    "question": "Việc biên soạn đồng bộ Ma trận đề kiểm tra, Bản đặc tả và Hướng dẫn chấm chi tiết trước khi tổ chức kiểm tra định kì (Chương III) bảo đảm trực tiếp nhất cặp yêu cầu chất lượng nào của đánh giá (Chương I)?",
     "options": [
-      "Tính bảo mật nghiêm ngặt của đề thi và tốc độ nhập điểm lên hệ thống quản lí.",
-      "Tính cảm tính linh hoạt của người chấm và tính tự phát của hoạt động dạy học.",
-      "Tính đại trà đồng loạt về độ khó và việc loại bỏ các câu hỏi tự luận truyền thống.",
-      "Tính giá trị (đo đúng mục tiêu, yêu cầu cần đạt) cùng tính khách quan và độ tin cậy khi chấm."
-   ],
-    "answer": 3,
-    "explanation": "Ma trận và bản đặc tả bảo đảm đề kiểm tra bám sát yêu cầu cần đạt và tỉ lệ mức độ nhận thức (nâng cao tính giá trị); còn đáp án và hướng dẫn chấm chi tiết giúp chuẩn hóa cách cho điểm giữa các giáo viên và qua các lần chấm (nâng cao tính khách quan và độ tin cậy).",
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1 & 3",
-    "cognitiveLevel": "thong-hieu",
+      "Tính bảo mật nghiêm ngặt của quy trình in sao đề thi và tính đồng đều về tốc độ chấm bài giữa các giáo viên",
+      "Tính giá trị nhờ bám sát yêu cầu cần đạt cùng tính khách quan và độ tin cậy nhờ chuẩn hóa tiêu chí cho điểm",
+      "Tính linh hoạt cảm tính của người chấm bài và tính mở rộng tự do của cấu trúc đề theo từng lớp học cụ thể",
+      "Tính phân loại xếp hạng đồng loạt giữa các lớp và khả năng tự động hóa toàn bộ khâu chấm bài kiểm tra viết"
+    ],
+    "answer": 1,
+    "explanation": "Ma trận và Bản đặc tả đề kiểm tra giúp bảo đảm đề đo đúng mục tiêu, yêu cầu cần đạt và tỉ lệ mức độ tư duy theo chương trình (nâng cao tính giá trị); còn đáp án và hướng dẫn chấm chi tiết giúp chuẩn hóa cách phân bổ điểm giữa nhiều người chấm và qua các thời điểm chấm (nâng cao tính khách quan và độ tin cậy) (đáp án B). Các phương án A, C, D nhầm sang quy trình tổ chức thi, đảo ngược yêu cầu khách quan hoặc hiểu sai bản chất chuẩn hóa.",
     "optionRationales": [
-      "Sai: tốc độ nhập điểm là yếu tố hành chính, không phải cặp nguyên tắc chất lượng đo lường cốt lõi.",
-      "Sai: hướng dẫn chấm chi tiết nhằm hạn chế cảm tính và sự tùy tiện, không khuyến khích tính cảm tính.",
-      "Sai: ma trận và đặc tả không nhằm loại bỏ câu hỏi tự luận mà phối hợp hài hòa các dạng thức.",
-      "Đúng: liên kết chính xác vai trò của ma trận/đặc tả với tính giá trị và vai trò của hướng dẫn chấm với tính khách quan, độ tin cậy."
-   ],
+      "Sai: bảo mật in sao và tốc độ nhập điểm là yêu cầu kĩ thuật hành chính, không phải cặp yêu cầu chất lượng đo lường cốt lõi.",
+      "Đúng: kết nối chuẩn xác vai trò của Ma trận/Bản đặc tả với tính giá trị và vai trò của Hướng dẫn chấm với tính khách quan, độ tin cậy.",
+      "Sai: hướng dẫn chấm chi tiết nhằm triệt tiêu cảm tính chủ quan chứ không khuyến khích chấm cảm tính.",
+      "Sai: đề kiểm tra định kì theo GDPT 2018 đánh giá theo tiêu chí (YCCĐ) và vẫn kết hợp tự luận nên không nhằm tự động hóa mọi khâu chấm."
+    ],
     "misconceptionTags": [
       "scope-confusion",
+      null,
       "reversal",
-      "concept-confusion",
-      null
-   ]
+      "concept-confusion"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1 & 3"
   },
   {
     "id": "COMM005-C3-MCQ-096",
     "type": "mcq",
     "topic": "chuong3",
     "sub": "lap-ke-hoach",
-    "difficulty": 2,
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung-cao",
     "tag": "tt-27-22",
-    "context": "Trong kế hoạch đánh giá học kì I môn Lịch sử và Địa lí lớp 8, giáo viên sử dụng phiếu đánh giá theo tiêu chí (Rubric) chấm bài thực hành vẽ lược đồ và thuyết trình nhóm để ghi nhận kết quả Đánh giá thường xuyên, đồng thời thiết kế bài kiểm tra giữa kì và cuối kì theo khung ma trận của Công văn 7991/BGDĐT-GDTrH.",
-    "question": "Cách phối hợp hình thức và công cụ trong kế hoạch trên phản ánh đúng tinh thần nào của Thông tư 22/2021/TT-BGDĐT và Chương trình GDPT 2018?",
+    "context": "Khi lập kế hoạch đánh giá học kì I môn Lịch sử và Địa lí lớp 8 (môn đánh giá bằng nhận xét kết hợp đánh giá bằng điểm số theo Thông tư 22/2021/TT-BGDĐT), một nhóm giáo viên tranh luận giữa hai phương án: Phương án 1 chỉ dùng các bài kiểm tra viết 15 phút cho Đánh giá thường xuyên để dễ lấy điểm; Phương án 2 dùng Phiếu đánh giá theo tiêu chí (Rubric) chấm bài thực hành vẽ lược đồ và thuyết trình nhóm cho Đánh giá thường xuyên, đồng thời thiết kế bài kiểm tra giữa kì và cuối kì theo khung ma trận của Công văn 7991/BGDĐT-GDTrH.",
+    "question": "Căn cứ Thông tư 22/2021/TT-BGDĐT, Công văn 7991/BGDĐT-GDTrH và tiêu chí rà soát kế hoạch đánh giá chủ đề, lập luận nào lí giải thuyết phục nhất vì sao Phương án 2 ưu việt hơn?",
     "options": [
-      "Chỉ dùng điểm số định lượng từ bài kiểm tra viết để xếp loại học sinh, bỏ qua nhận xét quá trình thực hành.",
-      "Kết hợp nhận xét với điểm số, đa dạng hóa phương pháp và công cụ phù hợp cho đánh giá thường xuyên và định kì.",
-      "Bắt buộc sử dụng cùng một phiếu đánh giá theo tiêu chí (Rubric) chấm thuyết trình để thay thế bài kiểm tra định kì cuối học kì.",
-      "Tách rời kết quả đánh giá thường xuyên khỏi việc theo dõi sự tiến bộ và điều chỉnh hoạt động dạy học."
-   ],
-    "answer": 1,
-    "explanation": "Thông tư 22/2021/TT-BGDĐT quy định đối với các môn đánh giá bằng nhận xét kết hợp đánh giá bằng điểm số, giáo viên cần linh hoạt vận dụng đa dạng hình thức (hỏi–đáp, viết, thuyết trình, thực hành, sản phẩm học tập) cho Đánh giá thường xuyên và thực hiện Đánh giá định kì qua bài kiểm tra viết/thực hành/dự án chuẩn hóa theo hướng dẫn chuyên môn (như Công văn 7991/BGDĐT-GDTrH).",
-    "source": "Thông tư 22/2021/TT-BGDĐT, Công văn 7991/BGDĐT-GDTrH & Giáo trình Đánh giá trong giáo dục (COMM005) — Chương 2 & 3",
-    "cognitiveLevel": "van-dung",
+      "Phương án 2 vừa kết hợp nhận xét với điểm số, đa dạng hóa phương pháp–công cụ đo đúng năng lực thực hành ở ĐGTX, vừa chuẩn hóa tính giá trị và khách quan ở ĐGĐK",
+      "Phương án 2 giúp giảm toàn bộ khối lượng chấm bài viết của giáo viên trong học kì và thay thế bài kiểm tra định kì bằng điểm thực hành nhóm theo Rubric",
+      "Phương án 2 đáp ứng quy định bắt buộc mọi điểm ĐGTX ở môn Lịch sử và Địa lí phải lấy từ sản phẩm thuyết trình nhóm thay vì bài kiểm tra viết ngắn trên lớp",
+      "Phương án 2 bảo đảm tính công bằng bằng cách áp dụng cùng một Rubric chấm thuyết trình cho cả ĐGTX lẫn hai bài kiểm tra định kì giữa kì và cuối học kì"
+    ],
+    "answer": 0,
+    "explanation": "Thông tư 22/2021/TT-BGDĐT quy định đối với môn đánh giá bằng nhận xét kết hợp điểm số, Đánh giá thường xuyên cần linh hoạt sử dụng đa dạng hình thức (hỏi–đáp, viết, thuyết trình, thực hành, thí nghiệm, sản phẩm học tập) gắn với phản hồi nhận xét quá trình; còn Đánh giá định kì được chuẩn hóa theo ma trận, bản đặc tả (như Công văn 7991/BGDĐT-GDTrH). Phương án 2 thỏa mãn đồng thời tính đa dạng, tính giá trị (đo được năng lực thực hành lược đồ, thuyết trình mà bài viết 15 phút bỏ sót) và tính khách quan (đáp án A). Các phương án B, C, D đều diễn giải sai quy định pháp lí của Thông tư 22.",
     "optionRationales": [
-      "Sai: bỏ qua nhận xét quá trình thực hành đi ngược lại nguyên tắc kết hợp nhận xét và điểm số của Thông tư 22/2021/TT-BGDĐT.",
-      "Đúng: nêu chính xác nguyên tắc kết hợp nhận xét–điểm số và đa dạng hóa công cụ tương thích giữa ĐGTX và ĐGĐK.",
-      "Sai: Thông tư 22 không bắt buộc thay thế bài kiểm tra định kì bằng một phiếu đánh giá theo tiêu chí (Rubric) thuyết trình.",
-      "Sai: Đánh giá thường xuyên có mục đích cốt lõi là theo dõi tiến bộ và điều chỉnh kịp thời hoạt động dạy và học."
-   ],
+      "Đúng: tích hợp chính xác tinh thần kết hợp nhận xét–điểm số của Thông tư 22, chuẩn hóa đề định kì theo Công văn 7991 và tiêu chí tính đa dạng–tính giá trị.",
+      "Sai: Phương án 2 không thay thế bài kiểm tra định kì bằng điểm thực hành nhóm mà vẫn tổ chức kiểm tra giữa kì và cuối kì theo khung ma trận.",
+      "Sai: Thông tư 22 khuyến khích đa dạng hóa hình thức ĐGTX chứ không bắt buộc mọi đầu điểm ĐGTX đều phải lấy từ thuyết trình nhóm.",
+      "Sai: Phương án 2 tách bạch công cụ phù hợp cho từng hình thức (Rubric cho thực hành ĐGTX và bài kiểm tra theo ma trận 7991 cho ĐGĐK)."
+    ],
     "misconceptionTags": [
-      "reversal",
       null,
       "contextual-misapplication",
+      "scope-confusion",
       "concept-confusion"
-   ]
+    ],
+    "source": "Thông tư 22/2021/TT-BGDĐT, Công văn 7991/BGDĐT-GDTrH & Giáo trình Đánh giá trong giáo dục (COMM005) — Chương 2 & 3"
   },
   {
     "id": "COMM005-C3-MCQ-097",
@@ -3032,101 +3040,101 @@ window.QUIZ_DATA.dggd.push(
     "topic": "chuong3",
     "sub": "bai-tap-de-kt",
     "difficulty": 2,
+    "cognitiveLevel": "van-dung",
     "tag": "tt-27-22",
     "questionSetId": "COMM005-C3-SET-01",
     "questionSetTitle": "Chùm câu hỏi: Phân tích ma trận đề kiểm tra định kì theo Công văn 7991/BGDĐT-GDTrH",
     "context": "Tình huống chùm câu hỏi (Công văn 7991/BGDĐT-GDTrH ngày 17/12/2024): Một tổ chuyên môn THCS xây dựng ma trận đề kiểm tra cuối học kì I môn Khoa học tự nhiên (thời gian 90 phút, thang 10 điểm) với 4 phần thi theo bảng phân bố điểm dự thảo sau:\n- Phần I — Trắc nghiệm nhiều lựa chọn (12 câu × 0,25đ = 3,0đ): Nhận biết 2,0đ; Thông hiểu 1,0đ; Vận dụng 0,0đ.\n- Phần II — Trắc nghiệm Đúng/Sai (2 câu × 1,0đ = 2,0đ): Nhận biết 1,0đ; Thông hiểu 0,5đ; Vận dụng 0,5đ.\n- Phần III — Trắc nghiệm trả lời ngắn (4 câu × 0,5đ = 2,0đ): Nhận biết 1,5đ; Thông hiểu 0,5đ; Vận dụng 0,0đ.\n- Phần IV — Tự luận (3 câu = 3,0đ): Nhận biết 0,5đ; Thông hiểu 1,0đ; Vận dụng 1,5đ.\nQuy định khung tham chiếu của Công văn 7991/BGDĐT-GDTrH: tỉ trọng điểm theo dạng thức gồm Nhiều lựa chọn 30%, Đúng/Sai 20%, Trả lời ngắn 20%, Tự luận 30%; tỉ lệ mức độ tư duy chung là Nhận biết 40%, Thông hiểu 30%, Vận dụng 30%.",
-    "question": "Dựa vào bảng phân bố điểm dự thảo trong tình huống trên, tỉ lệ phần trăm điểm thực tế của ba mức độ tư duy Nhận biết – Thông hiểu – Vận dụng trong bản ma trận dự thảo lần lượt là bao nhiêu?",
+    "question": "Dựa vào bảng phân bố điểm dự thảo trong tình huống trên, tỉ lệ phần trăm điểm thực tế của ba mức độ tư duy Nhận biết – Thông hiểu – Vận dụng lần lượt là bao nhiêu?",
     "options": [
-      "50% Nhận biết – 30% Thông hiểu – 20% Vận dụng.",
-      "40% Nhận biết – 30% Thông hiểu – 30% Vận dụng.",
-      "45% Nhận biết – 35% Thông hiểu – 20% Vận dụng.",
-      "50% Nhận biết – 25% Thông hiểu – 25% Vận dụng."
-   ],
-    "answer": 0,
-    "explanation": "Cộng điểm theo từng mức độ tư duy ở cả 4 phần thi: Nhận biết = 2,0 + 1,0 + 1,5 + 0,5 = 5,0 điểm (50%); Thông hiểu = 1,0 + 0,5 + 0,5 + 1,0 = 3,0 điểm (30%); Vận dụng = 0,0 + 0,5 + 0,0 + 1,5 = 2,0 điểm (20%). Tổng = 10,0 điểm.",
-    "source": "Công văn 7991/BGDĐT-GDTrH (17/12/2024) & Giáo trình Đánh giá trong giáo dục (COMM005) — Chương 3",
-    "cognitiveLevel": "van-dung",
+      "40% Nhận biết – 30% Thông hiểu – 30% Vận dụng",
+      "45% Nhận biết – 35% Thông hiểu – 20% Vận dụng",
+      "50% Nhận biết – 25% Thông hiểu – 25% Vận dụng",
+      "50% Nhận biết – 30% Thông hiểu – 20% Vận dụng"
+    ],
+    "answer": 3,
+    "explanation": "Cộng tổng điểm theo từng mức độ tư duy qua cả bốn phần thi: Nhận biết = 2,0 + 1,0 + 1,5 + 0,5 = 5,0 điểm (50%); Thông hiểu = 1,0 + 0,5 + 0,5 + 1,0 = 3,0 điểm (30%); Vận dụng = 0,0 + 0,5 + 0,0 + 1,5 = 2,0 điểm (20%). Tổng toàn đề bằng 10,0 điểm (đáp án D). Phương án A nhầm sang tỉ lệ khung chuẩn mục tiêu; phương án B và C cộng sai điểm thành phần.",
     "optionRationales": [
-      "Đúng: tính chính xác tổng điểm từng cột là 5,0đ (50%) – 3,0đ (30%) – 2,0đ (20%).",
-      "Sai: 40% – 30% – 30% là tỉ lệ chuẩn mục tiêu của Công văn 7991, không phải tỉ lệ thực tế đang có trong bảng dự thảo.",
-      "Sai: cộng sai điểm ở mức Nhận biết và Thông hiểu.",
-      "Sai: cộng sai điểm ở mức Thông hiểu (thực tế là 3,0đ = 30%) và Vận dụng (thực tế là 2,0đ = 20%)."
-   ],
+      "Sai: 40% – 30% – 30% là tỉ lệ chuẩn mục tiêu của Công văn 7991/BGDĐT-GDTrH, không phải tỉ lệ thực tế đang có trong bảng dự thảo.",
+      "Sai: cộng sai tổng điểm ở mức Nhận biết (thực tế là 5,0đ = 50%) và Thông hiểu (thực tế là 3,0đ = 30%).",
+      "Sai: cộng nhầm 0,5 điểm từ mức Thông hiểu sang mức Vận dụng so với số liệu phân bố ở bốn phần thi.",
+      "Đúng: tính chính xác tổng điểm từng mức độ là 5,0đ (50%) – 3,0đ (30%) – 2,0đ (20%)."
+    ],
     "misconceptionTags": [
-      null,
       "concept-confusion",
       "threshold-error",
-      "threshold-error"
-   ]
+      "threshold-error",
+      null
+    ],
+    "source": "Công văn 7991/BGDĐT-GDTrH (17/12/2024) & Giáo trình Đánh giá trong giáo dục (COMM005) — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-098",
     "type": "mcq",
     "topic": "chuong3",
     "sub": "bai-tap-de-kt",
-    "difficulty": 2,
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung",
     "tag": "tt-27-22",
     "questionSetId": "COMM005-C3-SET-01",
     "questionSetTitle": "Chùm câu hỏi: Phân tích ma trận đề kiểm tra định kì theo Công văn 7991/BGDĐT-GDTrH",
     "context": "Tình huống chùm câu hỏi (Công văn 7991/BGDĐT-GDTrH ngày 17/12/2024): Một tổ chuyên môn THCS xây dựng ma trận đề kiểm tra cuối học kì I môn Khoa học tự nhiên (thời gian 90 phút, thang 10 điểm) với 4 phần thi theo bảng phân bố điểm dự thảo sau:\n- Phần I — Trắc nghiệm nhiều lựa chọn (12 câu × 0,25đ = 3,0đ): Nhận biết 2,0đ; Thông hiểu 1,0đ; Vận dụng 0,0đ.\n- Phần II — Trắc nghiệm Đúng/Sai (2 câu × 1,0đ = 2,0đ): Nhận biết 1,0đ; Thông hiểu 0,5đ; Vận dụng 0,5đ.\n- Phần III — Trắc nghiệm trả lời ngắn (4 câu × 0,5đ = 2,0đ): Nhận biết 1,5đ; Thông hiểu 0,5đ; Vận dụng 0,0đ.\n- Phần IV — Tự luận (3 câu = 3,0đ): Nhận biết 0,5đ; Thông hiểu 1,0đ; Vận dụng 1,5đ.\nQuy định khung tham chiếu của Công văn 7991/BGDĐT-GDTrH: tỉ trọng điểm theo dạng thức gồm Nhiều lựa chọn 30%, Đúng/Sai 20%, Trả lời ngắn 20%, Tự luận 30%; tỉ lệ mức độ tư duy chung là Nhận biết 40%, Thông hiểu 30%, Vận dụng 30%.",
-    "question": "Đối chiếu bản ma trận dự thảo với khung tham chiếu của Công văn 7991/BGDĐT-GDTrH, tổ chuyên môn cần phát hiện lỗi lệch chuẩn nào và thực hiện phương án điều chỉnh điểm nào cho phù hợp nhất?",
+    "question": "Đối chiếu bảng ma trận dự thảo với khung tham chiếu Công văn 7991/BGDĐT-GDTrH, tổ chuyên môn cần xác định độ lệch chuẩn nào và điều chỉnh ra sao để bảo toàn tỉ trọng bốn dạng thức?",
     "options": [
-      "Tỉ trọng bốn dạng câu hỏi bị sai lệch nghiêm trọng; cần bỏ toàn bộ phần Trả lời ngắn để dồn điểm sang phần Tự luận.",
-      "Tỉ trọng bốn dạng câu hỏi đã đạt chuẩn, nhưng Nhận biết dư 1,0 điểm và Vận dụng thiếu 1,0 điểm; cần chuyển 1,0 điểm sang Vận dụng.",
-      "Mức Thông hiểu bị vượt quá khung chuẩn 1,0 điểm; cần giảm 1,0 điểm ở mức Thông hiểu để bổ sung sang mức Nhận biết.",
-      "Tổng điểm toàn đề vượt quá 10 điểm; cần giảm bớt 4 câu ở Phần I xuống còn 8 câu trắc nghiệm nhiều lựa chọn."
-   ],
+      "Tỉ trọng bốn dạng câu hỏi bị lệch khung chuẩn; cần giảm 1,0 điểm phần Trả lời ngắn để chuyển sang tăng điểm phần Tự luận",
+      "Tỉ trọng bốn dạng thức đã đạt chuẩn, nhưng Nhận biết dư 1,0 điểm và Vận dụng thiếu 1,0 điểm; cần chuyển 1,0 điểm sang Vận dụng",
+      "Mức Thông hiểu vượt chuẩn 1,0 điểm còn Vận dụng thiếu 1,0 điểm; cần chuyển 1,0 điểm từ Thông hiểu sang mức Vận dụng",
+      "Tổng điểm toàn đề vượt khung thang 10 điểm; cần cắt giảm 4 câu ở Phần I xuống còn 8 câu trắc nghiệm nhiều lựa chọn"
+    ],
     "answer": 1,
-    "explanation": "Bản dự thảo đã đúng tỉ trọng 4 dạng câu hỏi (3,0đ – 2,0đ – 2,0đ – 3,0đ, tức 30%–20%–20%–30%) và tổng 10,0 điểm, nhưng lệch tỉ lệ mức độ tư duy: Nhận biết 50% (dư 1,0đ so với chuẩn 40%), Thông hiểu 30% (đạt chuẩn), Vận dụng 20% (thiếu 1,0đ so với chuẩn 30%). Vì vậy cần điều chuyển đúng 1,0 điểm từ mức Nhận biết sang mức Vận dụng (ví dụ 1 câu Trả lời ngắn 0,5đ và 0,5đ Tự luận) mà vẫn giữ nguyên tỉ trọng 4 dạng thức.",
-    "source": "Công văn 7991/BGDĐT-GDTrH (17/12/2024) & Giáo trình Đánh giá trong giáo dục (COMM005) — Chương 3",
-    "cognitiveLevel": "van-dung",
+    "explanation": "Bản dự thảo đã đạt chuẩn tỉ trọng bốn dạng thức (3,0đ – 2,0đ – 2,0đ – 3,0đ, tương ứng 30% – 20% – 20% – 30%) và tổng 10,0 điểm, nhưng bị lệch cơ cấu mức độ tư duy: Nhận biết 50% (dư 1,0đ so với chuẩn 40%), Thông hiểu 30% (đạt chuẩn), Vận dụng 20% (thiếu 1,0đ so với chuẩn 30%). Vì vậy tổ cần giữ nguyên tổng điểm từng phần và điều chuyển 1,0 điểm nội bộ từ Nhận biết sang Vận dụng, chẳng hạn 0,5đ ở Phần III và 0,5đ ở Phần IV (đáp án B).",
     "optionRationales": [
-      "Sai: tỉ trọng 4 dạng thức (30%–20%–20%–30%) đã khớp hoàn toàn với khung chuẩn, không cần xóa bỏ phần Trả lời ngắn.",
-      "Đúng: chỉ đúng cả phần đã đạt chuẩn lẫn độ lệch chính xác (+1,0đ Nhận biết, -1,0đ Vận dụng) và đưa ra phương án điều chuyển bảo toàn tỉ trọng dạng thức.",
-      "Sai: mức Thông hiểu đang ở mức 3,0đ (30%), hoàn toàn khớp chuẩn chứ không bị vượt.",
-      "Sai: tổng điểm toàn đề dự thảo đúng bằng 10,0 điểm (3 + 2 + 2 + 3), không bị vượt."
-   ],
+      "Sai: tỉ trọng bốn dạng thức (30% – 20% – 20% – 30%) đã khớp chuẩn; chuyển điểm giữa các phần sẽ làm phá vỡ tỉ trọng dạng thức.",
+      "Đúng: nhận diện chính xác cả phần đã đạt chuẩn lẫn độ lệch (+1,0đ Nhận biết, -1,0đ Vận dụng) và phương án điều chuyển bảo toàn tỉ trọng bốn phần.",
+      "Sai: mức Thông hiểu đang ở đúng 3,0 điểm (30%), không bị vượt chuẩn nên không cắt giảm ở mức này.",
+      "Sai: tổng điểm toàn đề dự thảo bằng 3,0 + 2,0 + 2,0 + 3,0 = 10,0 điểm, không bị vượt khung thang điểm."
+    ],
     "misconceptionTags": [
       "concept-confusion",
       null,
       "threshold-error",
       "threshold-error"
-   ]
+    ],
+    "source": "Công văn 7991/BGDĐT-GDTrH (17/12/2024) & Giáo trình Đánh giá trong giáo dục (COMM005) — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-099",
     "type": "mcq",
     "topic": "chuong3",
     "sub": "bai-tap-de-kt",
-    "difficulty": 2,
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung",
     "tag": "tt-27-22",
     "questionSetId": "COMM005-C3-SET-01",
     "questionSetTitle": "Chùm câu hỏi: Phân tích ma trận đề kiểm tra định kì theo Công văn 7991/BGDĐT-GDTrH",
     "context": "Tình huống chùm câu hỏi (Công văn 7991/BGDĐT-GDTrH ngày 17/12/2024): Một tổ chuyên môn THCS xây dựng ma trận đề kiểm tra cuối học kì I môn Khoa học tự nhiên (thời gian 90 phút, thang 10 điểm) với 4 phần thi theo bảng phân bố điểm dự thảo sau:\n- Phần I — Trắc nghiệm nhiều lựa chọn (12 câu × 0,25đ = 3,0đ): Nhận biết 2,0đ; Thông hiểu 1,0đ; Vận dụng 0,0đ.\n- Phần II — Trắc nghiệm Đúng/Sai (2 câu × 1,0đ = 2,0đ): Nhận biết 1,0đ; Thông hiểu 0,5đ; Vận dụng 0,5đ.\n- Phần III — Trắc nghiệm trả lời ngắn (4 câu × 0,5đ = 2,0đ): Nhận biết 1,5đ; Thông hiểu 0,5đ; Vận dụng 0,0đ.\n- Phần IV — Tự luận (3 câu = 3,0đ): Nhận biết 0,5đ; Thông hiểu 1,0đ; Vận dụng 1,5đ.\nQuy định khung tham chiếu của Công văn 7991/BGDĐT-GDTrH: tỉ trọng điểm theo dạng thức gồm Nhiều lựa chọn 30%, Đúng/Sai 20%, Trả lời ngắn 20%, Tự luận 30%; tỉ lệ mức độ tư duy chung là Nhận biết 40%, Thông hiểu 30%, Vận dụng 30%.",
-    "question": "Sau khi hiệu chỉnh xong bảng ma trận trên, khi lập Bản đặc tả đề kiểm tra định kì kèm theo hướng dẫn Công văn 7991/BGDĐT-GDTrH, tổ chuyên môn bắt buộc phải cụ thể hóa thêm thành phần cốt lõi nào mà bảng ma trận chưa thể hiện hết?",
+    "question": "Sau khi hiệu chỉnh xong ma trận trên để lập Bản đặc tả đề kiểm tra định kì theo Công văn 7991/BGDĐT-GDTrH, tổ chuyên môn bắt buộc phải cụ thể hóa thành phần cốt lõi nào mà bảng ma trận chưa thể hiện hết?",
     "options": [
-      "Danh sách họ tên học sinh dự thi, sơ đồ phòng thi và lịch phân công giám thị coi kiểm tra.",
-      "Chi tiết đáp án đúng của từng câu hỏi và mức điểm trừ cho từng lỗi chính tả của học sinh.",
-      "Mô tả cụ thể yêu cầu cần đạt ứng với từng mức độ tư duy và số lượng câu hỏi theo từng dạng thức ở mỗi đơn vị kiến thức.",
-      "Tỉ lệ phần trăm dự kiến học sinh đạt loại Tốt, Khá, Đạt và Chưa đạt sau khi chấm xong bài kiểm tra."
-   ],
+      "Đáp án chi tiết cho từng câu hỏi và khung trừ điểm đối với các lỗi trình bày, sai đơn vị đo của học sinh",
+      "Phân bổ dự kiến tỉ lệ học sinh đạt mức Tốt, Khá, Đạt, Chưa đạt làm căn cứ đối chiếu sau khi chấm bài",
+      "Mô tả cụ thể yêu cầu cần đạt theo từng mức độ tư duy gắn với số câu và dạng thức ở mỗi đơn vị kiến thức",
+      "Quy ước sắp xếp thứ tự mã đề, phân công giáo viên phản biện và thời lượng làm bài dự kiến cho từng câu"
+    ],
     "answer": 2,
-    "explanation": "Bảng ma trận thể hiện cấu trúc tổng thể về phân bố số câu, dạng thức và tỉ lệ điểm theo chủ đề/mức độ tư duy; còn Bản đặc tả cụ thể hóa chi tiết yêu cầu cần đạt (mô tả học sinh phải làm được gì ở mức Nhận biết, Thông hiểu, Vận dụng) gắn với số câu hỏi theo từng dạng thức cho mỗi đơn vị kiến thức, làm căn cứ trực tiếp để biên soạn câu hỏi.",
-    "source": "Công văn 7991/BGDĐT-GDTrH (17/12/2024) & Giáo trình Đánh giá trong giáo dục (COMM005) — Chương 3",
-    "cognitiveLevel": "thong-hieu",
+    "explanation": "Bảng ma trận mới thể hiện cấu trúc định lượng (số câu, dạng thức, tỉ lệ điểm theo chủ đề và mức độ tư duy), chưa mô tả rõ học sinh phải thực hiện hành vi nhận thức nào. Bản đặc tả theo Công văn 7991/BGDĐT-GDTrH bắt buộc cụ thể hóa yêu cầu cần đạt ứng với từng mức độ Nhận biết – Thông hiểu – Vận dụng gắn với số lượng câu hỏi theo từng dạng thức ở mỗi đơn vị kiến thức, làm căn cứ trực tiếp để biên soạn câu hỏi chuẩn xác (đáp án C).",
     "optionRationales": [
-      "Sai: sơ đồ phòng thi và phân công coi thi là công tác tổ chức thi, không nằm trong Bản đặc tả đề kiểm tra.",
-      "Sai: đáp án chi tiết thuộc Bước 5 (xây dựng đáp án, hướng dẫn chấm), không phải nội dung của Bản đặc tả.",
-      "Đúng: nêu chính xác vai trò đặc thù của Bản đặc tả là cụ thể hóa yêu cầu cần đạt theo từng mức độ tư duy gắn với số câu và dạng thức.",
-      "Sai: dự kiến tỉ lệ xếp loại kết quả không phải thành phần của Bản đặc tả kĩ thuật."
-   ],
+      "Sai: đáp án chi tiết và khung trừ điểm thuộc Bước xây dựng hướng dẫn chấm sau khi đã biên soạn xong câu hỏi, không thuộc Bản đặc tả.",
+      "Sai: dự kiến tỉ lệ xếp loại kết quả là phân tích quản lí, không nằm trong cấu trúc kĩ thuật của Bản đặc tả đề kiểm tra.",
+      "Đúng: nêu chính xác chức năng đặc thù của Bản đặc tả là cụ thể hóa yêu cầu cần đạt theo từng mức độ tư duy gắn với số câu và dạng thức.",
+      "Sai: sắp xếp mã đề và phân công phản biện là quy trình tổ chức biên soạn, không thay thế phần mô tả yêu cầu cần đạt của Bản đặc tả."
+    ],
     "misconceptionTags": [
-      "scope-confusion",
       "sequence-error",
+      "concept-confusion",
       null,
-      "concept-confusion"
-   ]
+      "scope-confusion"
+    ],
+    "source": "Công văn 7991/BGDĐT-GDTrH (17/12/2024) & Giáo trình Đánh giá trong giáo dục (COMM005) — Chương 3"
   },
   {
     "id": "COMM005-C3-MCQ-100",
@@ -3134,32 +3142,32 @@ window.QUIZ_DATA.dggd.push(
     "topic": "chuong3",
     "sub": "bai-tap-de-kt",
     "difficulty": 3,
+    "cognitiveLevel": "van-dung-cao",
     "tag": "tt-27-22",
     "questionSetId": "COMM005-C3-SET-01",
     "questionSetTitle": "Chùm câu hỏi: Phân tích ma trận đề kiểm tra định kì theo Công văn 7991/BGDĐT-GDTrH",
     "context": "Tình huống chùm câu hỏi (Công văn 7991/BGDĐT-GDTrH ngày 17/12/2024): Một tổ chuyên môn THCS xây dựng ma trận đề kiểm tra cuối học kì I môn Khoa học tự nhiên (thời gian 90 phút, thang 10 điểm) với 4 phần thi theo bảng phân bố điểm dự thảo sau:\n- Phần I — Trắc nghiệm nhiều lựa chọn (12 câu × 0,25đ = 3,0đ): Nhận biết 2,0đ; Thông hiểu 1,0đ; Vận dụng 0,0đ.\n- Phần II — Trắc nghiệm Đúng/Sai (2 câu × 1,0đ = 2,0đ): Nhận biết 1,0đ; Thông hiểu 0,5đ; Vận dụng 0,5đ.\n- Phần III — Trắc nghiệm trả lời ngắn (4 câu × 0,5đ = 2,0đ): Nhận biết 1,5đ; Thông hiểu 0,5đ; Vận dụng 0,0đ.\n- Phần IV — Tự luận (3 câu = 3,0đ): Nhận biết 0,5đ; Thông hiểu 1,0đ; Vận dụng 1,5đ.\nQuy định khung tham chiếu của Công văn 7991/BGDĐT-GDTrH: tỉ trọng điểm theo dạng thức gồm Nhiều lựa chọn 30%, Đúng/Sai 20%, Trả lời ngắn 20%, Tự luận 30%; tỉ lệ mức độ tư duy chung là Nhận biết 40%, Thông hiểu 30%, Vận dụng 30%.",
-    "question": "Để bổ sung 0,5 điểm mức Vận dụng cho yêu cầu cần đạt: \"Từ bảng số liệu thực nghiệm về tốc độ hòa tan muối ở các nhiệt độ khác nhau, học sinh phân tích mối liên hệ, thiết kế phương án thí nghiệm kiểm chứng yếu tố diện tích bề mặt và giải thích ứng dụng trong đời sống\", dạng câu hỏi nào trong khung Công văn 7991/BGDĐT-GDTrH là phù hợp nhất và vì sao?",
+    "question": "Khi điều chỉnh ma trận dự thảo để chuyển 0,5 điểm Nhận biết sang Vận dụng nhằm đo yêu cầu cần đạt: \"Từ bảng số liệu tốc độ hòa tan muối ở các nhiệt độ khác nhau, học sinh phân tích quy luật, thiết kế phương án thí nghiệm kiểm chứng yếu tố diện tích bề mặt và giải thích ứng dụng thực tiễn\", phương án bố trí nào tối ưu nhất và vì sao?",
     "options": [
-      "Trắc nghiệm nhiều lựa chọn (Phần I), vì chỉ cần một câu 0,25 điểm đã có thể đo đầy đủ cả ba thao tác phân tích, thiết kế và giải thích ứng dụng.",
-      "Trắc nghiệm trả lời ngắn (Phần III), vì học sinh chỉ cần điền duy nhất một con số kết quả mà không cần trình bày các bước thiết kế thí nghiệm.",
-      "Trắc nghiệm Đúng/Sai (Phần II), vì dạng này chấm điểm đồng đều 0,25 điểm cho mọi ý đúng nên dễ phản ánh lập luận mở của học sinh.",
-      "Câu hỏi Tự luận (Phần IV), vì cho phép học sinh tự lập luận đa bước, trình bày quy trình thiết kế thí nghiệm kiểm chứng và giải thích ứng dụng thực tiễn theo hướng dẫn chấm mở."
-   ],
+      "Chuyển 2 câu Nhận biết ở Phần I (Nhiều lựa chọn) sang Vận dụng, vì dạng này chấm khách quan và đo trọn quy trình tự thiết kế thí nghiệm của học sinh",
+      "Chuyển 1 câu Nhận biết ở Phần III (Trả lời ngắn) sang Vận dụng, vì học sinh chỉ cần điền kết quả số ngắn gọn là đủ chứng minh năng lực thiết kế thí nghiệm",
+      "Chuyển 2 ý Nhận biết ở Phần II (Đúng/Sai) sang Vận dụng, vì mỗi ý đúng được tính đều 0,25 điểm nên phản ánh chính xác mức độ lập luận mở của học sinh",
+      "Chuyển 0,5 điểm Nhận biết ở Phần IV (Tự luận) sang Vận dụng, vì chỉ dạng Tự luận mới cho phép trình bày thiết kế thí nghiệm đa bước và lập luận ứng dụng mở"
+    ],
     "answer": 3,
-    "explanation": "Yêu cầu cần đạt trên đòi hỏi chuỗi thao tác nhận thức bậc cao ở mức Vận dụng: phân tích dữ liệu, tự xây dựng quy trình thí nghiệm kiểm chứng và lập luận giải thích ứng dụng thực tiễn. Chỉ dạng câu hỏi Tự luận (Phần IV) mới cho phép học sinh thể hiện trọn vẹn tư duy lập luận đa bước và giải pháp mở, bảo đảm tính giá trị cao nhất cho yêu cầu cần đạt này.",
-    "source": "Công văn 7991/BGDĐT-GDTrH (17/12/2024) & Giáo trình Đánh giá trong giáo dục (COMM005) — Chương 3",
-    "cognitiveLevel": "van-dung",
+    "explanation": "Yêu cầu cần đạt này đòi hỏi chuỗi thao tác nhận thức bậc cao: phân tích dữ liệu thực nghiệm, tự thiết kế phương án thí nghiệm kiểm chứng biến số và lập luận giải thích ứng dụng thực tiễn. Đồng thời trong bảng dự thảo, Phần IV (Tự luận) đang có sẵn 0,5 điểm ở mức Nhận biết. Chuyển chính 0,5 điểm Nhận biết ở Phần IV sang mức Vận dụng vừa giúp giữ nguyên tỉ trọng 30% Tự luận của khung Công văn 7991, vừa bảo đảm tính giá trị cao nhất vì chỉ Tự luận mới đo trực tiếp được quá trình thiết kế và lập luận đa bước (đáp án D). Phương án A và B dùng dạng đóng/kết quả ngắn không đo được quy trình thiết kế; phương án C vừa sai đặc trưng dạng đóng vừa sai quy tắc chấm điểm lũy tiến (0,1 – 0,25 – 0,5 – 1,0đ) của câu Đúng/Sai theo Công văn 7991.",
     "optionRationales": [
-      "Sai: một câu nhiều lựa chọn 0,25 điểm không thể đo trực tiếp năng lực tự thiết kế quy trình thí nghiệm và lập luận đa bước.",
-      "Sai: câu trả lời ngắn chỉ phù hợp với kết quả ngắn gọn (số, cụm từ, công thức), không đánh giá được quá trình thiết kế và giải thích.",
-      "Sai: câu Đúng/Sai theo Công văn 7991 có thang điểm lũy tiến (0,1 – 0,25 – 0,5 – 1,0đ, không đồng đều 0,25đ/ý) và vẫn là dạng chọn đáp án đóng.",
-      "Đúng: chọn chính xác dạng Tự luận (Phần IV) và giải thích đúng sự tương thích giữa đặc trưng dạng câu hỏi với yêu cầu lập luận, thiết kế ở mức Vận dụng."
-   ],
+      "Sai: câu trắc nghiệm nhiều lựa chọn là dạng chọn đáp án đóng, không thể đo trực tiếp năng lực tự thiết kế quy trình thí nghiệm và giải thích mở của học sinh.",
+      "Sai: câu trả lời ngắn chỉ thu nhận con số, công thức hoặc cụm từ ngắn gọn, không đánh giá được logic thiết kế thí nghiệm kiểm chứng và lập luận ứng dụng.",
+      "Sai: câu Đúng/Sai theo Công văn 7991 áp dụng thang điểm lũy tiến (0,1 – 0,25 – 0,5 – 1,0đ, không chia đều 0,25đ/ý) và vẫn là dạng chọn đóng.",
+      "Đúng: vừa khớp chính xác vị trí 0,5đ Nhận biết sẵn có ở Phần IV để bảo toàn tỉ trọng dạng thức, vừa chọn đúng dạng Tự luận bảo đảm tính giá trị cho yêu cầu thiết kế và lập luận đa bước."
+    ],
     "misconceptionTags": [
       "contextual-misapplication",
       "contextual-misapplication",
       "threshold-error",
       null
-   ]
+    ],
+    "source": "Công văn 7991/BGDĐT-GDTrH (17/12/2024) & Giáo trình Đánh giá trong giáo dục (COMM005) — Chương 3"
   }
 );

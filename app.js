@@ -630,46 +630,617 @@
     return svg;
   }
 
-  /* -------------------- SAFE RICH TEXT & CLAUSE RENDERERS (ZERO innerHTML) -------------------- */
-  const INLINE_TOKEN_REGEX = /(\*\*[^*\n]+\*\*|`[^`\n]+`|\*[^*\n]+\*)/g;
+  /* -------------------- SAFE RICH TEXT, MATH (LaTeX), TABLE & CLAUSE RENDERERS (ZERO innerHTML) -------------------- */
+  function createMathNode(tex, isDisplay, rawFallback) {
+    const node = el(isDisplay ? 'div' : 'span', isDisplay ? 'math-block' : 'math-inline');
+    node.dataset.tex = tex;
+    node.textContent = rawFallback !== undefined ? rawFallback : (isDisplay ? `$$${tex}$$` : `$${tex}$`);
+    return node;
+  }
+
+  function renderMathIn(rootEl) {
+    if (!rootEl || typeof rootEl.querySelectorAll !== 'function') return;
+    const katexLib = window.katex;
+    if (!katexLib || typeof katexLib.render !== 'function') return;
+    const nodes = rootEl.querySelectorAll('.math-inline[data-tex], .math-block[data-tex]');
+    nodes.forEach((node) => {
+      if (node.dataset.mathRendered === '1') return;
+      const tex = node.dataset.tex;
+      const isDisplay = node.classList.contains('math-block');
+      try {
+        katexLib.render(tex, node, {
+          displayMode: isDisplay,
+          throwOnError: false,
+          strict: false,
+          trust: false
+        });
+        node.dataset.mathRendered = '1';
+        node.classList.remove('math-error');
+      } catch (_err) {
+        node.textContent = isDisplay ? `$$${tex}$$` : `$${tex}$`;
+        node.classList.add('math-error');
+      }
+    });
+  }
+
+  function isEscapedAt(str, idx) {
+    let count = 0;
+    let j = idx - 1;
+    while (j >= 0 && str[j] === '\\') {
+      count++;
+      j--;
+    }
+    return count % 2 === 1;
+  }
+
+  function findClosingDollar(str, startIdx) {
+    // Reject if opening '$' is immediately followed by whitespace or another '$'
+    const first = str[startIdx + 1];
+    if (first === undefined || first === '$' || /\s/.test(first)) return -1;
+
+    for (let j = startIdx + 1; j < str.length; j++) {
+      // Do not span across blank line paragraph boundary
+      if (str[j] === '\n' && str[j + 1] === '\n') return -1;
+      if (str[j] === '$' && !isEscapedAt(str, j)) {
+        // Closing '$' must not be preceded by whitespace (avoids "50$ và 100$")
+        if (/\s/.test(str[j - 1])) return -1;
+        // Closing '$' must not be immediately followed by a digit (avoids "$100 and $200")
+        const after = str[j + 1];
+        if (after !== undefined && /[0-9]/.test(after)) return -1;
+        const inner = str.slice(startIdx + 1, j);
+        if (!inner.trim()) return -1;
+        // Reject currency + prose spans like "$100 và 50$" or "$50 to 100$"
+        if (/^\d[\d.,]*\s+[A-Za-zÀ-ỹ]/.test(inner.trim()) && !/[=+<>\\^_{}*/()]/.test(inner)) return -1;
+        return j;
+      }
+    }
+    return -1;
+  }
+
+  function findClosingDelimiter(str, startIdx, closeStr) {
+    let j = startIdx;
+    while (j <= str.length - closeStr.length) {
+      if (str.startsWith(closeStr, j) && !isEscapedAt(str, j)) {
+        return j;
+      }
+      j++;
+    }
+    return -1;
+  }
+
+  function findMatchingBeginEnd(str, startIdx, envName) {
+    const tokenRe = /\\(begin|end)\{([A-Za-z*]+)\}/g;
+    tokenRe.lastIndex = startIdx;
+    let depth = 0;
+    let m;
+    while ((m = tokenRe.exec(str)) !== null) {
+      if (m[2] === envName) {
+        depth += m[1] === 'begin' ? 1 : -1;
+        if (depth === 0) {
+          return tokenRe.lastIndex;
+        }
+      } else {
+        // Track nested environments of any name safely
+        if (m[1] === 'begin') depth++;
+        else if (depth > 0) depth--;
+      }
+    }
+    return -1;
+  }
 
   function appendRichText(container, text) {
     const str = String(text || '');
     if (!str) return;
-    const segments = [...str.matchAll(INLINE_TOKEN_REGEX)];
-    if (!segments.length) {
-      container.appendChild(document.createTextNode(str));
-      return;
-    }
-    let cursor = 0;
-    for (const seg of segments) {
-      const token = seg[0];
-      const at = seg.index;
-      if (at > cursor) {
-        container.appendChild(document.createTextNode(str.slice(cursor, at)));
+
+    let i = 0;
+    let buf = '';
+    const flushBuf = () => {
+      if (buf) {
+        container.appendChild(document.createTextNode(buf));
+        buf = '';
       }
-      if (token.startsWith('**') && token.endsWith('**')) {
-        container.appendChild(el('strong', '', token.slice(2, -2)));
-      } else if (token.startsWith('`') && token.endsWith('`')) {
-        container.appendChild(el('code', 'inline-code', token.slice(1, -1)));
-      } else if (token.startsWith('*') && token.endsWith('*') && token.length > 2) {
-        container.appendChild(el('em', '', token.slice(1, -1)));
+    };
+
+    while (i < str.length) {
+      const ch = str[i];
+
+      // 1. Escaped literal dollar outside math/code: \$
+      if (ch === '\\' && str[i + 1] === '$') {
+        buf += '$';
+        i += 2;
+        continue;
+      }
+
+      // 2. Inline code: `...` (highest priority — protects everything inside)
+      if (ch === '`') {
+        const end = str.indexOf('`', i + 1);
+        const nl = str.indexOf('\n', i + 1);
+        if (end > i + 1 && (nl === -1 || end < nl)) {
+          flushBuf();
+          container.appendChild(el('code', 'inline-code', str.slice(i + 1, end)));
+          i = end + 1;
+          continue;
+        }
+      }
+
+      // 3. Inline LaTeX math: \( ... \)
+      if (ch === '\\' && str[i + 1] === '(') {
+        const end = findClosingDelimiter(str, i + 2, '\\)');
+        if (end > i + 2) {
+          const inner = str.slice(i + 2, end).trim();
+          if (inner) {
+            flushBuf();
+            container.appendChild(createMathNode(inner, false, str.slice(i, end + 2)));
+            i = end + 2;
+            continue;
+          }
+        }
+      }
+
+      // 4. Display LaTeX math appearing inline: \[ ... \]
+      if (ch === '\\' && str[i + 1] === '[') {
+        const end = findClosingDelimiter(str, i + 2, '\\]');
+        if (end > i + 2) {
+          const inner = str.slice(i + 2, end).trim();
+          if (inner) {
+            flushBuf();
+            container.appendChild(createMathNode(inner, false, str.slice(i, end + 2)));
+            i = end + 2;
+            continue;
+          }
+        }
+      }
+
+      // 5. Display/inline $$ ... $$
+      if (ch === '$' && str[i + 1] === '$' && !isEscapedAt(str, i)) {
+        const end = findClosingDelimiter(str, i + 2, '$$');
+        if (end > i + 2) {
+          const inner = str.slice(i + 2, end).trim();
+          if (inner) {
+            flushBuf();
+            container.appendChild(createMathNode(inner, false, str.slice(i, end + 2)));
+            i = end + 2;
+            continue;
+          }
+        }
+      }
+
+      // 6. Inline math $ ... $ (protected from *, _, ^, \ parsing; avoids currency)
+      if (ch === '$' && !isEscapedAt(str, i)) {
+        const end = findClosingDollar(str, i);
+        if (end > i + 1) {
+          const inner = str.slice(i + 1, end);
+          flushBuf();
+          container.appendChild(createMathNode(inner, false, str.slice(i, end + 1)));
+          i = end + 1;
+          continue;
+        }
+      }
+
+      // 7. Inline bold **...** (does not cross line breaks)
+      if (ch === '*' && str[i + 1] === '*') {
+        let end = -1;
+        let j = i + 2;
+        while (j < str.length - 1) {
+          if (str[j] === '\n') break;
+          if (str[j] === '*' && str[j + 1] === '*' && !isEscapedAt(str, j)) {
+            end = j;
+            break;
+          }
+          j++;
+        }
+        if (end > i + 2) {
+          const inner = str.slice(i + 2, end);
+          flushBuf();
+          const strong = document.createElement('strong');
+          appendRichText(strong, inner);
+          container.appendChild(strong);
+          i = end + 2;
+          continue;
+        }
+      }
+
+      // 8. Inline italic *...* (only outside math/code, length > 2, non-whitespace edges)
+      if (ch === '*' && str[i + 1] !== '*' && str[i + 1] !== undefined && !/\s/.test(str[i + 1])) {
+        let end = -1;
+        let j = i + 1;
+        while (j < str.length) {
+          if (str[j] === '\n') break;
+          if (str[j] === '*' && !isEscapedAt(str, j) && !/\s/.test(str[j - 1])) {
+            end = j;
+            break;
+          }
+          j++;
+        }
+        if (end > i + 1) {
+          const inner = str.slice(i + 1, end);
+          flushBuf();
+          const em = document.createElement('em');
+          appendRichText(em, inner);
+          container.appendChild(em);
+          i = end + 1;
+          continue;
+        }
+      }
+
+      buf += ch;
+      i++;
+    }
+
+    flushBuf();
+  }
+
+  function splitTableRowCells(line) {
+    const raw = String(line || '');
+    const tokens = [];
+    let current = '';
+    let inBacktick = false;
+    let inDollar = false;
+    let inParenMath = false;
+    let inBracketMath = false;
+    let envDepth = 0;
+
+    for (let i = 0; i < raw.length; i++) {
+      const ch = raw[i];
+      const next = raw[i + 1];
+
+      if (ch === '\\') {
+        if (!inBacktick && next === '|') {
+          current += '|';
+          i++;
+          continue;
+        }
+        if (!inBacktick && !inDollar && next === '(') {
+          inParenMath = true;
+          current += '\\(';
+          i++;
+          continue;
+        }
+        if (!inBacktick && inParenMath && next === ')') {
+          inParenMath = false;
+          current += '\\)';
+          i++;
+          continue;
+        }
+        if (!inBacktick && !inDollar && next === '[') {
+          inBracketMath = true;
+          current += '\\[';
+          i++;
+          continue;
+        }
+        if (!inBacktick && inBracketMath && next === ']') {
+          inBracketMath = false;
+          current += '\\]';
+          i++;
+          continue;
+        }
+        if (!inBacktick && raw.startsWith('\\begin{', i)) {
+          envDepth++;
+          current += '\\begin{';
+          i += 6;
+          continue;
+        }
+        if (!inBacktick && envDepth > 0 && raw.startsWith('\\end{', i)) {
+          envDepth--;
+          current += '\\end{';
+          i += 4;
+          continue;
+        }
+        current += ch;
+        if (next !== undefined) {
+          current += next;
+          i++;
+        }
+        continue;
+      }
+
+      if (ch === '`') {
+        inBacktick = !inBacktick;
+        current += ch;
+        continue;
+      }
+
+      if (!inBacktick && !inParenMath && !inBracketMath && ch === '$') {
+        if (next === '$') {
+          inDollar = !inDollar;
+          current += '$$';
+          i++;
+          continue;
+        }
+        inDollar = !inDollar;
+        current += ch;
+        continue;
+      }
+
+      if (ch === '|' && !inBacktick && !inDollar && !inParenMath && !inBracketMath && envDepth === 0) {
+        tokens.push(current);
+        current = '';
+        continue;
+      }
+
+      current += ch;
+    }
+    tokens.push(current);
+
+    if (tokens.length > 1 && tokens[0].trim() === '' && raw.trimStart().startsWith('|')) {
+      tokens.shift();
+    }
+    if (tokens.length > 1 && tokens[tokens.length - 1].trim() === '' && raw.trimEnd().endsWith('|')) {
+      tokens.pop();
+    }
+
+    return tokens.map((c) => c.trim());
+  }
+
+  function isTableSeparatorLine(line) {
+    const trimmed = String(line || '').trim();
+    if (!trimmed) return false;
+    const cells = splitTableRowCells(trimmed);
+    if (!cells.length) return false;
+    const hasPipe = trimmed.includes('|');
+    if (!hasPipe && cells.length === 1 && !/^:?-{3,}:?$/.test(cells[0])) return false;
+    return cells.every((c) => /^:?-{1,}:?$/.test(c));
+  }
+
+  function parseTableAlignment(sepCell) {
+    const t = String(sepCell || '').trim();
+    const left = t.startsWith(':');
+    const right = t.endsWith(':');
+    if (left && right) return 'center';
+    if (right) return 'right';
+    return 'left';
+  }
+
+  function appendTableCellContent(cellEl, text) {
+    const parts = String(text || '').split(/<br\s*\/?>/i);
+    parts.forEach((part, idx) => {
+      if (idx > 0) cellEl.appendChild(document.createElement('br'));
+      appendRichText(cellEl, part);
+    });
+  }
+
+  function buildMarkdownTable(tableLines) {
+    const wrap = el('div', 'data-table-wrap');
+    const table = el('table', 'data-table compact');
+    const headers = splitTableRowCells(tableLines[0]);
+    const sepCells = splitTableRowCells(tableLines[1]);
+    const colCount = headers.length;
+    const aligns = Array.from({ length: colCount }, (_, idx) => parseTableAlignment(sepCells[idx] || '---'));
+
+    const thead = document.createElement('thead');
+    const hRow = document.createElement('tr');
+    headers.forEach((hText, idx) => {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      const align = aligns[idx] || 'left';
+      if (align !== 'left') th.style.textAlign = align;
+      appendTableCellContent(th, hText);
+      hRow.appendChild(th);
+    });
+    thead.appendChild(hRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    for (let r = 2; r < tableLines.length; r++) {
+      const rowCells = splitTableRowCells(tableLines[r]);
+      const tr = document.createElement('tr');
+      for (let c = 0; c < colCount; c++) {
+        const td = document.createElement('td');
+        const align = aligns[c] || 'left';
+        if (align !== 'left') td.style.textAlign = align;
+        appendTableCellContent(td, c < rowCells.length ? rowCells[c] : '');
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    return wrap;
+  }
+
+  function parseRichBlocks(text) {
+    const normalized = String(text || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    const lines = normalized.split('\n');
+    const blocks = [];
+    let paraLines = [];
+
+    const flushPara = () => {
+      if (paraLines.length) {
+        const joined = paraLines.join('\n').trim();
+        if (joined) blocks.push({ type: 'para', text: joined });
+        paraLines = [];
+      }
+    };
+
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      const trimmed = line.trim();
+
+      if (!trimmed) {
+        flushPara();
+        i++;
+        continue;
+      }
+
+      // 1a. Block math: $$ ... $$
+      if (trimmed.startsWith('$$')) {
+        flushPara();
+        if (trimmed.length > 4 && trimmed.endsWith('$$')) {
+          const inner = trimmed.slice(2, -2).trim();
+          blocks.push({ type: 'math-block', tex: inner, raw: trimmed });
+          i++;
+          continue;
+        }
+        const rawLines = [line];
+        let j = i + 1;
+        let closed = false;
+        while (j < lines.length) {
+          rawLines.push(lines[j]);
+          if (lines[j].trim().endsWith('$$')) {
+            closed = true;
+            j++;
+            break;
+          }
+          j++;
+        }
+        if (closed) {
+          const raw = rawLines.join('\n').trim();
+          const inner = raw.slice(2, -2).trim();
+          blocks.push({ type: 'math-block', tex: inner, raw });
+          i = j;
+          continue;
+        }
+      }
+
+      // 1b. Block math: \[ ... \]
+      if (trimmed.startsWith('\\[')) {
+        flushPara();
+        if (trimmed.length > 4 && trimmed.endsWith('\\]')) {
+          const inner = trimmed.slice(2, -2).trim();
+          blocks.push({ type: 'math-block', tex: inner, raw: trimmed });
+          i++;
+          continue;
+        }
+        const rawLines = [line];
+        let j = i + 1;
+        let closed = false;
+        while (j < lines.length) {
+          rawLines.push(lines[j]);
+          if (lines[j].trim().endsWith('\\]')) {
+            closed = true;
+            j++;
+            break;
+          }
+          j++;
+        }
+        if (closed) {
+          const raw = rawLines.join('\n').trim();
+          const inner = raw.slice(2, -2).trim();
+          blocks.push({ type: 'math-block', tex: inner, raw });
+          i = j;
+          continue;
+        }
+      }
+
+      // 1c. Block math: \begin{env} ... \end{env} (with nesting support)
+      const beginMatch = trimmed.match(/^\\begin\{([A-Za-z*]+)\}/);
+      if (beginMatch) {
+        const restText = lines.slice(i).join('\n');
+        const offsetInRest = restText.indexOf(trimmed);
+        const endPos = findMatchingBeginEnd(restText, offsetInRest, beginMatch[1]);
+        if (endPos !== -1) {
+          flushPara();
+          const rawBlock = restText.slice(offsetInRest, endPos).trim();
+          const linesConsumed = restText.slice(0, endPos).split('\n').length;
+          blocks.push({ type: 'math-block', tex: rawBlock, raw: rawBlock });
+          const trailing = restText.slice(endPos).split('\n')[0].trim();
+          if (trailing) {
+            paraLines.push(trailing);
+          }
+          i += linesConsumed;
+          continue;
+        }
+      }
+
+      // 2. GFM Markdown Table (header + separator + data rows)
+      if (i + 1 < lines.length && lines[i + 1].trim() && isTableSeparatorLine(lines[i + 1])) {
+        const hCells = splitTableRowCells(line);
+        const sCells = splitTableRowCells(lines[i + 1]);
+        if (hCells.length >= 1 && hCells.length === sCells.length) {
+          flushPara();
+          const tableLines = [line, lines[i + 1]];
+          let j = i + 2;
+          while (j < lines.length) {
+            const dTrim = lines[j].trim();
+            if (!dTrim || !dTrim.includes('|')) break;
+            if (dTrim.startsWith('$$') || dTrim.startsWith('\\[') || /^\\begin\{[A-Za-z*]+\}/.test(dTrim)) break;
+            tableLines.push(lines[j]);
+            j++;
+          }
+          blocks.push({ type: 'table', lines: tableLines });
+          i = j;
+          continue;
+        }
+      }
+
+      // 3. Unordered Markdown list (- item or * item)
+      const listMatch = line.match(/^\s*[-*]\s+(.+)$/);
+      if (listMatch) {
+        flushPara();
+        const items = [];
+        let j = i;
+        while (j < lines.length) {
+          const m = lines[j].match(/^\s*[-*]\s+(.+)$/);
+          if (!m) break;
+          items.push(m[1]);
+          j++;
+        }
+        blocks.push({ type: 'list', items });
+        i = j;
+        continue;
+      }
+
+      paraLines.push(line);
+      i++;
+    }
+
+    flushPara();
+    return blocks;
+  }
+
+  function appendRichContent(container, text) {
+    const str = String(text || '');
+    if (!str.trim()) return;
+    const blocks = parseRichBlocks(str);
+    blocks.forEach((block) => {
+      if (block.type === 'math-block') {
+        container.appendChild(createMathNode(block.tex, true, block.raw));
+      } else if (block.type === 'table') {
+        container.appendChild(buildMarkdownTable(block.lines));
+      } else if (block.type === 'list') {
+        const ul = el('ul', 'q-context-list');
+        block.items.forEach((itemText) => {
+          const li = document.createElement('li');
+          appendRichText(li, itemText);
+          ul.appendChild(li);
+        });
+        container.appendChild(ul);
       } else {
-        container.appendChild(document.createTextNode(token));
+        const p = el('p', 'q-context-para');
+        appendRichText(p, block.text);
+        container.appendChild(p);
       }
-      cursor = at + token.length;
-    }
-    if (cursor < str.length) {
-      container.appendChild(document.createTextNode(str.slice(cursor)));
-    }
+    });
   }
 
   // Safely parses numbered segments (1), (2), ..., (n) into interactive <span class="clause-seg" data-clause="k">
+  // while preserving Markdown tables, block math, and lists inside passageText.
   function appendPassageWithClauses(container, passageText, evidenceClauses, reveal) {
     const evidenceSet = new Set(Array.isArray(evidenceClauses) ? evidenceClauses.map(Number) : []);
-    const paragraphs = String(passageText || '').split(/\n\s*\n/).filter((p) => p.trim() !== '');
+    const blocks = parseRichBlocks(passageText);
 
-    paragraphs.forEach((para) => {
+    blocks.forEach((block) => {
+      if (block.type === 'math-block') {
+        container.appendChild(createMathNode(block.tex, true, block.raw));
+        return;
+      }
+      if (block.type === 'table') {
+        container.appendChild(buildMarkdownTable(block.lines));
+        return;
+      }
+      if (block.type === 'list') {
+        const ul = el('ul', 'q-context-list');
+        block.items.forEach((itemText) => {
+          const li = document.createElement('li');
+          appendRichText(li, itemText);
+          ul.appendChild(li);
+        });
+        container.appendChild(ul);
+        return;
+      }
+
+      const para = block.text;
       const pEl = el('p', 'passage-paragraph');
       const matches = [...para.matchAll(/\((\d+)\)\s*/g)];
 
@@ -1553,14 +2124,14 @@
       ctxBox.appendChild(ctxHead);
 
       const ctxBody = el('div', 'q-context-text');
-      appendRichText(ctxBody, q.context);
+      appendRichContent(ctxBody, q.context);
       ctxBox.appendChild(ctxBody);
       frag.appendChild(ctxBox);
     }
 
     // 3. Question prompt
     const promptEl = el('div', 'q-prompt');
-    appendRichText(promptEl, q.question);
+    appendRichContent(promptEl, q.question);
     frag.appendChild(promptEl);
 
     // 4. Options list (non-color status tags + ARIA states + optional clause linking)
@@ -1635,7 +2206,7 @@
 
       expBox.appendChild(el('div', 'explanation-title', statusTitle));
       const expBody = el('div', 'explanation-body');
-      appendRichText(expBody, q.explanation || '');
+      appendRichContent(expBody, q.explanation || '');
       expBox.appendChild(expBody);
 
       const rationales = Array.isArray(q.optionRationales) && q.optionRationales.length === 4
@@ -1807,7 +2378,7 @@
       ctxBox.appendChild(ctxHead);
 
       const ctxBody = el('div', 'q-context-text');
-      appendRichText(ctxBody, q.context || '');
+      appendRichContent(ctxBody, q.context || '');
       ctxBox.appendChild(ctxBody);
 
       if (Array.isArray(q.tasks) && q.tasks.length) {
@@ -2126,6 +2697,7 @@
         onChoose: onChooseMcq
       }));
       stageEl.appendChild(cardEl);
+      renderMathIn(stageEl);
       return;
     }
 
@@ -2155,6 +2727,7 @@
           onChooseTF
         }));
         stageEl.appendChild(cardEl);
+        renderMathIn(stageEl);
         return;
       }
 
@@ -2186,7 +2759,7 @@
 
       const dBody = el('div', 'passage-body');
       const ctxText = el('div', 'q-context-text');
-      appendRichText(ctxText, q.context || '');
+      appendRichContent(ctxText, q.context || '');
       dBody.appendChild(ctxText);
 
       if (Array.isArray(q.tasks) && q.tasks.length) {
@@ -2226,6 +2799,7 @@
 
       splitWrap.append(dossierPanel, rightCol);
       stageEl.appendChild(splitWrap);
+      renderMathIn(stageEl);
       return;
     }
 
@@ -2319,6 +2893,7 @@
       paperWrap.appendChild(qListWrap);
 
       stageEl.appendChild(paperWrap);
+      renderMathIn(stageEl);
       return;
     }
 
@@ -2415,6 +2990,7 @@
     rightCol.appendChild(cardEl);
     splitWrap.append(passagePanel, rightCol);
     stageEl.appendChild(splitWrap);
+    renderMathIn(stageEl);
   }
 
   /* -------------------- PALETTE HELPERS (FLAT + GROUPED SECTIONS) -------------------- */
@@ -3985,6 +4561,7 @@
     details.appendChild(summary);
     const body = el('div', 'passage-body');
     appendPassageWithClauses(body, q.passage, q.evidenceClauses, true);
+    renderMathIn(body);
     details.appendChild(body);
     if (q.clusterSource) {
       const src = el('div', 'passage-source');
@@ -4038,6 +4615,7 @@
           subject: activeSubject
         }));
       }
+      renderMathIn(box);
       container.appendChild(box);
     });
   }
@@ -4124,6 +4702,7 @@
       });
       actRow.appendChild(rmBtn);
       box.appendChild(actRow);
+      renderMathIn(box);
       container.appendChild(box);
     });
   }
@@ -4830,4 +5409,8 @@
   }
 
   init();
+
+  window.addEventListener('load', () => {
+    renderMathIn(document.getElementById('appRoot'));
+  });
 })();
