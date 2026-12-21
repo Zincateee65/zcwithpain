@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 275" width="520" height="275" role="img">
+  <rect width="520" height="275" rx="10" fill="#ffffff"/>
+
+  <style>
+    .math { font-family: 'Lora', 'Georgia', serif; font-style: italic; font-weight: 600; fill: #0f172a; }
+    .math-b { font-family: 'Lora', 'Georgia', serif; font-weight: 700; fill: #0f172a; }
+    .dim { font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; font-weight: 600; fill: #1e293b; }
+    .dim-accent { font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; font-weight: 700; fill: #b45309; }
+    .dim-teal { font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; font-weight: 700; fill: #0f766e; }
+    .axis { stroke: #334155; stroke-width: 1.7; fill: none; }
+    .hidden { stroke: #64748b; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; }
+    .solid { stroke: #1b365d; stroke-width: 2.1; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .dim-line { stroke: #475569; stroke-width: 1.3; fill: none; }
+    .aux { stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4,3; fill: none; }
+  </style>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#b45309"/>
+    </marker>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#b45309" stroke-width="1.3" stroke-opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-clay" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#9a3412" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="bricks" width="24" height="12" patternUnits="userSpaceOnUse">
+      <rect width="24" height="12" fill="#b45309" fill-opacity="0.22"/>
+      <path d="M0 0 H24 M0 6 H24 M12 0 V6 M0 6 V12 M24 6 V12" stroke="#9a3412" stroke-width="1" stroke-opacity="0.55" fill="none"/>
+    </pattern>
+    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="cylSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.65"/>
+      <stop offset="35%" stop-color="#f8fafc" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#bfdbfe" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sea & Land regions -->
+  <rect x="24" y="22" width="472" height="178" rx="8" fill="url(#seaGrad)"/>
+  <rect x="24" y="200" width="472" height="66" rx="4" fill="url(#landGrad)"/>
+
+  <!-- Subtle wave lines in sea -->
+  <path d="M 65 78 q 12 -6 24 0 t 24 0" stroke="#38bdf8" stroke-width="1.3" fill="none" stroke-opacity="0.65"/>
+  <path d="M 165 118 q 12 -6 24 0 t 24 0" stroke="#38bdf8" stroke-width="1.3" fill="none" stroke-opacity="0.65"/>
+  <path d="M 85 150 q 12 -6 24 0 t 24 0" stroke="#38bdf8" stroke-width="1.3" fill="none" stroke-opacity="0.65"/>
+  <path d="M 275 88 q 12 -6 24 0 t 24 0" stroke="#38bdf8" stroke-width="1.3" fill="none" stroke-opacity="0.65"/>
+
+  <!-- Island shape around C -->
+  <ellipse cx="420" cy="68" rx="34" ry="18" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+
+  <!-- Coastline -->
+  <line x1="24" y1="200" x2="496" y2="200" stroke="#92400e" stroke-width="2.2"/>
+
+  <!-- Perpendicular CB (dashed) + right angle at B -->
+  <line x1="420" y1="68" x2="420" y2="200" class="hidden"/>
+  <polyline points="407,200 407,187 420,187" fill="none" stroke="#334155" stroke-width="1.4"/>
+
+  <!-- Power cable A -> M (land) -> C (undersea) -->
+  <line x1="72" y1="200" x2="295" y2="200" stroke="#0f766e" stroke-width="3.6" stroke-linecap="round"/>
+  <line x1="295" y1="200" x2="420" y2="68" stroke="#c2410c" stroke-width="3.2" stroke-dasharray="8,5" stroke-linecap="round"/>
+
+  <!-- Dimension 4 km (CB) -->
+  <line x1="448" y1="68" x2="448" y2="200" class="dim-line" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+  <text x="456" y="139" class="dim" font-size="13">4 km</text>
+
+  <!-- Dimension 10 km (AB) -->
+  <line x1="72" y1="234" x2="420" y2="234" class="dim-line" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+  <line x1="72" y1="206" x2="72" y2="241" class="aux"/>
+  <line x1="420" y1="206" x2="420" y2="241" class="aux"/>
+  <rect x="220" y="223" width="52" height="20" rx="4" fill="#fef3c7"/>
+  <text x="246" y="238" text-anchor="middle" class="dim" font-size="13">10 km</text>
+
+  <!-- Points A, M, B, C -->
+  <circle cx="72" cy="200" r="5" fill="#1b365d"/>
+  <circle cx="295" cy="200" r="4.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="420" cy="200" r="4.5" fill="#334155"/>
+  <circle cx="420" cy="68" r="5" fill="#c2410c"/>
+
+  <!-- Minimal Vertex Labels -->
+  <text x="65" y="186" class="math-b" font-size="16">A</text>
+  <text x="290" y="219" class="math-b" font-size="16">M</text>
+  <text x="415" y="219" class="math-b" font-size="16">B</text>
+  <text x="414" y="54" class="math-b" font-size="16">C</text>
+
+</svg>

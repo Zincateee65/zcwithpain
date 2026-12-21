@@ -224,8 +224,63 @@
     return BANK_CACHE.get(subjectId);
   }
 
+  function isEssaySubject(subject) {
+    return Boolean(subject && subject.subjectFormat === 'essay');
+  }
+
+  function isMathProofSubject(subject) {
+    return Boolean(subject && subject.subjectFormat === 'math-proof');
+  }
+
+  function isCustomEngineSubject(subject) {
+    return isEssaySubject(subject) || isMathProofSubject(subject);
+  }
+
+  function toggleEssayDomMode(isEssay) {
+    document.body.classList.toggle('is-essay-mode', Boolean(isEssay));
+    const pairs = [
+      ['view-dashboard', 'essayDashboardRoot'],
+      ['view-practice', 'essayPracticeRoot'],
+      ['view-exam', 'essayExamRoot'],
+      ['view-review', 'essayReviewRoot']
+    ];
+    pairs.forEach(([viewId, rootId]) => {
+      const viewEl = $(viewId);
+      const essayRoot = $(rootId);
+      if (!viewEl || !essayRoot) return;
+      Array.from(viewEl.children).forEach((child) => {
+        if (child.id === rootId) {
+          child.hidden = !isEssay;
+        } else {
+          if (isEssay) {
+            if (!child.dataset.objWasHidden) {
+              child.dataset.objWasHidden = child.hidden ? '1' : '0';
+            }
+            child.hidden = true;
+          } else {
+            if (child.dataset.objWasHidden === '0') child.hidden = false;
+            delete child.dataset.objWasHidden;
+          }
+        }
+      });
+    });
+  }
+
   function isSubjectReady(subject) {
     if (!subject || subject.status !== 'ready') return false;
+    if (isEssaySubject(subject)) {
+      const d = window.QUIZ_DATA && window.QUIZ_DATA[subject.id];
+      return Boolean(d && Array.isArray(d.theory) && d.theory.length > 0);
+    }
+    if (isMathProofSubject(subject)) {
+      const d = window.QUIZ_DATA && window.QUIZ_DATA[subject.id];
+      return Boolean(
+        d &&
+        Array.isArray(d.concepts) && d.concepts.length > 0 &&
+        Array.isArray(d.calcExercises) && d.calcExercises.length > 0 &&
+        Array.isArray(d.proofExercises) && d.proofExercises.length > 0
+      );
+    }
     const bank = getSubjectBank(subject.id);
     return Boolean(bank && bank.allQuestions.length > 0);
   }
@@ -1541,7 +1596,16 @@
   function updateNavBadge() {
     const badge = $('navReviewBadge');
     if (!badge) return;
-    const total = activeSubjectId ? state.wrongPool.length : 0;
+    let total = 0;
+    if (activeSubjectId) {
+      if (isEssaySubject(activeSubject) && window.ZINCATE_ESSAY) {
+        total = window.ZINCATE_ESSAY.getNavBadgeCount(activeSubjectId);
+      } else if (isMathProofSubject(activeSubject) && window.ZINCATE_MATH_PROOF) {
+        total = window.ZINCATE_MATH_PROOF.getNavBadgeCount(activeSubjectId);
+      } else {
+        total = state.wrongPool.length;
+      }
+    }
     if (total > 0) {
       badge.textContent = String(total);
       badge.hidden = false;
@@ -1594,8 +1658,9 @@
       backBtn.hidden = true;
       mainNav.hidden = true;
       footerCourse.textContent = 'Thư viện ôn tập đa môn học';
-      footerMeta.textContent = 'COMM004 • COMM005 • POLI202 • POLI204';
+      footerMeta.textContent = 'COMM004 • COMM005 • POLI202 • POLI204 • PPDH Toán 01 • MATH211A';
       if (resetSubBtn) resetSubBtn.hidden = true;
+      toggleEssayDomMode(false);
       updateMainSplitContainer(false);
       return;
     }
@@ -1620,7 +1685,24 @@
       brandHome.setAttribute('aria-label', `Về trang tổng quan ${subjectObj.title} (${subjectObj.code})`);
       backBtn.hidden = false;
       mainNav.hidden = false;
-      navExamLabel.textContent = `Thi thử ${subjectObj.examConfig.totalItems} câu`;
+      const navPracticeLabel = $('navPracticeLabel');
+      const navReviewLabel = $('navReviewLabel');
+      if (isEssaySubject(subjectObj)) {
+        if (navPracticeLabel) navPracticeLabel.textContent = 'Ôn theo Chương';
+        navExamLabel.textContent = 'Thi thử 90p (CLC)';
+        if (navReviewLabel) navReviewLabel.textContent = 'Cần ôn & Sao';
+        toggleEssayDomMode(true);
+      } else if (isMathProofSubject(subjectObj)) {
+        if (navPracticeLabel) navPracticeLabel.textContent = 'Ôn tập & Luyện CM';
+        navExamLabel.textContent = 'Thi thử 120p (CLC)';
+        if (navReviewLabel) navReviewLabel.textContent = 'Cần ôn & Sao';
+        toggleEssayDomMode(true);
+      } else {
+        if (navPracticeLabel) navPracticeLabel.textContent = 'Luyện theo Chương';
+        navExamLabel.textContent = `Thi thử ${subjectObj.examConfig.totalItems} câu`;
+        if (navReviewLabel) navReviewLabel.textContent = 'Câu sai & Sao';
+        toggleEssayDomMode(false);
+      }
       footerCourse.textContent = `Ấn bản ôn tập ${subjectObj.shortTitle} (${subjectObj.code})`;
       footerMeta.textContent = subjectObj.footerSubtitle || subjectObj.cardSummary;
       if (resetSubBtn) {
@@ -1636,20 +1718,38 @@
   }
 
   function activateSubjectContext(subjectId) {
-    if (activeSubjectId === subjectId && activeSubject && activeBank) return;
+    if (activeSubjectId === subjectId && activeSubject && (activeBank || isCustomEngineSubject(activeSubject))) return;
 
     if (activeSubjectId && !isPreviewMode) {
-      pauseExamTimer();
-      saveSubjectState(activeSubjectId, state);
-      saveSessionDrafts();
+      if (isEssaySubject(activeSubject) && window.ZINCATE_ESSAY) {
+        window.ZINCATE_ESSAY.deactivate();
+      } else if (isMathProofSubject(activeSubject) && window.ZINCATE_MATH_PROOF) {
+        window.ZINCATE_MATH_PROOF.deactivate();
+      } else {
+        pauseExamTimer();
+        saveSubjectState(activeSubjectId, state);
+        saveSessionDrafts();
+      }
     }
 
     const subj = SUBJECT_MAP.get(subjectId);
-    const bank = getSubjectBank(subjectId);
     activeSubjectId = subjectId;
     activeSubject = subj;
-    activeBank = bank;
     isPreviewMode = false;
+    if (isEssaySubject(subj)) {
+      activeBank = null;
+      if (window.ZINCATE_ESSAY) window.ZINCATE_ESSAY.activate(subj);
+      updateNavBadge();
+      return;
+    }
+    if (isMathProofSubject(subj)) {
+      activeBank = null;
+      if (window.ZINCATE_MATH_PROOF) window.ZINCATE_MATH_PROOF.activate(subj);
+      updateNavBadge();
+      return;
+    }
+    const bank = getSubjectBank(subjectId);
+    activeBank = bank;
     state = loadSubjectState(subjectId);
     restoreSessionDrafts(subjectId, bank);
     initFilterOptions();
@@ -1658,9 +1758,15 @@
 
   function deactivateToLobby() {
     if (activeSubjectId && !isPreviewMode) {
-      pauseExamTimer();
-      saveSubjectState(activeSubjectId, state);
-      saveSessionDrafts();
+      if (isEssaySubject(activeSubject) && window.ZINCATE_ESSAY) {
+        window.ZINCATE_ESSAY.deactivate();
+      } else if (isMathProofSubject(activeSubject) && window.ZINCATE_MATH_PROOF) {
+        window.ZINCATE_MATH_PROOF.deactivate();
+      } else {
+        pauseExamTimer();
+        saveSubjectState(activeSubjectId, state);
+        saveSessionDrafts();
+      }
     }
     isPreviewMode = false;
     activeSubjectId = null;
@@ -1737,6 +1843,19 @@
     updateShellChrome('subject', subj);
     activateViewSection(parsed.view);
 
+    if (isEssaySubject(subj) && window.ZINCATE_ESSAY) {
+      updateMainSplitContainer(false);
+      window.ZINCATE_ESSAY.renderCurrentView(parsed.view);
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    if (isMathProofSubject(subj) && window.ZINCATE_MATH_PROOF) {
+      updateMainSplitContainer(false);
+      window.ZINCATE_MATH_PROOF.renderCurrentView(parsed.view);
+      window.scrollTo({ top: 0 });
+      return;
+    }
+
     if (parsed.view !== 'exam') {
       pauseExamTimer();
     }
@@ -1797,6 +1916,19 @@
         'M10 2.6l2.1 4.4 4.8.7-3.5 3.4.8 4.8L10 13.6l-4.2 2.3.8-4.8-3.5-3.4 4.8-.7L10 2.6z'
       ], 18);
     }
+    if (subjectId === 'math211a') {
+      return createSvgIcon([
+        'M4 4h12v12H4z',
+        'M7 13l3-6 3 6',
+        'M8 11h4'
+      ], 18);
+    }
+    if (subjectId === 'ppdh1') {
+      return createSvgIcon([
+        'M4 15.5l3.5-1 8-8-2.5-2.5-8 8-1 3.5z',
+        'M11.5 5.5l2.5 2.5'
+      ], 18);
+    }
     return createSvgIcon([
       'M4 5.5h12M4 10h12M4 14.5h8',
       'M14.5 13.5l2 2-2 2'
@@ -1807,6 +1939,16 @@
     if (subj.id === 'dggd') return '35 câu MCQ (7đ) + 3 câu Đúng/Sai tình huống (3đ)';
     if (subj.id === 'tthcm') return '32 câu MCQ độc lập + 2 Chùm ngữ liệu đánh số';
     if (subj.id === 'lsd') return '50 câu MCQ • Ma trận 5–15–13–13–4 (5 Chương)';
+    if (isEssaySubject(subj)) return 'Tự luận · 90 phút · Chuẩn CLC · 41 câu Lý thuyết + 20 bài Câu 4';
+    if (isMathProofSubject(subj)) {
+      const md = window.QUIZ_DATA && window.QUIZ_DATA[subj.id];
+      const cLen = md && Array.isArray(md.concepts) ? md.concepts.length : 31;
+      const aLen = md && Array.isArray(md.algorithms) ? md.algorithms.length : 12;
+      const exmLen = md && Array.isArray(md.examples) ? md.examples.length : 24;
+      const exLen = (md && Array.isArray(md.calcExercises) ? md.calcExercises.length : 12) +
+                    (md && Array.isArray(md.proofExercises) ? md.proofExercises.length : 26);
+      return `5 Trụ cột · 120 phút · K75 CLC · ${cLen} Định lí · ${aLen} Thuật toán · ${exmLen} Ví dụ · ${exLen} Bài tập`;
+    }
     return 'Trắc nghiệm 4 phương án • Ma trận 15–20–15';
   }
 
@@ -1842,6 +1984,24 @@
     let activeDrafts = 0;
 
     SUBJECTS.forEach((subj) => {
+      if (isEssaySubject(subj) && window.ZINCATE_ESSAY) {
+        const es = window.ZINCATE_ESSAY.getLobbySummary(subj.id);
+        totalBankQuestions += es.theoryTotal + es.q4Total;
+        if (isSubjectReady(subj)) readyCount++;
+        else soonCount++;
+        totalAnswered += es.masteredCount + es.q4DoneCount;
+        if (es.draftLabel) activeDrafts++;
+        return;
+      }
+      if (isMathProofSubject(subj) && window.ZINCATE_MATH_PROOF) {
+        const ms = window.ZINCATE_MATH_PROOF.getLobbySummary(subj.id);
+        totalBankQuestions += ms.totalItems;
+        if (isSubjectReady(subj)) readyCount++;
+        else soonCount++;
+        totalAnswered += ms.masteredEx + ms.masteredConcepts;
+        if (ms.draftLabel) activeDrafts++;
+        return;
+      }
       const bank = getSubjectBank(subj.id);
       const count = bank ? bank.allQuestions.length : 0;
       totalBankQuestions += count;
@@ -1873,14 +2033,18 @@
       statsEl.appendChild(tile);
     });
 
+    const isMajorSubject = (subj) => String((subj && subj.code) || '').trim().toUpperCase().startsWith('MATH');
+    const majorCount = SUBJECTS.filter(isMajorSubject).length;
+    const generalCount = SUBJECTS.length - majorCount;
+
     const filterGroup = $('lobbyStatusFilter');
     if (filterGroup) {
       const allBtn = filterGroup.querySelector('[data-lfilter="all"]');
-      const readyBtn = filterGroup.querySelector('[data-lfilter="ready"]');
-      const soonBtn = filterGroup.querySelector('[data-lfilter="soon"]');
+      const generalBtn = filterGroup.querySelector('[data-lfilter="general"]');
+      const majorBtn = filterGroup.querySelector('[data-lfilter="major"]');
       if (allBtn) allBtn.textContent = `Tất cả (${SUBJECTS.length})`;
-      if (readyBtn) readyBtn.textContent = `Sẵn sàng (${readyCount})`;
-      if (soonBtn) soonBtn.textContent = `Sắp ra mắt (${soonCount})`;
+      if (generalBtn) generalBtn.textContent = `Môn chung (${generalCount})`;
+      if (majorBtn) majorBtn.textContent = `Chuyên ngành (${majorCount})`;
       filterGroup.querySelectorAll('.seg-btn').forEach((b) => {
         const isAct = b.dataset.lfilter === lobbyFilter;
         b.classList.toggle('active', isAct);
@@ -1889,9 +2053,8 @@
     }
 
     const visibleSubjects = SUBJECTS.filter((subj) => {
-      const ready = isSubjectReady(subj);
-      if (lobbyFilter === 'ready') return ready;
-      if (lobbyFilter === 'soon') return !ready;
+      if (lobbyFilter === 'major') return isMajorSubject(subj);
+      if (lobbyFilter === 'general') return !isMajorSubject(subj);
       return true;
     });
 
@@ -1902,10 +2065,21 @@
 
     visibleSubjects.forEach((subj) => {
       const ready = isSubjectReady(subj);
-      const bank = getSubjectBank(subj.id);
+      const essayMode = isEssaySubject(subj) && Boolean(window.ZINCATE_ESSAY);
+      const mathProofMode = isMathProofSubject(subj) && Boolean(window.ZINCATE_MATH_PROOF);
+      const customMode = essayMode || mathProofMode;
+      const essaySum = essayMode ? window.ZINCATE_ESSAY.getLobbySummary(subj.id) : null;
+      const mpSum = mathProofMode ? window.ZINCATE_MATH_PROOF.getLobbySummary(subj.id) : null;
+      const bank = customMode ? null : getSubjectBank(subj.id);
       const bankCount = bank ? bank.allQuestions.length : 0;
-      const subjState = loadSubjectState(subj.id);
-      const draft = ready ? getSubjectSessionSummary(subj.id) : null;
+      const subjState = customMode ? null : loadSubjectState(subj.id);
+      const draft = ready
+        ? (essayMode
+            ? (essaySum.draftLabel ? { kind: 'exam', route: `#/${subj.id}/exam`, label: essaySum.draftLabel } : null)
+            : (mathProofMode
+                ? (mpSum.draftLabel ? { kind: 'exam', route: `#/${subj.id}/exam`, label: mpSum.draftLabel } : null)
+                : getSubjectSessionSummary(subj.id)))
+        : null;
       const cfg = subj.examConfig;
 
       const card = el('article', 'subject-card');
@@ -1921,11 +2095,11 @@
       headLeft.appendChild(el('span', 'subject-code-pill', subj.code));
       head.appendChild(headLeft);
 
-      const statusPill = el('span', `subject-status-pill ${ready ? 'is-ready' : 'is-soon'}`);
+      const statusPill = el('span', `subject-status-pill ${ready ? 'is-ready' : 'is-soon'}${customMode ? ' is-essay-pill' : ''}`);
       const statusDot = el('span', 'subject-status-dot');
       statusDot.setAttribute('aria-hidden', 'true');
       statusPill.appendChild(statusDot);
-      statusPill.appendChild(document.createTextNode(ready ? 'Sẵn sàng' : 'Sắp ra mắt'));
+      statusPill.appendChild(document.createTextNode(essayMode ? 'Tự luận · 90 phút · Chuẩn CLC' : (mathProofMode ? 'Chứng minh · 120 phút · Chuẩn K75 CLC' : (ready ? 'Sẵn sàng' : 'Sắp ra mắt'))));
       head.appendChild(statusPill);
       card.appendChild(head);
 
@@ -1946,6 +2120,69 @@
         specGrid.appendChild(cell);
       });
       card.appendChild(specGrid);
+
+      // Ready Essay Subject: Draft Banner + Essay Progress Meter
+      if (ready && essayMode && essaySum) {
+        if (draft) {
+          const alertEl = el('div', 'subject-draft-alert');
+          alertEl.appendChild(createSvgIcon([
+            'M10 4.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z',
+            'M10 7v3.2l2.2 1.3'
+          ], 15));
+          alertEl.appendChild(document.createTextNode(draft.label));
+          card.appendChild(alertEl);
+        }
+        const pct = essaySum.theoryTotal ? Math.round((essaySum.masteredCount / essaySum.theoryTotal) * 100) : 0;
+        const progWrap = el('div', 'subject-progress-wrap');
+        const metrics = el('div', 'topic-metrics');
+        metrics.appendChild(el('span', '', `Đã vững: ${essaySum.masteredCount}/${essaySum.theoryTotal} • Câu 4: ${essaySum.q4DoneCount}/${essaySum.q4Total}`));
+        metrics.appendChild(el('span', '', essaySum.bestScore !== null ? `Cao nhất: ${formatScore(essaySum.bestScore)}đ` : `${essaySum.starredCount} sao • ${essaySum.frameCount} nhớ khung`));
+        progWrap.appendChild(metrics);
+
+        const track = el('div', 'progress-track');
+        track.setAttribute('role', 'progressbar');
+        track.setAttribute('aria-label', `Tiến độ học phần ${subj.code}`);
+        track.setAttribute('aria-valuemin', '0');
+        track.setAttribute('aria-valuemax', String(essaySum.theoryTotal));
+        track.setAttribute('aria-valuenow', String(essaySum.masteredCount));
+        const fill = el('div', 'progress-fill');
+        fill.style.width = `${pct}%`;
+        fill.style.background = subj.accentVar || subj.accent;
+        track.appendChild(fill);
+        progWrap.appendChild(track);
+        card.appendChild(progWrap);
+      }
+
+      // Ready Math Proof Subject: Draft Banner + Progress Meter
+      if (ready && mathProofMode && mpSum) {
+        if (draft) {
+          const alertEl = el('div', 'subject-draft-alert');
+          alertEl.appendChild(createSvgIcon([
+            'M10 4.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z',
+            'M10 7v3.2l2.2 1.3'
+          ], 15));
+          alertEl.appendChild(document.createTextNode(draft.label));
+          card.appendChild(alertEl);
+        }
+        const pct = mpSum.exTotal ? Math.round((mpSum.masteredEx / mpSum.exTotal) * 100) : 0;
+        const progWrap = el('div', 'subject-progress-wrap');
+        const metrics = el('div', 'topic-metrics');
+        metrics.appendChild(el('span', '', `Bài CM vững: ${mpSum.masteredEx}/${mpSum.exTotal} • Định lí: ${mpSum.masteredConcepts}/${mpSum.conceptTotal}`));
+        metrics.appendChild(el('span', '', mpSum.bestScore !== null ? `Cao nhất: ${formatScore(mpSum.bestScore)}đ` : `${mpSum.starredCount} sao`));
+        progWrap.appendChild(metrics);
+        const track = el('div', 'progress-track');
+        track.setAttribute('role', 'progressbar');
+        track.setAttribute('aria-label', `Tiến độ học phần ${subj.code}`);
+        track.setAttribute('aria-valuemin', '0');
+        track.setAttribute('aria-valuemax', String(mpSum.exTotal));
+        track.setAttribute('aria-valuenow', String(mpSum.masteredEx));
+        const fill = el('div', 'progress-fill');
+        fill.style.width = `${pct}%`;
+        fill.style.background = subj.accentVar || subj.accent;
+        track.appendChild(fill);
+        progWrap.appendChild(track);
+        card.appendChild(progWrap);
+      }
 
       // Ready Subject: Draft Banner + Progress Meter
       if (ready && bank) {
@@ -4864,12 +5101,27 @@
     saveGlobalSettings();
   }
 
-  function applyFontScale(scale) {
-    const clamped = Math.max(0.88, Math.min(1.28, Number(Number(scale || 1).toFixed(2))));
+  function applyFontScale(scale, showFeedback) {
+    const clamped = Math.max(0.84, Math.min(1.40, Number(Number(scale || 1).toFixed(2))));
+    const pct = Math.round(clamped * 100);
     document.documentElement.style.setProperty('--quiz-font-scale', clamped);
+    document.documentElement.style.setProperty('--font-scale', clamped);
     globalSettings.fontScale = clamped;
     saveGlobalSettings();
-    announceSR(`Tỉ lệ cỡ chữ câu hỏi: ${Math.round(clamped * 100)}%`);
+    const resetBtn = $('btnFontReset');
+    if (resetBtn) {
+      resetBtn.textContent = clamped === 1 ? 'A' : `${pct}%`;
+      resetBtn.title = `Cỡ chữ hiện tại: ${pct}% (bấm để đặt lại 100%)`;
+      resetBtn.classList.toggle('is-scaled', clamped !== 1);
+    }
+    const decBtn = $('btnFontDec');
+    const incBtn = $('btnFontInc');
+    if (decBtn) decBtn.disabled = clamped <= 0.84;
+    if (incBtn) incBtn.disabled = clamped >= 1.40;
+    announceSR(`Tỉ lệ cỡ chữ: ${pct}%`);
+    if (showFeedback && typeof showToast === 'function') {
+      showToast(`Cỡ chữ: ${pct}%`, 'info');
+    }
   }
 
   function getFocusableElements(root) {
@@ -4902,12 +5154,18 @@
   }
 
   function exportProgressJson() {
-    if (activeSubjectId && !isPreviewMode) {
+    if (activeSubjectId && !isPreviewMode && !isCustomEngineSubject(activeSubject)) {
       saveSubjectState(activeSubjectId, state);
     }
     const subjectsData = {};
     SUBJECTS.forEach((subj) => {
-      subjectsData[subj.id] = loadSubjectState(subj.id);
+      if (isEssaySubject(subj) && window.ZINCATE_ESSAY) {
+        subjectsData[subj.id] = window.ZINCATE_ESSAY.loadEssayState(subj.id);
+      } else if (isMathProofSubject(subj) && window.ZINCATE_MATH_PROOF) {
+        subjectsData[subj.id] = window.ZINCATE_MATH_PROOF.loadState(subj.id);
+      } else {
+        subjectsData[subj.id] = loadSubjectState(subj.id);
+      }
     });
     const payload = {
       format: 'zincate-multi-quiz-v2',
@@ -4948,10 +5206,21 @@
           }
           SUBJECTS.forEach((subj) => {
             if (parsed.subjects[subj.id]) {
-              const norm = normalizeSubjectStateObj(parsed.subjects[subj.id]);
-              localStorage.setItem(stateStorageKey(subj.id), JSON.stringify(norm));
+              if (isEssaySubject(subj) && window.ZINCATE_ESSAY) {
+                const norm = window.ZINCATE_ESSAY.normalizeEssayState(parsed.subjects[subj.id]);
+                localStorage.setItem(stateStorageKey(subj.id), JSON.stringify(norm));
+              } else if (isMathProofSubject(subj) && window.ZINCATE_MATH_PROOF) {
+                const norm = window.ZINCATE_MATH_PROOF.normalizeState(parsed.subjects[subj.id]);
+                localStorage.setItem(stateStorageKey(subj.id), JSON.stringify(norm));
+              } else {
+                const norm = normalizeSubjectStateObj(parsed.subjects[subj.id]);
+                localStorage.setItem(stateStorageKey(subj.id), JSON.stringify(norm));
+              }
             }
           });
+        } else if (window.ZINCATE_ESSAY && (parsed.format === 'zincate-ppdh-toan1' || (parsed.status && typeof parsed.status === 'object' && !parsed.progress))) {
+          const norm = window.ZINCATE_ESSAY.normalizeEssayState(parsed);
+          localStorage.setItem(stateStorageKey('ppdh1'), JSON.stringify(norm));
         } else if (typeof parsed.progress === 'object') {
           // Legacy single-subject COMM004 backup
           const norm = normalizeSubjectStateObj(parsed);
@@ -4965,7 +5234,13 @@
         }
 
         if (activeSubjectId) {
-          state = loadSubjectState(activeSubjectId);
+          if (isEssaySubject(activeSubject) && window.ZINCATE_ESSAY) {
+            window.ZINCATE_ESSAY.activate(activeSubject);
+          } else if (isMathProofSubject(activeSubject) && window.ZINCATE_MATH_PROOF) {
+            window.ZINCATE_MATH_PROOF.activate(activeSubject);
+          } else {
+            state = loadSubjectState(activeSubjectId);
+          }
           updateNavBadge();
         }
         applyTheme(globalSettings.theme);
@@ -5208,9 +5483,9 @@
 
     // Global Appearance & Modals
     $('btnThemeToggle').addEventListener('click', () => applyTheme(globalSettings.theme === 'dark' ? 'light' : 'dark'));
-    $('btnFontDec').addEventListener('click', () => applyFontScale(globalSettings.fontScale - 0.08));
-    $('btnFontReset').addEventListener('click', () => applyFontScale(1));
-    $('btnFontInc').addEventListener('click', () => applyFontScale(globalSettings.fontScale + 0.08));
+    $('btnFontDec').addEventListener('click', () => applyFontScale(globalSettings.fontScale - 0.08, true));
+    $('btnFontReset').addEventListener('click', () => applyFontScale(1, true));
+    $('btnFontInc').addEventListener('click', () => applyFontScale(globalSettings.fontScale + 0.08, true));
 
     $('btnConfirmSubmitNow').addEventListener('click', () => {
       const fn = pendingSubmitAction;
@@ -5240,6 +5515,28 @@
     $('btnResetCurrentSubject').addEventListener('click', () => {
       if (!activeSubjectId) return;
       if (!window.confirm(`Xóa toàn bộ tiến độ học tập của môn ${activeSubject.code}?`)) return;
+      if (isEssaySubject(activeSubject) && window.ZINCATE_ESSAY) {
+        window.ZINCATE_ESSAY.stopTimer();
+        localStorage.removeItem(sessionStorageKey(activeSubjectId));
+        window.ZINCATE_ESSAY.saveEssayState(activeSubjectId, window.ZINCATE_ESSAY.defaultEssayState());
+        window.ZINCATE_ESSAY.activate(activeSubject);
+        updateNavBadge();
+        closeModal('backupModal');
+        handleHashChange();
+        showToast(`Đã xóa tiến độ môn ${activeSubject.code}.`);
+        return;
+      }
+      if (isMathProofSubject(activeSubject) && window.ZINCATE_MATH_PROOF) {
+        window.ZINCATE_MATH_PROOF.stopTimer();
+        localStorage.removeItem(sessionStorageKey(activeSubjectId));
+        window.ZINCATE_MATH_PROOF.saveState(activeSubjectId, window.ZINCATE_MATH_PROOF.defaultState());
+        window.ZINCATE_MATH_PROOF.activate(activeSubject);
+        updateNavBadge();
+        closeModal('backupModal');
+        handleHashChange();
+        showToast(`Đã đặt lại tiến độ môn ${activeSubject.code}.`);
+        return;
+      }
       if (exam.timerId) clearInterval(exam.timerId);
       resetRuntimeSessions();
       localStorage.removeItem(sessionStorageKey(activeSubjectId));
@@ -5303,6 +5600,13 @@
         e.preventDefault();
         openModal('shortcutsModal');
         return;
+      }
+
+      if (activeSubject && isEssaySubject(activeSubject) && window.ZINCATE_ESSAY) {
+        if (window.ZINCATE_ESSAY.handleKeydown(e, currentRouteView)) return;
+      }
+      if (activeSubject && isMathProofSubject(activeSubject) && window.ZINCATE_MATH_PROOF) {
+        if (window.ZINCATE_MATH_PROOF.handleKeydown(e, currentRouteView)) return;
       }
 
       const inPractice = currentRouteView === 'practice' && practice.active;
@@ -5392,6 +5696,20 @@
   }
 
   function init() {
+    if (window.ZINCATE_ESSAY) {
+      window.ZINCATE_ESSAY.initHost({
+        navigateHash,
+        showToast,
+        updateNavBadge
+      });
+    }
+    if (window.ZINCATE_MATH_PROOF) {
+      window.ZINCATE_MATH_PROOF.initHost({
+        navigateHash,
+        showToast,
+        updateNavBadge
+      });
+    }
     applyTheme(globalSettings.theme);
     applyFontScale(globalSettings.fontScale);
     bindEvents();

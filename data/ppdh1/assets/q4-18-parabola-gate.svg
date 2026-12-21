@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 280" width="520" height="280" role="img">
+  <rect width="520" height="280" rx="10" fill="#ffffff"/>
+
+  <style>
+    .math { font-family: 'Lora', 'Georgia', serif; font-style: italic; font-weight: 600; fill: #0f172a; }
+    .math-b { font-family: 'Lora', 'Georgia', serif; font-weight: 700; fill: #0f172a; }
+    .dim { font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; font-weight: 600; fill: #1e293b; }
+    .dim-accent { font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; font-weight: 700; fill: #b45309; }
+    .dim-teal { font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; font-weight: 700; fill: #0f766e; }
+    .axis { stroke: #334155; stroke-width: 1.7; fill: none; }
+    .hidden { stroke: #64748b; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; }
+    .solid { stroke: #1b365d; stroke-width: 2.1; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .dim-line { stroke: #475569; stroke-width: 1.3; fill: none; }
+    .aux { stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4,3; fill: none; }
+  </style>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#b45309"/>
+    </marker>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#b45309" stroke-width="1.3" stroke-opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-clay" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#9a3412" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="bricks" width="24" height="12" patternUnits="userSpaceOnUse">
+      <rect width="24" height="12" fill="#b45309" fill-opacity="0.22"/>
+      <path d="M0 0 H24 M0 6 H24 M12 0 V6 M0 6 V12 M24 6 V12" stroke="#9a3412" stroke-width="1" stroke-opacity="0.55" fill="none"/>
+    </pattern>
+    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="cylSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.65"/>
+      <stop offset="35%" stop-color="#f8fafc" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#bfdbfe" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground band -->
+  <rect x="30" y="232" width="460" height="16" rx="3" fill="#e2e8f0"/>
+  <line x1="30" y1="232" x2="490" y2="232" stroke="#334155" stroke-width="2.2"/>
+
+  <!-- Parabolic archway LED panel fill -->
+  <path d="M 140 232 Q 260 -128 380 232 Z" fill="url(#archFill)"/>
+
+  <!-- Subtle decorative LED grid lines inside arch (clipped) -->
+  <clipPath id="archClip">
+    <path d="M 140 232 Q 260 -128 380 232 Z"/>
+  </clipPath>
+  <g clip-path="url(#archClip)" stroke="#3b82f6" stroke-width="0.9" stroke-opacity="0.22">
+    <line x1="170" y1="50" x2="170" y2="232"/>
+    <line x1="200" y1="50" x2="200" y2="232"/>
+    <line x1="230" y1="50" x2="230" y2="232"/>
+    <line x1="290" y1="50" x2="290" y2="232"/>
+    <line x1="320" y1="50" x2="320" y2="232"/>
+    <line x1="350" y1="50" x2="350" y2="232"/>
+    <line x1="140" y1="100" x2="380" y2="100"/>
+    <line x1="140" y1="145" x2="380" y2="145"/>
+    <line x1="140" y1="190" x2="380" y2="190"/>
+  </g>
+
+  <!-- Crisp parabolic arch rim -->
+  <path d="M 140 232 Q 260 -128 380 232" fill="none" stroke="#1b365d" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Center height dimension: 4 m -->
+  <line x1="260" y1="56" x2="260" y2="228" class="dim-line" stroke-dasharray="5,4" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+  <polyline points="260,220 271,220 271,232" fill="none" stroke="#475569" stroke-width="1.2"/>
+  <rect x="268" y="132" width="38" height="22" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="287" y="147" text-anchor="middle" class="dim" font-size="13.5">4 m</text>
+
+  <!-- Base width dimension: 4 m -->
+  <line x1="140" y1="260" x2="380" y2="260" class="dim-line" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+  <line x1="140" y1="236" x2="140" y2="266" class="aux"/>
+  <line x1="380" y1="236" x2="380" y2="266" class="aux"/>
+  <rect x="240" y="249" width="40" height="20" rx="4" fill="#ffffff"/>
+  <text x="260" y="264" text-anchor="middle" class="dim" font-size="13.5">4 m</text>
+
+</svg>

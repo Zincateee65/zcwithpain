@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 285" width="520" height="285" role="img">
+  <rect width="520" height="285" rx="10" fill="#ffffff"/>
+
+  <style>
+    .math { font-family: 'Lora', 'Georgia', serif; font-style: italic; font-weight: 600; fill: #0f172a; }
+    .math-b { font-family: 'Lora', 'Georgia', serif; font-weight: 700; fill: #0f172a; }
+    .dim { font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; font-weight: 600; fill: #1e293b; }
+    .dim-accent { font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; font-weight: 700; fill: #b45309; }
+    .dim-teal { font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; font-weight: 700; fill: #0f766e; }
+    .axis { stroke: #334155; stroke-width: 1.7; fill: none; }
+    .hidden { stroke: #64748b; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; }
+    .solid { stroke: #1b365d; stroke-width: 2.1; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .dim-line { stroke: #475569; stroke-width: 1.3; fill: none; }
+    .aux { stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4,3; fill: none; }
+  </style>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#b45309"/>
+    </marker>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#b45309" stroke-width="1.3" stroke-opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-clay" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#9a3412" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="bricks" width="24" height="12" patternUnits="userSpaceOnUse">
+      <rect width="24" height="12" fill="#b45309" fill-opacity="0.22"/>
+      <path d="M0 0 H24 M0 6 H24 M12 0 V6 M0 6 V12 M24 6 V12" stroke="#9a3412" stroke-width="1" stroke-opacity="0.55" fill="none"/>
+    </pattern>
+    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="cylSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.65"/>
+      <stop offset="35%" stop-color="#f8fafc" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#bfdbfe" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shaded triangle OAB -->
+  <polygon points="90.0,240.0 252.8,240.0 90.0,125.8" fill="#dbeafe" fill-opacity="0.55"/>
+
+  <!-- Axes -->
+  <line x1="45" y1="240.0" x2="470" y2="240.0" class="axis" marker-end="url(#arr)"/>
+  <line x1="90.0" y1="268" x2="90.0" y2="22" class="axis" marker-end="url(#arr)"/>
+  <text x="476" y="245.0" class="math" font-size="16">x</text>
+  <text x="74.0" y="28" class="math" font-size="16">y</text>
+  <text x="72.0" y="258.0" class="math" font-size="16">O</text>
+
+  <!-- Right angle at O -->
+  <polyline points="90.0,228.0 102.0,228.0 102.0,240.0" fill="none" stroke="#334155" stroke-width="1.3"/>
+
+  <!-- Hyperbola branch (H) -->
+  <polyline points="116.4,64.0 120.8,89.1 125.2,108.0 129.6,122.7 134.0,134.4 138.4,144.0 142.8,152.0 147.2,158.8 151.6,164.6 156.0,169.6 160.4,174.0 164.8,177.9 169.2,181.3 173.6,184.4 178.0,187.2 182.4,189.7 186.8,192.0 191.2,194.1 195.6,196.0 200.0,197.8 204.4,199.4 208.8,200.9 213.2,202.3 217.6,203.6 222.0,204.8 226.4,205.9 230.8,207.0 235.2,208.0 239.6,208.9 244.0,209.8 248.4,210.7 252.8,211.5 257.2,212.2 261.6,212.9 266.0,213.6 270.4,214.2 274.8,214.9 279.2,215.4 283.6,216.0 288.0,216.5 292.4,217.0 296.8,217.5 301.2,218.0 305.6,218.4 310.0,218.9 314.4,219.3 318.8,219.7 323.2,220.1 327.6,220.4 332.0,220.8 336.4,221.1 340.8,221.5 345.2,221.8 349.6,222.1 354.0,222.4 358.4,222.7 362.8,223.0 367.2,223.2 371.6,223.5 376.0,223.8 380.4,224.0 384.8,224.2 389.2,224.5 393.6,224.7 398.0,224.9 402.4,225.1 406.8,225.3 411.2,225.5 415.6,225.7" fill="none" stroke="#1b365d" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="395" y="196" class="math" font-size="15">(H)</text>
+
+  <!-- Tangent line at M -->
+  <line x1="72.0" y1="113.2" x2="276.8" y2="256.8" stroke="#c2410c" stroke-width="2.1"/>
+
+  <!-- Points M, A, B -->
+  <circle cx="171.4" cy="182.9" r="4.8" fill="#c2410c"/>
+  <circle cx="252.8" cy="240.0" r="4.5" fill="#1b365d"/>
+  <circle cx="90.0" cy="125.8" r="4.5" fill="#1b365d"/>
+
+  <text x="181.4" y="174.9" class="math-b" font-size="16">M</text>
+  <text x="248.8" y="260.0" class="math-b" font-size="16">A</text>
+  <text x="70.0" y="130.8" class="math-b" font-size="16">B</text>
+
+</svg>

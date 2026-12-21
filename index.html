@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zincate · Thư viện ôn tập đa môn học</title>
   <meta name="author" content="Zincate" />
-  <meta name="description" content="Thư viện ôn luyện trắc nghiệm đa môn học chuẩn ma trận đề thi — PTCTNT (COMM004), Đánh giá trong giáo dục (COMM005), Tư tưởng Hồ Chí Minh (POLI202) và Lịch sử Đảng Cộng sản Việt Nam (POLI204)." />
+  <meta name="description" content="Thư viện ôn luyện trắc nghiệm đa môn học chuẩn ma trận đề thi — PTCTNT (COMM004), Đánh giá trong giáo dục (COMM005), Tư tưởng Hồ Chí Minh (POLI202), Lịch sử Đảng Cộng sản Việt Nam (POLI204) và Lí luận & PPDH môn Toán I (MATH352A)." />
   <meta property="og:title" content="Zincate · Thư viện ôn tập đa môn học" />
   <meta property="og:description" content="Hệ thống luyện tập và thi thử đa môn học chuẩn ma trận — Zincate Edition." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='2' y='2' width='32' height='32' rx='8' fill='%231b365d'/%3E%3Cpath d='M10.5 11.5h15L11 24.5h14.5' stroke='%23fbf9f5' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='25.5' cy='24.5' r='2.1' fill='%23d4954a'/%3E%3C/svg%3E" />
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=28" />
 </head>
 <body>
   <a class="skip-link" href="#appRoot">Bỏ qua điều hướng đến nội dung chính</a>
@@ -54,7 +54,7 @@
             <path d="M4 4.5h12M4 10h8M4 15.5h6" />
             <path d="M13.5 13.5l3-3 1.5 1.5-3 3H13.5v-1.5z" />
           </svg>
-          <span>Luyện theo Chương</span>
+          <span id="navPracticeLabel">Luyện theo Chương</span>
         </button>
         <button type="button" class="nav-btn" data-view="exam">
           <svg class="ui-icon" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
@@ -67,7 +67,7 @@
           <svg class="ui-icon" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
             <path d="M10 3.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L10 14l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L10 3.2z" />
           </svg>
-          <span>Câu sai &amp; Sao</span>
+          <span id="navReviewLabel">Câu sai &amp; Sao</span>
           <span class="nav-badge" id="navReviewBadge" hidden>0</span>
         </button>
       </nav>
@@ -133,12 +133,12 @@
       <div class="section-header lobby-section-header">
         <div>
           <h2>Danh mục Học phần</h2>
-          <p class="muted" id="lobbyTotalMeta">4 học phần • Lưu trữ tách biệt theo từng môn</p>
+          <p class="muted" id="lobbyTotalMeta">6 học phần • Lưu trữ tách biệt theo từng môn</p>
         </div>
-        <div class="segmented" id="lobbyStatusFilter" role="group" aria-label="Lọc học phần theo trạng thái">
-          <button type="button" class="seg-btn active" data-lfilter="all" aria-pressed="true">Tất cả (4)</button>
-          <button type="button" class="seg-btn" data-lfilter="ready" aria-pressed="false">Sẵn sàng</button>
-          <button type="button" class="seg-btn" data-lfilter="soon" aria-pressed="false">Sắp ra mắt</button>
+        <div class="segmented" id="lobbyStatusFilter" role="group" aria-label="Lọc học phần theo nhóm môn">
+          <button type="button" class="seg-btn active" data-lfilter="all" aria-pressed="true">Tất cả (6)</button>
+          <button type="button" class="seg-btn" data-lfilter="general" aria-pressed="false">Môn chung</button>
+          <button type="button" class="seg-btn" data-lfilter="major" aria-pressed="false">Chuyên ngành</button>
         </div>
       </div>
 
@@ -147,6 +147,7 @@
 
     <!-- ==================== VIEW 1: SUBJECT DASHBOARD ==================== -->
     <section class="view" id="view-dashboard" aria-label="Trang tổng quan học phần">
+      <div id="essayDashboardRoot" class="essay-view-root" hidden></div>
       <div id="resumeSessionBanner" class="resume-banner" hidden></div>
 
       <div class="hero-card" id="subjectHeroCard">
@@ -247,6 +248,7 @@
 
     <!-- ==================== VIEW 2: PRACTICE ==================== -->
     <section class="view" id="view-practice" aria-label="Luyện tập theo Chương">
+      <div id="essayPracticeRoot" class="essay-view-root" hidden></div>
       <div class="panel filter-panel" id="practiceFilterPanel">
         <div class="filter-header">
           <div>
@@ -391,6 +393,7 @@
 
     <!-- ==================== VIEW 3: MOCK EXAM ==================== -->
     <section class="view" id="view-exam" aria-label="Thi thử chuẩn Ma trận">
+      <div id="essayExamRoot" class="essay-view-root" hidden></div>
       <div id="examSetupView" class="panel exam-setup-card">
         <div class="exam-setup-top">
           <div>
@@ -506,6 +509,7 @@
 
     <!-- ==================== VIEW 4: REVIEW ==================== -->
     <section class="view" id="view-review" aria-label="Ôn tập câu sai và câu đánh dấu">
+      <div id="essayReviewRoot" class="essay-view-root" hidden></div>
       <div class="panel">
         <div class="panel-header wrap-gap">
           <div>
@@ -575,6 +579,9 @@
     </section>
   </main>
 
+  <!-- Dedicated Print Sheet for Official HNUE Essay Exams -->
+  <div id="essayPrintSheet" class="essay-print-sheet" aria-hidden="true"></div>
+
   <!-- Branded Editorial Footer -->
   <footer class="site-footer" role="contentinfo">
     <div class="site-footer-inner">
@@ -591,7 +598,7 @@
         <span id="footerCourseLabel">Thư viện ôn tập đa môn học</span>
       </div>
       <div class="site-footer-meta">
-        <span id="footerBankMeta">COMM004 • COMM005 • POLI202 • POLI204</span>
+        <span id="footerBankMeta">COMM004 • COMM005 • POLI202 • POLI204 • MATH352A</span>
         <span class="site-footer-sep" aria-hidden="true">•</span>
         <span>© 2026 Zincate</span>
       </div>
@@ -652,6 +659,10 @@
           <li><span>Gắn cờ xem lại câu hiện tại</span><kbd>F</kbd></li>
           <li><span>Mở / đóng bảng phím tắt</span><kbd>?</kbd></li>
           <li><span>Đóng hộp thoại</span><kbd>Esc</kbd></li>
+          <li><span>Môn Tự luận: Chấm mức độ (Chưa / Khung / Vững)</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span></li>
+          <li><span>Môn Tự luận: Lật đáp án (Active Recall)</span><kbd>R</kbd></li>
+          <li><span>Môn Tự luận: Bật / tắt Che từ khóa (Cloze)</span><kbd>C</kbd></li>
+          <li><span>Môn Tự luận: Gạch ý nhanh ↔ Chuẩn đề cương</span><kbd>D</kbd></li>
         </ul>
       </div>
     </div>
@@ -673,9 +684,22 @@
   <script src="data/lsd/chuong2_1945_1975.js?v=1"></script>
   <script src="data/lsd/chuong3_1975_nay.js?v=1"></script>
   <script src="data/lsd/chuong4_tong_ket.js?v=1"></script>
+  <script src="data/ppdh1/theory_41.js?v=2"></script>
+  <script src="data/ppdh1/practical_q4.js?v=2"></script>
+  <script src="data/ppdh1/past_exams.js?v=1"></script>
+  <script src="data/math211a/concepts.js?v=4"></script>
+  <script src="data/math211a/algorithms.js?v=3"></script>
+  <script src="data/math211a/examples.js?v=2"></script>
+  <script src="data/math211a/calc_exercises.js?v=1"></script>
+  <script src="data/math211a/proof_exercises.js?v=1"></script>
+  <script src="data/math211a/past_exams.js?v=1"></script>
+  <script src="data/math211a/exam_bank.js?v=1"></script>
   <script src="data/preview_samples.js?v=1"></script>
-  <script src="subjects.js?v=4"></script>
+  <script src="subjects.js?v=9"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script src="app.js?v=13"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script src="essay-engine.js?v=5"></script>
+  <script src="math-proof-engine.js?v=8"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

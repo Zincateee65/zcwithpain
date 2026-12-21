@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 275" width="520" height="275" role="img">
+  <rect width="520" height="275" rx="10" fill="#ffffff"/>
+
+  <style>
+    .math { font-family: 'Lora', 'Georgia', serif; font-style: italic; font-weight: 600; fill: #0f172a; }
+    .math-b { font-family: 'Lora', 'Georgia', serif; font-weight: 700; fill: #0f172a; }
+    .dim { font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; font-weight: 600; fill: #1e293b; }
+    .dim-accent { font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; font-weight: 700; fill: #b45309; }
+    .dim-teal { font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; font-weight: 700; fill: #0f766e; }
+    .axis { stroke: #334155; stroke-width: 1.7; fill: none; }
+    .hidden { stroke: #64748b; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; }
+    .solid { stroke: #1b365d; stroke-width: 2.1; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .dim-line { stroke: #475569; stroke-width: 1.3; fill: none; }
+    .aux { stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4,3; fill: none; }
+  </style>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#b45309"/>
+    </marker>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#b45309" stroke-width="1.3" stroke-opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-clay" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#9a3412" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="bricks" width="24" height="12" patternUnits="userSpaceOnUse">
+      <rect width="24" height="12" fill="#b45309" fill-opacity="0.22"/>
+      <path d="M0 0 H24 M0 6 H24 M12 0 V6 M0 6 V12 M24 6 V12" stroke="#9a3412" stroke-width="1" stroke-opacity="0.55" fill="none"/>
+    </pattern>
+    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="cylSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.65"/>
+      <stop offset="35%" stop-color="#f8fafc" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#bfdbfe" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- LEFT: Flat square sheet -->
+  <rect x="48" y="48" width="168" height="168" fill="#f1f5f9" stroke="#1b365d" stroke-width="2.1"/>
+
+  <!-- 4 cut-out corner squares (hatched terracotta) -->
+  <rect x="48" y="48" width="34" height="34" fill="#fed7aa" fill-opacity="0.7" stroke="#c2410c" stroke-width="1.5"/>
+  <rect x="48" y="48" width="34" height="34" fill="url(#hatch)"/>
+  <rect x="182" y="48" width="34" height="34" fill="#fed7aa" fill-opacity="0.7" stroke="#c2410c" stroke-width="1.5"/>
+  <rect x="182" y="48" width="34" height="34" fill="url(#hatch)"/>
+  <rect x="48" y="182" width="34" height="34" fill="#fed7aa" fill-opacity="0.7" stroke="#c2410c" stroke-width="1.5"/>
+  <rect x="48" y="182" width="34" height="34" fill="url(#hatch)"/>
+  <rect x="182" y="182" width="34" height="34" fill="#fed7aa" fill-opacity="0.7" stroke="#c2410c" stroke-width="1.5"/>
+  <rect x="182" y="182" width="34" height="34" fill="url(#hatch)"/>
+
+  <!-- Inner fold lines (dashed) -->
+  <rect x="82" y="82" width="100" height="100" fill="#dbeafe" fill-opacity="0.45" stroke="#1b365d" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <!-- Corner dimension x -->
+  <text x="65" y="41" text-anchor="middle" class="math" font-size="15">x</text>
+  <text x="36" y="70" text-anchor="middle" class="math" font-size="15">x</text>
+
+  <!-- Total side dimension 12 dm -->
+  <line x1="48" y1="238" x2="216" y2="238" class="dim-line" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+  <line x1="48" y1="220" x2="48" y2="244" class="aux"/>
+  <line x1="216" y1="220" x2="216" y2="244" class="aux"/>
+  <text x="132" y="256" text-anchor="middle" class="dim" font-size="13">12 dm</text>
+
+  <!-- Transition arrow -->
+  <line x1="234" y1="132" x2="274" y2="132" stroke="#1b365d" stroke-width="2.4" marker-end="url(#arr)"/>
+
+  <!-- RIGHT: Folded 3D open-top box -->
+  <!-- Back inner walls -->
+  <polygon points="345,94 465,94 465,152 345,152" fill="#cbd5e1" stroke="#64748b" stroke-width="1.3"/>
+  <polygon points="300,136 345,94 345,152 300,194" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3"/>
+  <!-- Inner bottom -->
+  <polygon points="300,194 420,194 465,152 345,152" fill="#bfdbfe" fill-opacity="0.7" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <!-- Front & right outer walls -->
+  <polygon points="300,136 420,136 420,194 300,194" fill="#f8fafc" fill-opacity="0.92" stroke="#1b365d" stroke-width="2.1" stroke-linejoin="round"/>
+  <polygon points="420,136 465,94 465,152 420,194" fill="#e2e8f0" fill-opacity="0.92" stroke="#1b365d" stroke-width="2.1" stroke-linejoin="round"/>
+  <!-- Top open rim -->
+  <polyline points="300,136 345,94 465,94" fill="none" stroke="#1b365d" stroke-width="2.1" stroke-linejoin="round"/>
+
+  <!-- Box height x -->
+  <line x1="482" y1="94" x2="482" y2="152" class="dim-line" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+  <text x="492" y="128" class="math" font-size="16">x</text>
+
+</svg>
