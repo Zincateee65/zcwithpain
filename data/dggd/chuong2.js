@@ -178,7 +178,7 @@ window.QUIZ_DATA.dggd.push(
       "Giáo dục thể chất; Tin học; Nội dung giáo dục của địa phương; Hoạt động trải nghiệm, hướng nghiệp"
     ],
     "answer": 0,
-    "explanation": "Khoản 3 Điều 5 Thông tư 22/2021/TT-BGDĐT quy định đánh giá bằng nhận xét (mức Đạt / Chưa đạt) đối với đúng bốn môn/hoạt động: Giáo dục thể chất; Nghệ thuật (Âm nhạc, Mĩ thuật); Nội dung giáo dục của địa phương; Hoạt động trải nghiệm, hướng nghiệp (đáp án A). Các môn Giáo dục công dân (B), Giáo dục quốc phòng và an ninh (C), Tin học (D) đều đánh giá bằng nhận xét kết hợp điểm số.",
+    "explanation": "Thông tư 22/2021/TT-BGDĐT quy định đánh giá bằng nhận xét (mức Đạt / Chưa đạt) đối với đúng bốn môn/hoạt động: Giáo dục thể chất; Nghệ thuật (Âm nhạc, Mĩ thuật); Nội dung giáo dục của địa phương; Hoạt động trải nghiệm, hướng nghiệp (đáp án A). Các môn Giáo dục công dân (B), Giáo dục quốc phòng và an ninh (C), Tin học (D) đều đánh giá bằng nhận xét kết hợp điểm số.",
     "optionRationales": [
       "Đúng: Thông tư 22/2021/TT-BGDĐT quy định chính xác bốn môn/hoạt động đánh giá bằng nhận xét là Giáo dục thể chất; Nghệ thuật; Nội dung giáo dục của địa phương; Hoạt động trải nghiệm, hướng nghiệp.",
       "Sai: Giáo dục công dân là môn học đánh giá bằng nhận xét kết hợp đánh giá bằng điểm số theo thang điểm 10.",
@@ -202,7 +202,7 @@ window.QUIZ_DATA.dggd.push(
     "cognitiveLevel": "van-dung",
     "tag": "tt-27-22",
     "context": "Đầu năm học, một tổ chuyên môn ở trường THPT dự kiến đưa vào kế hoạch kiểm tra định kì gồm 01 bài giữa kì cho cụm chuyên đề học tập Vật lí và 02 bài kiểm tra giữa kì cho môn Vật lí chính khóa trong học kì I.",
-    "question": "Căn cứ Điều 7 Thông tư 22/2021/TT-BGDĐT, tổ chuyên môn cần điều chỉnh kế hoạch trên như thế nào để đúng quy định?",
+    "question": "Căn cứ quy định về đánh giá định kì trong Thông tư 22/2021/TT-BGDĐT, tổ chuyên môn cần điều chỉnh kế hoạch trên như thế nào để đúng quy định?",
     "options": [
       "Giữ nguyên bài kiểm tra giữa kì cụm chuyên đề nhưng giảm môn chính khóa xuống 01 lần giữa kì",
       "Bỏ bài kiểm tra giữa kì cụm chuyên đề nhưng vẫn giữ 02 lần giữa kì cho môn Vật lí chính khóa",
@@ -210,11 +210,11 @@ window.QUIZ_DATA.dggd.push(
       "Gộp điểm ĐGĐK của cụm chuyên đề vào bài cuối kì môn chính khóa theo hình thức bài kiểm tra viết"
     ],
     "answer": 2,
-    "explanation": "Theo Điều 7 Thông tư 22/2021/TT-BGDĐT, đánh giá định kì không thực hiện đối với cụm chuyên đề học tập; đồng thời mỗi học kì, mỗi môn học chỉ có 01 lần (hoặc 01 điểm) đánh giá giữa kì và 01 lần đánh giá cuối kì qua bài kiểm tra, bài thực hành hoặc dự án học tập (đáp án C). A và B chỉ sửa đúng một nửa; D tự ý gộp điểm trái quy định.",
+    "explanation": "Theo quy định về đánh giá định kì trong Thông tư 22/2021/TT-BGDĐT, đánh giá định kì không thực hiện đối với cụm chuyên đề học tập; đồng thời mỗi học kì, mỗi môn học chỉ có 01 lần (hoặc 01 điểm) đánh giá giữa kì và 01 lần đánh giá cuối kì qua bài kiểm tra, bài thực hành hoặc dự án học tập (đáp án C). A và B chỉ sửa đúng một nửa; D tự ý gộp điểm trái quy định.",
     "optionRationales": [
       "Sai: Đúng một nửa khi điều chỉnh môn chính khóa về 01 lần giữa kì, nhưng vẫn sai vì Thông tư 22/2021 quy định không thực hiện ĐGĐK với cụm chuyên đề học tập.",
       "Sai: Đúng một nửa khi bỏ ĐGĐK cụm chuyên đề, nhưng sai vì mỗi học kì mỗi môn học chỉ có 01 lần đánh giá giữa kì, không tổ chức 02 lần.",
-      "Đúng: Đáp ứng đồng thời cả hai quy định tại Điều 7 Thông tư 22/2021: không thực hiện ĐGĐK với cụm chuyên đề học tập và chỉ tổ chức 01 lần giữa kì cho môn học.",
+      "Đúng: Đáp ứng đồng thời cả hai quy định của Thông tư 22/2021: không thực hiện ĐGĐK với cụm chuyên đề học tập và chỉ tổ chức 01 lần giữa kì cho môn học.",
       "Sai: Thông tư 22/2021 không quy định gộp điểm ĐGĐK của cụm chuyên đề vào bài cuối kì, hơn nữa kết quả cụm chuyên đề được tính vào điểm ĐGTX của môn học."
     ],
     "misconceptionTags": [
@@ -264,26 +264,26 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 3,
     "cognitiveLevel": "van-dung-cao",
     "tag": "tt-27-22",
-    "context": "Cuối năm học lớp 8, học sinh Minh có tất cả môn đánh giá bằng nhận xét đạt mức Đạt; mọi môn đánh giá bằng điểm số có ĐTBmcn từ 6,8 trở lên, trong đó 6 môn đạt từ 8,2 trở lên (nhưng Toán 7,6 và Ngữ văn 7,8); rèn luyện cả năm mức Tốt; nghỉ học 5 buổi có phép. Khi họp xét cuối năm, một giáo viên đề nghị xếp học tập mức Khá vì cả Toán lẫn Ngữ văn đều dưới 8,0.",
-    "question": "Theo Điều 9 Thông tư 22/2021/TT-BGDĐT, kết luận xếp loại kết quả học tập cả năm của Minh và lí giải nào sau đây là chính xác?",
+    "context": "Cuối học kì I lớp 8, khi tổng hợp kết quả theo Thông tư 22/2021/TT-BGDĐT, một nhóm giáo viên nêu hai đề xuất: (1) Với Hoạt động trải nghiệm, hướng nghiệp và Nội dung giáo dục của địa phương, nên chấm điểm theo thang điểm 10 để tạo sự công bằng giữa các môn học; (2) Việc đánh giá kết quả rèn luyện học kì I theo bốn mức chỉ nên căn cứ vào sổ theo dõi lỗi vi phạm nội quy của lớp, không cần tham khảo nhận xét về phẩm chất và năng lực đặc thù từ giáo viên các bộ môn.",
+    "question": "Thẩm định hai đề xuất trên theo Thông tư 22/2021/TT-BGDĐT, kết luận và hướng điều chỉnh nào sau đây chuẩn xác nhất?",
     "options": [
-      "Xếp mức Khá vì quy định hiện hành vẫn yêu cầu ít nhất môn Toán hoặc Ngữ văn đạt từ 8,0 trở lên",
-      "Xếp mức Khá vì mức Tốt đòi hỏi tối thiểu 8 môn đánh giá bằng điểm số phải đạt từ 8,0 trở lên",
-      "Xếp mức Đạt vì học sinh có 5 buổi nghỉ học trong năm và hai môn nền tảng đều chưa chạm mốc 8,0",
-      "Xếp mức Tốt vì mọi môn nhận xét Đạt, mọi môn điểm số từ 6,5 và có 6 môn từ 8,0 không phân môn chính"
+      "Chấp thuận đề xuất (1) để tạo động lực học mọi môn ngang nhau; giữ đề xuất (2) vì sổ nội quy dễ kiểm chứng",
+      "Bác bỏ đề xuất (1) vì hai nội dung này chỉ đánh giá thường xuyên; chấp thuận đề xuất (2) để tránh cảm tính",
+      "Chấp thuận đề xuất (1) ở riêng kì cuối năm học; bác bỏ đề xuất (2) vì rèn luyện chỉ lấy ý kiến ban cán sự lớp",
+      "Bác bỏ cả hai đề xuất: giữ đánh giá bằng nhận xét hai mức và căn cứ yêu cầu cần đạt về phẩm chất, năng lực"
     ],
     "answer": 3,
-    "explanation": "Theo Khoản 2 Điều 9 Thông tư 22/2021/TT-BGDĐT, học sinh đạt kết quả học tập mức Tốt khi: (1) tất cả các môn đánh giá bằng nhận xét đạt mức Đạt; (2) tất cả các môn đánh giá bằng điểm số có ĐTBmcn từ 6,5 trở lên, trong đó có ít nhất 6 môn đạt từ 8,0 trở lên. Quy định mới bảo đảm công bằng giữa các môn học, không còn ràng buộc riêng Toán hay Ngữ văn phải từ 8,0; việc nghỉ 5 buổi cũng xa ngưỡng 45 buổi không được lên lớp. Vì vậy Minh đạt mức Tốt và đề nghị của giáo viên kia bị chi phối bởi quy chế cũ (đáp án D).",
+    "explanation": "Cả hai đề xuất đều trái với quy định và tinh thần của Thông tư 22/2021/TT-BGDĐT: (1) Hoạt động trải nghiệm, hướng nghiệp và Nội dung giáo dục của địa phương thuộc nhóm bốn môn/hoạt động đánh giá bằng nhận xét theo hai mức Đạt và Chưa đạt, không dùng thang điểm 10; (2) Kết quả rèn luyện trong từng học kì và cả năm (bốn mức: Tốt, Khá, Đạt, Chưa đạt) phải căn cứ vào yêu cầu cần đạt về phẩm chất chủ yếu và năng lực chung trong Chương trình tổng thể cùng yêu cầu cần đạt về năng lực đặc thù trong các chương trình môn học, không thu hẹp vào lỗi vi phạm nội quy (đáp án D).",
     "optionRationales": [
-      "Sai: Nhầm sang quy chế cũ (Thông tư 58/26); Thông tư 22/2021 đã bãi bỏ điều kiện ràng buộc riêng môn Toán hoặc Ngữ văn phải đạt từ 8,0 trở lên.",
-      "Sai: Sai ngưỡng định lượng; Điều 9 Thông tư 22/2021 quy định tối thiểu 6 môn đánh giá bằng điểm số đạt từ 8,0 trở lên, không phải 8 môn.",
-      "Sai: Nghỉ 5 buổi có phép không làm hạ bậc kết quả học tập (chỉ nghỉ quá 45 buổi mới không được lên lớp), và không có điều kiện môn nền tảng từ 8,0.",
-      "Đúng: Minh thỏa mãn đầy đủ cả ba tiêu chuẩn mức Tốt theo Điều 9 Thông tư 22/2021 mà không phân biệt môn chính – môn phụ, thể hiện tinh thần công bằng của GDPT 2018."
+      "Sai: Chấm thang điểm 10 cho HĐTN-HN và NDGDĐP trái quy định nhóm môn nhận xét, còn chỉ dựa vào sổ nội quy làm phiến diện căn cứ đánh giá rèn luyện.",
+      "Sai: Hai nội dung trên vẫn có đánh giá định kì bằng nhận xét (Đạt/Chưa đạt), và đánh giá rèn luyện bắt buộc phối hợp minh chứng phẩm chất, năng lực từ các môn học.",
+      "Sai: Không được chuyển sang chấm điểm ở cuối năm cho môn đánh giá bằng nhận xét, và ban cán sự lớp không thể thay thế căn cứ yêu cầu cần đạt từ tập thể giáo viên.",
+      "Đúng: Giữ đúng hình thức đánh giá bằng nhận xét (Đạt/Chưa đạt) cho hai nội dung giáo dục và căn cứ toàn diện vào yêu cầu cần đạt về phẩm chất chủ yếu, năng lực chung và năng lực đặc thù khi đánh giá kết quả rèn luyện bốn mức."
     ],
     "misconceptionTags": [
-      "threshold-error",
-      "threshold-error",
       "scope-confusion",
+      "partial-truth",
+      "classification-error",
       null
     ],
     "source": "Thông tư 22/2021/TT-BGDĐT; Tài liệu học phần COMM005 — Chương 2"
@@ -3044,9 +3044,9 @@ window.QUIZ_DATA.dggd.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "tt-27-22",
     "questionSetId": "COMM005-C2-SET-01",
-    "questionSetTitle": "Chùm câu hỏi: Xử lí hồ sơ đánh giá học kì theo Thông tư 22/2021/TT-BGDĐT",
-    "context": "Hồ sơ tổng hợp kết quả học kì I của học sinh Trần Gia Huy (lớp 10A2) do tổ chuyên môn rà soát trước khi chốt sổ:\n| Nhóm môn / Hoạt động | Tên môn học / Nội dung | Kết quả ghi nhận tạm thời | Ghi chú của giáo viên bộ môn |\n|---|---|---|---|\n| Đánh giá bằng nhận xét | Giáo dục thể chất | 8,0 điểm (Đạt) | Giáo viên đề nghị ghi thêm điểm số để tiện xếp hạng |\n| Đánh giá bằng nhận xét | Nghệ thuật (Âm nhạc); NDGDĐP; HĐTN-HN | Đều ở mức Đạt | Đánh giá qua sản phẩm thực hành và hồ sơ hoạt động |\n| Đánh giá bằng nhận xét kết hợp điểm số | Toán: 8,4; Ngữ văn: 8,1; Tiếng Anh: 8,6; Vật lí: 8,2; Hóa học: 8,0; Lịch sử: 8,5; Tin học: 7,4; Địa lí: 5,8 | ĐTBmhk tính từ 4 điểm ĐGTX, 1 điểm giữa kì, 1 điểm cuối kì | Bài kiểm tra giữa kì Tin học thực hiện dưới dạng dự án lập trình nhỏ |\n| Nội dung lựa chọn | Cụm chuyên đề học tập (Toán, Vật lí, Hóa học) | Chưa có bài kiểm tra định kì | Tổ trưởng băn khoăn có bắt buộc tổ chức kiểm tra giữa kì và cuối kì hay không |\n| Rèn luyện học kì I | Ý thức học tập, kỉ luật, hoạt động tập thể | Mức Tốt | Nghỉ 2 buổi có phép, chấp hành đầy đủ nội quy |",
-    "question": "Đối chiếu bảng hồ sơ của em Trần Gia Huy với Thông tư 22/2021/TT-BGDĐT, sai sót nào cần chỉnh sửa ở nhóm môn đánh giá bằng nhận xét?",
+    "questionSetTitle": "Chùm câu hỏi: Rà soát kế hoạch và hồ sơ đánh giá học kì theo Thông tư 22/2021/TT-BGDĐT",
+    "context": "Bảng rà soát kế hoạch và hồ sơ đánh giá học kì I của lớp 10A2 theo Thông tư 22/2021/TT-BGDĐT do tổ chuyên môn và giáo viên chủ nhiệm tổng hợp:\n| Nhóm nội dung đánh giá | Môn học / Hoạt động | Phương án thực hiện dự kiến | Ghi chú, vướng mắc cần rà soát |\n|---|---|---|---|\n| Đánh giá bằng nhận xét | Giáo dục thể chất | Ghi 8,0 điểm (Đạt) vào sổ tổng hợp | Giáo viên đề nghị ghi thêm điểm số để tiện xếp hạng |\n| Đánh giá bằng nhận xét | Nghệ thuật (Âm nhạc); NDGDĐP; HĐTN-HN | Đều ghi nhận xét mức Đạt hoặc Chưa đạt | Đánh giá qua sản phẩm thực hành và hồ sơ hoạt động |\n| Đánh giá bằng nhận xét kết hợp điểm số | Toán, Ngữ văn, Tiếng Anh, Vật lí, Hóa học, Lịch sử, Tin học, Địa lí | ĐGTX đa dạng; mỗi học kì 01 lần giữa kì và 01 lần cuối kì | Giữa kì Tin học tổ chức bằng dự án lập trình nhỏ; môn Địa lí chỉ chấm điểm số, bỏ qua nhận xét quá trình |\n| Nội dung lựa chọn | Cụm chuyên đề học tập (Toán, Vật lí, Hóa học) | Chưa bố trí bài kiểm tra định kì | Tổ trưởng băn khoăn có bắt buộc tổ chức kiểm tra giữa kì và cuối kì riêng hay không |\n| Đánh giá kết quả rèn luyện | Rèn luyện học kì I (4 mức: Tốt, Khá, Đạt, Chưa đạt) | Dự kiến chỉ căn cứ biên bản kỉ luật lớp trưởng ghi | Một ý kiến đề xuất công khai bảng xếp hạng điểm các môn trước lớp để thúc đẩy thi đua |",
+    "question": "Đối chiếu bảng rà soát của lớp 10A2 với Thông tư 22/2021/TT-BGDĐT, sai sót nào cần chỉnh sửa ở nhóm môn đánh giá bằng nhận xét?",
     "options": [
       "Bỏ điểm 8,0 ở môn Giáo dục thể chất và chỉ ghi mức Đạt vì môn này đánh giá bằng nhận xét, không dùng điểm số",
       "Bổ sung điểm số thang 10 cho Nghệ thuật, NDGDĐP và HĐTN-HN để thống nhất cách ghi điểm với Giáo dục thể chất",
@@ -3078,9 +3078,9 @@ window.QUIZ_DATA.dggd.push(
     "cognitiveLevel": "van-dung",
     "tag": "tt-27-22",
     "questionSetId": "COMM005-C2-SET-01",
-    "questionSetTitle": "Chùm câu hỏi: Xử lí hồ sơ đánh giá học kì theo Thông tư 22/2021/TT-BGDĐT",
-    "context": "Hồ sơ tổng hợp kết quả học kì I của học sinh Trần Gia Huy (lớp 10A2) do tổ chuyên môn rà soát trước khi chốt sổ:\n| Nhóm môn / Hoạt động | Tên môn học / Nội dung | Kết quả ghi nhận tạm thời | Ghi chú của giáo viên bộ môn |\n|---|---|---|---|\n| Đánh giá bằng nhận xét | Giáo dục thể chất | 8,0 điểm (Đạt) | Giáo viên đề nghị ghi thêm điểm số để tiện xếp hạng |\n| Đánh giá bằng nhận xét | Nghệ thuật (Âm nhạc); NDGDĐP; HĐTN-HN | Đều ở mức Đạt | Đánh giá qua sản phẩm thực hành và hồ sơ hoạt động |\n| Đánh giá bằng nhận xét kết hợp điểm số | Toán: 8,4; Ngữ văn: 8,1; Tiếng Anh: 8,6; Vật lí: 8,2; Hóa học: 8,0; Lịch sử: 8,5; Tin học: 7,4; Địa lí: 5,8 | ĐTBmhk tính từ 4 điểm ĐGTX, 1 điểm giữa kì, 1 điểm cuối kì | Bài kiểm tra giữa kì Tin học thực hiện dưới dạng dự án lập trình nhỏ |\n| Nội dung lựa chọn | Cụm chuyên đề học tập (Toán, Vật lí, Hóa học) | Chưa có bài kiểm tra định kì | Tổ trưởng băn khoăn có bắt buộc tổ chức kiểm tra giữa kì và cuối kì hay không |\n| Rèn luyện học kì I | Ý thức học tập, kỉ luật, hoạt động tập thể | Mức Tốt | Nghỉ 2 buổi có phép, chấp hành đầy đủ nội quy |",
-    "question": "Giải đáp băn khoăn của tổ trưởng chuyên môn trong bảng hồ sơ về \"Cụm chuyên đề học tập\", phương án xử lí nào đúng quy định của Thông tư 22/2021/TT-BGDĐT?",
+    "questionSetTitle": "Chùm câu hỏi: Rà soát kế hoạch và hồ sơ đánh giá học kì theo Thông tư 22/2021/TT-BGDĐT",
+    "context": "Bảng rà soát kế hoạch và hồ sơ đánh giá học kì I của lớp 10A2 theo Thông tư 22/2021/TT-BGDĐT do tổ chuyên môn và giáo viên chủ nhiệm tổng hợp:\n| Nhóm nội dung đánh giá | Môn học / Hoạt động | Phương án thực hiện dự kiến | Ghi chú, vướng mắc cần rà soát |\n|---|---|---|---|\n| Đánh giá bằng nhận xét | Giáo dục thể chất | Ghi 8,0 điểm (Đạt) vào sổ tổng hợp | Giáo viên đề nghị ghi thêm điểm số để tiện xếp hạng |\n| Đánh giá bằng nhận xét | Nghệ thuật (Âm nhạc); NDGDĐP; HĐTN-HN | Đều ghi nhận xét mức Đạt hoặc Chưa đạt | Đánh giá qua sản phẩm thực hành và hồ sơ hoạt động |\n| Đánh giá bằng nhận xét kết hợp điểm số | Toán, Ngữ văn, Tiếng Anh, Vật lí, Hóa học, Lịch sử, Tin học, Địa lí | ĐGTX đa dạng; mỗi học kì 01 lần giữa kì và 01 lần cuối kì | Giữa kì Tin học tổ chức bằng dự án lập trình nhỏ; môn Địa lí chỉ chấm điểm số, bỏ qua nhận xét quá trình |\n| Nội dung lựa chọn | Cụm chuyên đề học tập (Toán, Vật lí, Hóa học) | Chưa bố trí bài kiểm tra định kì | Tổ trưởng băn khoăn có bắt buộc tổ chức kiểm tra giữa kì và cuối kì riêng hay không |\n| Đánh giá kết quả rèn luyện | Rèn luyện học kì I (4 mức: Tốt, Khá, Đạt, Chưa đạt) | Dự kiến chỉ căn cứ biên bản kỉ luật lớp trưởng ghi | Một ý kiến đề xuất công khai bảng xếp hạng điểm các môn trước lớp để thúc đẩy thi đua |",
+    "question": "Giải đáp băn khoăn của tổ trưởng chuyên môn trong bảng rà soát về \"Cụm chuyên đề học tập\", phương án xử lí nào đúng quy định của Thông tư 22/2021/TT-BGDĐT?",
     "options": [
       "Tổ chức bổ sung một bài kiểm tra giữa kì và một bài kiểm tra cuối kì riêng cho từng chuyên đề trước khi chốt sổ",
       "Tổ chức một bài kiểm tra cuối kì duy nhất cho Cụm chuyên đề học tập và miễn đánh giá thường xuyên trong học kì",
@@ -3088,7 +3088,7 @@ window.QUIZ_DATA.dggd.push(
       "Không đánh giá định kì Cụm chuyên đề học tập; kết quả đánh giá thường xuyên được tính chung vào môn học tương ứng"
     ],
     "answer": 3,
-    "explanation": "Thông tư 22/2021/TT-BGDĐT quy định rõ: không thực hiện đánh giá định kì (giữa kì, cuối kì) đối với Cụm chuyên đề học tập. Giáo viên chỉ thực hiện đánh giá thường xuyên đối với chuyên đề học tập và sử dụng kết quả đó tính vào số lần đánh giá thường xuyên của môn học tương ứng (đáp án D).",
+    "explanation": "Thông tư 22/2021/TT-BGDĐT quy định rõ: đánh giá định kì không thực hiện đối với cụm chuyên đề học tập; kết quả học tập cụm chuyên đề được đánh giá thường xuyên và tính chung vào môn học tương ứng (đáp án D).",
     "optionRationales": [
       "Sai: tổ chức kiểm tra giữa kì và cuối kì cho Cụm chuyên đề học tập trái trực tiếp với quy định miễn đánh giá định kì của Thông tư 22/2021.",
       "Sai: đảo ngược quy định — Cụm chuyên đề học tập thực hiện đánh giá thường xuyên chứ không tổ chức kiểm tra cuối kì.",
@@ -3112,28 +3112,28 @@ window.QUIZ_DATA.dggd.push(
     "cognitiveLevel": "van-dung",
     "tag": "tt-27-22",
     "questionSetId": "COMM005-C2-SET-01",
-    "questionSetTitle": "Chùm câu hỏi: Xử lí hồ sơ đánh giá học kì theo Thông tư 22/2021/TT-BGDĐT",
-    "context": "Hồ sơ tổng hợp kết quả học kì I của học sinh Trần Gia Huy (lớp 10A2) do tổ chuyên môn rà soát trước khi chốt sổ:\n| Nhóm môn / Hoạt động | Tên môn học / Nội dung | Kết quả ghi nhận tạm thời | Ghi chú của giáo viên bộ môn |\n|---|---|---|---|\n| Đánh giá bằng nhận xét | Giáo dục thể chất | 8,0 điểm (Đạt) | Giáo viên đề nghị ghi thêm điểm số để tiện xếp hạng |\n| Đánh giá bằng nhận xét | Nghệ thuật (Âm nhạc); NDGDĐP; HĐTN-HN | Đều ở mức Đạt | Đánh giá qua sản phẩm thực hành và hồ sơ hoạt động |\n| Đánh giá bằng nhận xét kết hợp điểm số | Toán: 8,4; Ngữ văn: 8,1; Tiếng Anh: 8,6; Vật lí: 8,2; Hóa học: 8,0; Lịch sử: 8,5; Tin học: 7,4; Địa lí: 5,8 | ĐTBmhk tính từ 4 điểm ĐGTX, 1 điểm giữa kì, 1 điểm cuối kì | Bài kiểm tra giữa kì Tin học thực hiện dưới dạng dự án lập trình nhỏ |\n| Nội dung lựa chọn | Cụm chuyên đề học tập (Toán, Vật lí, Hóa học) | Chưa có bài kiểm tra định kì | Tổ trưởng băn khoăn có bắt buộc tổ chức kiểm tra giữa kì và cuối kì hay không |\n| Rèn luyện học kì I | Ý thức học tập, kỉ luật, hoạt động tập thể | Mức Tốt | Nghỉ 2 buổi có phép, chấp hành đầy đủ nội quy |",
-    "question": "Sau khi điều chỉnh đúng quy định cho môn Giáo dục thể chất (mức Đạt), kết quả học tập học kì I của em Trần Gia Huy được xếp ở mức nào theo Thông tư 22/2021/TT-BGDĐT?",
+    "questionSetTitle": "Chùm câu hỏi: Rà soát kế hoạch và hồ sơ đánh giá học kì theo Thông tư 22/2021/TT-BGDĐT",
+    "context": "Bảng rà soát kế hoạch và hồ sơ đánh giá học kì I của lớp 10A2 theo Thông tư 22/2021/TT-BGDĐT do tổ chuyên môn và giáo viên chủ nhiệm tổng hợp:\n| Nhóm nội dung đánh giá | Môn học / Hoạt động | Phương án thực hiện dự kiến | Ghi chú, vướng mắc cần rà soát |\n|---|---|---|---|\n| Đánh giá bằng nhận xét | Giáo dục thể chất | Ghi 8,0 điểm (Đạt) vào sổ tổng hợp | Giáo viên đề nghị ghi thêm điểm số để tiện xếp hạng |\n| Đánh giá bằng nhận xét | Nghệ thuật (Âm nhạc); NDGDĐP; HĐTN-HN | Đều ghi nhận xét mức Đạt hoặc Chưa đạt | Đánh giá qua sản phẩm thực hành và hồ sơ hoạt động |\n| Đánh giá bằng nhận xét kết hợp điểm số | Toán, Ngữ văn, Tiếng Anh, Vật lí, Hóa học, Lịch sử, Tin học, Địa lí | ĐGTX đa dạng; mỗi học kì 01 lần giữa kì và 01 lần cuối kì | Giữa kì Tin học tổ chức bằng dự án lập trình nhỏ; môn Địa lí chỉ chấm điểm số, bỏ qua nhận xét quá trình |\n| Nội dung lựa chọn | Cụm chuyên đề học tập (Toán, Vật lí, Hóa học) | Chưa bố trí bài kiểm tra định kì | Tổ trưởng băn khoăn có bắt buộc tổ chức kiểm tra giữa kì và cuối kì riêng hay không |\n| Đánh giá kết quả rèn luyện | Rèn luyện học kì I (4 mức: Tốt, Khá, Đạt, Chưa đạt) | Dự kiến chỉ căn cứ biên bản kỉ luật lớp trưởng ghi | Một ý kiến đề xuất công khai bảng xếp hạng điểm các môn trước lớp để thúc đẩy thi đua |",
+    "question": "Đối chiếu nhóm môn đánh giá bằng nhận xét kết hợp điểm số trong bảng rà soát với Thông tư 22/2021/TT-BGDĐT, nhận định thẩm định nào sau đây là chính xác?",
     "options": [
-      "Mức Tốt, vì có đủ 6 môn điểm số đạt từ 8,0 trở lên và các môn đánh giá bằng nhận xét đều đạt mức Đạt",
-      "Mức Khá, vì môn nhận xét Đạt, các môn điểm số đều từ 5,0 trở lên (Địa lí 5,8) và có 7 môn từ 6,5 trở lên",
-      "Mức Đạt, vì có một môn điểm số dưới 6,5 (Địa lí 5,8) nên chưa đáp ứng điều kiện ngưỡng sàn của mức Khá",
-      "Mức Chưa đạt, vì môn Tin học chưa đạt 8,0 và môn Địa lí chỉ đạt 5,8 dù sáu môn còn lại đều từ 8,0 trở lên"
+      "Dự án giữa kì Tin học chưa hợp lệ vì phải kiểm tra viết trên giấy; môn Địa lí chỉ chấm điểm là đúng quy định chung",
+      "Dự án giữa kì Tin học hợp lệ theo quy định đánh giá định kì; môn Địa lí phải bổ sung nhận xét quá trình kèm điểm số",
+      "Cả dự án giữa kì Tin học và cách chấm điểm môn Địa lí đều đúng quy định nếu giáo viên công bố rõ cho phụ huynh biết",
+      "Cả hai môn đều cần điều chỉnh vì Tin học phải thi trên máy tính, còn Địa lí chuyển sang đánh giá nhận xét hai mức"
     ],
     "answer": 1,
-    "explanation": "Theo Thông tư 22/2021/TT-BGDĐT, để đạt mức Tốt thì tất cả môn đánh giá bằng điểm số phải có điểm trung bình từ 6,5 trở lên (trong đó ít nhất 6 môn ≥ 8,0). Em Huy có 6 môn ≥ 8,0 nhưng môn Địa lí đạt 5,8 (< 6,5) nên chưa đạt mức Tốt. Xét điều kiện mức Khá: các môn nhận xét đều Đạt, các môn điểm số đều ≥ 5,0 (thấp nhất là Địa lí 5,8) và có 7 môn ≥ 6,5 (vượt ngưỡng tối thiểu 6 môn), do đó kết quả học tập học kì I đạt mức Khá (đáp án B).",
+    "explanation": "Theo Thông tư 22/2021/TT-BGDĐT, đánh giá định kì (giữa kì, cuối kì) được thực hiện linh hoạt thông qua bài kiểm tra (trên giấy hoặc trên máy tính), bài thực hành hoặc dự án học tập — do đó dự án lập trình nhỏ cho đánh giá giữa kì môn Tin học là hợp lệ. Ngược lại, Địa lí thuộc nhóm môn đánh giá bằng nhận xét kết hợp điểm số theo thang điểm 10, nên giáo viên không được bỏ qua việc dùng lời nói hoặc viết để nhận xét sự tiến bộ, ưu điểm nổi bật và hạn chế chủ yếu của học sinh trong quá trình học (đáp án B).",
     "optionRationales": [
-      "Sai: bỏ sót điều kiện sàn bắt buộc của mức Tốt là tất cả các môn đánh giá bằng điểm số phải từ 6,5 trở lên (Địa lí chỉ đạt 5,8).",
-      "Đúng: đối chiếu đầy đủ điều kiện môn nhận xét, ngưỡng sàn môn điểm số (≥ 5,0 nhưng có môn < 6,5) và số môn ≥ 6,5 để xác định chính xác mức Khá.",
-      "Sai: nhầm ngưỡng sàn của mức Tốt (6,5) sang mức Khá; điều kiện sàn của mức Khá là tất cả môn điểm số từ 5,0 trở lên.",
-      "Sai: mức Chưa đạt chỉ áp dụng khi không thỏa mãn ngưỡng tối thiểu của mức Đạt (ví dụ có môn dưới 3,5 hoặc không đủ 6 môn ≥ 5,0)."
+      "Sai: Đảo ngược cả hai kết luận vì đánh giá định kì được phép dùng dự án học tập, còn môn tính điểm bắt buộc kết hợp nhận xét quá trình.",
+      "Đúng: Dự án học tập là hình thức hợp lệ của đánh giá định kì theo Thông tư 22/2021, đồng thời môn Địa lí phải thực hiện đầy đủ nhận xét kết hợp điểm số.",
+      "Sai: Công bố cho phụ huynh không hợp thức hóa việc cắt bỏ nhận xét quá trình ở môn đánh giá bằng nhận xét kết hợp điểm số.",
+      "Sai: Tin học không bắt buộc thi máy tính ở mọi kì đánh giá định kì, và Địa lí không thuộc nhóm bốn môn đánh giá bằng nhận xét thuần túy."
     ],
     "misconceptionTags": [
-      "threshold-error",
+      "reversal",
       null,
-      "threshold-error",
-      "threshold-error"
+      "contextual-misapplication",
+      "classification-error"
     ],
     "source": "Thông tư 22/2021/TT-BGDĐT; Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2, mục 2.1.4.2"
   },
@@ -3146,28 +3146,28 @@ window.QUIZ_DATA.dggd.push(
     "cognitiveLevel": "van-dung-cao",
     "tag": "tt-27-22",
     "questionSetId": "COMM005-C2-SET-01",
-    "questionSetTitle": "Chùm câu hỏi: Xử lí hồ sơ đánh giá học kì theo Thông tư 22/2021/TT-BGDĐT",
-    "context": "Hồ sơ tổng hợp kết quả học kì I của học sinh Trần Gia Huy (lớp 10A2) do tổ chuyên môn rà soát trước khi chốt sổ:\n| Nhóm môn / Hoạt động | Tên môn học / Nội dung | Kết quả ghi nhận tạm thời | Ghi chú của giáo viên bộ môn |\n|---|---|---|---|\n| Đánh giá bằng nhận xét | Giáo dục thể chất | 8,0 điểm (Đạt) | Giáo viên đề nghị ghi thêm điểm số để tiện xếp hạng |\n| Đánh giá bằng nhận xét | Nghệ thuật (Âm nhạc); NDGDĐP; HĐTN-HN | Đều ở mức Đạt | Đánh giá qua sản phẩm thực hành và hồ sơ hoạt động |\n| Đánh giá bằng nhận xét kết hợp điểm số | Toán: 8,4; Ngữ văn: 8,1; Tiếng Anh: 8,6; Vật lí: 8,2; Hóa học: 8,0; Lịch sử: 8,5; Tin học: 7,4; Địa lí: 5,8 | ĐTBmhk tính từ 4 điểm ĐGTX, 1 điểm giữa kì, 1 điểm cuối kì | Bài kiểm tra giữa kì Tin học thực hiện dưới dạng dự án lập trình nhỏ |\n| Nội dung lựa chọn | Cụm chuyên đề học tập (Toán, Vật lí, Hóa học) | Chưa có bài kiểm tra định kì | Tổ trưởng băn khoăn có bắt buộc tổ chức kiểm tra giữa kì và cuối kì hay không |\n| Rèn luyện học kì I | Ý thức học tập, kỉ luật, hoạt động tập thể | Mức Tốt | Nghỉ 2 buổi có phép, chấp hành đầy đủ nội quy |",
-    "question": "Giả sử ở học kì II em Trần Gia Huy giữ nguyên kết quả rèn luyện (mức Tốt), các môn nhận xét (mức Đạt) và điểm 7 môn điểm số còn lại. Để cuối năm đạt mức Tốt học tập và xét danh hiệu Học sinh Giỏi theo Thông tư 22/2021/TT-BGDĐT, nhận định và định hướng tư vấn nào là chính xác?",
+    "questionSetTitle": "Chùm câu hỏi: Rà soát kế hoạch và hồ sơ đánh giá học kì theo Thông tư 22/2021/TT-BGDĐT",
+    "context": "Bảng rà soát kế hoạch và hồ sơ đánh giá học kì I của lớp 10A2 theo Thông tư 22/2021/TT-BGDĐT do tổ chuyên môn và giáo viên chủ nhiệm tổng hợp:\n| Nhóm nội dung đánh giá | Môn học / Hoạt động | Phương án thực hiện dự kiến | Ghi chú, vướng mắc cần rà soát |\n|---|---|---|---|\n| Đánh giá bằng nhận xét | Giáo dục thể chất | Ghi 8,0 điểm (Đạt) vào sổ tổng hợp | Giáo viên đề nghị ghi thêm điểm số để tiện xếp hạng |\n| Đánh giá bằng nhận xét | Nghệ thuật (Âm nhạc); NDGDĐP; HĐTN-HN | Đều ghi nhận xét mức Đạt hoặc Chưa đạt | Đánh giá qua sản phẩm thực hành và hồ sơ hoạt động |\n| Đánh giá bằng nhận xét kết hợp điểm số | Toán, Ngữ văn, Tiếng Anh, Vật lí, Hóa học, Lịch sử, Tin học, Địa lí | ĐGTX đa dạng; mỗi học kì 01 lần giữa kì và 01 lần cuối kì | Giữa kì Tin học tổ chức bằng dự án lập trình nhỏ; môn Địa lí chỉ chấm điểm số, bỏ qua nhận xét quá trình |\n| Nội dung lựa chọn | Cụm chuyên đề học tập (Toán, Vật lí, Hóa học) | Chưa bố trí bài kiểm tra định kì | Tổ trưởng băn khoăn có bắt buộc tổ chức kiểm tra giữa kì và cuối kì riêng hay không |\n| Đánh giá kết quả rèn luyện | Rèn luyện học kì I (4 mức: Tốt, Khá, Đạt, Chưa đạt) | Dự kiến chỉ căn cứ biên bản kỉ luật lớp trưởng ghi | Một ý kiến đề xuất công khai bảng xếp hạng điểm các môn trước lớp để thúc đẩy thi đua |",
+    "question": "Thẩm định mục Đánh giá kết quả rèn luyện và đề xuất công khai bảng xếp hạng trong bảng rà soát theo Thông tư 22/2021/TT-BGDĐT, hướng điều chỉnh toàn diện và đúng tinh thần sư phạm nhất là gì?",
     "options": [
-      "Không thể đạt mức Tốt cả năm vì học kì I đã xếp Khá; đồng thời phải làm lại bài giữa kì Tin học trên giấy cho hợp lệ",
-      "Chỉ cần nâng môn Địa lí học kì II lên 6,5 điểm, đồng thời giữ nguyên rèn luyện mức Tốt dù nghỉ 2 buổi có phép ở học kì I",
-      "Dự án giữa kì Tin học hợp lệ; cần nâng môn Địa lí học kì II từ 6,9 trở lên để điểm cả năm môn này đạt tối thiểu 6,5",
-      "Dự án giữa kì Tin học hợp lệ; cần nâng Tin học lên từ 8,0 và có ít nhất 6 môn cả năm từ 9,0 mới đạt danh hiệu Học sinh Giỏi"
+      "Chỉ dùng biên bản kỉ luật của lớp trưởng để bảo đảm thống nhất và công khai bảng xếp hạng điểm giúp học sinh cố gắng",
+      "Chuyển kết quả rèn luyện sang ba mức Tốt, Đạt, Cần cố gắng và chỉ lấy điểm trung bình các môn để phân loại học sinh",
+      "Căn cứ yêu cầu cần đạt về phẩm chất, năng lực chung và đặc thù cho bốn mức rèn luyện; bỏ xếp hạng để hỗ trợ tiến bộ",
+      "Giữ nguyên bảng xếp hạng điểm công khai ở các môn học tập, đồng thời giao riêng giáo viên chủ nhiệm tự xếp mức lớp"
     ],
     "answer": 2,
-    "explanation": "Theo Thông tư 22/2021/TT-BGDĐT: (1) Đánh giá định kì được phép thực hiện qua dự án học tập nên bài giữa kì Tin học hoàn toàn hợp lệ; (2) Kết quả học tập cả năm xét theo điểm trung bình môn cả năm (ĐTBmcn = (ĐTBmhkI + 2 × ĐTBmhkII) / 3), không bị chặn bởi xếp loại học kì I. Vì em Huy đã có 6 môn ≥ 8,0 và Tin học 7,4 (≥ 6,5), nút thắt duy nhất là Địa lí (HK I: 5,8). Để ĐTBmcn Địa lí ≥ 6,5 thì cần (5,8 + 2x)/3 ≥ 6,5, suy ra x ≥ 6,85 (tức đạt từ 6,9 trở lên ở HK II để chắc chắn đạt ≥ 6,5). Khi Học tập cả năm Tốt và Rèn luyện cả năm Tốt, em đủ điều kiện đạt danh hiệu Học sinh Giỏi (đáp án C).",
+    "explanation": "Theo Thông tư 22/2021/TT-BGDĐT, đánh giá kết quả rèn luyện của học sinh trung học theo bốn mức (Tốt, Khá, Đạt, Chưa đạt) phải căn cứ vào yêu cầu cần đạt về phẩm chất chủ yếu và năng lực chung trong Chương trình tổng thể cùng yêu cầu cần đạt về năng lực đặc thù trong chương trình môn học — không thể thu hẹp vào riêng biên bản kỉ luật của lớp trưởng. Đồng thời, yêu cầu cốt lõi của Thông tư 22/2021 là đánh giá vì sự tiến bộ của học sinh, coi trọng động viên, khuyến khích sự cố gắng và không so sánh học sinh với nhau, do đó phải bỏ đề xuất công khai bảng xếp hạng điểm (đáp án C).",
     "optionRationales": [
-      "Sai: đánh giá định kì bằng dự án học tập là hợp lệ theo Thông tư 22/2021, và học kì I xếp Khá vẫn có thể đạt mức Tốt cả năm nếu ĐTBmcn thỏa mãn điều kiện.",
-      "Sai: nếu Địa lí HK II chỉ đạt 6,5 thì ĐTBmcn = (5,8 + 2 × 6,5) / 3 ≈ 6,3 (< 6,5), chưa đủ điều kiện ngưỡng sàn mức Tốt cả năm.",
-      "Đúng: kết hợp chính xác tính hợp lệ của dự án định kì, công thức tính ĐTBmcn có trọng số học kì II gấp đôi và điều kiện danh hiệu Học sinh Giỏi.",
-      "Sai: nhầm điều kiện danh hiệu Học sinh Xuất sắc (cần thêm ít nhất 6 môn ≥ 9,0) vào danh hiệu Học sinh Giỏi, đồng thời Tin học 7,4 đã đạt ngưỡng ≥ 6,5."
+      "Sai: Vi phạm cả hai nguyên tắc vì đánh giá rèn luyện không chỉ dựa vào biên bản kỉ luật và công khai xếp hạng đi ngược yêu cầu không so sánh học sinh.",
+      "Sai: Nhầm thang ba mức (Tốt, Đạt, Cần cố gắng) của Thông tư 27/2020 bậc tiểu học với thang bốn mức của bậc trung học và quy đổi sai rèn luyện sang điểm số.",
+      "Đúng: Vừa bảo đảm căn cứ toàn diện theo yêu cầu cần đạt phẩm chất, năng lực cho bốn mức kết quả rèn luyện, vừa thực hiện đúng tinh thần đánh giá vì sự tiến bộ, không so sánh học sinh.",
+      "Sai: Giữ bảng xếp hạng vi phạm yêu cầu không so sánh học sinh với nhau, còn giao riêng giáo viên chủ nhiệm bỏ qua minh chứng năng lực đặc thù từ các giáo viên bộ môn."
     ],
     "misconceptionTags": [
+      "contextual-misapplication",
       "scope-confusion",
-      "process-confusion",
       null,
-      "threshold-error"
+      "subject-confusion"
     ],
     "source": "Thông tư 22/2021/TT-BGDĐT; Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2, mục 2.1.4.2"
   }

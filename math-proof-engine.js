@@ -75,7 +75,9 @@
   let host = {
     navigateHash: function () {},
     showToast: function () {},
-    updateNavBadge: function () {}
+    updateNavBadge: function () {},
+    openModal: null,
+    closeModal: null
   };
 
   let activeSubject = null;
@@ -1748,6 +1750,7 @@
     stopTimer();
     examSession = {
       id: examObj.id,
+      examCode: examObj.examCode || (window.ZincateExamPdfExport ? window.ZincateExamPdfExport.generateExamCode() : null),
       mode: examObj.mode || 'past',
       title: examObj.title,
       term: examObj.term || 'Đề thi thật ĐHSP Hà Nội',
@@ -1892,87 +1895,45 @@
 
   function printExamSheet(examObj, opts) {
     if (!examObj || !Array.isArray(examObj.questions) || !examObj.questions.length) return;
-    const canReroll = Boolean(opts && opts.canReroll && typeof opts.onReroll === 'function');
-    let currentExam = examObj;
-    let includeAnswers = Boolean(opts && opts.includeAnswers);
-    let includeRubric = Boolean(opts && opts.includeRubric);
-
-    const oldModal = $('mpPrintModal');
-    if (oldModal) oldModal.remove();
-
-    const modal = document.createElement('div');
-    modal.id = 'mpPrintModal';
-    modal.className = 'mp-print-modal-backdrop';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-label', 'Xem trước bản in PDF A4');
-
-    const closeModal = () => {
-      document.removeEventListener('keydown', onEsc);
-      modal.remove();
-    };
-    const onEsc = (e) => {
-      if (e.key === 'Escape') closeModal();
-    };
-    document.addEventListener('keydown', onEsc);
-
-    function renderModalBody() {
-      modal.innerHTML = `
-        <div class="mp-print-modal-bar">
-          <div class="mp-print-modal-opts">
-            <strong>Xem trước bản in A4</strong>
-            <label class="essay-check" style="margin:0;">
-              <input type="checkbox" id="mpPrintChkAns" ${includeAnswers ? 'checked' : ''} />
-              Kèm Đáp án &amp; Gợi ý giải
-            </label>
-            <label class="essay-check" style="margin:0;">
-              <input type="checkbox" id="mpPrintChkRubric" ${includeRubric ? 'checked' : ''} />
-              Kèm Barem chấm điểm
-            </label>
-          </div>
-          <div class="mp-print-modal-actions">
-            ${canReroll ? '<button type="button" class="btn btn-secondary btn-sm" id="mpPrintReroll">Sinh đề khác</button>' : ''}
-            <button type="button" class="btn btn-primary btn-sm" id="mpPrintConfirm">In / Lưu PDF A4</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="mpPrintClose">Đóng (Esc)</button>
-          </div>
-        </div>
-        <div class="mp-print-modal-scroll">
-          <div class="mp-print-paper" id="mpPrintPaperPreview">
-            ${buildPrintDocumentHtml(currentExam, { includeAnswers, includeRubric })}
-          </div>
-        </div>
-      `;
-
-      const paperEl = modal.querySelector('#mpPrintPaperPreview');
-      renderMath(paperEl);
-
-      modal.querySelector('#mpPrintChkAns').addEventListener('change', (e) => {
-        includeAnswers = e.target.checked;
-        renderModalBody();
-      });
-      modal.querySelector('#mpPrintChkRubric').addEventListener('change', (e) => {
-        includeRubric = e.target.checked;
-        renderModalBody();
-      });
-      const rerollBtn = modal.querySelector('#mpPrintReroll');
-      if (rerollBtn) {
-        rerollBtn.addEventListener('click', () => {
-          currentExam = opts.onReroll();
-          renderModalBody();
-        });
-      }
-      modal.querySelector('#mpPrintConfirm').addEventListener('click', () => {
-        executePrintSheet(currentExam, { includeAnswers, includeRubric });
-      });
-      modal.querySelector('#mpPrintClose').addEventListener('click', closeModal);
+    if (!window.ZincateExamPdfExport || !activeSubject) return;
+    if (!examObj.examCode) {
+      examObj.examCode = window.ZincateExamPdfExport.generateExamCode();
+      if (examSession === examObj) saveSession(activeSubjectId, examSession);
     }
+    const rerollFn = (opts && typeof opts.onReroll === 'function')
+      ? opts.onReroll
+      : () => generateClcExam(getBank(activeSubjectId));
+    const allowReroll = opts && opts.canReroll === false ? false : true;
 
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
+    window.ZincateExamPdfExport.openModal({
+      subject: activeSubject,
+      hasActiveExam: true,
+      getCurrentExamData: () => ({
+        examCode: examObj.examCode,
+        durationMin: examObj.durationMin || 120,
+        totalPoints: examObj.totalPoints || 10,
+        mode: examObj.mode || 'past',
+        title: examObj.title || '',
+        questions: examObj.questions
+      }),
+      generateNewExamData: allowReroll
+        ? (excludeCode) => {
+            const next = rerollFn();
+            return Object.assign({}, next, {
+              examCode: window.ZincateExamPdfExport.generateExamCode(excludeCode),
+              durationMin: next.durationMin || 120,
+              totalPoints: next.totalPoints || 10
+            });
+          }
+        : null,
+      openModalFn: () => {
+        if (typeof host.openModal === 'function') host.openModal('examPdfModal');
+      },
+      closeModalFn: () => {
+        if (typeof host.closeModal === 'function') host.closeModal('examPdfModal');
+      },
+      onToast: host.showToast
     });
-
-    document.body.appendChild(modal);
-    renderModalBody();
   }
 
   function renderExam() {

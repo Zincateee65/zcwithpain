@@ -91,7 +91,7 @@ window.CHUONG2 = [
     "sub": "quy-trinh-ptctnt",
     "difficulty": 1,
     "tag": "ly-thuyet",
-    "question": "Theo phân loại mục tiêu giáo dục kinh điển (Bloom, Krathwohl và cộng sự), mục tiêu chương trình được chia thành ba lĩnh vực cơ bản nào?",
+    "question": "Trong lý luận phát triển chương trình giáo dục, hệ thống mục tiêu chương trình thường được phân chia thành ba lĩnh vực cơ bản nào?",
     "options": [
       "Nhận thức, tình cảm thái độ và tâm lý vận động kỹ năng",
       "Tri thức khoa học, năng lực chung và năng lực chuyên biệt",
@@ -99,8 +99,8 @@ window.CHUONG2 = [
       "Mục tiêu ngắn hạn theo bài học, trung hạn theo kỳ và dài hạn theo cấp"
     ],
     "answer": 0,
-    "explanation": "Trong lý luận phát triển chương trình, mục tiêu giáo dục được phân loại theo ba miền phát triển toàn diện nhân cách người học: Nhận thức (Cognitive — Bloom), Tình cảm/Thái độ (Affective — Krathwohl) và Tâm lý vận động/Kỹ năng (Psychomotor).",
-    "source": "Phân loại mục tiêu giáo dục (Bloom & Krathwohl)"
+    "explanation": "Trong lý luận phát triển chương trình, mục tiêu giáo dục được phân loại theo ba lĩnh vực phát triển toàn diện nhân cách người học: Nhận thức (Cognitive — thang 6 bậc của B. Bloom), Tình cảm/Thái độ (Affective — 5 bậc từ Tiếp nhận đến Đặc trưng hóa) và Tâm lý vận động/Kỹ năng (Psychomotor — 6 bậc từ Vận động phản xạ đến Vận động mạch lạc).",
+    "source": "Lý luận Xác định Mục tiêu CTGD — Ba lĩnh vực mục tiêu"
   },
   {
     "id": "c2-007",
@@ -163,8 +163,8 @@ window.CHUONG2 = [
       "Đánh giá thường xuyên của giáo viên và tự đánh giá đồng đẳng của học sinh"
     ],
     "answer": 1,
-    "explanation": "Michael Scriven phân biệt hai chức năng đánh giá cốt lõi: Đánh giá quá trình (Formative — thực hiện xuyên suốt nhằm phản hồi, điều chỉnh kịp thời việc dạy và học) và Đánh giá tổng kết (Summative — thực hiện cuối chặng để xác nhận mức độ đạt chuẩn đầu ra).",
-    "source": "Lý luận Đánh giá trong Phát triển CTGD (Scriven)"
+    "explanation": "Xét theo thời điểm và chức năng hỗ trợ việc học trong quá trình thực thi và đánh giá chương trình, hai hình thức đánh giá cơ bản được phân biệt là: Đánh giá quá trình (thực hiện xuyên suốt nhằm thu thập phản hồi, điều chỉnh kịp thời hoạt động dạy và học) và Đánh giá tổng kết (thực hiện cuối chặng để xác nhận mức độ đạt mục tiêu, chuẩn đầu ra).",
+    "source": "Lý luận Đánh giá Chương trình giáo dục"
   },
   {
     "id": "c2-011",

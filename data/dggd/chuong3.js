@@ -588,7 +588,7 @@ window.QUIZ_DATA.dggd.push(
       "Trọng số trang trí giúp tăng động lực sáng tạo nên hợp lí; chỉ cần giữ nguyên tỉ trọng và thay nhãn mức bằng các con số 1–3"
     ],
     "answer": 1,
-    "explanation": "Rubric trong tình huống mắc hai lỗi tâm trắc học nghiêm trọng: (1) dùng nhãn định tính chung chung (\"Rất tốt / Khá tốt / Chưa tốt\") thay vì chỉ báo sản phẩm quan sát được khiến việc chấm cảm tính, suy giảm độ tin cậy và học sinh không biết cách cải thiện; (2) gán 50% điểm cho trang trí và chỉ 20% cho nguyên lí chịu lực, chống ngập làm lệch trọng tâm yêu cầu cần đạt, suy giảm tính giá trị cấu trúc. Hướng tối ưu là viết mô tả mức độ đơn nghĩa gắn biểu hiện cụ thể và nâng trọng số tiêu chí năng lực công nghệ cốt lõi (phương án B). Phương án A sai vì Rubric 3–5 mức đều hợp lệ; phương án C phá bỏ bản chất Rubric; phương án D giữ nguyên trọng số lệch và càng làm mất chỉ báo.",
+    "explanation": "Rubric trong tình huống mắc hai lỗi thiết kế công cụ đánh giá nghiêm trọng: (1) dùng nhãn định tính chung chung (\"Rất tốt / Khá tốt / Chưa tốt\") thay vì chỉ báo sản phẩm quan sát được khiến việc chấm cảm tính, suy giảm độ tin cậy và học sinh không biết cách cải thiện; (2) gán 50% điểm cho trang trí và chỉ 20% cho nguyên lí chịu lực, chống ngập làm lệch trọng tâm yêu cầu cần đạt, suy giảm tính giá trị cấu trúc. Hướng tối ưu là viết mô tả mức độ đơn nghĩa gắn biểu hiện cụ thể và nâng trọng số tiêu chí năng lực công nghệ cốt lõi (phương án B). Phương án A sai vì Rubric 3–5 mức đều hợp lệ; phương án C phá bỏ bản chất Rubric; phương án D giữ nguyên trọng số lệch và càng làm mất chỉ báo.",
     "optionRationales": [
       "Sai: Rubric 3 đến 5 mức đều đạt chuẩn kĩ thuật và không bắt buộc có cột phụ huynh chấm.",
       "Đúng: chẩn đoán trúng tác động kép đến độ tin cậy (do mô tả cảm tính) và tính giá trị (do trọng số lệch), đồng thời đề xuất đúng hướng tái thiết kế.",
@@ -1123,9 +1123,9 @@ window.QUIZ_DATA.dggd.push(
       "Mắc lỗi câu dẫn móc xích và cặp lựa chọn mâu thuẫn; cần tách độc lập dữ kiện Câu 6 và thay phương án B"
     ],
     "answer": 3,
-    "explanation": "Cặp câu hỏi chứa đồng thời hai lỗi tâm trắc học nghiêm trọng: (1) Câu 6 lệ thuộc kết quả Câu 5 (lỗi câu dẫn móc xích), khiến học sinh sai Câu 5 bị phạt kép ở Câu 6, làm giảm độ tin cậy và công bằng; (2) cặp phương án \"Đỏ\" và \"Không đổi thành đỏ\" mâu thuẫn trực tiếp theo logic loại trừ, giúp người học thu hẹp xác suất đoán đúng từ 25% lên 50%. Hướng sửa chuẩn là cung cấp độc lập dữ kiện cho Câu 6 (hoặc nêu trực tiếp dung dịch có pH = 3) và thay phương án B bằng một màu nhiễu thực tế như \"Không đổi màu\" (D). Các phương án A, B và C đều chẩn đoán sai lỗi thực tế xuất hiện trong ngữ liệu.",
+    "explanation": "Cặp câu hỏi chứa đồng thời hai lỗi kĩ thuật biên soạn nghiêm trọng: (1) Câu 6 lệ thuộc kết quả Câu 5 (lỗi câu dẫn móc xích), khiến học sinh sai Câu 5 bị phạt kép ở Câu 6, làm giảm độ tin cậy và công bằng; (2) cặp phương án \"Đỏ\" và \"Không đổi thành đỏ\" mâu thuẫn trực tiếp theo logic loại trừ, giúp người học thu hẹp xác suất đoán đúng từ 25% lên 50%. Hướng sửa chuẩn là cung cấp độc lập dữ kiện cho Câu 6 (hoặc nêu trực tiếp dung dịch có pH = 3) và thay phương án B bằng một màu nhiễu thực tế như \"Không đổi màu\" (D). Các phương án A, B và C đều chẩn đoán sai lỗi thực tế xuất hiện trong ngữ liệu.",
     "optionRationales": [
-      "Sai: ngữ liệu không chứa phủ định kép ở câu dẫn và chênh lệch độ dài không phải lỗi tâm trắc cốt lõi.",
+      "Sai: ngữ liệu không chứa phủ định kép ở câu dẫn và chênh lệch độ dài không phải lỗi kĩ thuật biên soạn cốt lõi.",
       "Sai: Câu 5 đã có đủ dữ kiện định lượng pH = 3 để xác định môi trường axit, không cần thêm nồng độ mol.",
       "Sai: đề không trích nguyên văn định nghĩa sách giáo khoa và mỗi câu vẫn có đúng bốn lựa chọn.",
       "Đúng: chẩn đoán chính xác cả lỗi câu dẫn móc xích lẫn cặp phương án đối lập loại trừ, đồng thời nêu đúng giải pháp tách độc lập và thay nhiễu."
@@ -2345,27 +2345,27 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 3,
     "tag": "cong-cu",
     "cognitiveLevel": "van-dung-cao",
-    "context": "Phân tích câu hỏi nhiều lựa chọn số 12 (đáp án khóa là B) trên 100 học sinh cho kết quả: độ khó p = 0,88; chỉ số phân biệt D = -0,14 (tỉ lệ nhóm năng lực cao chọn phương án A nhiều hơn nhóm năng lực thấp, trong khi nhóm năng lực thấp lại chọn đúng B nhờ dấu hiệu từ khóa lặp lại ở phần câu dẫn); đồng thời phương án nhiễu D có 0% học sinh lựa chọn.",
-    "question": "Chẩn đoán tâm trắc học và quyết định biên tập nào sau đây là chính xác và triệt để nhất đối với câu hỏi số 12?",
+    "context": "Khi phản biện đồng nghiệp bản dự thảo đề kiểm tra định kì môn Khoa học tự nhiên lớp 8 ở bước rà soát và hiệu chỉnh đề, tổ chuyên môn phát hiện một câu hỏi trắc nghiệm nhiều lựa chọn có đồng thời ba biểu hiện sau: (1) phần dẫn viết dạng phủ định hai lần (\"Phát biểu nào sau đây không phải là đặc điểm không thuộc về phản ứng hóa học?\"); (2) đáp án đúng dài gấp đôi các phương án khác và lặp lại nguyên cụm từ khóa ở phần dẫn; (3) một phương án nhiễu diễn đạt ngây ngô, không liên quan đến nội dung bài học.",
+    "question": "Chẩn đoán kĩ thuật và hướng hiệu chỉnh toàn diện nào sau đây tuân thủ đúng các nguyên tắc biên soạn câu hỏi trắc nghiệm nhiều lựa chọn?",
     "options": [
-      "Câu hỏi đạt chuẩn tốt nhờ tỉ lệ làm đúng cao 88%, chỉ cần giữ nguyên cả bốn phương án cho các đợt kiểm tra tiếp theo",
-      "Câu hỏi quá khó so với năng lực lớp do p = 0,88, cần thêm gợi ý ở phần câu dẫn và hoán đổi đáp án đúng sang phương án D",
-      "Câu hỏi quá dễ, phân biệt ngược do lỗi câu dẫn gây hiểu nhầm cho nhóm giỏi và nhiễu D chết, cần viết lại câu dẫn, khử manh mối và thay nhiễu D",
-      "Câu hỏi phân biệt tốt giữa hai nhóm năng lực nhưng thừa một lựa chọn, chỉ cần xóa phương án D để rút gọn thành câu hỏi ba lựa chọn"
+      "Chỉ cần in đậm hai từ phủ định trong phần dẫn và giữ nguyên bốn phương án lựa chọn để bảo đảm đủ số lượng câu hỏi",
+      "Giữ nguyên phần dẫn phủ định hai lần để tăng độ phân hóa, chỉ cần xóa phương án nhiễu ngây ngô thành câu ba lựa chọn",
+      "Chuyển phần dẫn sang dạng khẳng định rõ nghĩa, cân đối độ dài – bỏ lặp từ khóa và thay nhiễu bằng sai lầm phổ biến",
+      "Chuyển toàn bộ câu hỏi sang dạng tự luận mở rồi giữ nguyên đáp án mẫu dài để tránh học sinh suy đoán theo manh mối"
     ],
     "answer": 2,
-    "explanation": "Dữ liệu tâm trắc cho thấy ba vấn đề liên đới: (1) $p = 0,88$ chứng tỏ câu quá dễ; (2) chỉ số phân biệt âm $D = -0,14$ là phân biệt ngược — nguyên nhân ẩn thể hiện rõ qua mẫu lựa chọn: nhóm giỏi phân tích sâu bị đánh lạc hướng sang A do phần câu dẫn mơ hồ/lỗi diễn đạt, còn nhóm yếu lại đoán trúng B nhờ manh mối lặp từ khóa; (3) phương án D có 0% lựa chọn là phương án nhiễu không hoạt động (nhiễu chết). Do đó, quyết định triệt để nhất (C) là rà soát, viết lại phần câu dẫn cho đơn nghĩa, khử manh mối lặp từ khóa ở B và thay thế nhiễu D bằng một sai lầm phổ biến có sức hút. Phương án A bỏ qua lỗi phân biệt âm; B hiểu ngược chiều chỉ số $p$; D hiểu sai dấu chỉ số $D$ và không sửa lỗi gốc ở câu dẫn.",
+    "explanation": "Câu hỏi dự thảo vi phạm đồng thời ba nguyên tắc biên soạn câu trắc nghiệm nhiều lựa chọn trong giáo trình: (1) dùng câu phủ định hai lần làm rối trí học sinh khi tư duy; (2) đáp án đúng dài vượt trội và lặp lại từ khóa từ phần dẫn tạo manh mối lộ đáp án; (3) phương án nhiễu ngây ngô, không gắn nội dung kiến thức khiến học sinh dễ dàng loại trừ. Vì vậy hướng hiệu chỉnh triệt để nhất là viết lại phần dẫn theo dạng khẳng định mạch lạc, điều chỉnh các phương án cùng cấu trúc và độ dài tương đương, khử lặp từ khóa và thay phương án nhiễu kém bằng một sai lầm phổ biến có cơ sở của học sinh (đáp án C).",
     "optionRationales": [
-      "Sai: tỉ lệ đúng cao đi kèm chỉ số phân biệt âm D = -0,14 là cảnh báo lỗi nghiêm trọng về tính giá trị, tuyệt đối không thể giữ nguyên.",
-      "Sai: hiểu ngược ý nghĩa chỉ số độ khó p (p càng tiến gần 1 câu càng dễ, p = 0,88 là quá dễ chứ không phải quá khó).",
-      "Đúng: chẩn đoán trọn vẹn cả ba lỗi (quá dễ, phân biệt ngược do câu dẫn và manh mối từ khóa, nhiễu D không hoạt động) cùng giải pháp biên tập triệt để.",
-      "Sai: hiểu sai dấu chỉ số phân biệt (D âm là phân biệt ngược, không phải phân biệt tốt) và xóa phương án D không khắc phục lỗi câu dẫn."
+      "Sai: Chỉ in đậm từ phủ định không khắc phục được rối trí của phủ định kép và vẫn giữ nguyên lỗi lộ manh mối độ dài, lặp từ khóa cùng phương án nhiễu yếu.",
+      "Sai: Phủ định hai lần gây nhiễu ngôn ngữ không liên quan đến mục tiêu cần đo chứ không tạo độ phân hóa chuẩn; đồng thời làm phá vỡ sự thống nhất số phương án lựa chọn trong đề.",
+      "Đúng: Xử lí đồng bộ cả ba lỗi kĩ thuật theo đúng nguyên tắc biên soạn phần dẫn (tránh phủ định kép, không lộ từ khóa) và phần lựa chọn (độ dài tương đương, nhiễu hợp lí phản ánh sai lầm phổ biến).",
+      "Sai: Đổi sang tự luận mở làm sai lệch ma trận và cơ cấu dạng thức câu hỏi đã thiết kế trong khi hoàn toàn có thể hiệu chỉnh câu trắc nghiệm đạt chuẩn."
     ],
     "misconceptionTags": [
-      "threshold-error",
-      "reversal",
+      "partial-truth",
+      "concept-confusion",
       null,
-      "reversal"
+      "contextual-misapplication"
     ],
     "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3"
   },
@@ -3079,7 +3079,7 @@ window.QUIZ_DATA.dggd.push(
     "questionSetId": "COMM005-C3-SET-01",
     "questionSetTitle": "Chùm câu hỏi: Phân tích ma trận đề kiểm tra định kì theo Công văn 7991/BGDĐT-GDTrH",
     "context": "Tình huống chùm câu hỏi (Công văn 7991/BGDĐT-GDTrH ngày 17/12/2024): Một tổ chuyên môn THCS xây dựng ma trận đề kiểm tra cuối học kì I môn Khoa học tự nhiên (thời gian 90 phút, thang 10 điểm) với 4 phần thi theo bảng phân bố điểm dự thảo sau:\n- Phần I — Trắc nghiệm nhiều lựa chọn (12 câu × 0,25đ = 3,0đ): Nhận biết 2,0đ; Thông hiểu 1,0đ; Vận dụng 0,0đ.\n- Phần II — Trắc nghiệm Đúng/Sai (2 câu × 1,0đ = 2,0đ): Nhận biết 1,0đ; Thông hiểu 0,5đ; Vận dụng 0,5đ.\n- Phần III — Trắc nghiệm trả lời ngắn (4 câu × 0,5đ = 2,0đ): Nhận biết 1,5đ; Thông hiểu 0,5đ; Vận dụng 0,0đ.\n- Phần IV — Tự luận (3 câu = 3,0đ): Nhận biết 0,5đ; Thông hiểu 1,0đ; Vận dụng 1,5đ.\nQuy định khung tham chiếu của Công văn 7991/BGDĐT-GDTrH: tỉ trọng điểm theo dạng thức gồm Nhiều lựa chọn 30%, Đúng/Sai 20%, Trả lời ngắn 20%, Tự luận 30%; tỉ lệ mức độ tư duy chung là Nhận biết 40%, Thông hiểu 30%, Vận dụng 30%.",
-    "question": "Đối chiếu bảng ma trận dự thảo với khung tham chiếu Công văn 7991/BGDĐT-GDTrH, tổ chuyên môn cần xác định độ lệch chuẩn nào và điều chỉnh ra sao để bảo toàn tỉ trọng bốn dạng thức?",
+    "question": "Đối chiếu bảng ma trận dự thảo với khung tham chiếu Công văn 7991/BGDĐT-GDTrH, tổ chuyên môn cần xác định điểm sai lệch nào so với khung chuẩn và điều chỉnh ra sao để bảo toàn tỉ trọng bốn dạng thức?",
     "options": [
       "Tỉ trọng bốn dạng câu hỏi bị lệch khung chuẩn; cần giảm 1,0 điểm phần Trả lời ngắn để chuyển sang tăng điểm phần Tự luận",
       "Tỉ trọng bốn dạng thức đã đạt chuẩn, nhưng Nhận biết dư 1,0 điểm và Vận dụng thiếu 1,0 điểm; cần chuyển 1,0 điểm sang Vận dụng",

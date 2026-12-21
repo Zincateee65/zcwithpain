@@ -27,7 +27,7 @@ window.CHUONG1 = [
     "sub": "khai-niem",
     "difficulty": 1,
     "tag": "ly-thuyet",
-    "question": "Theo B.S. Gatawa (1990), bốn thành tố cơ bản cấu thành một chương trình giáo dục hoàn chỉnh gồm những yếu tố nào?",
+    "question": "Trong quan niệm hiện đại về cấu trúc chương trình giáo dục, bốn thành tố cơ bản cấu thành một chương trình hoàn chỉnh gồm những yếu tố nào?",
     "options": [
       "Mục đích giáo dục, sách giáo khoa, thiết bị dạy học và kiểm tra định kỳ",
       "Chuẩn đầu vào, kế hoạch thời gian, nhân lực sư phạm và học liệu số",
@@ -35,24 +35,24 @@ window.CHUONG1 = [
       "Mục tiêu, nội dung, phương pháp – hình thức tổ chức và đánh giá"
     ],
     "answer": 3,
-    "explanation": "Theo B.S. Gatawa (1990), mọi chương trình giáo dục đều gồm 4 thành tố cấu trúc: (1) Mục tiêu cần đạt, (2) Phạm vi và trình tự nội dung, (3) Phương pháp và hình thức tổ chức dạy học, (4) Đánh giá kết quả giáo dục. Sách giáo khoa hay thiết bị chỉ là phương tiện triển khai.",
-    "source": "Lý luận Phát triển CTGD (B.S. Gatawa, 1990)"
+    "explanation": "Trong lý luận giáo dục hiện đại, một chương trình giáo dục không chỉ bó hẹp ở danh mục môn học mà là một phức hợp gồm 4 bộ phận cấu thành: (1) Mục tiêu học tập, (2) Phạm vi, mức độ và cấu trúc nội dung học tập, (3) Các phương pháp, hình thức tổ chức học tập, (4) Đánh giá kết quả học tập. Sách giáo khoa hay thiết bị chỉ là phương tiện triển khai.",
+    "source": "Lý luận Phát triển CTGD — Cấu trúc chương trình giáo dục"
   },
   {
     "id": "c1-003",
     "sub": "khai-niem",
     "difficulty": 1,
     "tag": "ly-thuyet",
-    "question": "Trong khoa học giáo dục, khái niệm \"chương trình ẩn\" (hidden curriculum) dùng để chỉ thành phần nào sau đây?",
+    "question": "Khi khái quát các xu hướng định nghĩa khái niệm chương trình giáo dục, cách hiểu xem chương trình như một tài liệu (A Document) nhấn mạnh đặc trưng nào?",
     "options": [
-      "Các học phần tự chọn hoặc chuyên đề nâng cao nằm ngoài khung môn bắt buộc",
-      "Những nội dung dạy học bổ trợ do tổ chuyên môn tự biên soạn trong nhà trường",
-      "Những giá trị, chuẩn mực và thái độ học sinh tiếp thu qua văn hóa nhà trường",
-      "Phần kế hoạch tổ chức hoạt động trải nghiệm ngoài giờ lên lớp của học sinh"
+      "Tập hợp kết quả đầu ra cuối cùng mà cơ sở giáo dục cam kết bảo đảm",
+      "Chuỗi trải nghiệm cá nhân nảy sinh ngoài kế hoạch học tập trên lớp",
+      "Văn bản chính thống của nhà trường hoạch định các hoạt động giảng dạy",
+      "Danh sách thiết bị thí nghiệm và nguồn kinh phí phân bổ theo năm học"
     ],
     "answer": 2,
-    "explanation": "Chương trình ẩn gồm những chuẩn mực, giá trị, thái độ và cách ứng xử học sinh lĩnh hội một cách không chính thức qua bầu không khí học đường, cách ứng xử của giáo viên và nề nếp trường lớp. Nó khác với các học phần tự chọn hay hoạt động ngoài giờ được quy định bằng văn bản.",
-    "source": "Lý luận Phát triển CTGD (Nguyễn Vũ Bích Hiền, 2014)"
+    "explanation": "Cách hiểu chương trình giáo dục như một tài liệu (A Document, tiêu biểu như James McDonald, 1969) xem chương trình là công cụ tiến hành giảng dạy, tức văn bản chính thống của nhà trường hoạch định các hoạt động dạy học có kế hoạch. Các phương án còn lại mô tả góc nhìn kết quả đầu ra, hoạt động ngoài kế hoạch hoặc phương tiện hỗ trợ.",
+    "source": "Lý luận Phát triển CTGD (James McDonald, 1969)"
   },
   {
     "id": "c1-004",
@@ -123,16 +123,16 @@ window.CHUONG1 = [
     "sub": "khai-niem",
     "difficulty": 2,
     "tag": "ly-thuyet",
-    "question": "Điểm phân biệt căn bản giữa \"chương trình tường minh\" (explicit curriculum) và \"chương trình ẩn\" (hidden curriculum) nằm ở yếu tố nào?",
+    "question": "Theo tổng hợp của Peter Oliva (2006), ba loại nguyên tắc hướng dẫn chính trong xây dựng chương trình giáo dục khác nhau ở mức độ kiểm chứng nào?",
     "options": [
-      "Chương trình tường minh áp dụng cho các môn khoa học, còn chương trình ẩn chỉ gắn với hoạt động ngoại khóa",
-      "Chương trình tường minh được quy định cho giai đoạn cơ bản, còn chương trình ẩn hình thành ở giai đoạn hướng nghiệp",
-      "Chương trình tường minh được công bố chính thức bằng văn bản, còn chương trình ẩn hình thành qua văn hóa học đường",
-      "Chương trình tường minh quy định nội dung cốt lõi bắt buộc, còn chương trình ẩn chứa hệ thống chuyên đề lựa chọn"
+      "Nguyên tắc cấp quốc gia, nguyên tắc cấp địa phương và nguyên tắc triển khai tại lớp học",
+      "Nguyên tắc về mục tiêu, nguyên tắc về nội dung môn học và nguyên tắc đánh giá tổng kết",
+      "Chân lý hoàn toàn đã chứng minh thực nghiệm, chân lý từng phần và các giả thuyết thăm dò",
+      "Nguyên tắc hành chính pháp quy, nguyên tắc kinh tế xã hội và nguyên tắc truyền thống cũ"
     ],
     "answer": 2,
-    "explanation": "Chương trình tường minh là hệ thống mục tiêu, nội dung, kế hoạch được thể chế hóa bằng văn bản chính thức. Chương trình ẩn tồn tại không chính thức trong môi trường học đường (nội quy, quan hệ ứng xử, cách khen thưởng) nhưng tác động sâu sắc đến nhân cách học sinh.",
-    "source": "Lý luận Phát triển CTGD (Nguyễn Vũ Bích Hiền, 2014)"
+    "explanation": "Theo Peter Oliva (2006), các nguyên tắc hướng dẫn xây dựng chương trình được phân thành 3 mức độ kiểm chứng: (1) Chân lý hoàn toàn (sự kiện, khái niệm đã được chứng minh bằng thực nghiệm), (2) Chân lý từng phần (dựa trên dữ liệu hạn chế, áp dụng trong đa số tình huống nhưng chưa phổ quát), và (3) Các giả thuyết (những thừa nhận thăm dò dựa trên phán đoán, truyền thống dân gian và nhận thức chung).",
+    "source": "Lý luận Phát triển CTGD (Peter Oliva, 2006)"
   },
   {
     "id": "c1-009",
@@ -267,30 +267,30 @@ window.CHUONG1 = [
     "sub": "khai-niem",
     "difficulty": 3,
     "tag": "tinh-huong",
-    "context": "Tại trường THPT X, Kế hoạch giáo dục nhà trường xác định mục tiêu trọng tâm là phát triển năng lực hợp tác và tinh thần sẻ chia cho học sinh. Tuy nhiên, quy chế thi đua hằng tuần của Đoàn trường lại chỉ xếp hạng điểm kiểm tra cá nhân và không có tiêu chí đánh giá sản phẩm nhóm, khiến học sinh có xu hướng giữ bí mật tài liệu ôn tập.",
-    "question": "Để hóa giải sự xung đột giữa chương trình tường minh và chương trình ẩn trong tình huống trên, Ban giám hiệu cần chỉ đạo giải pháp điều chỉnh đồng bộ nào?",
+    "context": "Tại trường THCS X thuộc vùng trung du có nhiều học sinh dân tộc thiểu số với phong cách học tập và vốn trải nghiệm thực tiễn rất đa dạng, tổ chuyên môn nhận thấy khung kế hoạch dạy học cũ áp dụng nguyên xi giáo trình mẫu thành thị khiến nhiều em tiếp thu chậm. Một số giáo viên cho rằng chương trình đã ban hành là sản phẩm hoàn thiện dùng lâu dài nên không nên thay đổi.",
+    "question": "Vận dụng bản chất phát triển chương trình nhà trường linh hoạt theo bối cảnh địa phương, Ban giám hiệu cần chỉ đạo giải pháp đồng bộ nào?",
     "options": [
-      "Tái cấu trúc quy chế thi đua bổ sung tiêu chí cộng điểm hợp tác và đánh giá sản phẩm nhóm",
-      "Giữ nguyên quy chế xếp hạng cá nhân nhưng tăng cường nhắc nhở ý thức sẻ chia trong chào cờ",
-      "Chuyển mục tiêu phát triển năng lực hợp tác từ kế hoạch chung sang sinh hoạt câu lạc bộ tự chọn",
-      "Tách riêng danh mục chuẩn đầu ra của chương trình môn học và các hoạt động phong trào lớp"
+      "Giữ chuẩn mục tiêu quốc gia, điều chỉnh ngữ liệu và tổ chức dạy hợp phong cách học",
+      "Giữ nguyên khung bài học cũ nhưng tăng thêm số tiết phụ đạo ngoài giờ cho học sinh",
+      "Thiết kế chương trình riêng tách rời chuẩn quốc gia cho nhóm học sinh tiếp thu chậm",
+      "Thu gọn nội dung thực hành địa phương để tập trung giảng giải lý thuyết sách giáo khoa"
     ],
     "answer": 0,
     "misconceptions": [
       "TỐI_ƯU",
       "GIẢI_PHÁP_BỀ_MẶT",
-      "NHẦM_MỤC_TIÊU_HOẠT_ĐỘNG",
-      "SAI_CẤP_ĐỘ"
+      "SAI_CẤP_ĐỘ",
+      "NHẦM_MỤC_TIÊU_HOẠT_ĐỘNG"
     ],
     "optionFeedback": [
-      "Khi chương trình ẩn (cơ chế khen thưởng cá nhân) triệt tiêu mục tiêu hợp tác của chương trình tường minh, giải pháp gốc rễ là đồng bộ hóa hệ thống quy chế thi đua và công cụ đánh giá để củng cố hành vi hợp tác thực chất.",
-      "Tổ chức tuyên truyền dưới cờ có ích cho việc truyền đạt thông điệp ban đầu, nhưng nếu cơ chế xếp hạng điểm cá nhân vẫn giữ nguyên thì học sinh tiếp tục hành động theo tín hiệu ngầm của thi đua.",
-      "Đưa nội dung hợp tác sang câu lạc bộ tự chọn phù hợp cho nhóm học sinh có sở thích mở rộng, song lại thu hẹp một năng lực chung bắt buộc của Chương trình GDPT 2018 khỏi toàn thể học sinh.",
-      "Phân định văn bản kế hoạch môn học và kế hoạch phong trào giúp rành mạch hồ sơ quản lý, nhưng không xử lý được tác động mâu thuẫn đang diễn ra trong cùng môi trường văn hóa học đường."
+      "Phương án này thể hiện đúng bản chất phát triển chương trình nhà trường: tôn trọng mục tiêu, chuẩn quốc gia đồng thời điều chỉnh linh hoạt ngữ liệu và cách tổ chức dạy học phù hợp phong cách học và bối cảnh địa phương.",
+      "Tăng tiết phụ đạo hỗ trợ củng cố kiến thức cho học sinh yếu, nhưng việc giữ nguyên kế hoạch xa rời thực tiễn vùng miền chưa khắc phục gốc rễ sự thiếu phù hợp của chương trình nhà trường.",
+      "Quan tâm đến nhóm học sinh tiếp thu chậm là cần thiết, song tách rời chuẩn mục tiêu quốc gia lại phá vỡ nguyên tắc thống nhất chất lượng đầu ra giữa chương trình nhà trường và chương trình quốc gia.",
+      "Chú trọng kiến thức cốt lõi trong sách giáo khoa giúp hệ thống hóa bài học, nhưng cắt giảm trải nghiệm thực tiễn địa phương lại làm giảm cơ hội tiếp cận gần gũi và mất tính linh hoạt sư phạm."
     ],
-    "takeaway": "Mọi mục tiêu công bố trong chương trình tường minh chỉ đi vào thực chất khi quy chế thi đua và cách đánh giá hằng ngày tạo ra chương trình ẩn đồng hướng.",
-    "explanation": "Mục tiêu hợp tác được ghi nhận chính thức trong văn bản thuộc chương trình tường minh, còn cơ chế thi đua xếp hạng điểm cá nhân tạo ra tâm lý cạnh tranh là chương trình ẩn. Giải pháp quản trị hiệu quả là điều chỉnh chính tiêu chí đánh giá và thi đua để đồng nhất hai cấu phần này.",
-    "source": "Lý luận Phát triển CTGD & Quản trị văn hóa nhà trường"
+    "takeaway": "Chương trình nhà trường không phải sản phẩm cố định mà là quá trình điều chỉnh linh hoạt ngữ liệu, cách tổ chức để hiện thực hóa chuẩn quốc gia sát với từng đối tượng học sinh.",
+    "explanation": "Theo lý luận phát triển chương trình nhà trường, CTGD không phải sản phẩm bất biến dùng mãi mãi mà cần liên tục điều chỉnh theo nhu cầu người học, phong cách học tập và điều kiện kinh tế – xã hội địa phương trên cơ sở tuân thủ mục tiêu và chuẩn quốc gia.",
+    "source": "Lý luận Phát triển CTNT (MOE New Zealand, 1993)"
   },
   {
     "id": "c1-018",
@@ -1031,16 +1031,16 @@ window.CHUONG1 = [
     "sub": "mo-hinh",
     "difficulty": 1,
     "tag": "ly-thuyet",
-    "question": "Trong các mô hình đánh giá chương trình giáo dục, bốn chữ cái viết tắt \"CIPP\" của Daniel Stufflebeam tương ứng với bốn thành tố nào?",
+    "question": "Trong phân loại bốn mô hình phát triển chương trình nhà trường theo chủ thể tham gia, mô hình nào thể hiện sự chia sẻ bình đẳng giữa giáo viên và học sinh?",
     "options": [
-      "Chương trình (Curriculum), Giảng dạy (Instruction), Phản hồi (Probe) và Sản phẩm (Product)",
-      "Nội dung (Content), Ý định (Intent), Quy trình (Process) và Thực hành (Practice)",
-      "Bối cảnh (Context), Đầu vào (Input), Quá trình (Process) và Sản phẩm (Product)",
-      "Chuẩn bị (Condition), Triển khai (Implementation), Phương pháp (Plan) và Kết quả (Point)"
+      "Mô hình phát triển chương trình lấy chuyên gia làm trung tâm",
+      "Mô hình phát triển chương trình có tư vấn của các chuyên gia",
+      "Mô hình thỏa thuận cùng bàn bạc giữa người dạy và người học",
+      "Mô hình phát triển chương trình có tư vấn từ đồng nghiệp bên trong"
     ],
     "answer": 2,
-    "explanation": "Mô hình đánh giá CIPP do Daniel L. Stufflebeam xây dựng đại diện cho bốn loại hình đánh giá phục vụ ra quyết định quản lý: Context (Bối cảnh) – Input (Đầu vào) – Process (Quá trình) – Product (Sản phẩm).",
-    "source": "Lý luận Đánh giá Chương trình — Mô hình CIPP (Stufflebeam)"
+    "explanation": "Trong 4 mô hình phát triển chương trình nhà trường theo chủ thể (chuyên gia là trung tâm, tư vấn chuyên gia, tư vấn từ bên trong, thỏa thuận), Mô hình thỏa thuận (The negotiated curriculum) thể hiện mức độ phân cấp rộng rãi nhất, nơi nội dung, cách dạy, học và kiểm tra đánh giá được thảo luận, thỏa thuận bình đẳng giữa người dạy và người học.",
+    "source": "Lý luận Phát triển CTNT — Các mô hình phát triển chương trình nhà trường"
   },
   {
     "id": "c1-057",
@@ -1191,16 +1191,16 @@ window.CHUONG1 = [
     "sub": "mo-hinh",
     "difficulty": 2,
     "tag": "ly-thuyet",
-    "question": "Khác biệt trọng tâm giữa mô hình đánh giá chênh lệch của Malcolm Provus và mô hình CIPP của Daniel Stufflebeam nằm ở tiêu chí nào?",
+    "question": "Khi so sánh các mô hình phát triển chương trình kinh điển, điểm khác biệt về cách biểu đạt của mô hình Saylor, Alexander và Lewis so với mô hình Tyler và Taba là gì?",
     "options": [
-      "Provus tập trung đo lường sản phẩm định lượng; CIPP chủ yếu thu thập ý kiến định tính",
-      "Provus thường thực hiện sau khi kết thúc khóa học; CIPP tập trung ở giai đoạn tiền khả thi",
-      "Provus ưu tiên đánh giá nội bộ của tổ chuyên môn; CIPP bắt buộc có chuyên gia bên ngoài",
-      "Provus đối chiếu thực tế với chuẩn thiết kế; CIPP đánh giá toàn diện 4 khía cạnh hệ thống"
+      "Saylor, Alexander và Lewis dùng quy nạp từ lớp học; Tyler và Taba dùng suy diễn từ chuẩn",
+      "Saylor, Alexander và Lewis tách hẳn khâu đánh giá; Tyler và Taba gộp đánh giá vào mục tiêu",
+      "Saylor, Alexander và Lewis áp dụng cho đại học; Tyler và Taba dùng riêng cho bậc tiểu học",
+      "Saylor, Alexander và Lewis lên sơ đồ các thành phần lớn; Tyler và Taba vạch các bước cụ thể"
     ],
     "answer": 3,
-    "explanation": "Mô hình chênh lệch của Provus (Discrepancy Evaluation Model) lấy việc so sánh giữa hiệu suất thực tế với tiêu chuẩn thiết kế làm trung tâm để phát hiện khoảng cách chênh lệch; còn CIPP của Stufflebeam cung cấp bức tranh toàn diện 4 khâu: Bối cảnh – Đầu vào – Quá trình – Sản phẩm.",
-    "source": "Lý luận Đánh giá Chương trình — Provus & Stufflebeam"
+    "explanation": "Khi so sánh sự giống và khác nhau giữa các mô hình, Tyler và Taba phác họa các bước cụ thể cần tiến hành trong xây dựng chương trình (chẩn đoán nhu cầu, xác định mục tiêu, chọn lọc – sắp xếp kinh nghiệm học tập...); trong khi Saylor, Alexander và Lewis lên sơ đồ các thành phần lớn của quá trình xây dựng chương trình (mục đích – thiết kế, thực hiện giảng dạy và đánh giá).",
+    "source": "Lý luận Phát triển CTGD — So sánh các mô hình phát triển chương trình"
   },
   {
     "id": "c1-067",
@@ -1297,30 +1297,30 @@ window.CHUONG1 = [
     "sub": "mo-hinh",
     "difficulty": 3,
     "tag": "tinh-huong",
-    "context": "Sau một học kỳ thí điểm dạy học theo dự án tại trường THPT Q, Ban giám hiệu muốn thu thập dữ liệu toàn diện từ tính cấp thiết của bối cảnh, mức độ đáp ứng thiết bị, quá trình điều phối lớp học đến chất lượng sản phẩm để quyết định mở rộng hay dừng chương trình.",
-    "question": "Vận dụng mô hình đánh giá CIPP của Stufflebeam, cặp đối sánh nào phản ánh đúng công cụ đánh giá phục vụ ra quyết định cho từng khâu?",
+    "context": "Trường THPT Q muốn đổi mới kế hoạch dạy học các chuyên đề thực hành tự chọn sát với nhu cầu học sinh. Đội ngũ giáo viên trong trường có năng lực chuyên môn vững nhưng còn tồn tại hai quan điểm trái chiều về cách sắp xếp tiến trình bài học, đồng thời nhà trường muốn phát huy quyền tự chủ tập thể thay vì giao trọn quyền thiết kế cho chuyên gia bên ngoài.",
+    "question": "Vận dụng các mô hình phát triển chương trình nhà trường theo chủ thể, Ban giám hiệu nên triển khai cơ chế phối hợp nào phù hợp nhất?",
     "options": [
-      "Đánh giá bối cảnh để thẩm định mức cấp thiết và đánh giá đầu vào để cân đối nguồn lực",
-      "Đánh giá mục tiêu cuối khóa của Tyler kết hợp bỏ qua sai số nguồn lực ban đầu",
-      "Đánh giá không mục tiêu của Scriven để loại trừ mọi tiêu chí dự kiến trước khi khảo sát",
-      "Đánh giá chênh lệch của Provus chỉ so sánh điểm bài thi với văn bản chuẩn thiết kế"
+      "Tổ chức tham vấn đồng nghiệp nội bộ, thống nhất phương án và lắng nghe học sinh góp ý",
+      "Thuê nhóm chuyên gia bên ngoài thiết kế trọn gói để giáo viên triển khai theo mẫu sẵn",
+      "Giao quyền cho từng giáo viên tự chọn tiến trình riêng rồi áp dụng đồng loạt ở các lớp",
+      "Tổ chức bỏ phiếu đa số cắt bỏ ngay các nội dung còn ý kiến trái chiều để rút ngắn thời gian"
     ],
     "answer": 0,
     "misconceptions": [
       "TỐI_ƯU",
-      "ĐÚNG_NHƯNG_THIẾU_ĐIỀU_KIỆN",
-      "NHẦM_KHÁI_NIỆM",
-      "NHẦM_KHÁI_NIỆM"
+      "SAI_THẨM_QUYỀN",
+      "SAI_CẤP_ĐỘ",
+      "CẮT_GIẢM_CƠ_HỌC"
     ],
     "optionFeedback": [
-      "Mô hình CIPP của Stufflebeam liên kết chặt mỗi thành tố đánh giá với một quyết định quản trị: Bối cảnh xác định tính cấp thiết mục tiêu, Đầu vào thẩm định nguồn lực thiết bị, Quá trình và Sản phẩm hoàn chỉnh vòng đánh giá.",
-      "Đo lường mức độ đạt mục tiêu theo Ralph Tyler cho biết kết quả đầu ra ở cuối kỳ, nhưng lại thiếu khung đánh giá điều kiện bối cảnh và mức đáp ứng thiết bị – kinh phí cho quyết định mở rộng.",
-      "Phương pháp đánh giá không mục tiêu của Scriven phát hiện tốt các tác động phụ ngoài dự kiến, song chủ động bỏ qua mục tiêu công bố nên không đáp ứng nhu cầu thẩm định có chủ đích của Ban giám hiệu.",
-      "Mô hình chênh lệch Provus rà soát rất sắc khoảng cách giữa thực tế với chuẩn hồ sơ, nhưng bài toán của trường Q cần cấu trúc 4 nhóm quyết định từ bối cảnh đến sản phẩm như CIPP."
+      "Cơ chế này vận dụng đúng mô hình có tư vấn từ bên trong (thường xuyên tham vấn đồng nghiệp để hóa giải bất đồng chuyên môn) kết hợp tinh thần lắng nghe học sinh của mô hình thỏa thuận.",
+      "Mời chuyên gia bên ngoài có thể bổ sung góc nhìn học thuật mới, nhưng giao trọn quyền thiết kế sẽ quay về mô hình lấy chuyên gia làm trung tâm và làm suy giảm quyền tự chủ của đội ngũ trường.",
+      "Khuyến khích sáng tạo cá nhân của giáo viên là điều đáng quý, song để mỗi lớp chạy một tiến trình riêng lẻ khi chưa thống nhất sẽ phá vỡ tính đồng bộ của chương trình nhà trường.",
+      "Giải quyết nhanh bất đồng bằng cách bỏ phiếu cắt nội dung giúp tiết kiệm thời gian họp, nhưng không xử lý tận gốc vấn đề chuyên môn và dễ làm thiếu hụt yêu cầu cần đạt của chuyên đề."
     ],
-    "takeaway": "Mô hình CIPP phục vụ trực tiếp việc ra quyết định quản trị chương trình ở cả bốn mắt xích: Bối cảnh – Đầu vào – Quá trình – Sản phẩm.",
-    "explanation": "Trong mô hình CIPP của Daniel Stufflebeam, đánh giá Bối cảnh định hướng quyết định mục tiêu, đánh giá Đầu vào thẩm định tính khả thi nguồn lực – thiết bị, đánh giá Quá trình hiệu chỉnh thực thi và đánh giá Sản phẩm quyết định nhân rộng hay điều chỉnh.",
-    "source": "Lý luận Đánh giá Chương trình — Mô hình CIPP (Stufflebeam)"
+    "takeaway": "Khi đội ngũ nhà trường đủ năng lực và nảy sinh ý kiến khác nhau, mô hình có tư vấn từ bên trong kết hợp trao đổi với học sinh giúp phát huy tự chủ và tạo đồng thuận chuyên môn bền vững.",
+    "explanation": "Theo phân loại các mô hình phát triển chương trình nhà trường theo chủ thể, mô hình có tư vấn từ bên trong (Consultation with insiders) đặt quản lý và giáo viên nhà trường ở vị trí trung tâm, thường xuyên tham vấn đồng nghiệp khi có ý kiến chưa thống nhất; kết hợp tiếp thu phản hồi học sinh (tinh thần mô hình thỏa thuận) sẽ tạo sự đồng thuận và tính khả thi cao nhất.",
+    "source": "Lý luận Phát triển CTNT — Các mô hình phát triển chương trình nhà trường"
   },
   {
     "id": "c1-071",

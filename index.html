@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="styles.css?v=31" />
   <link rel="stylesheet" href="seasonal-xmas.css?v=8" />
 </head>
 <body>
@@ -425,7 +425,16 @@
             </select>
           </div>
           <div class="field field-action">
-            <button type="button" class="btn btn-primary btn-lg" id="btnBeginExam">Bắt đầu làm bài thi</button>
+            <div class="exam-setup-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="btnBeginExam">Bắt đầu làm bài thi</button>
+              <button type="button" class="btn btn-secondary btn-lg" id="btnExamSetupPrintPdf" hidden>
+                <svg class="ui-icon" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+                  <path d="M5 7V3.5h10V7M5 14H3.5A1.5 1.5 0 0 1 2 12.5v-4A1.5 1.5 0 0 1 3.5 7h13A1.5 1.5 0 0 1 18 8.5v4a1.5 1.5 0 0 1-1.5 1.5H15" />
+                  <rect x="5" y="12" width="10" height="5" rx="0.8" />
+                </svg>
+                <span>In / Xuất PDF đề thi</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -443,6 +452,13 @@
                 <strong class="progress-value" id="examAnsweredCount">0 / 50 câu</strong>
               </div>
               <div class="exam-top-actions">
+                <button type="button" class="btn btn-secondary" id="btnExamActivePrintPdf" hidden>
+                  <svg class="ui-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                    <path d="M5 7V3.5h10V7M5 14H3.5A1.5 1.5 0 0 1 2 12.5v-4A1.5 1.5 0 0 1 3.5 7h13A1.5 1.5 0 0 1 18 8.5v4a1.5 1.5 0 0 1-1.5 1.5H15" />
+                    <rect x="5" y="12" width="10" height="5" rx="0.8" />
+                  </svg>
+                  <span>In / Xuất PDF đề thi</span>
+                </button>
                 <button type="button" class="btn btn-danger" id="btnSubmitExam">Nộp bài chấm điểm</button>
               </div>
             </div>
@@ -669,6 +685,90 @@
     </div>
   </div>
 
+  <!-- Unified HNUE 12pt Vector PDF / Print Export Modal (All Subjects) -->
+  <div class="modal-backdrop" id="examPdfModal" hidden role="dialog" aria-modal="true" aria-labelledby="examPdfModalTitle">
+    <div class="modal-card print-modal-card">
+      <div class="modal-head">
+        <h3 id="examPdfModalTitle">In / Xuất PDF Đề thi</h3>
+        <button type="button" class="icon-btn" data-close-modal="examPdfModal" aria-label="Đóng hộp thoại">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="print-modal-meta" id="examPdfMeta">
+          <span><strong>Cấu trúc:</strong> Đề thi chuẩn học phần</span>
+          <span class="print-meta-sep" aria-hidden="true">•</span>
+          <span><strong>Chuẩn in:</strong> A4 • 12pt Times New Roman</span>
+        </div>
+
+        <fieldset class="print-opt-group">
+          <legend class="print-opt-heading">1. Nguồn đề xuất</legend>
+          <label class="print-radio-card" id="examPdfSrcCurrentCard" for="examPdfSrcCurrent">
+            <input type="radio" name="examPdfSource" id="examPdfSrcCurrent" value="current" />
+            <div class="print-radio-content">
+              <div class="print-radio-title-row">
+                <strong>Dùng đề đang hiển thị</strong>
+                <span class="print-code-badge" id="examPdfCurrentCode">Đề hiện tại</span>
+              </div>
+              <span class="print-radio-desc" id="examPdfCurrentDesc">Giữ nguyên chính xác nội dung &amp; thứ tự câu hỏi đang hiển thị.</span>
+            </div>
+          </label>
+          <label class="print-radio-card" id="examPdfSrcShuffleCard" for="examPdfSrcShuffle">
+            <input type="radio" name="examPdfSource" id="examPdfSrcShuffle" value="shuffle" />
+            <div class="print-radio-content">
+              <div class="print-radio-title-row">
+                <strong>Trộn / Sinh mã đề mới</strong>
+                <span class="print-code-badge is-accent" id="examPdfShuffleCode">Mã mới</span>
+                <button type="button" class="print-reroll-btn" id="btnExamPdfReroll" hidden>↻ Đổi mã khác</button>
+              </div>
+              <span class="print-radio-desc" id="examPdfShuffleDesc">Rút lại đề mới đúng ma trận môn học, đảo câu &amp; phương án A–D và tự ánh xạ đáp án đúng.</span>
+            </div>
+          </label>
+        </fieldset>
+
+        <fieldset class="print-opt-group">
+          <legend class="print-opt-heading">2. Chế độ nội dung PDF</legend>
+          <label class="print-radio-card is-selected" for="examPdfModeOnly">
+            <input type="radio" name="examPdfContentMode" id="examPdfModeOnly" value="exam-only" checked />
+            <div class="print-radio-content">
+              <div class="print-radio-title-row">
+                <strong>Chỉ Đề thi</strong>
+                <span class="print-code-badge">Mặc định</span>
+              </div>
+              <span class="print-radio-desc">Chuẩn đề thi giấy 100%, không lộ đáp án hay thông tin hệ thống.</span>
+            </div>
+          </label>
+          <label class="print-radio-card" for="examPdfModeKey">
+            <input type="radio" name="examPdfContentMode" id="examPdfModeKey" value="exam-with-key" />
+            <div class="print-radio-content">
+              <strong id="examPdfModeKeyLabel">Đề thi + Bảng đáp án / Thang điểm</strong>
+              <span class="print-radio-desc" id="examPdfModeKeyDesc">Tách sang trang mới với bảng đáp án gọn theo Mã đề để chấm nhanh.</span>
+            </div>
+          </label>
+          <label class="print-radio-card" for="examPdfModeExp">
+            <input type="radio" name="examPdfContentMode" id="examPdfModeExp" value="exam-with-explanations" />
+            <div class="print-radio-content">
+              <strong id="examPdfModeExpLabel">Đề thi + Đáp án &amp; Giải thích chi tiết</strong>
+              <span class="print-radio-desc" id="examPdfModeExpDesc">Kèm bảng đáp án nhanh và giải thích chi tiết từng câu (11pt) để tự ôn tập.</span>
+            </div>
+          </label>
+        </fieldset>
+
+        <p class="print-modal-tip">
+          Trong hộp thoại in: chọn Lưu dưới dạng PDF (Save as PDF), Khổ A4, Tỉ lệ 100%, tắt Đầu trang &amp; Chân trang.
+        </p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close-modal="examPdfModal">Đóng</button>
+        <button type="button" class="btn btn-primary" id="btnExamPdfExecute">
+          <svg class="ui-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <path d="M5 7V3.5h10V7M5 14H3.5A1.5 1.5 0 0 1 2 12.5v-4A1.5 1.5 0 0 1 3.5 7h13A1.5 1.5 0 0 1 18 8.5v4a1.5 1.5 0 0 1-1.5 1.5H15" />
+            <rect x="5" y="12" width="10" height="5" rx="0.8" />
+          </svg>
+          <span>Xuất PDF / In ngay</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
@@ -680,11 +780,24 @@
   <script src="data/dggd/chuong2.js?v=4"></script>
   <script src="data/dggd/chuong3.js?v=4"></script>
   <script src="data/dggd/phan2_dung_sai.js?v=4"></script>
-  <script src="data/lsd/chuong0_nhap_mon.js?v=1"></script>
-  <script src="data/lsd/chuong1_1930_1945.js?v=1"></script>
-  <script src="data/lsd/chuong2_1945_1975.js?v=1"></script>
-  <script src="data/lsd/chuong3_1975_nay.js?v=1"></script>
-  <script src="data/lsd/chuong4_tong_ket.js?v=1"></script>
+  <script src="data/lsd/chuong0_nhap_mon.js?v=3"></script>
+  <script src="data/lsd/chuong1_1930_1945.js?v=3"></script>
+  <script src="data/lsd/chuong2_1945_1975.js?v=3"></script>
+  <script src="data/lsd/chuong3_1975_nay.js?v=3"></script>
+  <script src="data/lsd/chuong4_tong_ket.js?v=3"></script>
+  <script src="data/tthcm/chuong1.js?v=3"></script>
+  <script src="data/tthcm/chuong2.js?v=3"></script>
+  <script src="data/tthcm/chuong3.js?v=3"></script>
+  <script src="data/tthcm/chuong4.js?v=3"></script>
+  <script src="data/tthcm/chuong5.js?v=3"></script>
+  <script src="data/tthcm/chuong6.js?v=3"></script>
+  <script src="data/tthcm/chum_ngu_lieu.js?v=3"></script>
+  <script src="data/tthcm/chum_ngu_lieu_mo_rong_1.js?v=2"></script>
+  <script src="data/tthcm/chum_ngu_lieu_mo_rong_2.js?v=2"></script>
+  <script src="data/tthcm/chum_ngu_lieu_mo_rong_3.js?v=2"></script>
+  <script src="data/tthcm/chum_ngu_lieu_mo_rong_4.js?v=2"></script>
+  <script src="data/tthcm/chum_ngu_lieu_mo_rong_5.js?v=2"></script>
+  <script src="data/tthcm/chum_ngu_lieu_mo_rong_6.js?v=2"></script>
   <script src="data/ppdh1/theory_41.js?v=2"></script>
   <script src="data/ppdh1/practical_q4.js?v=2"></script>
   <script src="data/ppdh1/past_exams.js?v=1"></script>
@@ -696,12 +809,13 @@
   <script src="data/math211a/past_exams.js?v=1"></script>
   <script src="data/math211a/exam_bank.js?v=1"></script>
   <script src="data/preview_samples.js?v=1"></script>
-  <script src="subjects.js?v=9"></script>
+  <script src="subjects.js?v=12"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <script src="essay-engine.js?v=5"></script>
-  <script src="math-proof-engine.js?v=8"></script>
-  <script src="app.js?v=18"></script>
+  <script src="exam-pdf-export.js?v=5"></script>
+  <script src="essay-engine.js?v=6"></script>
+  <script src="math-proof-engine.js?v=9"></script>
+  <script src="app.js?v=24"></script>
   <script src="seasonal-xmas.js?v=8"></script>
 </body>
 </html>

@@ -11,6 +11,8 @@
   'use strict';
 
   const GLOBAL_STORAGE_KEY = 'zincate_quiz_global_v1';
+  const MAX_RECENT_EXAM_IDS = 200;
+  let runtimeSeedSeq = 0;
   const LETTERS = ['A', 'B', 'C', 'D'];
   const TF_KEYS = ['a', 'b', 'c', 'd'];
 
@@ -37,7 +39,11 @@
     'dien-giai': 'Tầng 1 · Diễn giải',
     'anh-xa': 'Tầng 2 · Ánh xạ lí luận',
     'truy-xuat': 'Tầng 3 · Truy xuất tọa độ',
-    'khai-quat': 'Tầng 4 · Khái quát toàn bài'
+    'khai-quat': 'Tầng 4 · Khái quát toàn bài',
+    'nen-tang-ly-luan': 'Tầng 1 · Nền tảng lí luận',
+    'ban-chat-dong-luc': 'Tầng 2 · Bản chất & Động lực',
+    'van-dung-sang-tao': 'Tầng 3 · Vận dụng sáng tạo',
+    'phan-bien-tong-hop': 'Tầng 4 · Phản biện tổng hợp'
   };
 
   const MISCONCEPTION_LABELS = {
@@ -143,6 +149,10 @@
             clusterTitle: clusterObj.title || '',
             passage: clusterObj.passage || '',
             clusterSource: clusterObj.source || '',
+            clusterSourceTitle: clusterObj.sourceTitle || '',
+            clusterSourceOrg: clusterObj.sourceOrg || '',
+            clusterSourceDate: clusterObj.sourceDate || '',
+            clusterSourceUrl: clusterObj.sourceUrl || '',
             clusterTopics: clusterObj.topics,
             takeaway: subQ.takeaway || clusterObj.takeaway || ''
           };
@@ -304,7 +314,9 @@
       progress: {},
       starred: [],
       wrongPool: [],
-      examHistory: []
+      examHistory: [],
+      examGenCounter: 0,
+      recentExamIds: []
     };
   }
 
@@ -349,7 +361,13 @@
       progress: parsed.progress && typeof parsed.progress === 'object' ? parsed.progress : {},
       starred: Array.isArray(parsed.starred) ? parsed.starred : [],
       wrongPool: Array.isArray(parsed.wrongPool) ? parsed.wrongPool : [],
-      examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : []
+      examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
+      examGenCounter: Number.isInteger(parsed.examGenCounter) && parsed.examGenCounter >= 0
+        ? parsed.examGenCounter
+        : base.examGenCounter,
+      recentExamIds: Array.isArray(parsed.recentExamIds)
+        ? parsed.recentExamIds.filter((id) => typeof id === 'string' && id.length > 0).slice(-MAX_RECENT_EXAM_IDS)
+        : []
     };
   }
 
@@ -449,6 +467,8 @@
 
   const exam = {
     status: 'setup', // 'setup' | 'active' | 'result'
+    examCode: null,
+    seed: null,
     items: [],
     index: 0,
     answers: {},
@@ -612,20 +632,87 @@
     return node;
   }
 
-  function shuffle(arr) {
+  function createFreshSeed(bumpExamCounter = false) {
+    let c0 = 0;
+    let c1 = 0;
+    if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+      const buf = new Uint32Array(2);
+      crypto.getRandomValues(buf);
+      c0 = buf[0] >>> 0;
+      c1 = buf[1] >>> 0;
+    } else {
+      c0 = Math.floor(Math.random() * 0x100000000) >>> 0;
+      c1 = Math.floor(Math.random() * 0x100000000) >>> 0;
+    }
+
+    const nowMs = Date.now();
+    const nowLo = nowMs >>> 0;
+    const nowHi = Math.floor(nowMs / 0x100000000) >>> 0;
+    const perfUs = (typeof performance !== 'undefined' && typeof performance.now === 'function')
+      ? (Math.round(performance.now() * 1000) >>> 0)
+      : 0;
+    runtimeSeedSeq = (runtimeSeedSeq + 1) >>> 0;
+
+    if (bumpExamCounter && activeSubjectId && !isPreviewMode) {
+      state.examGenCounter = (Number.isInteger(state.examGenCounter) ? state.examGenCounter : 0) + 1;
+      saveSubjectState(activeSubjectId, state);
+    }
+    const counter = (state && Number.isInteger(state.examGenCounter) ? state.examGenCounter : 0) >>> 0;
+
+    let h = (c0 ^ 0x9e3779b1) >>> 0;
+    const words = [c1, nowLo, nowHi, perfUs, runtimeSeedSeq, counter];
+    for (let i = 0; i < words.length; i++) {
+      h = Math.imul(h ^ words[i], 0x85ebca6b) >>> 0;
+      h ^= h >>> 13;
+    }
+    h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
+    h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35) >>> 0;
+    h = (h ^ (h >>> 16)) >>> 0;
+    return h || 1;
+  }
+
+  function mulberry32(seed) {
+    let a = (Number(seed) >>> 0) || 1;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffle(arr, rng = Math.random) {
+    const rand = typeof rng === 'function' ? rng : Math.random;
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(rand() * (i + 1));
       [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
   }
 
-  function buildSessionItem(q, shouldShuffleOptions) {
+  function weightedOrder(items, getWeight, rng = Math.random) {
+    const rand = typeof rng === 'function' ? rng : Math.random;
+    if (!Array.isArray(items) || items.length <= 1) return Array.isArray(items) ? items.slice() : [];
+    const keyed = items.map((item) => {
+      const w = Math.max(1e-6, Number(getWeight(item)) || 1e-6);
+      const u = Math.max(1e-12, rand());
+      return { item, key: Math.log(u) / w };
+    });
+    keyed.sort((a, b) => b.key - a.key);
+    return keyed.map((entry) => entry.item);
+  }
+
+  function weightedSampleWithoutReplacement(items, count, getWeight, rng = Math.random) {
+    if (count <= 0 || !Array.isArray(items) || !items.length) return [];
+    return weightedOrder(items, getWeight, rng).slice(0, count);
+  }
+
+  function buildSessionItem(q, shouldShuffleOptions, rng = Math.random) {
     if (q.type === 'true_false_group') {
       return { q };
     }
-    const order = shouldShuffleOptions ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3];
+    const order = shouldShuffleOptions ? shuffle([0, 1, 2, 3], rng) : [0, 1, 2, 3];
     const correctIdx = order.indexOf(q.answer);
     return {
       q,
@@ -1269,6 +1356,40 @@
     });
   }
 
+  function buildPassageSourceElement(q) {
+    const hasStructured = Boolean(q && (q.clusterSourceTitle || q.clusterSourceOrg || q.clusterSourceDate || q.clusterSourceUrl));
+    if (!hasStructured && !(q && q.clusterSource)) return null;
+
+    const srcEl = el('div', 'passage-source');
+    if (hasStructured) {
+      if (q.clusterSourceTitle) {
+        srcEl.appendChild(el('div', 'passage-source-title', q.clusterSourceTitle));
+      }
+      const metaParts = [];
+      if (q.clusterSourceOrg) metaParts.push(q.clusterSourceOrg);
+      if (q.clusterSourceDate) metaParts.push(q.clusterSourceDate);
+      if (metaParts.length || q.clusterSourceUrl) {
+        const metaRow = el('div', 'passage-source-meta');
+        if (metaParts.length) {
+          metaRow.appendChild(el('span', 'passage-source-org', metaParts.join(' • ')));
+        }
+        if (q.clusterSourceUrl && /^https:\/\//i.test(q.clusterSourceUrl)) {
+          const a = document.createElement('a');
+          a.className = 'passage-source-link';
+          a.href = q.clusterSourceUrl;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = 'Xem nguồn gốc ↗';
+          metaRow.appendChild(a);
+        }
+        srcEl.appendChild(metaRow);
+      }
+    } else {
+      appendRichText(srcEl, q.clusterSource);
+    }
+    return srcEl;
+  }
+
   // Safely parses numbered segments (1), (2), ..., (n) into interactive <span class="clause-seg" data-clause="k">
   // while preserving Markdown tables, block math, and lists inside passageText.
   function appendPassageWithClauses(container, passageText, evidenceClauses, reveal) {
@@ -1410,6 +1531,8 @@
 
     const defaultDurMin = activeSubject && activeSubject.examConfig ? activeSubject.examConfig.durationMin : 60;
     exam.status = 'setup';
+    exam.examCode = null;
+    exam.seed = null;
     exam.items = [];
     exam.index = 0;
     exam.answers = {};
@@ -1439,6 +1562,8 @@
         } : null,
         exam: exam.status !== 'setup' ? {
           status: exam.status,
+          examCode: exam.examCode,
+          seed: exam.seed,
           items: serializeItems(exam.items),
           index: exam.index,
           answers: exam.answers,
@@ -1479,6 +1604,8 @@
       const items = deserializeItems(parsed.exam.items, bank);
       if (items.length > 0) {
         exam.status = parsed.exam.status;
+        exam.examCode = parsed.exam.examCode || null;
+        exam.seed = typeof parsed.exam.seed === 'number' ? parsed.exam.seed : null;
         exam.items = items;
         exam.index = Math.min(Math.max(0, parsed.exam.index || 0), items.length - 1);
         exam.answers = parsed.exam.answers || {};
@@ -2327,24 +2454,33 @@
     const topic = subj ? subj.topics.find((t) => t.id === q.topic) : null;
     const frag = document.createDocumentFragment();
 
-    // 1. Metadata bar
+    const hideHints = Boolean(opts.hideHints && !reveal);
+
+    // 1. Metadata bar (hide chapter/sub/tag/difficulty/ID hints during active mock exam)
     const metaBar = el('div', 'q-meta');
     const metaLeft = el('div', 'q-meta-left');
     metaLeft.appendChild(el('span', 'q-number', `Câu ${number}${total ? ' / ' + total : ''}`));
-    if (topic) metaLeft.appendChild(el('span', 'pill pill-accent', topic.code));
-    if (q.clusterRole && CLUSTER_ROLE_LABELS[q.clusterRole]) {
-      metaLeft.appendChild(el('span', 'pill pill-tag', CLUSTER_ROLE_LABELS[q.clusterRole]));
-    }
-    if (q.cognitiveLevel && COGNITIVE_LABELS[q.cognitiveLevel]) {
-      metaLeft.appendChild(el('span', 'pill pill-cog', COGNITIVE_LABELS[q.cognitiveLevel]));
-    }
-    metaLeft.appendChild(el('span', `pill pill-diff-${q.difficulty}`, DIFF_LABELS[q.difficulty] || `Độ khó ${q.difficulty}`));
-    if (q.sub) metaLeft.appendChild(el('span', 'pill pill-neutral', getSubLabel(q.topic, q.sub, subj)));
-    if (q.questionSetId) metaLeft.appendChild(el('span', 'pill pill-tag', 'Câu hỏi chùm'));
-    if (q.tag && !q.clusterRole) metaLeft.appendChild(el('span', 'pill pill-tag', getTagLabel(q.tag, subj)));
+    if (hideHints) {
+      if (q.type === 'passage_mcq') {
+        metaLeft.appendChild(el('span', 'pill pill-neutral', 'Chùm ngữ liệu'));
+      }
+      metaBar.appendChild(metaLeft);
+    } else {
+      if (topic) metaLeft.appendChild(el('span', 'pill pill-accent', topic.code));
+      if (q.clusterRole && CLUSTER_ROLE_LABELS[q.clusterRole]) {
+        metaLeft.appendChild(el('span', 'pill pill-tag', CLUSTER_ROLE_LABELS[q.clusterRole]));
+      }
+      if (q.cognitiveLevel && COGNITIVE_LABELS[q.cognitiveLevel]) {
+        metaLeft.appendChild(el('span', 'pill pill-cog', COGNITIVE_LABELS[q.cognitiveLevel]));
+      }
+      metaLeft.appendChild(el('span', `pill pill-diff-${q.difficulty}`, DIFF_LABELS[q.difficulty] || `Độ khó ${q.difficulty}`));
+      if (q.sub) metaLeft.appendChild(el('span', 'pill pill-neutral', getSubLabel(q.topic, q.sub, subj)));
+      if (q.questionSetId) metaLeft.appendChild(el('span', 'pill pill-tag', 'Câu hỏi chùm'));
+      if (q.tag && !q.clusterRole) metaLeft.appendChild(el('span', 'pill pill-tag', getTagLabel(q.tag, subj)));
 
-    metaBar.appendChild(metaLeft);
-    metaBar.appendChild(el('span', 'q-id-tag', q.id));
+      metaBar.appendChild(metaLeft);
+      metaBar.appendChild(el('span', 'q-id-tag', q.id));
+    }
     frag.appendChild(metaBar);
 
     // 2. Optional situational/document context box
@@ -2545,14 +2681,17 @@
         expBox.appendChild(takeawayBox);
       }
 
-      if (q.source) {
+      if (q.source || q.reference) {
+        const sourceDisplay = q.reference
+          ? `${q.reference}${q.source === 'pdf-500' ? ' (Nguồn: Ngân hàng 500 câu)' : (q.source === 'generated' ? ' (Biên soạn trọng tâm)' : '')}`
+          : q.source;
         const srcWrap = el('div', 'explanation-source');
         srcWrap.appendChild(createSvgIcon([
           'M2.5 4.2c2.5 0 5 .7 7.5 2.1 2.5-1.4 5-2.1 7.5-2.1v11.6c-2.5 0-5 .6-7.5 1.9-2.5-1.3-5-1.9-7.5-1.9V4.2z',
           'M10 6.3v11.4'
         ], 15));
         srcWrap.appendChild(el('span', 'explanation-source-label', 'Nguồn tham chiếu:'));
-        srcWrap.appendChild(el('span', '', q.source));
+        srcWrap.appendChild(el('span', '', sourceDisplay));
         expBox.appendChild(srcWrap);
       }
       frag.appendChild(expBox);
@@ -2898,6 +3037,7 @@
       submitted,
       subject,
       layoutEl,
+      hideHints,
       onJump,
       onChooseMcq,
       onChooseTF
@@ -2930,6 +3070,7 @@
         selectedChoice: ansVal,
         reveal,
         readOnly: reveal,
+        hideHints,
         subject,
         onChoose: onChooseMcq
       }));
@@ -3103,10 +3244,9 @@
       appendPassageWithClauses(pBody, q.passage, activeEvidence, reveal);
       passagePanel.appendChild(pBody);
 
-      if (q.clusterSource) {
-        const srcEl = el('div', 'passage-source');
-        appendRichText(srcEl, q.clusterSource);
-        passagePanel.appendChild(srcEl);
+      const paperSrc = buildPassageSourceElement(q);
+      if (paperSrc) {
+        passagePanel.appendChild(paperSrc);
       }
       paperWrap.appendChild(passagePanel);
 
@@ -3120,6 +3260,7 @@
           selectedChoice: sibAns,
           reveal,
           readOnly: reveal,
+          hideHints,
           subject,
           onChoose: (optIdx) => onChooseMcq(optIdx, idx),
           onOptionHoverClause: (clauseNums, isHover) => setPassageHoverHighlight(paperWrap, clauseNums, isHover),
@@ -3164,10 +3305,9 @@
     appendPassageWithClauses(pBody, q.passage, q.evidenceClauses, reveal);
     passagePanel.appendChild(pBody);
 
-    if (q.clusterSource) {
-      const srcEl = el('div', 'passage-source');
-      appendRichText(srcEl, q.clusterSource);
-      passagePanel.appendChild(srcEl);
+    const splitSrc = buildPassageSourceElement(q);
+    if (splitSrc) {
+      passagePanel.appendChild(splitSrc);
     }
 
     const rightCol = el('div', 'split-question-col');
@@ -3218,6 +3358,7 @@
       selectedChoice: ansVal,
       reveal,
       readOnly: reveal,
+      hideHints,
       subject,
       onChoose: onChooseMcq,
       onOptionHoverClause: (clauseNums, isHover) => setPassageHoverHighlight(splitWrap, clauseNums, isHover),
@@ -3805,8 +3946,13 @@
     $('practiceMatchCount').textContent = `Tìm thấy ${matched.length} câu hỏi phù hợp với bộ lọc hiện tại.`;
   }
 
-  // Group passage clusters together so shuffling never tears a cluster apart
-  function orderPracticeListKeepingClusters(list, shouldShuffle) {
+  function getQuestionCorrectCount(prog) {
+    if (!prog) return 0;
+    if (typeof prog.correctCount === 'number') return Math.max(0, prog.correctCount);
+    return Math.max(0, (prog.attempts || 0) - (prog.wrongCount || 0));
+  }
+
+  function groupPracticeUnits(list) {
     const units = [];
     const clusterBucket = new Map();
     list.forEach((q) => {
@@ -3814,19 +3960,145 @@
         if (!clusterBucket.has(q.clusterId)) {
           const arr = [];
           clusterBucket.set(q.clusterId, arr);
-          units.push({ isCluster: true, items: arr });
+          units.push({ isCluster: true, clusterId: q.clusterId, items: arr });
         }
         clusterBucket.get(q.clusterId).push(q);
       } else {
-        units.push({ isCluster: false, items: [q] });
+        units.push({ isCluster: false, clusterId: null, items: [q] });
       }
     });
-    const orderedUnits = shouldShuffle ? shuffle(units) : units;
-    const flat = [];
-    orderedUnits.forEach((u) => {
+    units.forEach((u) => {
       if (u.isCluster) {
         u.items.sort((a, b) => (a.clusterIndex || 0) - (b.clusterIndex || 0));
       }
+    });
+    return units;
+  }
+
+  // Group passage clusters together so shuffling never tears a cluster apart
+  function orderPracticeListKeepingClusters(list, shouldShuffle, rng = Math.random) {
+    const units = groupPracticeUnits(list);
+    const orderedUnits = shouldShuffle ? shuffle(units, rng) : units;
+    const flat = [];
+    orderedUnits.forEach((u) => {
+      flat.push(...u.items);
+    });
+    return flat;
+  }
+
+  function sliceUnitsToLimit(units, limit) {
+    const picked = [];
+    let total = 0;
+    for (let i = 0; i < units.length; i++) {
+      const u = units[i];
+      if (total + u.items.length <= limit) {
+        picked.push(u);
+        total += u.items.length;
+        if (total >= limit) break;
+      }
+    }
+    if (!picked.length && units.length) {
+      picked.push(units[0]);
+    }
+    const flat = [];
+    picked.forEach((u) => {
+      flat.push(...u.items);
+    });
+    return flat;
+  }
+
+  function calcPracticeQuestionWeight(q, now) {
+    const prog = state.progress[q.id];
+    const inWrongPool = state.wrongPool.includes(q.id);
+    if (!prog) return 0.85;
+    const daysSince = prog.updatedAt ? Math.max(0, (now - prog.updatedAt) / 86400000) : 0;
+    if (inWrongPool || prog.isCorrect === false) {
+      return 1.0 + Math.min(0.4, (prog.wrongCount || 1) * 0.1) + Math.min(0.25, daysSince * 0.03);
+    }
+    const cc = Math.max(1, getQuestionCorrectCount(prog));
+    const base = Math.max(0.05, 0.25 / (1 + cc));
+    const timeRecovery = Math.min(0.12, daysSince * 0.008);
+    return base + timeRecovery;
+  }
+
+  function calcPracticeUnitWeight(unit, now) {
+    const ws = unit.items.map((q) => calcPracticeQuestionWeight(q, now));
+    if (ws.length === 1) return ws[0];
+    let sum = 0;
+    let max = ws[0];
+    for (let i = 0; i < ws.length; i++) {
+      sum += ws[i];
+      if (ws[i] > max) max = ws[i];
+    }
+    const avg = sum / ws.length;
+    return 0.5 * avg + 0.5 * max;
+  }
+
+  function selectSmartPracticeQuestions(list, limit, rng) {
+    const units = groupPracticeUnits(list).map((u) => ({
+      ...u,
+      unseenCount: u.items.filter((q) => !state.progress[q.id]).length
+    }));
+    if (limit >= list.length) {
+      const flatAll = [];
+      shuffle(units, rng).forEach((u) => {
+        flatAll.push(...u.items);
+      });
+      return flatAll;
+    }
+
+    const totalUnseen = list.filter((q) => !state.progress[q.id]).length;
+    const minNewTarget = Math.min(15, limit, totalUnseen);
+
+    const pickedUnits = [];
+    const pickedSet = new Set();
+    let pickedTotalCount = 0;
+    let pickedNewCount = 0;
+
+    // Step 1: Guarantee at least minNewTarget unseen questions (keeping clusters intact)
+    if (minNewTarget > 0) {
+      const unseenUnits = shuffle(units.filter((u) => u.unseenCount > 0), rng);
+      for (let i = 0; i < unseenUnits.length; i++) {
+        if (pickedNewCount >= minNewTarget) break;
+        const u = unseenUnits[i];
+        if (pickedTotalCount + u.items.length > limit) continue;
+        pickedUnits.push(u);
+        pickedSet.add(u);
+        pickedTotalCount += u.items.length;
+        pickedNewCount += u.unseenCount;
+      }
+      if (!pickedUnits.length && unseenUnits.length) {
+        const u = unseenUnits[0];
+        pickedUnits.push(u);
+        pickedSet.add(u);
+        pickedTotalCount += u.items.length;
+        pickedNewCount += u.unseenCount;
+      }
+    }
+
+    // Step 2: Fill remaining slots with weighted random sampling (down-weighting mastered items)
+    if (pickedTotalCount < limit) {
+      const now = Date.now();
+      const remaining = units.filter((u) => !pickedSet.has(u));
+      const weighted = weightedOrder(remaining, (u) => calcPracticeUnitWeight(u, now), rng);
+      for (let i = 0; i < weighted.length; i++) {
+        if (pickedTotalCount >= limit) break;
+        const u = weighted[i];
+        if (pickedTotalCount + u.items.length > limit) continue;
+        pickedUnits.push(u);
+        pickedSet.add(u);
+        pickedTotalCount += u.items.length;
+        pickedNewCount += u.unseenCount;
+      }
+      if (!pickedUnits.length && weighted.length) {
+        pickedUnits.push(weighted[0]);
+      }
+    }
+
+    // Step 3: Interleave picked units naturally and flatten
+    const finalUnits = shuffle(pickedUnits, rng);
+    const flat = [];
+    finalUnits.forEach((u) => {
       flat.push(...u.items);
     });
     return flat;
@@ -3840,15 +4112,34 @@
     }
 
     const shouldShuffle = $('chkShufflePractice').checked;
-    list = orderPracticeListKeepingClusters(list, shouldShuffle);
+    const practiceRng = mulberry32(createFreshSeed(false));
+    const statusVal = $('filterStatus') ? $('filterStatus').value : 'all';
+    const limitVal = $('filterLimit') ? $('filterLimit').value : 'all';
 
-    if (!customQuestions) {
-      const limitVal = $('filterLimit').value;
-      if (limitVal !== 'all') list = list.slice(0, parseInt(limitVal, 10));
+    if (customQuestions) {
+      list = orderPracticeListKeepingClusters(list, shouldShuffle, practiceRng);
+    } else if (statusVal === 'all' && shouldShuffle) {
+      const limit = limitVal === 'all'
+        ? list.length
+        : Math.min(parseInt(limitVal, 10) || list.length, list.length);
+      list = selectSmartPracticeQuestions(list, limit, practiceRng);
+    } else {
+      const units = groupPracticeUnits(list);
+      const orderedUnits = shouldShuffle ? shuffle(units, practiceRng) : units;
+      if (limitVal !== 'all') {
+        const limit = Math.min(parseInt(limitVal, 10) || list.length, list.length);
+        list = sliceUnitsToLimit(orderedUnits, limit);
+      } else {
+        const flat = [];
+        orderedUnits.forEach((u) => {
+          flat.push(...u.items);
+        });
+        list = flat;
+      }
     }
 
     practice.active = true;
-    practice.items = list.map((q) => buildSessionItem(q, shouldShuffle));
+    practice.items = list.map((q) => buildSessionItem(q, shouldShuffle, practiceRng));
     practice.index = 0;
     practice.answers = {};
     practice.flagged = new Set();
@@ -3861,6 +4152,16 @@
     $('pracSummaryBanner').hidden = true;
     renderPracticeCurrent();
     saveSessionDrafts();
+
+    const newCount = list.filter((q) => !state.progress[q.id]).length;
+    const reviewCount = list.length - newCount;
+    if (newCount > 0 && reviewCount > 0) {
+      showToast(`Bắt đầu phiên ${list.length} câu (${newCount} câu mới, ${reviewCount} câu ôn lại)`);
+    } else if (newCount > 0) {
+      showToast(`Bắt đầu phiên ${list.length} câu (${newCount} câu mới)`);
+    } else {
+      showToast(`Bắt đầu phiên ${list.length} câu (${reviewCount} câu ôn lại)`);
+    }
   }
 
   function buildPracticeTitle() {
@@ -4084,11 +4385,71 @@
   }
 
   /* -------------------- MODE 2: MOCK EXAM (MULTI-SUBJECT ENGINE) -------------------- */
+  function isObjectivePrintAvailable() {
+    return Boolean(activeSubject && !isCustomEngineSubject(activeSubject) && window.ZincateExamPdfExport);
+  }
+
+  function createPrinterIconSvg(size) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'ui-icon');
+    svg.setAttribute('viewBox', '0 0 20 20');
+    svg.setAttribute('width', String(size || 16));
+    svg.setAttribute('height', String(size || 16));
+    svg.setAttribute('aria-hidden', 'true');
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'M5 7V3.5h10V7M5 14H3.5A1.5 1.5 0 0 1 2 12.5v-4A1.5 1.5 0 0 1 3.5 7h13A1.5 1.5 0 0 1 18 8.5v4a1.5 1.5 0 0 1-1.5 1.5H15');
+    const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    r.setAttribute('x', '5');
+    r.setAttribute('y', '12');
+    r.setAttribute('width', '10');
+    r.setAttribute('height', '5');
+    r.setAttribute('rx', '0.8');
+    svg.append(p, r);
+    return svg;
+  }
+
+  function openObjectivePrintDialog() {
+    if (!isObjectivePrintAvailable()) return;
+    const hasActiveExam = exam.status !== 'setup' && Array.isArray(exam.items) && exam.items.length > 0;
+    if (hasActiveExam && !exam.examCode) {
+      exam.examCode = window.ZincateExamPdfExport.generateExamCode();
+      saveSessionDrafts();
+    }
+    const defaultDurMin = (activeSubject.examConfig && activeSubject.examConfig.durationMin) || 60;
+    window.ZincateExamPdfExport.openModal({
+      subject: activeSubject,
+      hasActiveExam,
+      getCurrentExamData: () => ({
+        examCode: exam.examCode || window.ZincateExamPdfExport.generateExamCode(),
+        durationMin: exam.durationSec > 0 ? Math.round(exam.durationSec / 60) : defaultDurMin,
+        items: exam.items
+      }),
+      generateNewExamData: (excludeCode) => {
+        const seed = createFreshSeed(true);
+        const picked = assembleExamQuestions('matrix', seed);
+        const optRng = mulberry32((seed ^ 0xA5A5A5A5) >>> 0);
+        const shuffledItems = picked.map((q) => buildSessionItem(q, true, optRng));
+        recordRecentExamIds(picked);
+        return {
+          examCode: window.ZincateExamPdfExport.generateExamCode(excludeCode),
+          seed,
+          durationMin: defaultDurMin,
+          items: shuffledItems
+        };
+      },
+      openModalFn: () => openModal('examPdfModal'),
+      closeModalFn: () => closeModal('examPdfModal'),
+      onToast: showToast
+    });
+  }
+
   function renderExamSetup() {
     if (!activeSubject || !activeBank) return;
     $('examSetupView').hidden = false;
     $('examActiveView').hidden = true;
     $('examResultView').hidden = true;
+    const setupPrintBtn = $('btnExamSetupPrintPdf');
+    if (setupPrintBtn) setupPrintBtn.hidden = !isObjectivePrintAvailable();
 
     const cfg = activeSubject.examConfig;
     $('examSetupPill').textContent = `Đề thi thử ngẫu nhiên chuẩn Ma trận ${activeSubject.code}`;
@@ -4118,19 +4479,114 @@
     });
   }
 
-  function pickRoundRobinBySub(candidates, subKeys, targetCount, usedIds) {
+  function recordRecentExamIds(pickedQuestions) {
+    if (isPreviewMode || !activeSubjectId || !Array.isArray(pickedQuestions) || !pickedQuestions.length) return;
+    const newIds = [];
+    const seen = new Set();
+    pickedQuestions.forEach((q) => {
+      if (!q) return;
+      if (q.id && !seen.has(q.id)) {
+        seen.add(q.id);
+        newIds.push(q.id);
+      }
+      if (q.clusterId && !seen.has(q.clusterId)) {
+        seen.add(q.clusterId);
+        newIds.push(q.clusterId);
+      }
+    });
+    const prev = Array.isArray(state.recentExamIds) ? state.recentExamIds : [];
+    const merged = prev.filter((id) => !seen.has(id)).concat(newIds);
+    state.recentExamIds = merged.slice(-MAX_RECENT_EXAM_IDS);
+    saveSubjectState(activeSubjectId, state);
+  }
+
+  function buildExamSelectionContext(rng) {
+    const recentIds = Array.isArray(state.recentExamIds) ? state.recentExamIds : [];
+    const recentLen = recentIds.length;
+    const recentPosMap = new Map();
+    for (let i = 0; i < recentLen; i++) {
+      recentPosMap.set(recentIds[i], i);
+    }
+
+    const cfg = activeSubject && activeSubject.examConfig ? activeSubject.examConfig : {};
+    const parts = Array.isArray(cfg.parts) ? cfg.parts : [];
+    const clusterIdSlots = parts.reduce(
+      (sum, part) => sum + (part.type === 'passage_cluster' ? (part.clusterCount || 1) : 0),
+      0
+    );
+    const examSpan = Math.max(10, (cfg.totalItems || 40) + clusterIdSlots);
+
+    function recencyMultiplier(pos, isCluster) {
+      if (pos === undefined || pos < 0) return 1.0;
+      const examsAgo = Math.floor((recentLen - 1 - pos) / examSpan);
+      if (isCluster) {
+        if (examsAgo === 0) return 0.02;
+        if (examsAgo === 1) return 0.12;
+        if (examsAgo === 2) return 0.35;
+        return 0.60;
+      }
+      if (examsAgo === 0) return 0.05;
+      if (examsAgo === 1) return 0.15;
+      if (examsAgo === 2) return 0.35;
+      return 0.60;
+    }
+
+    function masteryMultiplier(q) {
+      const prog = state.progress[q.id];
+      if (!prog) return 1.15;
+      if (state.wrongPool.includes(q.id) || prog.isCorrect === false) return 1.25;
+      const cc = Math.max(1, getQuestionCorrectCount(prog));
+      return Math.max(0.35, 1.0 / (1 + 0.35 * (cc - 1)));
+    }
+
+    function getQuestionWeight(q) {
+      return Math.max(0.01, recencyMultiplier(recentPosMap.get(q.id), false) * masteryMultiplier(q));
+    }
+
+    function getClusterWeight(cl) {
+      const clQs = activeBank ? activeBank.allQuestions.filter((q) => q.clusterId === cl.id) : [];
+      let maxPos = recentPosMap.has(cl.id) ? recentPosMap.get(cl.id) : -1;
+      let masterySum = 0;
+      clQs.forEach((q) => {
+        const qp = recentPosMap.get(q.id);
+        if (qp !== undefined && qp > maxPos) maxPos = qp;
+        masterySum += masteryMultiplier(q);
+      });
+      const avgMastery = clQs.length ? (masterySum / clQs.length) : 1.0;
+      return Math.max(0.005, recencyMultiplier(maxPos, true) * avgMastery);
+    }
+
+    return {
+      rng,
+      getQuestionWeight,
+      getClusterWeight
+    };
+  }
+
+  function pickRoundRobinBySub(candidates, subKeys, targetCount, usedIds, examCtx) {
     const picked = [];
     if (targetCount <= 0 || !candidates.length) return picked;
 
+    const rng = (examCtx && typeof examCtx.rng === 'function') ? examCtx.rng : Math.random;
     const buckets = new Map();
     subKeys.forEach((k) => buckets.set(k, []));
-    shuffle(candidates).forEach((q) => {
+    candidates.forEach((q) => {
       if (usedIds.has(q.id)) return;
       if (!buckets.has(q.sub)) buckets.set(q.sub, []);
       buckets.get(q.sub).push(q);
     });
 
-    const order = shuffle(Array.from(buckets.keys()));
+    // Order each bucket so arr.pop() yields highest-weight (fresh / non-recent) questions first
+    buckets.forEach((arr, key) => {
+      if (!arr.length) return;
+      if (examCtx && typeof examCtx.getQuestionWeight === 'function') {
+        buckets.set(key, weightedOrder(arr, examCtx.getQuestionWeight, rng).reverse());
+      } else {
+        buckets.set(key, shuffle(arr, rng));
+      }
+    });
+
+    const order = shuffle(Array.from(buckets.keys()), rng);
     let madeProgress = true;
     while (picked.length < targetCount && madeProgress) {
       madeProgress = false;
@@ -4150,13 +4606,13 @@
     return picked;
   }
 
-  function pickMcqsForTopic(topic, count, mixMode, usedIds) {
+  function pickMcqsForTopic(topic, count, mixMode, usedIds, examCtx) {
     const pool = topic.questions.filter((q) => q.type === 'mcq');
     const subKeys = Object.keys(topic.subs || {});
     const quotasMap = activeSubject && activeSubject.examConfig && activeSubject.examConfig.diffQuotas;
 
     if (mixMode === 'random') {
-      return pickRoundRobinBySub(pool, subKeys, count, usedIds);
+      return pickRoundRobinBySub(pool, subKeys, count, usedIds, examCtx);
     }
 
     const qm = quotasMap && quotasMap[mixMode] && quotasMap[mixMode][topic.id];
@@ -4169,23 +4625,26 @@
     const d3 = pool.filter((q) => q.difficulty === 3);
 
     const chosen = [
-      ...pickRoundRobinBySub(d1, subKeys, n1, usedIds),
-      ...pickRoundRobinBySub(d2, subKeys, n2, usedIds),
-      ...pickRoundRobinBySub(d3, subKeys, n3, usedIds)
+      ...pickRoundRobinBySub(d1, subKeys, n1, usedIds, examCtx),
+      ...pickRoundRobinBySub(d2, subKeys, n2, usedIds, examCtx),
+      ...pickRoundRobinBySub(d3, subKeys, n3, usedIds, examCtx)
     ];
 
     if (chosen.length < count) {
-      chosen.push(...pickRoundRobinBySub(pool, subKeys, count - chosen.length, usedIds));
+      chosen.push(...pickRoundRobinBySub(pool, subKeys, count - chosen.length, usedIds, examCtx));
     }
     return chosen;
   }
 
-  function assembleExamQuestions(mixMode) {
+  function assembleExamQuestions(mixMode, seed) {
     const cfg = activeSubject.examConfig;
     const parts = cfg.parts || [];
     const usedIds = new Set();
+    const usedSeed = typeof seed === 'number' ? (seed >>> 0) : createFreshSeed(true);
+    const rng = mulberry32(usedSeed);
+    const examCtx = buildExamSelectionContext(rng);
 
-    // Multi-part exam (e.g. COMM005: 34 MCQ + 4 TF; POLI202: 32 MCQ + 2 Passage Clusters)
+    // Multi-part exam (e.g. COMM005: 35 MCQ + 3 TF; POLI202: 32 MCQ + 2 Passage Clusters)
     if (parts.length > 1) {
       const assembled = [];
       parts.forEach((part) => {
@@ -4195,13 +4654,18 @@
             const targetMcq = typeof t.examMcqCount === 'number'
               ? t.examMcqCount
               : Math.round((t.examCount / cfg.totalCommands) * part.count);
-            partPicked.push(...pickMcqsForTopic(t, targetMcq, mixMode, usedIds));
+            partPicked.push(...pickMcqsForTopic(t, targetMcq, mixMode, usedIds, examCtx));
           });
           if (partPicked.length < part.count) {
             const allMcqPool = activeBank.allQuestions.filter((q) => q.type === 'mcq' && !usedIds.has(q.id));
-            partPicked.push(...shuffle(allMcqPool).slice(0, part.count - partPicked.length));
+            partPicked.push(...weightedSampleWithoutReplacement(
+              allMcqPool,
+              part.count - partPicked.length,
+              examCtx.getQuestionWeight,
+              rng
+            ));
           }
-          partPicked = shuffle(partPicked.slice(0, part.count));
+          partPicked = shuffle(partPicked.slice(0, part.count), rng);
           partPicked.forEach((q) => usedIds.add(q.id));
           assembled.push(...partPicked);
         } else if (part.type === 'true_false_group') {
@@ -4209,27 +4673,38 @@
           activeBank.topics.forEach((t) => {
             const targetTf = typeof t.examTfCount === 'number' ? t.examTfCount : 0;
             const tfPool = t.questions.filter((q) => q.type === 'true_false_group' && !usedIds.has(q.id));
-            shuffle(tfPool).slice(0, targetTf).forEach((q) => {
+            weightedSampleWithoutReplacement(tfPool, targetTf, examCtx.getQuestionWeight, rng).forEach((q) => {
               usedIds.add(q.id);
               tfPicked.push(q);
             });
           });
           if (tfPicked.length < part.count) {
             const restTf = activeBank.allQuestions.filter((q) => q.type === 'true_false_group' && !usedIds.has(q.id));
-            shuffle(restTf).slice(0, part.count - tfPicked.length).forEach((q) => {
+            weightedSampleWithoutReplacement(
+              restTf,
+              part.count - tfPicked.length,
+              examCtx.getQuestionWeight,
+              rng
+            ).forEach((q) => {
               usedIds.add(q.id);
               tfPicked.push(q);
             });
           }
-          assembled.push(...tfPicked.slice(0, part.count));
+          assembled.push(...shuffle(tfPicked.slice(0, part.count), rng));
         } else if (part.type === 'passage_cluster') {
           const clusters = Array.from(activeBank.clusterMap.values()).filter((cl) => !usedIds.has(cl.id));
-          const chosenCl = shuffle(clusters).slice(0, part.clusterCount || 1);
+          const chosenCl = weightedSampleWithoutReplacement(
+            clusters,
+            part.clusterCount || 1,
+            examCtx.getClusterWeight,
+            rng
+          );
           chosenCl.forEach((cl) => {
             usedIds.add(cl.id);
             const clQs = activeBank.allQuestions
               .filter((q) => q.clusterId === cl.id)
               .sort((a, b) => (a.clusterIndex || 0) - (b.clusterIndex || 0));
+            clQs.forEach((q) => usedIds.add(q.id));
             assembled.push(...clQs);
           });
         }
@@ -4237,12 +4712,12 @@
       return assembled;
     }
 
-    // Standard single-part MCQ matrix (COMM004)
+    // Standard single-part MCQ matrix (COMM004, POLI204)
     const pickedAll = [];
     activeBank.topics.forEach((t) => {
-      pickedAll.push(...pickMcqsForTopic(t, t.examCount, mixMode, usedIds));
+      pickedAll.push(...pickMcqsForTopic(t, t.examCount, mixMode, usedIds, examCtx));
     });
-    return shuffle(pickedAll);
+    return shuffle(pickedAll, rng);
   }
 
   function beginMockExam() {
@@ -4250,14 +4725,18 @@
     const minutes = parseInt($('examDurationSelect').value, 10);
     const mixMode = $('examDifficultyMix').value;
 
-    const pickedAll = assembleExamQuestions(mixMode);
+    const seed = createFreshSeed(true);
+    const pickedAll = assembleExamQuestions(mixMode, seed);
     if (!pickedAll.length) {
       showToast('Ngân hàng câu hỏi chưa được nạp đủ để tạo đề!');
       return;
     }
 
+    const optRng = mulberry32((seed ^ 0xA5A5A5A5) >>> 0);
     exam.status = 'active';
-    exam.items = pickedAll.map((q) => buildSessionItem(q, true));
+    exam.seed = seed;
+    exam.examCode = isObjectivePrintAvailable() ? window.ZincateExamPdfExport.generateExamCode() : null;
+    exam.items = pickedAll.map((q) => buildSessionItem(q, true, optRng));
     exam.index = 0;
     exam.answers = {};
     exam.flagged = new Set();
@@ -4266,6 +4745,8 @@
     exam.startedAt = Date.now();
     exam.reviewFilter = 'all';
     exam.lastResult = null;
+
+    recordRecentExamIds(pickedAll);
 
     $('examSetupView').hidden = true;
     $('examResultView').hidden = true;
@@ -4318,6 +4799,8 @@
     $('examAnsweredCount').textContent = `${answeredCount} / ${total} câu`;
     $('examPaletteHeading').textContent = `Bảng số câu (${total})`;
     $('examFlagCount').textContent = `${exam.flagged.size} gắn cờ`;
+    const activePrintBtn = $('btnExamActivePrintPdf');
+    if (activePrintBtn) activePrintBtn.hidden = !isObjectivePrintAvailable();
 
     const progBar = $('examProgressBar');
     const progFill = $('examProgressFill');
@@ -4334,6 +4817,7 @@
       answers: exam.answers,
       instantMode: false,
       submitted: false,
+      hideHints: true,
       subject: activeSubject,
       layoutEl: $('examActiveView'),
       onJump: (idx) => {
@@ -4636,6 +5120,15 @@
     backBtn.type = 'button';
     backBtn.addEventListener('click', () => navigateHash(`#/${activeSubjectId}`));
     btnRow.append(newBtn, backBtn);
+    if (isObjectivePrintAvailable()) {
+      const printResBtn = el('button', 'btn btn-secondary');
+      printResBtn.type = 'button';
+      printResBtn.id = 'btnExamResultPrintPdf';
+      printResBtn.appendChild(createPrinterIconSvg(16));
+      printResBtn.appendChild(el('span', '', 'In / Xuất PDF đề thi'));
+      printResBtn.addEventListener('click', openObjectivePrintDialog);
+      btnRow.appendChild(printResBtn);
+    }
     left.appendChild(btnRow);
 
     const gauge = el('div', 'score-gauge');
@@ -4800,10 +5293,9 @@
     appendPassageWithClauses(body, q.passage, q.evidenceClauses, true);
     renderMathIn(body);
     details.appendChild(body);
-    if (q.clusterSource) {
-      const src = el('div', 'passage-source');
-      appendRichText(src, q.clusterSource);
-      details.appendChild(src);
+    const revSrc = buildPassageSourceElement(q);
+    if (revSrc) {
+      details.appendChild(revSrc);
     }
     return details;
   }
@@ -5369,6 +5861,10 @@
     });
 
     $('btnBeginExam').addEventListener('click', beginMockExam);
+    const setupPrintBtn = $('btnExamSetupPrintPdf');
+    if (setupPrintBtn) setupPrintBtn.addEventListener('click', openObjectivePrintDialog);
+    const activePrintBtn = $('btnExamActivePrintPdf');
+    if (activePrintBtn) activePrintBtn.addEventListener('click', openObjectivePrintDialog);
     $('btnSubmitExam').addEventListener('click', requestFinishMockExam);
     $('btnSubmitExamSide').addEventListener('click', requestFinishMockExam);
     $('btnExamPrev').addEventListener('click', () => {
@@ -5700,14 +6196,18 @@
       window.ZINCATE_ESSAY.initHost({
         navigateHash,
         showToast,
-        updateNavBadge
+        updateNavBadge,
+        openModal,
+        closeModal
       });
     }
     if (window.ZINCATE_MATH_PROOF) {
       window.ZINCATE_MATH_PROOF.initHost({
         navigateHash,
         showToast,
-        updateNavBadge
+        updateNavBadge,
+        openModal,
+        closeModal
       });
     }
     applyTheme(globalSettings.theme);

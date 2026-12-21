@@ -202,14 +202,14 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 2,
     "cognitiveLevel": "van-dung-cao",
     "tag": "tinh-huong-ds",
-    "context": "Cuối năm học, giáo viên chủ nhiệm lớp 7 tổng hợp hồ sơ đánh giá của học sinh Minh theo **Thông tư 22/2021/TT-BGDĐT** với 4 nhóm minh chứng sau:",
+    "context": "Cuối học kì I năm học 2025–2026, giáo viên chủ nhiệm lớp 7 phối hợp cùng giáo viên bộ môn rà soát hoạt động đánh giá học sinh Minh theo **Thông tư 22/2021/TT-BGDĐT** qua 4 minh chứng sau:",
     "tasks": [
-      "Tất cả các môn học và hoạt động giáo dục đánh giá bằng nhận xét (Giáo dục thể chất, Nghệ thuật, Nội dung giáo dục của địa phương, Hoạt động trải nghiệm – hướng nghiệp) đều đạt mức **Đạt**.",
-      "Các môn đánh giá bằng nhận xét kết hợp đánh giá bằng điểm số đều có ĐTBmcn từ 5,4 trở lên, trong đó có 6 môn đạt từ 7,0 trở lên.",
-      "Kết quả rèn luyện cả năm của Minh đạt mức **Tốt**; Minh nghỉ học 6 buổi có phép trong năm học.",
-      "Phụ huynh của Minh đề nghị nhà trường tính thêm điểm trung bình chung tất cả các môn để xem xét danh hiệu **Học sinh Giỏi** cho em."
+      "Ở các môn Giáo dục thể chất, Nghệ thuật (Âm nhạc, Mĩ thuật), Nội dung giáo dục của địa phương và Hoạt động trải nghiệm – hướng nghiệp, kết quả học tập của Minh được đánh giá bằng nhận xét theo hai mức **Đạt** và **Chưa đạt**.",
+      "Ở môn Khoa học tự nhiên, giáo viên thực hiện đánh giá thường xuyên qua hỏi – đáp, thí nghiệm, sản phẩm học tập kèm nhận xét nói/viết; đồng thời tổ chức 01 lần đánh giá giữa kì (bài thực hành) và 01 lần đánh giá cuối kì (bài kiểm tra viết).",
+      "Ở môn Ngữ văn, một giáo viên đề nghị chỉ nhập điểm số các bài kiểm tra theo thang điểm 10 vào sổ theo dõi mà bỏ qua phần nhận xét ưu điểm, hạn chế vì đã có điểm trung bình môn phản ánh kết quả.",
+      "Khi đánh giá kết quả rèn luyện học kì I của Minh theo 4 mức (**Tốt, Khá, Đạt, Chưa đạt**), giáo viên chủ nhiệm phối hợp các giáo viên bộ môn căn cứ vào yêu cầu cần đạt về phẩm chất chủ yếu, năng lực chung và năng lực đặc thù, đồng thời trao đổi riêng với Minh và gia đình về sự tiến bộ thay vì so sánh em với các bạn trong lớp."
     ],
-    "prompt": "Xác định tính Đúng hoặc Sai của các nhận định pháp lí sau về hồ sơ đánh giá của học sinh Minh theo Thông tư 22/2021/TT-BGDĐT:",
+    "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về hoạt động đánh giá học sinh Minh theo Thông tư 22/2021/TT-BGDĐT:",
     "statements": [
       {
         "id": "a",
@@ -217,36 +217,36 @@ window.QUIZ_DATA.dggd.push(
         "text": "Các môn Giáo dục thể chất, Nghệ thuật, Nội dung giáo dục của địa phương và Hoạt động trải nghiệm, hướng nghiệp được đánh giá bằng nhận xét theo hai mức Đạt và Chưa đạt.",
         "answer": true,
         "cognitiveLevel": "nhan-biet",
-        "explanation": "Đúng. Thông tư 22/2021/TT-BGDĐT quy định nhóm môn học và hoạt động giáo dục này đánh giá bằng nhận xét với hai mức Đạt và Chưa đạt."
+        "explanation": "Đúng. Thông tư 22/2021/TT-BGDĐT quy định đúng bốn môn học và hoạt động giáo dục này đánh giá bằng nhận xét với hai mức Đạt và Chưa đạt."
       },
       {
         "id": "b",
         "key": "b",
-        "text": "Theo Thông tư 22/2021/TT-BGDĐT, để xếp mức kết quả học tập cả năm cho Minh, giáo viên chủ nhiệm vẫn tính điểm trung bình chung các môn có điểm số và nhân hệ số 2 đối với môn Toán và Ngữ văn.",
+        "text": "Ở môn Khoa học tự nhiên, việc dùng bài thực hành cho đánh giá giữa kì chưa phù hợp với Thông tư 22/2021/TT-BGDĐT vì đánh giá định kì bắt buộc thực hiện bằng bài kiểm tra viết trên giấy.",
         "answer": false,
         "cognitiveLevel": "thong-hieu",
-        "explanation": "Sai. Bẫy nhầm quy định cũ – mới: điểm đổi mới cốt lõi của Thông tư 22/2021/TT-BGDĐT là bãi bỏ cách tính điểm trung bình chung tất cả các môn và không phân biệt môn chính – môn phụ hay nhân hệ số môn học; thay vào đó xét điểm trung bình từng môn độc lập kết hợp số môn đạt ngưỡng quy định.",
-        "correction": "Thông tư 22/2021/TT-BGDĐT đã bãi bỏ cách tính điểm trung bình chung tất cả các môn và không phân biệt môn chính – môn phụ hay nhân hệ số môn học.",
-        "misconceptionTag": "outdated-regulation"
+        "explanation": "Sai. Thông tư 22/2021/TT-BGDĐT quy định đánh giá định kì (gồm 01 lần giữa kì và 01 lần cuối kì trong mỗi học kì) được thực hiện linh hoạt thông qua bài kiểm tra trên giấy hoặc trên máy tính, bài thực hành hoặc dự án học tập.",
+        "correction": "Theo Thông tư 22/2021/TT-BGDĐT, đánh giá định kì được thực hiện thông qua bài kiểm tra (trên giấy hoặc trên máy tính), bài thực hành hoặc dự án học tập, nên dùng bài thực hành cho giữa kì môn Khoa học tự nhiên là hợp lệ.",
+        "misconceptionTag": "scope-confusion"
       },
       {
         "id": "c",
         "key": "c",
-        "text": "Kết quả học tập cả năm của Minh đạt mức Khá và em đủ điều kiện được lên lớp thẳng theo quy định của Thông tư 22/2021/TT-BGDĐT.",
+        "text": "Đề xuất ở môn Ngữ văn chưa đúng quy định của Thông tư 22/2021/TT-BGDĐT vì các môn còn lại trong chương trình phải đánh giá bằng nhận xét kết hợp điểm số chứ không chỉ ghi điểm số.",
         "answer": true,
         "cognitiveLevel": "van-dung",
-        "explanation": "Đúng. Minh thỏa mãn đủ 3 điều kiện mức Khá (mọi môn nhận xét Đạt, mọi môn điểm số từ 5,0 trở lên, có ít nhất 6 môn từ 6,5 trở lên), kết quả rèn luyện Tốt và số buổi nghỉ (6 buổi) không vượt quá ngưỡng 45 buổi/năm nên đủ điều kiện lên lớp thẳng."
+        "explanation": "Đúng. Theo Thông tư 22/2021/TT-BGDĐT, ngoài bốn môn/hoạt động đánh giá bằng nhận xét, các môn học còn lại (như Ngữ văn) được đánh giá bằng nhận xét kết hợp điểm số thang 10; trong đó nhận xét bằng lời nói hoặc viết về sự tiến bộ, ưu điểm nổi bật và hạn chế chủ yếu là yêu cầu cốt lõi."
       },
       {
         "id": "d",
         "key": "d",
-        "text": "Giáo viên chủ nhiệm cần giải thích rõ cho phụ huynh rằng Minh đạt danh hiệu Học sinh Giỏi khi kết quả rèn luyện cả năm đạt mức Tốt, kết quả học tập cả năm đạt mức Tốt và có ít nhất 6 môn điểm số đạt ĐTBmcn từ 8,0 trở lên (mọi môn điểm số từ 6,5 trở lên), do đó Minh hiện chưa đủ điều kiện xét danh hiệu này.",
+        "text": "Cách đánh giá kết quả rèn luyện và trao đổi ở Minh chứng 4 vừa tuân thủ đúng căn cứ 4 mức của Thông tư 22/2021/TT-BGDĐT, vừa vận dụng nhất quán yêu cầu đánh giá vì sự tiến bộ và không so sánh học sinh với nhau.",
         "answer": true,
         "cognitiveLevel": "van-dung-cao",
-        "explanation": "Đúng. Theo Điều 15 Thông tư 22/2021/TT-BGDĐT, danh hiệu Học sinh Giỏi đòi hỏi kết quả rèn luyện Tốt và kết quả học tập cả năm đạt mức Tốt (mọi môn nhận xét Đạt, mọi môn điểm số từ 6,5 trở lên và ít nhất 6 môn từ 8,0 trở lên); Minh mới đạt mức Khá nên chưa đủ điều kiện xét Học sinh Giỏi."
+        "explanation": "Đúng. Đánh giá kết quả rèn luyện theo 4 mức (Tốt, Khá, Đạt, Chưa đạt) phải căn cứ yêu cầu cần đạt về phẩm chất chủ yếu, năng lực chung và năng lực đặc thù qua sự phối hợp giữa giáo viên chủ nhiệm với giáo viên bộ môn; đồng thời trao đổi riêng về tiến bộ cá nhân thể hiện đúng nguyên tắc động viên và không so sánh giữa các học sinh."
       }
     ],
-    "takeaway": "Thông tư 22/2021/TT-BGDĐT **bỏ điểm trung bình chung mọi môn**, không nhân hệ số môn học và quy định chặt chẽ điều kiện từng mức **Tốt, Khá, Đạt, Chưa đạt** gắn với tiêu chuẩn khen thưởng.",
+    "takeaway": "Thông tư 22/2021/TT-BGDĐT phân định rõ nhóm 4 môn/hoạt động đánh giá bằng nhận xét (Đạt/Chưa đạt) và các môn nhận xét kết hợp điểm số thang 10; cho phép đa dạng hóa hình thức ĐGĐK (bài kiểm tra, thực hành, dự án) và yêu cầu đánh giá rèn luyện 4 mức dựa trên YCCĐ phẩm chất, năng lực vì sự tiến bộ của học sinh.",
     "source": "Thông tư 22/2021/TT-BGDĐT; Giáo trình COMM005, ĐHSP Hà Nội — Chương 2"
   },
   {
@@ -2584,7 +2584,7 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong học kì I môn **Tiếng Anh 9**, tổ chuyên môn rà soát công tác đánh giá kĩ năng **Nói (giao tiếp ứng xử)** của học sinh qua 4 minh chứng thực tế:",
     "tasks": [
-      "**Đề A:** Bài trắc nghiệm 30 câu chọn trọng âm và ngữ pháp trên máy tính; khi cho cùng nhóm học sinh làm lại sau 1 tuần, hệ số tương quan điểm hai lần thi đạt $r = 0,94$.",
+      "**Đề A:** Bài trắc nghiệm 30 câu chọn trọng âm và ngữ pháp trên máy tính; khi cho cùng nhóm học sinh làm lại sau 1 tuần, kết quả điểm số của hầu hết học sinh gần như giữ nguyên ổn định và máy chấm hoàn toàn thống nhất.",
       "**Đề B:** Học sinh thực hiện hội thoại tình huống 3 phút theo Rubric 4 tiêu chí đã công bố từ đầu tháng, nhưng hai giám khảo chấm độc lập không tập huấn chuẩn hóa nên chênh lệch tới 2,5 điểm trên cùng bài nói.",
       "**Điều chỉnh lớp học:** Với một học sinh bị nói lắp nhẹ, giáo viên cho em thêm 30 giây chuẩn bị dàn ý ngắn trước khi nói và tập trung chấm nội dung, độ mạch lạc giao tiếp thay vì trừ nặng lỗi ngập ngừng phát âm.",
       "**Đề xuất cải tiến của tổ:** Một thành viên đề nghị chuẩn hóa giám khảo Đề B bằng buổi chấm thử 3 băng ghi âm mẫu để thống nhất cách hiểu mức độ tiêu chí Rubric trước khi chấm đại trà."
@@ -2594,10 +2594,10 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "a",
         "key": "a",
-        "text": "Đề A đạt độ tin cậy cao về mức độ ổn định của kết quả đo ($r = 0,94$), nhưng thiếu tính giá trị đối với mục tiêu đánh giá kĩ năng Nói giao tiếp.",
+        "text": "Đề A đạt độ tin cậy cao về mức độ ổn định và nhất quán của kết quả đo, nhưng thiếu tính giá trị đối với mục tiêu đánh giá kĩ năng Nói giao tiếp.",
         "answer": true,
         "cognitiveLevel": "nhan-biet",
-        "explanation": "Đúng. Tương quan lặp lại $r = 0,94$ chứng tỏ kết quả đo rất ổn định (độ tin cậy cao), song câu trắc nghiệm trọng âm – ngữ pháp không đo đúng năng lực sản sinh lời nói giao tiếp (tính giá trị thấp)."
+        "explanation": "Đúng. Kết quả gần như không đổi khi lặp lại sau 1 tuần và cách chấm trên máy thống nhất chứng tỏ Đề A có độ tin cậy cao, song câu trắc nghiệm trọng âm – ngữ pháp không đo đúng năng lực sản sinh lời nói giao tiếp (tính giá trị thấp)."
       },
       {
         "id": "b",
@@ -2767,51 +2767,51 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong buổi tập huấn liên cấp giữa trường Tiểu học (áp dụng **Thông tư 27/2020/TT-BGDĐT**) và trường THCS (áp dụng **Thông tư 22/2021/TT-BGDĐT**), hai tổ chuyên môn trao đổi 4 tình huống vận dụng quy định đánh giá:",
     "tasks": [
-      "**Tình huống 1 (Lớp 3 – Tiểu học):** Giáo viên dự kiến tổ chức bài kiểm tra định kì có điểm số ở cả 4 mốc (giữa học kì I, cuối học kì I, giữa học kì II, cuối năm học) cho môn Toán và Tiếng Việt để theo dõi sát tiến độ.",
-      "**Tình huống 2 (Lớp 5 – Tiểu học):** Cuối học kì I, giáo viên tổng hợp đánh giá định kì về sự hình thành và phát triển phẩm chất chủ yếu, năng lực cốt lõi của học sinh theo 3 mức: Tốt, Đạt, Cần cố gắng.",
-      "**Tình huống 3 (Lớp 8 – THCS):** Học sinh Nam có kết quả rèn luyện cả năm mức Tốt, kết quả học tập cả năm mức Tốt (trong đó có 4 môn đánh giá bằng nhận xét kết hợp điểm số đạt ĐTBmcn từ 9,0 trở lên); riêng môn Toán có ĐTBmhk1 là 6,8 và ĐTBmhk2 là 7,4.",
-      "**Tình huống 4 (Lớp 8 – THCS):** Giáo viên bộ môn Toán đề xuất chuyển kết quả bài kiểm tra định kì cuối kì I từ thang điểm 10 sang 3 mức (Tốt, Đạt, Cần cố gắng) như ở Tiểu học để ghi nhận xếp loại học kì cho thống nhất liên cấp."
+      "**Tình huống 1 (Lớp 4 – Tiểu học):** Trong đánh giá thường xuyên, giáo viên kết hợp 4 phương pháp (quan sát; đánh giá qua hồ sơ học tập, sản phẩm, hoạt động; vấn đáp; kiểm tra viết), tổ chức cho học sinh tự nhận xét, nhận xét bạn và trao đổi với cha mẹ học sinh để phối hợp động viên.",
+      "**Tình huống 2 (Lớp 5 – Tiểu học):** Vào giữa học kì I, cuối học kì I, giữa học kì II và cuối năm học, giáo viên chủ nhiệm phối hợp với các giáo viên dạy cùng lớp tổng hợp đánh giá định kì về sự hình thành, phát triển phẩm chất chủ yếu và năng lực cốt lõi theo 3 mức: Tốt, Đạt, Cần cố gắng.",
+      "**Tình huống 3 (Lớp 8 – THCS):** Trong học kì I môn Giáo dục công dân, giáo viên sử dụng hỏi – đáp, thuyết trình và sản phẩm học tập trong đánh giá thường xuyên; tổ chức 01 lần đánh giá giữa kì bằng dự án học tập nhỏ và 01 lần đánh giá cuối kì bằng bài kiểm tra viết, kết hợp nhận xét với điểm số thang 10.",
+      "**Tình huống 4 (Lớp 8 – THCS):** Giáo viên bộ môn Toán đề xuất chuyển kết quả bài kiểm tra định kì cuối kì I từ nhận xét kết hợp điểm số thang 10 sang chỉ ghi 3 mức (Tốt, Đạt, Cần cố gắng) như đánh giá phẩm chất, năng lực ở Tiểu học để thống nhất liên cấp."
     ],
-    "prompt": "Xác định tính Đúng hoặc Sai của các nhận định pháp lí sau khi đối chiếu Thông tư 27/2020/TT-BGDĐT và Thông tư 22/2021/TT-BGDĐT:",
+    "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau khi đối chiếu Thông tư 27/2020/TT-BGDĐT và Thông tư 22/2021/TT-BGDĐT:",
     "statements": [
       {
         "id": "a",
         "key": "a",
-        "text": "Ở Tình huống 2, việc giáo viên lớp 5 đánh giá định kì về phẩm chất chủ yếu và năng lực cốt lõi của học sinh theo 3 mức (Tốt, Đạt, Cần cố gắng) phù hợp với quy định của Thông tư 27/2020/TT-BGDĐT.",
+        "text": "Ở Tình huống 2, việc đánh giá định kì về phẩm chất chủ yếu và năng lực cốt lõi của học sinh tiểu học vào 4 mốc thời điểm theo 3 mức (Tốt, Đạt, Cần cố gắng) phù hợp với quy định của Thông tư 27/2020/TT-BGDĐT.",
         "answer": true,
         "cognitiveLevel": "nhan-biet",
-        "explanation": "Đúng. Thông tư 27/2020/TT-BGDĐT quy định đánh giá định kì về sự hình thành và phát triển phẩm chất chủ yếu, năng lực cốt lõi ở cấp Tiểu học theo 3 mức: Tốt, Đạt, Cần cố gắng."
+        "explanation": "Đúng. Thông tư 27/2020/TT-BGDĐT quy định đánh giá định kì về sự hình thành và phát triển phẩm chất chủ yếu, năng lực cốt lõi ở cấp Tiểu học thực hiện vào giữa học kì I, cuối học kì I, giữa học kì II và cuối năm học theo 3 mức: Tốt, Đạt, Cần cố gắng."
       },
       {
         "id": "b",
         "key": "b",
-        "text": "Ở Tình huống 3, theo Thông tư 22/2021/TT-BGDĐT, học sinh Nam chưa đủ điều kiện đạt danh hiệu Học sinh Giỏi vì số môn tính điểm đạt ĐTBmcn từ 9,0 trở lên mới có 4 môn, chưa đủ tối thiểu 6 môn.",
+        "text": "Ở Tình huống 1, việc để học sinh lớp 4 tự nhận xét, nhận xét bạn và phối hợp với cha mẹ học sinh là không phù hợp vì Thông tư 27/2020/TT-BGDĐT quy định chỉ giáo viên mới có quyền nhận xét quá trình rèn luyện của học sinh.",
         "answer": false,
         "cognitiveLevel": "thong-hieu",
-        "explanation": "Sai. Nhận định đã đánh tráo tiêu chuẩn danh hiệu Học sinh Giỏi với Học sinh Xuất sắc: theo Thông tư 22/2021/TT-BGDĐT, danh hiệu Học sinh Giỏi chỉ yêu cầu kết quả rèn luyện cả năm mức Tốt và kết quả học tập cả năm mức Tốt; yêu cầu thêm ít nhất 6 môn tính điểm đạt ĐTBmcn từ 9,0 trở lên là điều kiện của danh hiệu Học sinh Xuất sắc.",
-        "correction": "Học sinh Nam đủ điều kiện đạt danh hiệu Học sinh Giỏi (rèn luyện Tốt và học tập Tốt cả năm); tiêu chuẩn có ít nhất 6 môn đạt ĐTBmcn từ 9,0 trở lên áp dụng cho danh hiệu Học sinh Xuất sắc.",
-        "misconceptionTag": "threshold-error"
+        "explanation": "Sai. Thông tư 27/2020/TT-BGDĐT nêu rõ học sinh được tự nhận xét và tham gia nhận xét bạn, nhóm bạn về biểu hiện từng phẩm chất chủ yếu, năng lực cốt lõi để hoàn thiện bản thân; đồng thời cha mẹ học sinh trao đổi, phối hợp với giáo viên trong việc theo dõi, động viên và giúp đỡ học sinh.",
+        "correction": "Thông tư 27/2020/TT-BGDĐT khuyến khích đa chủ thể tham gia đánh giá thường xuyên: giáo viên nhận xét hỗ trợ kịp thời, học sinh tự nhận xét và nhận xét bạn, còn cha mẹ học sinh phối hợp theo dõi và động viên.",
+        "misconceptionTag": "subject-confusion"
       },
       {
         "id": "c",
         "key": "c",
-        "text": "Ở Tình huống 1 và Tình huống 3, học sinh lớp 3 được tổ chức kiểm tra định kì giữa kì môn Toán, Tiếng Việt như lớp 4–5; còn điểm trung bình cả năm môn Toán của học sinh Nam lớp 8 tính bằng trung bình cộng hai học kì là 7,1.",
+        "text": "Ở Tình huống 3, kế hoạch của giáo viên lớp 8 chưa đúng quy định của Thông tư 22/2021/TT-BGDĐT vì môn Giáo dục công dân thuộc nhóm môn đánh giá bằng nhận xét (Đạt/Chưa đạt) và đánh giá định kì không được dùng dự án học tập.",
         "answer": false,
         "cognitiveLevel": "van-dung",
-        "explanation": "Sai ở cả hai vế. Theo Thông tư 27/2020/TT-BGDĐT, bài kiểm tra định kì giữa học kì I và giữa học kì II môn Toán, Tiếng Việt chỉ thực hiện ở lớp 4 và lớp 5 (lớp 3 chỉ kiểm tra cuối kì I và cuối năm). Theo Điều 9 Thông tư 22/2021/TT-BGDĐT, học kì II có hệ số 2 nên $\\text{ĐTBmcn} = (6,8 + 2 \\times 7,4) / 3 = 7,2$, không phải 7,1.",
-        "correction": "Học sinh lớp 3 chỉ làm bài kiểm tra định kì vào cuối học kì I và cuối năm học; điểm trung bình cả năm môn Toán của Nam tính theo học kì II hệ số 2 là (6,8 + 2 × 7,4) / 3 = 7,2.",
-        "misconceptionTag": "timing-error"
+        "explanation": "Sai ở cả hai vế. Theo Thông tư 22/2021/TT-BGDĐT, chỉ 4 môn/hoạt động (GDTC; Nghệ thuật; Nội dung giáo dục của địa phương; Hoạt động trải nghiệm, hướng nghiệp) đánh giá bằng nhận xét; Giáo dục công dân thuộc các môn còn lại nên đánh giá bằng nhận xét kết hợp điểm số thang 10 và đánh giá định kì được thực hiện qua bài kiểm tra, bài thực hành hoặc dự án học tập.",
+        "correction": "Môn Giáo dục công dân ở cấp THCS đánh giá bằng nhận xét kết hợp điểm số thang 10 và đánh giá định kì được phép tổ chức qua bài kiểm tra, bài thực hành hoặc dự án học tập.",
+        "misconceptionTag": "classification-error"
       },
       {
         "id": "d",
         "key": "d",
-        "text": "Đề xuất ở Tình huống 4 vừa trái quy định của Thông tư 22/2021/TT-BGDĐT vừa làm giảm độ phân hóa thông tin đánh giá, bởi môn Toán ở THCS phải đánh giá bằng nhận xét kết hợp điểm số thang 10 và xếp loại kết quả học tập theo 4 mức (Tốt, Khá, Đạt, Chưa đạt).",
+        "text": "Đề xuất ở Tình huống 4 vừa trái quy định của Thông tư 22/2021/TT-BGDĐT vừa đánh đồng công cụ giữa hai cấp học, bởi môn Toán ở THCS phải đánh giá bằng nhận xét kết hợp điểm số thang 10 chứ không dùng thang 3 mức phẩm chất, năng lực của Tiểu học.",
         "answer": true,
         "cognitiveLevel": "van-dung-cao",
-        "explanation": "Đúng. Thông tư 22/2021/TT-BGDĐT quy định môn Toán đánh giá bằng nhận xét kết hợp điểm số thang 10 và tổng hợp kết quả học tập theo 4 mức (Tốt, Khá, Đạt, Chưa đạt); tự ý gộp về 3 mức như Tiểu học vừa sai thẩm quyền pháp lí vừa làm mất thông tin phân hóa mức độ đạt chuẩn của học sinh THCS."
+        "explanation": "Đúng. Thông tư 22/2021/TT-BGDĐT quy định môn Toán ở cấp THCS đánh giá bằng nhận xét kết hợp điểm số thang 10 (thể hiện bằng điểm trung bình môn học kì và cả năm); áp dụng thang 3 mức phẩm chất, năng lực của Tiểu học vừa sai phạm vi pháp lí vừa làm mất thông tin đánh giá kết quả học tập môn học."
       }
     ],
-    "takeaway": "Cần phân định rạch ròi quy định giữa **Thông tư 27/2020/TT-BGDĐT** (Tiểu học: kiểm tra giữa kì chỉ ở lớp 4–5; phẩm chất, năng lực 3 mức) và **Thông tư 22/2021/TT-BGDĐT** (THCS/THPT: ĐTBmcn tính học kì II hệ số 2; xếp loại 4 mức; phân biệt Học sinh Giỏi và Học sinh Xuất sắc).",
+    "takeaway": "Cần nắm vững sự liên thông và khác biệt giữa **Thông tư 27/2020/TT-BGDĐT** (Tiểu học: ĐGTX đa phương pháp – đa chủ thể, ĐGĐK phẩm chất/năng lực 4 mốc theo 3 mức Tốt–Đạt–Cần cố gắng) và **Thông tư 22/2021/TT-BGDĐT** (Trung học: 4 môn nhận xét vs các môn nhận xét kết hợp điểm số thang 10, ĐGĐK linh hoạt qua bài kiểm tra, thực hành, dự án).",
     "source": "Thông tư 27/2020/TT-BGDĐT; Thông tư 22/2021/TT-BGDĐT; Giáo trình COMM005 — Chương 2"
   },
   {
@@ -2826,53 +2826,53 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 3,
     "cognitiveLevel": "van-dung-cao",
     "tag": "tinh-huong-ds",
-    "context": "Sau khi tổ chức kiểm tra thử nghiệm đề trắc nghiệm khách quan môn **Hóa học lớp 10** cho 120 học sinh (chia nhóm 27% điểm cao nhất và 27% điểm thấp nhất), tổ chuyên môn phân tích hồ sơ đề và dữ liệu câu hỏi thu được 4 thông tin sau:",
+    "context": "Trước kì kiểm tra định kì giữa học kì I môn **Hóa học lớp 10**, tổ chuyên môn tiến hành **Bước 6 (Rà soát, hoàn thiện và hiệu chỉnh đề kiểm tra)** kết hợp phản biện đồng nghiệp (peer review) trên hồ sơ dự thảo đề và ghi nhận 4 minh chứng sau:",
     "tasks": [
-      "**Hồ sơ thiết kế:** Đề kiểm tra có đủ ma trận phân bổ tỉ lệ Biết 40% – Hiểu 30% – Vận dụng 30% và bản đặc tả nêu rõ yêu cầu cần đạt, chỉ báo hành vi đo lường cho từng câu hỏi.",
-      "**Phân tích Câu 12 (4 phương án A, B, C, D; đáp án đúng là B):** Tỉ lệ trả lời đúng $p = 0,55$, chỉ số phân biệt $D = 0,42$; các phương án nhiễu A, C, D đều được nhóm điểm thấp chọn nhiều hơn nhóm điểm cao.",
-      "**Phân tích Câu 19 (4 phương án A, B, C, D; đáp án đúng là C):** Tỉ lệ trả lời đúng $p = 0,48$, chỉ số phân biệt $D = -0,18$; phương án nhiễu A được nhóm điểm cao chọn nhiều hơn hẳn nhóm điểm thấp, còn phương án D không có học sinh nào chọn (0%).",
-      "**Phân tích Câu 24 (4 phương án A, B, C, D; đáp án đúng là A):** Tỉ lệ trả lời đúng $p = 0,94$, chỉ số phân biệt $D = 0,06$; câu hỏi dự kiến dùng trong bài kiểm tra định kì có yêu cầu phân hóa mức Khá và mức Tốt."
+      "**Hồ sơ thiết kế (Minh chứng 1):** Đề kiểm tra có đủ ma trận phân bổ tỉ lệ Biết 40% – Hiểu 30% – Vận dụng 30% và bản đặc tả nêu rõ yêu cầu cần đạt, dạng thức câu hỏi và thao tác tư duy cho từng đơn vị kiến thức.",
+      "**Câu trắc nghiệm số 12 (Minh chứng 2):** Phần dẫn diễn đạt rõ ràng, truyền đạt ý hoàn chỉnh; 4 phương án A, B, C, D cùng cấu trúc ngữ pháp và có độ dài tương đương; 3 phương án nhiễu đều xuất phát từ những lỗi sai phổ biến của học sinh khi xác định cấu hình electron nguyên tử.",
+      "**Cặp câu trắc nghiệm số 18 – 19 (Minh chứng 3):** Câu 19 mở đầu bằng \"Dựa vào kết quả nguyên tố X vừa xác định ở Câu 18, hãy cho biết...\" và có phương án D là \"Tất cả các phương án trên đều đúng\", kèm một phương án nhiễu sử dụng từ \"không bao giờ\".",
+      "**Câu tự luận số 3 (Minh chứng 4):** Ma trận và bản đặc tả phân bổ 1,5 điểm ở mức Vận dụng, nhưng đề chỉ yêu cầu \"Phát biểu định nghĩa đồng vị và viết kí hiệu nguyên tử\" (mức Nhận biết); hướng dẫn chấm chỉ ghi một câu trả lời mẫu ngắn, không chia ý và không nêu tiêu chí cho các cách diễn đạt tương đương."
     ],
-    "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về ma trận, bản đặc tả và phân tích câu hỏi trắc nghiệm trong tình huống trên:",
+    "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về ma trận, bản đặc tả, kĩ thuật biên soạn câu hỏi và rà soát đề kiểm tra trong tình huống trên:",
     "statements": [
       {
         "id": "a",
         "key": "a",
-        "text": "Lập song song ma trận đề và bản đặc tả là cơ sở kĩ thuật trực tiếp bảo đảm tính giá trị nội dung của đề kiểm tra, tránh tình trạng câu hỏi lệch khỏi yêu cầu cần đạt hoặc sai cấp độ tư duy.",
+        "text": "Ở Minh chứng 1, việc xây dựng song song ma trận đề và bản đặc tả là cầu nối kĩ thuật trực tiếp bảo đảm độ bao phủ, tính cân đối và tính giá trị nội dung của đề kiểm tra.",
         "answer": true,
         "cognitiveLevel": "nhan-biet",
-        "explanation": "Đúng. Ma trận kiểm soát tỉ trọng nội dung và mức độ tư duy, còn bản đặc tả cụ thể hóa chỉ báo hành vi đo lường từ yêu cầu cần đạt, trực tiếp bảo đảm tính giá trị nội dung của đề kiểm tra."
+        "explanation": "Đúng. Ma trận đề kiểm soát phạm vi nội dung, tỉ trọng và mức độ tư duy (\"đánh giá cái gì và bao nhiêu\"), còn bản đặc tả cụ thể hóa yêu cầu cần đạt và thao tác nhận thức cho từng ô để biên soạn câu hỏi đúng chuẩn (\"đánh giá bằng cách nào\"), trực tiếp bảo đảm tính giá trị nội dung."
       },
       {
         "id": "b",
         "key": "b",
-        "text": "Câu 12 đạt chất lượng đo lường tốt vì có độ khó trung bình hợp lí ($p = 0,55$), độ phân biệt cao ($D = 0,42$) và cả ba phương án nhiễu đều thu hút nhóm điểm thấp nhiều hơn nhóm điểm cao.",
+        "text": "Câu trắc nghiệm số 12 ở Minh chứng 2 đáp ứng tốt các nguyên tắc biên soạn câu nhiều lựa chọn vì phần dẫn trọn ý, các phương án đồng nhất cấu trúc – độ dài và phương án nhiễu phản ánh sai lầm điển hình của học sinh.",
         "answer": true,
         "cognitiveLevel": "thong-hieu",
-        "explanation": "Đúng. Câu 12 đáp ứng đồng thời các chuẩn phân tích câu hỏi: độ khó trong vùng tối ưu ($0,30$–$0,70$), chỉ số phân biệt $D \\ge 0,40$ (phân biệt rất tốt) và các phương án nhiễu hoạt động đúng hướng."
+        "explanation": "Đúng. Câu 12 tuân thủ đầy đủ yêu cầu kĩ thuật đối với phần dẫn (rõ ràng, hoàn chỉnh) và phần lựa chọn (cùng cấu trúc ngữ pháp, độ dài tương đương tránh lộ đáp án, phương án nhiễu hợp lí gắn với lỗi sai phổ biến của người học)."
       },
       {
         "id": "c",
         "key": "c",
-        "text": "Câu 19 có thể giữ nguyên đưa vào ngân hàng câu hỏi chuẩn hóa vì độ khó $p = 0,48$ nằm ở mức trung bình lí tưởng, còn phương án D có 0% học sinh chọn chứng tỏ không gây nhầm lẫn cho học sinh giỏi.",
+        "text": "Cặp câu hỏi 18 – 19 ở Minh chứng 3 có thể giữ nguyên đưa vào đề chính thức vì cách liên kết hai câu giúp tiết kiệm chữ ở phần dẫn, còn phương án \"Tất cả các phương án trên đều đúng\" giúp tăng độ khó của câu hỏi.",
         "answer": false,
         "cognitiveLevel": "van-dung",
-        "explanation": "Sai. Dù độ khó $p = 0,48$ ở mức trung bình, Câu 19 bị lỗi nghiêm trọng do chỉ số phân biệt âm ($D = -0,18$, nhóm yếu làm đúng nhiều hơn nhóm giỏi), phương án nhiễu A bẫy ngược nhóm giỏi và phương án D là phương án nhiễu không hoạt động (0% chọn), làm tăng xác suất đoán mò.",
-        "correction": "Câu 19 phải được loại bỏ hoặc rà soát đáp án và biên tập lại vì có độ phân biệt âm (D = -0,18), phương án nhiễu A phân biệt ngược và phương án D không có tác dụng gây nhiễu.",
-        "misconceptionTag": "partial-truth"
+        "explanation": "Sai. Minh chứng 3 mắc liền ba lỗi biên soạn cần tránh trong giáo trình: (1) dùng câu dẫn móc xích khiến học sinh sai Câu 18 bị ảnh hưởng dây chuyền sang Câu 19; (2) dùng phương án \"Tất cả các phương án trên đều đúng\" dễ tạo manh mối đoán đáp án; (3) dùng từ bao hàm tuyệt đối \"không bao giờ\" trong phương án nhiễu làm lộ phương án sai.",
+        "correction": "Cần tách độc lập dữ kiện cho Câu 19 (không dùng câu dẫn móc xích), thay phương án \"Tất cả các phương án trên đều đúng\" và loại bỏ từ bao hàm tuyệt đối \"không bao giờ\" bằng các phương án nhiễu hợp lí, đồng nhất.",
+        "misconceptionTag": "contextual-misapplication"
       },
       {
         "id": "d",
         "key": "d",
-        "text": "Để nâng cao khả năng phân hóa giữa nhóm học sinh mức Khá và mức Tốt trong bài kiểm tra định kì, tổ chuyên môn nên giữ nguyên Câu 24 ($p = 0,94; D = 0,06$) làm câu chốt phân loại và tăng trọng số điểm cho câu này.",
+        "text": "Để bảo đảm phân hóa tốt học sinh trong bài kiểm tra định kì, tổ chuyên môn nên giữ nguyên Câu tự luận số 3 ở Minh chứng 4 và giữ nguyên trọng số 1,5 điểm vì yêu cầu câu hỏi ngắn gọn giúp giáo viên chấm điểm nhanh và thống nhất hơn.",
         "answer": false,
         "cognitiveLevel": "van-dung-cao",
-        "explanation": "Sai. Với $p = 0,94$ và $D = 0,06$, Câu 24 quá dễ và gần như không phân biệt được học sinh năng lực cao với năng lực thấp; dùng câu này làm câu chốt phân loại và tăng trọng số điểm sẽ làm suy giảm tính giá trị phân hóa và độ tin cậy của đề.",
-        "correction": "Câu 24 quá dễ và có độ phân biệt rất thấp (D = 0,06) nên chỉ phù hợp ở mức khởi động nhận biết hoặc cần điều chỉnh tăng độ phức tạp, không thể dùng làm câu chốt phân hóa hay tăng trọng số điểm.",
-        "misconceptionTag": "contextual-misapplication"
+        "explanation": "Sai. Câu tự luận số 3 bị lệch hẳn so với ma trận và bản đặc tả (đặc tả yêu cầu Vận dụng nhưng câu hỏi chỉ đo Nhận biết), làm suy giảm tính giá trị và khả năng phân hóa; đồng thời hướng dẫn chấm quá sơ sài, không phân ý rõ ràng làm giảm độ tin cậy khi nhiều giáo viên cùng chấm.",
+        "correction": "Cần viết lại Câu tự luận số 3 thành nhiệm vụ mức Vận dụng gắn với bối cảnh mới đúng bản đặc tả (1,5 điểm) và xây dựng hướng dẫn chấm chi tiết theo ý hoặc theo tiêu chí, chấp nhận các cách trình bày hợp lí khác nhau.",
+        "misconceptionTag": "scope-confusion"
       }
     ],
-    "takeaway": "Chất lượng đề kiểm tra đòi hỏi sự thống nhất giữa **thiết kế chuẩn (Ma trận + Bản đặc tả)** và **phân tích định lượng câu hỏi**: độ khó $p$ phù hợp mục đích, chỉ số phân biệt $D$ dương cao và các phương án nhiễu đều hoạt động hiệu quả.",
+    "takeaway": "Rà soát, hiệu chỉnh đề kiểm tra trước khi sử dụng cần đối chiếu chặt chẽ với **ma trận – bản đặc tả**, kiểm tra kĩ thuật định tính của từng câu hỏi (tránh câu dẫn móc xích, phủ định kép, phương án gộp hay từ tuyệt đối) và chuẩn hóa **hướng dẫn chấm** để bảo đảm đồng thời tính giá trị, độ tin cậy và tính khả thi.",
     "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1 & 3"
   },
   {
@@ -3368,56 +3368,56 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 3,
     "cognitiveLevel": "van-dung-cao",
     "tag": "tinh-huong-ds",
-    "context": "Cuối học kì I năm học 2025–2026, giáo viên chủ nhiệm lớp 8 tổng hợp bảng kết quả học tập của 4 học sinh theo **Thông tư 22/2021/TT-BGDĐT** (gồm 4 môn đánh giá bằng nhận xét: GDTC, Nghệ thuật, HĐTN-HN, GD địa phương; và 8 môn đánh giá bằng nhận xét kết hợp điểm số):",
+    "context": "Đầu năm học mới, tổ chuyên môn một trường THCS–THPT tổ chức rà soát 4 tình huống thực hiện **Thông tư 22/2021/TT-BGDĐT** gắn với tinh thần đánh giá vì sự tiến bộ của học sinh:",
     "tasks": [
-      "**Học sinh An:** Cả 4 môn đánh giá bằng nhận xét đều **Đạt**; trong 8 môn tính điểm, có 6 môn đạt ĐTBmhk từ 8,2 đến 9,0, môn Tiếng Anh đạt 6,6 và môn Tin học đạt 6,8.",
-      "**Học sinh Bình:** Cả 4 môn đánh giá bằng nhận xét đều **Đạt**; trong 8 môn tính điểm, có 7 môn đạt ĐTBmhk từ 8,5 trở lên nhưng môn Lịch sử và Địa lí đạt 6,2.",
-      "**Học sinh Chi:** Có 1 môn đánh giá bằng nhận xét (GDTC) mức **Chưa đạt**, 3 môn nhận xét còn lại mức Đạt; trong 8 môn tính điểm, có 6 môn đạt từ 5,5 trở lên, 2 môn còn lại đạt 4,2 và 4,5 (không có môn nào dưới 3,5).",
-      "**Học sinh Dũng:** Cả 4 môn đánh giá bằng nhận xét đều **Đạt**; trong 8 môn tính điểm, có 7 môn đạt ĐTBmhk từ 7,0 đến 8,5 nhưng môn Toán đạt 4,8."
+      "**Tình huống 1 (Môn Nghệ thuật – Âm nhạc và Mĩ thuật lớp 7):** Giáo viên tổ chức đánh giá thường xuyên bằng quan sát, sản phẩm thực hành và tổ chức 01 lần đánh giá giữa kì, 01 lần cuối kì bằng bài thực hành biểu diễn/vẽ tranh, ghi nhận kết quả theo 2 mức **Đạt** hoặc **Chưa đạt**.",
+      "**Tình huống 2 (Cụm chuyên đề học tập Hóa học lớp 11):** Giáo viên dự kiến tổ chức thêm 01 bài kiểm tra giữa kì và 01 bài kiểm tra cuối kì riêng cho cụm chuyên đề để bảo đảm học sinh học nghiêm túc.",
+      "**Tình huống 3 (Môn Lịch sử và Địa lí lớp 8):** Giáo viên thực hiện đủ 01 lần đánh giá giữa kì (bài kiểm tra viết) và 01 lần đánh giá cuối kì (bài kiểm tra trên máy tính), nhưng trong quá trình học hầu như không nhận xét ưu điểm, hạn chế mà thường đọc điểm số công khai và so sánh thứ hạng giữa các học sinh trước lớp.",
+      "**Tình huống 4 (Đánh giá kết quả rèn luyện cuối học kì I lớp 8):** Giáo viên chủ nhiệm đề xuất đánh giá kết quả rèn luyện theo 4 mức (**Tốt, Khá, Đạt, Chưa đạt**), nhưng dự kiến chỉ căn cứ vào điểm số các bài kiểm tra định kì môn Toán và Ngữ văn để quy đổi sang mức rèn luyện cho khách quan."
     ],
-    "prompt": "Đối chiếu Điều 9 Thông tư 22/2021/TT-BGDĐT, xác định tính Đúng hoặc Sai của các nhận định xếp loại kết quả học tập học kì I cho 4 học sinh trên:",
+    "prompt": "Đối chiếu quy định và tinh thần của Thông tư 22/2021/TT-BGDĐT, xác định tính Đúng hoặc Sai của các nhận định sau:",
     "statements": [
       {
         "id": "a",
         "key": "a",
-        "text": "Theo Thông tư 22/2021/TT-BGDĐT, kết quả học tập của học sinh THCS và THPT trong từng học kì và cả năm học được đánh giá theo 4 mức: Tốt, Khá, Đạt, Chưa đạt.",
+        "text": "Ở Tình huống 1, cách tổ chức của giáo viên phù hợp với Thông tư 22/2021/TT-BGDĐT vì môn Nghệ thuật (Âm nhạc, Mĩ thuật) đánh giá bằng nhận xét theo 2 mức (Đạt, Chưa đạt) nhưng vẫn kết hợp đánh giá thường xuyên và đánh giá định kì.",
         "answer": true,
         "cognitiveLevel": "nhan-biet",
-        "explanation": "Đúng. Thông tư 22/2021/TT-BGDĐT quy định cả kết quả học tập và kết quả rèn luyện của học sinh THCS, THPT trong từng học kì và cả năm học đều được xếp theo 4 mức: Tốt, Khá, Đạt, Chưa đạt."
+        "explanation": "Đúng. Theo Thông tư 22/2021/TT-BGDĐT, Nghệ thuật (Âm nhạc, Mĩ thuật) thuộc nhóm bốn môn/hoạt động đánh giá bằng nhận xét theo hai mức Đạt và Chưa đạt; trong mỗi học kì vẫn có 01 lần đánh giá giữa kì và 01 lần cuối kì qua sản phẩm, thực hành phù hợp đặc thù môn học."
       },
       {
         "id": "b",
         "key": "b",
-        "text": "Theo nguyên tắc xét mức Tốt tại Điều 9 Thông tư 22/2021/TT-BGDĐT, Học sinh Bình đủ điều kiện xếp mức Tốt vì có tới 7 môn đạt từ 8,5 trở lên (vượt ngưỡng tối thiểu 6 môn từ 8,0) nên được bù trừ cho môn Lịch sử và Địa lí đạt 6,2.",
+        "text": "Dự kiến ở Tình huống 2 là cần thiết và đúng quy định vì Thông tư 22/2021/TT-BGDĐT yêu cầu mọi nội dung giáo dục ở cấp THPT, kể cả cụm chuyên đề học tập, đều phải có bài kiểm tra giữa kì và cuối kì riêng.",
         "answer": false,
         "cognitiveLevel": "thong-hieu",
-        "explanation": "Sai. Điều 9 không áp dụng cơ chế bù trừ giữa các môn cho ngưỡng sàn: để đạt mức Tốt, mọi môn tính điểm đều phải đạt từ 6,5 trở lên; Bình có môn Lịch sử và Địa lí đạt 6,2 nên chỉ xếp mức Khá (trong khi Học sinh An mới đủ điều kiện mức Tốt).",
-        "correction": "Học sinh Bình được xếp mức Khá vì môn Lịch sử và Địa lí đạt 6,2 (dưới ngưỡng sàn 6,5 của mức Tốt); các môn đạt điểm cao không được dùng để bù trừ ngưỡng sàn.",
-        "misconceptionTag": "threshold-error"
+        "explanation": "Sai. Thông tư 22/2021/TT-BGDĐT quy định rõ không thực hiện đánh giá định kì đối với cụm chuyên đề học tập; cụm chuyên đề chỉ thực hiện đánh giá thường xuyên.",
+        "correction": "Theo Thông tư 22/2021/TT-BGDĐT, không thực hiện đánh giá định kì đối với cụm chuyên đề học tập, nên cần bỏ bài kiểm tra giữa kì và cuối kì riêng ở Tình huống 2.",
+        "misconceptionTag": "scope-confusion"
       },
       {
         "id": "c",
         "key": "c",
-        "text": "Học sinh Chi bị xếp loại kết quả học tập học kì I ở mức Chưa đạt vì đồng thời có 1 môn đánh giá bằng nhận xét ở mức Chưa đạt và 2 môn tính điểm dưới 5,0.",
+        "text": "Ở Tình huống 3, cách làm của giáo viên đã đáp ứng đầy đủ tinh thần Thông tư 22/2021/TT-BGDĐT vì đã tổ chức đúng số lần đánh giá định kì (01 giữa kì, 01 cuối kì) và công khai xếp hạng điểm giúp học sinh có động lực thi đua.",
         "answer": false,
         "cognitiveLevel": "van-dung",
-        "explanation": "Sai. Theo khoản 2 Điều 9 Thông tư 22/2021/TT-BGDĐT, mức Đạt cho phép có nhiều nhất 1 môn đánh giá bằng nhận xét mức Chưa đạt, có ít nhất 6 môn tính điểm đạt từ 5,0 trở lên và không có môn nào dưới 3,5. Học sinh Chi thỏa mãn đủ ba điều kiện này nên xếp mức Đạt.",
-        "correction": "Học sinh Chi được xếp mức Đạt vì chỉ có 1 môn nhận xét Chưa đạt, có 6 môn tính điểm từ 5,0 trở lên và không có môn nào dưới 3,5.",
-        "misconceptionTag": "threshold-error"
+        "explanation": "Sai. Dù thực hiện đúng số lần đánh giá định kì, giáo viên đã vi phạm hai yêu cầu quan trọng của Thông tư 22/2021/TT-BGDĐT: bỏ qua phần nhận xét quá trình ở môn đánh giá bằng nhận xét kết hợp điểm số, và so sánh xếp hạng công khai giữa các học sinh (đi ngược nguyên tắc đánh giá vì sự tiến bộ, không so sánh học sinh với nhau).",
+        "correction": "Giáo viên môn Lịch sử và Địa lí phải kết hợp nhận xét quá trình (ưu điểm nổi bật, hạn chế chủ yếu, hướng khắc phục) với điểm số, đồng thời bỏ việc công khai so sánh thứ hạng giữa các học sinh.",
+        "misconceptionTag": "partial-truth"
       },
       {
         "id": "d",
         "key": "d",
-        "text": "Với Học sinh Dũng, do chỉ có một môn Toán (4,8) kéo xếp loại học kì I từ mức Khá xuống mức Đạt nên giáo viên chủ nhiệm được áp dụng quy định điều chỉnh mức đánh giá tại khoản 3 Điều 9 để nâng xếp loại của Dũng lên mức Khá.",
+        "text": "Đề xuất ở Tình huống 4 bảo đảm tính khách quan vì dùng điểm số định lượng của hai môn Toán và Ngữ văn làm căn cứ quy đổi sang 4 mức kết quả rèn luyện (Tốt, Khá, Đạt, Chưa đạt) giúp loại bỏ cảm tính.",
         "answer": false,
         "cognitiveLevel": "van-dung-cao",
-        "explanation": "Sai. Khoản 3 Điều 9 Thông tư 22/2021/TT-BGDĐT chỉ cho phép điều chỉnh lên mức liền kề khi kết quả học tập bị thấp xuống từ 02 mức trở lên (ví dụ từ Tốt xuống Đạt hoặc từ Khá xuống Chưa đạt) chỉ do duy nhất 01 môn học. Học sinh Dũng chỉ thấp xuống 01 mức (từ Khá xuống Đạt) nên không thuộc diện được điều chỉnh nâng mức.",
-        "correction": "Học sinh Dũng xếp mức Đạt và không thuộc diện điều chỉnh theo khoản 3 Điều 9 vì kết quả chỉ bị thấp xuống 01 mức (từ Khá xuống Đạt), chưa phải từ 02 mức trở lên.",
-        "misconceptionTag": "threshold-error"
+        "explanation": "Sai. Theo Thông tư 22/2021/TT-BGDĐT, đánh giá kết quả rèn luyện theo 4 mức (Tốt, Khá, Đạt, Chưa đạt) phải căn cứ vào yêu cầu cần đạt về phẩm chất chủ yếu và năng lực chung trong Chương trình tổng thể cùng yêu cầu cần đạt về năng lực đặc thù trong chương trình các môn học; quy đổi máy móc từ điểm số Toán và Ngữ văn làm sai lệch hoàn toàn đối tượng cần đánh giá (giảm tính giá trị).",
+        "correction": "Kết quả rèn luyện 4 mức theo Thông tư 22/2021/TT-BGDĐT phải căn cứ vào biểu hiện đáp ứng yêu cầu cần đạt về phẩm chất chủ yếu, năng lực chung và năng lực đặc thù qua các hoạt động học tập, rèn luyện, không được quy đổi từ điểm số bài kiểm tra Toán và Ngữ văn.",
+        "misconceptionTag": "concept-confusion"
       }
     ],
-    "takeaway": "Áp dụng **Điều 9 Thông tư 22/2021/TT-BGDĐT** cần kiểm tra đồng thời 3 ngưỡng (**môn nhận xét**, **ngưỡng sàn các môn tính điểm** và **tối thiểu 6 môn đạt mốc**) và nhớ đúng điều kiện **khoản 3**: chỉ điều chỉnh lên mức liền kề khi bị hạ **từ 02 mức trở lên** do duy nhất 01 môn.",
-    "source": "Thông tư 22/2021/TT-BGDĐT (Điều 9); Giáo trình COMM005 — Chương 2"
+    "takeaway": "Thực hiện đúng **Thông tư 22/2021/TT-BGDĐT** đòi hỏi vận dụng đồng bộ: môn nhận xét vẫn có ĐGĐK (Đạt/Chưa đạt), cụm chuyên đề không có ĐGĐK, môn tính điểm luôn kết hợp nhận xét vì sự tiến bộ (không so sánh học sinh), và kết quả rèn luyện 4 mức căn cứ YCCĐ phẩm chất – năng lực chứ không quy đổi từ điểm số.",
+    "source": "Thông tư 22/2021/TT-BGDĐT; Giáo trình COMM005 — Chương 2"
   },
   {
     "id": "COMM005-C2-TF-006",

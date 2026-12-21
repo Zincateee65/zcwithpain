@@ -450,17 +450,17 @@ window.CHUONG3 = [
     "id": "c3-025",
     "sub": "yeu-to-anh-huong",
     "difficulty": 1,
-    "tag": "tt-32",
-    "question": "Trong khung \"Trường học an toàn, thích ứng với biến đổi khí hậu\" (CSS — Comprehensive School Safety), ba trụ cột chính tác động tới kế hoạch nhà trường là gì?",
+    "tag": "ly-thuyet",
+    "question": "Trong bước phân tích nhu cầu phát triển chương trình ở cấp khóa học, bậc học hay nhà trường, nhóm yếu tố bối cảnh cốt lõi cần phân tích bao gồm gì?",
     "options": [
-      "Quy hoạch khuôn viên xanh; Tập huấn kỹ năng bơi lội; Dự trữ quỹ cứu trợ",
-      "Kiểm định công trình học; Thiết lập cảnh báo sớm; Lập tổ phản ứng nhanh",
-      "Cơ sở vật chất an toàn; Quản lý rủi ro thiên tai; Giáo dục thích ứng BĐKH",
-      "Tuyên truyền bảo vệ môi trường; Phân loại rác tại nguồn; Diễn tập định kỳ"
+      "Quỹ học phí phụ huynh, cơ cấu ban đại diện lớp và lịch thi học sinh giỏi hằng năm",
+      "Sĩ số từng tổ bộ môn, bảng phân công trực ban và kế hoạch mua sắm thiết bị văn phòng",
+      "Xu thế xã hội, trình độ công nghệ, xu thế ngành học, đặc điểm người học và CT hiện hành",
+      "Quy chế chấm điểm định kỳ, định mức khen thưởng thi đua và mẫu sổ điểm điện tử trường"
     ],
     "answer": 2,
-    "explanation": "Khung Trường học an toàn toàn diện (CSS) đặt ra ba trụ cột liên hoàn: (1) Cơ sở vật chất trường học an toàn, (2) Quản lý thiên tai và duy trì liên tục hoạt động giáo dục trong trường học, (3) Giáo dục giảm nhẹ rủi ro thiên tai và thích ứng biến đổi khí hậu lồng ghép vào chương trình.",
-    "source": "Khung Trường học an toàn toàn diện (CSS) & Tích hợp KHGD"
+    "explanation": "Để phân tích nhu cầu phát triển chương trình ở cấp khóa học/bậc học/nhà trường, cần xem xét đồng bộ các nhóm yếu tố: (1) Xu thế phát triển kinh tế – xã hội chung, (2) Trình độ phát triển công nghệ và CNTT&TT, (3) Xu thế phát triển của ngành học/bậc học, (4) Đặc điểm và nhu cầu người học đương đại, và (5) Thực trạng chương trình hiện hành.",
+    "source": "Lý luận Quy trình Phát triển CTGD — Phân tích nhu cầu"
   },
   {
     "id": "c3-026",
@@ -578,17 +578,17 @@ window.CHUONG3 = [
     "id": "c3-033",
     "sub": "yeu-to-anh-huong",
     "difficulty": 2,
-    "tag": "tt-32",
-    "question": "Với các trường học ở vùng thường xuyên chịu tác động của lũ lụt hoặc hạn hán, việc tích hợp khung \"Trường học thích ứng BĐKH\" (CSS) tác động trực tiếp đến hai mảng kế hoạch nào?",
+    "tag": "ly-thuyet",
+    "question": "Khi phân tích yếu tố \"những thông tin về người học\" ở cấp độ môn học, việc khảo sát đồng thời kiến thức nền, thái độ và mong đợi của học sinh mang lại tác dụng trực tiếp nào?",
     "options": [
-      "Điều chỉnh chuẩn đầu ra các môn tự nhiên và thiết kế bài kiểm tra trực tuyến",
-      "Tích hợp kiến thức ứng phó vào môn học/HĐGD và lập phương án dạy dự phòng",
-      "Tăng thời lượng môn Địa lí và cắt bớt hoạt động trải nghiệm ngoài khuôn viên",
-      "Xây dựng quy chế miễn giảm nhiệm vụ học tập thực hành trong mùa mưa bão"
+      "Làm căn cứ hạ thấp chuẩn yêu cầu cần đạt nhằm tăng nhanh tỷ lệ đạt điểm cao cuối kỳ",
+      "Giúp chọn điểm xuất phát vừa sức, khơi gợi hứng thú và điều chỉnh nội dung phù hợp",
+      "Giúp phân chia lớp học theo nguyện vọng chủ quan thay vì theo kế hoạch tuyển sinh chung",
+      "Giúp rút gọn bước khảo sát điều kiện cơ sở vật chất và bối cảnh kinh tế địa phương"
     ],
     "answer": 1,
-    "explanation": "Khung Trường học thích ứng biến đổi khí hậu (CSS) tác động kép vào Kế hoạch giáo dục nhà trường: vừa lồng ghép kỹ năng ứng phó thiên tai, bảo vệ môi trường vào môn học/HĐTN-HN/GDĐP, vừa yêu cầu thiết lập kịch bản dạy học dự phòng (linh hoạt thời gian, học liệu tự học) bảo đảm việc học không gián đoạn.",
-    "source": "Khung Trường học an toàn – thích ứng BĐKH (CSS)"
+    "explanation": "Theo lý luận phân tích nhu cầu môn học, việc tìm hiểu kiến thức nền giúp tránh dạy lặp kiến thức học sinh đã biết hoặc bắt đầu bằng nội dung quá xa lạ gây hụt hẫng; tìm hiểu thái độ giúp có biện pháp tạo hứng thú tích cực; còn tìm hiểu mong đợi giúp điều chỉnh nội dung và định hướng học tập sát đối tượng.",
+    "source": "Lý luận Phát triển CTGD — Phân tích nhu cầu môn học"
   },
   {
     "id": "c3-034",
@@ -703,30 +703,30 @@ window.CHUONG3 = [
     "sub": "yeu-to-anh-huong",
     "difficulty": 3,
     "tag": "tinh-huong",
-    "context": "Trường THCS ven sông C thường xuyên bị ảnh hưởng bởi ngập lụt vào tháng 10 hằng năm. Khi xây dựng Kế hoạch giáo dục nhà trường theo khung Trường học thích ứng biến đổi khí hậu (CSS), Ban giám hiệu cần đưa nội dung này vào kế hoạch năm học.",
-    "question": "Phương án nào thể hiện sự tích hợp toàn diện cả ba trụ cột của khung CSS vào Kế hoạch giáo dục nhà trường?",
+    "context": "Đầu năm học mới tại trường THCS C thuộc vùng nông nghiệp ven sông, tổ Khoa học tự nhiên khảo sát thực trạng và ghi nhận: hơn 40% học sinh lớp 8 còn hổng kiến thức nền phần thực hành đo đạc từ lớp 7, phòng thí nghiệm mới đáp ứng 60% danh mục thiết bị tối thiểu, nhưng xung quanh trường có nhiều mô hình canh tác nông nghiệp thuận lợi cho trải nghiệm thực địa.",
+    "question": "Từ kết quả phân tích bối cảnh và điều kiện dạy học trên, phương án xây dựng Kế hoạch giáo dục của tổ chuyên môn nào là toàn diện và khả thi nhất?",
     "options": [
-      "Tổ chức một buổi phát động tuyên truyền phòng chống thiên tai trong giờ chào cờ tháng 9",
-      "Điều chỉnh khung thời gian năm học cho học sinh nghỉ tháng 10 rồi học bù vào tháng 6",
-      "Chuyển các tiết giáo dục thể chất sang kỹ năng sinh tồn dù chưa có nhân lực chuẩn",
-      "Kiểm tra an toàn phòng học, lập dạy học dự phòng và lồng ghép kỹ năng lũ lụt"
+      "Phân bổ tiết đều theo sách giáo khoa rồi bổ sung một buổi ngoại khóa tham quan cuối năm",
+      "Chờ nhà trường mua sắm đủ thiết bị mới tổ chức bài thực hành và giữ nguyên tiến độ cũ",
+      "Cắt giảm các yêu cầu thí nghiệm bắt buộc để bù thời lượng ôn lại toàn bộ kiến thức lớp 7",
+      "Bố trí ôn củng cố nền tảng, đề xuất sắm bổ sung thiết bị và gắn thực hành với nông nghiệp"
     ],
     "answer": 3,
     "misconceptions": [
       "GIẢI_PHÁP_BỀ_MẶT",
       "ĐÚNG_NHƯNG_THIẾU_ĐIỀU_KIỆN",
-      "SAI_THẨM_QUYỀN",
+      "CẮT_GIẢM_CƠ_HỌC",
       "TỐI_ƯU"
     ],
     "optionFeedback": [
-      "Sinh hoạt tuyên truyền đầu mùa mưa bão giúp nâng cao nhận thức phòng ngừa ban đầu cho học sinh, nhưng mới dừng ở phần bề nổi giáo dục mà thiếu an toàn cơ sở vật chất và kịch bản dạy học liên tục.",
-      "Dự trù thời gian nghỉ thiên tai trong kế hoạch năm học là cần thiết khi bão lũ bất ngờ xảy ra, nhưng ấn định nghỉ trọn tháng 10 phá vỡ khung năm học của tỉnh và không giải quyết kỹ năng thích ứng.",
-      "Trang bị kỹ năng sinh tồn vùng lũ cho học sinh rất thiết thực, song tự ý thay nội dung môn GDTC bắt buộc khi chưa có giáo viên đạt chuẩn vừa sai pháp lý vừa thiếu chuẩn bị phòng học an toàn.",
-      "Giải pháp này bao phủ đồng bộ ba trụ cột khung CSS: (1) Cơ sở học tập an toàn, (2) Quản lý duy trì học tập liên tục bằng dạy học dự phòng, và (3) Giáo dục giảm thiểu rủi ro thiên tai."
+      "Bổ sung hoạt động ngoại khóa vào cuối năm giúp học sinh mở rộng trải nghiệm, nhưng chia tiết máy móc theo sách giáo khoa bỏ qua lỗ hổng kiến thức nền và tình trạng thiếu thiết bị thực tế.",
+      "Chủ động đề nghị mua sắm thiết bị theo danh mục tối thiểu là cần thiết, song thụ động chờ đợi khiến các bài thực hành bị gián đoạn và chưa tận dụng lợi thế thực địa xung quanh nhà trường.",
+      "Quan tâm bù đắp kiến thức nền lớp 7 là đúng hướng sư phạm, tuy nhiên tự ý cắt giảm các yêu cầu thí nghiệm bắt buộc lại vi phạm tính pháp lý của Chương trình giáo dục phổ thông.",
+      "Phương án này xử lý đồng bộ cả ba dữ liệu phân tích đầu vào: bù kiến thức nền vừa sức, kiến nghị bổ sung thiết bị theo danh mục tối thiểu và khai thác bối cảnh nông nghiệp địa phương."
     ],
-    "takeaway": "Kế hoạch Trường học an toàn toàn diện (CSS) luôn phải đứng trên cả 3 chân: cơ sở vật chất an toàn, kịch bản duy trì học tập và giáo dục kỹ năng ứng phó.",
-    "explanation": "Phương án tích hợp đồng bộ ba trụ cột của khung CSS gồm: (1) Bảo đảm an toàn cơ sở vật chất phòng học/trang thiết bị trước mùa mưa bão, (2) Xây dựng kịch bản duy trì việc học liên tục (dạy học dự phòng/trực tuyến), (3) Lồng ghép kỹ năng ứng phó lũ lụt vào môn học, HĐTN-HN và GDĐP.",
-    "source": "Khung Trường học an toàn toàn diện (CSS)"
+    "takeaway": "Phân tích đặc điểm tình hình chỉ phát huy giá trị khi chuyển hóa đồng bộ thành giải pháp dạy học vừa sức, phương án thiết bị khả thi và khai thác lợi thế địa phương.",
+    "explanation": "Theo quy trình phân tích nhu cầu môn học và Bước 1 xây dựng Kế hoạch giáo dục của tổ chuyên môn, mọi dữ liệu khảo sát về kiến thức nền học sinh, thiết bị dạy học (đối chiếu danh mục thiết bị tối thiểu) và đặc điểm kinh tế – xã hội địa phương đều phải được chuyển hóa đồng bộ vào phân phối chương trình, đề xuất bổ sung thiết bị và kế hoạch hoạt động thực hành.",
+    "source": "Lý luận Xây dựng KHGD tổ chuyên môn & Công văn 5512/BGDĐT-GDTrH"
   },
   {
     "id": "c3-040",

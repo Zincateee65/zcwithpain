@@ -674,7 +674,7 @@ window.QUIZ_DATA.dggd.push(
     "tag": "ly-thuyet",
     "cognitiveLevel": "van-dung-cao",
     "context": "Sau bài kiểm tra định kì giữa kì môn Toán, giáo viên phân tích dữ liệu thấy 82% học sinh làm đúng nhóm câu kĩ năng tính toán cơ bản, nhưng chỉ 38% làm đúng nhóm câu vận dụng giải quyết vấn đề thực tiễn. Kiểm tra lại đề thi, giáo viên phát hiện riêng câu vận dụng số 4 (chiếm 2/10 điểm) có dữ kiện mơ hồ khiến nhiều học sinh khá hiểu nhầm yêu cầu; trong khi 2 câu vận dụng còn lại diễn đạt rõ ràng nhưng đa số học sinh vẫn lúng túng bước lập mô hình toán học.",
-    "question": "Kết hợp bước xử lí kết quả, phản hồi và điều chỉnh dạy học trong quy trình tám bước, phương án xử lí toàn diện và chuẩn tâm trắc học nhất là gì?",
+    "question": "Kết hợp bước xử lí kết quả, phản hồi và điều chỉnh dạy học trong quy trình tám bước, phương án xử lí toàn diện và chuẩn mực về đánh giá giáo dục nhất là gì?",
     "options": [
       "Hủy toàn bộ điểm bài kiểm tra và cho cả lớp thi lại bằng đề chỉ gồm các bài tính toán cơ bản",
       "Giữ nguyên điểm số mọi câu để bảo đảm tính nghiêm minh và chỉ nhắc học sinh đọc kĩ đề ở kì sau",
@@ -2289,7 +2289,7 @@ window.QUIZ_DATA.dggd.push(
       "Duy trì đề mở và hướng dẫn chấm khái quát hiện tại nhưng phân công ba giáo viên chấm độc lập rồi lấy điểm trung bình"
     ],
     "answer": 2,
-    "explanation": "Bản chất bài toán là nâng cao độ tin cậy giữa các người chấm mà không đánh đổi tính giá trị của năng lực viết nghị luận. Chuyển sang trắc nghiệm chính tả – ngữ pháp hoặc ép viết theo dàn ý mẫu cố định đều làm tăng độ ổn định bề mặt nhưng đánh mất tính giá trị (không đo được tư duy lập luận độc lập). Giải pháp tối ưu về tâm trắc học là chuẩn hóa công cụ và quy trình chấm bằng phiếu đánh giá theo tiêu chí phân tích, thống nhất qua bài mẫu neo chuẩn và chấm rọc phách để đồng thời củng cố tính giá trị, độ tin cậy và tính công bằng.",
+    "explanation": "Bản chất bài toán là nâng cao độ tin cậy giữa các người chấm mà không đánh đổi tính giá trị của năng lực viết nghị luận. Chuyển sang trắc nghiệm chính tả – ngữ pháp hoặc ép viết theo dàn ý mẫu cố định đều làm tăng độ ổn định bề mặt nhưng đánh mất tính giá trị (không đo được tư duy lập luận độc lập). Giải pháp tối ưu về khoa học đánh giá là chuẩn hóa công cụ và quy trình chấm bằng phiếu đánh giá theo tiêu chí phân tích, thống nhất qua bài mẫu neo chuẩn và chấm rọc phách để đồng thời củng cố tính giá trị, độ tin cậy và tính công bằng.",
     "optionRationales": [
       "Sai: đạt độ tin cậy chấm điểm cao nhưng làm mất tính giá trị vì đề chính tả – ngữ pháp không đo được năng lực lập luận nghị luận xã hội.",
       "Sai: ép mọi học sinh theo một dàn ý mẫu cố định biến đánh giá năng lực viết sáng tạo thành kiểm tra trí nhớ khuôn mẫu, làm giảm tính giá trị.",

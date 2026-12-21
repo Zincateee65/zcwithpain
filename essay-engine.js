@@ -17,7 +17,9 @@
   let hostCallbacks = {
     navigateHash: null,
     showToast: null,
-    updateNavBadge: null
+    updateNavBadge: null,
+    openModal: null,
+    closeModal: null
   };
 
   let activeSubject = null;
@@ -554,81 +556,92 @@
     return raw;
   }
 
-  function printExamSheet(examObj) {
-    const sheet = $('essayPrintSheet');
-    if (!sheet || !examObj) return;
+  function enrichEssayExamForPrint(examObj, fallbackCode) {
+    if (!examObj || !activeSubject) return null;
+    const data = getSubjectData(activeSubject.id);
+    const theoryMap = new Map(data.theory.map((t) => [t.id, t]));
+    const practicalMap = new Map(data.practical.map((p) => [p.id, p]));
     const durMin = examObj.durationSec > 0 ? Math.round(examObj.durationSec / 60) : 90;
-    const part1 = examObj.questions.filter((q) => q.number <= 3);
-    const part2 = examObj.questions.filter((q) => q.number > 3);
-    const isPastExam = examObj.mode === 'past';
-    const examSubtitle = isPastExam ? escapeHtml(examObj.title) : 'Đề thi thử cuối kỳ (Hệ CLC)';
-
-    sheet.innerHTML = `
-      <div class="print-header-grid">
-        <div class="print-org">
-          <div class="print-org-top">BỘ GIÁO DỤC VÀ ĐÀO TẠO</div>
-          <div class="print-org-main">TRƯỜNG ĐẠI HỌC SƯ PHẠM HÀ NỘI</div>
-          <div class="print-org-sub">KHOA TOÁN – TIN</div>
-          <div class="print-org-line" aria-hidden="true"></div>
-        </div>
-        <div class="print-exam-meta">
-          <div class="print-exam-title">ĐỀ THI KẾT THÚC HỌC PHẦN</div>
-          <div class="print-exam-course">Học phần: Lí luận và PPDH môn Toán I</div>
-          <div class="print-exam-code">Mã học phần: MATH352A &nbsp;•&nbsp; ${examSubtitle}</div>
-          <div class="print-exam-time">Thời gian làm bài: ${durMin} phút <em>(Không kể thời gian phát đề)</em></div>
-        </div>
-      </div>
-      <hr class="print-rule" />
-      ${part1.length ? `
-        <div class="print-part-title">PHẦN I. LÝ THUYẾT CHUNG (${part1.reduce((s, q) => s + q.points, 0).toFixed(1).replace('.', ',')} điểm)</div>
-        ${part1.map((q) => `
-          <div class="print-question">
-            <strong>Câu ${q.number} (${formatScore(q.points)} điểm).</strong> ${formatPrintPrompt(q, null)}
-          </div>
-        `).join('')}
-      ` : ''}
-      ${part2.length ? `
-        <div class="print-part-title">PHẦN II. THỰC HÀNH SƯ PHẠM — DÀNH CHO HỆ CLC (${part2.reduce((s, q) => s + q.points, 0).toFixed(1).replace('.', ',')} điểm)</div>
-        ${part2.map((q) => {
-          const pq = activeSubject && q.practicalRef ? findPracticalByRef(activeSubject.id, q.practicalRef) : null;
-          return `
-          <div class="print-question print-question-q4">
-            <strong>Câu ${q.number} (${formatScore(q.points)} điểm).</strong> ${formatPrintPrompt(q, pq)}
-            ${renderFigureHtml(pq)}
-          </div>
-        `;
-        }).join('')}
-      ` : ''}
-      <div class="print-footer-note">
-        <div class="print-end-mark">— HẾT —</div>
-        <div class="print-end-rule">Thí sinh không được sử dụng tài liệu. Cán bộ coi thi không giải thích gì thêm.</div>
-      </div>
-    `;
-    renderMath(sheet);
-
-    // Wait for any SVG figure images & web fonts to finish decoding before opening print dialog
-    const imgs = Array.from(sheet.querySelectorAll('img'));
-    const imgPromises = imgs.map((img) => {
-      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
-      return new Promise((resolve) => {
-        img.addEventListener('load', resolve, { once: true });
-        img.addEventListener('error', resolve, { once: true });
-        setTimeout(resolve, 600);
-      });
+    const code = examObj.examCode || fallbackCode || (window.ZincateExamPdfExport ? window.ZincateExamPdfExport.generateExamCode() : '101');
+    const questions = (examObj.questions || []).map((q) => {
+      const tq = q.theoryRef && theoryMap.has(q.theoryRef) ? theoryMap.get(q.theoryRef) : null;
+      const pq = q.practicalRef && practicalMap.has(q.practicalRef) ? practicalMap.get(q.practicalRef) : null;
+      let rubricLines = [];
+      let answerHtml = '';
+      let exampleHtml = '';
+      let steps = [];
+      let extensionHtml = '';
+      if (tq) {
+        answerHtml = tq.essay || tq.body || '';
+        exampleHtml = tq.example || '';
+        if (q.points === 3.0) {
+          rubricLines = [
+            'Lý thuyết chính xác, đủ ý theo chuẩn giáo trình (1,5 điểm).',
+            `Ví dụ minh họa đúng mạch kiến thức${q.domain ? ` ${q.domain}` : ''} và phân tích thuyết phục (1,5 điểm).`
+          ];
+        } else {
+          rubricLines = [`Trình bày đầy đủ, chính xác các ý trọng tâm theo đề cương (${formatScore(q.points)} điểm).`];
+        }
+      } else if (pq) {
+        rubricLines = Array.isArray(pq.rubric) ? pq.rubric.slice() : [];
+        steps = (pq.pedagogicalGuide && Array.isArray(pq.pedagogicalGuide.steps)) ? pq.pedagogicalGuide.steps : [];
+        extensionHtml = (pq.pedagogicalGuide && pq.pedagogicalGuide.extension) || '';
+      }
+      const promptHtml = pq && pq.statement
+        ? (pq.type === 'polya'
+          ? 'Hướng dẫn học sinh giải bài toán sau theo phương pháp 4 bước của G. Polya:'
+          : 'Phân tích các cơ hội rèn luyện hoạt động trí tuệ chung cho học sinh thông qua việc dạy học giải bài toán sau:')
+        : sanitizePrintMath(q.prompt || '');
+      return {
+        number: q.number,
+        points: q.points,
+        part: q.part || '',
+        promptHtml,
+        statementText: pq && pq.statement ? sanitizePrintMath(pq.statement) : '',
+        figure: pq && pq.figure ? pq.figure : '',
+        figureCaption: pq && pq.figureCaption ? pq.figureCaption : '',
+        rubricLines,
+        answerHtml,
+        exampleHtml,
+        steps,
+        extensionHtml
+      };
     });
-    const fontReady = (document.fonts && document.fonts.ready) ? document.fonts.ready.catch(() => {}) : Promise.resolve();
-
-    document.body.classList.add('is-printing-exam');
-    const cleanup = () => {
-      document.body.classList.remove('is-printing-exam');
+    return {
+      examCode: code,
+      durationMin: durMin,
+      mode: examObj.mode || 'clc',
+      title: examObj.title || '',
+      totalPoints: questions.reduce((s, q) => s + Number(q.points || 0), 0) || 10,
+      questions
     };
-    window.addEventListener('afterprint', cleanup, { once: true });
+  }
 
-    Promise.all([fontReady, ...imgPromises]).then(() => {
-      setTimeout(() => {
-        window.print();
-        setTimeout(cleanup, 1200);
-      }, 80);
+  function printExamSheet(examObj, opts) {
+    if (!examObj || !activeSubject || !window.ZincateExamPdfExport) return;
+    if (!examObj.examCode) {
+      examObj.examCode = window.ZincateExamPdfExport.generateExamCode();
+      if (examSession === examObj) saveEssaySessionDraft(activeSubject.id);
+    }
+    const canReroll = !(opts && opts.canReroll === false);
+    window.ZincateExamPdfExport.openModal({
+      subject: activeSubject,
+      hasActiveExam: true,
+      getCurrentExamData: () => enrichEssayExamForPrint(examObj, examObj.examCode),
+      generateNewExamData: canReroll
+        ? (excludeCode) => {
+            const bp = generateClcMatrixExam(activeSubject.id, examSourceFilter);
+            bp.examCode = window.ZincateExamPdfExport.generateExamCode(excludeCode);
+            return enrichEssayExamForPrint(bp, bp.examCode);
+          }
+        : null,
+      openModalFn: () => {
+        if (typeof hostCallbacks.openModal === 'function') hostCallbacks.openModal('examPdfModal');
+      },
+      closeModalFn: () => {
+        if (typeof hostCallbacks.closeModal === 'function') hostCallbacks.closeModal('examPdfModal');
+      },
+      onToast: toast
     });
   }
 
@@ -1579,6 +1592,7 @@
     examSession = {
       status: 'active',
       id: examBlueprint.id,
+      examCode: examBlueprint.examCode || (window.ZincateExamPdfExport ? window.ZincateExamPdfExport.generateExamCode() : null),
       mode: examBlueprint.mode,
       title: examBlueprint.title,
       meta: examBlueprint.meta || '',
@@ -1692,8 +1706,9 @@
                 <option value="realworld" ${examSourceFilter === 'realworld' ? 'selected' : ''}>Chỉ bài toán thực tiễn / mô hình hóa (${data.practical.filter((p) => p.isRealWorld).length} bài)</option>
               </select>
             </div>
-            <div style="margin-top:16px;">
+            <div class="hero-cta" style="margin-top:16px;">
               <button type="button" class="btn btn-primary" id="essayStartClcBtn">Sinh đề chuẩn CLC &amp; Bắt đầu (90 phút)</button>
+              <button type="button" class="btn btn-secondary" id="essayPrintClcBtn">In / Xuất PDF đề thi</button>
             </div>
           </div>
         ` : ''}
@@ -1702,8 +1717,9 @@
           <div class="essay-setup-box">
             <h3>Kho ${data.pastExams.length} đề thi cuối kỳ thật (Khoa Toán – Tin, ĐHSP Hà Nội)</h3>
             <div class="essay-past-grid">${pastCardsHtml}</div>
-            <div style="margin-top:16px;">
+            <div class="hero-cta" style="margin-top:16px;">
               <button type="button" class="btn btn-primary" id="essayStartPastBtn">Bắt đầu làm đề đã chọn (90 phút)</button>
+              <button type="button" class="btn btn-secondary" id="essayPrintPastBtn">In / Xuất PDF đề đã chọn</button>
             </div>
           </div>
         ` : ''}
@@ -1749,6 +1765,10 @@
         const bp = generateClcMatrixExam(activeSubject.id, examSourceFilter);
         startNewExamSession(bp);
       });
+      $('essayPrintClcBtn').addEventListener('click', () => {
+        const bp = generateClcMatrixExam(activeSubject.id, examSourceFilter);
+        printExamSheet(bp, { canReroll: true });
+      });
     } else if (examModeTab === 'past') {
       root.querySelectorAll('input[name="pastExamPick"]').forEach((r) => {
         r.addEventListener('change', (e) => {
@@ -1767,6 +1787,18 @@
           durationSec: (ex.durationMinutes || 90) * 60,
           questions: ex.questions.map((q) => Object.assign({}, q))
         });
+      });
+      $('essayPrintPastBtn').addEventListener('click', () => {
+        const ex = data.pastExams.find((x) => x.id === selectedPastExamId) || data.pastExams[0];
+        if (!ex) return;
+        printExamSheet({
+          id: ex.id,
+          mode: 'past',
+          title: ex.title,
+          meta: ex.sourceNote,
+          durationSec: (ex.durationMinutes || 90) * 60,
+          questions: ex.questions.map((q) => Object.assign({}, q))
+        }, { canReroll: true });
       });
     } else {
       $('essayCustomPreset').addEventListener('change', (e) => { customPreset = e.target.value; });
