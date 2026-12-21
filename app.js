@@ -2095,11 +2095,11 @@
       headLeft.appendChild(el('span', 'subject-code-pill', subj.code));
       head.appendChild(headLeft);
 
-      const statusPill = el('span', `subject-status-pill ${ready ? 'is-ready' : 'is-soon'}${customMode ? ' is-essay-pill' : ''}`);
+      const statusPill = el('span', `subject-status-pill ${ready ? 'is-ready' : 'is-soon'}`);
       const statusDot = el('span', 'subject-status-dot');
       statusDot.setAttribute('aria-hidden', 'true');
       statusPill.appendChild(statusDot);
-      statusPill.appendChild(document.createTextNode(essayMode ? 'Tự luận · 90 phút · Chuẩn CLC' : (mathProofMode ? 'Chứng minh · 120 phút · Chuẩn K75 CLC' : (ready ? 'Sẵn sàng' : 'Sắp ra mắt'))));
+      statusPill.appendChild(document.createTextNode(ready ? 'Sẵn sàng' : 'Sắp ra mắt'));
       head.appendChild(statusPill);
       card.appendChild(head);
 
