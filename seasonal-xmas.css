@@ -1,0 +1,750 @@
+/* ==========================================================================
+   Zincate Study Suite — High-Fidelity Botanical Christmas Layer (v7)
+   Art Direction: Premium Botanical Vector Garland & Dual-Theme Winter Scenery
+   - Dark Mode: Elegant Christmas – Dark Winter Night
+   - Light Mode: Elegant Christmas – Snowy Winter Day
+   - Architecture: Zero-Invasive Overlay (100% scoped to body.theme-xmas)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. THEME-AWARE BOTANICAL & MATERIAL DESIGN TOKENS
+   -------------------------------------------------------------------------- */
+body.theme-xmas {
+  /* Light Mode — Snowy Winter Day (Natural Botanical Contrast, Soft Shadows) */
+  --christmas-snow: #ffffff;
+  --christmas-snow-mid: #edf4fc;
+  --christmas-snow-shadow: #c7d8ea;
+  --christmas-snow-deep-shadow: rgba(114, 146, 178, 0.24);
+  --christmas-snow-rim: rgba(138, 170, 202, 0.58);
+
+  /* Botanical Pine Needle & Stem Layers (Light) */
+  --xmas-stem: #4d3a2b;
+  --xmas-pine-shadow: #0e3f27;
+  --xmas-pine-deep: #155636;
+  --xmas-pine-mid: #1f7449;
+  --xmas-pine-tip: #389664;
+  --xmas-cone-dark: #5c3c24;
+  --xmas-cone-mid: #865936;
+  --xmas-cone-tip: #b9895b;
+
+  /* Wire & LED Materials (Light — Warm, Non-Glaring) */
+  --xmas-wire-color: #2c4036;
+  --xmas-socket-color: #2f3b35;
+  --xmas-led-gold-core: #fff7d6;
+  --xmas-led-gold-mid: #f2be42;
+  --xmas-led-gold-glow: rgba(235, 175, 48, 0.42);
+  --xmas-led-red-core: #ffd6d9;
+  --xmas-led-red-mid: #df3b44;
+  --xmas-led-red-glow: rgba(220, 60, 68, 0.34);
+  --xmas-led-green-core: #d4fce6;
+  --xmas-led-green-mid: #28a366;
+  --xmas-led-green-glow: rgba(40, 163, 102, 0.30);
+
+  /* Glass Bauble & Satin Bow Materials (Light) */
+  --xmas-ruby-hi: #ff99a2;
+  --xmas-ruby-mid: #c82534;
+  --xmas-ruby-deep: #7a101b;
+  --xmas-ruby-bounce: #e05a65;
+  --xmas-champ-hi: #fff8de;
+  --xmas-champ-mid: #dfb04b;
+  --xmas-champ-deep: #966c1a;
+  --xmas-champ-bounce: #f0cf7b;
+  --xmas-em-hi: #9de8c1;
+  --xmas-em-mid: #1b784d;
+  --xmas-em-deep: #0c4228;
+  --xmas-em-bounce: #3ca372;
+  --xmas-cap-hi: #f7e19c;
+  --xmas-cap-mid: #c79a3b;
+  --xmas-cap-deep: #7c5814;
+
+  --xmas-bow-hi: #f24b55;
+  --xmas-bow-mid: #c41e2c;
+  --xmas-bow-deep: #7d0f19;
+  --xmas-bow-cavity: #570910;
+
+  /* Compatibility tokens for Footer figurines */
+  --christmas-pine: #176b43;
+  --christmas-pine-dark: #0f4c2f;
+  --christmas-pine-light: #248a59;
+  --christmas-red: #dc4248;
+  --christmas-red-dark: #a8242b;
+  --christmas-gold: #e8b84f;
+  --christmas-gold-ink: #7d5b12;
+  --christmas-flake: #8eb3d8;
+  --christmas-led-glow-opacity: 0.30;
+  --christmas-ornament-shadow: drop-shadow(0 2px 4px rgba(36, 52, 70, 0.16));
+  --christmas-snow-drop: drop-shadow(0 2px 5px rgba(105, 136, 168, 0.22));
+  --christmas-snowman-stroke: rgba(145, 173, 201, 0.65);
+
+  /* Existing Zincate Accent Harmonization (WCAG AA >= 4.5:1) */
+  --xmas-pine: #1b5e4b;
+  --xmas-pine-hover: #14483a;
+  --xmas-on-pine: #ffffff;
+  --xmas-wine: #9b2c3c;
+  --xmas-gold: #c89b3c;
+  --xmas-tint: rgba(27, 94, 75, 0.06);
+  --xmas-gold-border: rgba(200, 155, 60, 0.35);
+  --xmas-gold-glow: rgba(200, 155, 60, 0.22);
+  --xmas-banner-bg: linear-gradient(90deg, rgba(27, 94, 75, 0.07) 0%, rgba(200, 155, 60, 0.09) 55%, rgba(155, 44, 60, 0.06) 100%);
+  --xmas-card-hover-shadow: 0 10px 26px rgba(27, 94, 75, 0.08), 0 2px 10px rgba(200, 155, 60, 0.14);
+}
+
+[data-theme="dark"] body.theme-xmas {
+  /* Dark Mode — Dark Winter Night (Luminous Highlights, Distinct Layered Foliage) */
+  --christmas-snow: #f5faff;
+  --christmas-snow-mid: #d6e6f5;
+  --christmas-snow-shadow: #7892a8;
+  --christmas-snow-deep-shadow: rgba(14, 24, 38, 0.48);
+  --christmas-snow-rim: rgba(245, 250, 255, 0.68);
+
+  /* Botanical Pine Layers (Dark — lifted mid/tip greens so foliage never sinks into dark bg) */
+  --xmas-stem: #634b38;
+  --xmas-pine-shadow: #133f2b;
+  --xmas-pine-deep: #1c5c3e;
+  --xmas-pine-mid: #297d56;
+  --xmas-pine-tip: #49a87a;
+  --xmas-cone-dark: #634229;
+  --xmas-cone-mid: #94633e;
+  --xmas-cone-tip: #cfa072;
+
+  /* Wire & LED Materials (Dark — Rich Candlelight Glow) */
+  --xmas-wire-color: #3f574b;
+  --xmas-socket-color: #4b5c54;
+  --xmas-led-gold-core: #fffbeb;
+  --xmas-led-gold-mid: #ffd166;
+  --xmas-led-gold-glow: rgba(255, 211, 102, 0.68);
+  --xmas-led-red-core: #ffe0e3;
+  --xmas-led-red-mid: #f2525b;
+  --xmas-led-red-glow: rgba(242, 82, 91, 0.56);
+  --xmas-led-green-core: #dcffec;
+  --xmas-led-green-mid: #38c47f;
+  --xmas-led-green-glow: rgba(56, 196, 127, 0.50);
+
+  /* Glass Bauble & Satin Bow Materials (Dark — Vivid Specular Pop) */
+  --xmas-ruby-hi: #ffb3ba;
+  --xmas-ruby-mid: #e03443;
+  --xmas-ruby-deep: #80111c;
+  --xmas-ruby-bounce: #f06e79;
+  --xmas-champ-hi: #fffce8;
+  --xmas-champ-mid: #f2c963;
+  --xmas-champ-deep: #9e731e;
+  --xmas-champ-bounce: #ffe08a;
+  --xmas-em-hi: #b5f5d4;
+  --xmas-em-mid: #279964;
+  --xmas-em-deep: #0f4d30;
+  --xmas-em-bounce: #4dc48c;
+  --xmas-cap-hi: #fff0b8;
+  --xmas-cap-mid: #dfb24d;
+  --xmas-cap-deep: #876015;
+
+  --xmas-bow-hi: #ff616b;
+  --xmas-bow-mid: #d62839;
+  --xmas-bow-deep: #87121e;
+  --xmas-bow-cavity: #590a12;
+
+  /* Compatibility tokens for Footer figurines */
+  --christmas-pine: #1c6344;
+  --christmas-pine-dark: #113e2a;
+  --christmas-pine-light: #2d8a61;
+  --christmas-red: #e94b52;
+  --christmas-red-dark: #b0262e;
+  --christmas-gold: #ffd36a;
+  --christmas-gold-ink: #ffd36a;
+  --christmas-flake: #d5e9ff;
+  --christmas-led-glow-opacity: 0.48;
+  --christmas-ornament-shadow: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.52));
+  --christmas-snow-drop: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.52));
+  --christmas-snowman-stroke: rgba(120, 146, 168, 0.44);
+
+  /* Existing Zincate Dark Accent Harmonization */
+  --xmas-pine: #3aa182;
+  --xmas-pine-hover: #4bb595;
+  --xmas-on-pine: #081c16;
+  --xmas-wine: #d45b6c;
+  --xmas-gold: #e5be67;
+  --xmas-tint: rgba(229, 190, 103, 0.08);
+  --xmas-gold-border: rgba(229, 190, 103, 0.28);
+  --xmas-gold-glow: rgba(229, 190, 103, 0.22);
+  --xmas-banner-bg: linear-gradient(90deg, rgba(58, 161, 130, 0.12) 0%, rgba(229, 190, 103, 0.10) 55%, rgba(212, 91, 108, 0.10) 100%);
+  --xmas-card-hover-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(229, 190, 103, 0.28);
+}
+
+/* Instantly hide all injected decorative nodes when theme-xmas is off */
+body:not(.theme-xmas) #xmasSnowCanvas,
+body:not(.theme-xmas) #xmasHeroBanner,
+body:not(.theme-xmas) #xmasFooterScene,
+body:not(.theme-xmas) #xmasTopbarGarland {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. FULL-PAGE SNOWFALL CANVAS (Always smooth when enabled; zero click block)
+   -------------------------------------------------------------------------- */
+body.theme-xmas #xmasSnowCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+
+body.theme-xmas.xmas-focus-snow #xmasSnowCanvas {
+  opacity: 0.48;
+}
+
+/* --------------------------------------------------------------------------
+   3. TOPBAR — HIGH-FIDELITY BOTANICAL GARLAND, GLASS BAUBLES & SATIN BOW
+      Zero height change; zero click obstruction; zero aspect-ratio distortion
+   -------------------------------------------------------------------------- */
+body.theme-xmas .topbar {
+  border-bottom-color: transparent;
+  overflow: visible;
+}
+
+body.theme-xmas .topbar-inner {
+  position: relative;
+  z-index: 3;
+}
+
+/* Subtle 2px festive gradient border along bottom edge of Topbar */
+body.theme-xmas .topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--xmas-pine-mid) 0%,
+    var(--xmas-champ-mid) 34%,
+    var(--xmas-ruby-mid) 67%,
+    var(--xmas-pine-mid) 100%
+  );
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Master Topbar Decoration Layer (no stacking context so strip=z2 sits behind .topbar-inner=z3, corners=z6/z7 sit above) */
+body.theme-xmas .xmas-topbar-garland {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  transition: opacity 0.4s ease;
+}
+
+body.theme-xmas.xmas-focus-snow .xmas-topbar-garland .xmas-layer-lights {
+  opacity: 0.56;
+}
+
+/* Non-repeating full-width botanical garland (sits at z-index: 2 behind .topbar-inner so lush boughs never block text/buttons) */
+body.theme-xmas .xmas-garland-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+body.theme-xmas .xmas-garland-svg {
+  display: block;
+  width: 100%;
+  height: 44px;
+}
+
+/* Sculpted Satin Red Bow — anchored cleanly on left corner pine swag (0 overlap with nav/logo) */
+body.theme-xmas .xmas-garland-bow-wrap {
+  display: none;
+  position: absolute;
+  top: 4px;
+  left: 3px;
+  width: 44px;
+  height: 29px;
+  transform: rotate(-12deg);
+  transform-origin: center;
+  pointer-events: none;
+  z-index: 7;
+  filter: var(--christmas-ornament-shadow);
+}
+
+/* Asymmetric Botanical Corner Cascades & Glass Baubles draping below Topbar */
+body.theme-xmas .xmas-garland-corner {
+  display: none;
+  position: absolute;
+  top: 0;
+  width: 116px;
+  height: 124px;
+  pointer-events: none;
+  z-index: 6;
+  filter: var(--christmas-ornament-shadow);
+}
+
+body.theme-xmas .xmas-garland-corner.is-left {
+  left: 0;
+}
+
+body.theme-xmas .xmas-garland-corner.is-right {
+  right: 0;
+}
+
+@media (min-width: 1280px) {
+  body.theme-xmas .xmas-garland-corner {
+    display: block;
+  }
+  body.theme-xmas .xmas-garland-bow-wrap {
+    display: block;
+  }
+}
+
+/* Warm organic staggered fairy-light twinkling (always smooth, preserved across OS reduced-motion) */
+body.theme-xmas .xmas-bulb-a .xmas-led-body {
+  animation-name: xmasLedTwinkle !important;
+  animation-duration: 1.85s !important;
+  animation-timing-function: ease-in-out !important;
+  animation-delay: -0.3s !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+body.theme-xmas .xmas-bulb-b .xmas-led-body {
+  animation-name: xmasLedTwinkle !important;
+  animation-duration: 2.35s !important;
+  animation-timing-function: ease-in-out !important;
+  animation-delay: -1.1s !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+body.theme-xmas .xmas-bulb-c .xmas-led-body {
+  animation-name: xmasLedTwinkle !important;
+  animation-duration: 2.85s !important;
+  animation-timing-function: ease-in-out !important;
+  animation-delay: -1.9s !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+body.theme-xmas .xmas-bulb-d .xmas-led-body {
+  animation-name: xmasLedTwinkle !important;
+  animation-duration: 3.3s !important;
+  animation-timing-function: ease-in-out !important;
+  animation-delay: -2.4s !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+body.theme-xmas .xmas-led-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+body.theme-xmas .xmas-bulb-a .xmas-led-halo {
+  animation-name: xmasHaloPulse !important;
+  animation-duration: 1.85s !important;
+  animation-timing-function: ease-in-out !important;
+  animation-delay: -0.3s !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+body.theme-xmas .xmas-bulb-b .xmas-led-halo {
+  animation-name: xmasHaloPulse !important;
+  animation-duration: 2.35s !important;
+  animation-timing-function: ease-in-out !important;
+  animation-delay: -1.1s !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+body.theme-xmas .xmas-bulb-c .xmas-led-halo {
+  animation-name: xmasHaloPulse !important;
+  animation-duration: 2.85s !important;
+  animation-timing-function: ease-in-out !important;
+  animation-delay: -1.9s !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+body.theme-xmas .xmas-bulb-d .xmas-led-halo {
+  animation-name: xmasHaloPulse !important;
+  animation-duration: 3.3s !important;
+  animation-timing-function: ease-in-out !important;
+  animation-delay: -2.4s !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+@keyframes xmasLedTwinkle {
+  0%, 100% {
+    opacity: 0.34;
+    filter: brightness(0.72);
+  }
+  42% {
+    opacity: 1;
+    filter: brightness(1.38);
+  }
+  58% {
+    opacity: 0.72;
+    filter: brightness(1.05);
+  }
+  72% {
+    opacity: 1;
+    filter: brightness(1.32);
+  }
+}
+
+@keyframes xmasHaloPulse {
+  0%, 100% {
+    opacity: 0.14;
+    transform: scale(0.68);
+  }
+  42% {
+    opacity: 1;
+    transform: scale(1.26);
+  }
+  58% {
+    opacity: 0.52;
+    transform: scale(0.95);
+  }
+  72% {
+    opacity: 0.96;
+    transform: scale(1.20);
+  }
+}
+
+/* Topbar Quick Toggle Button (active state styling) */
+body.theme-xmas #xmasToggleBtn {
+  border-color: var(--xmas-gold-border);
+  background: var(--xmas-tint);
+  color: var(--xmas-pine);
+  box-shadow: 0 0 0 2px var(--xmas-gold-glow);
+}
+
+[data-theme="dark"] body.theme-xmas #xmasToggleBtn {
+  color: var(--christmas-gold);
+}
+
+body.theme-xmas #xmasToggleBtn:hover {
+  border-color: var(--xmas-gold);
+  background: var(--xmas-tint);
+  color: var(--xmas-pine-hover);
+}
+
+[data-theme="dark"] body.theme-xmas #xmasToggleBtn:hover {
+  color: var(--christmas-gold);
+}
+
+/* Active navigation tab underline */
+body.theme-xmas .nav-btn.active {
+  border-bottom-color: var(--xmas-ruby-mid);
+}
+
+body.theme-xmas .nav-btn.active .ui-icon {
+  color: var(--xmas-ruby-mid);
+}
+
+/* --------------------------------------------------------------------------
+   4. FOOTER — FULL-BLEED NATURAL SNOW ACCUMULATION, PINES, SNOWMAN & GIFTS
+      Preserves Footer height & never obstructs copyright or brand text
+   -------------------------------------------------------------------------- */
+body.theme-xmas .site-footer {
+  position: relative;
+  border-top-color: transparent;
+}
+
+body.theme-xmas .site-footer-inner {
+  position: relative;
+  z-index: 2;
+}
+
+body.theme-xmas .xmas-footer-scene {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 13px);
+  height: 64px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+body.theme-xmas .xmas-snow-bank-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+body.theme-xmas .xmas-snow-accumulation {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 64px;
+  display: block;
+  filter: var(--christmas-snow-drop);
+}
+
+body.theme-xmas .xmas-footer-corner {
+  position: absolute;
+  bottom: 18px;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+}
+
+body.theme-xmas .xmas-footer-corner.is-left {
+  left: 0;
+  width: 132px;
+  height: 78px;
+}
+
+body.theme-xmas .xmas-footer-corner.is-right {
+  right: 0;
+  width: 176px;
+  height: 84px;
+}
+
+body.theme-xmas .xmas-tree-light-a {
+  animation-name: xmasLedTwinkle !important;
+  animation-duration: 2.1s !important;
+  animation-timing-function: ease-in-out !important;
+  animation-delay: -0.4s !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+body.theme-xmas .xmas-tree-light-b {
+  animation-name: xmasLedTwinkle !important;
+  animation-duration: 2.7s !important;
+  animation-timing-function: ease-in-out !important;
+  animation-delay: -1.3s !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. LOBBY (#view-subjects): FESTIVE GREETING BANNER, SUBJECT CARDS & FILTERS
+   -------------------------------------------------------------------------- */
+body.theme-xmas .lobby-masthead {
+  border-top-color: var(--xmas-pine);
+  border-color: var(--xmas-gold-border);
+}
+
+body.theme-xmas .xmas-hero-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px 8px 14px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: var(--xmas-banner-bg);
+  border: 1px solid var(--xmas-gold-border);
+  color: var(--text);
+  font-size: 0.855rem;
+  line-height: 1.42;
+  max-width: 100%;
+}
+
+body.theme-xmas .xmas-hero-banner-body {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+body.theme-xmas .xmas-hero-banner-icon {
+  flex-shrink: 0;
+  color: var(--christmas-gold-ink);
+  display: inline-flex;
+  align-items: center;
+}
+
+body.theme-xmas .xmas-hero-banner-text {
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+body.theme-xmas .xmas-hero-banner-text strong {
+  color: var(--xmas-pine);
+  font-weight: 700;
+}
+
+[data-theme="dark"] body.theme-xmas .xmas-hero-banner-text strong {
+  color: var(--christmas-gold);
+}
+
+body.theme-xmas .xmas-hero-banner-close {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+body.theme-xmas .xmas-hero-banner-close:hover {
+  background: var(--xmas-tint);
+  border-color: var(--xmas-gold-border);
+  color: var(--text);
+}
+
+body.theme-xmas .subject-card {
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+}
+
+body.theme-xmas .subject-card:hover {
+  border-color: var(--xmas-gold-border);
+  box-shadow: var(--xmas-card-hover-shadow);
+}
+
+body.theme-xmas .btn-primary {
+  background: var(--xmas-pine);
+  color: var(--xmas-on-pine);
+  border-color: transparent;
+}
+
+body.theme-xmas .btn-primary:hover:not(:disabled) {
+  background: var(--xmas-pine-hover);
+  color: var(--xmas-on-pine);
+}
+
+body.theme-xmas .progress-fill {
+  background: var(--xmas-pine);
+}
+
+body.theme-xmas .seg-btn.active {
+  background: var(--xmas-pine);
+  color: var(--xmas-on-pine);
+  border-color: var(--xmas-gold-border);
+}
+
+body.theme-xmas .seg-btn:hover:not(.active) {
+  border-color: var(--xmas-gold-border);
+}
+
+/* --------------------------------------------------------------------------
+   6. STUDY & EXAM WORKSPACES (SUBTLE FOCUS ONLY — ZERO KATEX/CONTENT OVERRIDES)
+   -------------------------------------------------------------------------- */
+body.theme-xmas input:focus-visible,
+body.theme-xmas select:focus-visible,
+body.theme-xmas textarea:focus-visible,
+body.theme-xmas button:focus-visible {
+  outline-color: var(--xmas-pine);
+}
+
+body.theme-xmas .essay-input:focus,
+body.theme-xmas .essay-select:focus,
+body.theme-xmas .essay-textarea:focus,
+body.theme-xmas .field select:focus,
+body.theme-xmas .field input:focus {
+  border-color: var(--xmas-pine);
+  box-shadow: 0 0 0 2px var(--xmas-tint);
+}
+
+body.theme-xmas .author-seal-badge {
+  border-color: var(--xmas-gold-border);
+}
+
+/* --------------------------------------------------------------------------
+   7. RESPONSIVE SAFEGUARDS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  body.theme-xmas .xmas-garland-strip {
+    height: 28px;
+  }
+
+  body.theme-xmas .xmas-garland-svg {
+    height: 28px;
+  }
+
+  body.theme-xmas .xmas-footer-corner.is-left {
+    width: 104px;
+    height: 62px;
+  }
+
+  body.theme-xmas .xmas-footer-corner.is-right {
+    width: 138px;
+    height: 66px;
+  }
+}
+
+@media (max-width: 640px) {
+  body.theme-xmas .xmas-hero-banner {
+    border-radius: var(--radius-md);
+    padding: 8px 10px 8px 12px;
+    font-size: 0.81rem;
+  }
+
+  body.theme-xmas .xmas-garland-strip {
+    height: 22px;
+  }
+
+  body.theme-xmas .xmas-garland-svg {
+    height: 22px;
+  }
+
+  body.theme-xmas .xmas-footer-corner.is-left {
+    display: none;
+  }
+
+  body.theme-xmas .xmas-footer-corner.is-right {
+    width: 118px;
+    height: 56px;
+    right: 0;
+    bottom: 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. PRINT & A4 PDF SAFETY (100% CLEAN BLACK INK ON WHITE PAPER)
+   -------------------------------------------------------------------------- */
+@media print {
+  #xmasSnowCanvas,
+  #xmasToggleBtn,
+  .xmas-hero-banner,
+  .xmas-footer-scene,
+  .xmas-topbar-garland {
+    display: none !important;
+  }
+
+  body.theme-xmas .site-footer {
+    border-top-color: var(--border) !important;
+  }
+
+  body.theme-xmas .topbar::before,
+  body.theme-xmas .topbar::after,
+  body.theme-xmas .brand-name::after {
+    display: none !important;
+    content: none !important;
+  }
+}
+
+body.is-printing-mp #xmasSnowCanvas,
+body.is-printing-exam #xmasSnowCanvas,
+body:has(#mpPrintModal) #xmasSnowCanvas,
+body.is-printing-mp .xmas-footer-scene,
+body.is-printing-exam .xmas-footer-scene,
+body.is-printing-mp .xmas-topbar-garland,
+body.is-printing-exam .xmas-topbar-garland {
+  display: none !important;
+}
