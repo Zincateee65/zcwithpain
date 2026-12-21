@@ -712,7 +712,6 @@
             </div>
             <span class="topic-weight">${escapeHtml(ch.weightLabel || `${chQs.length} câu`)}</span>
           </div>
-          <p class="topic-desc">${escapeHtml(ch.description)}</p>
           <div class="topic-progress-box">
             <div class="topic-metrics" style="margin-bottom:6px;">
               <span>Đã vững: ${chMast}/${chQs.length} (${pct}%)</span>
@@ -745,7 +744,7 @@
             </div>
           `;
         }).join('')
-      : '<div class="empty-state">Chưa có bài thi thử nào. Hãy thử sức với đề chuẩn Ma trận CLC 4 câu (90 phút · 10,0 điểm)!</div>';
+      : '<div class="empty-state">Chưa có lịch sử thi thử.</div>';
 
     // Matrix Proportional Bar Visual + Summary Table (2 - 3 - 3 - 2 = 10 pts)
     const matrixRows = [
@@ -806,15 +805,8 @@
         <div class="hero-left">
           <div class="hero-meta-row">
             <div class="hero-eyebrow">MATH352A • Tự luận 90 phút • Chuẩn Ma trận CLC (2–3–3–2)</div>
-            <span class="author-seal-badge">
-              <span class="author-seal-mark" aria-hidden="true">Z</span>
-              <span>Biên soạn bởi Zincate</span>
-            </span>
           </div>
           <h1>${escapeHtml(activeSubject.title)}</h1>
-          <p class="hero-lead">
-            Ôn luyện chuẩn hóa <strong>${total} câu tự luận (6 Chương Giáo trình mới NXB ĐHSP)</strong>, <strong>${data.practical.length} bài Thực hành sư phạm Câu 4</strong> (Polya &amp; Hoạt động trí tuệ) và <strong>${data.pastExams.length} đề thi thật K70–K74</strong>.
-          </p>
           <div class="hero-cta">
             <button type="button" class="btn btn-primary btn-lg" id="essayDashGoExam">
               <svg class="ui-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
@@ -844,17 +836,16 @@
           <div class="stat-tile">
             <span class="stat-label">Đã vững lý thuyết</span>
             <span class="stat-value" style="color:var(--success)">${mastered} / ${total}</span>
-            <span class="stat-sub">Hoàn thành ${pctDone}% toàn kho</span>
+            <span class="stat-sub">Hoàn thành ${pctDone}%</span>
           </div>
           <div class="stat-tile">
             <span class="stat-label">Nhớ khung / Chưa thuộc</span>
             <span class="stat-value" style="color:var(--warning)">${frame} / ${none}</span>
-            <span class="stat-sub">${frame} nhớ khung • ${none} chưa thuộc</span>
           </div>
           <div class="stat-tile">
             <span class="stat-label">Điểm thi cao nhất / TB</span>
             <span class="stat-value" style="color:var(--primary-text)">${bestExam !== null ? `${formatScore(bestExam)} / ${formatScore(avgExam)}` : '—'}</span>
-            <span class="stat-sub">${essayState.examHistory.length} lần thi thử (hệ 10)</span>
+            <span class="stat-sub">${essayState.examHistory.length} lần thi thử</span>
           </div>
           <div class="stat-tile">
             <span class="stat-label">Sao, Ghi chú &amp; Câu 4</span>
@@ -867,9 +858,7 @@
       <div class="section-header">
         <div>
           <h2>6 Chương theo Giáo trình mới (NXB ĐHSP)</h2>
-          <p class="muted">Đảo vị trí Chương 5 (Kiểm tra, đánh giá) và Chương 6 (Phương tiện dạy học &amp; CNTT). Chọn Chương để ôn tập trực tiếp.</p>
         </div>
-        <div class="section-meta muted">Ngân hàng ${total} câu Lý thuyết + ${data.practical.length} bài Câu 4 (MATH352A) • Biên soạn bởi Zincate</div>
       </div>
 
       <div class="topics-grid" data-count="6">${chCardsHtml}</div>
@@ -915,7 +904,6 @@
         <div class="panel-header">
           <div>
             <h3>Bảng phân bổ 41 câu Lý thuyết theo Chương &amp; Ma trận</h3>
-            <p class="muted psycho-subtitle">Phân nhóm vai trò đề thi (Câu 1 · 2đ vs Câu 2–3 · 3đ) và cụm chuyên đề để sinh đề không trùng lặp.</p>
           </div>
           <span class="pill pill-neutral">Hiển thị ${filteredTableQs.length} / ${total} câu</span>
         </div>
@@ -1679,7 +1667,6 @@
         <div class="section-head">
           <div>
             <h2>Phòng Thi thử Tự luận chuẩn Ma trận CLC</h2>
-            <p class="muted">Chọn 1 trong 3 chế độ thi — hỗ trợ bấm giờ, gõ dàn ý nháp, in đề PDF chuẩn ĐHSP và tự chấm theo Barem 10 điểm.</p>
           </div>
         </div>
 
@@ -2099,7 +2086,6 @@
       <div class="section-head" style="margin-bottom:16px;">
         <div>
           <h2>Kho Cần ôn, Đánh dấu sao &amp; Ghi chú</h2>
-          <p class="muted">Tập trung xử lý dứt điểm các câu chưa thuộc hoặc cần xem lại trước ngày thi.</p>
         </div>
         <div class="seg-control">
           <button type="button" class="seg-btn ${reviewTab === 'unmastered' ? 'active' : ''}" data-rtab="unmastered">Chưa vững (${unmastered.length})</button>

@@ -1774,7 +1774,7 @@
     const mainNav = $('mainNav');
     const navExamLabel = $('navExamLabel');
     const footerCourse = $('footerCourseLabel');
-    const footerMeta = $('footerBankMeta');
+    const footerCourseSep = $('footerCourseSep');
     const resetSubBtn = $('btnResetCurrentSubject');
 
     if (mode === 'subjects') {
@@ -1784,8 +1784,11 @@
       brandHome.setAttribute('aria-label', 'Thư viện ôn tập đa môn học Zincate');
       backBtn.hidden = true;
       mainNav.hidden = true;
-      footerCourse.textContent = 'Thư viện ôn tập đa môn học';
-      footerMeta.textContent = 'COMM004 • COMM005 • POLI202 • POLI204 • PPDH Toán 01 • MATH211A';
+      if (footerCourse) {
+        footerCourse.textContent = '';
+        footerCourse.hidden = true;
+      }
+      if (footerCourseSep) footerCourseSep.hidden = true;
       if (resetSubBtn) resetSubBtn.hidden = true;
       toggleEssayDomMode(false);
       updateMainSplitContainer(false);
@@ -1799,8 +1802,11 @@
       brandHome.setAttribute('aria-label', 'Về Thư viện chọn môn Zincate');
       backBtn.hidden = false;
       mainNav.hidden = true;
-      footerCourse.textContent = `Xem trước giao diện ${subjectObj.code}`;
-      footerMeta.textContent = `${subjectObj.cardSummary}`;
+      if (footerCourse) {
+        footerCourse.textContent = `Xem trước ${subjectObj.code}`;
+        footerCourse.hidden = false;
+      }
+      if (footerCourseSep) footerCourseSep.hidden = false;
       if (resetSubBtn) resetSubBtn.hidden = true;
       return;
     }
@@ -1830,8 +1836,11 @@
         if (navReviewLabel) navReviewLabel.textContent = 'Câu sai & Sao';
         toggleEssayDomMode(false);
       }
-      footerCourse.textContent = `Ấn bản ôn tập ${subjectObj.shortTitle} (${subjectObj.code})`;
-      footerMeta.textContent = subjectObj.footerSubtitle || subjectObj.cardSummary;
+      if (footerCourse) {
+        footerCourse.textContent = `${subjectObj.shortTitle} (${subjectObj.code})`;
+        footerCourse.hidden = false;
+      }
+      if (footerCourseSep) footerCourseSep.hidden = false;
       if (resetSubBtn) {
         resetSubBtn.hidden = false;
         resetSubBtn.textContent = `Đặt lại tiến độ môn ${subjectObj.code}`;
@@ -2062,23 +2071,6 @@
     ], 18);
   }
 
-  function getSubjectFormatSubtitle(subj) {
-    if (subj.id === 'dggd') return '35 câu MCQ (7đ) + 3 câu Đúng/Sai tình huống (3đ)';
-    if (subj.id === 'tthcm') return '32 câu MCQ độc lập + 2 Chùm ngữ liệu đánh số';
-    if (subj.id === 'lsd') return '50 câu MCQ • Ma trận 5–15–13–13–4 (5 Chương)';
-    if (isEssaySubject(subj)) return 'Tự luận · 90 phút · Chuẩn CLC · 41 câu Lý thuyết + 20 bài Câu 4';
-    if (isMathProofSubject(subj)) {
-      const md = window.QUIZ_DATA && window.QUIZ_DATA[subj.id];
-      const cLen = md && Array.isArray(md.concepts) ? md.concepts.length : 31;
-      const aLen = md && Array.isArray(md.algorithms) ? md.algorithms.length : 12;
-      const exmLen = md && Array.isArray(md.examples) ? md.examples.length : 24;
-      const exLen = (md && Array.isArray(md.calcExercises) ? md.calcExercises.length : 12) +
-                    (md && Array.isArray(md.proofExercises) ? md.proofExercises.length : 26);
-      return `5 Trụ cột · 120 phút · K75 CLC · ${cLen} Định lí · ${aLen} Thuật toán · ${exmLen} Ví dụ · ${exLen} Bài tập`;
-    }
-    return 'Trắc nghiệm 4 phương án • Ma trận 15–20–15';
-  }
-
   function getSubjectSessionSummary(subjectId) {
     const sess = loadSubjectSessionRaw(subjectId);
     if (!sess) return null;
@@ -2145,10 +2137,10 @@
     const statsEl = $('lobbyStats');
     statsEl.textContent = '';
     const lobbyTiles = [
-      { label: 'Học phần sẵn sàng', val: `${readyCount} / ${SUBJECTS.length}`, sub: `${soonCount} môn có bản Xem trước UI`, color: 'var(--success)' },
-      { label: 'Câu hỏi đã nạp', val: String(totalBankQuestions), sub: 'Đã kiểm định chuẩn ma trận', color: 'var(--primary-text)' },
-      { label: 'Tổng câu đã luyện', val: String(totalAnswered), sub: 'Tách biệt kho theo từng môn', color: '' },
-      { label: 'Bài đang làm dở', val: String(activeDrafts), sub: activeDrafts ? 'Tự động lưu nháp khi chuyển môn' : 'Chưa có bài lưu nháp', color: activeDrafts ? 'var(--warning)' : '' }
+      { label: 'Học phần sẵn sàng', val: `${readyCount} / ${SUBJECTS.length}`, color: 'var(--success)' },
+      { label: 'Câu hỏi đã nạp', val: String(totalBankQuestions), color: 'var(--primary-text)' },
+      { label: 'Tổng câu đã luyện', val: String(totalAnswered), color: '' },
+      { label: 'Bài đang làm dở', val: String(activeDrafts), color: activeDrafts ? 'var(--warning)' : '' }
     ];
     lobbyTiles.forEach((t) => {
       const tile = el('div', 'kpi-cell');
@@ -2156,7 +2148,6 @@
       const v = el('span', 'kpi-value', t.val);
       if (t.color) v.style.color = t.color;
       tile.appendChild(v);
-      tile.appendChild(el('span', 'kpi-sub', t.sub));
       statsEl.appendChild(tile);
     });
 
@@ -2184,8 +2175,6 @@
       if (lobbyFilter === 'general') return !isMajorSubject(subj);
       return true;
     });
-
-    $('lobbyTotalMeta').textContent = `Hiển thị ${visibleSubjects.length}/${SUBJECTS.length} học phần • Lưu trữ tách biệt theo từng môn`;
 
     const grid = $('subjectsGrid');
     grid.textContent = '';
@@ -2230,9 +2219,8 @@
       head.appendChild(statusPill);
       card.appendChild(head);
 
-      // Title + Format Subtitle
+      // Title
       card.appendChild(el('h3', 'subject-title', subj.title));
-      card.appendChild(el('p', 'subject-format-sub', getSubjectFormatSubtitle(subj)));
 
       // 3-Cell Exam Spec Micro-Grid
       const specGrid = el('div', 'subject-spec-grid');
@@ -2425,7 +2413,6 @@
           demoBtn.addEventListener('click', () => navigateHash(`#/preview/${subj.id}`));
           actions.appendChild(demoBtn);
         }
-        actions.appendChild(el('div', 'subject-pending-caption', 'Đang chờ nạp ngân hàng câu hỏi chính thức'));
       }
       card.appendChild(actions);
 
@@ -3559,10 +3546,8 @@
 
     $('dashEyebrow').textContent = subj.eyebrow;
     $('dashTitle').textContent = subj.heroTitle;
-    $('dashLead').textContent = subj.heroLead;
     $('dashStartExamLabel').textContent = `Thi thử đề chuẩn ${cfg.totalItems} câu`;
     $('dashChaptersHeading').textContent = `${topics.length} Chương theo Ma trận Đề thi ${subj.code}`;
-    $('dashChaptersLead').textContent = `${cfg.matrixTitle}. Chọn Chương để luyện tập theo từng mảng kiến thức.`;
     $('dashMatrixHeading').textContent = `Cơ cấu Ma trận Đề thi ${subj.code} (${formatScore(cfg.maxScore)} điểm)`;
 
     const totalBank = allQs.length;
@@ -3581,10 +3566,10 @@
     const statsEl = $('dashboardStats');
     statsEl.textContent = '';
     const tiles = [
-      { label: 'Tiến độ ngân hàng', val: `${answeredCount} / ${totalBank}`, sub: `Hoàn thành ${pctDone}% toàn kho`, color: '' },
+      { label: 'Tiến độ ngân hàng', val: `${answeredCount} / ${totalBank}`, sub: `Hoàn thành ${pctDone}%`, color: '' },
       { label: 'Tỉ lệ làm đúng', val: `${accuracy}%`, sub: `${correctCount} câu đúng gần nhất`, color: 'var(--success)' },
-      { label: 'Điểm thi cao nhất / TB', val: bestExam !== null ? `${formatScore(bestExam)} / ${formatScore(avgExam)}` : '—', sub: `${state.examHistory.length} lần thi thử (hệ 10)`, color: 'var(--primary-text)' },
-      { label: 'Câu cần ôn / Đánh dấu', val: `${state.wrongPool.length} / ${state.starred.length}`, sub: `${state.wrongPool.length} sai • ${state.starred.length} sao`, color: 'var(--warning)' }
+      { label: 'Điểm thi cao nhất / TB', val: bestExam !== null ? `${formatScore(bestExam)} / ${formatScore(avgExam)}` : '—', sub: `${state.examHistory.length} lần thi thử`, color: 'var(--primary-text)' },
+      { label: 'Câu cần ôn / Đánh dấu', val: `${state.wrongPool.length} / ${state.starred.length}`, color: 'var(--warning)' }
     ];
     tiles.forEach((t) => {
       const tile = el('div', 'stat-tile');
@@ -3592,11 +3577,9 @@
       const v = el('span', 'stat-value', t.val);
       if (t.color) v.style.color = t.color;
       tile.appendChild(v);
-      tile.appendChild(el('span', 'stat-sub', t.sub));
+      if (t.sub) tile.appendChild(el('span', 'stat-sub', t.sub));
       statsEl.appendChild(tile);
     });
-
-    $('bankTotalMeta').textContent = `Ngân hàng ${totalBank} câu hỏi (${subj.code}) • Biên soạn bởi Zincate`;
 
     // Chapter Cards
     const grid = $('topicsGrid');
@@ -3634,8 +3617,6 @@
       top.appendChild(left);
       top.appendChild(el('span', 'topic-weight', `${t.examCount} ${cfg.unitLabel} • ${formatScore(t.examPoints)}đ`));
       card.appendChild(top);
-
-      card.appendChild(el('p', 'topic-desc', t.description));
 
       const progBox = el('div', 'topic-progress-box');
       const metrics = el('div', 'topic-metrics');
@@ -3730,7 +3711,7 @@
     histEl.textContent = '';
     if (!state.examHistory.length) {
       clearBtn.hidden = true;
-      histEl.appendChild(el('div', 'empty-state', `Chưa có bài thi thử nào. Hãy thử sức với đề chuẩn ${cfg.totalItems} câu (${formatScore(cfg.maxScore)} điểm)!`));
+      histEl.appendChild(el('div', 'empty-state', 'Chưa có lịch sử thi thử.'));
     } else {
       clearBtn.hidden = false;
       state.examHistory.slice(0, 6).forEach((h) => {
@@ -3798,11 +3779,7 @@
     }
 
     if (totalAttempts === 0) {
-      body.appendChild(el(
-        'div',
-        'empty-state',
-        'Chưa có dữ liệu thực nghiệm từ các phiên làm bài. Độ khó hiển thị trên từng câu hỏi hiện là đánh giá chuyên gia dự kiến; các chỉ số tỉ lệ đúng thực tế, tần suất phương án nhiễu và ngộ nhận phổ biến sẽ tự động cập nhật sau khi bạn bắt đầu luyện tập hoặc thi thử.'
-      ));
+      body.appendChild(el('div', 'empty-state', 'Chưa có dữ liệu thực nghiệm.'));
       return;
     }
 
@@ -3814,7 +3791,7 @@
     const avgPct = Math.round((totalCorrectAttempts / totalAttempts) * 100);
     card1.appendChild(el('p', '', `Đạt ${avgPct}% trên tổng số ${totalAttempts} lượt trả lời (${attemptedItems} câu đã thử sức).`));
     const needWatch = itemEmpirical.filter((x) => x.correctRate < 0.6).length;
-    card1.appendChild(el('p', 'psycho-note', `Số câu có tỉ lệ đúng < 60% (cần ôn tập lại): ${needWatch} câu. Chỉ số phân biệt và kết luận kiểm định chỉ có ý nghĩa thống kê khi cỡ mẫu đủ lớn.`));
+    card1.appendChild(el('p', 'psycho-note', `Số câu có tỉ lệ đúng < 60%: ${needWatch} câu.`));
     grid.appendChild(card1);
 
     // Card 2: Recurring Misconceptions with targeted practice buttons
@@ -3842,7 +3819,6 @@
         chipsWrap.appendChild(chip);
       });
       card2.appendChild(chipsWrap);
-      card2.appendChild(el('p', 'psycho-note', 'Nhấn vào từng dạng ngộ nhận để luyện lại ngay các câu tương ứng.'));
     }
     grid.appendChild(card2);
 

@@ -723,7 +723,6 @@
             </div>
             <span class="topic-weight">${chConcepts.length} ĐL • ${chEx.length} BT</span>
           </div>
-          <p class="topic-desc">${escapeHtml(meta.note)}</p>
           <div class="topic-progress-box">
             <div class="topic-metrics" style="margin-bottom:6px;">
               <span>Bài tập vững: ${chExDone}/${chEx.length} (${pct}%)</span>
@@ -734,7 +733,6 @@
             </div>
           </div>
           <div class="topic-card-footer">
-            <span class="topic-footer-meta">${chConcepts.length} khái niệm &amp; định lí</span>
             <button type="button" class="btn btn-secondary btn-sm mp-jump-ch" data-ch="${ch}">Ôn ngay →</button>
           </div>
         </article>
@@ -778,7 +776,7 @@
             </div>
           `;
         }).join('')}</div>`
-      : '<div class="empty-state">Chưa có bài thi thử nào. Hãy thử sức với đề chuẩn Ma trận K75 CLC (120 phút · 4 câu · 10 điểm) hoặc kho 9 đề thi thật!</div>';
+      : '<div class="empty-state">Chưa có lịch sử thi thử.</div>';
 
     root.innerHTML = `
       ${resumeBannerHtml}
@@ -787,15 +785,8 @@
         <div class="hero-left">
           <div class="hero-meta-row">
             <div class="hero-eyebrow">MATH211A • Chứng minh 120 phút • 5 Trụ cột Ôn thi K75 CLC</div>
-            <span class="author-seal-badge">
-              <span class="author-seal-mark" aria-hidden="true">Z</span>
-              <span>Biên soạn bởi Zincate</span>
-            </span>
           </div>
           <h1>${escapeHtml(activeSubject ? activeSubject.title : 'Cấu trúc đại số cơ bản')}</h1>
-          <p class="hero-lead">
-            Tổ chức gọn theo <strong>5 trụ cột ôn thi</strong> cho 5 chương (I, II, III, V, VI — bỏ Ch.IV): <strong>${bank.concepts.length} Khái niệm &amp; Định lí</strong>, <strong>${bank.algorithms.length} Thuật toán</strong>, <strong>${bank.examples.length} Ví dụ &amp; Phản ví dụ</strong>, <strong>${bank.calcExercises.length} Bài tính toán</strong>, <strong>${bank.proofExercises.length} Bài chứng minh</strong> và <strong>${bank.pastExams.length} đề thi thật K71–K75</strong>.
-          </p>
           <div class="hero-cta">
             <button type="button" class="btn btn-primary btn-lg" id="mpDashGoExam">
               <svg class="ui-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
@@ -834,7 +825,7 @@
           <div class="stat-tile">
             <span class="stat-label">Điểm thi cao nhất / TB</span>
             <span class="stat-value" style="color:var(--primary-text)">${bestScore !== null ? `${formatScore(bestScore)} / ${formatScore(avgScore)}` : '—'}</span>
-            <span class="stat-sub">${state.examHistory.length} lần tự chấm barem (hệ 10)</span>
+            <span class="stat-sub">${state.examHistory.length} lần thi thử</span>
           </div>
           <div class="stat-tile">
             <span class="stat-label">Cần ôn &amp; Đánh dấu sao</span>
@@ -847,9 +838,7 @@
       <div class="section-header">
         <div>
           <h2>Phạm vi 5 Chương K75 CLC (Bỏ Chương IV)</h2>
-          <p class="muted">Chọn từng Chương để mở thẳng kiến thức và bài tập của chương đó.</p>
         </div>
-        <div class="section-meta muted">5 Trụ cột ôn thi chuẩn hóa • Biên soạn bởi Zincate</div>
       </div>
 
       <div class="topics-grid" data-count="5">${chapterCardsHtml}</div>
@@ -859,7 +848,6 @@
           <div class="panel-header">
             <div>
               <h3>Tiến độ 5 Trụ cột Ôn thi MATH211A</h3>
-              <p class="muted" style="margin:4px 0 0;font-size:0.86rem;">Nhấn vào từng trụ cột để mở thẳng tab ôn tập tương ứng</p>
             </div>
           </div>
           <div class="mp-skill-stack">${pillarRowsHtml}</div>
@@ -869,7 +857,6 @@
           <div class="panel-header">
             <div>
               <h3>Lịch sử Thi thử 120 phút</h3>
-              <p class="muted" style="margin:4px 0 0;font-size:0.86rem;">Tự chấm theo Barem chuẩn ĐHSP &amp; lưu cục bộ</p>
             </div>
             <button type="button" class="btn btn-ghost btn-sm" id="mpDashGoExam2">Mở phòng thi →</button>
           </div>
@@ -1980,7 +1967,6 @@
         <div class="section-head">
           <div>
             <h2>Phòng Thi thử Chứng minh chuẩn Ma trận K75 CLC</h2>
-            <p class="muted">Hỗ trợ bấm giờ 120 phút, nháp lời giải KaTeX, in đề PDF chuẩn A4 ĐHSP và tự chấm theo Barem 10 điểm.</p>
           </div>
         </div>
 
@@ -1998,7 +1984,6 @@
               <li><strong>Câu 3 (3,0 điểm) — Trọng tâm Ch. III &amp; V (Vành – Ideal – ED/PID/UFD):</strong> Vành số bậc hai $\mathbb{Z}[i], \mathbb{Z}[\sqrt{d}], \mathbb{Z}[i\sqrt{d}]$, ideal nguyên tố/cực đại, vành thương &amp; chứng minh/bác bỏ vành Euclid.</li>
               <li><strong>Câu 4 (2,0 điểm) — Trọng tâm Ch. VI (Đa thức &amp; Phân loại):</strong> Tiêu chuẩn Eisenstein, phân tích nhân tử trên $\mathbb{Q}[x], \mathbb{R}[x], \mathbb{C}[x]$, ideal cực đại và trường thương $\mathbb{Q}[x]/(p(x))$.</li>
             </ul>
-            <p class="muted" style="font-size:0.84rem;margin:10px 0 0;">Rút từ <strong>Kho ${bank.examBank.length || 24} câu thi lớn chuyên biệt</strong> (8–12 câu/slot &rarr; 8.640 tổ hợp đề): 100% câu hỏi đều có <strong>3–4 ý liên hoàn (a)–(d) và tính liên chương</strong> như đề thi thật K72–K74; không bốc bài tập lẻ 1 ý và không có câu ví dụ rời rạc.</p>
             <div class="hero-cta" style="margin-top:16px;">
               <button type="button" class="btn btn-primary" id="mpBtnStartGenExam">Sinh đề chuẩn K72–K74 &amp; Bắt đầu (120 phút)</button>
               <button type="button" class="btn btn-secondary" id="mpBtnGenAndPrint">Sinh đề &amp; In PDF A4 ngay</button>
@@ -2248,7 +2233,6 @@
       <div class="section-header">
         <div>
           <h2>Cần ôn &amp; Đánh dấu sao</h2>
-          <p class="muted">Gom toàn bộ mục chưa làm được, cần xem lại, gắn sao và có ghi chú trên cả 5 trụ cột ôn thi.</p>
         </div>
         <div class="section-meta muted">${filtered.length} / ${items.length} mục</div>
       </div>

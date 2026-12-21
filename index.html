@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
-  <link rel="stylesheet" href="styles.css?v=31" />
+  <link rel="stylesheet" href="styles.css?v=33" />
   <link rel="stylesheet" href="seasonal-xmas.css?v=8" />
 </head>
 <body>
@@ -117,15 +117,8 @@
           <div class="lobby-masthead-copy">
             <div class="hero-meta-row">
               <div class="hero-eyebrow">Thư viện ôn tập đa môn học • Zincate Edition</div>
-              <span class="author-seal-badge">
-                <span class="author-seal-mark" aria-hidden="true">Z</span>
-                <span>Biên soạn bởi Zincate</span>
-              </span>
             </div>
             <h1>Chọn học phần để luyện tập &amp; thi thử</h1>
-            <p class="lobby-lead">
-              Kho câu hỏi, tiến độ và lịch sử thi thử được tách riêng cho từng môn; hỗ trợ xem trước giao diện câu hỏi mới trước khi nạp ngân hàng chính thức.
-            </p>
           </div>
         </div>
         <div class="lobby-kpi-strip" id="lobbyStats"></div>
@@ -134,7 +127,6 @@
       <div class="section-header lobby-section-header">
         <div>
           <h2>Danh mục Học phần</h2>
-          <p class="muted" id="lobbyTotalMeta">6 học phần • Lưu trữ tách biệt theo từng môn</p>
         </div>
         <div class="segmented" id="lobbyStatusFilter" role="group" aria-label="Lọc học phần theo nhóm môn">
           <button type="button" class="seg-btn active" data-lfilter="all" aria-pressed="true">Tất cả (6)</button>
@@ -155,13 +147,8 @@
         <div class="hero-left">
           <div class="hero-meta-row">
             <div class="hero-eyebrow" id="dashEyebrow">Học phần • Thang 10,0 điểm</div>
-            <span class="author-seal-badge">
-              <span class="author-seal-mark" aria-hidden="true">Z</span>
-              <span>Biên soạn bởi Zincate</span>
-            </span>
           </div>
           <h1 id="dashTitle">Ôn luyện bám sát Ma trận chuẩn</h1>
-          <p class="hero-lead" id="dashLead"></p>
           <div class="hero-cta">
             <button type="button" class="btn btn-primary btn-lg" id="dashStartExam">
               <svg class="ui-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
@@ -191,9 +178,7 @@
       <div class="section-header">
         <div>
           <h2 id="dashChaptersHeading">Các Chương theo Ma trận Đề thi</h2>
-          <p class="muted" id="dashChaptersLead"></p>
         </div>
-        <div class="section-meta muted" id="bankTotalMeta"></div>
       </div>
 
       <div class="topics-grid" id="topicsGrid"></div>
@@ -239,7 +224,6 @@
         <div class="panel-header">
           <div>
             <h3>Phân tích tâm trắc học &amp; Chẩn đoán ngộ nhận</h3>
-            <p class="muted psycho-subtitle" id="psychoSubtitle">Thống kê từ dữ liệu làm bài thực tế của bạn (không sử dụng số liệu giả lập).</p>
           </div>
           <span class="pill pill-neutral" id="psychoSampleBadge">0 lượt thực nghiệm</span>
         </div>
@@ -531,7 +515,6 @@
         <div class="panel-header wrap-gap">
           <div>
             <h2>Kho Ôn tập Cá nhân</h2>
-            <p class="muted">Lưu tự động các câu trả lời sai và các câu đánh dấu sao để rèn luyện lại.</p>
           </div>
           <div class="segmented" id="reviewTabSwitch" role="group" aria-label="Chọn danh sách ôn tập">
             <button type="button" class="seg-btn active" data-rtab="wrong" aria-pressed="true">Câu làm sai (<span id="countWrongTab">0</span>)</button>
@@ -611,12 +594,10 @@
           </svg>
         </span>
         <strong>Zincate</strong>
-        <span class="site-footer-sep" aria-hidden="true">•</span>
-        <span id="footerCourseLabel">Thư viện ôn tập đa môn học</span>
+        <span class="site-footer-sep" id="footerCourseSep" aria-hidden="true" hidden>•</span>
+        <span id="footerCourseLabel" hidden></span>
       </div>
       <div class="site-footer-meta">
-        <span id="footerBankMeta">COMM004 • COMM005 • POLI202 • POLI204 • MATH352A</span>
-        <span class="site-footer-sep" aria-hidden="true">•</span>
         <span>© 2026 Zincate</span>
       </div>
     </div>
@@ -809,13 +790,13 @@
   <script src="data/math211a/past_exams.js?v=1"></script>
   <script src="data/math211a/exam_bank.js?v=1"></script>
   <script src="data/preview_samples.js?v=1"></script>
-  <script src="subjects.js?v=12"></script>
+  <script src="subjects.js?v=14"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script src="exam-pdf-export.js?v=5"></script>
-  <script src="essay-engine.js?v=6"></script>
-  <script src="math-proof-engine.js?v=9"></script>
-  <script src="app.js?v=24"></script>
+  <script src="essay-engine.js?v=8"></script>
+  <script src="math-proof-engine.js?v=11"></script>
+  <script src="app.js?v=26"></script>
   <script src="seasonal-xmas.js?v=8"></script>
 </body>
 </html>

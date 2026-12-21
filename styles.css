@@ -805,20 +805,12 @@ main:focus {
 
 .hero-left h1 {
   font-family: var(--font-serif);
-  margin: 0 0 var(--space-3);
+  margin: 0 0 var(--space-5);
   font-size: 1.92rem;
   font-weight: 700;
   line-height: 1.24;
   letter-spacing: -0.02em;
   color: var(--text);
-}
-
-.hero-lead {
-  margin: 0 0 var(--space-5);
-  font-size: 0.98rem;
-  line-height: 1.6;
-  color: var(--text-2);
-  max-width: 58ch;
 }
 
 .hero-cta {
@@ -844,6 +836,7 @@ main:focus {
   padding: var(--space-4) var(--space-5);
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 4px;
   min-width: 0;
 }
@@ -870,7 +863,7 @@ main:focus {
 
 .section-header {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
   margin-bottom: var(--space-4);
@@ -879,13 +872,13 @@ main:focus {
 
 .section-header h2 {
   font-family: var(--font-serif);
-  margin: 0 0 var(--space-1);
+  margin: 0;
   font-size: 1.35rem;
   letter-spacing: -0.015em;
 }
 
 .section-header p {
-  margin: 0;
+  margin: var(--space-1) 0 0;
 }
 
 .topics-grid {
@@ -983,13 +976,6 @@ main:focus {
   font-variant-numeric: tabular-nums;
 }
 
-.topic-desc {
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--text-2);
-  line-height: 1.6;
-}
-
 .progress-track {
   width: 100%;
   height: 6px;
@@ -1032,6 +1018,10 @@ main:focus {
   padding-top: var(--space-3);
   border-top: 1px solid var(--border);
   flex-wrap: wrap;
+}
+
+.topic-card-footer > .btn:only-child {
+  margin-left: auto;
 }
 
 .topic-footer-meta {
@@ -2587,8 +2577,9 @@ kbd {
     justify-content: center;
   }
   .site-footer-inner {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
     gap: var(--space-2);
   }
 }
@@ -2612,7 +2603,7 @@ kbd {
 .site-footer-inner {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: var(--space-5) var(--container-pad);
+  padding: var(--space-4) var(--container-pad);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2677,21 +2668,13 @@ kbd {
 
 .lobby-masthead-copy h1 {
   font-family: var(--font-serif);
-  margin: 0 0 var(--space-2);
+  margin: 0;
   font-size: 1.72rem;
   font-weight: 700;
   line-height: 1.24;
   letter-spacing: -0.02em;
   color: var(--text);
   text-wrap: balance;
-}
-
-.lobby-lead {
-  margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.56;
-  color: var(--text-2);
-  max-width: 72ch;
 }
 
 .lobby-kpi-strip {
@@ -2704,10 +2687,11 @@ kbd {
 
 .kpi-cell {
   background: var(--surface-2);
-  padding: var(--space-3) var(--space-5);
+  padding: 14px var(--space-5);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  justify-content: center;
+  gap: 4px;
   min-width: 0;
 }
 
@@ -2726,11 +2710,6 @@ kbd {
   font-variant-numeric: tabular-nums;
 }
 
-.kpi-sub {
-  font-size: 0.76rem;
-  color: var(--muted);
-  line-height: 1.35;
-}
 
 .lobby-section-header {
   align-items: center;
@@ -2848,12 +2827,6 @@ kbd {
   text-wrap: balance;
 }
 
-.subject-format-sub {
-  margin: -6px 0 0;
-  font-size: 0.83rem;
-  color: var(--muted);
-  line-height: 1.45;
-}
 
 .subject-spec-grid {
   display: grid;
@@ -3029,12 +3002,6 @@ kbd {
   flex: 1 1 auto;
 }
 
-.subject-pending-caption {
-  font-size: 0.77rem;
-  color: var(--muted);
-  text-align: center;
-  line-height: 1.35;
-}
 
 .topic-focus-pill {
   display: inline-flex;
@@ -4057,10 +4024,6 @@ kbd {
   margin-top: 20px;
 }
 
-.psycho-subtitle {
-  margin: 4px 0 0;
-  font-size: 0.85rem;
-}
 
 .psycho-grid {
   display: grid;

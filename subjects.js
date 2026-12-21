@@ -20,8 +20,6 @@ window.QUIZ_SUBJECTS = [
     eyebrow: 'Học phần COMM004 • 50 câu • 60 phút • Thang 10,0 điểm',
     heroTitle: 'Ôn luyện Phát triển chương trình nhà trường bám sát Ma trận chuẩn',
     heroLead: 'Ngân hàng 300 câu hỏi chuẩn mực theo Chương trình GDPT 2018, văn bản quy phạm Bộ GD&ĐT và các mô hình phát triển chương trình nhà trường.',
-    cardSummary: '50 câu MCQ • 60 phút • 3 Chương',
-    footerSubtitle: '300 câu hỏi chuẩn tâm trắc • GDPT 2018',
     legacyStorageKey: 'ptctnt_comm004_quiz_state_v1',
     legacySessionKey: 'ptctnt_comm004_quiz_sessions_v1',
     questionTypes: ['mcq'],
@@ -145,8 +143,6 @@ window.QUIZ_SUBJECTS = [
     eyebrow: 'Học phần COMM005 • 35 MCQ (7,0đ) + 3 Đ/S (3,0đ) • 60 phút • Thang 10,0 điểm',
     heroTitle: 'Ôn luyện Đánh giá trong giáo dục bám sát Ma trận 35 MCQ + 3 Đ/S',
     heroLead: 'Cấu trúc đề gồm 35 câu Trắc nghiệm nhiều lựa chọn (0,20đ/câu = 7,00đ) và 3 câu Đúng/Sai tình huống sư phạm (tối đa 1,00đ/câu theo thang lũy tiến Bộ GD&ĐT: 0,10 / 0,25 / 0,50 / 1,00đ = 3,00đ).',
-    cardSummary: '35 MCQ (7đ) + 3 Đ/S (3đ) • 60 phút • 3 Chương',
-    footerSubtitle: 'Cấu trúc 35 MCQ (7đ) + 3 Đ/S (3đ) • TT 27/2020 & TT 22/2021',
     questionTypes: ['mcq', 'true_false_group'],
     examConfig: {
       durationMin: 60,
@@ -272,9 +268,7 @@ window.QUIZ_SUBJECTS = [
     accentVar: 'var(--ch3)',
     eyebrow: 'Học phần POLI202 • 40 câu (32 MCQ + 2 Chùm ngữ liệu) • 60 phút • Thang 10,0 điểm',
     heroTitle: 'Ôn luyện Tư tưởng Hồ Chí Minh bám sát 6 Chương & Chùm ngữ liệu',
-    heroLead: 'Ngân hàng 726 câu hỏi gồm 438 câu trắc nghiệm độc lập chuẩn hóa Error-First (trọng tâm Chương I, II, III [I & III], VI ≥ 80 câu; Chương IV, V cốt lõi NB–TH ~20 câu) và 72 chùm ngữ liệu nguyên văn chính thống (288 câu phân loại điểm 8–10).',
-    cardSummary: '32 MCQ + 2 Chùm ngữ liệu [40 câu] • 60 phút • 6 Chương + 72 Chùm (726 câu)',
-    footerSubtitle: '726 câu (438 MCQ + 72 Chùm ngữ liệu / 288 câu) • Trọng tâm Ch. I, II, III, VI',
+    heroLead: 'Ngân hàng 726 câu hỏi gồm 438 câu trắc nghiệm độc lập và 72 chùm ngữ liệu nguyên văn (288 câu).',
     questionTypes: ['mcq', 'passage_cluster'],
     examConfig: {
       durationMin: 60,
@@ -286,7 +280,7 @@ window.QUIZ_SUBJECTS = [
       scoringUnit: 'question',
       unitLabel: 'câu',
       matrixTitle: 'Cơ cấu đề chuẩn: 32 MCQ độc lập (8,00đ) + 2 Chùm ngữ liệu × 4 câu (2,00đ) • 40 câu = 10,00đ',
-      setupDescription: 'Đề thi thử gồm Phần 1 (32 câu trắc nghiệm độc lập ưu tiên trọng tâm 6–6–8–3–3–6: dồn câu TH/VD vào Ch. I, II, III [I & III], VI; Ch. IV, V giữ mức NB–TH) và Phần 2–3 (02 chùm ngữ liệu đánh số khác nhau × 4 câu). Mỗi câu đúng được 0,25 điểm.',
+      setupDescription: 'Đề thi thử gồm Phần 1 (32 câu trắc nghiệm độc lập) và Phần 2–3 (02 chùm ngữ liệu đánh số khác nhau × 4 câu). Mỗi câu đúng được 0,25 điểm.',
       parts: [
         {
           id: 'part1',
@@ -482,8 +476,6 @@ window.QUIZ_SUBJECTS = [
     eyebrow: 'Học phần POLI204 • 50 câu • 60 phút • Thang 10,0 điểm',
     heroTitle: 'Ôn luyện Lịch sử Đảng Cộng sản Việt Nam bám sát 5 Chương & 15 Bài học',
     heroLead: 'Ngân hàng 485 câu trắc nghiệm 4 phương án A–D (410 câu chuẩn đề cương + 75 câu Vận dụng cao) phủ trọn 5 chương và 15 bài học từ năm 1930 đến nay.',
-    cardSummary: '50 câu MCQ • 60 phút • 5 Chương',
-    footerSubtitle: '485 câu trắc nghiệm • 5 Chương & 15 Bài học Lịch sử ĐCSVN',
     subUnitLabel: 'bài',
     questionTypes: ['mcq'],
     examConfig: {
@@ -636,8 +628,6 @@ window.QUIZ_SUBJECTS = [
     status: 'ready',
     accent: '#1b365d',
     accentVar: 'var(--primary)',
-    cardSummary: 'Tự luận 90 phút chuẩn ma trận CLC (2–3–3–2) • 41 câu Lý thuyết (6 Chương) • 22 bài Thực hành Câu 4 (11 hình SVG) • 8 Đề thật K70–K74',
-    footerSubtitle: '41 câu Lý thuyết (6 Chương) • 22 bài Thực hành Câu 4 (11 hình SVG) • 8 Đề thật K70–K74',
     examConfig: {
       totalItems: 4,
       totalCommands: 4,
@@ -715,7 +705,7 @@ window.QUIZ_SUBJECTS = [
         examPoints: 3.0,
         color: '#2e5e82',
         colorVar: 'var(--ch5)',
-        description: 'Các phương pháp, công cụ và 4 kĩ thuật kiểm tra đánh giá (Bảng hỏi ngắn, Ma trận ghi nhớ, Bảng kiểm, Thang đo) — được đảo từ Chương 6 cũ theo Giáo trình mới NXB ĐHSP.'
+        description: 'Các phương pháp, công cụ và 4 kĩ thuật kiểm tra đánh giá (Bảng hỏi ngắn, Ma trận ghi nhớ, Bảng kiểm, Thang đo).'
       },
       {
         id: 'ch6',
@@ -729,7 +719,7 @@ window.QUIZ_SUBJECTS = [
         examPoints: 2.0,
         color: '#7c394a',
         colorVar: 'var(--ch6)',
-        description: 'Khái niệm, vai trò, chức năng phương tiện dạy học; ưu điểm kĩ thuật, hình thức sử dụng CNTT-TT và lập kế hoạch tích hợp GeoGebra — đảo từ Chương 5 cũ theo Giáo trình mới.'
+        description: 'Khái niệm, vai trò, chức năng phương tiện dạy học; ưu điểm kĩ thuật, hình thức sử dụng CNTT-TT và lập kế hoạch tích hợp GeoGebra.'
       }
     ]
    },
@@ -741,8 +731,6 @@ window.QUIZ_SUBJECTS = [
     subjectFormat: 'math-proof',
     subtitle: 'Chứng minh · 120 phút · Chuẩn K75 CLC',
     status: 'ready',
-    cardSummary: '5 Trụ cột ôn thi K75 CLC (I, II, III, V, VI — bỏ Ch.IV) · 35 Định lí · 15 Thuật toán · 29 Ví dụ · 63 Bài tập Tính toán & Chứng minh · 12 Đề thi thật.',
-    footerSubtitle: 'Cấu trúc đại số cơ bản (K75 CLC) • 5 Chương (I, II, III, V, VI) • 5 Trụ cột ôn thi & 12 Đề thi thật',
     accent: '#285e61',
     accentVar: 'var(--accent)',
     dataKeys: ['math211a'],
