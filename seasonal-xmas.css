@@ -1312,11 +1312,6 @@ body.theme-xmas .xmas-footer-corner.is-right {
   50% { opacity: 1; }
 }
 
-@keyframes xmasFloatSleigh {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-}
-
 body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-bulb-a .xmas-led-body {
   animation: xmasLedTwinkle 3.1s var(--ease-in-out, ease-in-out) -0.7s infinite;
   animation-play-state: var(--ambient-play-state, running);
@@ -1382,12 +1377,6 @@ body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-string-bulb-c {
   100% { transform: translateY(115px); opacity: 0; }
 }
 
-body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-sleigh-float {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: xmasFloatSleigh 4.7s var(--ease-in-out, ease-in-out) -2.1s infinite;
-  animation-play-state: var(--hero-play-state, var(--ambient-play-state, running));
-}
 body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-plaza-bulb {
   animation: xmasTwinkle 2.9s var(--ease-in-out, ease-in-out) -0.8s infinite;
   animation-play-state: var(--hero-play-state, var(--ambient-play-state, running));

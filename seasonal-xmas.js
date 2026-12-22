@@ -947,7 +947,11 @@
     svg.innerHTML =
       '<defs>' +
         '<linearGradient id="dlSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8EC2E8"/><stop offset="55%" stop-color="#C6E4F8"/><stop offset="100%" stop-color="#EDF7FE"/></linearGradient>' +
-        '<radialGradient id="dlSun" cx="18%" cy="22%" r="48%"><stop offset="0%" stop-color="#FFFBE4" stop-opacity="0.96"/><stop offset="30%" stop-color="#FFEFC0" stop-opacity="0.52"/><stop offset="100%" stop-color="#FFEFC0" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="dlSun" cx="26%" cy="18%" r="52%"><stop offset="0%" stop-color="#FFFBE4" stop-opacity="0.92"/><stop offset="34%" stop-color="#FFEFC0" stop-opacity="0.46"/><stop offset="100%" stop-color="#FFEFC0" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="dlMorningSkyBloom" cx="42%" cy="16%" r="64%"><stop offset="0%" stop-color="#FFF4C6" stop-opacity="0.54"/><stop offset="48%" stop-color="#FFE49E" stop-opacity="0.22"/><stop offset="100%" stop-color="#FFE49E" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="dlGroundSunWave" x1="0" y1="0" x2="1" y2="0.32"><stop offset="0%" stop-color="#FFF4C6" stop-opacity="0"/><stop offset="22%" stop-color="#FFF2BF" stop-opacity="0.16"/><stop offset="50%" stop-color="#FFFBE4" stop-opacity="0.36"/><stop offset="78%" stop-color="#FFE69A" stop-opacity="0.14"/><stop offset="100%" stop-color="#FFE69A" stop-opacity="0"/></linearGradient>' +
+        '<linearGradient id="dlPlazaSunSheen" x1="0" y1="0" x2="1" y2="0.42"><stop offset="0%" stop-color="#FFF6CC" stop-opacity="0"/><stop offset="34%" stop-color="#FFEBA0" stop-opacity="0.52"/><stop offset="52%" stop-color="#FFFCE4" stop-opacity="0.68"/><stop offset="72%" stop-color="#FFE082" stop-opacity="0.38"/><stop offset="100%" stop-color="#FFE082" stop-opacity="0"/></linearGradient>' +
+        '<linearGradient id="dlRoofSunRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFDF2" stop-opacity="0.96"/><stop offset="55%" stop-color="#FFE89E" stop-opacity="0.72"/><stop offset="100%" stop-color="#FFE082" stop-opacity="0.12"/></linearGradient>' +
         '<linearGradient id="dlSnowField" x1="0.1" y1="0" x2="0.6" y2="1"><stop offset="0%" stop-color="#FCFEFF"/><stop offset="48%" stop-color="#EAF3FA"/><stop offset="100%" stop-color="#D2E4F1"/></linearGradient>' +
         '<linearGradient id="dlTextWash" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F8FCFF" stop-opacity="0.92"/><stop offset="72%" stop-color="#F8FCFF" stop-opacity="0.72"/><stop offset="100%" stop-color="#F8FCFF" stop-opacity="0"/></linearGradient>' +
         '<linearGradient id="dlMtnLit" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#D7E8F5"/></linearGradient>' +
@@ -961,20 +965,56 @@
         '<radialGradient id="dlEmerald" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#A8F2CB"/><stop offset="44%" stop-color="#1B8556"/><stop offset="100%" stop-color="#0B3D27"/></radialGradient>' +
         '<radialGradient id="dlLampGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFE69A" stop-opacity="0.88"/><stop offset="45%" stop-color="#FFD06B" stop-opacity="0.34"/><stop offset="100%" stop-color="#FFD06B" stop-opacity="0"/></radialGradient>' +
         '<radialGradient id="dlStarGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFDF0" stop-opacity="1"/><stop offset="40%" stop-color="#F5CA60" stop-opacity="0.62"/><stop offset="100%" stop-color="#F5CA60" stop-opacity="0"/></radialGradient>' +
+        '<clipPath id="dlSkyRightClip"><rect x="640" y="0" width="620" height="108"/></clipPath>' +
+        '<clipPath id="dlSleighSkyClip"><rect x="565" y="0" width="695" height="148"/></clipPath>' +
+        '<clipPath id="dlSnowSafeClip"><rect x="555" y="88" width="705" height="272"/></clipPath>' +
+        '<clipPath id="dlPlazaClip"><ellipse cx="868" cy="247" rx="164" ry="52"/></clipPath>' +
+        '<clipPath id="dlWinClipFrontR"><rect x="31" y="-22" width="8" height="8" rx="1"/></clipPath>' +
+        '<clipPath id="dlWinClipFrontL"><rect x="5" y="-22" width="8" height="8" rx="1"/></clipPath>' +
       '</defs>' +
       '<rect x="0" y="0" width="1260" height="106" fill="url(#dlSky)"/>' +
-      '<circle cx="170" cy="36" r="220" fill="url(#dlSun)"/>' +
+      '<circle cx="220" cy="34" r="230" fill="url(#dlSun)"/>' +
+      '<g pointer-events="none">' +
+        '<ellipse class="xmas-morning-sky-warmth" cx="885" cy="20" rx="285" ry="76" fill="url(#dlMorningSkyBloom)"/>' +
+      '</g>' +
       '<g class="xmas-parallax-far">' +
         '<g fill="#FFFFFF" opacity="0.52">' +
           '<path class="xmas-cloud xmas-cloud-1" d="M510 30 Q545 18 585 28 Q610 18 640 30 Z"/>' +
           '<path class="xmas-cloud xmas-cloud-2" d="M890 22 Q928 10 970 22 Q1002 14 1034 24 Z"/>' +
           '<path class="xmas-cloud xmas-cloud-3" d="M1085 38 Q1122 26 1164 38 Z" opacity="0.4"/>' +
         '</g>' +
+        '<g clip-path="url(#dlSkyRightClip)">' +
+          '<g class="xmas-bird-flock">' +
+            '<g class="xmas-bird b1" transform="translate(868 42)">' +
+              '<g class="xmas-bird-bob">' +
+                '<ellipse cx="0" cy="0" rx="2.7" ry="1.15" fill="#2A4966"/>' +
+                '<path class="xmas-bird-wing-l" d="M-0.5 0 Q-5.8 -6.2 -11.0 -1.7 Q-6.0 -2.8 -0.5 0.6 Z" fill="#2A4966"/>' +
+                '<path class="xmas-bird-wing-r" d="M0.5 0 Q5.6 -6.4 10.8 -1.9 Q5.8 -2.8 0.5 0.6 Z" fill="#2A4966"/>' +
+              '</g>' +
+            '</g>' +
+            '<g class="xmas-bird b2" transform="translate(842 52) scale(0.84)">' +
+              '<g class="xmas-bird-bob">' +
+                '<ellipse cx="0" cy="0" rx="2.7" ry="1.15" fill="#365775"/>' +
+                '<path class="xmas-bird-wing-l" d="M-0.5 0 Q-5.8 -6.2 -11.0 -1.7 Q-6.0 -2.8 -0.5 0.6 Z" fill="#365775"/>' +
+                '<path class="xmas-bird-wing-r" d="M0.5 0 Q5.6 -6.4 10.8 -1.9 Q5.8 -2.8 0.5 0.6 Z" fill="#365775"/>' +
+              '</g>' +
+            '</g>' +
+            '<g class="xmas-bird b3" transform="translate(894 55) scale(0.76)">' +
+              '<g class="xmas-bird-bob">' +
+                '<ellipse cx="0" cy="0" rx="2.7" ry="1.15" fill="#426584"/>' +
+                '<path class="xmas-bird-wing-l" d="M-0.5 0 Q-5.8 -6.2 -11.0 -1.7 Q-6.0 -2.8 -0.5 0.6 Z" fill="#426584"/>' +
+                '<path class="xmas-bird-wing-r" d="M0.5 0 Q5.6 -6.4 10.8 -1.9 Q5.8 -2.8 0.5 0.6 Z" fill="#426584"/>' +
+              '</g>' +
+            '</g>' +
+          '</g>' +
+        '</g>' +
         '<g>' +
           '<polygon points="0,98 118,34 148,98" fill="url(#dlMtnLit)"/><polygon points="118,34 148,98 258,98" fill="url(#dlMtnShade)"/>' +
           '<polygon points="222,96 364,22 396,96" fill="url(#dlMtnLit)"/><polygon points="364,22 396,96 518,96" fill="url(#dlMtnShade)"/><polygon points="364,22 320,56 346,52 362,64 378,50 398,58" fill="#FFFFFF" opacity="0.82"/>' +
           '<polygon points="528,98 690,26 724,98" fill="url(#dlMtnLit)"/><polygon points="690,26 724,98 860,98" fill="url(#dlMtnShade)"/><polygon points="690,26 650,58 678,54 696,68 720,52" fill="#FFFFFF" opacity="0.78"/>' +
+          '<path class="xmas-ridge-lit rl1" d="M558 84 L690 26 L702 52" fill="none" stroke="url(#dlRoofSunRim)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
           '<polygon points="828,98 996,18 1032,98" fill="url(#dlMtnLit)"/><polygon points="996,18 1032,98 1166,98" fill="url(#dlMtnShade)"/><polygon points="996,18 952,52 982,48 1002,64 1028,46 1054,56" fill="#FFFFFF" opacity="0.88"/>' +
+          '<path class="xmas-ridge-lit rl2" d="M862 82 L996 18 L1010 48" fill="none" stroke="url(#dlRoofSunRim)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
           '<polygon points="1116,98 1226,30 1264,98" fill="url(#dlMtnLit)"/><polygon points="1226,30 1264,98 1290,98" fill="url(#dlMtnShade)"/>' +
           '<rect x="0" y="76" width="1260" height="28" fill="#EBF5FC" opacity="0.45"/>' +
         '</g>' +
@@ -983,6 +1023,11 @@
       '<rect x="0" y="102" width="590" height="258" fill="url(#dlTextWash)"/>' +
       '<path d="M510 116 Q840 98 1260 132 L1260 174 Q890 146 510 158 Z" fill="#DAEAF5" opacity="0.62"/>' +
       '<path d="M540 202 Q770 184 1090 218 L1260 228 L1260 278 Q880 236 540 248 Z" fill="#DCECF6" opacity="0.46"/>' +
+      '<g clip-path="url(#dlSnowSafeClip)" pointer-events="none">' +
+        '<g class="xmas-village-sun-sweep">' +
+          '<polygon points="500,86 730,86 920,360 660,360" fill="url(#dlGroundSunWave)"/>' +
+        '</g>' +
+      '</g>' +
       '<g class="dl-forest"></g>' +
       '<g>' +
         '<path d="M180 364 C290 326, 456 322, 566 292 C666 265, 728 256, 804 250" fill="none" stroke="#BBD2E4" stroke-width="64" stroke-linecap="round"/>' +
@@ -998,38 +1043,96 @@
         '<ellipse cx="868" cy="246" rx="146" ry="46" fill="#EBF2F7" stroke="#C1D3E2" stroke-width="1.4" stroke-dasharray="10 6"/>' +
         '<ellipse cx="868" cy="245" rx="118" ry="36" fill="#F5F9FC" stroke="#B7CFE2" stroke-width="1.5" stroke-dasharray="7 5"/>' +
         '<g class="dl-pavers"></g>' +
+        '<g clip-path="url(#dlPlazaClip)" pointer-events="none">' +
+          '<g class="xmas-plaza-sun-glint">' +
+            '<ellipse cx="868" cy="248" rx="96" ry="20" transform="rotate(-14 868 248)" fill="url(#dlPlazaSunSheen)"/>' +
+            '<ellipse cx="834" cy="256" rx="52" ry="11" transform="rotate(-12 834 256)" fill="url(#dlPlazaSunSheen)" opacity="0.78"/>' +
+          '</g>' +
+        '</g>' +
       '</g>' +
       '<g class="dl-houses"></g>' +
       '<g class="dl-lamps"></g>' +
-      '<g transform="translate(702 188) rotate(-10)" fill="#7EA4C4">' +
-        '<g class="xmas-sleigh-shadow" opacity="0.30">' +
-          '<ellipse cx="0" cy="0" rx="24" ry="6.5"/><path d="M18 -1 L110 -12" stroke="#7EA4C4" stroke-width="1.8" opacity="0.65"/>' +
-          '<ellipse cx="44" cy="-4" rx="11" ry="4"/><ellipse cx="72" cy="-7" rx="11" ry="4"/><ellipse cx="100" cy="-10" rx="11" ry="4"/>' +
+      '<g clip-path="url(#dlSnowSafeClip)" pointer-events="none">' +
+        '<g transform="translate(865 184)" fill="#7EA4C4">' +
+          '<g class="xmas-sleigh-shadow-route">' +
+            '<g class="xmas-sleigh-shadow-depth">' +
+              '<g transform="translate(-44 2)">' +
+                '<ellipse cx="0" cy="0" rx="22" ry="5.6"/><path d="M18 -1 L106 -10" stroke="#7EA4C4" stroke-width="1.6" opacity="0.58"/>' +
+                '<ellipse cx="44" cy="-4" rx="10" ry="3.4"/><ellipse cx="72" cy="-7" rx="10" ry="3.4"/><ellipse cx="100" cy="-10" rx="10" ry="3.4"/>' +
+              '</g>' +
+            '</g>' +
+          '</g>' +
         '</g>' +
       '</g>' +
       '<g class="dl-plaza-tree" transform="translate(868 248)"></g>' +
       '<g class="dl-plaza-life"></g>' +
-      '<g transform="translate(650 70) rotate(-11)">' +
-        '<g class="xmas-sleigh-float">' +
-          '<path d="M-86 14 Q-48 8 -14 4" fill="none" stroke="#D9A441" stroke-width="1.8" stroke-dasharray="3 6" stroke-linecap="round" opacity="0.72"/>' +
-          '<circle cx="-62" cy="11" r="2" fill="#F2C864" opacity="0.9"/><circle cx="-36" cy="7" r="1.5" fill="#FFF3C4"/>' +
-          '<path d="M-24 14 L18 6 C25 4 28 0 26 -4" fill="none" stroke="#B77D16" stroke-width="2.6" stroke-linecap="round"/>' +
-          '<path d="M-18 19 L22 11 C29 9 32 5 30 1" fill="none" stroke="#9A6914" stroke-width="2.1" stroke-linecap="round"/>' +
-          '<polygon points="-24,6 16,-4 25,8 -15,18" fill="#7D131B"/>' +
-          '<polygon points="-20,0 16,-8 22,2 -14,10" fill="#B51F2A" stroke="#F4CE74" stroke-width="1.2"/>' +
-          '<polygon points="-14,-1 12,-7 16,1 -10,7" fill="#D93644"/>' +
-          '<ellipse cx="-10" cy="-2" rx="7" ry="5.2" fill="#14563B"/><ellipse cx="-8" cy="-3" rx="4" ry="2.6" fill="#218059"/>' +
-          '<circle cx="2" cy="-5" r="4.6" fill="#C82534"/><circle cx="3" cy="-8" r="3.4" fill="#F5D3B3"/>' +
-          '<path d="M0 -10 C2 -14 7 -13 8 -9 Z" fill="#C82534"/><circle cx="-1" cy="-12" r="1.6" fill="#FFFFFF"/>' +
-          '<path d="M18 -1 Q46 -3 108 -10" fill="none" stroke="#6E472B" stroke-width="1.15" opacity="0.88"/>' +
-          '<path d="M21 3 Q48 1 108 -8" fill="none" stroke="#6E472B" stroke-width="0.95" opacity="0.72"/>' +
-          '<g transform="translate(46 -4)"><ellipse cx="0" cy="0" rx="11.5" ry="4.8" fill="#724628"/><path d="M7 -1 L12 -5 L15 -4 L13 0 Z" fill="#855534"/><path d="M12 -5 L11 -10 M12 -8 L15 -10 M11 -5 L8 -9" fill="none" stroke="#4D2E1A" stroke-width="1.1" stroke-linecap="round"/><path d="M-7 3 L-11 8 M4 3 L8 8 M-4 -3 L-8 -7 M6 -3 L10 -6" stroke="#5A361E" stroke-width="1.5" stroke-linecap="round"/></g>' +
-          '<g transform="translate(74 -7)"><ellipse cx="0" cy="0" rx="11.5" ry="4.8" fill="#6B4024"/><path d="M7 -1 L12 -5 L15 -4 L13 0 Z" fill="#855534"/><path d="M12 -5 L11 -10 M12 -8 L15 -10 M11 -5 L8 -9" fill="none" stroke="#4D2E1A" stroke-width="1.1" stroke-linecap="round"/><path d="M-7 3 L-11 8 M4 3 L8 8 M-4 -3 L-8 -7 M6 -3 L10 -6" stroke="#5A361E" stroke-width="1.5" stroke-linecap="round"/></g>' +
-          '<g transform="translate(102 -10)"><ellipse cx="0" cy="0" rx="12" ry="5" fill="#633A20"/><path d="M7 -1 L13 -5 L16 -4 L13 0 Z" fill="#855534"/><path d="M13 -5 L12 -11 M13 -8 L16 -10 M12 -5 L9 -9" fill="none" stroke="#4D2E1A" stroke-width="1.15" stroke-linecap="round"/><path d="M-7 3 L-11 8 M4 3 L8 8 M-4 -3 L-8 -7 M6 -3 L10 -6" stroke="#5A361E" stroke-width="1.5" stroke-linecap="round"/><circle cx="16.5" cy="-3.5" r="4" fill="#E63946" opacity="0.35"/><circle cx="16.5" cy="-3.5" r="1.9" fill="#E63946"/></g>' +
+      '<g clip-path="url(#dlSleighSkyClip)" pointer-events="none">' +
+        '<g transform="translate(865 50)">' +
+          '<g class="xmas-sleigh-route">' +
+            '<g class="xmas-sleigh-depth">' +
+              '<g class="xmas-sleigh-bob">' +
+                '<g transform="translate(-44 2)">' +
+                  '<g class="xmas-sleigh-snow-envelope">' +
+                    '<circle class="xmas-sleigh-snow sn1" cx="-34" cy="9" r="1.35" fill="#FFFFFF"/>' +
+                    '<circle class="xmas-sleigh-snow sn2" cx="-46" cy="13" r="1.05" fill="#EBF6FF"/>' +
+                  '</g>' +
+                  '<path d="M-24 14 L18 6 C25 4 28 0 26 -4" fill="none" stroke="#9B6610" stroke-width="2.7" stroke-linecap="round"/>' +
+                  '<path d="M-18 19 L22 11 C29 9 32 5 30 1" fill="none" stroke="#7F520B" stroke-width="2.1" stroke-linecap="round"/>' +
+                  '<polygon points="-24,6 16,-4 25,8 -15,18" fill="#6F0F17"/>' +
+                  '<polygon points="-20,0 16,-8 22,2 -14,10" fill="#B51B27" stroke="#F6D27A" stroke-width="1.35"/>' +
+                  '<polygon points="-14,-1 12,-7 16,1 -10,7" fill="#DC3545"/>' +
+                  '<ellipse cx="-10" cy="-2" rx="7.2" ry="5.3" fill="#124E35" stroke="#0B3624" stroke-width="0.45"/><ellipse cx="-8" cy="-3" rx="4" ry="2.6" fill="#218059"/>' +
+                  '<circle cx="2" cy="-5" r="4.8" fill="#C41E2E" stroke="#7A1019" stroke-width="0.45"/>' +
+                  '<ellipse cx="3.2" cy="-4.6" rx="2.6" ry="2.1" fill="#FFFFFF"/>' +
+                  '<circle cx="3" cy="-8.2" r="3.4" fill="#F5D3B3"/>' +
+                  '<path d="M-0.5 -10 C2 -14.5 7.5 -13.5 8.5 -9 Z" fill="#C41E2E" stroke="#7A1019" stroke-width="0.4"/><circle cx="-1.2" cy="-12" r="1.7" fill="#FFFFFF"/>' +
+                  '<g class="xmas-sleigh-reins">' +
+                    '<path d="M18 -1 Q46 -3 108 -10" fill="none" stroke="#53331D" stroke-width="1.25" opacity="0.92"/>' +
+                    '<path d="M21 3 Q48 1 108 -8" fill="none" stroke="#53331D" stroke-width="1.0" opacity="0.78"/>' +
+                  '</g>' +
+                  '<g transform="translate(46 -4)">' +
+                    '<g class="xmas-reindeer-motion r1">' +
+                      '<path class="xmas-reindeer-legs-b r1" d="M-6 2.5 L-10.5 8.5 M-4 -2.5 L-8.5 -6.5" stroke="#4D2C16" stroke-width="1.6" stroke-linecap="round"/>' +
+                      '<path class="xmas-reindeer-legs-f r1" d="M5 2.5 L9.5 8.5 M6 -2.5 L10.5 -5.8" stroke="#4D2C16" stroke-width="1.6" stroke-linecap="round"/>' +
+                      '<g class="xmas-reindeer-body r1">' +
+                        '<ellipse cx="0" cy="0" rx="11.5" ry="4.8" fill="#6D4123" stroke="#422411" stroke-width="0.45"/>' +
+                        '<path d="M7 -1 L12 -5 L15 -4 L13 0 Z" fill="#7E4E2D"/>' +
+                        '<path d="M12 -5 L11 -10 M12 -8 L15 -10 M11 -5 L8 -9" fill="none" stroke="#422411" stroke-width="1.15" stroke-linecap="round"/>' +
+                      '</g>' +
+                    '</g>' +
+                  '</g>' +
+                  '<g transform="translate(74 -7)">' +
+                    '<g class="xmas-reindeer-motion r2">' +
+                      '<path class="xmas-reindeer-legs-b r2" d="M-6 2.5 L-10.5 8.5 M-4 -2.5 L-8.5 -6.5" stroke="#4D2C16" stroke-width="1.6" stroke-linecap="round"/>' +
+                      '<path class="xmas-reindeer-legs-f r2" d="M5 2.5 L9.5 8.5 M6 -2.5 L10.5 -5.8" stroke="#4D2C16" stroke-width="1.6" stroke-linecap="round"/>' +
+                      '<g class="xmas-reindeer-body r2">' +
+                        '<ellipse cx="0" cy="0" rx="11.5" ry="4.8" fill="#643B1F" stroke="#422411" stroke-width="0.45"/>' +
+                        '<path d="M7 -1 L12 -5 L15 -4 L13 0 Z" fill="#7E4E2D"/>' +
+                        '<path d="M12 -5 L11 -10 M12 -8 L15 -10 M11 -5 L8 -9" fill="none" stroke="#422411" stroke-width="1.15" stroke-linecap="round"/>' +
+                      '</g>' +
+                    '</g>' +
+                  '</g>' +
+                  '<g transform="translate(102 -10)">' +
+                    '<g class="xmas-reindeer-motion r3">' +
+                      '<path class="xmas-reindeer-legs-b r3" d="M-6 2.5 L-10.5 8.5 M-4 -2.5 L-8.5 -6.5" stroke="#4D2C16" stroke-width="1.6" stroke-linecap="round"/>' +
+                      '<path class="xmas-reindeer-legs-f r3" d="M5 2.5 L9.5 8.5 M6 -2.5 L10.5 -5.8" stroke="#4D2C16" stroke-width="1.6" stroke-linecap="round"/>' +
+                      '<g class="xmas-reindeer-body r3">' +
+                        '<ellipse cx="0" cy="0" rx="12" ry="5" fill="#5B341B" stroke="#3D200E" stroke-width="0.45"/>' +
+                        '<path d="M7 -1 L13 -5 L16 -4 L13 0 Z" fill="#7E4E2D"/>' +
+                        '<path d="M13 -5 L12 -11 M13 -8 L16 -10 M12 -5 L9 -9" fill="none" stroke="#3D200E" stroke-width="1.2" stroke-linecap="round"/>' +
+                        '<circle cx="16.5" cy="-3.5" r="3.4" fill="#E63946" opacity="0.30"/><circle cx="16.5" cy="-3.5" r="1.95" fill="#E63946"/>' +
+                      '</g>' +
+                    '</g>' +
+                  '</g>' +
+                '</g>' +
+              '</g>' +
+            '</g>' +
+          '</g>' +
         '</g>' +
       '</g>' +
+      '<g class="dl-snow-sparkles" pointer-events="none"></g>' +
       '<g class="xmas-parallax-near"><g class="dl-fg-pines"></g></g>' +
-      '<g class="dl-motes" fill="#FFFFFF" opacity="0.82"></g>';
+      '<g class="dl-motes" fill="#FFFDF4" opacity="0.72" pointer-events="none"></g>';
 
     function add(parent, tag, attrs) {
       var el = svgEl(tag, attrs);
@@ -1057,7 +1160,8 @@
     var vh = svg.querySelector('.dl-houses');
     function house(x, y, s, roof, idx) {
       var vCls = ' v' + ((idx % 3) + 1);
-      var g = add(vh, 'g', { transform: 'translate(' + x + ' ' + y + ') scale(' + s + ')' });
+      var rwCls = (idx === 2 || idx === 4) ? 'rw1' : (idx === 0 ? 'rw2' : 'rw3');
+      var g = add(vh, 'g', { transform: 'translate(' + x + ' ' + y + ') scale(' + s + ')', 'class': 'dl-house h' + idx });
       add(g, 'polygon', { points: '0,0 64,0 92,14 28,14', fill: '#88ABCA', opacity: '0.48' });
       add(g, 'polygon', { points: '0,0 44,0 44,-28 0,-28', fill: '#F5E7D6' });
       add(g, 'polygon', { points: '0,0 44,0 44,-8 0,-8', fill: '#B6A99C' });
@@ -1067,14 +1171,37 @@
       add(g, 'circle', { cx: '21.5', cy: '-9', r: '2.4', fill: 'none', stroke: '#1E7B53', 'stroke-width': '1.5' });
       add(g, 'rect', { x: '5', y: '-22', width: '8', height: '8', rx: '1', fill: '#FFD575', stroke: '#6E472B', 'stroke-width': '1' });
       add(g, 'rect', { x: '31', y: '-22', width: '8', height: '8', rx: '1', fill: '#FFD575', stroke: '#6E472B', 'stroke-width': '1' });
+      // Window glints synchronized strictly with the 32s Morning Light wave (West -> East)
+      if (idx === 2 || idx === 4) {
+        var wClipR = add(g, 'g', { 'clip-path': 'url(#dlWinClipFrontR)' });
+        add(wClipR, 'polygon', { points: '31,-23 34.4,-23 31.2,-13 27.8,-13', fill: '#FFFDF0', 'class': 'xmas-win-glint ' + (idx === 2 ? 'wg1' : 'wg2') });
+      }
+      if (idx === 1 || idx === 3) {
+        var wClipL = add(g, 'g', { 'clip-path': 'url(#dlWinClipFrontL)' });
+        add(wClipL, 'polygon', { points: '5,-23 8.4,-23 5.2,-13 1.8,-13', fill: '#FFFDF0', 'class': 'xmas-win-glint ' + (idx === 1 ? 'wg3' : 'wg4') });
+      }
       add(g, 'polygon', { points: '52,-20 61,-24 61,-15 52,-11', fill: '#F5C45E', stroke: '#6E472B', 'stroke-width': '0.9' });
       add(g, 'rect', { x: '48', y: '-48', width: '8', height: '18', fill: '#7D3C2C' });
       add(g, 'rect', { x: '46.5', y: '-50', width: '11', height: '3.5', rx: '1.2', fill: '#FFFFFF' });
-      add(g, 'circle', { cx: '53', cy: '-56', r: '3.5', fill: '#FFFFFF', opacity: '0.58', 'class': 'xmas-smoke-puff p1' + vCls });
-      add(g, 'circle', { cx: '58', cy: '-63', r: '4.6', fill: '#FFFFFF', opacity: '0.40', 'class': 'xmas-smoke-puff p2' + vCls });
+      // Organic cool-white winter chimney smoke (non-circular wisps, staggered across houses)
+      add(g, 'ellipse', { cx: '52.5', cy: '-55', rx: '4.1', ry: '2.9', transform: 'rotate(-12 52.5 -55)', fill: '#B7D0E4', opacity: '0.52', 'class': 'xmas-smoke-puff p1' + vCls });
+      add(g, 'ellipse', { cx: '56.8', cy: '-62.5', rx: '5.5', ry: '3.7', transform: 'rotate(-16 56.8 -62.5)', fill: '#C5DAEB', opacity: '0.44', 'class': 'xmas-smoke-puff p2' + vCls });
+      add(g, 'ellipse', { cx: '61.5', cy: '-71', rx: '6.6', ry: '4.2', transform: 'rotate(-18 61.5 -71)', fill: '#D4E4F2', opacity: '0.36', 'class': 'xmas-smoke-puff p3' + vCls });
       add(g, 'polygon', { points: '-6,-26 22,-48 50,-26', fill: roof });
       add(g, 'polygon', { points: '22,-48 73,-34 50,-26', fill: '#FFFFFF' });
       add(g, 'path', { d: 'M-6 -26 L22 -48 L50 -26 C40 -22 30 -27 22 -24 C12 -27 4 -22 -6 -26 Z', fill: '#F4FAFF', stroke: '#B8CFE2', 'stroke-width': '1' });
+      // Morning Light Stage 3: sunlit rooftop snow-edge rim highlight (staggered West -> East)
+      add(g, 'path', { d: 'M-4 -27 L22 -47.5 L48 -27.5', fill: 'none', stroke: 'url(#dlRoofSunRim)', 'stroke-width': '2.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'class': 'xmas-roof-sun-rim ' + rwCls });
+      add(g, 'polygon', { points: '22,-48 48,-40 42,-29 14,-31', fill: '#FFF4C8', 'class': 'xmas-roof-sun-rim ' + rwCls });
+      if (idx === 3) {
+        var flagG = add(g, 'g', { 'class': 'xmas-roof-flag-wrap' });
+        add(flagG, 'line', { x1: '22', y1: '-47', x2: '22', y2: '-64', stroke: '#4A3324', 'stroke-width': '1.45', 'stroke-linecap': 'round' });
+        add(flagG, 'circle', { cx: '22', cy: '-64.6', r: '1.4', fill: '#E5B342' });
+        var pennant = add(flagG, 'g', { 'class': 'xmas-roof-flag' });
+        add(pennant, 'path', { d: 'M22.4 -63.4 Q30.2 -61.8 39.2 -59.2 Q30.4 -57.0 22.4 -54.8 Z', fill: '#A31C26' });
+        add(pennant, 'path', { d: 'M22.4 -63.4 Q30.2 -61.8 39.2 -59.2 L22.4 -59.6 Z', fill: '#C8323E', opacity: '0.72' });
+        add(pennant, 'path', { d: 'M22.6 -59.3 L34.2 -59.2', stroke: '#F4CE74', 'stroke-width': '0.9', opacity: '0.85' });
+      }
     }
     house(712, 134, 0.56, '#A84A4F', 0);
     house(982, 128, 0.62, '#2A6E52', 1);
@@ -1096,9 +1223,12 @@
     add(pt, 'ellipse', { cx: '32', cy: '8', rx: '84', ry: '22', fill: '#7EA4C4', opacity: '0.48' });
     add(pt, 'rect', { x: '-11', y: '-12', width: '22', height: '24', rx: '3', fill: '#5E3820' });
     var ptCanopy = add(pt, 'g', { 'class': 'xmas-plaza-tree-canopy' });
-    [{ top: -64, bot: -4, hw: 70, g: 'url(#dlPine1)', sw: 4.6 }, { top: -98, bot: -42, hw: 58, g: 'url(#dlPine2)', sw: 4.2 }, { top: -128, bot: -74, hw: 46, g: 'url(#dlPine1)', sw: 3.8 }, { top: -154, bot: -102, hw: 34, g: 'url(#dlPine3)', sw: 3.4 }, { top: -174, bot: -130, hw: 21, g: 'url(#dlPine3)', sw: 2.8 }].forEach(function (t) {
+    [{ top: -64, bot: -4, hw: 70, g: 'url(#dlPine1)', sw: 4.6 }, { top: -98, bot: -42, hw: 58, g: 'url(#dlPine2)', sw: 4.2 }, { top: -128, bot: -74, hw: 46, g: 'url(#dlPine1)', sw: 3.8 }, { top: -154, bot: -102, hw: 34, g: 'url(#dlPine3)', sw: 3.4 }, { top: -174, bot: -130, hw: 21, g: 'url(#dlPine3)', sw: 2.8 }].forEach(function (t, ti) {
       add(ptCanopy, 'path', { d: 'M0 ' + t.top + ' L-' + t.hw + ' ' + t.bot + ' Q-' + (t.hw * 0.5) + ' ' + (t.bot + 14) + ' 0 ' + (t.bot + 6) + ' Q' + (t.hw * 0.5) + ' ' + (t.bot + 14) + ' ' + t.hw + ' ' + t.bot + ' Z', fill: t.g });
       add(ptCanopy, 'path', { d: 'M-' + (t.hw * 0.86) + ' ' + (t.bot - 1) + ' Q-' + (t.hw * 0.44) + ' ' + (t.bot + 11) + ' 0 ' + (t.bot + 4) + ' Q' + (t.hw * 0.44) + ' ' + (t.bot + 11) + ' ' + (t.hw * 0.84) + ' ' + (t.bot - 2), fill: 'none', stroke: '#FFFFFF', 'stroke-width': t.sw, 'stroke-linecap': 'round', opacity: '0.93' });
+      if (ti >= 1 && ti <= 3) {
+        add(ptCanopy, 'path', { d: 'M-' + (t.hw * 0.80) + ' ' + (t.bot - 2) + ' Q-' + (t.hw * 0.44) + ' ' + (t.bot + 8) + ' -2 ' + (t.bot + 3), fill: 'none', stroke: '#FFF4C2', 'stroke-width': (t.sw * 0.65).toFixed(1), 'stroke-linecap': 'round', 'class': 'xmas-tree-sun-rim' });
+      }
     });
     add(ptCanopy, 'path', { d: 'M-18 -134 Q2 -124 20 -132 M-32 -100 Q0 -84 36 -96 M-48 -60 Q2 -40 52 -56 M-62 -20 Q0 4 64 -16', fill: 'none', stroke: '#F4CE74', 'stroke-width': '2', 'stroke-linecap': 'round', opacity: '0.9' });
     [[-24,-22,6.5,'Ruby'],[6,-14,7,'Gold'],[38,-22,6,'Emerald'],[-38,-56,6.2,'Gold'],[-2,-48,6.8,'Ruby'],[28,-58,5.8,'Ruby'],[-18,-92,5.6,'Emerald'],[18,-86,5.8,'Gold'],[-8,-122,4.8,'Ruby'],[12,-116,4.6,'Gold']].forEach(function (b) {
@@ -1127,6 +1257,7 @@
     pGift(36, 4, 16, 12, '#B51F2A', '#FFFFFF');
 
     var pl = svg.querySelector('.dl-plaza-life');
+    // Stationary snowman with gently fluttering scarf
     add(pl, 'ellipse', { cx: '788', cy: '263', rx: '14', ry: '4.5', fill: '#7EA4C4', opacity: '0.52' });
     add(pl, 'path', { d: 'M773 248 L764 240 M793 248 L802 241', stroke: '#5C3B24', 'stroke-width': '1.6', 'stroke-linecap': 'round' });
     add(pl, 'circle', { cx: '783', cy: '252', r: '10', fill: '#FFFFFF', stroke: '#AEC7DC', 'stroke-width': '1' });
@@ -1135,18 +1266,45 @@
     add(pl, 'circle', { cx: '785.2', cy: '236.5', r: '0.9', fill: '#1E293B' });
     add(pl, 'path', { d: 'M783 238 L789 239.2 L783 240.2 Z', fill: '#EA7A2A' });
     add(pl, 'rect', { x: '777', y: '242', width: '12', height: '3.2', rx: '1.6', fill: '#C82534' });
+    add(pl, 'path', { d: 'M787 243.5 Q794 245 797 249 L793.5 250.5 Q791 247 786.5 245.5 Z', fill: '#C82534', 'class': 'xmas-snowman-scarf' });
     add(pl, 'rect', { x: '776', y: '230', width: '14', height: '2.5', rx: '1', fill: '#222E3C' });
     add(pl, 'rect', { x: '778.5', y: '223', width: '9', height: '7.5', rx: '1', fill: '#222E3C' });
-    [[814,274,'#9E1B24','#F2C864'],[830,278,'#1B4965','#FFFFFF'],[934,262,'#14563B','#E63946'],[948,268,'#C86D2D','#FFF3D4'],[968,256,'#7C394A','#FFD27A'],[680,274,'#1B4965','#E63946'],[756,262,'#9E1B24','#FFFFFF']].forEach(function (v) {
-      add(pl, 'ellipse', { cx: v[0] + 5, cy: v[1] + 1, rx: '6.5', ry: '2.2', fill: '#7EA4C4', opacity: '0.52' });
+
+    // Quiet stationary villagers conversing / admiring the plaza
+    [[804,273,'#9E1B24','#F2C864'],[819,276,'#1B4965','#FFFFFF'],[754,261,'#9E1B24','#FFFFFF'],[948,270,'#C86D2D','#FFF3D4']].forEach(function (v) {
+      add(pl, 'ellipse', { cx: v[0] + 5, cy: v[1] + 1, rx: '6.2', ry: '2.1', fill: '#7EA4C4', opacity: '0.50' });
       add(pl, 'path', { d: 'M' + (v[0] - 4) + ' ' + v[1] + ' L' + (v[0] - 3) + ' ' + (v[1] - 13) + ' Q' + v[0] + ' ' + (v[1] - 15) + ' ' + (v[0] + 3) + ' ' + (v[1] - 13) + ' L' + (v[0] + 4) + ' ' + v[1] + ' Z', fill: v[2] });
       add(pl, 'circle', { cx: v[0], cy: v[1] - 17, r: '3.2', fill: '#F0CEB2' });
       add(pl, 'path', { d: 'M' + (v[0] - 3.2) + ' ' + (v[1] - 18) + ' Q' + v[0] + ' ' + (v[1] - 24) + ' ' + (v[0] + 3.2) + ' ' + (v[1] - 18) + ' Z', fill: v[3] });
     });
 
+    // P0.3 Living Plaza Activity #1: Villager strolling along the snow road & southern plaza walkway
+    var strollerAnchor = add(pl, 'g', { transform: 'translate(682 274)' });
+    var strollerRoute = add(strollerAnchor, 'g', { 'class': 'xmas-walker-stroll-route' });
+    add(strollerRoute, 'ellipse', { cx: '4.5', cy: '1.2', rx: '6.5', ry: '2.2', fill: '#7EA4C4', opacity: '0.52' });
+    var strollerStep = add(strollerRoute, 'g', { 'class': 'xmas-walker-stroll-step' });
+    add(strollerStep, 'path', { d: 'M-4 0 L-3 -13 Q0 -15 3 -13 L4 0 Z', fill: '#1B4965' });
+    add(strollerStep, 'rect', { x: '-3.2', y: '-13.2', width: '6.4', height: '2.2', rx: '1', fill: '#F4CE74' });
+    add(strollerStep, 'circle', { cx: '0', cy: '-17', r: '3.2', fill: '#F0CEB2' });
+    add(strollerStep, 'path', { d: 'M-3.2 -18 Q0 -24 3.2 -18 Z', fill: '#C82534' });
+
+    // P0.3 Living Plaza Activity #2: Villager bringing a wrapped gift to the central Christmas tree
+    var giftAnchor = add(pl, 'g', { transform: 'translate(966 258)' });
+    var giftRoute = add(giftAnchor, 'g', { 'class': 'xmas-walker-gift-route' });
+    add(giftRoute, 'ellipse', { cx: '4.5', cy: '1.2', rx: '6.5', ry: '2.2', fill: '#7EA4C4', opacity: '0.52' });
+    var giftBody = add(giftRoute, 'g', { 'class': 'xmas-walker-gift-body' });
+    add(giftBody, 'path', { d: 'M-4 0 L-3 -13 Q0 -15 3 -13 L4 0 Z', fill: '#14563B' });
+    add(giftBody, 'rect', { x: '-3.2', y: '-13.2', width: '6.4', height: '2.1', rx: '1', fill: '#C82534' });
+    add(giftBody, 'circle', { cx: '0', cy: '-17', r: '3.2', fill: '#F0CEB2' });
+    add(giftBody, 'path', { d: 'M-3.2 -18 Q0 -24 3.2 -18 Z', fill: '#F2C864' });
+    var carriedGift = add(giftBody, 'g', { 'class': 'xmas-carried-gift' });
+    add(carriedGift, 'rect', { x: '-8.2', y: '-11.5', width: '6.2', height: '5.2', rx: '0.9', fill: '#C82534', stroke: '#7D131B', 'stroke-width': '0.5' });
+    add(carriedGift, 'rect', { x: '-5.7', y: '-11.5', width: '1.2', height: '5.2', fill: '#F4CE74' });
+    add(carriedGift, 'rect', { x: '-8.2', y: '-9.4', width: '6.2', height: '1.1', fill: '#F4CE74' });
+
     var fgP = svg.querySelector('.dl-fg-pines');
     function fgPine(x, y, h, w, idx) {
-      var g = add(fgP, 'g');
+      var g = add(fgP, 'g', { 'class': 'dl-fg-pine-wrap fp' + idx });
       add(g, 'ellipse', { cx: x + 12, cy: y - 4, rx: w * 0.56, ry: '18', fill: '#7D9FB9', opacity: '0.36' });
       var canopy = add(g, 'g', { 'class': 'xmas-fg-pine p' + ((idx % 3) + 1) });
       [{ top: y - h * 0.48, bot: y + 10, hw: w * 0.56, c: '#0B3A26', sw: 5.5 }, { top: y - h * 0.72, bot: y - h * 0.24, hw: w * 0.45, c: '#114D34', sw: 4.8 }, { top: y - h * 0.90, bot: y - h * 0.50, hw: w * 0.34, c: '#166143', sw: 4.2 }, { top: y - h, bot: y - h * 0.72, hw: w * 0.22, c: '#1F7A54', sw: 3.6 }].forEach(function (t) {
@@ -1154,13 +1312,60 @@
         add(canopy, 'path', { d: 'M' + (x - t.hw * 0.88) + ' ' + (t.bot - 1) + ' Q' + (x - t.hw * 0.44) + ' ' + (t.bot + 11) + ' ' + (x - t.hw * 0.04) + ' ' + (t.bot + 3) + ' Q' + (x + t.hw * 0.40) + ' ' + (t.bot + 11) + ' ' + (x + t.hw * 0.82) + ' ' + (t.bot - 3), fill: 'none', stroke: '#FFFFFF', 'stroke-width': t.sw, 'stroke-linecap': 'round', opacity: '0.92' });
         add(canopy, 'path', { d: 'M' + x + ' ' + t.top + ' L' + (x - t.hw * 0.34) + ' ' + (t.top + (t.bot - t.top) * 0.42) + ' L' + (x - t.hw * 0.08) + ' ' + (t.top + (t.bot - t.top) * 0.34) + ' Z', fill: '#F2FAFF', opacity: '0.78' });
       });
+
+      // Micro-storytelling: calm winter robin perched on left upper snow bough of Pine 0
+      if (idx === 0) {
+        var bx = x - w * 0.21;
+        var by = y - h * 0.728;
+        var birdG = add(canopy, 'g', { transform: 'translate(' + bx.toFixed(1) + ' ' + by.toFixed(1) + ') scale(1.25)', 'class': 'xmas-perched-bird' });
+        add(birdG, 'path', { d: 'M-1.2 1.2 L-1.8 3.2 M1.2 1.2 L1.6 3.2', stroke: '#2E4052', 'stroke-width': '0.95', 'stroke-linecap': 'round' });
+        add(birdG, 'path', { d: 'M2.2 0.1 L7.2 2.2 L6.2 0.2 Z', fill: '#2E4052', 'class': 'xmas-perched-bird-tail' });
+        add(birdG, 'ellipse', { cx: '0', cy: '-0.6', rx: '3.8', ry: '2.45', fill: '#A83C32' });
+        add(birdG, 'path', { d: 'M-1.4 -1.6 Q1.4 -2.5 3.6 -0.4 Q1.0 1.2 -1.4 -0.4 Z', fill: '#334658', 'class': 'xmas-perched-bird-wing' });
+        var headG = add(birdG, 'g', { 'class': 'xmas-perched-bird-head' });
+        add(headG, 'circle', { cx: '-3.1', cy: '-2.7', r: '2.05', fill: '#7D322A' });
+        add(headG, 'polygon', { points: '-4.9,-2.8 -7.2,-2.1 -4.8,-1.5', fill: '#2E4052' });
+      }
+
+      // Micro-event: snow slipping & falling off pine branch tip (Pine 0 & Pine 1, rare & staggered)
+      if (idx === 0 || idx === 1) {
+        var isRightSide = idx === 0;
+        var tipX = isRightSide ? (x + w * 0.30) : (x - w * 0.36);
+        var tipY = isRightSide ? (y - h * 0.50) : (y - h * 0.54);
+        var sdCls = isRightSide ? 'sd1' : 'sd2';
+
+        var bTip = add(canopy, 'g', { 'class': 'xmas-branch-tip ' + sdCls });
+        var bPath = isRightSide
+          ? 'M' + (tipX - 15).toFixed(1) + ' ' + (tipY - 4).toFixed(1) + ' Q' + (tipX - 4).toFixed(1) + ' ' + (tipY + 1.5).toFixed(1) + ' ' + (tipX + 2.5).toFixed(1) + ' ' + (tipY - 1).toFixed(1)
+          : 'M' + (tipX + 17).toFixed(1) + ' ' + (tipY - 4).toFixed(1) + ' Q' + (tipX + 4).toFixed(1) + ' ' + (tipY + 1.5).toFixed(1) + ' ' + (tipX - 3.5).toFixed(1) + ' ' + (tipY - 1).toFixed(1);
+        add(bTip, 'path', { d: bPath, fill: 'none', stroke: '#145C3E', 'stroke-width': '3.8', 'stroke-linecap': 'round' });
+        add(bTip, 'path', { d: bPath, fill: 'none', stroke: '#FFFFFF', 'stroke-width': '2.5', 'stroke-linecap': 'round', opacity: '0.94' });
+
+        var sdG = add(g, 'g', { transform: 'translate(' + tipX.toFixed(1) + ' ' + tipY.toFixed(1) + ')', 'class': 'xmas-snow-drop ' + sdCls });
+        add(sdG, 'ellipse', { cx: '0', cy: '-1.8', rx: '6.0', ry: '2.8', fill: '#FFFFFF', stroke: '#BFD7EA', 'stroke-width': '0.7', 'class': 'xmas-drop-clump' });
+        add(sdG, 'circle', { cx: '-2', cy: '2', r: '2.3', fill: '#FFFFFF', 'class': 'xmas-drop-flake f1' });
+        add(sdG, 'circle', { cx: '1.4', cy: '3', r: '1.9', fill: '#F0F8FF', 'class': 'xmas-drop-flake f2' });
+        add(sdG, 'circle', { cx: '3.6', cy: '1.2', r: '1.5', fill: '#FFFFFF', 'class': 'xmas-drop-flake f3' });
+        add(sdG, 'circle', { cx: '-4.2', cy: '3.5', r: '1.3', fill: '#EBF5FC', 'class': 'xmas-drop-flake f4' });
+        add(sdG, 'circle', { cx: '0.2', cy: '4.5', r: '1.4', fill: '#FFFFFF', 'class': 'xmas-drop-flake f5' });
+      }
     }
     fgPine(1092, 368, 114, 108, 0);
     fgPine(1182, 368, 166, 148, 1);
     fgPine(1254, 368, 128, 114, 2);
 
+    // Morning Light Stage 6: 4 selective sun-triggered snow glints (strictly tied to 32s sun sweep)
+    var sparkles = svg.querySelector('.dl-snow-sparkles');
+    [[742,278,4.4],[846,290,4.8],[952,266,4.4],[1048,224,4.2]].forEach(function (sp, si) {
+      var sg = add(sparkles, 'g', { transform: 'translate(' + sp[0] + ' ' + sp[1] + ')' });
+      var r = sp[2];
+      var d = 'M0 ' + (-r) + ' Q0.55 -0.55 ' + r + ' 0 Q0.55 0.55 0 ' + r + ' Q-0.55 0.55 ' + (-r) + ' 0 Q-0.55 -0.55 0 ' + (-r) + ' Z';
+      add(sg, 'path', { d: d, fill: '#FFFCE6', 'class': 'xmas-snow-sparkle sp' + (si + 1) });
+    });
+
+    // Subtle crisp winter morning air motes (trimmed for visual calm)
     var motes = svg.querySelector('.dl-motes');
-    [[580,44,1.8],[618,128,1.5],[740,56,1.6],[832,48,1.4],[912,86,1.7],[1012,58,1.9],[1098,108,1.5],[1188,68,1.8],[1222,154,1.6],[668,214,1.4],[958,186,1.5]].forEach(function (m, mi) {
+    [[648,136,1.5],[774,62,1.6],[916,84,1.7],[1034,64,1.8],[1142,118,1.5],[972,188,1.5]].forEach(function (m, mi) {
       add(motes, 'circle', { cx: m[0], cy: m[1], r: m[2], 'class': 'xmas-mote m' + ((mi % 3) + 1) });
     });
     return svg;
