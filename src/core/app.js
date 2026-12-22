@@ -417,7 +417,7 @@
           (S.currentRouteView !== prevRoute.view || S.activeSubjectId !== prevRoute.subjectId) &&
           xmas && typeof xmas.canRunAvalanche === 'function' && xmas.canRunAvalanche() &&
           typeof xmas.runAvalancheReveal === 'function') {
-        const direction = getRouteDirection(prevRoute, { view: S.currentRouteView, subjectId: S.activeSubjectId });
+        const direction = router().getRouteDirection(prevRoute, { view: S.currentRouteView, subjectId: S.activeSubjectId });
         xmas.runAvalancheReveal({ direction });
       }
     });

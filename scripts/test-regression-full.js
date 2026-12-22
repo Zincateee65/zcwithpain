@@ -392,6 +392,80 @@ async function run() {
     })()`);
     assert('Review Vault displays starred items', reviewCheck.starCount >= 1, JSON.stringify(reviewCheck));
 
+    // Cold-branch regression checks:
+    // (a) TTHCM passage question in Review Vault (exercises examUi().renderReviewPassageDetails & appendPassageWithClauses)
+    await cdp.evalJS(`window.ZINCATE_ROUTER.navigateHash('#/tthcm/review', { immediate: true })`);
+    await sleep(200);
+    const tthcmRevCheck = await cdp.evalJS(`(() => {
+      const bank = Zincate.Services.data.getSubjectBank('tthcm');
+      const passageQ = bank.allQuestions.find(q => q.type === 'passage_mcq');
+      if (!passageQ) return { ok: false, reason: 'no passage_mcq' };
+      Zincate.Services.storage.toggleStar(passageQ.id);
+      document.querySelector('#reviewTabSwitch [data-rtab="starred"]')?.click();
+      const cards = document.querySelectorAll('#reviewItemsContainer .review-item-card').length;
+      const hasPassage = Boolean(document.querySelector('#reviewItemsContainer .review-passage-details, #reviewItemsContainer details'));
+      return { ok: cards >= 1 && hasPassage, cards, hasPassage };
+    })()`);
+    assert('TTHCM passage question renders cleanly in Review Vault', tthcmRevCheck.ok, JSON.stringify(tthcmRevCheck));
+
+    // (b) Assemble exam after answered progress (exercises masteryMultiplier -> practiceEngine().getQuestionCorrectCount)
+    await cdp.evalJS(`window.ZINCATE_ROUTER.navigateHash('#/dggd/exam', { immediate: true })`);
+    await sleep(150);
+    const examAfterProg = await cdp.evalJS(`(() => {
+      const picked = Zincate.Features.exam.engine.assembleExamQuestions('matrix', 12345);
+      return { count: Array.isArray(picked) ? picked.length : 0 };
+    })()`);
+    assert('Exam matrix generation works after answered progress', examAfterProg.count > 0, JSON.stringify(examAfterProg));
+
+    // (c) JSON Backup Export (exercises !S.isPreviewMode in storage.exportProgressJson)
+    const exportOk = await cdp.evalJS(`(() => {
+      try {
+        Zincate.Services.storage.exportProgressJson();
+        return { ok: true };
+      } catch (e) {
+        return { ok: false, err: String(e) };
+      }
+    })()`);
+    assert('Progress JSON export executes without error', exportOk.ok, JSON.stringify(exportOk));
+
+    // (d) Dirty localStorage Lobby test (active timed exam draft -> formatTime in subject-list.js)
+    await cdp.evalJS(`(() => {
+      localStorage.setItem('zincate_quiz_ptctnt_session_v1', JSON.stringify({
+        currentView: 'exam',
+        savedAt: Date.now(),
+        practice: null,
+        exam: {
+          status: 'active',
+          examCode: '999',
+          seed: 42,
+          items: [{ id: 'c1-01', optOrder: [0,1,2,3] }],
+          index: 0,
+          answers: {},
+          flagged: [],
+          durationSec: 3600,
+          remainingSec: 2100,
+          startedAt: Date.now()
+        }
+      }));
+    })()`);
+    await cdp.send('Page.navigate', { url: httpUrl });
+    assert('Dirty localStorage reload completes', await waitReady(), httpUrl);
+    await sleep(300);
+    const dirtyLobby = await cdp.evalJS(`(() => {
+      const cards = document.querySelectorAll('#subjectsGrid .subject-card').length;
+      const text = document.getElementById('subjectsGrid')?.textContent || '';
+      return { cards, hasTimerBadge: text.includes('Còn 35:00') };
+    })()`);
+    assert('Lobby renders all 6 subjects with active timed exam draft (Còn 35:00)', dirtyLobby.cards === 6 && dirtyLobby.hasTimerBadge, JSON.stringify(dirtyLobby));
+
+    // (e) Real browser hashchange (exercises router().getRouteDirection)
+    await cdp.evalJS(`window.location.hash = '#/ptctnt';`);
+    await sleep(250);
+    const hashNavOk = await cdp.evalJS(`document.getElementById('view-dashboard').classList.contains('active')`);
+    assert('Direct browser hashchange navigates cleanly', hashNavOk, String(hashNavOk));
+    await cdp.evalJS(`window.location.hash = '#/';`);
+    await sleep(250);
+
     // Export PDF modal check across Objective (tthcm), Essay (ppdh1), Math Proof (math211a)
     const pdfResults = {};
     for (const sid of ['tthcm', 'ppdh1', 'math211a']) {
@@ -437,18 +511,21 @@ async function run() {
     assert('Light/Dark theme toggle & Font scale controls work', themeFontCheck.t0 !== themeFontCheck.t1 && themeFontCheck.t2 === themeFontCheck.t0 && themeFontCheck.fInc !== themeFontCheck.fDec, JSON.stringify(themeFontCheck));
 
     // Seasonal Xmas Modes (Full / Static / Off Normal Mode) + Snowfall + Avalanche
-    const xmasCheck = await cdp.evalJS(`(() => {
+    const xmasCheck = await cdp.evalJS(`(async () => {
       const x = window.ZINCATE_XMAS;
       x.setMode('full');
+      await new Promise(r => setTimeout(r, 120));
       const fullTheme = x.getEffectTheme();
       const fullFlakes = x.getSnowFlakeCount();
       const canAv = x.canRunAvalanche();
       x.setMode('static');
       const staticMode = x.getMode();
       x.setMode('off');
+      await new Promise(r => setTimeout(r, 420)); // allow tickSnow to render academic sprites
       const offTheme = x.getEffectTheme();
       const offFlakes = x.getSnowFlakeCount();
       x.setMode('full');
+      await new Promise(r => setTimeout(r, 120));
       return { fullTheme, fullFlakes, canAv, staticMode, offTheme, offFlakes };
     })()`);
     assert('Xmas Full/Static/Off modes & Snowfall canvas work',

@@ -7,7 +7,7 @@
 
   const S = window.Zincate.State;
   const { $, el, createSvgIcon } = window.Zincate.Utils.dom;
-  const { formatScore } = window.Zincate.Utils.format;
+  const { formatScore, formatTime } = window.Zincate.Utils.format;
   const { SUBJECTS, isEssaySubject, isMathProofSubject, isCustomEngineSubject, isSubjectReady, getSubjectBank } = window.Zincate.Services.data;
   const storage = () => window.Zincate.Services.storage;
   const router = () => window.Zincate.Core.router;

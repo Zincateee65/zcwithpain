@@ -10,7 +10,7 @@
   const { $, el, createPrinterIconSvg, announceSR } = window.Zincate.Utils.dom;
   const { formatScore, formatTime } = window.Zincate.Utils.format;
   const { createFreshSeed, mulberry32, buildSessionItem } = window.Zincate.Utils.random;
-  const { renderMathIn, appendRichText, appendRichContent, buildPassageSourceElement } = window.Zincate.Utils.richText;
+  const { renderMathIn, appendRichText, appendRichContent, buildPassageSourceElement, appendPassageWithClauses } = window.Zincate.Utils.richText;
   const { isCustomEngineSubject, isTrueFalseItem, isPassageItem, getItemCommandCount, getItemCorrectCommandCount, isItemFullyAnswered, calcScoreFromUnits, getItemMaxScore, calcItemScore, getSubLabel, getTagLabel } = window.Zincate.Services.data;
   const storage = () => window.Zincate.Services.storage;
   const router = () => window.Zincate.Core.router;

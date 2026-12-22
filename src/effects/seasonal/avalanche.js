@@ -1523,6 +1523,10 @@
     runAvalancheReveal,
     cancelAvalanche,
     getPerfMetrics: function () { return lastTransitionStats; },
+    getAcademicSprites: function () {
+      ensureAcademicSprites();
+      return { sprites: acadSprites, mote: acadMoteSprite, mist: acadMistSprite };
+    },
     hasCanvas: function () { return Boolean(avCanvas); }
   });
 

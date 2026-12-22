@@ -16,6 +16,7 @@
   const modal = () => window.Zincate.Components.modal;
   const toast = () => window.Zincate.Components.toast;
   const examUi = () => window.Zincate.Features.exam.ui;
+  const practiceEngine = () => window.Zincate.Features.practice.engine;
 
   function pauseExamTimer() {
     if (S.exam.timerId) {
@@ -82,7 +83,7 @@
       const prog = S.subjectState.progress[q.id];
       if (!prog) return 1.15;
       if (S.subjectState.wrongPool.includes(q.id) || prog.isCorrect === false) return 1.25;
-      const cc = Math.max(1, getQuestionCorrectCount(prog));
+      const cc = Math.max(1, practiceEngine().getQuestionCorrectCount(prog));
       return Math.max(0.35, 1.0 / (1 + 0.35 * (cc - 1)));
     }
 

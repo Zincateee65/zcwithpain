@@ -359,7 +359,7 @@
 
 
   function exportProgressJson() {
-    if (S.activeSubjectId && !isPreviewMode && !isCustomEngineSubject(S.activeSubject)) {
+    if (S.activeSubjectId && !S.isPreviewMode && !isCustomEngineSubject(S.activeSubject)) {
       saveSubjectState(S.activeSubjectId, S.subjectState);
     }
     const subjectsData = {};

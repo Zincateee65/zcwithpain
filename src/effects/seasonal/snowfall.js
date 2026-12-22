@@ -236,9 +236,9 @@
     var th = getEffectTheme();
     var attenuateCenter = isStudy && snowW >= 960;
 
-    if (th === 'academic') {
-      ensureAcademicSprites();
-    }
+    var acadPack = (th === 'academic' && NS.avalanche && typeof NS.avalanche.getAcademicSprites === 'function')
+      ? NS.avalanche.getAcademicSprites()
+      : null;
 
     snowCtx.clearRect(0, 0, snowW, snowH);
     for (var i = 0; i < flakes.length; i++) {
@@ -278,12 +278,12 @@
 
       snowCtx.globalAlpha = drawAlpha;
       if (th === 'academic') {
-        if (f.isMote && acadMoteSprite) {
+        if (f.isMote && acadPack && acadPack.mote) {
           var ms = 10 + f.layer * 5;
-          snowCtx.drawImage(acadMoteSprite, f.x - ms * 0.5, f.y - ms * 0.5, ms, ms);
-        } else {
+          snowCtx.drawImage(acadPack.mote, f.x - ms * 0.5, f.y - ms * 0.5, ms, ms);
+        } else if (acadPack && acadPack.sprites) {
           var sym = ACAD_SYMBOLS[f.symIdx % ACAD_SYMBOLS.length];
-          var arr = acadSprites[sym];
+          var arr = acadPack.sprites[sym];
           var sp = arr ? arr[f.variant % arr.length] : null;
           if (sp) {
             var sw = 72 * f.scale;

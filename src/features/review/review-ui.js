@@ -14,6 +14,7 @@
   const router = () => window.Zincate.Core.router;
   const toast = () => window.Zincate.Components.toast;
   const questionCard = () => window.Zincate.Components.questionCard;
+  const examUi = () => window.Zincate.Features.exam.ui;
 
   function getReviewPoolIds() {
     if (!S.activeBank) return [];
@@ -52,7 +53,7 @@
       const box = el('div', 'review-item-card');
 
       if (isPassageItem(item)) {
-        box.appendChild(renderReviewPassageDetails(q));
+        box.appendChild(examUi().renderReviewPassageDetails(q));
       }
 
       if (isTrueFalseItem(item)) {
