@@ -46,6 +46,7 @@
   var avDirection = 1; // +1 forward, -1 reverse
   var avMode = 'full'; // 'full' | 'reveal'
   var avTheme = 'xmas'; // 'xmas' | 'academic'
+  var avVariant = 'snow-light'; // 'snow-light' | 'aurora-dark' | 'academic'
   var avRouteCommitted = false;
   var avOnCover = null;
   var avSeed = 1;
@@ -558,6 +559,7 @@
         ensureAvalancheCanvas();
         ensureXmasSprites();
         ensureAcademicSprites();
+        if (NS.auroraTransition) NS.auroraTransition.warmup();
       } catch (e) { /* ignore */ }
     };
     if (typeof window.requestIdleCallback === 'function') {
@@ -568,6 +570,10 @@
   }
 
   function resizeAvalancheCanvas() {
+    if (avState !== AV_STATES.IDLE && avVariant === 'aurora-dark' && NS.auroraTransition) {
+      NS.auroraTransition.resize();
+      return;
+    }
     if (!avCanvas || !avCtx) return;
     var oldW = avW || window.innerWidth;
     var oldH = avH || window.innerHeight;
@@ -1029,13 +1035,25 @@
       lastTransitionStats.maxMs = +avFrameMaxMs.toFixed(2);
       lastTransitionStats.frames = avFrameCount;
       lastTransitionStats.slowFrames = avSlowFrames;
-      lastTransitionStats.particles = avTheme === 'academic'
-        ? (avRearCount + avSpeckleCount + avFgCount + avAcadCount)
-        : (avRearCount + avBillowCount + avChunkCount + avClumpCount + avSpeckleCount + avFgCount + avPropCount);
-      lastTransitionStats.props = avTheme === 'academic' ? avAcadCount : avPropCount;
+      if (avVariant === 'aurora-dark' && NS.auroraTransition) {
+        var auInfo = NS.auroraTransition.getInfo();
+        lastTransitionStats.particles = 0;
+        lastTransitionStats.props = 3; // 3 volumetric aurora curtain layers
+        lastTransitionStats.theme = 'xmas-dark-aurora';
+        lastTransitionStats.backend = auInfo.backend;
+        lastTransitionStats.dpr = auInfo.dpr;
+        lastTransitionStats.canvasPx = auInfo.canvasPx;
+      } else {
+        lastTransitionStats.particles = avTheme === 'academic'
+          ? (avRearCount + avSpeckleCount + avFgCount + avAcadCount)
+          : (avRearCount + avBillowCount + avChunkCount + avClumpCount + avSpeckleCount + avFgCount + avPropCount);
+        lastTransitionStats.props = avTheme === 'academic' ? avAcadCount : avPropCount;
+        lastTransitionStats.theme = avTheme;
+        lastTransitionStats.backend = 'canvas2d';
+        lastTransitionStats.dpr = avDpr;
+        lastTransitionStats.canvasPx = avCanvas ? (avCanvas.width + 'x' + avCanvas.height) : '0x0';
+      }
       lastTransitionStats.tier = S.qualityTier;
-      lastTransitionStats.theme = avTheme;
-      lastTransitionStats.canvasPx = avCanvas ? (avCanvas.width + 'x' + avCanvas.height) : '0x0';
 
       // Adaptive live frame-time governor (step down if sustained slow frames occur)
       if (avFrameCount >= 18 && avSlowFrames / avFrameCount > 0.35) {
@@ -1044,6 +1062,9 @@
       }
     }
 
+    if (avVariant === 'aurora-dark' && NS.auroraTransition) {
+      NS.auroraTransition.stop();
+    }
     avState = AV_STATES.IDLE;
     S.avalanchePausesSnow = false;
     if (document.body) document.body.classList.remove(C.AVALANCHE_BUSY_CLASS);
@@ -1428,28 +1449,41 @@
         return;
       }
 
-      var geom = computeBandGeometry(elapsed, avTotalDur);
-      avState = geom.state;
-
-      if (avMode === 'full' && !avRouteCommitted && elapsed >= avTotalDur * 0.486) {
-        commitAvalancheRouteOnce();
-      }
-      if (avMode === 'full' && avRouteCommitted && !avPrevSnowResumed && geom.tailY > avH * 0.28) {
-        avPrevSnowResumed = true;
-        S.avalanchePausesSnow = false;
-        NS.snowfall.syncSnowLoop();
-      }
-
-      evalWaveEdges(geom, tSec);
-      var ctx = avCtx;
-      ctx.clearRect(0, 0, avW, avH);
-
-      if (avTheme === 'academic') {
-        ensureAcademicSprites();
-        renderAcademicWaveFrame(ctx, geom, tSec, dt);
+      if (avVariant === 'aurora-dark' && NS.auroraTransition) {
+        avState = NS.auroraTransition.getStateAt(elapsed, avMode);
+        if (avMode === 'full' && !avRouteCommitted && elapsed >= NS.auroraTransition.getRouteCommitMs()) {
+          commitAvalancheRouteOnce();
+        }
+        if (avMode === 'full' && avRouteCommitted && !avPrevSnowResumed && elapsed >= 1660) {
+          avPrevSnowResumed = true;
+          S.avalanchePausesSnow = false;
+          NS.snowfall.syncSnowLoop();
+        }
+        NS.auroraTransition.render(elapsed, avTotalDur);
       } else {
-        ensureXmasSprites();
-        renderXmasWaveFrame(ctx, geom, tSec, dt);
+        var geom = computeBandGeometry(elapsed, avTotalDur);
+        avState = geom.state;
+
+        if (avMode === 'full' && !avRouteCommitted && elapsed >= avTotalDur * 0.486) {
+          commitAvalancheRouteOnce();
+        }
+        if (avMode === 'full' && avRouteCommitted && !avPrevSnowResumed && geom.tailY > avH * 0.28) {
+          avPrevSnowResumed = true;
+          S.avalanchePausesSnow = false;
+          NS.snowfall.syncSnowLoop();
+        }
+
+        evalWaveEdges(geom, tSec);
+        var ctx = avCtx;
+        ctx.clearRect(0, 0, avW, avH);
+
+        if (avTheme === 'academic') {
+          ensureAcademicSprites();
+          renderAcademicWaveFrame(ctx, geom, tSec, dt);
+        } else {
+          ensureXmasSprites();
+          renderXmasWaveFrame(ctx, geom, tSec, dt);
+        }
       }
 
       avRafId = window.requestAnimationFrame(renderAvalancheFrame);
@@ -1460,14 +1494,15 @@
   }
 
   function startAvalancheCore(modeName, direction, onCover) {
+    readThemeMode();
     avTheme = getEffectTheme();
     if (avTheme === 'none') {
       if (onCover) onCover();
       return false;
     }
-    ensureAvalancheCanvas();
-    if (avTheme === 'academic') ensureAcademicSprites();
-    else ensureXmasSprites();
+    avVariant = avTheme === 'academic'
+      ? 'academic'
+      : (S.isDark && NS.auroraTransition ? 'aurora-dark' : 'snow-light');
 
     // Pause background snowfall IMMEDIATELY so two rAF loops never compete during transition!
     if (modeName === 'full') {
@@ -1477,12 +1512,24 @@
 
     avMode = modeName;
     avDirection = direction === 'reverse' ? -1 : 1;
-    avTotalDur = modeName === 'reveal' ? 760 : (avDirection === -1 ? 1620 : 1780);
     avRouteCommitted = modeName === 'reveal';
     avPrevSnowResumed = modeName === 'reveal';
     avOnCover = modeName === 'reveal' ? null : onCover;
     avSeed = (avSeed * 1664525 + 1013904223) >>> 0;
-    resetAvalanchePools(createRng(avSeed ^ Math.floor(performance.now())));
+
+    if (avVariant === 'aurora-dark' && NS.auroraTransition) {
+      if (avCanvas) avCanvas.classList.remove('is-active');
+      avTotalDur = NS.auroraTransition.getDuration(modeName);
+      NS.auroraTransition.start(modeName, avDirection, avSeed);
+    } else {
+      ensureAvalancheCanvas();
+      resizeAvalancheCanvas();
+      if (avTheme === 'academic') ensureAcademicSprites();
+      else ensureXmasSprites();
+      avTotalDur = modeName === 'reveal' ? 760 : (avDirection === -1 ? 1620 : 1780);
+      resetAvalanchePools(createRng(avSeed ^ Math.floor(performance.now())));
+      avCanvas.classList.add('is-active');
+    }
 
     avFrameCount = 0;
     avSlowFrames = 0;
@@ -1491,7 +1538,6 @@
 
     avState = modeName === 'reveal' ? AV_STATES.RELEASING : AV_STATES.COLLAPSING;
     if (document.body && modeName === 'full') document.body.classList.add(C.AVALANCHE_BUSY_CLASS);
-    avCanvas.classList.add('is-active');
     avStartTs = performance.now();
     avLastTs = avStartTs;
     avRafId = window.requestAnimationFrame(renderAvalancheFrame);

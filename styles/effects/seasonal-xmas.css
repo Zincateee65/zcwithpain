@@ -402,13 +402,98 @@ body.xmas-study-snow #view-exam .exam-topbar {
   opacity: 1;
 }
 
-body.xmas-mode-static #xmasAvalancheCanvas {
+#xmasAuroraCanvas,
+#xmasAuroraFallback {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 150;
+  display: none;
+  opacity: 0;
+  contain: strict;
+}
+
+#xmasAuroraCanvas.is-active,
+#xmasAuroraFallback.is-active {
+  display: block;
+  opacity: 1;
+}
+
+body.xmas-avalanche-busy #xmasAvalancheCanvas.is-active,
+body.xmas-avalanche-busy #xmasAuroraCanvas.is-active,
+body.xmas-avalanche-busy #xmasAuroraFallback.is-active {
+  pointer-events: auto;
+}
+
+/* Transient UI zoom while flying through the Dark Mode window */
+body.xmas-aurora-zoom #appRoot {
+  transform: scale(var(--aurora-ui-scale, 1));
+  transform-origin: center 34vh;
+  will-change: transform;
+}
+
+/* Graceful pure-CSS fallback if WebGL 1 is unavailable */
+#xmasAuroraFallback {
+  background: linear-gradient(180deg, #050C17 0%, #0A1829 68%, #071220 100%);
+  overflow: hidden;
+}
+
+#xmasAuroraFallback .aurora-fb-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 34%, rgba(28, 232, 155, 0.22) 0%, rgba(18, 158, 154, 0.14) 36%, rgba(107, 53, 176, 0.10) 64%, transparent 100%);
+}
+
+#xmasAuroraFallback .aurora-fb-ribbon {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  height: 46vh;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(28px);
+}
+
+#xmasAuroraFallback .aurora-fb-r1 {
+  top: 18vh;
+  background: linear-gradient(180deg, rgba(107, 53, 176, 0.42) 0%, rgba(26, 102, 158, 0.48) 38%, rgba(28, 232, 155, 0.72) 82%, rgba(217, 70, 143, 0.24) 96%, transparent 100%);
+  transform: translateX(calc((var(--aurora-fb-p, 0.5) - 0.5) * -18vw)) rotate(-6deg) skewX(-12deg);
+}
+
+#xmasAuroraFallback .aurora-fb-r2 {
+  top: 8vh;
+  opacity: 0.72;
+  background: linear-gradient(180deg, rgba(43, 27, 84, 0.36) 0%, rgba(26, 102, 158, 0.44) 42%, rgba(18, 158, 154, 0.62) 80%, transparent 100%);
+  transform: translateX(calc((var(--aurora-fb-p, 0.5) - 0.5) * 14vw)) rotate(5deg) skewX(10deg);
+}
+
+#xmasAuroraFallback .aurora-fb-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.72;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%, #E8F3FF, transparent),
+    radial-gradient(1.2px 1.2px at 28% 12%, #FFF5DE, transparent),
+    radial-gradient(1.8px 1.8px at 46% 18%, #DDEEFF, transparent),
+    radial-gradient(1.2px 1.2px at 66% 24%, #FFF2CC, transparent),
+    radial-gradient(1.6px 1.6px at 82% 14%, #E8F3FF, transparent),
+    radial-gradient(1.4px 1.4px at 91% 30%, #DDEEFF, transparent);
+}
+
+body.xmas-mode-static #xmasAvalancheCanvas,
+body.xmas-mode-static #xmasAuroraCanvas,
+body.xmas-mode-static #xmasAuroraFallback {
   display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   #xmasSnowCanvas,
-  #xmasAvalancheCanvas {
+  #xmasAvalancheCanvas,
+  #xmasAuroraCanvas,
+  #xmasAuroraFallback {
     display: none !important;
   }
 }
@@ -1631,6 +1716,8 @@ body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-win-snow-fall.w2 {
 @media print {
   #xmasSnowCanvas,
   #xmasAvalancheCanvas,
+  #xmasAuroraCanvas,
+  #xmasAuroraFallback,
   #xmasConfettiCanvas,
   #xmasToggleWrap,
   #xmasTopbarGarland,
@@ -1684,6 +1771,12 @@ body:has(#mpPrintModal) #xmasSnowCanvas,
 body.is-printing-mp #xmasAvalancheCanvas,
 body.is-printing-exam #xmasAvalancheCanvas,
 body:has(#mpPrintModal) #xmasAvalancheCanvas,
+body.is-printing-mp #xmasAuroraCanvas,
+body.is-printing-exam #xmasAuroraCanvas,
+body:has(#mpPrintModal) #xmasAuroraCanvas,
+body.is-printing-mp #xmasAuroraFallback,
+body.is-printing-exam #xmasAuroraFallback,
+body:has(#mpPrintModal) #xmasAuroraFallback,
 body.is-printing-mp #xmasConfettiCanvas,
 body.is-printing-exam #xmasConfettiCanvas,
 body.is-printing-mp #xmasFooterScene,
