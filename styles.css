@@ -228,7 +228,7 @@ html, body {
   text-decoration: none;
   box-shadow: var(--shadow-md);
   transform: translateY(-150%);
-  transition: transform 0.15s ease;
+  transition: transform var(--dur-fast, 180ms) var(--ease-out, ease);
 }
 
 .skip-link:focus {
@@ -410,7 +410,7 @@ main:focus {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+  transition: color var(--dur-fast, 180ms) var(--ease-out, ease), background-color var(--dur-fast, 180ms) var(--ease-out, ease), border-color var(--dur-fast, 180ms) var(--ease-out, ease), transform var(--dur-instant, 120ms) var(--ease-out, ease);
   white-space: nowrap;
 }
 
@@ -479,7 +479,7 @@ main:focus {
   font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
-  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  transition: background-color var(--dur-fast, 180ms) var(--ease-out, ease), border-color var(--dur-fast, 180ms) var(--ease-out, ease), color var(--dur-fast, 180ms) var(--ease-out, ease), transform var(--dur-instant, 120ms) var(--ease-out, ease);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -557,7 +557,7 @@ main:focus {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+  transition: background-color var(--dur-fast, 180ms) var(--ease-out, ease), border-color var(--dur-fast, 180ms) var(--ease-out, ease), color var(--dur-fast, 180ms) var(--ease-out, ease), transform var(--dur-instant, 120ms) var(--ease-out, ease);
   text-decoration: none;
 }
 
@@ -988,7 +988,6 @@ main:focus {
   height: 100%;
   border-radius: 999px;
   background: var(--topic-bar, var(--primary));
-  transition: width 0.25s ease;
 }
 
 .session-progress-wrap {
@@ -1395,6 +1394,7 @@ main:focus {
 }
 
 .option-btn {
+  position: relative;
   width: 100%;
   min-height: 54px;
   text-align: left;
@@ -1410,7 +1410,7 @@ main:focus {
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
-  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+  transition: background-color var(--dur-fast, 180ms) var(--ease-out, ease), border-color var(--dur-fast, 180ms) var(--ease-out, ease), color var(--dur-fast, 180ms) var(--ease-out, ease), transform var(--dur-instant, 120ms) var(--ease-out, ease);
   line-height: 1.58;
 }
 
@@ -1437,7 +1437,7 @@ main:focus {
   font-weight: 700;
   font-size: 0.88em;
   color: var(--text-2);
-  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  transition: background-color var(--dur-fast, 180ms) var(--ease-out, ease), border-color var(--dur-fast, 180ms) var(--ease-out, ease), color var(--dur-fast, 180ms) var(--ease-out, ease), transform var(--dur-instant, 120ms) var(--ease-out, ease);
 }
 
 .option-content {
@@ -2178,7 +2178,7 @@ main:focus {
   border-radius: var(--radius-xs);
   cursor: pointer;
   touch-action: manipulation;
-  transition: background-color 0.14s ease, color 0.14s ease;
+  transition: background-color var(--dur-fast, 180ms) var(--ease-out, ease), color var(--dur-fast, 180ms) var(--ease-out, ease);
 }
 
 .seg-btn:hover {
@@ -2641,14 +2641,14 @@ kbd {
   color: var(--border-strong);
 }
 
-/* ==================== REDUCED MOTION ==================== */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+/* ==================== REDUCED MOTION (IN-APP OPT-IN) ==================== */
+html.motion-reduced *:not(.flame-rise):not(.flame-sway):not(.flame-base):not(.spark-rise):not(.spark-sway):not(.fire-ember-coal):not(.fire-glow-arch):not(.fire-glow-floor):not(.xmas-cat-rim),
+html.motion-reduced *::before,
+html.motion-reduced *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 /* ==================== MULTI-SUBJECT HUB (LOBBY) ==================== */
@@ -2724,6 +2724,7 @@ kbd {
 }
 
 .subject-card {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
   border-top: 4px solid var(--subject-accent, var(--primary));
@@ -2734,14 +2735,13 @@ kbd {
   gap: var(--space-3);
   min-width: 0;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  transition: transform var(--dur-fast, 180ms) var(--ease-out, ease), border-color var(--dur-fast, 180ms) var(--ease-out, ease);
 }
 
 .subject-card:hover {
   transform: translateY(-2px);
   border-color: var(--border-strong);
   border-top-color: var(--subject-accent, var(--primary));
-  box-shadow: var(--shadow-md);
 }
 
 .subject-card-head {
@@ -3216,6 +3216,7 @@ kbd {
 }
 
 .tf-choice-btn {
+  position: relative;
   min-height: var(--touch-min);
   min-width: 88px;
   padding: var(--space-2) var(--space-3);
@@ -3232,7 +3233,7 @@ kbd {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease;
+  transition: background-color var(--dur-fast, 180ms) var(--ease-out, ease), border-color var(--dur-fast, 180ms) var(--ease-out, ease), color var(--dur-fast, 180ms) var(--ease-out, ease), transform var(--dur-instant, 120ms) var(--ease-out, ease);
 }
 
 .tf-choice-btn:hover:not(:disabled) {
