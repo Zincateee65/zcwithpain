@@ -209,21 +209,17 @@
   }
 
   function stripVietnamese(str) {
-    return String(str || '')
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/đ/g, 'd')
-      .replace(/Đ/g, 'D')
-      .toLowerCase();
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.format && window.Zincate.Utils.format.stripVietnamese;
+    if (fn) return fn(str);
+    return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
   }
 
   function escapeHtml(str) {
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.dom && window.Zincate.Utils.dom.escapeHtml;
+    if (fn) return fn(str);
     return String(str == null ? '' : str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
   function formatRichText(str) {
@@ -234,7 +230,11 @@
   }
 
   function formatScore(num) {
-    return Number(num || 0).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1').replace('.', ',');
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.format && window.Zincate.Utils.format.formatScore;
+    if (fn) return fn(num);
+    const n = Number(num);
+    if (!Number.isFinite(n)) return '0,00';
+    return n.toFixed(2).replace('.', ',');
   }
 
   // Safely split multi-part statements or multi-sentence proofs OUTSIDE $...$/$$...$$
@@ -310,11 +310,12 @@
   }
 
   function formatRubricLine(r) {
-    if (typeof r === 'string') return formatRichText(r);
-    if (!r || typeof r !== 'object') return '';
-    const text = r.criteria ? `${r.part ? `**${r.part}:** ` : ''}${r.criteria}` : (r.item || '');
-    const ptsStr = r.pts != null ? ` (${formatScore(r.pts)}đ)` : '';
-    return formatRichText(`${text}${ptsStr}`);
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.format && window.Zincate.Utils.format.formatRubricLine;
+    if (fn) return fn(r);
+    const raw = String(r || '');
+    const m = raw.match(/^(.*?)\s*\(([^()]*\bđiểm\b[^()]*)\)\s*\.?\s*$/i);
+    if (!m) return escapeHtml(raw);
+    return `<span class="mp-rubric-desc">${escapeHtml(m[1].trim())}</span><span class="mp-rubric-pts">${escapeHtml(m[2].trim())}</span>`;
   }
 
   function stepContentToText(content) {
@@ -418,12 +419,10 @@
   }
 
   function formatTimer(sec) {
-    const s = Math.max(0, Math.floor(sec));
-    const h = Math.floor(s / 3600);
-    const m = Math.floor((s % 3600) / 60);
-    const r = s % 60;
-    const pad = (n) => String(n).padStart(2, '0');
-    return h > 0 ? `${pad(h)}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.format && window.Zincate.Utils.format.formatTime;
+    if (fn) return fn(sec);
+    const s = Math.max(0, Math.floor(sec || 0));
+    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   }
 
   function isStarred(id) {
@@ -453,14 +452,14 @@
      Q1 (2đ): calcExercises | Q2 (2đ): examples | Q3 & Q4 (3đ+3đ): proofExercises
      ========================================================== */
   function shuffleArr(arr) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.random && window.Zincate.Utils.random.shuffle;
+    if (fn) return fn(arr);
+    const copy = (arr || []).slice();
+    for (let i = copy.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      const tmp = a[i];
-      a[i] = a[j];
-      a[j] = tmp;
+      [copy[i], copy[j]] = [copy[j], copy[i]];
     }
-    return a;
+    return copy;
   }
 
   function scaleRubric(rubric, targetPts) {
@@ -495,16 +494,6 @@
     };
   }
 
-  function formatChaptersBadge(q) {
-    const roman = { 1: 'I', 2: 'II', 3: 'III', 5: 'V', 6: 'VI' };
-    if (Array.isArray(q.chapters) && q.chapters.length > 1) {
-      return `Liên chương: Ch. ${q.chapters.map((c) => roman[c] || c).join(' + ')}`;
-    }
-    if (q.chapter) {
-      return CHAPTER_META[q.chapter] ? CHAPTER_META[q.chapter].short : `Chương ${q.chapter}`;
-    }
-    return '';
-  }
 
   function generateClcExam(bankOrExercises) {
     const bank = Array.isArray(bankOrExercises)
@@ -1778,107 +1767,7 @@
     }, 1000);
   }
 
-  function buildPrintDocumentHtml(examObj, opts) {
-    const includeAnswers = Boolean(opts && opts.includeAnswers);
-    const includeRubric = Boolean(opts && opts.includeRubric);
-    const durationMin = examObj.durationMin || 120;
-    const questions = Array.isArray(examObj.questions) ? examObj.questions : [];
 
-    const questionsHtml = questions.map((q, qIdx) => {
-      const label = q.label || `Câu ${q.number || qIdx + 1}`;
-      return `
-        <div class="mp-print-q">
-          <div class="mp-print-q-head"><strong>${escapeHtml(label)} (${formatScore(q.points)} điểm).</strong></div>
-          <div class="mp-print-q-stmt">${formatMathBlock(q.statement)}</div>
-        </div>
-      `;
-    }).join('');
-
-    let keySectionHtml = '';
-    if (includeAnswers || includeRubric) {
-      const keyTitle = includeAnswers && includeRubric
-        ? 'HƯỚNG DẪN GIẢI &amp; BAREM CHẤM ĐIỂM'
-        : (includeAnswers ? 'HƯỚNG DẪN GIẢI &amp; ĐÁP ÁN THAM KHẢO' : 'BAREM CHẤM ĐIỂM');
-
-      const keyItems = questions.map((q, qIdx) => {
-        const label = q.label || `Câu ${q.number || qIdx + 1}`;
-        const solHtml = includeAnswers && q.solutionHint
-          ? `<div style="margin-top:4pt;">${formatMathBlock(q.solutionHint, { splitLines: true })}</div>`
-          : '';
-        const rubHtml = includeRubric && Array.isArray(q.rubric) && q.rubric.length
-          ? `<ul class="mp-print-rubric-ul">${q.rubric.map((r) => `<li>${formatRubricLine(r)}</li>`).join('')}</ul>`
-          : '';
-        return `
-          <div class="mp-print-q">
-            <div class="mp-print-q-head"><strong>${escapeHtml(label)} (${formatScore(q.points)} điểm).</strong></div>
-            ${solHtml}
-            ${rubHtml}
-          </div>
-        `;
-      }).join('');
-
-      keySectionHtml = `
-        <div class="mp-print-key-section">
-          <div class="mp-print-key-title">${keyTitle}</div>
-          ${keyItems}
-        </div>
-      `;
-    }
-
-    return `
-      <div class="mp-print-header">
-        <div>
-          <div class="mp-print-org-top">BỘ GIÁO DỤC VÀ ĐÀO TẠO</div>
-          <div class="mp-print-org-main">TRƯỜNG ĐẠI HỌC SƯ PHẠM HÀ NỘI</div>
-          <div class="mp-print-org-sub">KHOA TOÁN – TIN • HỆ CLC</div>
-          <div class="mp-print-org-line"></div>
-        </div>
-        <div>
-          <div class="mp-print-title-main">ĐỀ THI KẾT THÚC HỌC PHẦN</div>
-          <div class="mp-print-title-course">Cấu trúc đại số cơ bản (MATH211A)</div>
-          <div class="mp-print-title-time">Thời gian làm bài: ${durationMin} phút (không kể thời gian phát đề)</div>
-        </div>
-      </div>
-      <hr class="mp-print-rule" />
-      <div class="mp-print-sub">${escapeHtml(examObj.title || 'Đề thi thử MATH211A — K75 CLC')}</div>
-      <div class="mp-print-body">${questionsHtml}</div>
-      <div class="mp-print-footer">
-        <div class="mp-print-end-mark">---------------- HẾT ----------------</div>
-        <div class="mp-print-end-note">(Thí sinh không được sử dụng tài liệu. Cán bộ coi thi không giải thích gì thêm.)</div>
-      </div>
-      ${keySectionHtml}
-    `;
-  }
-
-  function executePrintSheet(examObj, opts) {
-    let sheet = $('mpPrintSheet');
-    if (!sheet) {
-      sheet = document.createElement('div');
-      sheet.id = 'mpPrintSheet';
-      sheet.className = 'mp-print-sheet';
-      document.body.appendChild(sheet);
-    }
-    sheet.innerHTML = buildPrintDocumentHtml(examObj, opts);
-    renderMath(sheet);
-
-    const cleanup = () => {
-      document.body.classList.remove('is-printing-mp');
-      window.removeEventListener('afterprint', cleanup);
-    };
-    window.addEventListener('afterprint', cleanup, { once: true });
-    document.body.classList.add('is-printing-mp');
-
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        try {
-          window.print();
-        } finally {
-          // Fallback cleanup in case afterprint doesn't fire in some environments
-          setTimeout(cleanup, 1200);
-        }
-      }, 180);
-    });
-  }
 
   function printExamSheet(examObj, opts) {
     if (!examObj || !Array.isArray(examObj.questions) || !examObj.questions.length) return;
@@ -2321,7 +2210,7 @@
     return false;
   }
 
-  window.ZINCATE_MATH_PROOF = {
+  const mathProofApi = {
     initHost,
     activate,
     deactivate,
@@ -2336,4 +2225,8 @@
     handleKeydown,
     generateClcExam
   };
+  window.ZINCATE_MATH_PROOF = mathProofApi;
+  if (window.Zincate && window.Zincate.register) {
+    window.Zincate.register('Features.mathProof', mathProofApi);
+  }
 })();

@@ -30,13 +30,11 @@
 
   /* -------------------- TEXT, SCORE & MATH HELPERS -------------------- */
   function escapeHtml(str) {
-    if (str === null || str === undefined) return '';
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.dom && window.Zincate.Utils.dom.escapeHtml;
+    if (fn) return fn(str);
+    return String(str === null || str === undefined ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
   function stripMarkupForLength(str) {
@@ -50,22 +48,21 @@
   }
 
   function formatScore(num) {
-    return Number(num || 0)
-      .toFixed(2)
-      .replace(/\.00$/, '')
-      .replace(/(\.\d)0$/, '$1')
-      .replace('.', ',');
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.format && window.Zincate.Utils.format.formatScore;
+    if (fn) return fn(num);
+    const n = Number(num);
+    if (!Number.isFinite(n)) return '0,00';
+    return n.toFixed(2).replace('.', ',');
   }
 
   function sanitizeMathEscapes(text) {
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.format && window.Zincate.Utils.format.sanitizeMathEscapes;
+    if (fn) return fn(text);
     if (!text) return '';
     return String(text)
-      .replace(/\t(?=ext\{)/g, '\\t')
-      .replace(/\t(?=imes\b)/g, '\\t')
-      .replace(/\t(?=riangle\b)/g, '\\t')
-      .replace(/\t(?=an\b)/g, '\\t')
-      .replace(/\t(?=heta\b)/g, '\\t')
-      .replace(/\f(?=rac\{)/g, '\\f');
+      .replace(/\t(?=ext\{)/g, '\\t').replace(/\t(?=imes\b)/g, '\\t')
+      .replace(/\t(?=riangle\b)/g, '\\t').replace(/\t(?=an\b)/g, '\\t')
+      .replace(/\t(?=heta\b)/g, '\\t').replace(/\f(?=rac\{)/g, '\\f');
   }
 
   function generateExamCode(excludeCode) {
@@ -391,11 +388,12 @@
   }
 
   function formatRubricLine(r) {
-    if (typeof r === 'string') return formatPrintText(r);
-    if (!r || typeof r !== 'object') return '';
-    const text = r.criteria ? `${r.part ? `**${r.part}:** ` : ''}${r.criteria}` : (r.item || '');
-    const ptsStr = r.pts != null ? ` (${formatScore(r.pts)}đ)` : '';
-    return formatPrintText(`${text}${ptsStr}`);
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.format && window.Zincate.Utils.format.formatRubricLine;
+    if (fn) return fn(r);
+    const raw = String(r || '');
+    const m = raw.match(/^(.*?)\s*\(([^()]*\bđiểm\b[^()]*)\)\s*\.?\s*$/i);
+    if (!m) return escapeHtml(raw);
+    return `<span class="mp-rubric-desc">${escapeHtml(m[1].trim())}</span><span class="mp-rubric-pts">${escapeHtml(m[2].trim())}</span>`;
   }
 
   /* -------------------- UNIFIED DATASET NORMALIZER -------------------- */
@@ -2288,11 +2286,15 @@ ${katexLinks}
     }
   }
 
-  window.ZincateExamPdfExport = {
+  const pdfExportApi = {
     generateExamCode,
     buildDataset,
     buildPrintHtml,
     printDataset,
     openModal
   };
+  window.ZincateExamPdfExport = pdfExportApi;
+  if (window.Zincate && window.Zincate.register) {
+    window.Zincate.register('Services.export', pdfExportApi);
+  }
 })();

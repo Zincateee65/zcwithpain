@@ -1,0 +1,660 @@
+/* Zincate Responsive Breakpoints, Fluid Font Scaling & Scrollbar Polish */
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1260px) and (min-width: 1121px) {
+  .brand-sub {
+    max-width: 135px;
+  }
+  .nav-btn {
+    padding: var(--space-2) 8px;
+    font-size: 0.84rem;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 1120px) and (min-width: 769px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    border-top: 1px solid var(--border);
+    padding-top: 2px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --topbar-offset: 24px;
+  }
+  .topbar {
+    position: relative;
+  }
+  .topbar-inner {
+    flex-wrap: wrap;
+  }
+  .hero-card {
+    grid-template-columns: 1fr;
+  }
+  .topics-grid,
+  .exam-matrix-cards {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .topics-grid[data-count="5"],
+  .exam-matrix-cards[data-count="5"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .topics-grid[data-count="5"] > .topic-card:nth-child(-n+4),
+  .exam-matrix-cards[data-count="5"] > .matrix-mini-card:nth-child(-n+4) {
+    grid-column: span 1;
+  }
+  .topics-grid[data-count="5"] > .topic-card:nth-child(5),
+  .exam-matrix-cards[data-count="5"] > .matrix-mini-card:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+  .dashboard-bottom {
+    grid-template-columns: 1fr;
+  }
+  .quiz-layout {
+    grid-template-columns: 1fr;
+  }
+  .sticky-sidebar {
+    position: static;
+  }
+  .exam-options-row {
+    grid-template-columns: 1fr;
+  }
+  .breakdown-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar-inner {
+    padding: var(--space-3) var(--space-4);
+  }
+  .main-nav {
+    order: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    border: 1px solid var(--border);
+  }
+  .nav-btn {
+    width: 100%;
+    padding: var(--space-2);
+    font-size: 0.85rem;
+    border-bottom: none;
+    border-radius: var(--radius-xs);
+  }
+  .nav-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+  .main-container {
+    padding: var(--space-5) var(--space-4) var(--space-10);
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar-inner {
+    padding: var(--space-2) var(--space-3);
+    gap: var(--space-2);
+  }
+  .brand-sub,
+  .topbar-divider {
+    display: none;
+  }
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .main-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nav-btn {
+    justify-content: flex-start;
+    padding: var(--space-2) var(--space-3);
+  }
+  .main-container {
+    padding: var(--space-4) var(--space-3) var(--space-10);
+  }
+  .topics-grid,
+  .exam-matrix-cards,
+  .topics-grid[data-count="5"],
+  .exam-matrix-cards[data-count="5"] {
+    grid-template-columns: 1fr;
+  }
+  .topics-grid[data-count="5"] > .topic-card,
+  .exam-matrix-cards[data-count="5"] > .matrix-mini-card {
+    grid-column: auto !important;
+  }
+  .hero-card,
+  .panel,
+  .question-card,
+  .review-item-card {
+    padding: var(--space-4);
+  }
+  .q-context-box {
+    padding: var(--space-4);
+  }
+  .hero-left h1 {
+    font-size: 1.45rem;
+  }
+  .hero-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat-tile {
+    padding: var(--space-3);
+  }
+  .hero-cta .btn {
+    width: 100%;
+  }
+  .quiz-nav-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .footer-nav-pair, .footer-mid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .exam-top-actions,
+  .exam-top-actions .btn {
+    width: 100%;
+  }
+  .review-filter-field {
+    max-width: none;
+    width: 100%;
+  }
+  .review-toolbar-actions {
+    width: 100%;
+  }
+  .review-toolbar-actions .btn {
+    flex: 1 1 auto;
+  }
+  .segmented {
+    width: 100%;
+  }
+  .seg-btn {
+    flex: 1 1 auto;
+  }
+  .palette-grid.exam-palette {
+    grid-template-columns: repeat(5, minmax(44px, 1fr));
+  }
+  .result-hero {
+    justify-content: center;
+  }
+  .site-footer-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+}
+
+
+/* ==================== RESPONSIVE FOR SPLIT-READING & TRUE/FALSE ==================== */
+@media (max-width: 1080px) {
+  .subjects-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .lobby-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quiz-layout.has-split-view {
+    grid-template-columns: 1fr;
+  }
+  .split-reading-stage {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  .passage-panel {
+    position: static;
+    max-height: none;
+    padding: var(--space-3) var(--space-4);
+  }
+  .passage-panel.is-collapsed {
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+  }
+  .passage-toggle-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    width: 100%;
+    min-height: var(--touch-min);
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+  }
+  .passage-panel.is-collapsed .passage-head,
+  .passage-panel.is-collapsed .passage-body,
+  .passage-panel.is-collapsed .passage-source {
+    display: none;
+  }
+  .passage-panel:not(.is-collapsed) .passage-head {
+    margin-top: var(--space-2);
+  }
+}
+
+@media (max-width: 600px) {
+  .lobby-masthead-top {
+    padding: var(--space-4);
+  }
+  .lobby-masthead-copy h1 {
+    font-size: 1.42rem;
+  }
+  .kpi-cell {
+    padding: var(--space-3) var(--space-4);
+  }
+  .subjects-grid {
+    grid-template-columns: 1fr;
+  }
+  .subject-card-footer-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tf-row-main {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .tf-toggle-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .tf-choice-btn {
+    width: 100%;
+  }
+  .layout-switcher {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .layout-switch-btn {
+    min-height: var(--touch-min);
+    justify-content: center;
+  }
+  .topbar-back-btn {
+    padding: var(--space-2);
+    font-size: 0.82rem;
+  }
+}
+
+
+/* ==================== V20: UNIVERSAL FONT SCALING & FLUID FULL-WIDTH RESPONSIVE POLISH ==================== */
+#btnFontReset {
+  min-width: 44px;
+  padding: 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+#btnFontReset.is-scaled {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary-text);
+  border-color: var(--primary-text);
+  background: var(--primary-soft);
+}
+
+.icon-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Universal Font Scaling across ALL 5 subjects (Objective MCQ, Reading Passages, True/False, Essay) */
+.passage-title {
+  font-size: calc(1.06rem * var(--quiz-font-scale, 1));
+}
+.passage-source {
+  font-size: calc(0.88rem * var(--quiz-font-scale, 1));
+}
+.review-passage-box summary {
+  font-size: calc(0.92rem * var(--quiz-font-scale, 1));
+}
+.review-passage-box .passage-body {
+  font-size: calc(0.96rem * var(--quiz-font-scale, 1));
+}
+.tf-choice-btn {
+  font-size: calc(0.92rem * var(--quiz-font-scale, 1));
+}
+.tf-fb-correction {
+  font-size: calc(0.9rem * var(--quiz-font-scale, 1));
+}
+.tf-summary-title {
+  font-size: calc(1rem * var(--quiz-font-scale, 1));
+}
+.tf-dossier-panel .data-table.compact td {
+  font-size: calc(0.86rem * var(--quiz-font-scale, 1));
+}
+
+/* Essay (PPDH1) comprehensive font scaling */
+.essay-study-card {
+  font-size: calc(1rem * var(--quiz-font-scale, 1));
+}
+.essay-step-head strong,
+.essay-step-title {
+  font-size: calc(0.98rem * var(--quiz-font-scale, 1));
+}
+.essay-draft-text,
+.essay-textarea {
+  font-size: calc(0.96rem * var(--quiz-font-scale, 1));
+}
+.essay-rubric-row,
+.essay-rubric-ul,
+.essay-check-row {
+  font-size: calc(0.94rem * var(--quiz-font-scale, 1));
+}
+.essay-review-item h3 {
+  font-size: calc(1.06rem * var(--quiz-font-scale, 1));
+}
+.essay-review-note,
+.essay-alt-note,
+.essay-step-locked-hint {
+  font-size: calc(0.9rem * var(--quiz-font-scale, 1));
+}
+.essay-figure-box figcaption {
+  font-size: calc(0.86rem * var(--quiz-font-scale, 1));
+}
+
+/* Gentle readable scaling on Dashboard & Subject Lobby descriptions */
+.topic-desc,
+.subject-desc,
+.hero-desc {
+  font-size: calc(0.93rem * (1 + (var(--quiz-font-scale, 1) - 1) * 0.55));
+}
+
+/* Filter bar: prevent dropdown text clipping on desktop & stack cleanly on mobile */
+.essay-filter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.essay-filter-grid .essay-input {
+  flex: 1.5 1 260px;
+  width: auto;
+  min-width: 220px;
+}
+
+.essay-filter-grid .essay-select {
+  flex: 1 1 235px;
+  width: auto;
+  min-width: 210px;
+  padding-right: 30px;
+}
+
+.essay-filter-grid .essay-check {
+  flex: 0 0 auto;
+  padding: 6px 4px;
+  white-space: nowrap;
+}
+
+/* Spacious figure box on wide desktop */
+.essay-figure-box {
+  max-width: 680px;
+}
+
+.essay-figure-box img {
+  max-height: 360px;
+}
+
+/* Wide Desktop Optimization (>= 1360px): maximize useful space without wasted side margins */
+@media (min-width: 1360px) {
+  .subjects-grid {
+    grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+  }
+  .quiz-layout {
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: var(--space-6);
+  }
+  .essay-workspace-grid {
+    grid-template-columns: minmax(0, 1fr) 324px;
+    gap: var(--space-6);
+  }
+  .essay-palette-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Medium Desktop / Tablet Landscape (961px - 1359px) */
+@media (min-width: 961px) and (max-width: 1359px) {
+  .essay-workspace-grid {
+    grid-template-columns: minmax(0, 1fr) 276px;
+    gap: var(--space-4);
+  }
+}
+
+/* Tablet & Mobile (<= 960px): full-bleed fluid containers, zero dead space */
+@media (max-width: 960px) {
+  :root {
+    --container-max: 100vw;
+    --container-pad: 14px;
+  }
+  .essay-palette-grid {
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  }
+  .essay-figure-box {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --container-pad: 12px;
+  }
+  .main-container {
+    padding: var(--space-4) var(--container-pad) var(--space-10);
+  }
+  .topbar-inner {
+    padding: var(--space-2) var(--container-pad);
+  }
+  .seg-control {
+    width: 100%;
+  }
+  .seg-control .seg-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --container-pad: 10px;
+  }
+  .main-container {
+    padding: var(--space-3) var(--container-pad) var(--space-8);
+  }
+  .essay-filter-grid {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .essay-filter-grid .essay-input,
+  .essay-filter-grid .essay-select {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+  }
+  .essay-study-card,
+  .essay-filter-bar,
+  .essay-side-col .panel {
+    padding: var(--space-4);
+  }
+  .essay-figure-box {
+    padding: 8px 10px;
+  }
+  .essay-figure-box img {
+    max-height: 250px;
+  }
+  .essay-palette-grid {
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  }
+}
+
+
+/* ==================== V21: ELIMINATE USELESS SCROLLBARS & DARK-SAFE SCROLLBAR POLISH ==================== */
+/* Sleek theme-aware scrollbars (no blinding white native Windows scrollbars in Dark Mode) */
+.palette-grid,
+.palette-container,
+.passage-panel,
+.essay-matrix-scroll,
+.table-wrap,
+.modal-body,
+.dlg-msg,
+.sticky-sidebar,
+.essay-side-col {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.palette-grid::-webkit-scrollbar,
+.palette-container::-webkit-scrollbar,
+.passage-panel::-webkit-scrollbar,
+.essay-matrix-scroll::-webkit-scrollbar,
+.table-wrap::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar,
+.dlg-msg::-webkit-scrollbar,
+.sticky-sidebar::-webkit-scrollbar,
+.essay-side-col::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.palette-grid::-webkit-scrollbar-track,
+.palette-container::-webkit-scrollbar-track,
+.passage-panel::-webkit-scrollbar-track,
+.essay-matrix-scroll::-webkit-scrollbar-track,
+.table-wrap::-webkit-scrollbar-track,
+.modal-body::-webkit-scrollbar-track,
+.dlg-msg::-webkit-scrollbar-track,
+.sticky-sidebar::-webkit-scrollbar-track,
+.essay-side-col::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.palette-grid::-webkit-scrollbar-thumb,
+.palette-container::-webkit-scrollbar-thumb,
+.passage-panel::-webkit-scrollbar-thumb,
+.essay-matrix-scroll::-webkit-scrollbar-thumb,
+.table-wrap::-webkit-scrollbar-thumb,
+.modal-body::-webkit-scrollbar-thumb,
+.dlg-msg::-webkit-scrollbar-thumb,
+.sticky-sidebar::-webkit-scrollbar-thumb,
+.essay-side-col::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.palette-grid::-webkit-scrollbar-thumb:hover,
+.palette-container::-webkit-scrollbar-thumb:hover,
+.passage-panel::-webkit-scrollbar-thumb:hover,
+.essay-matrix-scroll::-webkit-scrollbar-thumb:hover,
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Fix classic horizontal + premature vertical scrollbar bug in Question Palette (50 questions fit cleanly) */
+.palette-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  max-height: min(72vh, 660px);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.palette-grid.exam-palette {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-height: min(74vh, 680px);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.palette-container {
+  max-height: min(72vh, 660px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.pal-btn {
+  min-width: 0;
+  width: 100%;
+  min-height: 40px;
+}
+
+.essay-palette-grid {
+  overflow-x: hidden;
+}
+
+.essay-pal-btn {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Give sidebar comfortable room on desktop so 5-column palette never cramps */
+@media (min-width: 1025px) {
+  .quiz-layout {
+    grid-template-columns: minmax(0, 1fr) 316px;
+  }
+  .quiz-layout.has-split-view {
+    grid-template-columns: minmax(0, 1fr) 296px;
+  }
+  .sticky-sidebar,
+  .essay-side-col {
+    max-height: calc(100vh - var(--topbar-offset) - 16px);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+/* Spacious matrix table scroll on desktop */
+.essay-matrix-scroll {
+  max-height: min(72vh, 680px);
+}
+
+/* Prevent micro vertical scrollbar in KaTeX dialogue lines */
+.dlg-msg {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.modal-body {
+  overflow-x: hidden;
+}
+
+/* Comfortable touch targets on mobile/coarse pointers */
+@media (max-width: 768px), (pointer: coarse) {
+  .pal-btn {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .palette-grid,
+  .palette-grid.exam-palette {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-height: 320px;
+  }
+}

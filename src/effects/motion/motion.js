@@ -656,7 +656,7 @@
     });
   }
 
-  window.ZINCATE_MOTION = {
+  const motionApi = {
     prefersReducedMotion: prefersReducedMotion,
     isReducedMotion: prefersReducedMotion,
     setReducedMotion: applyReducedMotion,
@@ -679,6 +679,10 @@
     cleanupOnce: attachOneShotAnimationCleanup,
     initHeroAmbient: initHeroAmbient
   };
+  window.ZINCATE_MOTION = motionApi;
+  if (window.Zincate && window.Zincate.register) {
+    window.Zincate.register('Effects.motion', motionApi);
+  }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init, { once: true });

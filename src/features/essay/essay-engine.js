@@ -64,31 +64,30 @@
   }
 
   function escapeHtml(str) {
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.dom && window.Zincate.Utils.dom.escapeHtml;
+    if (fn) return fn(str);
     return String(str == null ? '' : str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
   function stripVietnamese(str) {
-    return String(str || '')
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/đ/g, 'd');
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.format && window.Zincate.Utils.format.stripVietnamese;
+    if (fn) return fn(str);
+    return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
   }
 
   function formatTime(sec) {
-    const s = Math.max(0, Math.floor(sec));
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.format && window.Zincate.Utils.format.formatTime;
+    if (fn) return fn(sec);
+    const s = Math.max(0, Math.floor(sec || 0));
+    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   }
 
   function formatScore(val) {
-    return Number(val || 0).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1').replace('.', ',');
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.format && window.Zincate.Utils.format.formatScore;
+    if (fn) return fn(val);
+    return Number(val || 0).toFixed(2).replace('.', ',');
   }
 
   function renderMath(container) {
@@ -292,19 +291,21 @@
 
   /* -------------------- CLC MATRIX GENERATOR -------------------- */
   function pickRandom(arr) {
-    if (!arr.length) return null;
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.random && window.Zincate.Utils.random.pickRandom;
+    if (fn) return fn(arr);
+    if (!arr || !arr.length) return null;
     return arr[Math.floor(Math.random() * arr.length)];
   }
 
   function shuffle(arr) {
-    const copy = arr.slice();
-    for (let i = copy.length - 1; i > 0; i--) {
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.random && window.Zincate.Utils.random.shuffle;
+    if (fn) return fn(arr);
+    const a = (arr || []).slice();
+    for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      const tmp = copy[i];
-      copy[i] = copy[j];
-      copy[j] = tmp;
+      [a[i], a[j]] = [a[j], a[i]];
     }
-    return copy;
+    return a;
   }
 
   function generateClcMatrixExam(subjectId, sourceFilter) {
@@ -529,32 +530,15 @@
 
   /* -------------------- PRINT OFFICIAL HNUE EXAM SHEET -------------------- */
   function sanitizePrintMath(text) {
+    const fn = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.format && window.Zincate.Utils.format.sanitizeMathEscapes;
+    if (fn) return fn(text);
     if (!text) return '';
     return String(text)
-      .replace(/\t(?=ext\{)/g, '\\t')
-      .replace(/\t(?=imes\b)/g, '\\t')
-      .replace(/\t(?=riangle\b)/g, '\\t')
-      .replace(/\t(?=an\b)/g, '\\t')
-      .replace(/\t(?=heta\b)/g, '\\t')
-      .replace(/\f(?=rac\{)/g, '\\f');
+      .replace(/\t(?=ext\{)/g, '\\t').replace(/\t(?=imes\b)/g, '\\t')
+      .replace(/\t(?=riangle\b)/g, '\\t').replace(/\t(?=an\b)/g, '\\t')
+      .replace(/\t(?=heta\b)/g, '\\t').replace(/\f(?=rac\{)/g, '\\f');
   }
 
-  function formatPrintPrompt(q, pq) {
-    let raw = sanitizePrintMath(q.prompt || '');
-    // Re-hydrate Q4 statement from fresh bank data if available so cached sessions never keep stale/corrupted LaTeX
-    if (pq && pq.statement) {
-      const directive = pq.type === 'polya'
-        ? 'Hướng dẫn học sinh giải bài toán sau theo phương pháp 4 bước của G. Polya:'
-        : 'Phân tích các cơ hội rèn luyện hoạt động trí tuệ chung cho học sinh thông qua việc dạy học giải bài toán sau:';
-      return `${directive}<div class="print-q-statement">${sanitizePrintMath(pq.statement)}</div>`;
-    }
-    // Convert double <br><br> into structured statement block
-    if (/<br\s*\/?>\s*<br\s*\/?>/i.test(raw)) {
-      const parts = raw.split(/<br\s*\/?>\s*<br\s*\/?>/i);
-      return `${parts[0]}<div class="print-q-statement">${parts.slice(1).join('<br>')}</div>`;
-    }
-    return raw;
-  }
 
   function enrichEssayExamForPrint(examObj, fallbackCode) {
     if (!examObj || !activeSubject) return null;
@@ -2225,7 +2209,7 @@
     else if (viewName === 'review') renderReview();
   }
 
-  window.ZINCATE_ESSAY = {
+  const essayApi = {
     initHost,
     activate,
     deactivate,
@@ -2240,4 +2224,8 @@
     handleKeydown,
     stopTimer
   };
+  window.ZINCATE_ESSAY = essayApi;
+  if (window.Zincate && window.Zincate.register) {
+    window.Zincate.register('Features.essay', essayApi);
+  }
 })();

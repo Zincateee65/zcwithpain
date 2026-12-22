@@ -188,10 +188,23 @@ function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
+function resolveChromeBinary() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+    '/usr/bin/chromium',
+    '/usr/bin/google-chrome'
+  ].filter(Boolean);
+  return candidates.find((p) => fs.existsSync(p)) || 'chromium';
+}
+
 async function run() {
   const { server, port } = await startStaticServer();
   const cdpPort = 9222 + Math.floor(Math.random() * 500);
-  const chrome = spawn('/usr/bin/chromium', [
+  const chrome = spawn(resolveChromeBinary(), [
     '--headless=new',
     '--no-sandbox',
     '--disable-gpu',

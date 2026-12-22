@@ -1,0 +1,308 @@
+/* ==========================================================================
+   Zincate Seasonal Effects (Christmas Edition) — Orchestrator & Public API
+   Exposes window.ZINCATE_XMAS with 100% backward-compatible signatures.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var NS = window.Zincate.Effects.seasonal;
+  var S = NS.state;
+  var C = NS.config;
+  var H = NS.helpers;
+  var THEME_CLASS = C.THEME_CLASS;
+  var MODE_FULL_CLASS = C.MODE_FULL_CLASS;
+  var MODE_STATIC_CLASS = C.MODE_STATIC_CLASS;
+  var STUDY_QUIET_CLASS = C.STUDY_QUIET_CLASS;
+  var STUDY_SNOW_CLASS = C.STUDY_SNOW_CLASS;
+  var STORAGE_KEY_V2 = C.STORAGE_KEY_V2;
+  var FINISH_BTN_IDS = C.FINISH_BTN_IDS;
+  var STUDY_SNOW_OFF_CLASS = C.STUDY_SNOW_OFF_CLASS;
+  var LEGACY_STORAGE_KEY = C.LEGACY_STORAGE_KEY;
+  var MODE_META = C.MODE_META;
+  var safeSetLocal = H.safeSetLocal;
+  var announce = H.announce;
+  var readThemeMode = H.readThemeMode;
+  var isReducedMotionActive = H.isReducedMotionActive;
+  var isPrinting = H.isPrinting;
+  var loadInitialMode = H.loadInitialMode;
+  var getActiveViewId = H.getActiveViewId;
+  var isQuietStudyView = H.isQuietStudyView;
+  var getSnowProfileForView = H.getSnowProfileForView;
+  var getEffectTheme = H.getEffectTheme;
+  var detectInitialQualityTier = H.detectInitialQualityTier;
+
+  /* ----------------------------------------------------------------------
+     10. STATE SYNCHRONIZATION & OBSERVERS
+     ---------------------------------------------------------------------- */
+  function syncViewState() {
+    var vid = getActiveViewId();
+    S.isQuietView = isQuietStudyView();
+    var nextProfile = getSnowProfileForView(vid);
+    var th = getEffectTheme();
+    var studySnowOn = th !== 'none' && nextProfile === 'study' && !isReducedMotionActive();
+    if (document.body) {
+      document.body.classList.toggle(STUDY_QUIET_CLASS, S.mode !== 'off' && S.isQuietView);
+      document.body.classList.toggle(STUDY_SNOW_CLASS, studySnowOn);
+      document.body.classList.toggle(STUDY_SNOW_OFF_CLASS, nextProfile === 'off');
+    }
+    if (nextProfile !== S.snowProfile) {
+      S.snowProfile = nextProfile;
+      NS.snowfall.syncFlakePoolForProfile(S.snowProfile);
+    }
+    if (S.mode !== 'off') {
+      NS.widgets.decorateSubjectCards();
+      NS.widgets.syncDashboardProgressTree();
+      NS.widgets.attachGiftRevealIfNeeded();
+    } else {
+      var ptree = document.getElementById('xmasProgressTree');
+      if (ptree) ptree.remove();
+    }
+    NS.snowfall.syncSnowLoop();
+  }
+
+  function setMode(nextMode, persist) {
+    if (nextMode !== 'full' && nextMode !== 'static' && nextMode !== 'off') return S.mode;
+    var changed = nextMode !== S.mode;
+    S.mode = nextMode;
+    if (persist) {
+      safeSetLocal(STORAGE_KEY_V2, S.mode);
+      safeSetLocal(LEGACY_STORAGE_KEY, S.mode === 'off' ? 'off' : 'on');
+    }
+
+    function commitMode() {
+      var body = document.body;
+      if (body) {
+        body.classList.toggle(THEME_CLASS, S.mode !== 'off');
+        body.classList.toggle(MODE_FULL_CLASS, S.mode === 'full');
+        body.classList.toggle(MODE_STATIC_CLASS, S.mode === 'static');
+      }
+
+      var hideDecor = S.mode === 'off';
+      if (S.topbarGarlandEl) S.topbarGarlandEl.hidden = hideDecor;
+      if (S.stringLightsEl) S.stringLightsEl.hidden = hideDecor;
+      if (S.heroPanoramaEl) S.heroPanoramaEl.hidden = hideDecor;
+      if (S.footerSceneEl) S.footerSceneEl.hidden = hideDecor;
+
+      if (S.mode !== 'full') {
+        NS.confetti.stopConfetti();
+      }
+      if (NS.avalanche.isAvalancheBusy()) {
+        NS.avalanche.cancelAvalanche({ commitPending: true });
+      }
+      NS.snowfall.syncFlakePoolForProfile(S.snowProfile);
+
+      NS.widgets.syncMenuState();
+      syncViewState();
+      if (window.ZINCATE_MOTION && typeof window.ZINCATE_MOTION.syncAllSegmentedIndicators === 'function') {
+        window.requestAnimationFrame(function () {
+          window.ZINCATE_MOTION.syncAllSegmentedIndicators(true, true);
+        });
+      }
+    }
+
+    if (persist && changed && window.ZINCATE_MOTION && typeof window.ZINCATE_MOTION.transitionTheme === 'function') {
+      window.ZINCATE_MOTION.transitionTheme(commitMode, { animate: true });
+      if (typeof window.ZINCATE_MOTION.pulseSnowSpin === 'function') {
+        window.ZINCATE_MOTION.pulseSnowSpin(S.toggleBtnEl);
+      }
+    } else {
+      commitMode();
+    }
+
+    if (persist) {
+      announce('Chế độ Giáng sinh: ' + MODE_META[S.mode].label);
+    }
+    return S.mode;
+  }
+
+  function cycleMode() {
+    var order = ['full', 'static', 'off'];
+    var next = order[(order.indexOf(S.mode) + 1) % order.length];
+    return setMode(next, true);
+  }
+
+  function bindObservers() {
+    if (typeof MutationObserver === 'function') {
+      var htmlObs = new MutationObserver(function () {
+        readThemeMode();
+        NS.scenes.syncHeroViewBox();
+      });
+      htmlObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      var bodyObs = new MutationObserver(function () {
+        if (isPrinting()) {
+          NS.snowfall.stopSnow();
+          NS.confetti.stopConfetti();
+          NS.avalanche.cancelAvalanche({ commitPending: true });
+        } else {
+          NS.snowfall.syncSnowLoop();
+        }
+      });
+      bodyObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+      var grid = document.getElementById('subjectsGrid');
+      if (grid) {
+        var gridObs = new MutationObserver(function () {
+          if (S.mode !== 'off') NS.widgets.decorateSubjectCards();
+        });
+        gridObs.observe(grid, { childList: true });
+      }
+
+      var dashStats = document.getElementById('dashboardStats');
+      if (dashStats) {
+        var dsObs = new MutationObserver(function () { NS.widgets.syncDashboardProgressTree(); });
+        dsObs.observe(dashStats, { childList: true, subtree: true });
+      }
+
+      var essayRoot = document.getElementById('essayDashboardRoot');
+      if (essayRoot) {
+        var erObs = new MutationObserver(function (mutations) {
+          for (var i = 0; i < mutations.length; i++) {
+            if (mutations[i].target === essayRoot || (mutations[i].addedNodes && mutations[i].addedNodes.length)) {
+              if (!essayRoot.querySelector('#xmasProgressTree')) {
+                NS.widgets.syncDashboardProgressTree();
+              }
+              break;
+            }
+          }
+        });
+        erObs.observe(essayRoot, { childList: true, attributes: true, attributeFilter: ['hidden'] });
+      }
+
+      var resultHero = document.getElementById('examResultHero');
+      if (resultHero) {
+        var resObs = new MutationObserver(function () { NS.widgets.attachGiftRevealIfNeeded(); });
+        resObs.observe(resultHero, { childList: true, subtree: true });
+      }
+
+      var views = document.querySelectorAll('.view');
+      for (var i = 0; i < views.length; i++) {
+        var vObs = new MutationObserver(function () { syncViewState(); });
+        vObs.observe(views[i], { attributes: true, attributeFilter: ['class'] });
+      }
+    }
+
+    window.addEventListener('zincate:motion-change', function () {
+      NS.widgets.syncMenuState();
+      if (isReducedMotionActive()) {
+        NS.avalanche.cancelAvalanche({ commitPending: true });
+      }
+      syncViewState();
+    });
+
+    if (S.osReducedMotionMql) {
+      var onOsMotionChange = function () {
+        NS.widgets.syncMenuState();
+        if (isReducedMotionActive()) {
+          NS.avalanche.cancelAvalanche({ commitPending: true });
+        }
+        syncViewState();
+      };
+      if (typeof S.osReducedMotionMql.addEventListener === 'function') {
+        S.osReducedMotionMql.addEventListener('change', onOsMotionChange);
+      } else if (typeof S.osReducedMotionMql.addListener === 'function') {
+        S.osReducedMotionMql.addListener(onOsMotionChange);
+      }
+    }
+
+    window.addEventListener('hashchange', function () {
+      window.setTimeout(syncViewState, 60);
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') {
+        NS.snowfall.stopSnow();
+        NS.confetti.stopConfetti();
+        NS.avalanche.cancelAvalanche({ commitPending: true });
+      } else {
+        NS.widgets.renderExamCountdown();
+        NS.snowfall.syncSnowLoop();
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (NS.avalanche.isAvalancheBusy()) {
+        NS.avalanche.resizeAvalancheCanvas();
+      }
+      if (S.resizeTimer) window.clearTimeout(S.resizeTimer);
+      S.resizeTimer = window.setTimeout(function () {
+        S.resizeTimer = null;
+        NS.scenes.syncHeroViewBox();
+        NS.snowfall.resizeSnowCanvas();
+        if (NS.avalanche.hasCanvas()) NS.avalanche.resizeAvalancheCanvas();
+      }, 150);
+    }, { passive: true });
+
+    window.addEventListener('beforeprint', function () {
+      NS.snowfall.stopSnow();
+      NS.confetti.stopConfetti();
+      NS.avalanche.cancelAvalanche({ commitPending: true });
+    });
+    window.addEventListener('afterprint', function () {
+      NS.snowfall.syncSnowLoop();
+    });
+
+    document.addEventListener('click', function (ev) {
+      if (S.mode !== 'full') return;
+      var btn = ev.target && typeof ev.target.closest === 'function' ? ev.target.closest('button') : null;
+      if (btn && !btn.disabled && FINISH_BTN_IDS[btn.id]) {
+        window.setTimeout(NS.confetti.launchConfetti, 120);
+      }
+    }, true);
+
+    S.countdownTimer = window.setInterval(function () {
+      if (document.visibilityState !== 'hidden' && S.mode !== 'off') {
+        NS.widgets.renderExamCountdown();
+      }
+    }, 60000);
+  }
+
+  function init() {
+    readThemeMode();
+    S.qualityTier = detectInitialQualityTier();
+    S.mode = loadInitialMode();
+
+    NS.widgets.injectModeControl();
+    NS.scenes.injectTopbarDecor();
+    NS.widgets.injectHeroPanorama();
+    NS.scenes.injectFooterScene();
+    NS.widgets.decorateSubjectCards();
+    bindObservers();
+    setMode(S.mode, false);
+    NS.avalanche.scheduleSpriteWarmup();
+  }
+
+  window.Zincate.register('Effects.seasonal.controller', {
+    syncViewState: syncViewState,
+    setMode: setMode,
+    cycleMode: cycleMode,
+    init: init
+  });
+
+  window.ZINCATE_XMAS = {
+    setMode: function (m) { return setMode(m, true); },
+    getMode: function () { return S.mode; },
+    toggle: cycleMode,
+    enable: function () { return setMode('full', true); },
+    disable: function () { return setMode('off', true); },
+    isEnabled: function () { return S.mode !== 'off'; },
+    celebrate: NS.confetti.launchConfetti,
+    canRunAvalanche: NS.avalanche.canRunAvalanche,
+    isAvalancheBusy: NS.avalanche.isAvalancheBusy,
+    getAvalancheState: NS.avalanche.getAvalancheState,
+    getSnowProfile: function () { return S.snowProfile; },
+    getSnowFlakeCount: NS.snowfall.getFlakeCount,
+    getEffectTheme: getEffectTheme,
+    getQualityTier: function () { return S.qualityTier; },
+    getPerfMetrics: NS.avalanche.getPerfMetrics,
+    runAvalancheTransition: NS.avalanche.runAvalancheTransition,
+    runAvalancheReveal: NS.avalanche.runAvalancheReveal,
+    cancelAvalanche: NS.avalanche.cancelAvalanche
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();

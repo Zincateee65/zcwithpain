@@ -1,0 +1,346 @@
+/* Zincate Features — Mock Exam Setup, Sticky Timer Bar, Score Gauge & Review List */
+/* ==================== MOCK EXAM & RADIAL SCORE GAUGE ==================== */
+.exam-setup-card h2 {
+  font-family: var(--font-serif);
+  margin: var(--space-2) 0 var(--space-2);
+  font-size: 1.45rem;
+}
+
+.exam-matrix-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
+}
+
+.exam-matrix-cards[data-count="5"] {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.exam-matrix-cards[data-count="5"] > .matrix-mini-card:nth-child(-n+3) {
+  grid-column: span 2;
+}
+
+.exam-matrix-cards[data-count="5"] > .matrix-mini-card:nth-child(n+4) {
+  grid-column: span 3;
+}
+
+.matrix-mini-card {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--topic-bar, var(--primary));
+}
+
+.matrix-mini-card strong {
+  display: block;
+  font-size: 0.9375rem;
+  margin-bottom: 3px;
+}
+
+.matrix-mini-card span {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.exam-options-row {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr auto;
+  gap: var(--space-4);
+  align-items: end;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.exam-topbar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.exam-topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.exam-timer-box, .exam-progress-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.timer-label {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.timer-value {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  color: var(--primary-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-value {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-timer-box.warning {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+.exam-timer-box.warning .timer-value,
+.exam-timer-box.warning .timer-label {
+  color: var(--danger);
+}
+
+/* Result & SVG Radial Gauge */
+.result-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  background: var(--surface);
+  border-top: 3px solid var(--primary);
+}
+
+.score-gauge {
+  position: relative;
+  width: 152px;
+  height: 152px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.score-gauge-svg {
+  transform: rotate(-90deg);
+  display: block;
+}
+
+.score-gauge-bg {
+  fill: none;
+  stroke: var(--surface-3);
+  stroke-width: 10;
+}
+
+.score-gauge-arc {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.55s ease;
+}
+
+.score-gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.score-big {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.result-banner {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--primary-text);
+  margin-bottom: var(--space-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.breakdown-chapter-card {
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--topic-bar, var(--primary));
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.breakdown-row {
+  display: grid;
+  grid-template-columns: 260px 1fr 125px auto;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.breakdown-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.breakdown-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.sub-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--border-strong);
+}
+
+.sub-breakdown-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  min-height: var(--touch-min);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.13s ease, background-color 0.13s ease;
+}
+
+.sub-breakdown-chip:hover {
+  border-color: var(--primary-text);
+  background: var(--primary-soft);
+}
+
+.sub-chip-name {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.sub-chip-stat {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sub-chip-stat.good { color: var(--success); }
+.sub-chip-stat.warn { color: var(--warning); }
+.sub-chip-stat.bad { color: var(--danger); }
+
+/* Segmented Control & Review Stack */
+.segmented,
+.seg-control {
+  display: inline-flex;
+  flex-wrap: wrap;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 4px;
+}
+
+.seg-control.seg-sm .seg-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+}
+
+.seg-btn {
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--dur-fast, 180ms) var(--ease-out, ease), color var(--dur-fast, 180ms) var(--ease-out, ease);
+}
+
+.seg-btn:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.seg-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.review-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+
+.review-filter-field {
+  min-width: 240px;
+  flex: 1 1 240px;
+  max-width: 400px;
+}
+
+.review-toolbar-actions {
+  display: flex;
+  gap: var(--touch-gap);
+  flex-wrap: wrap;
+}
+
+.review-stack, .review-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}

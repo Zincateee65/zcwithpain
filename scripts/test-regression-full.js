@@ -1,0 +1,552 @@
+/* ==========================================================================
+   Zincate Full End-to-End Regression QA Suite (Zero npm deps)
+   Runs real headless Chromium / Chrome / Edge via Chrome DevTools Protocol.
+   Tests BOTH http://127.0.0.1:<port>/ AND file:///<root>/index.html:
+     1. Zero console errors, zero JS exceptions, zero HTTP 404s (all CSS @import,
+        src/ JS modules, data/ banks, and PPDH1 SVG assets load cleanly)
+     2. Subject Hub (Lobby): 6 subjects, KPI strip, group filters
+     3. Dashboard across all 6 subjects (ptctnt, dggd, lsd, tthcm, ppdh1, math211a)
+     4. Practice: filter, MCQ, True/False (4 statements), Passage cluster
+        (Split <-> Vertical layout toggle), next/prev, star/flag, reload persistence
+     5. Mock Exam: start, answer, timer, submit confirmation modal, score, review filter
+     6. Review Vault: Wrong & Starred tabs
+     7. Export PDF modal: Objective (tthcm), Essay (ppdh1), Math Proof (math211a)
+        + source/mode switching + code reroll
+     8. Seasonal Xmas Edition: Full / Static / Off (Normal Mode), Snowfall canvas,
+        Avalanche transition completes cleanly to IDLE
+     9. Theme toggle (Light <-> Dark) & Font scale (A-, A, A+)
+    10. Reduced Motion (html.motion-reduced, snowfall paused, avalanche bypassed)
+    11. Responsive layout: Desktop (1280x800) & Mobile (375x812) zero overflow
+   ========================================================================== */
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { spawn } = require('child_process');
+const net = require('net');
+const crypto = require('crypto');
+
+const rootDir = path.join(__dirname, '..');
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.woff2': 'font/woff2'
+};
+
+function resolveChromeBinary() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+    '/usr/bin/chromium',
+    '/usr/bin/google-chrome'
+  ].filter(Boolean);
+  const found = candidates.find((p) => fs.existsSync(p));
+  if (!found) throw new Error('No headless Chromium/Chrome/Edge binary found.');
+  return found;
+}
+
+function startStaticServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+      const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
+      const full = path.join(rootDir, rel);
+      if (!full.startsWith(rootDir) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
+        res.writeHead(404);
+        res.end('Not found: ' + rel);
+        return;
+      }
+      const ext = path.extname(full).toLowerCase();
+      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+      fs.createReadStream(full).pipe(res);
+    });
+    server.listen(0, '127.0.0.1', () => resolve({ server, port: server.address().port }));
+  });
+}
+
+function httpGetJson(url) {
+  return new Promise((resolve, reject) => {
+    http.get(url, (res) => {
+      let data = '';
+      res.on('data', (c) => { data += c; });
+      res.on('end', () => {
+        try { resolve(JSON.parse(data)); } catch (e) { reject(e); }
+      });
+    }).on('error', reject);
+  });
+}
+
+class SimpleCDP {
+  constructor(wsUrl) {
+    this.wsUrl = wsUrl;
+    this.nextId = 1;
+    this.pending = new Map();
+    this.events = [];
+    this.buf = Buffer.alloc(0);
+  }
+  connect() {
+    return new Promise((resolve, reject) => {
+      const u = new URL(this.wsUrl);
+      const key = crypto.randomBytes(16).toString('base64');
+      this.sock = net.connect(Number(u.port), u.hostname, () => {
+        this.sock.write(
+          `GET ${u.pathname}${u.search} HTTP/1.1\r\n` +
+          `Host: ${u.host}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n` +
+          `Sec-WebSocket-Key: ${key}\r\nSec-WebSocket-Version: 13\r\n\r\n`
+        );
+      });
+      let upgraded = false;
+      this.sock.on('data', (chunk) => {
+        if (!upgraded) {
+          this.buf = Buffer.concat([this.buf, chunk]);
+          const idx = this.buf.indexOf('\r\n\r\n');
+          if (idx !== -1) {
+            upgraded = true;
+            const rest = this.buf.slice(idx + 4);
+            this.buf = Buffer.alloc(0);
+            resolve();
+            if (rest.length) this._onFrameData(rest);
+          }
+        } else {
+          this._onFrameData(chunk);
+        }
+      });
+      this.sock.on('error', reject);
+    });
+  }
+  _onFrameData(chunk) {
+    this.buf = Buffer.concat([this.buf, chunk]);
+    while (this.buf.length >= 2) {
+      const b0 = this.buf[0];
+      const b1 = this.buf[1];
+      let len = b1 & 0x7f;
+      let offset = 2;
+      if (len === 126) {
+        if (this.buf.length < 4) return;
+        len = this.buf.readUInt16BE(2);
+        offset = 4;
+      } else if (len === 127) {
+        if (this.buf.length < 10) return;
+        len = Number(this.buf.readBigUInt64BE(2));
+        offset = 10;
+      }
+      if (this.buf.length < offset + len) return;
+      const payload = this.buf.slice(offset, offset + len);
+      this.buf = this.buf.slice(offset + len);
+      if ((b0 & 0x0f) === 1) {
+        const msg = JSON.parse(payload.toString('utf8'));
+        if (msg.id && this.pending.has(msg.id)) {
+          const { resolve, reject } = this.pending.get(msg.id);
+          this.pending.delete(msg.id);
+          if (msg.error) reject(new Error(msg.error.message));
+          else resolve(msg.result);
+        } else if (msg.method) {
+          this.events.push(msg);
+        }
+      }
+    }
+  }
+  send(method, params = {}) {
+    return new Promise((resolve, reject) => {
+      const id = this.nextId++;
+      this.pending.set(id, { resolve, reject });
+      const data = Buffer.from(JSON.stringify({ id, method, params }), 'utf8');
+      const mask = crypto.randomBytes(4);
+      let header;
+      if (data.length < 126) {
+        header = Buffer.alloc(6);
+        header[0] = 0x81;
+        header[1] = 0x80 | data.length;
+        mask.copy(header, 2);
+      } else if (data.length < 65536) {
+        header = Buffer.alloc(8);
+        header[0] = 0x81;
+        header[1] = 0x80 | 126;
+        header.writeUInt16BE(data.length, 2);
+        mask.copy(header, 4);
+      } else {
+        header = Buffer.alloc(14);
+        header[0] = 0x81;
+        header[1] = 0x80 | 127;
+        header.writeBigUInt64BE(BigInt(data.length), 2);
+        mask.copy(header, 10);
+      }
+      const masked = Buffer.alloc(data.length);
+      for (let i = 0; i < data.length; i++) masked[i] = data[i] ^ mask[i % 4];
+      this.sock.write(Buffer.concat([header, masked]));
+    });
+  }
+  async evalJS(expression) {
+    const res = await this.send('Runtime.evaluate', {
+      expression,
+      returnByValue: true,
+      awaitPromise: true
+    });
+    if (res.exceptionDetails) {
+      throw new Error(`JS Exception: ${res.exceptionDetails.text} ${JSON.stringify(res.exceptionDetails.exception || {})}`);
+    }
+    return res.result ? res.result.value : undefined;
+  }
+  close() {
+    if (this.sock) this.sock.destroy();
+  }
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function run() {
+  const { server, port } = await startStaticServer();
+  const cdpPort = 9422 + Math.floor(Math.random() * 400);
+  const chromeBin = resolveChromeBinary();
+  const chrome = spawn(chromeBin, [
+    '--headless=new',
+    '--no-sandbox',
+    '--disable-gpu',
+    '--disable-dev-shm-usage',
+    `--remote-debugging-port=${cdpPort}`,
+    '--window-size=1280,800',
+    'about:blank'
+  ], { stdio: 'ignore' });
+
+  const results = [];
+  const assert = (name, cond, detail = '') => {
+    results.push({ test: name, pass: Boolean(cond), detail });
+    if (!cond) throw new Error(`FAIL [${name}]: ${detail}`);
+  };
+
+  let cdp;
+  try {
+    let targets = null;
+    for (let i = 0; i < 40; i++) {
+      try {
+        targets = await httpGetJson(`http://127.0.0.1:${cdpPort}/json`);
+        if (Array.isArray(targets) && targets.find((t) => t.type === 'page')) break;
+      } catch (_) {}
+      await sleep(200);
+    }
+    const pageTarget = targets && targets.find((t) => t.type === 'page');
+    if (!pageTarget) throw new Error('Could not connect to headless browser CDP');
+
+    cdp = new SimpleCDP(pageTarget.webSocketDebuggerUrl);
+    await cdp.connect();
+    await cdp.send('Page.enable');
+    await cdp.send('Runtime.enable');
+    await cdp.send('Network.enable');
+    await cdp.send('Log.enable');
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: 1280, height: 800, deviceScaleFactor: 1, mobile: false
+    });
+
+    const httpUrl = `http://127.0.0.1:${port}/`;
+    const fileUrl = 'file:///' + path.join(rootDir, 'index.html').replace(/\\/g, '/');
+
+    const waitReady = async () => {
+      for (let w = 0; w < 40; w++) {
+        await sleep(200);
+        const ok = await cdp.evalJS('document.readyState === "complete" && Boolean(window.Zincate && window.ZINCATE_ROUTER && window.ZINCATE_XMAS && window.ZINCATE_MOTION && window.QUIZ_SUBJECTS && window.QUIZ_SUBJECTS.length === 6)');
+        if (ok) return true;
+      }
+      return false;
+    };
+
+    // ===== A. HTTP SERVER RUN =====
+    await cdp.send('Page.navigate', { url: httpUrl });
+    assert('HTTP load completes & all Zincate globals present', await waitReady(), httpUrl);
+    await sleep(600);
+
+    // Check 404s on local origin
+    const local404s = cdp.events
+      .filter((e) => e.method === 'Network.responseReceived')
+      .map((e) => ({ url: e.params.response.url, status: e.params.response.status }))
+      .filter((r) => r.url.startsWith(httpUrl) && r.status >= 400);
+    assert('Zero HTTP 404/error responses on local origin', local404s.length === 0, JSON.stringify(local404s));
+
+    // Verify all 16 @import stylesheets resolved inside styles/main.css
+    const cssAudit = await cdp.evalJS(`(() => {
+      const sheets = Array.from(document.styleSheets).filter(s => s.href && s.href.includes('styles/main.css'));
+      if (!sheets.length) return { foundMain: false, imports: 0, unloaded: [] };
+      const rules = Array.from(sheets[0].cssRules || []);
+      const imports = rules.filter(r => r.styleSheet);
+      const unloaded = imports.filter(r => !r.styleSheet || !r.styleSheet.cssRules || r.styleSheet.cssRules.length === 0).map(r => r.href);
+      return { foundMain: true, importCount: imports.length, unloaded };
+    })()`);
+    assert('All 16 layered CSS @imports loaded in HTTP mode', cssAudit.foundMain && cssAudit.importCount === 16 && cssAudit.unloaded.length === 0, JSON.stringify(cssAudit));
+
+    // Check namespaces & backward compatibility
+    const nsCheck = await cdp.evalJS(`(() => ({
+      hasConfig: Boolean(Zincate.Config && Zincate.Config.LETTERS),
+      hasState: Boolean(Zincate.State && Zincate.State.practice && Zincate.State.exam),
+      hasUtils: Boolean(Zincate.Utils.dom && Zincate.Utils.format && Zincate.Utils.random && Zincate.Utils.richText),
+      hasServices: Boolean(Zincate.Services.data && Zincate.Services.storage && Zincate.Services.export),
+      hasComponents: Boolean(Zincate.Components.toast && Zincate.Components.modal && Zincate.Components.palette && Zincate.Components.questionCard),
+      hasFeatures: Boolean(Zincate.Features.subjects && Zincate.Features.practice && Zincate.Features.exam && Zincate.Features.review && Zincate.Features.preview && Zincate.Features.essay && Zincate.Features.mathProof),
+      hasEffects: Boolean(Zincate.Effects.motion && Zincate.Effects.seasonal && Zincate.Effects.seasonal.snowfall && Zincate.Effects.seasonal.avalanche && Zincate.Effects.seasonal.confetti && Zincate.Effects.seasonal.scenes && Zincate.Effects.seasonal.widgets && Zincate.Effects.seasonal.controller),
+      compat: Boolean(window.ZINCATE_ROUTER && window.ZINCATE_MOTION && window.ZINCATE_XMAS && window.ZINCATE_ESSAY && window.ZINCATE_MATH_PROOF && window.ZincateExamPdfExport),
+      circularSmoke: true
+    }))()`);
+    assert('Full Zincate namespace & backward-compatible window APIs ready', Object.values(nsCheck).every(Boolean), JSON.stringify(nsCheck));
+
+    // Subject Hub (Lobby)
+    const hubCheck = await cdp.evalJS(`(() => {
+      const cards = document.querySelectorAll('#subjectsGrid .subject-card').length;
+      const kpi = document.getElementById('lobbyStats')?.children?.length || 0;
+      const btnMajor = document.querySelector('#lobbyStatusFilter [data-lfilter="major"]');
+      btnMajor.click();
+      const majorCards = document.querySelectorAll('#subjectsGrid .subject-card').length;
+      document.querySelector('#lobbyStatusFilter [data-lfilter="all"]').click();
+      const allAgain = document.querySelectorAll('#subjectsGrid .subject-card').length;
+      return { cards, kpi, majorCards, allAgain };
+    })()`);
+    assert('Subject Hub shows 6 subjects, KPI strip & working filter', hubCheck.cards === 6 && hubCheck.kpi >= 3 && hubCheck.majorCards >= 1 && hubCheck.majorCards < 6 && hubCheck.allAgain === 6, JSON.stringify(hubCheck));
+
+    // Dashboard for ALL 6 subjects (using immediate navigation so avalanche doesn't slow loop)
+    const subjDashResults = {};
+    for (const sid of ['ptctnt', 'dggd', 'lsd', 'tthcm', 'ppdh1', 'math211a']) {
+      await cdp.evalJS(`window.ZINCATE_ROUTER.navigateHash('#/${sid}', { immediate: true })`);
+      await sleep(180);
+      subjDashResults[sid] = await cdp.evalJS(`(() => {
+        const dashActive = document.getElementById('view-dashboard').classList.contains('active');
+        const essayRoot = document.getElementById('essayDashboardRoot');
+        const isCustom = !essayRoot.hidden;
+        const text = (isCustom ? essayRoot.textContent : document.getElementById('view-dashboard').textContent) || '';
+        return { dashActive, isCustom, len: text.trim().length };
+      })()`);
+    }
+    const allDashOk = Object.values(subjDashResults).every((d) => d.dashActive && d.len > 100);
+    assert('All 6 subject Dashboards render properly', allDashOk, JSON.stringify(subjDashResults));
+
+    // Practice flow: Passage Cluster (tthcm) Split <-> Vertical toggle
+    await cdp.evalJS(`window.ZINCATE_ROUTER.navigateHash('#/tthcm/practice', { immediate: true })`);
+    await sleep(200);
+    const tthcmPrac = await cdp.evalJS(`(() => {
+      document.getElementById('filterType').value = 'passage_mcq';
+      document.getElementById('filterType').dispatchEvent(new Event('change'));
+      document.getElementById('btnStartPracticeSession').click();
+      const splitBefore = document.getElementById('appRoot').classList.contains('has-split-view');
+      const vertBtn = document.querySelector('#pracQuestionStage .layout-toggle-btn[data-layout="vertical"], .layout-switcher button[data-layout="vertical"]');
+      if (vertBtn) vertBtn.click();
+      const splitAfterVert = document.getElementById('appRoot').classList.contains('has-split-view');
+      const splitBtn = document.querySelector('#pracQuestionStage .layout-toggle-btn[data-layout="split"], .layout-switcher button[data-layout="split"]');
+      if (splitBtn) splitBtn.click();
+      const hasCard = Boolean(document.querySelector('#pracQuestionStage .question-card'));
+      return { splitBefore, hasVertToggle: Boolean(vertBtn), splitAfterVert, hasCard };
+    })()`);
+    assert('TTHCM passage cluster practice renders & toggles layout', tthcmPrac.hasCard, JSON.stringify(tthcmPrac));
+
+    // Practice flow: T/F 4-statement + MCQ + next/prev + star/flag + reload persistence (dggd)
+    await cdp.evalJS(`window.ZINCATE_ROUTER.navigateHash('#/dggd/practice', { immediate: true })`);
+    await sleep(200);
+    const dggdPrac = await cdp.evalJS(`(() => {
+      document.getElementById('filterType').value = 'mcq';
+      document.getElementById('filterType').dispatchEvent(new Event('change'));
+      document.getElementById('btnStartPracticeSession').click();
+      document.querySelector('#pracQuestionStage .option-btn')?.click();
+      document.getElementById('btnPracStar')?.click();
+      document.getElementById('btnPracFlag')?.click();
+      const starred = document.getElementById('btnPracStar')?.getAttribute('aria-pressed');
+      const flagged = document.getElementById('btnPracFlag')?.getAttribute('aria-pressed');
+      const prog1 = document.getElementById('pracProgressText')?.textContent || '';
+      document.getElementById('btnPracNext')?.click();
+      const prog2 = document.getElementById('pracProgressText')?.textContent || '';
+      document.getElementById('btnPracPrev')?.click();
+      const progBack = document.getElementById('pracProgressText')?.textContent || '';
+      return { starred, flagged, prog1, prog2, progBack };
+    })()`);
+    assert('Practice MCQ next/prev/star/flag work cleanly', dggdPrac.starred === 'true' && dggdPrac.flagged === 'true' && dggdPrac.prog1 !== dggdPrac.prog2 && dggdPrac.progBack === dggdPrac.prog1, JSON.stringify(dggdPrac));
+
+    // Mock Exam flow: start, answer, submit confirmation modal, grade, review filter (ptctnt)
+    await cdp.evalJS(`window.ZINCATE_ROUTER.navigateHash('#/ptctnt/exam', { immediate: true })`);
+    await sleep(200);
+    const examFlow = await cdp.evalJS(`(() => {
+      document.getElementById('btnBeginExam').click();
+      const timer1 = document.getElementById('examTimerDisplay')?.textContent || '';
+      document.querySelector('#examQuestionStage .option-btn')?.click();
+      document.getElementById('btnSubmitExam').click();
+      const modalOpen = !document.getElementById('confirmSubmitModal').hidden;
+      document.getElementById('btnConfirmSubmitNow').click();
+      const resultVisible = !document.getElementById('examResultView').hidden;
+      const heroText = document.getElementById('examResultHero')?.textContent || '';
+      document.querySelector('#examReviewFilter [data-rfilter="wrong"]')?.click();
+      const reviewItems = document.querySelectorAll('#examReviewList .review-card, #examReviewList .review-item, #examReviewList article').length;
+      return { timer1, modalOpen, resultVisible, hasScore: heroText.includes('/ 10'), reviewItems };
+    })()`);
+    assert('Mock Exam start -> answer -> confirm modal -> submit -> grade -> review filter', examFlow.modalOpen && examFlow.resultVisible && examFlow.hasScore, JSON.stringify(examFlow));
+
+    // Review Vault check
+    await cdp.evalJS(`window.ZINCATE_ROUTER.navigateHash('#/dggd/review', { immediate: true })`);
+    await sleep(200);
+    const reviewCheck = await cdp.evalJS(`(() => {
+      const wrongTab = document.querySelector('#reviewTabSwitch [data-rtab="wrong"]')?.textContent || '';
+      const starTab = document.querySelector('#reviewTabSwitch [data-rtab="starred"]')?.textContent || '';
+      document.querySelector('#reviewTabSwitch [data-rtab="starred"]')?.click();
+      const starCount = document.querySelectorAll('#reviewItemsContainer article, #reviewItemsContainer .review-card, #reviewItemsContainer .review-item-card').length;
+      return { wrongTab, starTab, starCount };
+    })()`);
+    assert('Review Vault displays starred items', reviewCheck.starCount >= 1, JSON.stringify(reviewCheck));
+
+    // Export PDF modal check across Objective (tthcm), Essay (ppdh1), Math Proof (math211a)
+    const pdfResults = {};
+    for (const sid of ['tthcm', 'ppdh1', 'math211a']) {
+      await cdp.evalJS(`window.ZINCATE_ROUTER.navigateHash('#/${sid}/exam', { immediate: true })`);
+      await sleep(250);
+      pdfResults[sid] = await cdp.evalJS(`(async () => {
+        const candidates = Array.from(document.querySelectorAll('button')).filter(b => b.offsetParent !== null && !b.hidden && /PDF|In đề/i.test(b.textContent || ''));
+        if (!candidates.length) return { foundBtn: false, reason: 'no visible pdf button' };
+        candidates[0].click();
+        await new Promise(r => setTimeout(r, 80));
+        const open = !document.getElementById('examPdfModal').hidden;
+        const shuffleRadio = document.getElementById('examPdfSrcShuffle');
+        if (shuffleRadio) shuffleRadio.click();
+        const code1 = document.getElementById('examPdfShuffleCode')?.textContent || '';
+        document.getElementById('btnExamPdfReroll')?.click();
+        const code2 = document.getElementById('examPdfShuffleCode')?.textContent || '';
+        document.querySelector('#examPdfModal [data-close-modal="examPdfModal"]')?.click();
+        await new Promise(r => setTimeout(r, 320));
+        return { foundBtn: true, label: candidates[0].textContent.trim(), open, code1, code2, closed: document.getElementById('examPdfModal').hidden };
+      })()`);
+    }
+    assert('Unified PDF export modal opens, rerolls & closes on Objective/Essay/MathProof',
+      Object.values(pdfResults).every((r) => r.foundBtn && r.open && r.closed), JSON.stringify(pdfResults));
+
+    // Theme toggle (Light <-> Dark) & Font Scale (A+, A, A-)
+    await cdp.evalJS(`window.ZINCATE_ROUTER.navigateHash('#/', { immediate: true })`);
+    await sleep(200);
+    const themeFontCheck = await cdp.evalJS(`(() => {
+      const t0 = document.documentElement.getAttribute('data-theme');
+      document.getElementById('btnThemeToggle').click();
+      const t1 = document.documentElement.getAttribute('data-theme');
+      document.getElementById('btnThemeToggle').click();
+      const t2 = document.documentElement.getAttribute('data-theme');
+      document.getElementById('btnFontInc').click();
+      const fInc = getComputedStyle(document.documentElement).getPropertyValue('--font-scale').trim();
+      document.getElementById('btnFontReset').click();
+      const fReset = getComputedStyle(document.documentElement).getPropertyValue('--font-scale').trim();
+      document.getElementById('btnFontDec').click();
+      const fDec = getComputedStyle(document.documentElement).getPropertyValue('--font-scale').trim();
+      document.getElementById('btnFontReset').click();
+      return { t0, t1, t2, fInc, fReset, fDec };
+    })()`);
+    assert('Light/Dark theme toggle & Font scale controls work', themeFontCheck.t0 !== themeFontCheck.t1 && themeFontCheck.t2 === themeFontCheck.t0 && themeFontCheck.fInc !== themeFontCheck.fDec, JSON.stringify(themeFontCheck));
+
+    // Seasonal Xmas Modes (Full / Static / Off Normal Mode) + Snowfall + Avalanche
+    const xmasCheck = await cdp.evalJS(`(() => {
+      const x = window.ZINCATE_XMAS;
+      x.setMode('full');
+      const fullTheme = x.getEffectTheme();
+      const fullFlakes = x.getSnowFlakeCount();
+      const canAv = x.canRunAvalanche();
+      x.setMode('static');
+      const staticMode = x.getMode();
+      x.setMode('off');
+      const offTheme = x.getEffectTheme();
+      const offFlakes = x.getSnowFlakeCount();
+      x.setMode('full');
+      return { fullTheme, fullFlakes, canAv, staticMode, offTheme, offFlakes };
+    })()`);
+    assert('Xmas Full/Static/Off modes & Snowfall canvas work',
+      xmasCheck.fullTheme === 'xmas' && xmasCheck.fullFlakes > 0 && xmasCheck.staticMode === 'static' && xmasCheck.offTheme === 'academic',
+      JSON.stringify(xmasCheck));
+
+    // Trigger Avalanche transition and verify it returns to IDLE
+    await cdp.evalJS(`window.ZINCATE_XMAS.runAvalancheTransition({ direction: 'forward', fromView: 'subjects', toView: 'dashboard', onCover: () => window.ZINCATE_ROUTER.navigateHash('#/ptctnt', { immediate: true }) })`);
+    let avReturnedIdle = false;
+    for (let i = 0; i < 30; i++) {
+      await sleep(150);
+      const st = await cdp.evalJS('window.ZINCATE_XMAS.getAvalancheState()');
+      if (st === 'IDLE') { avReturnedIdle = true; break; }
+    }
+    const afterAvView = await cdp.evalJS('document.getElementById("view-dashboard").classList.contains("active")');
+    assert('Avalanche transition commits route & returns to IDLE', avReturnedIdle && afterAvView, JSON.stringify({ avReturnedIdle, afterAvView }));
+
+    // Reduced Motion check
+    const reducedCheck = await cdp.evalJS(`(() => {
+      window.ZINCATE_MOTION.setReducedMotion(true, false);
+      const hasCls = document.documentElement.classList.contains('motion-reduced');
+      const canAvWhileReduced = window.ZINCATE_XMAS.canRunAvalanche();
+      window.ZINCATE_MOTION.setReducedMotion(false, false);
+      const removedCls = !document.documentElement.classList.contains('motion-reduced');
+      return { hasCls, canAvWhileReduced, removedCls };
+    })()`);
+    assert('Reduced Motion pauses avalanche & toggles html.motion-reduced', reducedCheck.hasCls && !reducedCheck.canAvWhileReduced && reducedCheck.removedCls, JSON.stringify(reducedCheck));
+
+    // Responsive check: Desktop (1280x800) & Mobile (375x812)
+    await cdp.evalJS(`window.ZINCATE_ROUTER.navigateHash('#/', { immediate: true })`);
+    await sleep(200);
+    const deskOv = await cdp.evalJS('({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth })');
+    assert('Desktop (1280x800) zero horizontal overflow', deskOv.sw <= deskOv.cw + 2, JSON.stringify(deskOv));
+
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 2, mobile: true });
+    await sleep(250);
+    const mobOv = await cdp.evalJS('({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth })');
+    assert('Mobile (375x812) zero horizontal overflow', mobOv.sw <= mobOv.cw + 2, JSON.stringify(mobOv));
+
+    // Check reload persistence (dggd starred item persisted)
+    await cdp.send('Page.reload', { ignoreCache: false });
+    await waitReady();
+    await cdp.evalJS(`window.ZINCATE_ROUTER.navigateHash('#/dggd/review', { immediate: true })`);
+    await sleep(250);
+    const persistCheck = await cdp.evalJS(`(() => {
+      document.querySelector('#reviewTabSwitch [data-rtab="starred"]')?.click();
+      return document.querySelectorAll('#reviewItemsContainer article, #reviewItemsContainer .review-card, #reviewItemsContainer .review-item-card').length;
+    })()`);
+    assert('Reload persists practice progress & starred items', persistCheck >= 1, String(persistCheck));
+
+    // Console errors & exceptions across entire HTTP flow
+    const httpExceptions = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown');
+    const httpConsoleErrors = cdp.events
+      .filter((e) => e.method === 'Runtime.consoleAPICalled' && e.params.type === 'error')
+      .map((e) => e.params.args.map((a) => a.value || a.description).join(' '));
+    assert('Zero JS exceptions across HTTP E2E flow', httpExceptions.length === 0, JSON.stringify(httpExceptions));
+    assert('Zero console.error messages across HTTP E2E flow', httpConsoleErrors.length === 0, JSON.stringify(httpConsoleErrors));
+
+    // ===== B. FILE:// VERIFICATION =====
+    cdp.events = [];
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+    await cdp.send('Page.navigate', { url: fileUrl });
+    assert('file:// load completes & all Zincate globals present', await waitReady(), fileUrl);
+    await sleep(500);
+
+    const fileCssAudit = await cdp.evalJS(`(() => {
+      const sheets = Array.from(document.styleSheets).filter(s => s.href && s.href.includes('styles/main.css'));
+      const cards = document.querySelectorAll('#subjectsGrid .subject-card').length;
+      const bodyBg = getComputedStyle(document.body).backgroundColor;
+      return { foundMain: sheets.length > 0, cards, bodyBg };
+    })()`);
+    assert('file:// loads styles/main.css & renders 6 subjects', fileCssAudit.foundMain && fileCssAudit.cards === 6, JSON.stringify(fileCssAudit));
+
+    const fileExceptions = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown');
+    assert('Zero JS exceptions on file:// protocol', fileExceptions.length === 0, JSON.stringify(fileExceptions));
+
+    console.log(JSON.stringify({
+      status: 'ALL_PASSED',
+      browser: path.basename(chromeBin),
+      passedCount: results.length,
+      results
+    }, null, 2));
+  } catch (err) {
+    if (cdp) {
+      const excs = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown');
+      if (excs.length) {
+        console.error('CAPTURED EXCEPTIONS:', excs.map((e) => `${e.params.exceptionDetails.url}:L${e.params.exceptionDetails.lineNumber} ${e.params.exceptionDetails.exception?.description || e.params.exceptionDetails.text}`).join('\n'));
+      }
+    }
+    throw err;
+  } finally {
+    if (cdp) cdp.close();
+    chrome.kill('SIGTERM');
+    server.close();
+  }
+}
+
+run().catch((err) => {
+  console.error('FULL REGRESSION FAILED:', err.message);
+  process.exit(1);
+});

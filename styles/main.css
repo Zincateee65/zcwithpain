@@ -1,0 +1,22 @@
+/* ==========================================================================
+   Zincate Stylesheet Entry Point (Layered Architecture)
+   Order strictly preserves cascade precedence:
+   1. Tokens -> 2. Base -> 3. Layout -> 4. Components -> 5. Features
+   -> 6. Responsive -> 7. Effects (Seasonal & Motion)
+   ========================================================================== */
+@import url('tokens.css?v=36');
+@import url('base.css?v=36');
+@import url('layout.css?v=36');
+@import url('components/buttons.css?v=36');
+@import url('components/tables.css?v=36');
+@import url('components/modals.css?v=36');
+@import url('components/question-card.css?v=36');
+@import url('features/subjects.css?v=36');
+@import url('features/practice.css?v=36');
+@import url('features/exam.css?v=36');
+@import url('features/essay.css?v=36');
+@import url('features/math-proof.css?v=36');
+@import url('responsive.css?v=36');
+@import url('effects/seasonal-xmas.css?v=21');
+@import url('effects/seasonal-xmas-motion.css?v=12');
+@import url('effects/motion.css?v=12');

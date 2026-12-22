@@ -158,13 +158,13 @@ const warnings = [];
 
 // 1. Check index.html load order & Classic Script rules
 const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-const subjPos = indexHtml.indexOf('subjects.js');
-const appPos = indexHtml.indexOf('app.js');
+const subjPos = indexHtml.indexOf('src/data/subjects.js');
+const appPos = indexHtml.indexOf('src/core/app.js');
 
 for (const f of ALL_FILES) {
   const pos = indexHtml.indexOf(`data/tthcm/${f}`);
   if (pos === -1) errors.push(`index.html missing <script> for data/tthcm/${f}`);
-  else if (pos > subjPos || pos > appPos) errors.push(`index.html loads data/tthcm/${f} after subjects.js/app.js`);
+  else if (pos > subjPos || pos > appPos) errors.push(`index.html loads data/tthcm/${f} after src/data/subjects.js or src/core/app.js`);
 
   const fullPath = path.join(dataDir, f);
   if (!fs.existsSync(fullPath)) {
@@ -222,19 +222,52 @@ for (const cspec of CLUSTER_FILES) {
 }
 
 try {
-  vm.runInContext(fs.readFileSync(path.join(rootDir, 'subjects.js'), 'utf8'), ctx, { filename: 'subjects.js' });
+  vm.runInContext(fs.readFileSync(path.join(rootDir, 'src/data/subjects.js'), 'utf8'), ctx, { filename: 'src/data/subjects.js' });
 } catch (e) {
-  errors.push(`Syntax/runtime error in subjects.js: ${e.message}`);
+  errors.push(`Syntax/runtime error in src/data/subjects.js: ${e.message}`);
 }
 
-const appSource = fs.readFileSync(path.join(rootDir, 'app.js'), 'utf8');
-try {
-  new vm.Script(appSource, { filename: 'app.js' });
-} catch (e) {
-  errors.push(`Syntax error in app.js: ${e.message}`);
-}
-if (/\.innerHTML\s*=/.test(appSource)) {
-  errors.push('app.js violates zero-innerHTML policy');
+// Check syntax + zero-innerHTML policy across all core, utils, data/storage services, components & objective features
+const ZERO_INNERHTML_MODULES = [
+  'src/core/namespace.js',
+  'src/core/config.js',
+  'src/core/state.js',
+  'src/core/router.js',
+  'src/core/app.js',
+  'src/utils/dom.js',
+  'src/utils/format.js',
+  'src/utils/random.js',
+  'src/utils/rich-text.js',
+  'src/services/data-service.js',
+  'src/services/storage.js',
+  'src/components/toast.js',
+  'src/components/modal.js',
+  'src/components/palette.js',
+  'src/components/question-card.js',
+  'src/features/subjects/subject-list.js',
+  'src/features/subjects/subject-dashboard.js',
+  'src/features/practice/practice-engine.js',
+  'src/features/practice/practice-ui.js',
+  'src/features/exam/exam-engine.js',
+  'src/features/exam/exam-ui.js',
+  'src/features/review/review-ui.js',
+  'src/features/preview/preview-ui.js'
+];
+for (const relMod of ZERO_INNERHTML_MODULES) {
+  const fullMod = path.join(rootDir, relMod);
+  if (!fs.existsSync(fullMod)) {
+    errors.push(`Missing module ${relMod}`);
+    continue;
+  }
+  const modSrc = fs.readFileSync(fullMod, 'utf8');
+  try {
+    new vm.Script(modSrc, { filename: relMod });
+  } catch (e) {
+    errors.push(`Syntax error in ${relMod}: ${e.message}`);
+  }
+  if (/\.innerHTML\s*=/.test(modSrc)) {
+    errors.push(`${relMod} violates zero-innerHTML policy`);
+  }
 }
 
 const tthcm = (ctx.window.QUIZ_SUBJECTS || []).find((s) => s.id === 'tthcm');

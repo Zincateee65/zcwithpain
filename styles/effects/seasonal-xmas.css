@@ -307,19 +307,18 @@ body.theme-xmas {
   background-size: 100% 100%, 100% 100%, 42px 42px;
 }
 
-/* Ensure main content sits cleanly above background snow canvas */
-body.theme-xmas .main-container {
+/* Ensure main content sits cleanly above background particle canvas (both Xmas & Academic modes) */
+.main-container {
   position: relative;
   z-index: 2;
 }
 
-body.theme-xmas .site-footer {
+.site-footer {
   position: relative;
   z-index: 3;
 }
 
-/* Hide all Christmas DOM immediately when theme is off */
-body:not(.theme-xmas) #xmasSnowCanvas,
+/* Hide Christmas-only DOM immediately when theme is off (keep shared particle canvases for Academic Mode) */
 body:not(.theme-xmas) #xmasConfettiCanvas,
 body:not(.theme-xmas) #xmasTopbarGarland,
 body:not(.theme-xmas) #xmasStringLights,
@@ -334,9 +333,9 @@ body:not(.theme-xmas) .xmas-gift-overlay {
 }
 
 /* --------------------------------------------------------------------------
-   2. 3-LAYER SNOWFALL CANVAS & SHORT CONFETTI CANVAS
+   2. UNIFIED PARTICLE CANVAS (Xmas Snowfall / Academic Snowfall) & AVALANCHE
    -------------------------------------------------------------------------- */
-body.theme-xmas #xmasSnowCanvas {
+#xmasSnowCanvas {
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -347,12 +346,71 @@ body.theme-xmas #xmasSnowCanvas {
   transition: opacity var(--dur-slow, 420ms) var(--ease-out, ease);
 }
 
-body.theme-xmas.xmas-mode-static #xmasSnowCanvas {
+body.xmas-mode-static #xmasSnowCanvas {
   display: none;
 }
 
-body.theme-xmas.xmas-study-quiet #xmasSnowCanvas {
+body.xmas-study-quiet:not(.xmas-study-snow) #xmasSnowCanvas,
+body.study-snow-off #xmasSnowCanvas {
   opacity: 0;
+}
+
+body.xmas-study-snow #xmasSnowCanvas {
+  opacity: 1;
+}
+
+/* Subtle frost translucency on study panels so gentle background particles read cleanly
+   around and subtly behind cards without hurting text readability */
+body.theme-xmas.xmas-study-snow {
+  --xmas-study-card-bg: rgba(255, 255, 255, 0.84);
+}
+
+[data-theme="dark"] body.theme-xmas.xmas-study-snow {
+  --xmas-study-card-bg: rgba(18, 38, 58, 0.82);
+}
+
+body:not(.theme-xmas).xmas-study-snow {
+  --xmas-study-card-bg: rgba(255, 255, 255, 0.88);
+}
+
+[data-theme="dark"] body:not(.theme-xmas).xmas-study-snow {
+  --xmas-study-card-bg: rgba(24, 26, 31, 0.86);
+}
+
+body.xmas-study-snow #view-practice .panel,
+body.xmas-study-snow #view-practice .question-card,
+body.xmas-study-snow #view-exam .panel,
+body.xmas-study-snow #view-exam .question-card,
+body.xmas-study-snow #view-exam .exam-topbar {
+  background: var(--xmas-study-card-bg);
+}
+
+#xmasAvalancheCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 150;
+  display: none;
+  opacity: 0;
+  contain: strict;
+}
+
+#xmasAvalancheCanvas.is-active {
+  display: block;
+  opacity: 1;
+}
+
+body.xmas-mode-static #xmasAvalancheCanvas {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #xmasSnowCanvas,
+  #xmasAvalancheCanvas {
+    display: none !important;
+  }
 }
 
 body.theme-xmas #xmasConfettiCanvas {
@@ -1572,6 +1630,7 @@ body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-win-snow-fall.w2 {
    -------------------------------------------------------------------------- */
 @media print {
   #xmasSnowCanvas,
+  #xmasAvalancheCanvas,
   #xmasConfettiCanvas,
   #xmasToggleWrap,
   #xmasTopbarGarland,
@@ -1590,6 +1649,14 @@ body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-win-snow-fall.w2 {
     background: #FFFFFF !important;
     background-image: none !important;
     color: #000000 !important;
+  }
+
+  body.xmas-study-snow #view-practice .panel,
+  body.xmas-study-snow #view-practice .question-card,
+  body.xmas-study-snow #view-exam .panel,
+  body.xmas-study-snow #view-exam .question-card,
+  body.xmas-study-snow #view-exam .exam-topbar {
+    background: #FFFFFF !important;
   }
 
   body.theme-xmas .lobby-masthead-top {
@@ -1614,6 +1681,9 @@ body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-win-snow-fall.w2 {
 body.is-printing-mp #xmasSnowCanvas,
 body.is-printing-exam #xmasSnowCanvas,
 body:has(#mpPrintModal) #xmasSnowCanvas,
+body.is-printing-mp #xmasAvalancheCanvas,
+body.is-printing-exam #xmasAvalancheCanvas,
+body:has(#mpPrintModal) #xmasAvalancheCanvas,
 body.is-printing-mp #xmasConfettiCanvas,
 body.is-printing-exam #xmasConfettiCanvas,
 body.is-printing-mp #xmasFooterScene,

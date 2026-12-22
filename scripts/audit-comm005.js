@@ -67,12 +67,12 @@ const warnings = [];
 
 // 1. Check index.html load order
 const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-const subjPos = indexHtml.indexOf('subjects.js');
-const appPos = indexHtml.indexOf('app.js');
+const subjPos = indexHtml.indexOf('src/data/subjects.js');
+const appPos = indexHtml.indexOf('src/core/app.js');
 for (const f of DATA_FILES) {
   const pos = indexHtml.indexOf(`data/dggd/${f}`);
   if (pos === -1) errors.push(`index.html missing <script> for data/dggd/${f}`);
-  else if (pos > subjPos || pos > appPos) errors.push(`index.html loads data/dggd/${f} after subjects.js/app.js`);
+  else if (pos > subjPos || pos > appPos) errors.push(`index.html loads data/dggd/${f} after src/data/subjects.js or src/core/app.js`);
 }
 
 // 2. Load files in VM
@@ -90,7 +90,7 @@ for (const f of DATA_FILES) {
     errors.push(`Syntax error in data/dggd/${f}: ${e.message}`);
   }
 }
-vm.runInContext(fs.readFileSync(path.join(rootDir, 'subjects.js'), 'utf8'), ctx, { filename: 'subjects.js' });
+vm.runInContext(fs.readFileSync(path.join(rootDir, 'src/data/subjects.js'), 'utf8'), ctx, { filename: 'src/data/subjects.js' });
 
 const dggd = (ctx.window.QUIZ_SUBJECTS || []).find((s) => s.id === 'dggd');
 if (!dggd) {

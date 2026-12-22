@@ -30,8 +30,12 @@ const root = path.resolve(__dirname, '..');
 require(path.join(root, 'data/ppdh1/theory_41.js'));
 require(path.join(root, 'data/ppdh1/practical_q4.js'));
 require(path.join(root, 'data/ppdh1/past_exams.js'));
-require(path.join(root, 'subjects.js'));
-require(path.join(root, 'essay-engine.js'));
+require(path.join(root, 'src/core/namespace.js'));
+require(path.join(root, 'src/utils/dom.js'));
+require(path.join(root, 'src/utils/format.js'));
+require(path.join(root, 'src/utils/random.js'));
+require(path.join(root, 'src/data/subjects.js'));
+require(path.join(root, 'src/features/essay/essay-engine.js'));
 
 const errors = [];
 const warnings = [];

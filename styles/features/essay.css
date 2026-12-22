@@ -1,0 +1,1165 @@
+/* Zincate Features — Essay / Self-Graded Engine (MATH352A PPDH1) & Print Sheet
+   Note: Removed 731-line verbatim duplicate block (formerly styles.css L5758-6488). */
+/* ==========================================================================
+   ESSAY / SELF-GRADED SUBJECT ENGINE (PPDH Toán 01 — Zincate Archival Editorial)
+   ========================================================================== */
+.essay-view-root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+#essayDashboardRoot {
+  display: block;
+}
+
+.essay-view-root[hidden] {
+  display: none !important;
+}
+
+.subject-status-pill.is-essay-pill {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  border-color: var(--primary);
+}
+
+.essay-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.essay-hero .hero-copy {
+  flex: 1 1 420px;
+}
+
+.essay-hero .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.essay-ch-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.essay-matrix-scroll {
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.essay-table-title {
+  max-width: 440px;
+  line-height: 1.45;
+}
+
+.essay-code-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  border: 1px solid var(--border);
+}
+
+.essay-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+}
+
+.essay-meta-pill.is-warn {
+  background: var(--warning-bg);
+  color: var(--warning);
+  border-color: var(--warning-border);
+}
+
+.essay-meta-pill.is-real {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: var(--success-border);
+}
+
+.essay-slot-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.essay-slot-badge.is-q1 {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+
+.essay-slot-badge.is-q23 {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.essay-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.essay-status-pill.is-mastered {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.essay-status-pill.is-frame {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.essay-status-pill.is-none {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.essay-star-mini {
+  color: var(--warning-solid);
+  font-weight: 700;
+}
+
+.essay-score-pill {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--primary-text);
+}
+
+/* Sub-tab & Filter Bar */
+.essay-subtab-bar {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: var(--space-1);
+}
+
+.essay-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.essay-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.essay-input,
+.essay-select,
+.essay-textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 10px 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.essay-input:focus,
+.essay-select:focus,
+.essay-textarea:focus {
+  outline: none;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.essay-textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.essay-filter-checks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: 0.88rem;
+}
+
+.essay-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Workspace Layout (Main Card + Sticky Palette) */
+.essay-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.essay-side-col {
+  position: sticky;
+  top: 84px;
+}
+
+.essay-palette-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: var(--space-3);
+  font-size: 0.88rem;
+}
+
+.essay-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.essay-pal-btn {
+  position: relative;
+  min-height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.essay-pal-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary);
+}
+
+.essay-pal-btn.is-mastered {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: var(--success-border);
+}
+
+.essay-pal-btn.is-frame {
+  background: var(--warning-bg);
+  color: var(--warning);
+  border-color: var(--warning-border);
+}
+
+.essay-pal-btn.is-active {
+  box-shadow: 0 0 0 2px var(--primary);
+  border-color: var(--primary);
+  font-weight: 700;
+}
+
+.essay-pal-btn.is-dim {
+  opacity: 0.38;
+}
+
+.pal-star-dot {
+  position: absolute;
+  top: 1px;
+  right: 3px;
+  font-size: 0.65rem;
+  color: var(--warning-solid);
+}
+
+.essay-palette-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: var(--space-3);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.essay-palette-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.dot-mastered { background: var(--success-solid); }
+.dot-frame { background: var(--warning-solid); }
+.dot-none { background: var(--border-strong); }
+
+/* Study Card */
+.essay-study-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.essay-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.essay-star-btn {
+  margin-left: auto;
+}
+
+.essay-star-btn.is-starred {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.essay-q-title {
+  font-family: 'Lora', Georgia, serif;
+  font-size: calc(1.28rem * var(--quiz-font-scale, 1));
+  line-height: 1.4;
+  margin: 0;
+  color: var(--text);
+}
+
+.essay-box-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.essay-frame-box {
+  background: var(--context-bg);
+  border: 1px solid var(--context-border);
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: calc(0.95rem * var(--quiz-font-scale, 1));
+  line-height: 1.6;
+}
+
+.essay-statement-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: calc(1rem * var(--quiz-font-scale, 1));
+  line-height: 1.7;
+}
+
+.essay-example-box {
+  background: var(--primary-soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: var(--space-4);
+  font-size: calc(0.95rem * var(--quiz-font-scale, 1));
+  line-height: 1.65;
+}
+
+.essay-mode-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border-radius: 10px;
+}
+
+.essay-tool-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.essay-answer-wrap {
+  position: relative;
+  font-size: calc(0.98rem * var(--quiz-font-scale, 1));
+  line-height: 1.72;
+  color: var(--text);
+}
+
+.essay-answer-wrap.is-blurred .essay-answer-content,
+.essay-answer-wrap.is-blurred .essay-example-box {
+  filter: blur(8px);
+  user-select: none;
+  pointer-events: none;
+}
+
+.essay-recall-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 24px;
+  background: rgba(245, 242, 235, 0.72);
+  border-radius: 10px;
+}
+
+[data-theme="dark"] .essay-recall-veil {
+  background: rgba(18, 22, 31, 0.78);
+}
+
+.essay-answer-content ul,
+.essay-answer-content ol {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+
+.essay-answer-content li {
+  margin-bottom: 6px;
+}
+
+.essay-cloze {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--surface-3);
+  color: transparent;
+  border-bottom: 2px dashed var(--primary);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.essay-cloze.is-revealed {
+  background: var(--warning-bg);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom-style: solid;
+}
+
+.essay-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.essay-mastery-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.essay-m-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-2);
+}
+
+.essay-m-btn.is-none.active {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger-border);
+  font-weight: 700;
+}
+
+.essay-m-btn.is-frame.active {
+  background: var(--warning-bg);
+  color: var(--warning);
+  border-color: var(--warning-border);
+  font-weight: 700;
+}
+
+.essay-m-btn.is-mastered.active {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: var(--success-border);
+  font-weight: 700;
+}
+
+.essay-nav-arrows {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Q4 Step-by-Step Cards */
+.essay-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.essay-step-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--surface);
+}
+
+.essay-step-card.is-locked {
+  background: var(--surface-2);
+  border-style: dashed;
+}
+
+.essay-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.essay-step-ok {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--success);
+}
+
+.essay-step-body {
+  line-height: 1.68;
+  font-size: calc(0.96rem * var(--quiz-font-scale, 1));
+}
+
+.essay-step-locked-hint {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.essay-rubric-ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+/* Exam Setup, Active & Grading */
+.essay-setup-box {
+  background: var(--context-bg);
+  border: 1px solid var(--context-border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.essay-setup-box h3 {
+  margin: 0 0 10px;
+  font-family: 'Lora', Georgia, serif;
+}
+
+.essay-spec-ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  line-height: 1.65;
+}
+
+.essay-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.essay-form-row .essay-select {
+  max-width: 440px;
+}
+
+.essay-past-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+}
+
+.essay-past-card {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.essay-past-card.is-selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-soft);
+}
+
+.essay-past-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.essay-exam-sticky-bar {
+  position: sticky;
+  top: 72px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.essay-exam-bar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.essay-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.92rem;
+}
+
+.essay-timer-pill .is-danger {
+  color: var(--danger);
+}
+
+.essay-exam-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.essay-exam-prompt {
+  font-family: 'Lora', Georgia, serif;
+  font-size: calc(1.04rem * var(--quiz-font-scale, 1));
+  line-height: 1.65;
+  margin: 10px 0 12px;
+}
+
+.essay-alt-note {
+  font-size: 0.86rem;
+  color: var(--muted);
+  background: var(--surface-2);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.essay-grading-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.essay-score-hero {
+  text-align: right;
+}
+
+.essay-score-big {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--primary-text);
+}
+
+.essay-rank-pill {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.essay-grading-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.essay-compare-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.essay-draft-review,
+.essay-official-review {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.essay-official-review {
+  background: var(--surface);
+}
+
+.essay-draft-text {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.essay-rubric-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--context-bg);
+  border: 1px solid var(--context-border);
+}
+
+.essay-rubric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.essay-rubric-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.essay-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.essay-review-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+
+.essay-review-note {
+  font-size: 0.88rem;
+  background: var(--context-bg);
+  border-left: 3px solid var(--accent);
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+
+/* Official HNUE Exam Sheet Print Layout */
+.essay-print-sheet {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .essay-workspace-grid,
+  .essay-compare-grid {
+    grid-template-columns: 1fr;
+  }
+  .essay-side-col {
+    position: static;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 15mm 14mm 18mm;
+}
+
+@media print {
+  html,
+  body,
+  [data-theme="dark"] {
+    background: #ffffff !important;
+    color: #000000 !important;
+    color-scheme: light !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+
+  /* Completely remove web app chrome from print layout flow (fixes dark blank pages 2–3 & stray borders) */
+  body.is-printing-exam > :not(#essayPrintSheet) {
+    display: none !important;
+  }
+
+  body.is-printing-exam #essayPrintSheet {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: "Times New Roman", "Lora", Georgia, serif !important;
+    font-size: 12pt !important;
+    line-height: 1.42 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-header-grid {
+    display: grid !important;
+    grid-template-columns: 47% 53% !important;
+    align-items: start !important;
+    gap: 8pt !important;
+    text-align: center !important;
+    margin-bottom: 6pt !important;
+  }
+
+  .print-org {
+    width: 100% !important;
+  }
+  .print-org-top {
+    font-size: 10pt !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.01em;
+  }
+  .print-org-main {
+    font-weight: 700 !important;
+    font-size: 10.5pt !important;
+    white-space: nowrap !important;
+    margin-top: 1pt;
+  }
+  .print-org-sub {
+    font-weight: 700 !important;
+    font-size: 10.5pt !important;
+    margin-top: 1pt;
+  }
+  .print-org-line {
+    width: 44% !important;
+    height: 0 !important;
+    border-bottom: 1pt solid #000000 !important;
+    margin: 3pt auto 0 !important;
+  }
+
+  .print-exam-meta {
+    width: 100% !important;
+  }
+  .print-exam-title {
+    font-weight: 700 !important;
+    font-size: 12.5pt !important;
+    letter-spacing: 0.02em;
+  }
+  .print-exam-course {
+    font-weight: 700 !important;
+    font-size: 11pt !important;
+    margin-top: 2pt !important;
+  }
+  .print-exam-code {
+    font-size: 10pt !important;
+    margin-top: 2pt !important;
+  }
+  .print-exam-time {
+    font-size: 10pt !important;
+    margin-top: 2pt !important;
+  }
+
+  .print-rule {
+    border: 0 !important;
+    border-top: 1.2pt solid #000000 !important;
+    margin: 7pt 0 10pt !important;
+  }
+
+  .print-part-title {
+    font-weight: 700 !important;
+    margin: 10pt 0 5pt !important;
+    text-transform: uppercase !important;
+    font-size: 11.5pt !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .print-question {
+    margin-bottom: 7pt !important;
+    text-align: justify !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-q-statement {
+    margin-top: 4pt !important;
+    text-align: justify !important;
+  }
+
+  #essayPrintSheet .essay-figure-box {
+    max-width: 134mm !important;
+    margin: 7pt auto 2pt !important;
+    padding: 4pt 0 0 !important;
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-align: center !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  #essayPrintSheet .essay-figure-box img {
+    max-height: 54mm !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  #essayPrintSheet .essay-figure-box figcaption {
+    margin-top: 4pt !important;
+    font-size: 10.5pt !important;
+    line-height: 1.35 !important;
+    color: #222222 !important;
+    font-style: italic !important;
+  }
+
+  .print-footer-note {
+    margin-top: 12pt !important;
+    text-align: center !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .print-end-mark {
+    font-style: italic !important;
+    font-weight: 700 !important;
+    font-size: 11pt !important;
+    margin-bottom: 2pt !important;
+  }
+  .print-end-rule {
+    font-size: 10.5pt !important;
+    font-style: italic !important;
+  }
+}
+
+
+/* Balanced 3 x 2 editorial grid for 6-chapter subjects (PPDH Toán 01) */
+.topics-grid[data-count="6"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.topic-card .progress-fill {
+  background: var(--topic-bar, var(--primary));
+}
+
+.essay-dash-table-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.essay-dash-search {
+  max-width: 280px;
+  padding: 7px 12px;
+  font-size: 0.88rem;
+}
+
+[data-theme="dark"] .essay-code-chip {
+  background: rgba(148, 187, 233, 0.14);
+  color: var(--primary-text);
+  border-color: rgba(148, 187, 233, 0.28);
+}
+
+[data-theme="dark"] .essay-slot-badge.is-q1 {
+  background: rgba(148, 187, 233, 0.16);
+  color: #a9ccf2;
+}
+
+[data-theme="dark"] .essay-slot-badge.is-q23 {
+  background: rgba(226, 149, 107, 0.16);
+  color: #f0ab86;
+}
+
+[data-theme="dark"] .essay-status-pill.is-mastered {
+  background: rgba(46, 133, 85, 0.22);
+  color: #7ee2a8;
+}
+
+[data-theme="dark"] .essay-status-pill.is-frame {
+  background: rgba(201, 130, 37, 0.22);
+  color: #f6c478;
+}
+
+[data-theme="dark"] .essay-status-pill.is-none {
+  background: rgba(200, 62, 89, 0.22);
+  color: #f799ab;
+}
+
+@media (max-width: 1024px) {
+  .topics-grid[data-count="6"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .topics-grid[data-count="6"] {
+    grid-template-columns: 1fr;
+  }
+  .essay-dash-search {
+    max-width: 100%;
+  }
+}
+
+/* ==================== PPDH1 Q4 FIGURES & POLYA GV/HS DIALOGUE ==================== */
+.essay-meta-pill.is-fig {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  border-color: var(--primary-border, var(--border-strong));
+  font-weight: 600;
+}
+
+.essay-figure-box {
+  margin: 14px auto 4px;
+  padding: 12px 14px 10px;
+  max-width: 560px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  text-align: center;
+  box-shadow: var(--shadow-xs, 0 1px 3px rgba(15, 23, 42, 0.05));
+}
+
+[data-theme="dark"] .essay-figure-box {
+  background: #f8fafc;
+  border-color: var(--border-strong);
+}
+
+.essay-figure-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 310px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.essay-figure-box figcaption {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #475569;
+  font-style: italic;
+}
+
+.essay-dlg {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.essay-dlg-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.essay-dlg-row.is-gv {
+  border-left: 3px solid var(--primary);
+  background: var(--surface-2);
+}
+
+.essay-dlg-row.is-hs {
+  border-left: 3px solid var(--ch2, #1e5d57);
+  background: var(--surface);
+}
+
+.dlg-role {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.essay-dlg-row.is-gv .dlg-role {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.essay-dlg-row.is-hs .dlg-role {
+  background: var(--ch2, #1e5d57);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .essay-dlg-row.is-gv .dlg-role {
+  background: #2b4c7e;
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .essay-dlg-row.is-hs .dlg-role {
+  background: #1f6b63;
+  color: #f8fafc;
+}
+
+.dlg-msg {
+  font-size: 0.96em;
+  line-height: 1.65;
+  color: var(--text);
+  min-width: 0;
+  overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+  .essay-dlg-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px 10px;
+  }
+}

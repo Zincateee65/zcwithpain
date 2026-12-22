@@ -109,7 +109,11 @@ const sandbox = vm.createContext({
   setTimeout
 });
 
-loadScript('subjects.js', sandbox);
+loadScript('src/core/namespace.js', sandbox);
+loadScript('src/utils/dom.js', sandbox);
+loadScript('src/utils/format.js', sandbox);
+loadScript('src/utils/random.js', sandbox);
+loadScript('src/data/subjects.js', sandbox);
 loadScript('data/math211a/concepts.js', sandbox);
 loadScript('data/math211a/algorithms.js', sandbox);
 loadScript('data/math211a/examples.js', sandbox);
@@ -117,7 +121,7 @@ loadScript('data/math211a/calc_exercises.js', sandbox);
 loadScript('data/math211a/proof_exercises.js', sandbox);
 loadScript('data/math211a/past_exams.js', sandbox);
 loadScript('data/math211a/exam_bank.js', sandbox);
-loadScript('math-proof-engine.js', sandbox);
+loadScript('src/features/math-proof/math-proof-engine.js', sandbox);
 
 // 1. Check subjects.js registration
 const subjects = sandbox.window.QUIZ_SUBJECTS || [];

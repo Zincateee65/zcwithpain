@@ -25,12 +25,12 @@ const warnings = [];
 
 // 1. Check index.html load order
 const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-const subjPos = indexHtml.indexOf('subjects.js');
-const appPos = indexHtml.indexOf('app.js');
+const subjPos = indexHtml.indexOf('src/data/subjects.js');
+const appPos = indexHtml.indexOf('src/core/app.js');
 for (const spec of EXPECTED_FILES) {
   const pos = indexHtml.indexOf(`data/lsd/${spec.file}`);
   if (pos === -1) errors.push(`index.html missing <script> for data/lsd/${spec.file}`);
-  else if (pos > subjPos || pos > appPos) errors.push(`index.html loads data/lsd/${spec.file} after subjects.js/app.js`);
+  else if (pos > subjPos || pos > appPos) errors.push(`index.html loads data/lsd/${spec.file} after src/data/subjects.js or src/core/app.js`);
 }
 
 // 2. Load data files and subjects.js in isolated VM
@@ -60,16 +60,16 @@ for (const spec of EXPECTED_FILES) {
 }
 
 try {
-  vm.runInContext(fs.readFileSync(path.join(rootDir, 'subjects.js'), 'utf8'), ctx, { filename: 'subjects.js' });
+  vm.runInContext(fs.readFileSync(path.join(rootDir, 'src/data/subjects.js'), 'utf8'), ctx, { filename: 'src/data/subjects.js' });
 } catch (e) {
-  errors.push(`Syntax/runtime error in subjects.js: ${e.message}`);
+  errors.push(`Syntax/runtime error in src/data/subjects.js: ${e.message}`);
 }
 
-// Check app.js syntax
+// Check src/core/app.js syntax
 try {
-  new vm.Script(fs.readFileSync(path.join(rootDir, 'app.js'), 'utf8'), { filename: 'app.js' });
+  new vm.Script(fs.readFileSync(path.join(rootDir, 'src/core/app.js'), 'utf8'), { filename: 'src/core/app.js' });
 } catch (e) {
-  errors.push(`Syntax error in app.js: ${e.message}`);
+  errors.push(`Syntax error in src/core/app.js: ${e.message}`);
 }
 
 const lsdSubj = (ctx.window.QUIZ_SUBJECTS || []).find((s) => s.id === 'lsd');

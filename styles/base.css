@@ -1,0 +1,169 @@
+/* Zincate Base — Reset, Typography, Accessibility & KaTeX Optical Harmony */
+html {
+  font-size: 16px;
+  scroll-padding-top: var(--topbar-offset);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Skip Link */
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 999;
+  padding: var(--space-3) var(--space-4);
+  min-height: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-150%);
+  transition: transform var(--dur-fast, 180ms) var(--ease-out, ease);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+a,
+button,
+select,
+input,
+textarea,
+[tabindex]:not([tabindex="-1"]) {
+  scroll-margin-top: var(--topbar-offset);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.ui-icon {
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+
+/* ==================== REDUCED MOTION (IN-APP OPT-IN) ==================== */
+html.motion-reduced *:not(.flame-rise):not(.flame-sway):not(.flame-base):not(.spark-rise):not(.spark-sway):not(.fire-ember-coal):not(.fire-glow-arch):not(.fire-glow-floor):not(.xmas-cat-rim),
+html.motion-reduced *::before,
+html.motion-reduced *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+
+/* ==================== KATEX & MARKDOWN OPTICAL HARMONY (FIX OVERSIZED/FAINT MATH) ==================== */
+/* KaTeX defaults to 1.21em Computer Modern serif which looks oversized & thinner than Be Vietnam Pro.
+   Normalize to 1.02em with crisp contrast so inline math blends seamlessly with Vietnamese prose. */
+.katex {
+  font-size: 1.02em !important;
+  line-height: 1.25;
+  color: var(--text);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: subpixel-antialiased;
+  text-shadow: 0 0 0.01px currentColor;
+}
+
+.katex-display {
+  margin: 0.65em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
+.katex-display > .katex {
+  font-size: 1.08em !important;
+}
+
+/* Keep math proportional inside headings, card titles & sidebar TOC */
+.essay-q-title .katex,
+.mp-algo-title .katex,
+h2 .katex,
+h3 .katex {
+  font-size: 0.96em !important;
+}
+
+.mp-quick-toc-row .katex {
+  font-size: 0.96em !important;
+}
+
+/* Crisp dark-mode math contrast */
+[data-theme="dark"] .katex {
+  color: #f1f5f9;
+  text-shadow: 0 0 0.2px rgba(241, 245, 249, 0.35);
+}
+
+/* Crisp bold markdown & scratchpad preview harmony */
+.mp-sol-line strong,
+.mp-callout strong,
+.mp-ex-statement strong,
+.mp-subbody strong {
+  font-weight: 650;
+  color: var(--text);
+}
+
+.essay-note-preview {
+  color: var(--text);
+  font-size: calc(0.96rem * var(--quiz-font-scale, 1));
+  line-height: 1.68;
+}
+
+/* Ensure pure black ink inside A4 Print Preview & Print Sheet even when Dark Mode is active */
+.mp-print-paper,
+.mp-print-paper strong,
+.mp-print-paper .mp-sol-line,
+.mp-print-paper .mp-sol-line strong,
+.mp-print-paper .mp-subbody,
+.mp-print-paper .mp-subbody strong,
+.mp-print-sheet,
+.mp-print-sheet strong,
+.mp-print-sheet .mp-sol-line,
+.mp-print-sheet .mp-sol-line strong,
+.mp-print-sheet .mp-subbody,
+.mp-print-sheet .mp-subbody strong {
+  color: #000000 !important;
+  text-shadow: none !important;
+}
