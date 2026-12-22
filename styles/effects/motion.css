@@ -702,9 +702,7 @@ html.motion-reduced {
 }
 
 html.motion-reduced #xmasSnowCanvas,
-html.motion-reduced #xmasAvalancheCanvas,
-html.motion-reduced #xmasAuroraCanvas,
-html.motion-reduced #xmasAuroraFallback {
+html.motion-reduced #xmasAvalancheCanvas {
   display: none !important;
 }
 

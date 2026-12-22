@@ -106,7 +106,11 @@
     window.addEventListener('resize', scheduleStickyUpdate, { passive: true });
     window.addEventListener('hashchange', function () {
       lastScrolled = null;
-      window.setTimeout(scheduleStickyUpdate, 80);
+      if (window.ZINCATE_XMAS && typeof window.ZINCATE_XMAS.isAvalancheBusy === 'function' && window.ZINCATE_XMAS.isAvalancheBusy()) {
+        Promise.resolve().then(updateStickyHeader);
+      } else {
+        window.setTimeout(scheduleStickyUpdate, 80);
+      }
     });
     updateStickyHeader();
   }
@@ -221,9 +225,15 @@
     }, { passive: true });
 
     window.addEventListener('hashchange', function () {
-      window.setTimeout(function () {
-        syncAllSegmentedIndicators(true, true);
-      }, 60);
+      if (window.ZINCATE_XMAS && typeof window.ZINCATE_XMAS.isAvalancheBusy === 'function' && window.ZINCATE_XMAS.isAvalancheBusy()) {
+        Promise.resolve().then(function () {
+          syncAllSegmentedIndicators(true, true);
+        });
+      } else {
+        window.setTimeout(function () {
+          syncAllSegmentedIndicators(true, true);
+        }, 60);
+      }
     });
 
     if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
@@ -646,7 +656,11 @@
     syncFocusMode();
     document.addEventListener('visibilitychange', syncVisibilityPause);
     window.addEventListener('hashchange', function () {
-      window.setTimeout(function () { syncFocusMode(); }, 40);
+      if (window.ZINCATE_XMAS && typeof window.ZINCATE_XMAS.isAvalancheBusy === 'function' && window.ZINCATE_XMAS.isAvalancheBusy()) {
+        Promise.resolve().then(function () { syncFocusMode(); });
+      } else {
+        window.setTimeout(function () { syncFocusMode(); }, 40);
+      }
     });
     initStickyHeader();
     bindSegmentedObservers();

@@ -519,9 +519,16 @@
     var anchorHero = container ? container.querySelector('.hero-card') : null;
     if (!container || !anchorHero) return;
 
+    var insertParent = anchorHero.parentNode || container;
+    var sig = getActiveSubjectId() + ':' + prog.done + '/' + prog.total + ':' + S.mode;
+    if (existing && existing.dataset.ptreeSig === sig && existing.parentNode === insertParent && anchorHero.nextSibling === existing) {
+      return;
+    }
+
     var card = existing || document.createElement('div');
     card.id = 'xmasProgressTree';
     card.className = 'xmas-progress-tree-card';
+    card.dataset.ptreeSig = sig;
     card.textContent = '';
 
     var vis = document.createElement('div');
@@ -566,7 +573,6 @@
     card.appendChild(vis);
     card.appendChild(copy);
 
-    var insertParent = anchorHero.parentNode || container;
     if (anchorHero.nextSibling !== card) {
       if (anchorHero.nextSibling) insertParent.insertBefore(card, anchorHero.nextSibling);
       else insertParent.appendChild(card);

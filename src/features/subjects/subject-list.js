@@ -79,37 +79,42 @@
     let totalBankQuestions = 0;
     let totalAnswered = 0;
     let activeDrafts = 0;
+    const subjectCache = new Map();
 
     SUBJECTS.forEach((subj) => {
+      const ready = isSubjectReady(subj);
+      if (ready) readyCount++;
+      else soonCount++;
+
       if (isEssaySubject(subj) && window.ZINCATE_ESSAY) {
         const es = window.ZINCATE_ESSAY.getLobbySummary(subj.id);
         totalBankQuestions += es.theoryTotal + es.q4Total;
-        if (isSubjectReady(subj)) readyCount++;
-        else soonCount++;
         totalAnswered += es.masteredCount + es.q4DoneCount;
+        const draft = ready && es.draftLabel ? { kind: 'exam', route: `#/${subj.id}/exam`, label: es.draftLabel } : null;
         if (es.draftLabel) activeDrafts++;
+        subjectCache.set(subj.id, { ready, essayMode: true, mathProofMode: false, customMode: true, essaySum: es, mpSum: null, bank: null, bankCount: 0, subjState: null, draft });
         return;
       }
       if (isMathProofSubject(subj) && window.ZINCATE_MATH_PROOF) {
         const ms = window.ZINCATE_MATH_PROOF.getLobbySummary(subj.id);
         totalBankQuestions += ms.totalItems;
-        if (isSubjectReady(subj)) readyCount++;
-        else soonCount++;
         totalAnswered += ms.masteredEx + ms.masteredConcepts;
+        const draft = ready && ms.draftLabel ? { kind: 'exam', route: `#/${subj.id}/exam`, label: ms.draftLabel } : null;
         if (ms.draftLabel) activeDrafts++;
+        subjectCache.set(subj.id, { ready, essayMode: false, mathProofMode: true, customMode: true, essaySum: null, mpSum: ms, bank: null, bankCount: 0, subjState: null, draft });
         return;
       }
       const bank = getSubjectBank(subj.id);
-      const count = bank ? bank.allQuestions.length : 0;
-      totalBankQuestions += count;
-      if (isSubjectReady(subj)) readyCount++;
-      else soonCount++;
+      const bankCount = bank ? bank.allQuestions.length : 0;
+      totalBankQuestions += bankCount;
 
-      const st = storage().loadSubjectState(subj.id);
+      const subjState = storage().loadSubjectState(subj.id);
       if (bank) {
-        totalAnswered += Object.keys(st.progress).filter((id) => bank.qMap.has(id)).length;
+        totalAnswered += Object.keys(subjState.progress).filter((id) => bank.qMap.has(id)).length;
       }
-      if (getSubjectSessionSummary(subj.id)) activeDrafts++;
+      const draft = getSubjectSessionSummary(subj.id);
+      if (draft) activeDrafts++;
+      subjectCache.set(subj.id, { ready, essayMode: false, mathProofMode: false, customMode: false, essaySum: null, mpSum: null, bank, bankCount, subjState, draft: ready ? draft : null });
     });
 
     const statsEl = $('lobbyStats');
@@ -164,22 +169,8 @@
     grid.textContent = '';
 
     visibleSubjects.forEach((subj) => {
-      const ready = isSubjectReady(subj);
-      const essayMode = isEssaySubject(subj) && Boolean(window.ZINCATE_ESSAY);
-      const mathProofMode = isMathProofSubject(subj) && Boolean(window.ZINCATE_MATH_PROOF);
-      const customMode = essayMode || mathProofMode;
-      const essaySum = essayMode ? window.ZINCATE_ESSAY.getLobbySummary(subj.id) : null;
-      const mpSum = mathProofMode ? window.ZINCATE_MATH_PROOF.getLobbySummary(subj.id) : null;
-      const bank = customMode ? null : getSubjectBank(subj.id);
-      const bankCount = bank ? bank.allQuestions.length : 0;
-      const subjState = customMode ? null : storage().loadSubjectState(subj.id);
-      const draft = ready
-        ? (essayMode
-            ? (essaySum.draftLabel ? { kind: 'exam', route: `#/${subj.id}/exam`, label: essaySum.draftLabel } : null)
-            : (mathProofMode
-                ? (mpSum.draftLabel ? { kind: 'exam', route: `#/${subj.id}/exam`, label: mpSum.draftLabel } : null)
-                : getSubjectSessionSummary(subj.id)))
-        : null;
+      const cached = subjectCache.get(subj.id);
+      const { ready, essayMode, mathProofMode, customMode, essaySum, mpSum, bank, bankCount, subjState, draft } = cached;
       const cfg = subj.examConfig;
 
       const card = el('article', 'subject-card');

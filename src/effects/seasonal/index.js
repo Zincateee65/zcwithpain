@@ -175,9 +175,24 @@
         resObs.observe(resultHero, { childList: true, subtree: true });
       }
 
+      var syncQueued = false;
+      function scheduleSyncViewState() {
+        if (syncQueued) return;
+        syncQueued = true;
+        var run = function () {
+          syncQueued = false;
+          syncViewState();
+        };
+        if (typeof Promise === 'function' && Promise.resolve) {
+          Promise.resolve().then(run);
+        } else {
+          window.setTimeout(run, 0);
+        }
+      }
+
       var views = document.querySelectorAll('.view');
       for (var i = 0; i < views.length; i++) {
-        var vObs = new MutationObserver(function () { syncViewState(); });
+        var vObs = new MutationObserver(scheduleSyncViewState);
         vObs.observe(views[i], { attributes: true, attributeFilter: ['class'] });
       }
     }
@@ -206,7 +221,22 @@
     }
 
     window.addEventListener('hashchange', function () {
-      window.setTimeout(syncViewState, 60);
+      if (NS.avalanche.isAvalancheBusy()) {
+        if (typeof Promise === 'function' && Promise.resolve) {
+          Promise.resolve().then(syncViewState);
+        } else {
+          syncViewState();
+        }
+      } else {
+        window.setTimeout(syncViewState, 60);
+      }
+    });
+
+    window.addEventListener('zincate:avalanche-end', function () {
+      if (S.pendingPostAvalancheSync) {
+        S.pendingPostAvalancheSync = false;
+        syncViewState();
+      }
     });
 
     document.addEventListener('visibilitychange', function () {
