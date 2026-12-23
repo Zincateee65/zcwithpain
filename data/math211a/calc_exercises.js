@@ -10,11 +10,11 @@
     "difficulty": "standard",
     "source": "K74 CLC (Câu 2b) & Chuẩn ĐHSP",
     "title": "Tính cấp phần tử trong $\\mathbb{Z}_{12}, U(\\mathbb{Z}_{15})$ và $\\Omega$",
-    "statement": "Tính cấp của các phần tử sau: (a) $\\bar{8}$ trong nhóm cộng $(\\mathbb{Z}_{12}, +)$; (b) $\\bar{2}$ trong nhóm nhân các phần tử khả nghịch $U(\\mathbb{Z}_{15})$; (c) $\\omega = \\cos\\frac{3\\pi}{5} + i\\sin\\frac{3\\pi}{5}$ trong nhóm nhân $\\Omega = \\{\\cos\\varphi + i\\sin\\varphi \\mid \\varphi \\in \\mathbb{R}\\}$.",
+    "statement": "Tính cấp của các phần tử sau: (a) $\\bar{8}$ trong nhóm cộng $(\\mathbb{Z}_{12}, +)$; (b) $\\bar{2}$ trong nhóm nhân các phần tử khả nghịch $U(\\mathbb{Z}_{15})$; (c) $\\omega = \\cos\\dfrac{3\\pi}{5} + i\\sin\\dfrac{3\\pi}{5}$ trong nhóm nhân $\\Omega = \\{\\cos\\varphi + i\\sin\\varphi \\mid \\varphi \\in \\mathbb{R}\\}$.",
     "solutionSteps": [
       {
         "label": "Ý (a): Cấp của $\\bar{8}$ trong $(\\mathbb{Z}_{12}, +)$",
-        "content": "Ta có $\\operatorname{ord}(\\bar{8}) = \\frac{12}{\\gcd(12, 8)} = \\frac{12}{4} = 3$. Kiểm tra trực tiếp: $1\\cdot\\bar{8}=\\bar{8}$, $2\\cdot\\bar{8}=\\bar{4}$, $3\\cdot\\bar{8}=\\bar{0}$."
+        "content": "Ta có $\\operatorname{ord}(\\bar{8}) = \\dfrac{12}{\\gcd(12, 8)} = \\dfrac{12}{4} = 3$. Kiểm tra trực tiếp: $1\\cdot\\bar{8}=\\bar{8}$, $2\\cdot\\bar{8}=\\bar{4}$, $3\\cdot\\bar{8}=\\bar{0}$."
       },
       {
         "label": "Ý (b): Cấp của $\\bar{2}$ trong $U(\\mathbb{Z}_{15})$",
@@ -22,10 +22,10 @@
       },
       {
         "label": "Ý (c): Cấp của $\\omega$ trong $\\Omega$",
-        "content": "Với $m \\in \\mathbb{Z}^+$, theo công thức Moivre: $\\omega^m = \\cos\\frac{3m\\pi}{5} + i\\sin\\frac{3m\\pi}{5} = 1 \\Leftrightarrow \\frac{3m\\pi}{5} = 2k\\pi \\; (k \\in \\mathbb{Z}) \\Leftrightarrow 3m = 10k$. Vì $\\gcd(3, 10) = 1$, điều này tương đương $10 \\mid m$. Số nguyên dương nhỏ nhất là $m = 10$, nên $\\operatorname{ord}(\\omega) = 10$."
+        "content": "Với $m \\in \\mathbb{Z}^+$, theo công thức Moivre: $\\omega^m = \\cos\\dfrac{3m\\pi}{5} + i\\sin\\dfrac{3m\\pi}{5} = 1 \\Leftrightarrow \\dfrac{3m\\pi}{5} = 2k\\pi \\; (k \\in \\mathbb{Z}) \\Leftrightarrow 3m = 10k$. Vì $\\gcd(3, 10) = 1$, điều này tương đương $10 \\mid m$. Số nguyên dương nhỏ nhất là $m = 10$, nên $\\operatorname{ord}(\\omega) = 10$."
       }
     ],
-    "commonMistakes": "Nhiều bạn quên điều kiện $2k\\pi$ mà chỉ giải $\\frac{3m\\pi}{5} = k\\pi$ dẫn đến đáp số sai là $5$ (nhưng $\\omega^5 = \\cos 3\\pi + i\\sin 3\\pi = -1 \\neq 1$).",
+    "commonMistakes": "Nhiều bạn quên điều kiện $2k\\pi$ mà chỉ giải $\\dfrac{3m\\pi}{5} = k\\pi$ dẫn đến đáp số sai là $5$ (nhưng $\\omega^5 = \\cos 3\\pi + i\\sin 3\\pi = -1 \\neq 1$).",
     "rubric": [
       "Tính đúng $\\operatorname{ord}(\\bar{8}) = 3$ trong $(\\mathbb{Z}_{12}, +)$ (0,5đ).",
       "Tính đúng $\\operatorname{ord}(\\bar{2}) = 4$ trong $U(\\mathbb{Z}_{15})$ (0,75đ).",
@@ -78,7 +78,7 @@
       },
       {
         "label": "Nhóm con của $\\Omega_6$",
-        "content": "Đặt $\\varepsilon = e^{i\\pi/3} = \\cos\\frac{\\pi}{3} + i\\sin\\frac{\\pi}{3}$, khi đó $\\Omega_6 = \\langle \\varepsilon \\rangle \\cong \\mathbb{Z}_6$. Các ước của $6$ là $1, 2, 3, 6$, ứng với $4$ nhóm con: $\\{1\\}$ (cấp 1); $\\{1, -1\\} = \\langle \\varepsilon^3 \\rangle$ (cấp 2); $\\{1, \\varepsilon^2, \\varepsilon^4\\} = \\Omega_3$ (cấp 3); và $\\Omega_6$ (cấp 6)."
+        "content": "Đặt $\\varepsilon = e^{i\\pi/3} = \\cos\\dfrac{\\pi}{3} + i\\sin\\dfrac{\\pi}{3}$, khi đó $\\Omega_6 = \\langle \\varepsilon \\rangle \\cong \\mathbb{Z}_6$. Các ước của $6$ là $1, 2, 3, 6$, ứng với $4$ nhóm con: $\\{1\\}$ (cấp 1); $\\{1, -1\\} = \\langle \\varepsilon^3 \\rangle$ (cấp 2); $\\{1, \\varepsilon^2, \\varepsilon^4\\} = \\Omega_3$ (cấp 3); và $\\Omega_6$ (cấp 6)."
       }
     ],
     "commonMistakes": "Bỏ sót nhóm con tầm thường $\\{\\bar{0}\\}$ hoặc chính $\\mathbb{Z}_{18}$; nhầm $\\langle \\bar{6} \\rangle$ có cấp $6$ (thực ra cấp là $18/6 = 3$).",
@@ -148,7 +148,7 @@
     "solutionSteps": [
       {
         "label": "Ý (a): Kiểm tra phép chia hết",
-        "content": "Ta có $\\frac{4+\\sqrt{2}}{5+3\\sqrt{2}} = \\frac{(4+\\sqrt{2})(5-3\\sqrt{2})}{5^2 - 2\\cdot 3^2} = \\frac{20 - 12\\sqrt{2} + 5\\sqrt{2} - 6}{25 - 18} = \\frac{14 - 7\\sqrt{2}}{7} = 2 - \\sqrt{2} \\in \\mathbb{Z}[\\sqrt{2}]$. Vậy $4+\\sqrt{2} = (5+3\\sqrt{2})(2-\\sqrt{2})$, tức $5+3\\sqrt{2} \\mid 4+\\sqrt{2}$."
+        "content": "Ta có $\\dfrac{4+\\sqrt{2}}{5+3\\sqrt{2}} = \\dfrac{(4+\\sqrt{2})(5-3\\sqrt{2})}{5^2 - 2\\cdot 3^2} = \\dfrac{20 - 12\\sqrt{2} + 5\\sqrt{2} - 6}{25 - 18} = \\dfrac{14 - 7\\sqrt{2}}{7} = 2 - \\sqrt{2} \\in \\mathbb{Z}[\\sqrt{2}]$. Vậy $4+\\sqrt{2} = (5+3\\sqrt{2})(2-\\sqrt{2})$, tức $5+3\\sqrt{2} \\mid 4+\\sqrt{2}$."
       },
       {
         "label": "Ý (b): Phần tử khả nghịch khác $\\pm 1$",
@@ -176,11 +176,11 @@
     "solutionSteps": [
       {
         "label": "Bước 1: Phép chia đầu tiên",
-        "content": "Ta có $\\frac{11+3i}{1+8i} = \\frac{35 - 85i}{65} = \\frac{7}{13} - \\frac{17}{13}i \\approx 0.54 - 1.31i$. Chọn thương nguyên gần nhất $q_1 = 1 - i$. Khi đó số dư là $r_1 = (11+3i) - (1+8i)(1-i) = (11+3i) - (9+7i) = 2 - 4i$. Kiểm tra chuẩn: $N(r_1) = 4 + 16 = 20 < 65 = N(1+8i)$."
+        "content": "Ta có $\\dfrac{11+3i}{1+8i} = \\dfrac{35 - 85i}{65} = \\dfrac{7}{13} - \\dfrac{17}{13}i \\approx 0.54 - 1.31i$. Chọn thương nguyên gần nhất $q_1 = 1 - i$. Khi đó số dư là $r_1 = (11+3i) - (1+8i)(1-i) = (11+3i) - (9+7i) = 2 - 4i$. Kiểm tra chuẩn: $N(r_1) = 4 + 16 = 20 < 65 = N(1+8i)$."
       },
       {
         "label": "Bước 2: Các bước chia tiếp theo",
-        "content": "Chia $1+8i$ cho $2-4i$: $\\frac{1+8i}{2-4i} = \\frac{(1+8i)(2+4i)}{20} = \\frac{-30 + 20i}{20} = -1.5 + i$. Chọn $q_2 = -1 + i$, ta có $r_2 = (1+8i) - (2-4i)(-1+i) = (1+8i) - (2+6i) = -1 + 2i$, với $N(r_2) = 5 < 20$. Tiếp theo: $2 - 4i = (-2)(-1 + 2i) + 0$."
+        "content": "Chia $1+8i$ cho $2-4i$: $\\dfrac{1+8i}{2-4i} = \\dfrac{(1+8i)(2+4i)}{20} = \\dfrac{-30 + 20i}{20} = -1.5 + i$. Chọn $q_2 = -1 + i$, ta có $r_2 = (1+8i) - (2-4i)(-1+i) = (1+8i) - (2+6i) = -1 + 2i$, với $N(r_2) = 5 < 20$. Tiếp theo: $2 - 4i = (-2)(-1 + 2i) + 0$."
       },
       {
         "label": "Bước 3: Kết luận $\\gcd$ và đẳng thức Bézout",
@@ -204,15 +204,15 @@
     "solutionSteps": [
       {
         "label": "Ý (a): Bất khả quy trên $\\mathbb{Q}[x]$",
-        "content": "Đặt $x = -t$, ta có $g(t) = f(-t) = t^4 + t^3 + t^2 + t + 1 = \\frac{t^5 - 1}{t - 1}$. Tiếp tục đổi biến $t = y + 1$: $g(y+1) = \\frac{(y+1)^5 - 1}{y} = y^4 + 5y^3 + 10y^2 + 10y + 5$. Áp dụng Tiêu chuẩn Eisenstein với số nguyên tố $p = 5$ ($5 \\nmid 1$, $5 \\mid 5, 10, 10, 5$, $5^2 \\nmid 5$), suy ra $g(y+1)$ bất khả quy trên $\\mathbb{Q}[y]$. Vì phép đổi biến tuyến tính bảo toàn tính bất khả quy, $f(x)$ đã là nhân tử bất khả quy trong $\\mathbb{Q}[x]$."
+        "content": "Đặt $x = -t$, ta có $g(t) = f(-t) = t^4 + t^3 + t^2 + t + 1 = \\dfrac{t^5 - 1}{t - 1}$. Tiếp tục đổi biến $t = y + 1$: $g(y+1) = \\dfrac{(y+1)^5 - 1}{y} = y^4 + 5y^3 + 10y^2 + 10y + 5$. Áp dụng Tiêu chuẩn Eisenstein với số nguyên tố $p = 5$ ($5 \\nmid 1$, $5 \\mid 5, 10, 10, 5$, $5^2 \\nmid 5$), suy ra $g(y+1)$ bất khả quy trên $\\mathbb{Q}[y]$. Vì phép đổi biến tuyến tính bảo toàn tính bất khả quy, $f(x)$ đã là nhân tử bất khả quy trong $\\mathbb{Q}[x]$."
       },
       {
         "label": "Ý (b): Phân tích trên $\\mathbb{R}[x]$",
-        "content": "Cách 1 (đặt ẩn phụ): $f(x) = x^2\\left[\\left(x+\\frac{1}{x}\\right)^2 - \\left(x+\\frac{1}{x}\\right) - 1\\right]$. Giải $u^2 - u - 1 = 0$ được $u = \\frac{1 \\pm \\sqrt{5}}{2}$. Do đó $f(x) = \\left(x^2 - \\frac{1+\\sqrt{5}}{2}x + 1\\right)\\left(x^2 - \\frac{1-\\sqrt{5}}{2}x + 1\\right)$."
+        "content": "Cách 1 (đặt ẩn phụ): $f(x) = x^2\\left[\\left(x+\\dfrac{1}{x}\\right)^2 - \\left(x+\\dfrac{1}{x}\\right) - 1\\right]$. Giải $u^2 - u - 1 = 0$ được $u = \\dfrac{1 \\pm \\sqrt{5}}{2}$. Do đó $f(x) = \\left(x^2 - \\dfrac{1+\\sqrt{5}}{2}x + 1\\right)\\left(x^2 - \\dfrac{1-\\sqrt{5}}{2}x + 1\\right)$."
       },
       {
         "label": "Kiểm tra tính bất khả quy của hai nhân tử bậc 2 trên $\\mathbb{R}[x]$",
-        "content": "Tính biệt thức: $\\Delta_1 = \\left(\\frac{1+\\sqrt{5}}{2}\\right)^2 - 4 = \\frac{6+2\\sqrt{5}-16}{4} = \\frac{\\sqrt{5}-5}{2} < 0$; $\\Delta_2 = \\left(\\frac{1-\\sqrt{5}}{2}\\right)^2 - 4 = \\frac{-\\sqrt{5}-5}{2} < 0$. Cả hai đa thức bậc $2$ đều vô nghiệm thực nên bất khả quy trong $\\mathbb{R}[x]$."
+        "content": "Tính biệt thức: $\\Delta_1 = \\left(\\dfrac{1+\\sqrt{5}}{2}\\right)^2 - 4 = \\dfrac{6+2\\sqrt{5}-16}{4} = \\dfrac{\\sqrt{5}-5}{2} < 0$; $\\Delta_2 = \\left(\\dfrac{1-\\sqrt{5}}{2}\\right)^2 - 4 = \\dfrac{-\\sqrt{5}-5}{2} < 0$. Cả hai đa thức bậc $2$ đều vô nghiệm thực nên bất khả quy trong $\\mathbb{R}[x]$."
       }
     ],
     "commonMistakes": "Chỉ kiểm tra $f(x)$ không có nghiệm hữu tỉ $\\pm 1$ rồi vội kết luận $f(x)$ bất khả quy trên $\\mathbb{Q}[x]$ (SAI vì bậc 4 vẫn có thể tách thành hai bậc 2!).",
@@ -239,7 +239,7 @@
       },
       {
         "label": "Bước 3: Phân tích trên $\\mathbb{C}[x]$",
-        "content": "Giải 4 phương trình bậc 2 trên $\\mathbb{C}$, ta thu được tích $8$ nhân tử bậc $1$: $f(x) = \\prod_{\\varepsilon} (x - \\varepsilon)$ với 8 nghiệm là $\\frac{\\pm 1 \\pm i\\sqrt{3}}{2}$ và $\\frac{\\pm\\sqrt{3} \\pm i}{2}$ (chính là các nghiệm $e^{\\pm i\\pi/6}, e^{\\pm i\\pi/3}, e^{\\pm 2i\\pi/3}, e^{\\pm 5i\\pi/6}$)."
+        "content": "Giải 4 phương trình bậc 2 trên $\\mathbb{C}$, ta thu được tích $8$ nhân tử bậc $1$: $f(x) = \\prod_{\\varepsilon} (x - \\varepsilon)$ với 8 nghiệm là $\\dfrac{\\pm 1 \\pm i\\sqrt{3}}{2}$ và $\\dfrac{\\pm\\sqrt{3} \\pm i}{2}$ (chính là các nghiệm $e^{\\pm i\\pi/6}, e^{\\pm i\\pi/3}, e^{\\pm 2i\\pi/3}, e^{\\pm 5i\\pi/6}$)."
       }
     ],
     "commonMistakes": "Dừng lại ở $(x^4-x^2+1)(x^2-x+1)(x^2+x+1)$ mà quên rằng $x^4-x^2+1$ còn tách tiếp được trên $\\mathbb{R}[x]$ nhờ hệ số $\\sqrt{3}$.",
@@ -437,7 +437,7 @@
         "label": "Ý (a): $(\\Omega_{20}, \\cdot)$ là nhóm cyclic cấp $20$",
         "content": [
           "Ta có $1 = \\omega_0 \\in \\Omega_{20}$, và nếu $z, w \\in \\Omega_{20}$ thì $(zw^{-1})^{20} = z^{20}/w^{20} = 1$, nên $\\Omega_{20} \\le (\\mathbb{C}^*, \\cdot)$.",
-          "Đặt $\\omega = \\omega_1 = \\cos\\dfrac{2\\pi}{20} + i\\sin\\dfrac{2\\pi}{20}$. Theo công thức De Moivre, $\\omega_k = \\omega^k$ với mọi $k = 0, 1, \\dots, 19$, và $20$ phần tử này đôi một phân biệt (góc $\\frac{2k\\pi}{20} \\in [0, 2\\pi)$).",
+          "Đặt $\\omega = \\omega_1 = \\cos\\dfrac{2\\pi}{20} + i\\sin\\dfrac{2\\pi}{20}$. Theo công thức De Moivre, $\\omega_k = \\omega^k$ với mọi $k = 0, 1, \\dots, 19$, và $20$ phần tử này đôi một phân biệt (góc $\\dfrac{2k\\pi}{20} \\in [0, 2\\pi)$).",
           "Vậy $\\Omega_{20} = \\langle \\omega \\rangle$ là nhóm cyclic cấp $20$."
         ]
       },
@@ -449,7 +449,7 @@
           "$(\\omega^k)^p = 1 \\Leftrightarrow \\omega^{kp} = 1 \\Leftrightarrow 20 \\mid kp$ (vì $\\operatorname{ord}(\\omega) = 20$).",
           "Đặt $d = \\gcd(20, p)$, viết $p = d p_1$ và $20 = d x$ với $\\gcd(p_1, x) = 1$ (trong đó $x = \\dfrac{20}{d}$).",
           "Khi đó $20 \\mid kp \\Leftrightarrow dx \\mid k d p_1 \\Leftrightarrow x \\mid k p_1 \\Leftrightarrow x \\mid k$ (do $\\gcd(p_1, x) = 1$).",
-          "Vậy $\\operatorname{Ker}(f) = \\left\\{\\omega^{m \\cdot \\frac{20}{d}} \\;\\middle|\\; m \\in \\mathbb{Z}\\right\\} = \\left\\langle \\omega^{\\frac{20}{d}} \\right\\rangle = \\Omega_d$ (nhóm con cyclic cấp $d = \\gcd(20, p)$)."
+          "Vậy $\\operatorname{Ker}(f) = \\left\\{\\omega^{m \\cdot \\dfrac{20}{d}} \\;\\middle|\\; m \\in \\mathbb{Z}\\right\\} = \\left\\langle \\omega^{\\dfrac{20}{d}} \\right\\rangle = \\Omega_d$ (nhóm con cyclic cấp $d = \\gcd(20, p)$)."
         ]
       },
       {
@@ -478,11 +478,11 @@
     "chapter": 3,
     "difficulty": "clc",
     "source": "Đề cuối kì ĐHSP (Đề 9 Câu 5) & Tờ 6 thầy Lộc (Câu 9d)",
-    "title": "Tìm $n \\in (90, 100)$ để $\\langle x-1, n \\rangle$ nguyên tố trong $\\mathbb{Z}[x]$ & Tìm $m$ bé nhất cho $\\mathbb{Z}[1/m]$ chứa $\\frac{5}{18}$",
+    "title": "Tìm $n \\in (90, 100)$ để $\\langle x-1, n \\rangle$ nguyên tố trong $\\mathbb{Z}[x]$ & Tìm $m$ bé nhất cho $\\mathbb{Z}[1/m]$ chứa $\\dfrac{5}{18}$",
     "statement": "(a) Tìm tất cả các số nguyên dương $n$ thỏa mãn $90 < n < 100$ sao cho ideal $I = \\langle x - 1, n \\rangle$ là một ideal nguyên tố trong vành đa thức $\\mathbb{Z}[x]$. (b) Tìm số nguyên dương $m$ bé nhất sao cho $\\mathbb{Z}\\!\\left[\\dfrac{1}{m}\\right] = \\left\\{\\dfrac{k}{m^r} \\;\\middle|\\; k \\in \\mathbb{Z},\\; r \\in \\mathbb{N}\\right\\}$ là vành con bé nhất của $\\mathbb{Q}$ chứa $\\mathbb{Z}$ và chứa số $\\dfrac{5}{18}$.",
     "thinkingNote": [
       "Ở ý (a), muốn kiểm tra $\\langle x - 1, n \\rangle$ nguyên tố trong $\\mathbb{Z}[x]$, ta dùng đồng cấu thế $x = 1$ rồi lấy modulo $n$: $\\varphi(f) = \\overline{f(1)} \\in \\mathbb{Z}_n$. Thương $\\mathbb{Z}[x]/I \\cong \\mathbb{Z}_n$ là miền nguyên $\\Leftrightarrow n$ nguyên tố!",
-      "Ở ý (b), phân tích mẫu số tối giản $18 = 2 \\cdot 3^2$: tập các thừa số nguyên tố của mẫu là $\\{2, 3\\}$, nên số $m$ bé nhất là tích của chúng: $m = 2 \\cdot 3 = 6$ (chỉ cần chứng minh $\\mathbb{Z}[1/6]$ bằng vành con bé nhất $R$, và không có $m < 6$ nào chứa nổi $\\frac{5}{18}$)."
+      "Ở ý (b), phân tích mẫu số tối giản $18 = 2 \\cdot 3^2$: tập các thừa số nguyên tố của mẫu là $\\{2, 3\\}$, nên số $m$ bé nhất là tích của chúng: $m = 2 \\cdot 3 = 6$ (chỉ cần chứng minh $\\mathbb{Z}[1/6]$ bằng vành con bé nhất $R$, và không có $m < 6$ nào chứa nổi $\\dfrac{5}{18}$)."
     ],
     "solutionSteps": [
       {
@@ -498,7 +498,7 @@
         ]
       },
       {
-        "label": "Ý (b): Tìm $m \\in \\mathbb{Z}^+$ bé nhất sao cho $\\mathbb{Z}[1/m]$ là vành con bé nhất chứa $\\mathbb{Z}$ và $\\frac{5}{18}$",
+        "label": "Ý (b): Tìm $m \\in \\mathbb{Z}^+$ bé nhất sao cho $\\mathbb{Z}[1/m]$ là vành con bé nhất chứa $\\mathbb{Z}$ và $\\dfrac{5}{18}$",
         "content": [
           "Gọi $R$ là vành con bé nhất của $\\mathbb{Q}$ chứa $\\mathbb{Z}$ và $\\dfrac{5}{18}$. Ta chứng minh $R = \\mathbb{Z}\\!\\left[\\dfrac{1}{6}\\right]$, tức giá trị cần tìm là $m = 6$.",
           "**Bước 1 — Chứng minh $R \\subseteq \\mathbb{Z}[1/6]$:** $\\mathbb{Z}[1/6]$ là vành con của $\\mathbb{Q}$ chứa $\\mathbb{Z}$ (ứng với $r = 0$) và chứa $\\dfrac{5}{18} = \\dfrac{10}{36} = \\dfrac{10}{6^2} \\in \\mathbb{Z}[1/6]$. Do $R$ bé nhất nên $R \\subseteq \\mathbb{Z}[1/6]$.",

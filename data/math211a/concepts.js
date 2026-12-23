@@ -84,7 +84,7 @@
     "chapter": 2,
     "title": "Cấp phần tử và Nhóm cyclic $\\langle a \\rangle$",
     "type": "theorem",
-    "statement": "**Cấp của phần tử** $a \\in G$, ký hiệu $\\operatorname{ord}(a)$, là số nguyên dương nhỏ nhất $n$ sao cho $a^n = e$ (nếu không tồn tại thì $\\operatorname{ord}(a) = \\infty$). Khi $\\operatorname{ord}(a) = n$: $a^k = e \\Leftrightarrow n \\mid k$ và $\\operatorname{ord}(a^k) = \\frac{n}{\\gcd(n,k)}$. Nhóm $G = \\langle a \\rangle$ gọi là **nhóm cyclic**; mọi nhóm con của nhóm cyclic đều cyclic.",
+    "statement": "**Cấp của phần tử** $a \\in G$, ký hiệu $\\operatorname{ord}(a)$, là số nguyên dương nhỏ nhất $n$ sao cho $a^n = e$ (nếu không tồn tại thì $\\operatorname{ord}(a) = \\infty$). Khi $\\operatorname{ord}(a) = n$: $a^k = e \\Leftrightarrow n \\mid k$ và $\\operatorname{ord}(a^k) = \\dfrac{n}{\\gcd(n,k)}$. Nhóm $G = \\langle a \\rangle$ gọi là **nhóm cyclic**; mọi nhóm con của nhóm cyclic đều cyclic.",
     "intuition": "Mọi nhóm cyclic vô hạn đẳng cấu với $(\\mathbb{Z}, +)$; mọi nhóm cyclic hữu hạn cấp $n$ đẳng cấu với $(\\mathbb{Z}_n, +)$ và với nhóm căn bậc $n$ của đơn vị $\\Omega_n$.",
     "keyProofIdea": "Chứng minh mọi nhóm con $H \\neq \\{e\\}$ của $G = \\langle a \\rangle$ đều cyclic bằng cách chọn $m \\in \\mathbb{Z}^+$ nhỏ nhất sao cho $a^m \\in H$, rồi dùng phép chia có dư trong $\\mathbb{Z}$ chứng minh $H = \\langle a^m \\rangle$.",
     "counterexample": "Nhóm Klein $V_4 \\cong \\mathbb{Z}_2 \\times \\mathbb{Z}_2$ có cấp 4 và giao hoán nhưng không cyclic vì mọi phần tử khác đơn vị đều có cấp $2 < 4$.",
@@ -164,7 +164,7 @@
     "statement": "Tập con $I \\subseteq A$ là **ideal (hai phía)** của vành $A$ nếu: (1) $(I, +)$ là nhóm con của $(A, +)$ ($I \\neq \\varnothing$ và $x - y \\in I$); (2) $ax \\in I$ và $xa \\in I$ với mọi $a \\in A, x \\in I$ (tính hấp thụ). Khi đó $A/I = \\{a + I \\mid a \\in A\\}$ lập thành **vành thương** với $(a+I)+(b+I)=(a+b)+I$ và $(a+I)(b+I)=ab+I$.",
     "intuition": "Ideal đóng vai trò của 'nhóm con chuẩn tắc' trong lý thuyết vành: tính hấp thụ $aI \\subseteq I, Ia \\subseteq I$ đảm bảo phép nhân hai lớp kề trong $A/I$ xác định tốt.",
     "keyProofIdea": "Với vành không giao hoán (như vành ma trận tam giác trên $A$ ở đề K72 CLC), BẮT BUỘC kiểm tra cả hấp thụ trái $AX \\subseteq I$ lẫn hấp thụ phải $XA \\subseteq I$!",
-    "counterexample": "$\\mathbb{Z}$ là vành con của $\\mathbb{Q}$, nhưng $\\mathbb{Z}$ KHÔNG là ideal của $\\mathbb{Q}$ vì $\\frac{1}{2} \\in \\mathbb{Q}, 1 \\in \\mathbb{Z}$ nhưng $\\frac{1}{2}\\cdot 1 \\notin \\mathbb{Z}$.",
+    "counterexample": "$\\mathbb{Z}$ là vành con của $\\mathbb{Q}$, nhưng $\\mathbb{Z}$ KHÔNG là ideal của $\\mathbb{Q}$ vì $\\dfrac{1}{2} \\in \\mathbb{Q}, 1 \\in \\mathbb{Z}$ nhưng $\\dfrac{1}{2}\\cdot 1 \\notin \\mathbb{Z}$.",
     "textbookRef": "Chương III, §3 (Ideal và Vành thương)"
   },
   {
@@ -208,7 +208,7 @@
     "statement": "Chuỗi bao hàm nghiêm ngặt giữa các lớp vành giao hoán có đơn vị: $$\\text{Trường (Field)} \\subsetneq \\text{Vành Euclid (ED)} \\subsetneq \\text{Vành chính (PID)} \\subsetneq \\text{Vành Gauss (UFD)} \\subsetneq \\text{Miền nguyên (ID)}.$$ Mọi chiều ngược lại đều SAI và đều có phản ví dụ chuẩn cần thuộc lòng.",
     "intuition": "Đây là 'xương sống' của Chương V: khi đề yêu cầu chứng minh một vành là PID, cách dễ nhất thường là chứng minh nó là ED; ngược lại, muốn chứng minh KHÔNG là ED, chỉ cần chứng minh nó không là PID hoặc không là UFD!",
     "keyProofIdea": "Chiều thuận: Trường $\\Rightarrow$ ED (lấy $\\delta(a)=0$); ED $\\Rightarrow$ PID (lấy phần tử khác 0 có bậc $\\delta$ nhỏ nhất trong ideal $I \\neq \\{0\\}$ rồi chia có dư); PID $\\Rightarrow$ UFD (dùng điều kiện dây chuyền tăng trong PID để chứng minh sự tồn tại phân tích, và bổ đề $p$ bất khả quy $\\Rightarrow p$ nguyên tố cho tính duy nhất).",
-    "counterexample": "Bốn phản ví dụ tách từng tầng: (1) $\\mathbb{Z}$ là ED nhưng không là Trường; (2) $\\mathbb{Z}\\left[\\frac{1+i\\sqrt{19}}{2}\\right]$ là PID nhưng không là ED; (3) $\\mathbb{Z}[x]$ và $\\mathbb{Q}[x,y]$ là UFD nhưng không là PID; (4) $\\mathbb{Z}[i\\sqrt{3}], \\mathbb{Z}[i\\sqrt{5}], \\mathbb{Z}[\\sqrt{10}]$ là Miền nguyên nhưng không là UFD.",
+    "counterexample": "Bốn phản ví dụ tách từng tầng: (1) $\\mathbb{Z}$ là ED nhưng không là Trường; (2) $\\mathbb{Z}\\left[\\dfrac{1+i\\sqrt{19}}{2}\\right]$ là PID nhưng không là ED; (3) $\\mathbb{Z}[x]$ và $\\mathbb{Q}[x,y]$ là UFD nhưng không là PID; (4) $\\mathbb{Z}[i\\sqrt{3}], \\mathbb{Z}[i\\sqrt{5}], \\mathbb{Z}[\\sqrt{10}]$ là Miền nguyên nhưng không là UFD.",
     "textbookRef": "Chương V, §2–§5 (Tổng hợp cấu trúc vành đặc biệt)"
   },
   {
@@ -228,9 +228,9 @@
     "title": "Vành Euclid (ED) và Kỹ thuật hàm chuẩn $N(\\alpha)$",
     "type": "theorem",
     "statement": "Miền nguyên $A$ là **vành Euclid** nếu tồn tại ánh xạ $\\delta: A \\setminus \\{0\\} \\to \\mathbb{N}$ sao cho với mọi $a, b \\in A, b \\neq 0$, tồn tại $q, r \\in A$ thỏa $a = bq + r$ với $r = 0$ hoặc $\\delta(r) < \\delta(b)$. Các vành $\\mathbb{Z}, K[x], \\mathbb{Z}[i], \\mathbb{Z}[\\sqrt{2}], \\mathbb{Z}[i\\sqrt{2}], \\mathbb{Z}[\\sqrt{3}]$ đều là vành Euclid với chuẩn $N(a+b\\sqrt{d}) = |a^2 - db^2|$.",
-    "intuition": "Muốn chia có dư $\\alpha$ cho $\\beta \\neq 0$ trong $\\mathbb{Z}[\\sqrt{d}]$, ta tính thương đúng $\\frac{\\alpha}{\\beta} = u + v\\sqrt{d} \\in \\mathbb{Q}(\\sqrt{d})$, làm tròn $u, v$ về hai số nguyên gần nhất $q_1, q_2$ sao cho $|u-q_1| \\le \\frac{1}{2}, |v-q_2| \\le \\frac{1}{2}$, rồi đánh giá $N(\\frac{\\alpha}{\\beta} - q) < 1$!",
-    "keyProofIdea": "Kiểm tra chặn trên của $N(\\varepsilon_1 + \\varepsilon_2\\sqrt{d})$ với $|\\varepsilon_1|, |\\varepsilon_2| \\le \\frac{1}{2}$: với $d = -1$: $\\frac{1}{4}+\\frac{1}{4} = \\frac{1}{2} < 1$; $d = -2$: $\\frac{1}{4}+\\frac{2}{4} = \\frac{3}{4} < 1$; $d = 2$: $\\max(\\frac{1}{4}, \\frac{2}{4}) = \\frac{1}{2} < 1$; $d = 3$: $|\\varepsilon_1^2 - 3\\varepsilon_2^2| \\le \\max(\\frac{1}{4}, \\frac{3}{4}) = \\frac{3}{4} < 1$!",
-    "counterexample": "Với $d = -3$, $\\varepsilon_1^2 + 3\\varepsilon_2^2$ có thể đạt $\\frac{1}{4} + \\frac{3}{4} = 1$, nên cách làm tròn thất bại — và thực tế $\\mathbb{Z}[i\\sqrt{3}]$ KHÔNG là vành Euclid!",
+    "intuition": "Muốn chia có dư $\\alpha$ cho $\\beta \\neq 0$ trong $\\mathbb{Z}[\\sqrt{d}]$, ta tính thương đúng $\\dfrac{\\alpha}{\\beta} = u + v\\sqrt{d} \\in \\mathbb{Q}(\\sqrt{d})$, làm tròn $u, v$ về hai số nguyên gần nhất $q_1, q_2$ sao cho $|u-q_1| \\le \\dfrac{1}{2}, |v-q_2| \\le \\dfrac{1}{2}$, rồi đánh giá $N(\\dfrac{\\alpha}{\\beta} - q) < 1$!",
+    "keyProofIdea": "Kiểm tra chặn trên của $N(\\varepsilon_1 + \\varepsilon_2\\sqrt{d})$ với $|\\varepsilon_1|, |\\varepsilon_2| \\le \\dfrac{1}{2}$: với $d = -1$: $\\dfrac{1}{4}+\\dfrac{1}{4} = \\dfrac{1}{2} < 1$; $d = -2$: $\\dfrac{1}{4}+\\dfrac{2}{4} = \\dfrac{3}{4} < 1$; $d = 2$: $\\max(\\dfrac{1}{4}, \\dfrac{2}{4}) = \\dfrac{1}{2} < 1$; $d = 3$: $|\\varepsilon_1^2 - 3\\varepsilon_2^2| \\le \\max(\\dfrac{1}{4}, \\dfrac{3}{4}) = \\dfrac{3}{4} < 1$!",
+    "counterexample": "Với $d = -3$, $\\varepsilon_1^2 + 3\\varepsilon_2^2$ có thể đạt $\\dfrac{1}{4} + \\dfrac{3}{4} = 1$, nên cách làm tròn thất bại — và thực tế $\\mathbb{Z}[i\\sqrt{3}]$ KHÔNG là vành Euclid!",
     "textbookRef": "Chương V, §4 (Vành Euclid)"
   },
   {
@@ -317,7 +317,7 @@
     "type": "theorem",
     "statement": "Cho $f(x) = a_n x^n + \\dots + a_1 x + a_0 \\in \\mathbb{Z}[x]$ ($n \\ge 1$). Nếu tồn tại số nguyên tố $p$ sao cho: (1) $p \\nmid a_n$; (2) $p \\mid a_i$ với mọi $0 \\le i \\le n-1$; (3) $p^2 \\nmid a_0$, thì $f(x)$ **bất khả quy trên $\\mathbb{Q}[x]$** (và bất khả quy trên $\\mathbb{Z}[x]$ nếu $f$ nguyên bản). Hơn nữa, $f(x)$ bất khả quy $\\Leftrightarrow f(x+c)$ bất khả quy ($c \\in \\mathbb{Z}$).",
     "intuition": "Eisenstein là phép thử nhanh nhất cho bất khả quy trên $\\mathbb{Q}[x]$. Khi $f(x)$ không khớp trực tiếp (như đa thức chia đường tròn $\\Phi_p(x) = x^{p-1} + \\dots + 1$), hãy dịch biến $x \\mapsto x + 1$!",
-    "keyProofIdea": "Với $\\Phi_p(x) = \\frac{x^p - 1}{x - 1}$ ($p$ nguyên tố), đặt $x = y + 1$: $\\Phi_p(y+1) = \\frac{(y+1)^p - 1}{y} = y^{p-1} + \\binom{p}{1}y^{p-2} + \\dots + \\binom{p}{p-2}y + p$. Áp dụng Eisenstein cho số nguyên tố $p$ ngay lập tức!",
+    "keyProofIdea": "Với $\\Phi_p(x) = \\dfrac{x^p - 1}{x - 1}$ ($p$ nguyên tố), đặt $x = y + 1$: $\\Phi_p(y+1) = \\dfrac{(y+1)^p - 1}{y} = y^{p-1} + \\binom{p}{1}y^{p-2} + \\dots + \\binom{p}{p-2}y + p$. Áp dụng Eisenstein cho số nguyên tố $p$ ngay lập tức!",
     "counterexample": "Eisenstein chỉ là điều kiện ĐỦ, không phải điều kiện cần: $x^2 + 1$ hay $x^4 + x^2 + 64$ bất khả quy trên $\\mathbb{Q}[x]$ dù không có số nguyên tố $p$ nào thỏa mãn trực tiếp Eisenstein (phải dùng phương pháp hệ số bất định hoặc đổi biến).",
     "textbookRef": "Chương VI, §3 (Tiêu chuẩn Eisenstein)"
   },
@@ -337,13 +337,13 @@
     "chapter": 2,
     "title": "Cấu trúc nhóm con của nhóm cyclic $\\mathbb{Z}_n$ & Đặc trưng $\\mathbb{Z}_n^*$ cyclic",
     "type": "theorem",
-    "statement": "(1) **Cấu trúc nhóm con của $\\mathbb{Z}_n$:** Với mỗi ước dương $d \\mid n$, nhóm cộng cyclic $(\\mathbb{Z}_n, +)$ có **duy nhất một nhóm con cấp $d$**, đó là $H_d = \\left\\langle \\overline{n/d} \\right\\rangle$. Ngoài ra, $\\bar{k} \\in \\mathbb{Z}_n$ có cấp $\\operatorname{ord}(\\bar{k}) = \\frac{n}{\\gcd(n, k)}$, nên $\\mathbb{Z}_n$ có đúng $\\varphi(n)$ phần tử sinh (ứng với $\\gcd(k, n) = 1$). (2) **Định lí đặc trưng $\\mathbb{Z}_n^*$ cyclic:** Nhóm nhân các lớp thặng dư khả nghịch $\\mathbb{Z}_n^* = U(\\mathbb{Z}_n) = \\{\\bar{a} \\in \\mathbb{Z}_n \\mid \\gcd(a, n) = 1\\}$ là nhóm cyclic khi và chỉ khi $n \\in \\{2, 4, p^k, 2p^k\\}$ với $p$ là số nguyên tố lẻ và $k \\in \\mathbb{Z}^+$ (quy ước xét $n \\ge 2$).",
+    "statement": "(1) **Cấu trúc nhóm con của $\\mathbb{Z}_n$:** Với mỗi ước dương $d \\mid n$, nhóm cộng cyclic $(\\mathbb{Z}_n, +)$ có **duy nhất một nhóm con cấp $d$**, đó là $H_d = \\left\\langle \\overline{n/d} \\right\\rangle$. Ngoài ra, $\\bar{k} \\in \\mathbb{Z}_n$ có cấp $\\operatorname{ord}(\\bar{k}) = \\dfrac{n}{\\gcd(n, k)}$, nên $\\mathbb{Z}_n$ có đúng $\\varphi(n)$ phần tử sinh (ứng với $\\gcd(k, n) = 1$). (2) **Định lí đặc trưng $\\mathbb{Z}_n^*$ cyclic:** Nhóm nhân các lớp thặng dư khả nghịch $\\mathbb{Z}_n^* = U(\\mathbb{Z}_n) = \\{\\bar{a} \\in \\mathbb{Z}_n \\mid \\gcd(a, n) = 1\\}$ là nhóm cyclic khi và chỉ khi $n \\in \\{2, 4, p^k, 2p^k\\}$ với $p$ là số nguyên tố lẻ và $k \\in \\mathbb{Z}^+$ (quy ước xét $n \\ge 2$).",
     "intuition": "Nhóm cyclic cấp $n$ có cấu trúc cực kỳ 'trật tự': ứng với mỗi ước $d$ của $n$ có đúng một nhóm con duy nhất cấp $d$. Ngược lại, nhóm nhân $\\mathbb{Z}_n^*$ chỉ cyclic khi $n$ 'đủ đơn giản' ($2, 4, p^k, 2p^k$); từ $n = 8, 12, 15, \\dots$ trở đi, $\\mathbb{Z}_n^*$ bị tách thành tích trực tiếp nhiều nhóm con nên không còn cyclic.",
     "keyProofIdea": [
       "**Chứng minh duy nhất nhóm con cấp $d \\mid n$ của $\\mathbb{Z}_n$:**",
-      "Tồn tại: Chọn $k = n/d$, ta có $\\operatorname{ord}(\\bar{k}) = \\frac{n}{\\gcd(n, n/d)} = d$, nên $\\langle \\overline{n/d} \\rangle$ là nhóm con cấp $d$.",
+      "Tồn tại: Chọn $k = n/d$, ta có $\\operatorname{ord}(\\bar{k}) = \\dfrac{n}{\\gcd(n, n/d)} = d$, nên $\\langle \\overline{n/d} \\rangle$ là nhóm con cấp $d$.",
       "Duy nhất: Giả sử $K \\le \\mathbb{Z}_n$ và $|K| = d$. Với mọi $\\bar{x} \\in K$, theo Định lí Lagrange $\\operatorname{ord}(\\bar{x}) \\mid d \\Rightarrow d\\bar{x} = \\bar{0} \\Rightarrow n \\mid dx$.",
-      "Suy ra $dx = qn \\Rightarrow x = q \\cdot \\frac{n}{d} \\Rightarrow \\bar{x} \\in \\langle \\overline{n/d} \\rangle$. Do đó $K \\subseteq \\langle \\overline{n/d} \\rangle$.",
+      "Suy ra $dx = qn \\Rightarrow x = q \\cdot \\dfrac{n}{d} \\Rightarrow \\bar{x} \\in \\langle \\overline{n/d} \\rangle$. Do đó $K \\subseteq \\langle \\overline{n/d} \\rangle$.",
       "Vì $|K| = d = |\\langle \\overline{n/d} \\rangle|$, kết luận $K = \\langle \\overline{n/d} \\rangle$."
     ],
     "counterexample": "$\\mathbb{Z}_8^* = \\{\\bar{1}, \\bar{3}, \\bar{5}, \\bar{7}\\}$ có cấp $4$ nhưng **không cyclic** vì $\\bar{3}^2 = \\bar{5}^2 = \\bar{7}^2 = \\bar{1}$ (không có phần tử cấp $4$; $\\mathbb{Z}_8^* \\cong \\mathbb{Z}_2 \\times \\mathbb{Z}_2$). Tương tự $\\mathbb{Z}_{12}^* = \\{\\bar{1}, \\bar{5}, \\bar{7}, \\overline{11}\\} \\cong \\mathbb{Z}_2 \\times \\mathbb{Z}_2$ cũng không cyclic.",
@@ -368,7 +368,7 @@
       "Hạt nhân: $\\operatorname{Ker}\\varphi = \\{a \\in A \\mid aB = B\\} = \\{a \\in A \\mid a \\in B\\} = A \\cap B$.",
       "Theo Định lí đẳng cấu thứ nhất: $A/(A \\cap B) \\cong AB/B$."
     ],
-    "counterexample": "Trong $S_3$, lấy $A = \\{\\operatorname{id}, (1\\,2)\\}$ và $B = \\{\\operatorname{id}, (1\\,3)\\}$. Khi đó $|AB| = \\frac{|A|\\cdot|B|}{|A\\cap B|} = \\frac{2\\cdot 2}{1} = 4$, mà $4 \\nmid 6 = |S_3|$, nên theo Định lí Lagrange $AB$ **không phải** nhóm con của $S_3$ (và thực tế $AB \\neq BA$).",
+    "counterexample": "Trong $S_3$, lấy $A = \\{\\operatorname{id}, (1\\,2)\\}$ và $B = \\{\\operatorname{id}, (1\\,3)\\}$. Khi đó $|AB| = \\dfrac{|A|\\cdot|B|}{|A\\cap B|} = \\dfrac{2\\cdot 2}{1} = 4$, mà $4 \\nmid 6 = |S_3|$, nên theo Định lí Lagrange $AB$ **không phải** nhóm con của $S_3$ (và thực tế $AB \\neq BA$).",
     "textbookRef": "Chương II, §3–§4 (Đề cuối kì K67, K69 & Tờ 3 thầy Lộc)"
   },
   {

@@ -255,7 +255,7 @@
       },
       {
         "label": "Ý (b): Đơn vị trái và nghịch đảo phải",
-        "content": "Chọn $e = 1 \\in \\mathbb{R}^*$. Với mọi $a \\in \\mathbb{R}^*$, $1 * a = |1|a = a$. Với mỗi $a \\in \\mathbb{R}^*$, chọn $a' = \\frac{1}{|a|} \\in \\mathbb{R}^*$, ta có $a * a' = |a|\\cdot\\frac{1}{|a|} = 1 = e$."
+        "content": "Chọn $e = 1 \\in \\mathbb{R}^*$. Với mọi $a \\in \\mathbb{R}^*$, $1 * a = |1|a = a$. Với mỗi $a \\in \\mathbb{R}^*$, chọn $a' = \\dfrac{1}{|a|} \\in \\mathbb{R}^*$, ta có $a * a' = |a|\\cdot\\dfrac{1}{|a|} = 1 = e$."
       },
       {
         "label": "Ý (c): $(\\mathbb{R}^*, *)$ KHÔNG là nhóm",
@@ -280,15 +280,15 @@
     "solutionSteps": [
       {
         "label": "Ý (a): $H_n \\le \\mathbb{C}^*$",
-        "content": "Vì $1^n = 1 \\in \\mathbb{R}^+$ nên $1 \\in H_n \\Rightarrow H_n \\neq \\varnothing$. Với mọi $z, w \\in H_n$, ta có $z^n > 0$ và $w^n > 0$, suy ra $(zw^{-1})^n = \\frac{z^n}{w^n} \\in \\mathbb{R}^+$, tức $zw^{-1} \\in H_n$. Vậy $H_n$ là nhóm con của $\\mathbb{C}^*$, do đó là một nhóm với phép nhân số phức."
+        "content": "Vì $1^n = 1 \\in \\mathbb{R}^+$ nên $1 \\in H_n \\Rightarrow H_n \\neq \\varnothing$. Với mọi $z, w \\in H_n$, ta có $z^n > 0$ và $w^n > 0$, suy ra $(zw^{-1})^n = \\dfrac{z^n}{w^n} \\in \\mathbb{R}^+$, tức $zw^{-1} \\in H_n$. Vậy $H_n$ là nhóm con của $\\mathbb{C}^*$, do đó là một nhóm với phép nhân số phức."
       },
       {
         "label": "Ý (b): $H = \\bigcup_{n\\ge 1} H_n \\le \\mathbb{C}^*$",
-        "content": "Do $1 \\in H_1 \\subseteq H$ nên $H \\neq \\varnothing$. Lấy bất kì $z, w \\in H$; khi đó tồn tại $m, k \\in \\mathbb{Z}^+$ sao cho $z \\in H_m$ ($z^m > 0$) và $w \\in H_k$ ($w^k > 0$). Xét lũy thừa bậc $mk$: $(zw^{-1})^{mk} = \\frac{(z^m)^k}{(w^k)^m} \\in \\mathbb{R}^+$. Vậy $zw^{-1} \\in H_{mk} \\subseteq H$. Suy ra $H \\le \\mathbb{C}^*$."
+        "content": "Do $1 \\in H_1 \\subseteq H$ nên $H \\neq \\varnothing$. Lấy bất kì $z, w \\in H$; khi đó tồn tại $m, k \\in \\mathbb{Z}^+$ sao cho $z \\in H_m$ ($z^m > 0$) và $w \\in H_k$ ($w^k > 0$). Xét lũy thừa bậc $mk$: $(zw^{-1})^{mk} = \\dfrac{(z^m)^k}{(w^k)^m} \\in \\mathbb{R}^+$. Vậy $zw^{-1} \\in H_{mk} \\subseteq H$. Suy ra $H \\le \\mathbb{C}^*$."
       },
       {
         "label": "Ý (c): Đẳng cấu $\\mathbb{C}^*/H_n \\cong S^1$",
-        "content": "Xét ánh xạ $\\varphi: \\mathbb{C}^* \\to S^1$ xác định bởi $\\varphi(z) = \\frac{z^n}{|z|^n}$. Ta có $|\\varphi(z)| = \\frac{|z^n|}{|z|^n} = 1$ nên $\\varphi$ đi vào $S^1$. Đồng cấu: $\\varphi(zw) = \\frac{(zw)^n}{|zw|^n} = \\frac{z^n}{|z|^n}\\cdot\\frac{w^n}{|w|^n} = \\varphi(z)\\varphi(w)$. Toàn ánh: với mọi $w = e^{i\\theta} \\in S^1$, chọn $z = e^{i\\theta/n} \\in \\mathbb{C}^*$ thì $|z|=1$ và $\\varphi(z) = e^{i\\theta} = w$. Hạt nhân: $z \\in \\operatorname{Ker}\\varphi \\Leftrightarrow \\frac{z^n}{|z|^n} = 1 \\Leftrightarrow z^n = |z|^n \\in \\mathbb{R}^+ \\Leftrightarrow z \\in H_n$. Theo Định lí đẳng cấu thứ nhất, $\\mathbb{C}^*/H_n \\cong S^1$."
+        "content": "Xét ánh xạ $\\varphi: \\mathbb{C}^* \\to S^1$ xác định bởi $\\varphi(z) = \\dfrac{z^n}{|z|^n}$. Ta có $|\\varphi(z)| = \\dfrac{|z^n|}{|z|^n} = 1$ nên $\\varphi$ đi vào $S^1$. Đồng cấu: $\\varphi(zw) = \\dfrac{(zw)^n}{|zw|^n} = \\dfrac{z^n}{|z|^n}\\cdot\\dfrac{w^n}{|w|^n} = \\varphi(z)\\varphi(w)$. Toàn ánh: với mọi $w = e^{i\\theta} \\in S^1$, chọn $z = e^{i\\theta/n} \\in \\mathbb{C}^*$ thì $|z|=1$ và $\\varphi(z) = e^{i\\theta} = w$. Hạt nhân: $z \\in \\operatorname{Ker}\\varphi \\Leftrightarrow \\dfrac{z^n}{|z|^n} = 1 \\Leftrightarrow z^n = |z|^n \\in \\mathbb{R}^+ \\Leftrightarrow z \\in H_n$. Theo Định lí đẳng cấu thứ nhất, $\\mathbb{C}^*/H_n \\cong S^1$."
       }
     ],
     "commonMistakes": "Ở ý (c), nhiều bạn đặt $\\varphi(z) = z/|z|$ thì $\\operatorname{Ker}\\varphi = \\mathbb{R}^+ = H_1$ chứ KHÔNG phải $H_n$! Phải nâng lên lũy thừa $n$ mới có $\\operatorname{Ker}\\varphi = H_n$.",
@@ -298,8 +298,8 @@
       "Xây dựng đúng toàn cấu $\\varphi(z) = z^n/|z|^n$, tính $\\operatorname{Ker}\\varphi = H_n$ và áp dụng Định lí đẳng cấu thứ nhất (1,25đ)."
     ],
     "thinkingNote": [
-      "Tại sao chọn $\\varphi(z) = \\frac{z^n}{|z|^n}$ mà không phải $\\frac{z}{|z|}$? Ta cần một đồng cấu từ $(\\mathbb{C}^*, \\cdot)$ vào $S^1$ có hạt nhân đúng bằng $H_n = \\{z \\mid z^n > 0\\}$.",
-      "Mọi số phức $w \\neq 0$ là số thực dương khi và chỉ khi $\\frac{w}{|w|} = 1$. Thay $w = z^n$, ta thu ngay công thức $\\varphi(z) = \\frac{z^n}{|z|^n}$ với $\\operatorname{Ker}\\varphi = H_n$!"
+      "Tại sao chọn $\\varphi(z) = \\dfrac{z^n}{|z|^n}$ mà không phải $\\dfrac{z}{|z|}$? Ta cần một đồng cấu từ $(\\mathbb{C}^*, \\cdot)$ vào $S^1$ có hạt nhân đúng bằng $H_n = \\{z \\mid z^n > 0\\}$.",
+      "Mọi số phức $w \\neq 0$ là số thực dương khi và chỉ khi $\\dfrac{w}{|w|} = 1$. Thay $w = z^n$, ta thu ngay công thức $\\varphi(z) = \\dfrac{z^n}{|z|^n}$ với $\\operatorname{Ker}\\varphi = H_n$!"
     ],
     "extension": [
       "**Biến thể đề K72 CLC & K74A thầy Lộc:** Chứng minh thêm $H_n \\subseteq H_m \\Leftrightarrow n \\mid m$ (chiều thuận đặt $m = qn + r$ với $0 \\le r < n$; nếu $r > 0$, chọn $z = e^{2\\pi i / n} \\in H_n$ thì $z^m = z^r = e^{2\\pi i r/n} \\notin \\mathbb{R}^+$, vô lí!)."
@@ -316,7 +316,7 @@
     "solutionSteps": [
       {
         "label": "Ý (a): $G$ là một nhóm với phép nhân ma trận",
-        "content": "Ký hiệu $M(a) = \\begin{pmatrix} a & a \\\\ a & a \\end{pmatrix}$. Với $a, b \\in \\mathbb{R}^*$, $M(a)M(b) = M(2ab) \\in G$ (vì $2ab \\neq 0$), nên phép nhân đóng trên $G$ và có tính kết hợp (kế thừa từ $M_2(\\mathbb{R})$). Phần tử đơn vị của $G$ là $E = M(\\frac{1}{2}) = \\begin{pmatrix} 1/2 & 1/2 \\\\ 1/2 & 1/2 \\end{pmatrix}$ vì $M(a)M(\\frac{1}{2}) = M(\\frac{1}{2})M(a) = M(a)$. Với mỗi $M(a) \\in G$, phần tử nghịch đảo là $M(\\frac{1}{4a}) \\in G$ vì $M(a)M(\\frac{1}{4a}) = M(\\frac{1}{2}) = E$. Vậy $G$ là nhóm (thậm chí nhóm Abel)."
+        "content": "Ký hiệu $M(a) = \\begin{pmatrix} a & a \\\\ a & a \\end{pmatrix}$. Với $a, b \\in \\mathbb{R}^*$, $M(a)M(b) = M(2ab) \\in G$ (vì $2ab \\neq 0$), nên phép nhân đóng trên $G$ và có tính kết hợp (kế thừa từ $M_2(\\mathbb{R})$). Phần tử đơn vị của $G$ là $E = M(\\dfrac{1}{2}) = \\begin{pmatrix} 1/2 & 1/2 \\\\ 1/2 & 1/2 \\end{pmatrix}$ vì $M(a)M(\\dfrac{1}{2}) = M(\\dfrac{1}{2})M(a) = M(a)$. Với mỗi $M(a) \\in G$, phần tử nghịch đảo là $M(\\dfrac{1}{4a}) \\in G$ vì $M(a)M(\\dfrac{1}{4a}) = M(\\dfrac{1}{2}) = E$. Vậy $G$ là nhóm (thậm chí nhóm Abel)."
       },
       {
         "label": "Ý (b): $G$ KHÔNG là nhóm con của $GL_2(\\mathbb{R})$",
@@ -324,7 +324,7 @@
       },
       {
         "label": "Ý (c): $\\varphi: G \\to \\mathbb{R}^*$ là đẳng cấu nhóm",
-        "content": "Đồng cấu: $\\varphi(M(a)M(b)) = \\varphi(M(2ab)) = 2(2ab) = (2a)(2b) = \\varphi(M(a))\\varphi(M(b))$. Đơn ánh: $\\varphi(M(a)) = \\varphi(M(b)) \\Rightarrow 2a = 2b \\Rightarrow a = b \\Rightarrow M(a) = M(b)$. Toàn ánh: với mọi $y \\in \\mathbb{R}^*$, chọn $a = \\frac{y}{2} \\in \\mathbb{R}^*$ thì $\\varphi(M(y/2)) = y$. Vậy $\\varphi$ là đẳng cấu nhóm."
+        "content": "Đồng cấu: $\\varphi(M(a)M(b)) = \\varphi(M(2ab)) = 2(2ab) = (2a)(2b) = \\varphi(M(a))\\varphi(M(b))$. Đơn ánh: $\\varphi(M(a)) = \\varphi(M(b)) \\Rightarrow 2a = 2b \\Rightarrow a = b \\Rightarrow M(a) = M(b)$. Toàn ánh: với mọi $y \\in \\mathbb{R}^*$, chọn $a = \\dfrac{y}{2} \\in \\mathbb{R}^*$ thì $\\varphi(M(y/2)) = y$. Vậy $\\varphi$ là đẳng cấu nhóm."
       }
     ],
     "commonMistakes": "Cố kiểm tra $I_2 \\in G$ rồi kết luận nhầm $G$ không phải nhóm! $G$ là một nhóm độc lập có đơn vị riêng là $M(1/2)$, không nằm trong $GL_2(\\mathbb{R})$.",
@@ -345,7 +345,7 @@
     "solutionSteps": [
       {
         "label": "Ý (a): $G \\le GL_2(\\mathbb{R})$",
-        "content": "Mọi $X = \\begin{pmatrix} a & b \\\\ 0 & c \\end{pmatrix} \\in G$ có $\\det X = ac \\neq 0$ nên $G \\subseteq GL_2(\\mathbb{R})$. Ta có $I_2 \\in G \\Rightarrow G \\neq \\varnothing$. Với $X = \\begin{pmatrix} a & b \\\\ 0 & c \\end{pmatrix}, Y = \\begin{pmatrix} a' & b' \\\\ 0 & c' \\end{pmatrix} \\in G$, ta có $Y^{-1} = \\begin{pmatrix} 1/a' & -b'/(a'c') \\\\ 0 & 1/c' \\end{pmatrix} \\in G$ và $XY^{-1} = \\begin{pmatrix} a/a' & (bc'-ab')/(a'c') \\\\ 0 & c/c' \\end{pmatrix} \\in G$ (vì $\\frac{ac}{a'c'} \\neq 0$). Vậy $G$ là nhóm."
+        "content": "Mọi $X = \\begin{pmatrix} a & b \\\\ 0 & c \\end{pmatrix} \\in G$ có $\\det X = ac \\neq 0$ nên $G \\subseteq GL_2(\\mathbb{R})$. Ta có $I_2 \\in G \\Rightarrow G \\neq \\varnothing$. Với $X = \\begin{pmatrix} a & b \\\\ 0 & c \\end{pmatrix}, Y = \\begin{pmatrix} a' & b' \\\\ 0 & c' \\end{pmatrix} \\in G$, ta có $Y^{-1} = \\begin{pmatrix} 1/a' & -b'/(a'c') \\\\ 0 & 1/c' \\end{pmatrix} \\in G$ và $XY^{-1} = \\begin{pmatrix} a/a' & (bc'-ab')/(a'c') \\\\ 0 & c/c' \\end{pmatrix} \\in G$ (vì $\\dfrac{ac}{a'c'} \\neq 0$). Vậy $G$ là nhóm."
       },
       {
         "label": "Ý (b) & (c): Đồng cấu $\\varphi: G \\to \\mathbb{R}^* \\times \\mathbb{R}^*$",
@@ -366,7 +366,7 @@
     "difficulty": "clc",
     "source": "K74 CLC (Câu 2a, c, d)",
     "title": "Nhóm $\\Omega$, nhóm con cyclic $\\Omega_n$ và giao $\\Omega_1 \\cap \\dots \\cap \\Omega_{2025}$",
-    "statement": "Cho $\\Omega = \\{\\cos\\varphi + i\\sin\\varphi \\mid \\varphi \\in \\mathbb{R}\\}$ và với mỗi $n \\in \\mathbb{Z}^+$, đặt $\\Omega_n = \\left\\{\\cos\\frac{k\\pi}{n} + i\\sin\\frac{k\\pi}{n} \\mid k \\in \\mathbb{Z}\\right\\}$. Chứng minh rằng: (a) $\\Omega$ là một nhóm với phép nhân số phức; (b) $\\Omega_n$ là một nhóm con cyclic của $\\Omega$; (c) Tập $\\Omega_1 \\cap \\Omega_2 \\cap \\dots \\cap \\Omega_{2025}$ là một nhóm cyclic với phép nhân số phức.",
+    "statement": "Cho $\\Omega = \\{\\cos\\varphi + i\\sin\\varphi \\mid \\varphi \\in \\mathbb{R}\\}$ và với mỗi $n \\in \\mathbb{Z}^+$, đặt $\\Omega_n = \\left\\{\\cos\\dfrac{k\\pi}{n} + i\\sin\\dfrac{k\\pi}{n} \\mid k \\in \\mathbb{Z}\\right\\}$. Chứng minh rằng: (a) $\\Omega$ là một nhóm với phép nhân số phức; (b) $\\Omega_n$ là một nhóm con cyclic của $\\Omega$; (c) Tập $\\Omega_1 \\cap \\Omega_2 \\cap \\dots \\cap \\Omega_{2025}$ là một nhóm cyclic với phép nhân số phức.",
     "solutionSteps": [
       {
         "label": "Ý (a): $\\Omega \\le \\mathbb{C}^*$",
@@ -374,17 +374,17 @@
       },
       {
         "label": "Ý (b): $\\Omega_n$ là nhóm con cyclic của $\\Omega$",
-        "content": "Đặt $\\zeta_n = \\cos\\frac{\\pi}{n} + i\\sin\\frac{\\pi}{n} \\in \\Omega$. Theo công thức Moivre, với mọi $k \\in \\mathbb{Z}$: $\\zeta_n^k = \\cos\\frac{k\\pi}{n} + i\\sin\\frac{k\\pi}{n}$. Suy ra $\\Omega_n = \\{\\zeta_n^k \\mid k \\in \\mathbb{Z}\\} = \\langle \\zeta_n \\rangle$, chính là nhóm con cyclic sinh bởi $\\zeta_n$ trong $\\Omega$ (có cấp $2n$)."
+        "content": "Đặt $\\zeta_n = \\cos\\dfrac{\\pi}{n} + i\\sin\\dfrac{\\pi}{n} \\in \\Omega$. Theo công thức Moivre, với mọi $k \\in \\mathbb{Z}$: $\\zeta_n^k = \\cos\\dfrac{k\\pi}{n} + i\\sin\\dfrac{k\\pi}{n}$. Suy ra $\\Omega_n = \\{\\zeta_n^k \\mid k \\in \\mathbb{Z}\\} = \\langle \\zeta_n \\rangle$, chính là nhóm con cyclic sinh bởi $\\zeta_n$ trong $\\Omega$ (có cấp $2n$)."
       },
       {
         "label": "Ý (c): $\\Omega_1 \\cap \\Omega_2 \\cap \\dots \\cap \\Omega_{2025}$ là nhóm cyclic",
-        "content": "Vì mỗi $\\Omega_j$ ($1 \\le j \\le 2025$) là nhóm con của $\\Omega$, nên giao $K = \\bigcap_{j=1}^{2025} \\Omega_j$ là một nhóm con của $\\Omega$, và do $K \\subseteq \\Omega_1$, $K$ là nhóm con của nhóm cyclic $\\Omega_1$. Mọi nhóm con của nhóm cyclic đều là nhóm cyclic, nên $K$ là nhóm cyclic. (Hơn nữa, $\\Omega_1 = \\{1, -1\\} \\subseteq \\Omega_j$ với mọi $j$ vì $-1 = \\cos\\frac{j\\pi}{j} + i\\sin\\frac{j\\pi}{j} \\in \\Omega_j$, nên thực tế $K = \\Omega_1 = \\{1, -1\\} = \\langle -1 \\rangle$)."
+        "content": "Vì mỗi $\\Omega_j$ ($1 \\le j \\le 2025$) là nhóm con của $\\Omega$, nên giao $K = \\bigcap_{j=1}^{2025} \\Omega_j$ là một nhóm con của $\\Omega$, và do $K \\subseteq \\Omega_1$, $K$ là nhóm con của nhóm cyclic $\\Omega_1$. Mọi nhóm con của nhóm cyclic đều là nhóm cyclic, nên $K$ là nhóm cyclic. (Hơn nữa, $\\Omega_1 = \\{1, -1\\} \\subseteq \\Omega_j$ với mọi $j$ vì $-1 = \\cos\\dfrac{j\\pi}{j} + i\\sin\\dfrac{j\\pi}{j} \\in \\Omega_j$, nên thực tế $K = \\Omega_1 = \\{1, -1\\} = \\langle -1 \\rangle$)."
       }
     ],
     "commonMistakes": "Đọc lướt đề K74 CLC và tưởng $\\Omega_n$ là $\\{e^{2ik\\pi/n}\\}$, dẫn đến tính sai $\\Omega_1 = \\{1\\}$ thay vì $\\{1, -1\\}$ và cấp $\\Omega_n$ là $n$ thay vì $2n$!",
     "rubric": [
       "Chứng minh $\\Omega \\le \\mathbb{C}^*$ (0,75đ).",
-      "Chỉ ra phần tử sinh $\\zeta_n = \\cos\\frac{\\pi}{n} + i\\sin\\frac{\\pi}{n}$ và chứng minh $\\Omega_n = \\langle \\zeta_n \\rangle$ (1,0đ).",
+      "Chỉ ra phần tử sinh $\\zeta_n = \\cos\\dfrac{\\pi}{n} + i\\sin\\dfrac{\\pi}{n}$ và chứng minh $\\Omega_n = \\langle \\zeta_n \\rangle$ (1,0đ).",
       "Chứng minh giao là nhóm con của nhóm cyclic $\\Omega_1$ (hoặc chỉ ra giao bằng $\\{1, -1\\}$) (1,25đ)."
     ]
   },
@@ -485,18 +485,18 @@
     "solutionSteps": [
       {
         "label": "Ý (a): $\\mathbb{Z}[i]$ là vành Euclid",
-        "content": "$\\mathbb{Z}[i]$ là vành con có đơn vị của trường $\\mathbb{C}$ nên là miền nguyên. Xét hàm $N(a+bi) = a^2 + b^2 \\in \\mathbb{N}$ (nhân tính: $N(\\alpha\\beta) = |\\alpha\\beta|^2 = N(\\alpha)N(\\beta)$). Lấy $\\alpha, \\beta \\in \\mathbb{Z}[i], \\beta \\neq 0$. Trong $\\mathbb{C}$, viết $\\frac{\\alpha}{\\beta} = \\frac{\\alpha\\bar{\\beta}}{N(\\beta)} = u + vi$ với $u, v \\in \\mathbb{Q}$. Chọn $q_1, q_2 \\in \\mathbb{Z}$ sao cho $|u - q_1| \\le \\frac{1}{2}$ và $|v - q_2| \\le \\frac{1}{2}$. Đặt $q = q_1 + q_2 i \\in \\mathbb{Z}[i]$ và $r = \\alpha - \\beta q \\in \\mathbb{Z}[i]$. Nếu $r \\neq 0$ thì $N(r) = N(\\beta)N\\left(\\frac{\\alpha}{\\beta} - q\\right) = N(\\beta)\\left((u-q_1)^2 + (v-q_2)^2\\right) \\le N(\\beta)\\left(\\frac{1}{4} + \\frac{1}{4}\\right) = \\frac{1}{2}N(\\beta) < N(\\beta)$. Vậy $\\mathbb{Z}[i]$ là vành Euclid (nên là PID)."
+        "content": "$\\mathbb{Z}[i]$ là vành con có đơn vị của trường $\\mathbb{C}$ nên là miền nguyên. Xét hàm $N(a+bi) = a^2 + b^2 \\in \\mathbb{N}$ (nhân tính: $N(\\alpha\\beta) = |\\alpha\\beta|^2 = N(\\alpha)N(\\beta)$). Lấy $\\alpha, \\beta \\in \\mathbb{Z}[i], \\beta \\neq 0$. Trong $\\mathbb{C}$, viết $\\dfrac{\\alpha}{\\beta} = \\dfrac{\\alpha\\bar{\\beta}}{N(\\beta)} = u + vi$ với $u, v \\in \\mathbb{Q}$. Chọn $q_1, q_2 \\in \\mathbb{Z}$ sao cho $|u - q_1| \\le \\dfrac{1}{2}$ và $|v - q_2| \\le \\dfrac{1}{2}$. Đặt $q = q_1 + q_2 i \\in \\mathbb{Z}[i]$ và $r = \\alpha - \\beta q \\in \\mathbb{Z}[i]$. Nếu $r \\neq 0$ thì $N(r) = N(\\beta)N\\left(\\dfrac{\\alpha}{\\beta} - q\\right) = N(\\beta)\\left((u-q_1)^2 + (v-q_2)^2\\right) \\le N(\\beta)\\left(\\dfrac{1}{4} + \\dfrac{1}{4}\\right) = \\dfrac{1}{2}N(\\beta) < N(\\beta)$. Vậy $\\mathbb{Z}[i]$ là vành Euclid (nên là PID)."
       },
       {
         "label": "Ý (b): $\\mathbb{Z}[\\sqrt{2}]$ là vành Euclid",
-        "content": "$\\mathbb{Z}[\\sqrt{2}]$ là vành con có đơn vị của $\\mathbb{R}$ nên là miền nguyên. Xét $N(a+b\\sqrt{2}) = |a^2 - 2b^2| \\in \\mathbb{N}$ (dễ kiểm tra $N(\\alpha\\beta) = N(\\alpha)N(\\beta)$). Với $\\alpha, \\beta \\in \\mathbb{Z}[\\sqrt{2}], \\beta \\neq 0$, nhân liên hợp ta viết $\\frac{\\alpha}{\\beta} = u + v\\sqrt{2}$ ($u, v \\in \\mathbb{Q}$). Chọn $q_1, q_2 \\in \\mathbb{Z}$ thỏa $\\varepsilon_1 = u - q_1, \\varepsilon_2 = v - q_2$ có $|\\varepsilon_1|, |\\varepsilon_2| \\le \\frac{1}{2}$. Đặt $q = q_1 + q_2\\sqrt{2}$ và $r = \\alpha - \\beta q$. Vì $0 \\le \\varepsilon_1^2 \\le \\frac{1}{4}$ và $0 \\le 2\\varepsilon_2^2 \\le \\frac{1}{2}$, suy ra $-\\frac{1}{2} \\le \\varepsilon_1^2 - 2\\varepsilon_2^2 \\le \\frac{1}{4}$, nên $|\\varepsilon_1^2 - 2\\varepsilon_2^2| \\le \\frac{1}{2}$. Do đó nếu $r \\neq 0$ thì $N(r) = N(\\beta)|\\varepsilon_1^2 - 2\\varepsilon_2^2| \\le \\frac{1}{2}N(\\beta) < N(\\beta)$. Vậy $\\mathbb{Z}[\\sqrt{2}]$ là vành Euclid (nên là PID)."
+        "content": "$\\mathbb{Z}[\\sqrt{2}]$ là vành con có đơn vị của $\\mathbb{R}$ nên là miền nguyên. Xét $N(a+b\\sqrt{2}) = |a^2 - 2b^2| \\in \\mathbb{N}$ (dễ kiểm tra $N(\\alpha\\beta) = N(\\alpha)N(\\beta)$). Với $\\alpha, \\beta \\in \\mathbb{Z}[\\sqrt{2}], \\beta \\neq 0$, nhân liên hợp ta viết $\\dfrac{\\alpha}{\\beta} = u + v\\sqrt{2}$ ($u, v \\in \\mathbb{Q}$). Chọn $q_1, q_2 \\in \\mathbb{Z}$ thỏa $\\varepsilon_1 = u - q_1, \\varepsilon_2 = v - q_2$ có $|\\varepsilon_1|, |\\varepsilon_2| \\le \\dfrac{1}{2}$. Đặt $q = q_1 + q_2\\sqrt{2}$ và $r = \\alpha - \\beta q$. Vì $0 \\le \\varepsilon_1^2 \\le \\dfrac{1}{4}$ và $0 \\le 2\\varepsilon_2^2 \\le \\dfrac{1}{2}$, suy ra $-\\dfrac{1}{2} \\le \\varepsilon_1^2 - 2\\varepsilon_2^2 \\le \\dfrac{1}{4}$, nên $|\\varepsilon_1^2 - 2\\varepsilon_2^2| \\le \\dfrac{1}{2}$. Do đó nếu $r \\neq 0$ thì $N(r) = N(\\beta)|\\varepsilon_1^2 - 2\\varepsilon_2^2| \\le \\dfrac{1}{2}N(\\beta) < N(\\beta)$. Vậy $\\mathbb{Z}[\\sqrt{2}]$ là vành Euclid (nên là PID)."
       }
     ],
-    "commonMistakes": "Dùng bất đẳng thức tam giác thô $|\\varepsilon_1^2 - 2\\varepsilon_2^2| \\le \\varepsilon_1^2 + 2\\varepsilon_2^2 \\le \\frac{3}{4}$ thì vẫn đúng cho $\\sqrt{2}$, nhưng với $\\sqrt{3}$ bất đẳng thức tam giác cho $\\frac{1}{4} + \\frac{3}{4} = 1$ (không chặt!). Hãy tập thói quen kẹp hai phía $-\\frac{d}{4} \\le \\varepsilon_1^2 - d\\varepsilon_2^2 \\le \\frac{1}{4}$!",
+    "commonMistakes": "Dùng bất đẳng thức tam giác thô $|\\varepsilon_1^2 - 2\\varepsilon_2^2| \\le \\varepsilon_1^2 + 2\\varepsilon_2^2 \\le \\dfrac{3}{4}$ thì vẫn đúng cho $\\sqrt{2}$, nhưng với $\\sqrt{3}$ bất đẳng thức tam giác cho $\\dfrac{1}{4} + \\dfrac{3}{4} = 1$ (không chặt!). Hãy tập thói quen kẹp hai phía $-\\dfrac{d}{4} \\le \\varepsilon_1^2 - d\\varepsilon_2^2 \\le \\dfrac{1}{4}$!",
     "rubric": [
       "Nêu rõ miền nguyên và tính nhân tính của chuẩn $N$ (0,5đ).",
       "Trình bày đúng quy trình làm tròn và đánh giá $N(r) < N(\\beta)$ cho $\\mathbb{Z}[i]$ (1,25đ).",
-      "Trình bày đúng quy trình làm tròn và đánh giá $|\\varepsilon_1^2 - 2\\varepsilon_2^2| \\le \\frac{1}{2} < 1$ cho $\\mathbb{Z}[\\sqrt{2}]$ (1,25đ)."
+      "Trình bày đúng quy trình làm tròn và đánh giá $|\\varepsilon_1^2 - 2\\varepsilon_2^2| \\le \\dfrac{1}{2} < 1$ cho $\\mathbb{Z}[\\sqrt{2}]$ (1,25đ)."
     ]
   },
   {
@@ -510,7 +510,7 @@
     "solutionSteps": [
       {
         "label": "Ý (a): $\\mathbb{Z}[i\\sqrt{2}]$ là vành Euclid",
-        "content": "Xét chuẩn $N(a+bi\\sqrt{2}) = a^2 + 2b^2 \\in \\mathbb{N}$ (nhân tính vì $N(\\alpha) = |\\alpha|^2$). Với $\\alpha, \\beta \\in A, \\beta \\neq 0$, viết $\\frac{\\alpha}{\\beta} = u + vi\\sqrt{2}$ ($u, v \\in \\mathbb{Q}$). Chọn $q_1, q_2 \\in \\mathbb{Z}$ sao cho $|u - q_1| \\le \\frac{1}{2}, |v - q_2| \\le \\frac{1}{2}$. Đặt $q = q_1 + q_2 i\\sqrt{2} \\in A, r = \\alpha - \\beta q$. Nếu $r \\neq 0$ thì $N(r) = N(\\beta)\\left((u-q_1)^2 + 2(v-q_2)^2\\right) \\le N(\\beta)\\left(\\frac{1}{4} + \\frac{2}{4}\\right) = \\frac{3}{4}N(\\beta) < N(\\beta)$. Vậy $A$ là vành Euclid."
+        "content": "Xét chuẩn $N(a+bi\\sqrt{2}) = a^2 + 2b^2 \\in \\mathbb{N}$ (nhân tính vì $N(\\alpha) = |\\alpha|^2$). Với $\\alpha, \\beta \\in A, \\beta \\neq 0$, viết $\\dfrac{\\alpha}{\\beta} = u + vi\\sqrt{2}$ ($u, v \\in \\mathbb{Q}$). Chọn $q_1, q_2 \\in \\mathbb{Z}$ sao cho $|u - q_1| \\le \\dfrac{1}{2}, |v - q_2| \\le \\dfrac{1}{2}$. Đặt $q = q_1 + q_2 i\\sqrt{2} \\in A, r = \\alpha - \\beta q$. Nếu $r \\neq 0$ thì $N(r) = N(\\beta)\\left((u-q_1)^2 + 2(v-q_2)^2\\right) \\le N(\\beta)\\left(\\dfrac{1}{4} + \\dfrac{2}{4}\\right) = \\dfrac{3}{4}N(\\beta) < N(\\beta)$. Vậy $A$ là vành Euclid."
       },
       {
         "label": "Ý (b): Chỉ có hữu hạn ideal chứa $J \\neq (0)$",
@@ -519,7 +519,7 @@
     ],
     "commonMistakes": "Quên bước $A$ là ED $\\Rightarrow A$ là PID để viết $J = (\\alpha)$ và $I = (\\beta)$.",
     "rubric": [
-      "Chứng minh đúng $A$ là vành Euclid với chặn $\\frac{3}{4} < 1$ (1,5đ).",
+      "Chứng minh đúng $A$ là vành Euclid với chặn $\\dfrac{3}{4} < 1$ (1,5đ).",
       "Suy ra PID, liên hệ $J \\subseteq I \\Leftrightarrow \\beta \\mid \\alpha$, và chứng minh chỉ có hữu hạn ideal $I$ (1,5đ)."
     ]
   },
@@ -538,17 +538,17 @@
       },
       {
         "label": "Bước 2: Phép chia Euclid và kẹp hai phía",
-        "content": "Lấy $\\alpha, \\beta \\in \\mathbb{Z}[\\sqrt{3}], \\beta \\neq 0$. Trong $\\mathbb{R}$, viết $\\frac{\\alpha}{\\beta} = u + v\\sqrt{3}$ với $u, v \\in \\mathbb{Q}$. Chọn $q_1, q_2 \\in \\mathbb{Z}$ sao cho $\\varepsilon_1 = u - q_1$ và $\\varepsilon_2 = v - q_2$ thỏa $|\\varepsilon_1| \\le \\frac{1}{2}, |\\varepsilon_2| \\le \\frac{1}{2}$. Đặt $q = q_1 + q_2\\sqrt{3} \\in \\mathbb{Z}[\\sqrt{3}]$ và $r = \\alpha - \\beta q$. Vì $0 \\le \\varepsilon_1^2 \\le \\frac{1}{4}$ và $0 \\le 3\\varepsilon_2^2 \\le \\frac{3}{4}$, ta có: $$-\\frac{3}{4} \\le \\varepsilon_1^2 - 3\\varepsilon_2^2 \\le \\frac{1}{4} \\implies |\\varepsilon_1^2 - 3\\varepsilon_2^2| \\le \\frac{3}{4} < 1.$$"
+        "content": "Lấy $\\alpha, \\beta \\in \\mathbb{Z}[\\sqrt{3}], \\beta \\neq 0$. Trong $\\mathbb{R}$, viết $\\dfrac{\\alpha}{\\beta} = u + v\\sqrt{3}$ với $u, v \\in \\mathbb{Q}$. Chọn $q_1, q_2 \\in \\mathbb{Z}$ sao cho $\\varepsilon_1 = u - q_1$ và $\\varepsilon_2 = v - q_2$ thỏa $|\\varepsilon_1| \\le \\dfrac{1}{2}, |\\varepsilon_2| \\le \\dfrac{1}{2}$. Đặt $q = q_1 + q_2\\sqrt{3} \\in \\mathbb{Z}[\\sqrt{3}]$ và $r = \\alpha - \\beta q$. Vì $0 \\le \\varepsilon_1^2 \\le \\dfrac{1}{4}$ và $0 \\le 3\\varepsilon_2^2 \\le \\dfrac{3}{4}$, ta có: $$-\\dfrac{3}{4} \\le \\varepsilon_1^2 - 3\\varepsilon_2^2 \\le \\dfrac{1}{4} \\implies |\\varepsilon_1^2 - 3\\varepsilon_2^2| \\le \\dfrac{3}{4} < 1.$$"
       },
       {
         "label": "Bước 3: Kết luận ED $\\Rightarrow$ PID",
-        "content": "Nếu $r \\neq 0$ thì $N(r) = N(\\beta)\\cdot|\\varepsilon_1^2 - 3\\varepsilon_2^2| \\le \\frac{3}{4}N(\\beta) < N(\\beta)$. Vậy $\\mathbb{Z}[\\sqrt{3}]$ là vành Euclid. Vì mọi vành Euclid đều là vành chính, suy ra $\\mathbb{Z}[\\sqrt{3}]$ là vành chính."
+        "content": "Nếu $r \\neq 0$ thì $N(r) = N(\\beta)\\cdot|\\varepsilon_1^2 - 3\\varepsilon_2^2| \\le \\dfrac{3}{4}N(\\beta) < N(\\beta)$. Vậy $\\mathbb{Z}[\\sqrt{3}]$ là vành Euclid. Vì mọi vành Euclid đều là vành chính, suy ra $\\mathbb{Z}[\\sqrt{3}]$ là vành chính."
       }
     ],
     "commonMistakes": "Dùng bất đẳng thức tam giác $|\\varepsilon_1^2 - 3\\varepsilon_2^2| \\le \\varepsilon_1^2 + 3\\varepsilon_2^2 \\le 1$ làm hỏng phép chứng minh $N(r) < N(\\beta)$!",
     "rubric": [
       "Khẳng định miền nguyên và kiểm tra tính nhân tính của $N(a+b\\sqrt{3}) = |a^2 - 3b^2|$ (0,5đ).",
-      "Thực hiện làm tròn và kẹp hai phía chặt chẽ $|\\varepsilon_1^2 - 3\\varepsilon_2^2| \\le \\frac{3}{4} < 1$ (1,5đ).",
+      "Thực hiện làm tròn và kẹp hai phía chặt chẽ $|\\varepsilon_1^2 - 3\\varepsilon_2^2| \\le \\dfrac{3}{4} < 1$ (1,5đ).",
       "Kết luận ED suy ra PID (0,5đ)."
     ]
   },
@@ -740,7 +740,7 @@
       },
       {
         "label": "Bước 3: Trường hợp $\\deg p = 2$ với $\\Delta < 0$",
-        "content": "Khi đó $p(x)$ có nghiệm phức $z_0 = u + vi \\in \\mathbb{C}$ với $v \\neq 0$. Xét đồng cấu thế $\\operatorname{ev}_{z_0}: \\mathbb{R}[x] \\to \\mathbb{C}, f(x) \\mapsto f(z_0)$. Toàn ánh: mọi $a + bi \\in \\mathbb{C}$ đều viết được là $\\left(a - \\frac{bu}{v}\\right) + \\frac{b}{v}z_0 = \\operatorname{ev}_{z_0}\\left(\\left(a-\\frac{bu}{v}\\right) + \\frac{b}{v}x\\right)$. Hạt nhân: $p(x) \\in \\operatorname{Ker}(\\operatorname{ev}_{z_0})$, nên $\\mathfrak{m} = (p(x)) \\subseteq \\operatorname{Ker}(\\operatorname{ev}_{z_0}) \\subsetneq \\mathbb{R}[x]$ (vì $1 \\notin \\operatorname{Ker}$). Do $\\mathfrak{m}$ cực đại, suy ra $\\operatorname{Ker}(\\operatorname{ev}_{z_0}) = \\mathfrak{m}$. Theo Định lí đẳng cấu thứ nhất, $\\mathbb{R}[x]/\\mathfrak{m} \\cong \\mathbb{C}$."
+        "content": "Khi đó $p(x)$ có nghiệm phức $z_0 = u + vi \\in \\mathbb{C}$ với $v \\neq 0$. Xét đồng cấu thế $\\operatorname{ev}_{z_0}: \\mathbb{R}[x] \\to \\mathbb{C}, f(x) \\mapsto f(z_0)$. Toàn ánh: mọi $a + bi \\in \\mathbb{C}$ đều viết được là $\\left(a - \\dfrac{bu}{v}\\right) + \\dfrac{b}{v}z_0 = \\operatorname{ev}_{z_0}\\left(\\left(a-\\dfrac{bu}{v}\\right) + \\dfrac{b}{v}x\\right)$. Hạt nhân: $p(x) \\in \\operatorname{Ker}(\\operatorname{ev}_{z_0})$, nên $\\mathfrak{m} = (p(x)) \\subseteq \\operatorname{Ker}(\\operatorname{ev}_{z_0}) \\subsetneq \\mathbb{R}[x]$ (vì $1 \\notin \\operatorname{Ker}$). Do $\\mathfrak{m}$ cực đại, suy ra $\\operatorname{Ker}(\\operatorname{ev}_{z_0}) = \\mathfrak{m}$. Theo Định lí đẳng cấu thứ nhất, $\\mathbb{R}[x]/\\mathfrak{m} \\cong \\mathbb{C}$."
       }
     ],
     "commonMistakes": "Quên chứng minh $\\operatorname{ev}_{z_0}: \\mathbb{R}[x] \\to \\mathbb{C}$ là TOÀN ÁNH (cần dùng $v = \\operatorname{Im}(z_0) \\neq 0$ để biểu diễn mọi $a+bi$ qua $1$ và $z_0$!).",
@@ -849,7 +849,7 @@
       },
       {
         "label": "Phần 2: Tồn tại và duy nhất nhóm con cấp $d \\mid n$",
-        "content": "Tồn tại: đặt $q = n/d \\in \\mathbb{Z}^+$, nhóm con $H_d = \\langle a^q \\rangle$ có cấp $\\operatorname{ord}(a^q) = \\frac{n}{\\gcd(n, q)} = \\frac{n}{q} = d$. Duy nhất: giả sử $K \\le G$ có $|K| = d$. Theo Phần 1, $K = \\langle a^m \\rangle$ với $m \\in \\mathbb{Z}^+$ nhỏ nhất để $a^m \\in K$. Do $a^n = e \\in K$, phép chia có dư cho $m \\mid n$, và $|K| = \\operatorname{ord}(a^m) = \\frac{n}{m}$. Từ $\\frac{n}{m} = d$ suy ra $m = \\frac{n}{d} = q$, nên $K = \\langle a^q \\rangle = H_d$."
+        "content": "Tồn tại: đặt $q = n/d \\in \\mathbb{Z}^+$, nhóm con $H_d = \\langle a^q \\rangle$ có cấp $\\operatorname{ord}(a^q) = \\dfrac{n}{\\gcd(n, q)} = \\dfrac{n}{q} = d$. Duy nhất: giả sử $K \\le G$ có $|K| = d$. Theo Phần 1, $K = \\langle a^m \\rangle$ với $m \\in \\mathbb{Z}^+$ nhỏ nhất để $a^m \\in K$. Do $a^n = e \\in K$, phép chia có dư cho $m \\mid n$, và $|K| = \\operatorname{ord}(a^m) = \\dfrac{n}{m}$. Từ $\\dfrac{n}{m} = d$ suy ra $m = \\dfrac{n}{d} = q$, nên $K = \\langle a^q \\rangle = H_d$."
       }
     ],
     "commonMistakes": "Quên xử lí trường hợp $H = \\{e\\}$ trước khi chọn $m \\in \\mathbb{Z}^+$ nhỏ nhất.",
@@ -906,7 +906,7 @@
       },
       {
         "label": "Bước 4: Áp dụng cho $\\mathbb{R}[x]/(x^2 - 1)$",
-        "content": "Trong $\\mathbb{R}[x]$, xét $I = (x - 1)$ và $J = (x + 1)$. Ta có $\\frac{1}{2}(x + 1) - \\frac{1}{2}(x - 1) = 1 \\in I + J$, suy ra $I + J = \\mathbb{R}[x]$. Khi đó $IJ = ((x-1)(x+1)) = (x^2 - 1)$. Theo CRT: $\\mathbb{R}[x]/(x^2 - 1) \\cong \\mathbb{R}[x]/(x-1) \\times \\mathbb{R}[x]/(x+1) \\cong \\mathbb{R} \\times \\mathbb{R}$."
+        "content": "Trong $\\mathbb{R}[x]$, xét $I = (x - 1)$ và $J = (x + 1)$. Ta có $\\dfrac{1}{2}(x + 1) - \\dfrac{1}{2}(x - 1) = 1 \\in I + J$, suy ra $I + J = \\mathbb{R}[x]$. Khi đó $IJ = ((x-1)(x+1)) = (x^2 - 1)$. Theo CRT: $\\mathbb{R}[x]/(x^2 - 1) \\cong \\mathbb{R}[x]/(x-1) \\times \\mathbb{R}[x]/(x+1) \\cong \\mathbb{R} \\times \\mathbb{R}$."
       }
     ],
     "commonMistakes": "Quên chứng minh chiều $I \\cap J \\subseteq IJ$ (chỉ ghi hiển nhiên), hoặc quên kiểm tra $I + J = \\mathbb{R}[x]$ khi áp dụng cho $(x-1)$ và $(x+1)$.",
@@ -1098,7 +1098,7 @@
     "thinkingNote": [
       "**Tại sao chọn ánh xạ $f(t) = e^{2\\pi i t}$?** Ta cần xây một toàn cấu nhóm $f: (\\mathbb{R}, +) \\to (\\Omega, \\cdot)$ có $\\operatorname{Ker}(f) = \\mathbb{Z}$.",
       "Điều kiện đồng cấu đòi hỏi phương trình hàm $f(x + y) = f(x)f(y)$ — đặc trưng của hàm mũ $f(t) = e^{i\\omega t} = \\cos(\\omega t) + i\\sin(\\omega t)$ (luôn có môđun $|f(t)| = 1$ nên rơi đúng vào $\\Omega$).",
-      "Để tìm hằng số $\\omega$, ta ép điều kiện hạt nhân: $f(t) = 1 \\Leftrightarrow e^{i\\omega t} = 1 \\Leftrightarrow \\omega t = 2k\\pi \\Leftrightarrow t = \\frac{2k\\pi}{\\omega}$ ($k \\in \\mathbb{Z}$). Muốn $\\operatorname{Ker}(f) = \\mathbb{Z}$, chỉ cần chọn $\\omega = 2\\pi \\Rightarrow f(t) = e^{2\\pi i t}$!"
+      "Để tìm hằng số $\\omega$, ta ép điều kiện hạt nhân: $f(t) = 1 \\Leftrightarrow e^{i\\omega t} = 1 \\Leftrightarrow \\omega t = 2k\\pi \\Leftrightarrow t = \\dfrac{2k\\pi}{\\omega}$ ($k \\in \\mathbb{Z}$). Muốn $\\operatorname{Ker}(f) = \\mathbb{Z}$, chỉ cần chọn $\\omega = 2\\pi \\Rightarrow f(t) = e^{2\\pi i t}$!"
     ],
     "solutionSteps": [
       {
@@ -1122,7 +1122,7 @@
           "Xét ánh xạ $f: (\\mathbb{R}, +) \\to (\\Omega, \\cdot)$ xác định bởi $f(t) = e^{2\\pi i t} = \\cos(2\\pi t) + i\\sin(2\\pi t)$.",
           "• **Đồng cấu nhóm:** Với mọi $t_1, t_2 \\in \\mathbb{R}$, theo công thức cộng lượng giác (hoặc tính chất hàm mũ phức): $f(t_1 + t_2) = e^{2\\pi i (t_1 + t_2)} = e^{2\\pi i t_1} \\cdot e^{2\\pi i t_2} = f(t_1)f(t_2)$.",
           "• **Toàn ánh:** Lấy bất kỳ $z \\in \\Omega$. Vì $|z| = 1$, dạng lượng giác của $z$ là $z = \\cos\\theta + i\\sin\\theta = e^{i\\theta}$ với $\\theta \\in [0, 2\\pi)$.",
-          "Chọn $t = \\dfrac{\\theta}{2\\pi} \\in \\mathbb{R}$, ta có $f(t) = e^{2\\pi i \\cdot \\frac{\\theta}{2\\pi}} = e^{i\\theta} = z$. Vậy $f$ toàn ánh ($\\operatorname{Im} f = \\Omega$).",
+          "Chọn $t = \\dfrac{\\theta}{2\\pi} \\in \\mathbb{R}$, ta có $f(t) = e^{2\\pi i \\cdot \\dfrac{\\theta}{2\\pi}} = e^{i\\theta} = z$. Vậy $f$ toàn ánh ($\\operatorname{Im} f = \\Omega$).",
           "• **Hạt nhân:** $\\operatorname{Ker}(f) = \\{t \\in \\mathbb{R} \\mid e^{2\\pi i t} = 1\\} = \\{t \\in \\mathbb{R} \\mid \\cos 2\\pi t = 1,\\; \\sin 2\\pi t = 0\\} = \\{t \\in \\mathbb{R} \\mid 2\\pi t = 2k\\pi,\\; k \\in \\mathbb{Z}\\} = \\mathbb{Z}$.",
           "Áp dụng Định lí đẳng cấu thứ nhất cho nhóm: $\\mathbb{R}/\\mathbb{Z} = \\mathbb{R}/\\operatorname{Ker}(f) \\cong \\operatorname{Im}(f) = \\Omega$."
         ]
@@ -1154,7 +1154,7 @@
           "Với mọi $A = \\begin{pmatrix} a & b \\\\ -b & a \\end{pmatrix} \\in H$, ta có $\\det(A) = a^2 + b^2 \\neq 0$, nên $H \\subseteq GL_2(\\mathbb{R})$.",
           "**Khác rỗng:** Chọn $a = 1, b = 0$ ta có $I_2 = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} \\in H$.",
           "**Đóng với $AB^{-1}$:** Lấy $A = \\begin{pmatrix} a & b \\\\ -b & a \\end{pmatrix}$ và $B = \\begin{pmatrix} c & d \\\\ -d & c \\end{pmatrix}$ thuộc $H$.",
-          "Ta có $B^{-1} = \\dfrac{1}{c^2 + d^2}\\begin{pmatrix} c & -d \\\\ d & c \\end{pmatrix} = \\begin{pmatrix} c' & d' \\\\ -d' & c' \\end{pmatrix} \\in H$ (với $c' = \\frac{c}{c^2+d^2}, d' = \\frac{-d}{c^2+d^2}$ thỏa $c'^2 + d'^2 = \\frac{1}{c^2+d^2} \\neq 0$).",
+          "Ta có $B^{-1} = \\dfrac{1}{c^2 + d^2}\\begin{pmatrix} c & -d \\\\ d & c \\end{pmatrix} = \\begin{pmatrix} c' & d' \\\\ -d' & c' \\end{pmatrix} \\in H$ (với $c' = \\dfrac{c}{c^2+d^2}, d' = \\dfrac{-d}{c^2+d^2}$ thỏa $c'^2 + d'^2 = \\dfrac{1}{c^2+d^2} \\neq 0$).",
           "Tích $AB^{-1} = \\begin{pmatrix} ac' - bd' & ad' + bc' \\\\ -(ad' + bc') & ac' - bd' \\end{pmatrix}$ có đúng dạng thuộc $H$ và $\\det(AB^{-1}) = \\det(A)\\det(B)^{-1} \\neq 0$. Vậy $H \\le GL_2(\\mathbb{R})$."
         ]
       },
@@ -1424,30 +1424,30 @@
   "difficulty": "standard",
   "proofKind": "quy-trinh",
   "source": "Đề cuối kì K72A ca 1 / K72K (Câu 1 & Câu 2)",
-  "title": "Nhóm cộng $X = \\{\\frac{a}{b} \\in \\mathbb{Q} \\mid b \\text{ lẻ}\\}$ không cyclic và đẳng cấu $S_3 / \\langle (1\\;2\\;3) \\rangle \\cong \\mathbb{Z}_2$",
-  "statement": "(a) Cho $X = \\left\\{\\frac{a}{b} \\in \\mathbb{Q} \\mid a \\in \\mathbb{Z},\\; b \\in \\mathbb{Z}^+ \\text{ lẻ}\\right\\}$. Chứng minh $(X, +)$ là nhóm Abel nhưng KHÔNG là nhóm cyclic. (b) Gọi $A = \\langle \\sigma \\rangle$ với $\\sigma = (1\\;2\\;3) \\in S_3$. Chứng minh $A \\trianglelefteq S_3$ và $S_3/A \\cong \\mathbb{Z}_2$.",
+  "title": "Nhóm cộng $X = \\{\\dfrac{a}{b} \\in \\mathbb{Q} \\mid b \\text{ lẻ}\\}$ không cyclic và đẳng cấu $S_3 / \\langle (1\\;2\\;3) \\rangle \\cong \\mathbb{Z}_2$",
+  "statement": "(a) Cho $X = \\left\\{\\dfrac{a}{b} \\in \\mathbb{Q} \\mid a \\in \\mathbb{Z},\\; b \\in \\mathbb{Z}^+ \\text{ lẻ}\\right\\}$. Chứng minh $(X, +)$ là nhóm Abel nhưng KHÔNG là nhóm cyclic. (b) Gọi $A = \\langle \\sigma \\rangle$ với $\\sigma = (1\\;2\\;3) \\in S_3$. Chứng minh $A \\trianglelefteq S_3$ và $S_3/A \\cong \\mathbb{Z}_2$.",
   "thinkingNote": [
     "Ở ý (a), tích hai số nguyên dương lẻ là số nguyên dương lẻ nên $X$ đóng kín dưới phép cộng và trừ, do đó $X \\le (\\mathbb{Q}, +)$.",
-    "Để bác bỏ tính cyclic của $X$, giả sử $X = \\langle \\frac{p}{q} \\rangle$ với $q$ lẻ, rồi chọn phần tử có mẫu lẻ chia hết cho $3q$ (ví dụ $\\frac{1}{3q} \\in X$) để dẫn tới $3 \\mid 1$ (hoặc nếu $p=0$ thì $X=\\{0\\}$, vô lí vì $1 \\in X$).",
+    "Để bác bỏ tính cyclic của $X$, giả sử $X = \\langle \\dfrac{p}{q} \\rangle$ với $q$ lẻ, rồi chọn phần tử có mẫu lẻ chia hết cho $3q$ (ví dụ $\\dfrac{1}{3q} \\in X$) để dẫn tới $3 \\mid 1$ (hoặc nếu $p=0$ thì $X=\\{0\\}$, vô lí vì $1 \\in X$).",
     "Ở ý (b), $A = \\{e, (1\\;2\\;3), (1\\;3\\;2)\\}$ có cấp $3$, suy ra chỉ số $[S_3 : A] = 6/3 = 2$, nên $A \\trianglelefteq S_3$ lập tức (hoặc kiểm tra $\\tau \\sigma \\tau^{-1} \\in A$). Nhóm thương $S_3/A$ có cấp $2$ (số nguyên tố) nên bắt buộc đẳng cấu với $\\mathbb{Z}_2$."
   ],
   "solutionSteps": [
     {
       "label": "Bước 1: Chứng minh $(X, +)$ là nhóm giao hoán",
       "content": [
-        "Rõ ràng $0 = \\frac{0}{1} \\in X$ (vì $1$ là số nguyên dương lẻ), nên $X \\neq \\varnothing$.",
-        "Lấy bất kỳ $x = \\frac{a}{b}, y = \\frac{c}{d} \\in X$ với $a, c \\in \\mathbb{Z}$ và $b, d \\in \\mathbb{Z}^+$ lẻ.",
-        "Khi đó $x - y = \\frac{ad - bc}{bd} \\in X$ vì $ad - bc \\in \\mathbb{Z}$ và tích $bd$ là số nguyên dương lẻ.",
+        "Rõ ràng $0 = \\dfrac{0}{1} \\in X$ (vì $1$ là số nguyên dương lẻ), nên $X \\neq \\varnothing$.",
+        "Lấy bất kỳ $x = \\dfrac{a}{b}, y = \\dfrac{c}{d} \\in X$ với $a, c \\in \\mathbb{Z}$ và $b, d \\in \\mathbb{Z}^+$ lẻ.",
+        "Khi đó $x - y = \\dfrac{ad - bc}{bd} \\in X$ vì $ad - bc \\in \\mathbb{Z}$ và tích $bd$ là số nguyên dương lẻ.",
         "Suy ra $X$ là nhóm con của nhóm cộng Abel $(\\mathbb{Q}, +)$, nên $(X, +)$ là nhóm giao hoán với phần tử trung hòa $0$."
       ]
     },
     {
       "label": "Bước 2: Chứng minh $(X, +)$ không phải nhóm cyclic",
       "content": [
-        "Giả sử phản chứng $X$ là nhóm cyclic sinh bởi $x_0 = \\frac{p}{q} \\in X$ ($p \\in \\mathbb{Z}$, $q \\in \\mathbb{Z}^+$ lẻ).",
-        "Vì $1 = \\frac{1}{1} \\in X$ nên $x_0 \\neq 0$, tức $p \\neq 0$.",
-        "Vì $q$ là số nguyên dương lẻ nên $3q$ cũng là số nguyên dương lẻ, suy ra phần tử $y = \\frac{1}{3q} \\in X$.",
-        "Do $X = \\langle x_0 \\rangle$, tồn tại $n \\in \\mathbb{Z}$ sao cho $\\frac{1}{3q} = n \\cdot \\frac{p}{q}$; nhân hai vế với $3q$ ta được $3np = 1$.",
+        "Giả sử phản chứng $X$ là nhóm cyclic sinh bởi $x_0 = \\dfrac{p}{q} \\in X$ ($p \\in \\mathbb{Z}$, $q \\in \\mathbb{Z}^+$ lẻ).",
+        "Vì $1 = \\dfrac{1}{1} \\in X$ nên $x_0 \\neq 0$, tức $p \\neq 0$.",
+        "Vì $q$ là số nguyên dương lẻ nên $3q$ cũng là số nguyên dương lẻ, suy ra phần tử $y = \\dfrac{1}{3q} \\in X$.",
+        "Do $X = \\langle x_0 \\rangle$, tồn tại $n \\in \\mathbb{Z}$ sao cho $\\dfrac{1}{3q} = n \\cdot \\dfrac{p}{q}$; nhân hai vế với $3q$ ta được $3np = 1$.",
         "Điều này vô lí vì vế trái $3np$ chia hết cho $3$ còn vế phải $1$ thì không chia hết cho $3$.",
         "Vậy $(X, +)$ không phải là nhóm cyclic."
       ]
@@ -1456,7 +1456,7 @@
       "label": "Bước 3: Chứng minh $A \\trianglelefteq S_3$ và $S_3/A \\cong \\mathbb{Z}_2$",
       "content": [
         "Ta có $\\sigma = (1\\;2\\;3)$ là xích độ dài $3$ nên $\\operatorname{ord}(\\sigma) = 3$ và $A = \\{e, (1\\;2\\;3), (1\\;3\\;2)\\}$ có $|A| = 3$.",
-        "Vì $|S_3| = 3! = 6$ nên chỉ số $[S_3 : A] = \\frac{6}{3} = 2$.",
+        "Vì $|S_3| = 3! = 6$ nên chỉ số $[S_3 : A] = \\dfrac{6}{3} = 2$.",
         "Mọi nhóm con có chỉ số $2$ đều chuẩn tắc (vì chỉ có 2 lớp ghép trái là $A$ và $S_3 \\setminus A$, trùng với 2 lớp ghép phải), nên $A \\trianglelefteq S_3$.",
         "Xét đồng cấu dấu $\\operatorname{sgn}: S_3 \\to (\\{1, -1\\}, \\cdot)$ hoặc đồng cấu $\\varphi: S_3 \\to (\\mathbb{Z}_2, +)$ đặt $\\varphi(\\tau) = \\bar{0}$ nếu $\\tau$ chẵn và $\\bar{1}$ nếu $\\tau$ lẻ.",
         "Hiển nhiên $\\varphi$ là toàn cấu nhóm với $\\operatorname{Ker}(\\varphi) = A_3 = A$. Theo Định lí đẳng cấu thứ nhất, $S_3/A \\cong \\mathbb{Z}_2$."
@@ -1467,7 +1467,7 @@
     {
       "part": "Ý (a)",
       "pts": 1.5,
-      "criteria": "Chứng minh $X \\le (\\mathbb{Q}, +)$ (0,75đ) và phản chứng không cyclic bằng phần tử $\\frac{1}{3q} \\in X$ (0,75đ)."
+      "criteria": "Chứng minh $X \\le (\\mathbb{Q}, +)$ (0,75đ) và phản chứng không cyclic bằng phần tử $\\dfrac{1}{3q} \\in X$ (0,75đ)."
     },
     {
       "part": "Ý (b)",
@@ -1475,7 +1475,7 @@
       "criteria": "Chứng minh $|A|=3 \\Rightarrow [S_3:A]=2 \\Rightarrow A \\trianglelefteq S_3$ (0,75đ) và chứng minh $S_3/A \\cong \\mathbb{Z}_2$ (0,75đ)."
     }
   ],
-  "commonMistakes": "Chọn phần tử $y = \\frac{1}{2q}$ để phản chứng không cyclic là SAI vì $2q$ chẵn nên $\\frac{1}{2q} \\notin X$! Phải chọn mẫu lẻ như $\\frac{1}{3q} \\in X$."
+  "commonMistakes": "Chọn phần tử $y = \\dfrac{1}{2q}$ để phản chứng không cyclic là SAI vì $2q$ chẵn nên $\\dfrac{1}{2q} \\notin X$! Phải chọn mẫu lẻ như $\\dfrac{1}{3q} \\in X$."
 },
 {
   "id": "ex-algo-20",
@@ -1708,7 +1708,7 @@
         "Viết $x = a + bi\\sqrt{6}$ ($a, b \\in \\mathbb{Z}$), ta được $a^2 + 6b^2 = 2$. Nếu $b = 0$ thì $a^2 = 2$ (vô nghiệm nguyên); nếu $|b| \\ge 1$ thì $6b^2 \\ge 6 > 2$ (loại).",
         "Vậy $2$ là phần tử bất khả quy trong $\\mathbb{Z}[i\\sqrt{6}]$.",
         "Mặt khác, ta có $2 \\cdot 3 = 6 = (-i\\sqrt{6})(i\\sqrt{6})$, nên $2 \\mid (-i\\sqrt{6})(i\\sqrt{6})$.",
-        "Tuy nhiên $2 \\nmid i\\sqrt{6}$ trong $\\mathbb{Z}[i\\sqrt{6}]$ (vì $\\frac{i\\sqrt{6}}{2} = \\frac{1}{2}i\\sqrt{6} \\notin \\mathbb{Z}[i\\sqrt{6}]$). Suy ra $2$ KHÔNG phải phần tử nguyên tố."
+        "Tuy nhiên $2 \\nmid i\\sqrt{6}$ trong $\\mathbb{Z}[i\\sqrt{6}]$ (vì $\\dfrac{i\\sqrt{6}}{2} = \\dfrac{1}{2}i\\sqrt{6} \\notin \\mathbb{Z}[i\\sqrt{6}]$). Suy ra $2$ KHÔNG phải phần tử nguyên tố."
       ]
     },
     {
@@ -1769,7 +1769,7 @@
         "Chiều $(\\Rightarrow)$: giả sử $f$ bất khả quy trên $\\mathbb{Q}[x]$ và $f = gh$ trong $\\mathbb{Z}[x]$. Khi đó $\\deg g = 0$ hoặc $\\deg h = 0$ (vì $f$ bất khả quy trên $\\mathbb{Q}[x]$).",
         "Nếu $\\deg g = 0$ thì $g = c \\in \\mathbb{Z}$ là ước chung mọi hệ số của $f$; do $f$ nguyên bản nên $c = \\pm 1$ khả nghịch trong $\\mathbb{Z}[x]$. Vậy $f$ bất khả quy trên $\\mathbb{Z}[x]$.",
         "Chiều $(\\Leftarrow)$: giả sử phản chứng $f$ khả quy trên $\\mathbb{Q}[x]$, tức $f = G(x)H(x)$ với $G, H \\in \\mathbb{Q}[x]$ có $\\deg G, \\deg H \\ge 1$.",
-        "Quy đồng mẫu và đặt thừa số chung của các tử số, ta viết được $G(x) = \\frac{r_1}{s_1} g(x)$ và $H(x) = \\frac{r_2}{s_2} h(x)$ với $g, h \\in \\mathbb{Z}[x]$ nguyên bản và $r_1, r_2, s_1, s_2 \\in \\mathbb{Z}^+$.",
+        "Quy đồng mẫu và đặt thừa số chung của các tử số, ta viết được $G(x) = \\dfrac{r_1}{s_1} g(x)$ và $H(x) = \\dfrac{r_2}{s_2} h(x)$ với $g, h \\in \\mathbb{Z}[x]$ nguyên bản và $r_1, r_2, s_1, s_2 \\in \\mathbb{Z}^+$.",
         "Suy ra $s_1 s_2 f(x) = r_1 r_2 g(x) h(x)$. Vì $f$ và $gh$ (theo Bổ đề Gauss) đều nguyên bản nên nội dung hai vế bằng nhau: $s_1 s_2 = r_1 r_2$.",
         "Giản ước ta được $f(x) = \\pm g(x)h(x)$ trong $\\mathbb{Z}[x]$ với $\\deg g, \\deg h \\ge 1$, mâu thuẫn với giả thiết $f$ bất khả quy trên $\\mathbb{Z}[x]$!"
       ]

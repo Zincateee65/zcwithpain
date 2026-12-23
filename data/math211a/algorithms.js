@@ -212,9 +212,9 @@
     "whenToUse": "Chứng minh các vành bậc hai như $\\mathbb{Z}[i]$, $\\mathbb{Z}[\\sqrt{2}]$, $\\mathbb{Z}[i\\sqrt{2}]$, $\\mathbb{Z}[\\sqrt{3}]$ là vành Euclid (từ đó suy ra PID và UFD).",
     "steps": [
       "Bước 1 (Chọn hàm chuẩn nhân tính): Đặt $N(a + b\\sqrt{d}) = |a^2 - d b^2| \\in \\mathbb{N}$ (với $d \\in \\{-1, -2, 2, 3\\}$). Nêu tính nhân tính $N(\\alpha\\beta) = N(\\alpha)N(\\beta)$.",
-      "Bước 2 (Chia trong trường thương $\\mathbb{Q}(\\sqrt{d})$): Với $\\alpha, \\beta \\in A$ ($\\beta \\neq 0$), viết $\\frac{\\alpha}{\\beta} = x + y\\sqrt{d}$ với $x, y \\in \\mathbb{Q}$.",
-      "Bước 3 (Làm tròn nguyên gần nhất): Chọn $q_1, q_2 \\in \\mathbb{Z}$ sao cho $|x - q_1| \\le \\frac{1}{2}$ và $|y - q_2| \\le \\frac{1}{2}$. Đặt $q = q_1 + q_2\\sqrt{d} \\in A$ và $r = \\alpha - \\beta q \\in A$.",
-      "Bước 4 (Đánh giá $N(r) < N(\\beta)$): Tính $N\\left(\\frac{\\alpha}{\\beta} - q\\right) = |(x-q_1)^2 - d(y-q_2)^2| \\le \\max\\left(\\frac{1}{4}, \\frac{|d|}{4}\\right)$ (với $d>0$) hoặc $\\frac{1+|d|}{4}$ (với $d<0$). Chỉ ra giá trị này $< 1$, suy ra $N(r) = N(\\beta) N\\left(\\frac{\\alpha}{\\beta} - q\\right) < N(\\beta)$!"
+      "Bước 2 (Chia trong trường thương $\\mathbb{Q}(\\sqrt{d})$): Với $\\alpha, \\beta \\in A$ ($\\beta \\neq 0$), viết $\\dfrac{\\alpha}{\\beta} = x + y\\sqrt{d}$ với $x, y \\in \\mathbb{Q}$.",
+      "Bước 3 (Làm tròn nguyên gần nhất): Chọn $q_1, q_2 \\in \\mathbb{Z}$ sao cho $|x - q_1| \\le \\dfrac{1}{2}$ và $|y - q_2| \\le \\dfrac{1}{2}$. Đặt $q = q_1 + q_2\\sqrt{d} \\in A$ và $r = \\alpha - \\beta q \\in A$.",
+      "Bước 4 (Đánh giá $N(r) < N(\\beta)$): Tính $N\\left(\\dfrac{\\alpha}{\\beta} - q\\right) = |(x-q_1)^2 - d(y-q_2)^2| \\le \\max\\left(\\dfrac{1}{4}, \\dfrac{|d|}{4}\\right)$ (với $d>0$) hoặc $\\dfrac{1+|d|}{4}$ (với $d<0$). Chỉ ra giá trị này $< 1$, suy ra $N(r) = N(\\beta) N\\left(\\dfrac{\\alpha}{\\beta} - q\\right) < N(\\beta)$!"
     ],
     "workedExample": {
       "problem": "Chứng minh vành $\\mathbb{Z}[i\\sqrt{2}] = \\{a + bi\\sqrt{2} \\mid a, b \\in \\mathbb{Z}\\}$ là một vành Euclid (ED).",
@@ -226,7 +226,7 @@
         "**Kết luận:** $N(r) = N(\\beta) \\cdot N\\left(\\dfrac{\\alpha}{\\beta} - q\\right) \\le \\dfrac{3}{4} N(\\beta) < N(\\beta)$. Vậy $\\mathbb{Z}[i\\sqrt{2}]$ là vành Euclid."
       ]
     },
-    "commonMistakes": "Nhầm công thức chặn trên khi $d > 0$: vì có dấu trừ $|(x-q_1)^2 - d(y-q_2)^2|$ nên phải dùng $\\max\\left(\\frac{1}{4}, \\frac{d}{4}\\right)$, KHÔNG được cộng $\\frac{1+d}{4}$ (nếu cộng với $d=3$ sẽ ra $1$, hỏng bất đẳng thức chặt $<1$!)."
+    "commonMistakes": "Nhầm công thức chặn trên khi $d > 0$: vì có dấu trừ $|(x-q_1)^2 - d(y-q_2)^2|$ nên phải dùng $\\max\\left(\\dfrac{1}{4}, \\dfrac{d}{4}\\right)$, KHÔNG được cộng $\\dfrac{1+d}{4}$ (nếu cộng với $d=3$ sẽ ra $1$, hỏng bất đẳng thức chặt $<1$!)."
   },
   {
     "id": "alg-11",
@@ -320,7 +320,7 @@
       "solutionLines": [
         "**Bước 1 — Chứng minh $f(r) = r$ với mọi $r \\in \\mathbb{Q}$:** Vì $f$ là đẳng cấu trường nên $f(1) \\neq 0$ và $f(1) = f(1 \\cdot 1) = f(1)^2 \\Rightarrow f(1) = 1$.",
         "Bằng quy nạp theo phép cộng và phần tử đối, ta có $f(n) = n$ với mọi $n \\in \\mathbb{Z}$.",
-        "Với mọi $r = \\frac{p}{q} \\in \\mathbb{Q}$ ($p, q \\in \\mathbb{Z}, q \\neq 0$): $q \\cdot f\\!\\left(\\frac{p}{q}\\right) = f(q)f\\!\\left(\\frac{p}{q}\\right) = f(p) = p \\Rightarrow f\\!\\left(\\frac{p}{q}\\right) = \\frac{p}{q}$.",
+        "Với mọi $r = \\dfrac{p}{q} \\in \\mathbb{Q}$ ($p, q \\in \\mathbb{Z}, q \\neq 0$): $q \\cdot f\\!\\left(\\dfrac{p}{q}\\right) = f(q)f\\!\\left(\\dfrac{p}{q}\\right) = f(p) = p \\Rightarrow f\\!\\left(\\dfrac{p}{q}\\right) = \\dfrac{p}{q}$.",
         "**Bước 2 — Quy về tìm $f(i\\sqrt{7})$:** Với mọi $a, b \\in \\mathbb{Q}$, ta có $f(a + bi\\sqrt{7}) = f(a) + f(b)f(i\\sqrt{7}) = a + b f(i\\sqrt{7})$.",
         "**Bước 3 — Giải phương trình cho $f(i\\sqrt{7})$:** Ta có $(i\\sqrt{7})^2 = -7$. Tác động $f$ hai vế: $f(i\\sqrt{7})^2 = f\\big((i\\sqrt{7})^2\\big) = f(-7) = -7$.",
         "Đặt $f(i\\sqrt{7}) = x + yi\\sqrt{7}$ với $x, y \\in \\mathbb{Q}$. Thay vào phương trình trên: $(x + yi\\sqrt{7})^2 = -7 \\Leftrightarrow (x^2 - 7y^2) + 2xy\\,i\\sqrt{7} = -7 + 0\\cdot i\\sqrt{7}$.",
@@ -339,7 +339,7 @@
     "whenToUse": "Khi đề bài yêu cầu chứng minh một tập $S$ (như $\\mathbb{Z}[1/6], \\mathbb{Z}[1/10], \\mathbb{Q}(\\sqrt{d})$) là vành con bé nhất (hoặc trường con bé nhất) của $\\mathbb{Q}$ hoặc $\\mathbb{R}$ chứa một tập phần tử sinh cho trước.",
     "steps": [
       "Bước 1 (Chiều 1 — $S$ là vành/trường con chứa tập sinh $E$): Chứng minh $S$ khác rỗng, đóng với phép trừ và phép nhân (thêm nghịch đảo nếu là trường con), và kiểm tra trực tiếp mọi phần tử của $E$ đều nằm trong $S$. Suy ra $R \\subseteq S$ (với $R$ là vành/trường con bé nhất chứa $E$).",
-      "Bước 2 (Chiều 2 — Mọi vành/trường con $R$ chứa $E$ đều phải chứa $S$): Xuất phát từ các phần tử trong $E$, dùng phép cộng, trừ, nhân (và chia nếu là trường con) cùng các số nguyên trong $\\mathbb{Z} \\subseteq R$ (hay thuật toán Bézout) để 'chế tạo' ra phần tử sinh cơ bản của $S$ (VD: $\\frac{1}{p}, \\frac{1}{q}, \\frac{1}{pq}$).",
+      "Bước 2 (Chiều 2 — Mọi vành/trường con $R$ chứa $E$ đều phải chứa $S$): Xuất phát từ các phần tử trong $E$, dùng phép cộng, trừ, nhân (và chia nếu là trường con) cùng các số nguyên trong $\\mathbb{Z} \\subseteq R$ (hay thuật toán Bézout) để 'chế tạo' ra phần tử sinh cơ bản của $S$ (VD: $\\dfrac{1}{p}, \\dfrac{1}{q}, \\dfrac{1}{pq}$).",
       "Bước 3 (Kết luận hai chiều): Từ $R \\subseteq S$ và $S \\subseteq R$, kết luận $R = S$."
     ],
     "workedExample": {
@@ -359,7 +359,7 @@
     },
     "thinkingNote": [
       "Bí quyết tổng quát cho dạng bài $\\mathbb{Z}[1/m]$: phân tích các mẫu số tối giản ra thừa số nguyên tố ($5 = 5$, $16 = 2^4$) rồi lấy tích các thừa số nguyên tố phân biệt ($m = 2 \\cdot 5 = 10$).",
-      "Để 'rút' $\\frac{1}{p}$ từ phân số tối giản $\\frac{a}{p^r}$, ta nhân với $p^{r-1}$ để hạ mẫu xuống còn $p$ (ra $\\frac{a}{p}$), rồi dùng đẳng thức Bézout $ua + vp = 1$ để lấy $u \\cdot \\frac{a}{p} + v = \\frac{1}{p} \\in R$!"
+      "Để 'rút' $\\dfrac{1}{p}$ từ phân số tối giản $\\dfrac{a}{p^r}$, ta nhân với $p^{r-1}$ để hạ mẫu xuống còn $p$ (ra $\\dfrac{a}{p}$), rồi dùng đẳng thức Bézout $ua + vp = 1$ để lấy $u \\cdot \\dfrac{a}{p} + v = \\dfrac{1}{p} \\in R$!"
     ],
     "commonMistakes": "Chỉ chứng minh được $R \\subseteq S$ (kiểm tra các phần tử sinh nằm trong $S$) mà quên chứng minh chiều ngược $S \\subseteq R$, hoặc quên chứng minh $S$ thực sự là một vành con của $\\mathbb{Q}$."
   }

@@ -256,7 +256,7 @@
           prompt: 'Phân tích các cơ hội rèn luyện hoạt động trí tuệ chung cho học sinh thông qua việc dạy học giải bài toán sau: Cho tam giác đều $ABC$ cạnh $3a$, $M \\in BC$ sao cho $BM = a$, $N \\in AC$ sao cho $CN = 2a$. Qua $N$ kẻ $NP \\perp AM$ ($P \\in AB$). Tính độ dài $NP$ theo $a$.',
           practicalRef: 'q4-13',
           domain: 'Hình học',
-          altTrackANote: 'Câu 4.1 (Hệ A): Chứng minh $\\triangle ABC$ cân tại $C$ biết $\\frac{1+\\cos B}{\\sin B} = \\frac{2a+c}{\\sqrt{4a^2-c^2}}$ (xem bài q4-16).'
+          altTrackANote: 'Câu 4.1 (Hệ A): Chứng minh $\\triangle ABC$ cân tại $C$ biết $\\dfrac{1+\\cos B}{\\sin B} = \\dfrac{2a+c}{\\sqrt{4a^2-c^2}}$ (xem bài q4-16).'
         }
       ]
     },
@@ -338,7 +338,7 @@
           number: 4,
           points: 2.0,
           part: 'Phần II — Thực hành sư phạm (2,0 điểm · Hệ K Việt hóa)',
-          prompt: 'Phân tích các cơ hội rèn luyện các hoạt động trí tuệ chung cho học sinh thông qua việc dạy học giải bài toán sau: Cho hình bình hành $MNPQ$, $R \\in MN$ sao cho $MR = \\frac{1}{4}MN$, $T$ là trung điểm $QP$, $S = MP \\cap RT$. Tính tỉ số $\\frac{MS}{SP}$.',
+          prompt: 'Phân tích các cơ hội rèn luyện các hoạt động trí tuệ chung cho học sinh thông qua việc dạy học giải bài toán sau: Cho hình bình hành $MNPQ$, $R \\in MN$ sao cho $MR = \\dfrac{1}{4}MN$, $T$ là trung điểm $QP$, $S = MP \\cap RT$. Tính tỉ số $\\dfrac{MS}{SP}$.',
           practicalRef: 'q4-14',
           domain: 'Hình học'
         }

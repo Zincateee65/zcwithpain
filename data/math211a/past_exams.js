@@ -116,8 +116,8 @@
         "label": "Câu 2",
         "points": 4.0,
         "chapter": 2,
-        "statement": "Cho $\\Omega = \\{\\cos\\varphi + i\\sin\\varphi \\mid \\varphi \\in \\mathbb{R}\\}$. Với số nguyên dương $n$, đặt $\\Omega_n = \\left\\{\\cos\\frac{k\\pi}{n} + i\\sin\\frac{k\\pi}{n} \\mid k \\in \\mathbb{Z}\\right\\}$. Chứng minh rằng: (a) Tập $\\Omega$ là một nhóm với phép nhân thông thường của các số phức; (b) Cấp của phần tử $\\omega = \\cos\\frac{3\\pi}{5} + i\\sin\\frac{3\\pi}{5}$ trong $\\Omega$ bằng $10$; (c) Tập $\\Omega_n$ là một nhóm con cyclic của $\\Omega$; (d) Tập $\\Omega_1 \\cap \\Omega_2 \\cap \\dots \\cap \\Omega_{2025}$ là một nhóm cyclic với phép toán nhân thông thường của các số phức.",
-        "solutionHint": "(a) $\\Omega \\le \\mathbb{C}^*$ ($1 \\in \\Omega$, $z_1 z_2^{-1} \\in \\Omega$). (b) $\\omega^m = 1 \\Leftrightarrow \\frac{3m\\pi}{5} = 2k\\pi \\Leftrightarrow 10 \\mid m \\Rightarrow m_{\\min} = 10$. (c) $\\Omega_n = \\langle \\cos\\frac{\\pi}{n} + i\\sin\\frac{\\pi}{n} \\rangle$. (d) Giao là nhóm con của nhóm cyclic $\\Omega_1$ nên cyclic (thực tế giao bằng $\\Omega_1 = \\{1, -1\\}$).",
+        "statement": "Cho $\\Omega = \\{\\cos\\varphi + i\\sin\\varphi \\mid \\varphi \\in \\mathbb{R}\\}$. Với số nguyên dương $n$, đặt $\\Omega_n = \\left\\{\\cos\\dfrac{k\\pi}{n} + i\\sin\\dfrac{k\\pi}{n} \\mid k \\in \\mathbb{Z}\\right\\}$. Chứng minh rằng: (a) Tập $\\Omega$ là một nhóm với phép nhân thông thường của các số phức; (b) Cấp của phần tử $\\omega = \\cos\\dfrac{3\\pi}{5} + i\\sin\\dfrac{3\\pi}{5}$ trong $\\Omega$ bằng $10$; (c) Tập $\\Omega_n$ là một nhóm con cyclic của $\\Omega$; (d) Tập $\\Omega_1 \\cap \\Omega_2 \\cap \\dots \\cap \\Omega_{2025}$ là một nhóm cyclic với phép toán nhân thông thường của các số phức.",
+        "solutionHint": "(a) $\\Omega \\le \\mathbb{C}^*$ ($1 \\in \\Omega$, $z_1 z_2^{-1} \\in \\Omega$). (b) $\\omega^m = 1 \\Leftrightarrow \\dfrac{3m\\pi}{5} = 2k\\pi \\Leftrightarrow 10 \\mid m \\Rightarrow m_{\\min} = 10$. (c) $\\Omega_n = \\langle \\cos\\dfrac{\\pi}{n} + i\\sin\\dfrac{\\pi}{n} \\rangle$. (d) Giao là nhóm con của nhóm cyclic $\\Omega_1$ nên cyclic (thực tế giao bằng $\\Omega_1 = \\{1, -1\\}$).",
         "rubric": [
           {
             "part": "Ý (a)",
@@ -132,7 +132,7 @@
           {
             "part": "Ý (c)",
             "pts": 1.0,
-            "criteria": "Chỉ ra phần tử sinh $\\zeta_n = \\cos\\frac{\\pi}{n} + i\\sin\\frac{\\pi}{n}$ để $\\Omega_n = \\langle \\zeta_n \\rangle$."
+            "criteria": "Chỉ ra phần tử sinh $\\zeta_n = \\cos\\dfrac{\\pi}{n} + i\\sin\\dfrac{\\pi}{n}$ để $\\Omega_n = \\langle \\zeta_n \\rangle$."
           },
           {
             "part": "Ý (d)",
@@ -146,12 +146,12 @@
         "points": 4.0,
         "chapter": 5,
         "statement": "Cho các tập $\\mathbb{Z}[\\sqrt{3}] = \\{a + b\\sqrt{3} \\mid a, b \\in \\mathbb{Z}\\}$ và $I = \\{3a + b\\sqrt{3} \\mid a, b \\in \\mathbb{Z}\\}$. (a) Chứng minh $\\mathbb{Z}[\\sqrt{3}]$ là một vành chính với phép cộng và phép nhân thông thường của các số thực; (b) Chứng minh $I$ là một ideal của vành $\\mathbb{Z}[\\sqrt{3}]$; (c) Tìm các phần tử khả nghịch của vành thương $\\mathbb{Z}[\\sqrt{3}]/I$; (d) Cho quy tắc $\\varphi: \\mathbb{Z}[x] \\to \\mathbb{Z}[\\sqrt{3}]$ xác định bởi $\\varphi(f(x)) = f(\\sqrt{3})$. Chứng minh $\\varphi$ là một toàn cấu vành nhưng không phải là một đẳng cấu.",
-        "solutionHint": "(a) Chứng minh $\\mathbb{Z}[\\sqrt{3}]$ là vành Euclid với $N(a+b\\sqrt{3}) = |a^2 - 3b^2|$ nhờ kẹp hai phía $-\\frac{3}{4} \\le \\varepsilon_1^2 - 3\\varepsilon_2^2 \\le \\frac{1}{4}$, suy ra PID. (b) Kiểm tra $I \\neq \\varnothing$, đóng hiệu và hấp thụ (hoặc nhận xét $I = (\\sqrt{3})$). (c) Dựng toàn cấu $\\psi: \\mathbb{Z}[\\sqrt{3}] \\to \\mathbb{Z}_3, a+b\\sqrt{3} \\mapsto \\bar{a}$ có $\\operatorname{Ker}\\psi = I \\Rightarrow \\mathbb{Z}[\\sqrt{3}]/I \\cong \\mathbb{Z}_3$, nên các phần tử khả nghịch là $1+I$ và $2+I$. (d) $\\varphi$ là đồng cấu vành, toàn ánh vì $\\varphi(a+bx) = a+b\\sqrt{3}$, nhưng không đơn ánh vì $x^2 - 3 \\in \\operatorname{Ker}\\varphi \\setminus \\{0\\}$.",
+        "solutionHint": "(a) Chứng minh $\\mathbb{Z}[\\sqrt{3}]$ là vành Euclid với $N(a+b\\sqrt{3}) = |a^2 - 3b^2|$ nhờ kẹp hai phía $-\\dfrac{3}{4} \\le \\varepsilon_1^2 - 3\\varepsilon_2^2 \\le \\dfrac{1}{4}$, suy ra PID. (b) Kiểm tra $I \\neq \\varnothing$, đóng hiệu và hấp thụ (hoặc nhận xét $I = (\\sqrt{3})$). (c) Dựng toàn cấu $\\psi: \\mathbb{Z}[\\sqrt{3}] \\to \\mathbb{Z}_3, a+b\\sqrt{3} \\mapsto \\bar{a}$ có $\\operatorname{Ker}\\psi = I \\Rightarrow \\mathbb{Z}[\\sqrt{3}]/I \\cong \\mathbb{Z}_3$, nên các phần tử khả nghịch là $1+I$ và $2+I$. (d) $\\varphi$ là đồng cấu vành, toàn ánh vì $\\varphi(a+bx) = a+b\\sqrt{3}$, nhưng không đơn ánh vì $x^2 - 3 \\in \\operatorname{Ker}\\varphi \\setminus \\{0\\}$.",
         "rubric": [
           {
             "part": "Ý (a)",
             "pts": 1.25,
-            "criteria": "Chứng minh ED với kẹp chặt $|\\varepsilon_1^2 - 3\\varepsilon_2^2| \\le \\frac{3}{4} < 1 \\Rightarrow$ PID."
+            "criteria": "Chứng minh ED với kẹp chặt $|\\varepsilon_1^2 - 3\\varepsilon_2^2| \\le \\dfrac{3}{4} < 1 \\Rightarrow$ PID."
           },
           {
             "part": "Ý (b)",
@@ -466,7 +466,7 @@
         "points": 2.0,
         "chapter": 6,
         "statement": "Hãy phân tích đa thức $f(x) = x^4 - x^3 + x^2 - x + 1$ thành tích các nhân tử bất khả quy trong: (a) vành đa thức $\\mathbb{Q}[x]$; (b) vành đa thức $\\mathbb{R}[x]$.",
-        "solutionHint": "(a) Đặt $x = -(y+1)$ thu được $y^4 + 5y^3 + 10y^2 + 10y + 5$ bất khả quy theo Eisenstein ($p=5$), nên $f(x)$ bất khả quy trên $\\mathbb{Q}[x]$. (b) $f(x) = \\left(x^2 - \\frac{1+\\sqrt{5}}{2}x + 1\\right)\\left(x^2 - \\frac{1-\\sqrt{5}}{2}x + 1\\right)$ với $\\Delta_1, \\Delta_2 < 0$.",
+        "solutionHint": "(a) Đặt $x = -(y+1)$ thu được $y^4 + 5y^3 + 10y^2 + 10y + 5$ bất khả quy theo Eisenstein ($p=5$), nên $f(x)$ bất khả quy trên $\\mathbb{Q}[x]$. (b) $f(x) = \\left(x^2 - \\dfrac{1+\\sqrt{5}}{2}x + 1\\right)\\left(x^2 - \\dfrac{1-\\sqrt{5}}{2}x + 1\\right)$ với $\\Delta_1, \\Delta_2 < 0$.",
         "rubric": [
           {
             "part": "Ý (a)",
@@ -636,7 +636,7 @@
         "points": 3.0,
         "chapter": 5,
         "statement": "Cho miền nguyên $A = \\mathbb{Z}[\\sqrt{2}] = \\{a + b\\sqrt{2} \\mid a, b \\in \\mathbb{Z}\\}$. Chứng minh rằng: (a) Trong $A$, phần tử $4 + \\sqrt{2}$ chia hết cho $5 + 3\\sqrt{2}$; (b) Miền nguyên $A$ là một vành Euclid; (c) Vành thương $A/I$ không là một trường với $I = (4 + \\sqrt{2})$.",
-        "solutionHint": "(a) $4+\\sqrt{2} = (5+3\\sqrt{2})(2-\\sqrt{2})$. (b) Dùng chuẩn $N(a+b\\sqrt{2}) = |a^2-2b^2|$ với $|\\varepsilon_1^2 - 2\\varepsilon_2^2| \\le \\frac{1}{2} < 1$. (c) Do $N(5+3\\sqrt{2}) = 7 > 1$ và $N(2-\\sqrt{2}) = 2 > 1$, $4+\\sqrt{2}$ khả quy nên $(4+\\sqrt{2})$ không cực đại $\\Rightarrow A/I$ không là trường.",
+        "solutionHint": "(a) $4+\\sqrt{2} = (5+3\\sqrt{2})(2-\\sqrt{2})$. (b) Dùng chuẩn $N(a+b\\sqrt{2}) = |a^2-2b^2|$ với $|\\varepsilon_1^2 - 2\\varepsilon_2^2| \\le \\dfrac{1}{2} < 1$. (c) Do $N(5+3\\sqrt{2}) = 7 > 1$ và $N(2-\\sqrt{2}) = 2 > 1$, $4+\\sqrt{2}$ khả quy nên $(4+\\sqrt{2})$ không cực đại $\\Rightarrow A/I$ không là trường.",
         "rubric": [
           {
             "part": "Ý (a)",
@@ -738,7 +738,7 @@
         "points": 2.5,
         "chapter": 5,
         "statement": "Xét miền nguyên $\\mathbb{Z}[i\\sqrt{2}] = \\{a + bi\\sqrt{2} \\mid a, b \\in \\mathbb{Z}\\}$. (a) Chứng minh $\\mathbb{Z}[i\\sqrt{2}]$ là một vành Euclid; (b) Cho $J$ là một ideal khác $0$ của $\\mathbb{Z}[i\\sqrt{2}]$. Chứng minh rằng chỉ có hữu hạn ideal của $\\mathbb{Z}[i\\sqrt{2}]$ chứa $J$.",
-        "solutionHint": "(a) Chuẩn $N(a+bi\\sqrt{2}) = a^2 + 2b^2$ thỏa $\\varepsilon_1^2 + 2\\varepsilon_2^2 \\le \\frac{3}{4} < 1$. (b) $\\mathbb{Z}[i\\sqrt{2}]$ là PID nên $J = (\\alpha)$ ($\\alpha \\neq 0$) và mọi $I \\supseteq J$ có dạng $I = (\\beta)$ với $\\beta \\mid \\alpha \\Rightarrow N(\\beta) \\le N(\\alpha)$, chỉ có hữu hạn $\\beta$.",
+        "solutionHint": "(a) Chuẩn $N(a+bi\\sqrt{2}) = a^2 + 2b^2$ thỏa $\\varepsilon_1^2 + 2\\varepsilon_2^2 \\le \\dfrac{3}{4} < 1$. (b) $\\mathbb{Z}[i\\sqrt{2}]$ là PID nên $J = (\\alpha)$ ($\\alpha \\neq 0$) và mọi $I \\supseteq J$ có dạng $I = (\\beta)$ với $\\beta \\mid \\alpha \\Rightarrow N(\\beta) \\le N(\\alpha)$, chỉ có hữu hạn $\\beta$.",
         "rubric": [
           {
             "part": "Ý (a)",
@@ -787,7 +787,7 @@
         "points": 3.0,
         "chapter": 2,
         "statement": "Đặt $G = \\left\\{\\begin{pmatrix} x & y \\\\ -y & x \\end{pmatrix} \\mid x, y \\in \\mathbb{R}, x^2 + y^2 \\neq 0\\right\\}$. (a) Chứng minh $G$ đóng với phép nhân ma trận; (b) Chứng minh $G$ là một nhóm giao hoán với phép nhân ma trận; (c) Xét ánh xạ $\\phi: G \\to \\mathbb{R}_+, \\begin{pmatrix} x & y \\\\ -y & x \\end{pmatrix} \\mapsto \\sqrt{x^2 + y^2}$. Chứng minh $\\phi$ là một đồng cấu nhóm và tìm $\\operatorname{Ker}(\\phi)$.",
-        "solutionHint": "(a)–(b) Tích $\\begin{pmatrix} x & y \\\\ -y & x \\end{pmatrix}\\begin{pmatrix} u & v \\\\ -v & u \\end{pmatrix} = \\begin{pmatrix} xu-yv & xv+yu \\\\ -(xv+yu) & xu-yv \\end{pmatrix} \\in G$ (tương ứng phép nhân số phức $x+yi$!), giao hoán, đơn vị $I_2$, nghịch đảo $\\frac{1}{x^2+y^2}\\begin{pmatrix} x & -y \\\\ y & x \\end{pmatrix}$. (c) $\\phi(M) = \\sqrt{\\det M}$ nên $\\phi(M_1 M_2) = \\phi(M_1)\\phi(M_2)$; $\\operatorname{Ker}(\\phi) = \\left\\{\\begin{pmatrix} x & y \\\\ -y & x \\end{pmatrix} \\mid x^2 + y^2 = 1\\right\\} = SO_2(\\mathbb{R})$.",
+        "solutionHint": "(a)–(b) Tích $\\begin{pmatrix} x & y \\\\ -y & x \\end{pmatrix}\\begin{pmatrix} u & v \\\\ -v & u \\end{pmatrix} = \\begin{pmatrix} xu-yv & xv+yu \\\\ -(xv+yu) & xu-yv \\end{pmatrix} \\in G$ (tương ứng phép nhân số phức $x+yi$!), giao hoán, đơn vị $I_2$, nghịch đảo $\\dfrac{1}{x^2+y^2}\\begin{pmatrix} x & -y \\\\ y & x \\end{pmatrix}$. (c) $\\phi(M) = \\sqrt{\\det M}$ nên $\\phi(M_1 M_2) = \\phi(M_1)\\phi(M_2)$; $\\operatorname{Ker}(\\phi) = \\left\\{\\begin{pmatrix} x & y \\\\ -y & x \\end{pmatrix} \\mid x^2 + y^2 = 1\\right\\} = SO_2(\\mathbb{R})$.",
         "rubric": [
           {
             "part": "Ý (a)",
@@ -913,12 +913,12 @@
       "points": 2.0,
       "chapter": 5,
       "statement": "Cho vành $\\mathbb{Z}[i\\sqrt{2}] = \\{a + bi\\sqrt{2} \\mid a, b \\in \\mathbb{Z}\\}$. (a) Chứng minh $\\mathbb{Z}[i\\sqrt{2}]$ là một vành Euclid; (b) Ideal $I = (5)$ sinh bởi $5$ có phải là ideal cực đại của $\\mathbb{Z}[i\\sqrt{2}]$ hay không? Tại sao?",
-      "solutionHint": "(a) Dùng chuẩn $N(a+bi\\sqrt{2}) = a^2 + 2b^2$: với $z_1/z_2 = u + vi\\sqrt{2}$, chọn $m, n \\in \\mathbb{Z}$ sao cho $|u-m| \\le 1/2, |v-n| \\le 1/2$, suy ra $N(r) \\le (\\frac{1}{4} + 2\\cdot\\frac{1}{4})N(z_2) = \\frac{3}{4}N(z_2) < N(z_2)$. (b) $5$ là phần tử bất khả quy trong $\\mathbb{Z}[i\\sqrt{2}]$ vì $a^2 + 2b^2 = 5$ vô nghiệm nguyên ($b=0 \\Rightarrow a^2=5$; $|b|=1 \\Rightarrow a^2=3$; $|b|\\ge 2 \\Rightarrow 2b^2 \\ge 8$). Vì $\\mathbb{Z}[i\\sqrt{2}]$ là PID nên $(5)$ là ideal cực đại.",
+      "solutionHint": "(a) Dùng chuẩn $N(a+bi\\sqrt{2}) = a^2 + 2b^2$: với $z_1/z_2 = u + vi\\sqrt{2}$, chọn $m, n \\in \\mathbb{Z}$ sao cho $|u-m| \\le 1/2, |v-n| \\le 1/2$, suy ra $N(r) \\le (\\dfrac{1}{4} + 2\\cdot\\dfrac{1}{4})N(z_2) = \\dfrac{3}{4}N(z_2) < N(z_2)$. (b) $5$ là phần tử bất khả quy trong $\\mathbb{Z}[i\\sqrt{2}]$ vì $a^2 + 2b^2 = 5$ vô nghiệm nguyên ($b=0 \\Rightarrow a^2=5$; $|b|=1 \\Rightarrow a^2=3$; $|b|\\ge 2 \\Rightarrow 2b^2 \\ge 8$). Vì $\\mathbb{Z}[i\\sqrt{2}]$ là PID nên $(5)$ là ideal cực đại.",
       "rubric": [
         {
           "part": "Ý (a)",
           "pts": 1.0,
-          "criteria": "Chứng minh $\\mathbb{Z}[i\\sqrt{2}]$ là vành Euclid bằng chuẩn $N(a+bi\\sqrt{2}) = a^2 + 2b^2$ với hệ số $\\frac{3}{4} < 1$."
+          "criteria": "Chứng minh $\\mathbb{Z}[i\\sqrt{2}]$ là vành Euclid bằng chuẩn $N(a+bi\\sqrt{2}) = a^2 + 2b^2$ với hệ số $\\dfrac{3}{4} < 1$."
         },
         {
           "part": "Ý (b)",
@@ -991,7 +991,7 @@
       "points": 4.0,
       "chapter": 2,
       "statement": "(a) Tính cấp của phép thế $\\sigma = \\begin{pmatrix} 1 & 2 & 3 & 4 \\\\ 1 & 3 & 4 & 2 \\end{pmatrix}$ trong $S_4$; (b) Cho số thực $a > 0, a \\neq 1$. Chứng minh $f: (\\mathbb{R}, +) \\to (\\mathbb{R}_+^*, \\cdot),\\; x \\mapsto a^x$ là một đẳng cấu nhóm; (c) Chứng minh $I = \\{(x^2 - 3)f(x) \\mid f(x) \\in \\mathbb{Q}[x]\\}$ là ideal của $\\mathbb{Q}[x]$; (d) Chứng minh $\\mathbb{Q}[\\sqrt{3}] = \\{a + b\\sqrt{3} \\mid a, b \\in \\mathbb{Q}\\}$ là một trường.",
-      "solutionHint": "(a) $\\sigma = (2\\;3\\;4)$ là xích độ dài $3$ nên $\\operatorname{ord}(\\sigma) = 3$. (b) $f(x+y) = a^{x+y} = a^x a^y = f(x)f(y)$, đơn ánh (hàm mũ đơn điệu) và toàn ánh (với $y > 0$ lấy $x = \\log_a y$). (c) Kiểm tra tiêu chuẩn ideal. (d) Vành con giao hoán có đơn vị $1$ của $\\mathbb{R}$, mọi $a+b\\sqrt{3} \\neq 0$ có $a^2 - 3b^2 \\neq 0$ (vì $\\sqrt{3} \\notin \\mathbb{Q}$) nên nghịch đảo $\\frac{a - b\\sqrt{3}}{a^2 - 3b^2} \\in \\mathbb{Q}[\\sqrt{3}]$.",
+      "solutionHint": "(a) $\\sigma = (2\\;3\\;4)$ là xích độ dài $3$ nên $\\operatorname{ord}(\\sigma) = 3$. (b) $f(x+y) = a^{x+y} = a^x a^y = f(x)f(y)$, đơn ánh (hàm mũ đơn điệu) và toàn ánh (với $y > 0$ lấy $x = \\log_a y$). (c) Kiểm tra tiêu chuẩn ideal. (d) Vành con giao hoán có đơn vị $1$ của $\\mathbb{R}$, mọi $a+b\\sqrt{3} \\neq 0$ có $a^2 - 3b^2 \\neq 0$ (vì $\\sqrt{3} \\notin \\mathbb{Q}$) nên nghịch đảo $\\dfrac{a - b\\sqrt{3}}{a^2 - 3b^2} \\in \\mathbb{Q}[\\sqrt{3}]$.",
       "rubric": [
         {
           "part": "Ý (a)",

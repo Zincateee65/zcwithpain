@@ -19,7 +19,7 @@
     "title": "Nửa nhóm có đơn vị trái & nghịch đảo phải nhưng KHÔNG là nhóm",
     "prompt": "Cho ví dụ một tập khác rỗng với phép toán hai ngôi kết hợp, có đơn vị trái và nghịch đảo phải nhưng KHÔNG phải là nhóm.",
     "example": "Tập $\\mathbb{R}^*$ với phép toán $a * b = |a|b$.",
-    "proof": "Phép toán kết hợp vì $(a*b)*c = |a||b|c = a*(b*c)$. Số $e = 1$ là đơn vị trái ($1*b = b$) và với mọi $a \\in \\mathbb{R}^*$, $a' = \\frac{1}{|a|}$ thỏa $a * a' = |a|\\cdot\\frac{1}{|a|} = 1$ (nghịch đảo phải). Tuy nhiên không có đơn vị phải vì $(-1)*e = e \\neq -1$ với $e=1$, nên không phải nhóm.",
+    "proof": "Phép toán kết hợp vì $(a*b)*c = |a||b|c = a*(b*c)$. Số $e = 1$ là đơn vị trái ($1*b = b$) và với mọi $a \\in \\mathbb{R}^*$, $a' = \\dfrac{1}{|a|}$ thỏa $a * a' = |a|\\cdot\\dfrac{1}{|a|} = 1$ (nghịch đảo phải). Tuy nhiên không có đơn vị phải vì $(-1)*e = e \\neq -1$ với $e=1$, nên không phải nhóm.",
     "kind": "counterexample"
   },
   {
@@ -85,8 +85,8 @@
     "example": "Nhóm cộng các số hữu tỉ $(\\mathbb{Q}, +)$.",
     "proof": [
       "**Nhận xét:** Nhóm như vậy bắt buộc có cấp vô hạn (vì nếu hữu hạn thì chính bản thân nó là nhóm con cấp hữu hạn của nó, buộc phải cyclic — mâu thuẫn).",
-      "**Chứng minh $(\\mathbb{Q}, +)$ không cyclic:** Giả sử phản chứng $\\mathbb{Q} = \\langle x \\rangle$ với $x = \\frac{p}{q} \\in \\mathbb{Q}$ ($p, q \\in \\mathbb{Z}, q \\neq 0$). Rõ ràng $x \\neq 0$ (nếu $x = 0$ thì $\\langle 0 \\rangle = \\{0\\} \\neq \\mathbb{Q}$).",
-      "Khi đó mọi phần tử của $\\mathbb{Q}$ có dạng $kx = \\frac{kp}{q}$ ($k \\in \\mathbb{Z}$). Chọn $y = \\frac{p}{2q} \\in \\mathbb{Q}$; phương trình $\\frac{kp}{q} = \\frac{p}{2q} \\Leftrightarrow k = \\frac{1}{2} \\notin \\mathbb{Z}$ (vì $p \\neq 0$), mâu thuẫn.",
+      "**Chứng minh $(\\mathbb{Q}, +)$ không cyclic:** Giả sử phản chứng $\\mathbb{Q} = \\langle x \\rangle$ với $x = \\dfrac{p}{q} \\in \\mathbb{Q}$ ($p, q \\in \\mathbb{Z}, q \\neq 0$). Rõ ràng $x \\neq 0$ (nếu $x = 0$ thì $\\langle 0 \\rangle = \\{0\\} \\neq \\mathbb{Q}$).",
+      "Khi đó mọi phần tử của $\\mathbb{Q}$ có dạng $kx = \\dfrac{kp}{q}$ ($k \\in \\mathbb{Z}$). Chọn $y = \\dfrac{p}{2q} \\in \\mathbb{Q}$; phương trình $\\dfrac{kp}{q} = \\dfrac{p}{2q} \\Leftrightarrow k = \\dfrac{1}{2} \\notin \\mathbb{Z}$ (vì $p \\neq 0$), mâu thuẫn.",
       "**Chứng minh mọi nhóm con cấp hữu hạn của $(\\mathbb{Q}, +)$ đều cyclic:** Giả sử $K \\le (\\mathbb{Q}, +)$ chứa một phần tử $x \\neq 0$.",
       "Khi đó $K$ chứa tập $\\{nx \\mid n \\in \\mathbb{Z}^+\\}$; vì $nx = mx \\Leftrightarrow (n - m)x = 0 \\Leftrightarrow n = m$ nên tập này vô hạn, suy ra $|K| = \\infty$.",
       "Do đó nhóm con cấp hữu hạn duy nhất của $(\\mathbb{Q}, +)$ là $\\{0\\} = \\langle 0 \\rangle$, hiển nhiên là nhóm cyclic."
@@ -241,7 +241,7 @@
     "title": "Ví dụ Vành Euclid (ED) đơn giản nhất",
     "prompt": "Cho 4 ví dụ tiêu biểu và dễ nhớ nhất về Vành Euclid (ED) kèm theo hàm chuẩn Euclid $\\delta$ tương ứng.",
     "example": "(1) Vành số nguyên $\\mathbb{Z}$ với $\\delta(a) = |a|$. (2) Vành đa thức một biến $K[x]$ trên một trường $K$ với $\\delta(f) = \\deg(f)$. (3) Mọi trường $K$ đều là vành Euclid với $\\delta(a) = 1$ ($\\forall a \\neq 0$). (4) Vành số nguyên Gauss $\\mathbb{Z}[i]$ với $N(a+bi) = a^2+b^2$.",
-    "proof": "(1) Phép chia có dư trong $\\mathbb{Z}$: $a = bq + r$ với $0 \\le r < |b|$. (2) Phép chia đa thức trên trường $K$: $f = gq + r$ với $r = 0$ hoặc $\\deg r < \\deg g$. (3) Trong trường $K$, với mọi $b \\neq 0$ ta luôn chia hết $a = b(b^{-1}a) + 0$. (4) Với $\\alpha, \\beta \\in \\mathbb{Z}[i], \\beta \\neq 0$, làm tròn phần thực và phần ảo của $\\alpha/\\beta$ tới số nguyên gần nhất cho $q \\in \\mathbb{Z}[i]$ thỏa $N(\\alpha - \\beta q) \\le \\frac{1}{2}N(\\beta) < N(\\beta)$."
+    "proof": "(1) Phép chia có dư trong $\\mathbb{Z}$: $a = bq + r$ với $0 \\le r < |b|$. (2) Phép chia đa thức trên trường $K$: $f = gq + r$ với $r = 0$ hoặc $\\deg r < \\deg g$. (3) Trong trường $K$, với mọi $b \\neq 0$ ta luôn chia hết $a = b(b^{-1}a) + 0$. (4) Với $\\alpha, \\beta \\in \\mathbb{Z}[i], \\beta \\neq 0$, làm tròn phần thực và phần ảo của $\\alpha/\\beta$ tới số nguyên gần nhất cho $q \\in \\mathbb{Z}[i]$ thỏa $N(\\alpha - \\beta q) \\le \\dfrac{1}{2}N(\\beta) < N(\\beta)$."
   },
   {
     "id": "exm-23",
@@ -275,7 +275,7 @@
     "chapter": 5,
     "title": "Vành chính (PID) nhưng KHÔNG phải Vành Euclid (ED)",
     "prompt": "Có tồn tại vành chính (PID) nhưng không phải vành Euclid (ED) không? Nêu ví dụ kinh điển.",
-    "example": "Vành $\\mathbb{Z}\\left[\\frac{1 + i\\sqrt{19}}{2}\\right]$.",
+    "example": "Vành $\\mathbb{Z}\\left[\\dfrac{1 + i\\sqrt{19}}{2}\\right]$.",
     "proof": "Đây là ví dụ kinh điển chứng minh bao hàm $\\text{ED} \\subsetneq \\text{PID}$ là thực sự: vành này chứng minh được là PID (mọi ideal đều chính) nhưng không tồn tại hàm chuẩn Euclid nào trên nó (vì chỉ có 2 đơn vị $\\pm 1$ và không có phần tử nào có thương đủ nhỏ để phép chia Euclid xảy ra).",
     "kind": "counterexample"
   },
