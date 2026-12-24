@@ -14,6 +14,7 @@
 
   var lobbyStatsDone = false;
   var themeSwitchRaf = null;
+  var themeSwitchFallback = null;
   var segResizeTimer = null;
   var segMutRaf = null;
   var scrollRaf = null;
@@ -64,11 +65,27 @@
     document.documentElement.classList.add('motion-reduced');
   }
 
+  function clearThemeSwitching() {
+    if (themeSwitchRaf !== null) {
+      window.cancelAnimationFrame(themeSwitchRaf);
+      themeSwitchRaf = null;
+    }
+    if (themeSwitchFallback !== null) {
+      window.clearTimeout(themeSwitchFallback);
+      themeSwitchFallback = null;
+    }
+    document.documentElement.classList.remove('theme-switching');
+  }
+
   /* ----------------------------------------------------------------------
      1. VISIBILITY / TAB BATTERY GUARD
      ---------------------------------------------------------------------- */
   function syncVisibilityPause() {
-    document.documentElement.classList.toggle('motion-paused', Boolean(document.hidden));
+    var hidden = Boolean(document.hidden);
+    document.documentElement.classList.toggle('motion-paused', hidden);
+    if (hidden && document.documentElement.classList.contains('theme-switching')) {
+      clearThemeSwitching();
+    }
   }
 
   /* ----------------------------------------------------------------------
@@ -121,18 +138,13 @@
   function transitionTheme(applyFn, opts) {
     if (typeof applyFn !== 'function') return;
     var root = document.documentElement;
-    if (themeSwitchRaf !== null) {
-      window.cancelAnimationFrame(themeSwitchRaf);
-      themeSwitchRaf = null;
-    }
+    clearThemeSwitching();
     root.classList.add('theme-switching');
     applyFn();
     // Commit new instant UI colors in this frame while Hero SVG opacity & toggle icon transition smoothly
     void root.offsetHeight;
-    themeSwitchRaf = window.requestAnimationFrame(function () {
-      themeSwitchRaf = null;
-      root.classList.remove('theme-switching');
-    });
+    themeSwitchRaf = window.requestAnimationFrame(clearThemeSwitching);
+    themeSwitchFallback = window.setTimeout(clearThemeSwitching, 120);
   }
 
   /* ----------------------------------------------------------------------

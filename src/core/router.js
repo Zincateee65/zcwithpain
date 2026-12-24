@@ -139,6 +139,9 @@
         handleHashChange();
       } else {
         window.location.hash = target;
+        window.setTimeout(() => {
+          S.router.suppressNextHashAvalanche = false;
+        }, 120);
       }
     }
 
@@ -150,6 +153,10 @@
 
     const xmas = window.ZINCATE_XMAS;
     if (xmas && typeof xmas.isAvalancheBusy === 'function' && xmas.isAvalancheBusy()) {
+      if (typeof xmas.cancelAvalanche === 'function') {
+        xmas.cancelAvalanche({ commitPending: false });
+      }
+      commitNow();
       return;
     }
     if (xmas && typeof xmas.canRunAvalanche === 'function' && xmas.canRunAvalanche() &&

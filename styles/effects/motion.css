@@ -107,7 +107,7 @@ body.theme-xmas .topbar.is-scrolled {
 }
 
 .icon-btn:active:not(:disabled) {
-  transform: scale(0.95);
+  transform: scale(0.97);
 }
 
 .btn {
@@ -119,12 +119,12 @@ body.theme-xmas .topbar.is-scrolled {
 }
 
 .btn:active:not(:disabled) {
-  transform: scale(0.95);
+  transform: scale(0.985);
 }
 
 .btn-sm:active:not(:disabled),
 .xmas-schedule-toggle:active:not(:disabled) {
-  transform: scale(0.95);
+  transform: scale(0.985);
 }
 
 .nav-btn {
@@ -137,7 +137,7 @@ body.theme-xmas .topbar.is-scrolled {
 
 .nav-btn:active:not(:disabled),
 .brand:active {
-  transform: scale(0.95);
+  transform: scale(0.985);
 }
 
 .brand {
@@ -253,6 +253,8 @@ html.theme-switching #btnThemeToggle #iconSun {
 .xmas-mode-menu,
 .xmas-schedule-drawer {
   opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
   transform: translateY(-8px) scale(0.97);
   transition:
     opacity 180ms var(--ease-out),
@@ -270,6 +272,8 @@ html.theme-switching #btnThemeToggle #iconSun {
 .xmas-mode-menu.is-open,
 .xmas-schedule-drawer.is-open {
   opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
   transform: translateY(0) scale(1);
   transition:
     opacity 220ms var(--ease-out),
@@ -279,6 +283,7 @@ html.theme-switching #btnThemeToggle #iconSun {
 .xmas-mode-menu.is-closing,
 .xmas-schedule-drawer.is-closing {
   opacity: 0;
+  visibility: visible;
   transform: translateY(-8px) scale(0.97);
   pointer-events: none;
 }
@@ -518,7 +523,7 @@ body.theme-xmas:not(.xmas-mode-static) .subject-card:focus-within .xmas-card-orn
 }
 
 .tf-choice-btn:active:not(:disabled) {
-  transform: scale(0.96);
+  transform: scale(0.98);
 }
 
 /* Correct Answer Composited Ring Pulse & Animated Checkmark */
@@ -554,13 +559,21 @@ body.theme-xmas:not(.xmas-mode-static) .subject-card:focus-within .xmas-card-orn
   to { stroke-dashoffset: 0; }
 }
 
-.motion-check-svg {
+.motion-check-svg,
+.check-draw-icon {
   display: inline-block;
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  flex: 0 0 14px;
   flex-shrink: 0;
-  vertical-align: -2px;
+  fill: none;
+  vertical-align: middle;
 }
 
-.motion-check-path {
+.motion-check-path,
+.check-draw-icon path,
+.check-draw-icon polyline {
   fill: none;
   stroke: currentColor;
   stroke-width: 2.3;
@@ -570,7 +583,8 @@ body.theme-xmas:not(.xmas-mode-static) .subject-card:focus-within .xmas-card-orn
   stroke-dashoffset: 0;
 }
 
-.motion-check-svg.is-animating .motion-check-path {
+.motion-check-svg.is-animating .motion-check-path,
+.check-draw-icon.is-animating path {
   animation: motionCheckDraw var(--dur-base) var(--ease-out) backwards;
 }
 
@@ -619,6 +633,8 @@ body.theme-xmas:not(.xmas-mode-static) .subject-card:focus-within .xmas-card-orn
 /* Modals (backdrop fade + card scale 0.96 -> 1) */
 .modal-backdrop {
   opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
   transition: opacity var(--dur-base) var(--ease-out);
 }
 
@@ -632,6 +648,8 @@ body.theme-xmas:not(.xmas-mode-static) .subject-card:focus-within .xmas-card-orn
 
 .modal-backdrop.is-open {
   opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .modal-backdrop.is-open .modal-card {
@@ -641,6 +659,7 @@ body.theme-xmas:not(.xmas-mode-static) .subject-card:focus-within .xmas-card-orn
 
 .modal-backdrop.is-closing {
   opacity: 0;
+  visibility: visible;
   pointer-events: none;
   transition: opacity var(--dur-fast) var(--ease-out);
 }
@@ -672,6 +691,7 @@ body.theme-xmas:not(.xmas-mode-static) .subject-card:focus-within .xmas-card-orn
 /* Toast Notifications */
 .toast {
   opacity: 0;
+  pointer-events: none;
   transform: translateY(8px) scale(0.98);
   transition:
     opacity var(--dur-fast) var(--ease-out),
@@ -685,6 +705,7 @@ body.theme-xmas:not(.xmas-mode-static) .subject-card:focus-within .xmas-card-orn
 
 .toast.is-leaving {
   opacity: 0;
+  pointer-events: none;
   transform: translateY(4px) scale(0.98);
 }
 
@@ -733,6 +754,7 @@ html.motion-reduced .tf-choice-btn.motion-answer-correct::after,
 html.motion-reduced .option-btn.motion-answer-wrong,
 html.motion-reduced .tf-choice-btn.motion-answer-wrong,
 html.motion-reduced .motion-check-svg.is-animating .motion-check-path,
+html.motion-reduced .check-draw-icon.is-animating path,
 html.motion-reduced .result-hero.motion-result-enter,
 html.motion-reduced body.theme-xmas .xmas-hero-svg *:not(.flame-rise):not(.flame-sway):not(.flame-base):not(.spark-rise):not(.spark-sway):not(.fire-ember-coal):not(.fire-glow-arch):not(.fire-glow-floor):not(.xmas-cat-rim),
 html.motion-reduced body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-hero-svg *:not(.flame-rise):not(.flame-sway):not(.flame-base):not(.spark-rise):not(.spark-sway):not(.fire-ember-coal):not(.fire-glow-arch):not(.fire-glow-floor):not(.xmas-cat-rim),

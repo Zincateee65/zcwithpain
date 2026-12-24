@@ -83,6 +83,24 @@ main:focus {
   fill: none;
 }
 
+button > svg,
+button .ui-icon,
+button .motion-check-svg,
+button .check-draw-icon,
+.btn > span,
+.icon-btn > span,
+.nav-btn > span,
+.pal-btn > span,
+.seg-btn > span,
+.layout-switch-btn > span,
+.option-btn > span,
+.tf-choice-btn > span,
+.xmas-schedule-toggle > span,
+.xmas-mode-option > span,
+.brand > span {
+  pointer-events: none;
+}
+
 
 /* ==================== REDUCED MOTION (IN-APP OPT-IN) ==================== */
 html.motion-reduced *:not(.flame-rise):not(.flame-sway):not(.flame-base):not(.spark-rise):not(.spark-sway):not(.fire-ember-coal):not(.fire-glow-arch):not(.fire-glow-floor):not(.xmas-cat-rim),

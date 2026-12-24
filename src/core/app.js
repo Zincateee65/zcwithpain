@@ -75,6 +75,12 @@
   }
 
 
+  function closestFromEvent(e, selector) {
+    const t = e && e.target;
+    const elem = t && t.nodeType === 1 ? t : (t ? t.parentElement : null);
+    return elem && typeof elem.closest === 'function' ? elem.closest(selector) : null;
+  }
+
   function bindEvents() {
     $('brandHome').addEventListener('click', () => {
       if (S.activeSubjectId && !S.isPreviewMode) {
@@ -89,7 +95,7 @@
     const lobbyFilterGroup = $('lobbyStatusFilter');
     if (lobbyFilterGroup) {
       lobbyFilterGroup.addEventListener('click', (e) => {
-        const btn = e.target.closest('.seg-btn');
+        const btn = closestFromEvent(e, '.seg-btn');
         if (!btn || !btn.dataset.lfilter) return;
         if (btn.dataset.lfilter === S.ui.lobbyFilter) return;
         S.ui.lobbyFilter = btn.dataset.lfilter;
@@ -231,7 +237,7 @@
       storage().saveSessionDrafts();
     });
     $('examReviewFilter').addEventListener('click', (e) => {
-      const btn = e.target.closest('.seg-btn');
+      const btn = closestFromEvent(e, '.seg-btn');
       if (!btn) return;
       S.exam.reviewFilter = btn.dataset.rfilter;
       $('examReviewFilter').querySelectorAll('.seg-btn').forEach((b) => {
@@ -247,7 +253,7 @@
     });
 
     $('reviewTabSwitch').addEventListener('click', (e) => {
-      const btn = e.target.closest('.seg-btn');
+      const btn = closestFromEvent(e, '.seg-btn');
       if (!btn) return;
       S.ui.reviewTab = btn.dataset.rtab;
       $('reviewTabSwitch').querySelectorAll('.seg-btn').forEach((b) => {
@@ -280,7 +286,7 @@
 
     // Preview Controls (Zero localStorage writes)
     $('previewModeSwitch').addEventListener('click', (e) => {
-      const btn = e.target.closest('.seg-btn');
+      const btn = closestFromEvent(e, '.seg-btn');
       if (!btn) return;
       S.preview.mode = btn.dataset.pmode;
       S.preview.submitted = false;

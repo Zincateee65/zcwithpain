@@ -99,7 +99,9 @@
     if (window.ZINCATE_MOTION && typeof window.ZINCATE_MOTION.openModalEl === 'function') {
       window.ZINCATE_MOTION.openModalEl(modal);
     } else {
+      modal.classList.remove('is-closing');
       modal.hidden = false;
+      modal.classList.add('is-open');
     }
     S.ui.activeModalId = id;
     const focusables = getFocusableElements(modal);
@@ -121,6 +123,7 @@
     if (window.ZINCATE_MOTION && typeof window.ZINCATE_MOTION.closeModalEl === 'function') {
       window.ZINCATE_MOTION.closeModalEl(modal, restoreFocus);
     } else {
+      modal.classList.remove('is-open', 'is-closing');
       modal.hidden = true;
       restoreFocus();
     }

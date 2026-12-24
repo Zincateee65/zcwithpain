@@ -403,10 +403,6 @@ body.xmas-study-snow #view-exam .exam-topbar {
   will-change: transform;
 }
 
-body.xmas-avalanche-busy #xmasAvalancheCanvas.is-active {
-  pointer-events: auto;
-}
-
 body.xmas-mode-static #xmasAvalancheCanvas {
   display: none !important;
 }
@@ -501,6 +497,7 @@ body.theme-xmas .xmas-garland-svg {
   display: block;
   width: 100%;
   height: 44px;
+  pointer-events: none;
 }
 
 body.theme-xmas .xmas-garland-bow-wrap {
@@ -559,6 +556,7 @@ body.theme-xmas .xmas-string-lights-svg {
   display: block;
   width: 100%;
   height: 30px;
+  pointer-events: none;
 }
 
 /* 3-Level Mode Switcher Menu */
@@ -1238,10 +1236,14 @@ body.theme-xmas #examResultHero .score-gauge {
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
+.xmas-gift-overlay.is-opening,
+.xmas-gift-overlay.is-opened {
+  pointer-events: none;
+}
+
 .xmas-gift-overlay.is-opened {
   opacity: 0;
   transform: scale(1.12);
-  pointer-events: none;
 }
 
 .xmas-gift-trigger {
@@ -1334,6 +1336,7 @@ body.theme-xmas .xmas-snow-accumulation {
   width: 100%;
   height: 64px;
   display: block;
+  pointer-events: none;
   filter: var(--christmas-snow-drop);
 }
 

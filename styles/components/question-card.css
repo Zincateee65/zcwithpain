@@ -206,12 +206,15 @@
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   font-size: 0.8em;
   font-weight: 700;
-  padding: 2px 8px;
-  border-radius: var(--radius-xs);
+  line-height: 1.3;
+  padding: 3px 10px;
+  border-radius: 999px;
   margin-top: 3px;
+  white-space: nowrap;
+  max-width: 100%;
 }
 
 .option-status-tag.tag-selected {
@@ -884,11 +887,14 @@
 .tf-fb-badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 9px;
-  border-radius: var(--radius-xs);
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  max-width: 100%;
 }
 
 .tf-fb-badge.good {
@@ -905,6 +911,38 @@
   background: var(--surface-2);
   color: var(--text-2);
   border: 1px solid var(--border-strong);
+}
+
+.tf-fb-badge svg,
+.option-status-tag svg {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  flex: 0 0 14px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+}
+
+.tf-fb-badge svg path,
+.tf-fb-badge svg polyline,
+.option-status-tag svg path,
+.option-status-tag svg polyline {
+  fill: none;
+  stroke: currentColor;
+}
+
+.tf-fb-status-row .opt-fb-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  line-height: 1.3;
+}
+
+@media (max-width: 420px) {
+  .tf-fb-badge,
+  .option-status-tag {
+    white-space: normal;
+  }
 }
 
 .tf-fb-explanation {

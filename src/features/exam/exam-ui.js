@@ -152,7 +152,7 @@
       },
       onChooseTF: (stKey, boolVal) => {
         const prev = (S.exam.answers[item.q.id] && typeof S.exam.answers[item.q.id] === 'object')
-          ? { ...exam.answers[item.q.id] }
+          ? { ...S.exam.answers[item.q.id] }
           : {};
         prev[stKey] = boolVal;
         S.exam.answers[item.q.id] = prev;

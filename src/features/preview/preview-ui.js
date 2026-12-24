@@ -144,7 +144,7 @@
         const item = S.preview.items[S.preview.index];
         if (!item || S.preview.submitted) return;
         const prev = (S.preview.answers[item.q.id] && typeof S.preview.answers[item.q.id] === 'object')
-          ? { ...preview.answers[item.q.id] }
+          ? { ...S.preview.answers[item.q.id] }
           : {};
         if (S.preview.mode === 'instant' && isItemFullyAnswered(item, prev)) return;
         prev[stKey] = boolVal;

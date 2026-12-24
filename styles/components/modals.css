@@ -161,7 +161,7 @@ kbd {
   font-weight: 600;
   box-shadow: var(--shadow-lg);
   max-width: 420px;
-  pointer-events: auto;
+  pointer-events: none;
 }
 
 

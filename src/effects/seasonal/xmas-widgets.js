@@ -65,58 +65,66 @@
     if (textEl) textEl.textContent = info.pillText;
 
     if (listEl) {
-      listEl.textContent = '';
-      for (var i = 0; i < EXAM_SCHEDULE.length; i++) {
-        var ex = EXAM_SCHEDULE[i];
-        var eMs = Date.parse(ex.end);
-        var isDone = info.now > eMs;
-        var isActive = i === info.activeIdx;
-        var isNext = i === info.nextIdx;
+      var doneFlags = [];
+      for (var d = 0; d < EXAM_SCHEDULE.length; d++) {
+        doneFlags.push(info.now > Date.parse(EXAM_SCHEDULE[d].end) ? '1' : '0');
+      }
+      var sig = info.activeIdx + '|' + info.nextIdx + '|' + doneFlags.join('');
+      if (listEl.dataset.scheduleSig !== sig || listEl.children.length === 0) {
+        listEl.dataset.scheduleSig = sig;
+        listEl.textContent = '';
+        for (var i = 0; i < EXAM_SCHEDULE.length; i++) {
+          var ex = EXAM_SCHEDULE[i];
+          var eMs = Date.parse(ex.end);
+          var isDone = info.now > eMs;
+          var isActive = i === info.activeIdx;
+          var isNext = i === info.nextIdx;
 
-        var li = document.createElement('li');
-        li.className = 'xmas-schedule-item' + (isNext || isActive ? ' is-next' : '') + (isDone ? ' is-done' : '');
+          var li = document.createElement('li');
+          li.className = 'xmas-schedule-item' + (isNext || isActive ? ' is-next' : '') + (isDone ? ' is-done' : '');
 
-        var infoDiv = document.createElement('div');
-        infoDiv.className = 'xmas-schedule-info';
+          var infoDiv = document.createElement('div');
+          infoDiv.className = 'xmas-schedule-info';
 
-        var nameSpan = document.createElement('span');
-        nameSpan.className = 'xmas-schedule-name';
-        if (ex.subjectId) {
-          var a = document.createElement('a');
-          a.href = '#/' + ex.subjectId;
-          a.textContent = ex.name;
-          (function (subjRoute) {
-            a.addEventListener('click', function (ev) {
-              if (window.ZINCATE_ROUTER && typeof window.ZINCATE_ROUTER.navigateHash === 'function') {
-                ev.preventDefault();
-                window.ZINCATE_ROUTER.navigateHash(subjRoute);
-              }
-            });
-          })('#/' + ex.subjectId);
-          nameSpan.appendChild(a);
-        } else {
-          nameSpan.textContent = ex.name;
+          var nameSpan = document.createElement('span');
+          nameSpan.className = 'xmas-schedule-name';
+          if (ex.subjectId) {
+            var a = document.createElement('a');
+            a.href = '#/' + ex.subjectId;
+            a.textContent = ex.name;
+            (function (subjRoute) {
+              a.addEventListener('click', function (ev) {
+                if (window.ZINCATE_ROUTER && typeof window.ZINCATE_ROUTER.navigateHash === 'function') {
+                  ev.preventDefault();
+                  window.ZINCATE_ROUTER.navigateHash(subjRoute);
+                }
+              });
+            })('#/' + ex.subjectId);
+            nameSpan.appendChild(a);
+          } else {
+            nameSpan.textContent = ex.name;
+          }
+          var timeSpan = document.createElement('span');
+          timeSpan.className = 'xmas-schedule-time';
+          timeSpan.textContent = ex.displayTime;
+
+          infoDiv.appendChild(nameSpan);
+          infoDiv.appendChild(timeSpan);
+
+          var badge = document.createElement('span');
+          badge.className = 'xmas-schedule-badge';
+          if (isDone) badge.textContent = 'Đã thi';
+          else if (isActive) badge.textContent = 'Đang thi';
+          else if (isNext) badge.textContent = 'Môn tiếp theo';
+          else {
+            var dLeft = Math.max(0, Math.ceil((Date.parse(ex.start) - info.now) / 86400000));
+            badge.textContent = 'Còn ' + dLeft + ' ngày';
+          }
+
+          li.appendChild(infoDiv);
+          li.appendChild(badge);
+          listEl.appendChild(li);
         }
-        var timeSpan = document.createElement('span');
-        timeSpan.className = 'xmas-schedule-time';
-        timeSpan.textContent = ex.displayTime;
-
-        infoDiv.appendChild(nameSpan);
-        infoDiv.appendChild(timeSpan);
-
-        var badge = document.createElement('span');
-        badge.className = 'xmas-schedule-badge';
-        if (isDone) badge.textContent = 'Đã thi';
-        else if (isActive) badge.textContent = 'Đang thi';
-        else if (isNext) badge.textContent = 'Môn tiếp theo';
-        else {
-          var dLeft = Math.max(0, Math.ceil((Date.parse(ex.start) - info.now) / 86400000));
-          badge.textContent = 'Còn ' + dLeft + ' ngày';
-        }
-
-        li.appendChild(infoDiv);
-        li.appendChild(badge);
-        listEl.appendChild(li);
       }
     }
   }
@@ -243,13 +251,18 @@
       var motion = window.ZINCATE_MOTION;
       if (nextOpen) {
         if (motion && typeof motion.openDropdown === 'function') motion.openDropdown(drawer);
-        else drawer.hidden = false;
+        else {
+          drawer.classList.remove('is-closing');
+          drawer.hidden = false;
+          drawer.classList.add('is-open');
+        }
       } else {
         if (motion && typeof motion.closeDropdown === 'function') {
           motion.closeDropdown(drawer, function () {
             if (returnFocus) toggleSched.focus();
           });
         } else {
+          drawer.classList.remove('is-open', 'is-closing');
           drawer.hidden = true;
           if (returnFocus) toggleSched.focus();
         }
@@ -652,6 +665,7 @@
         }
       });
     } else {
+      S.modeMenuEl.classList.remove('is-open', 'is-closing');
       S.modeMenuEl.hidden = true;
       if (returnFocus) S.toggleBtnEl.focus();
     }
@@ -663,7 +677,9 @@
     if (motion && typeof motion.openDropdown === 'function') {
       motion.openDropdown(S.modeMenuEl);
     } else {
+      S.modeMenuEl.classList.remove('is-closing');
       S.modeMenuEl.hidden = false;
+      S.modeMenuEl.classList.add('is-open');
     }
     S.toggleBtnEl.setAttribute('aria-expanded', 'true');
     var active = S.modeMenuEl.querySelector('[aria-checked="true"]') || S.modeMenuEl.querySelector('.xmas-mode-option');

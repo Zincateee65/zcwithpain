@@ -5,18 +5,18 @@
    -> 6. Responsive -> 7. Effects (Seasonal & Motion)
    ========================================================================== */
 @import url('tokens.css?v=36');
-@import url('base.css?v=36');
+@import url('base.css?v=37');
 @import url('layout.css?v=36');
 @import url('components/buttons.css?v=36');
 @import url('components/tables.css?v=36');
-@import url('components/modals.css?v=36');
-@import url('components/question-card.css?v=36');
-@import url('features/subjects.css?v=36');
+@import url('components/modals.css?v=37');
+@import url('components/question-card.css?v=37');
+@import url('features/subjects.css?v=37');
 @import url('features/practice.css?v=36');
 @import url('features/exam.css?v=36');
 @import url('features/essay.css?v=36');
 @import url('features/math-proof.css?v=36');
 @import url('responsive.css?v=36');
-@import url('effects/seasonal-xmas.css?v=26');
+@import url('effects/seasonal-xmas.css?v=27');
 @import url('effects/seasonal-xmas-motion.css?v=12');
-@import url('effects/motion.css?v=14');
+@import url('effects/motion.css?v=15');
