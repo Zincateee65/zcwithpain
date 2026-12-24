@@ -15,11 +15,11 @@ window.QUIZ_PREVIEW_SAMPLES = {
       tag: 'tinh-huong-ds',
       context: 'Khi dạy học chủ đề về bảo vệ môi trường và **suy giảm đa dạng sinh học ở xã/phường nơi học sinh sinh sống**, giáo viên tổ chức cho học sinh làm việc theo **nhóm (4–5 học sinh)** để thực hiện chuỗi 5 nhiệm vụ gắn với thực tiễn địa phương:',
       tasks: [
-        'Khảo sát, thu thập thông tin tại địa phương để xác định ít nhất 2 biểu hiện và nguyên nhân gây suy giảm đa dạng sinh học.',
-        'Đề xuất tối thiểu 3 biện pháp khả thi và phân tích tính khả thi của từng biện pháp đối với điều kiện xã/phường.',
-        'Xây dựng kế hoạch hành động của nhóm (nêu rõ mục tiêu, nội dung công việc, người thực hiện, thời gian, kết quả dự kiến).',
-        'Hoàn thiện sản phẩm học tập gồm 1 báo cáo viết (2–3 trang) và 1 bài trình bày (poster hoặc slide).',
-        'Đại diện nhóm trình bày sản phẩm, trao đổi và phản biện trước các nhóm khác.'
+        { label: 'Nhiệm vụ 1', text: 'Khảo sát, thu thập thông tin tại địa phương để xác định ít nhất 2 biểu hiện và nguyên nhân gây suy giảm đa dạng sinh học.' },
+        { label: 'Nhiệm vụ 2', text: 'Đề xuất tối thiểu 3 biện pháp khả thi và phân tích tính khả thi của từng biện pháp đối với điều kiện xã/phường.' },
+        { label: 'Nhiệm vụ 3', text: 'Xây dựng kế hoạch hành động của nhóm (nêu rõ mục tiêu, nội dung công việc, người thực hiện, thời gian, kết quả dự kiến).' },
+        { label: 'Nhiệm vụ 4', text: 'Hoàn thiện sản phẩm học tập gồm 1 báo cáo viết (2–3 trang) và 1 bài trình bày (poster hoặc slide).' },
+        { label: 'Nhiệm vụ 5', text: 'Đại diện nhóm trình bày sản phẩm, trao đổi và phản biện trước các nhóm khác.' }
       ],
       prompt: 'Xác định tính Đúng hoặc Sai của các nhận định sư phạm sau về việc lựa chọn hình thức, phương pháp và công cụ đánh giá:',
       statements: [

@@ -631,8 +631,22 @@
     const leadHtml = hasContext
       ? `<div class="tf-context"><strong>Câu ${tf.number}:</strong> ${formatPrintText(tf.context)}</div>`
       : '';
+    const resolveTask = window.Zincate && window.Zincate.Utils && window.Zincate.Utils.richText && window.Zincate.Utils.richText.resolveStimulusTaskItem;
     const tasksHtml = tf.tasks.length
-      ? tf.tasks.map((t, i) => `<div class="tf-task"><span class="tf-task-num">${i + 1}.</span>${formatPrintText(t)}</div>`).join('\n  ')
+      ? tf.tasks.map((t, i) => {
+          const item = typeof resolveTask === 'function'
+            ? resolveTask(t, i, tf)
+            : (t && typeof t === 'object'
+              ? { mode: t.label ? 'badge' : 'plain', label: t.label || null, indexText: String(i + 1), listStyle: t.listStyle || 'bullet', text: String(t.text || '') }
+              : { mode: 'index', label: null, indexText: String(i + 1), text: String(t || '') });
+          if (item.mode === 'badge' && item.label) {
+            return `<div class="tf-task tf-task--labeled"><span class="tf-task-bullet-print">–</span><strong class="tf-task-label-print">${escapeHtml(item.label)}:</strong> ${formatPrintText(item.text)}</div>`;
+          }
+          if (item.mode === 'plain' && item.listStyle !== 'numbered') {
+            return `<div class="tf-task tf-task--plain"><span class="tf-task-bullet-print">–</span>${formatPrintText(item.text)}</div>`;
+          }
+          return `<div class="tf-task"><span class="tf-task-num">${escapeHtml(item.indexText || String(i + 1))}.</span>${formatPrintText(item.text)}</div>`;
+        }).join('\n  ')
       : '';
     const promptHtml = hasContext
       ? `<div class="tf-prompt">${formatPrintText(tf.prompt)}</div>`
@@ -1414,10 +1428,15 @@ table {
   page-break-inside: avoid;
 }
 
-.tf-task-num {
+.tf-task-num,
+.tf-task-bullet-print {
   display: inline-block;
   width: ${tfTaskIndent};
   text-indent: 0;
+  font-weight: bold;
+}
+
+.tf-task-label-print {
   font-weight: bold;
 }
 

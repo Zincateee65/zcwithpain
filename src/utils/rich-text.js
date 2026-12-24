@@ -720,6 +720,100 @@
   }
 
 
+
+  function stripTrailingColon(str) {
+    return String(str || '').trim().replace(/[:：]\s*$/, '').trim();
+  }
+
+  function extractLeadingBoldLabel(str) {
+    const trimmed = String(str || '').trim();
+    if (!trimmed) return null;
+
+    // Markdown bold at start: **Label:** text OR **Label**: text
+    let m = trimmed.match(/^\*\*([^*\n]{1,72}?)\s*[:：]\s*\*\*\s*([\s\S]+)$/);
+    if (!m) {
+      m = trimmed.match(/^\*\*([^*\n]{1,72}?)\*\*\s*[:：]\s*([\s\S]+)$/);
+    }
+    // HTML <strong> / <b> at start: <strong>Label:</strong> text OR <strong>Label</strong>: text
+    if (!m) {
+      m = trimmed.match(/^<(?:strong|b)>([^<\n]{1,72}?)\s*[:：]\s*<\/(?:strong|b)>\s*([\s\S]+)$/i);
+    }
+    if (!m) {
+      m = trimmed.match(/^<(?:strong|b)>([^<\n]{1,72}?)<\/(?:strong|b)>\s*[:：]\s*([\s\S]+)$/i);
+    }
+    if (!m) return null;
+
+    const label = stripTrailingColon(m[1]);
+    const text = String(m[2] || '').trim();
+    if (!label || !text) return null;
+    return { label, text };
+  }
+
+  function resolveStimulusTaskItem(rawItem, idx, question) {
+    // Priority 1: Explicit object { label, text } (also accepts badge/title, content)
+    if (rawItem && typeof rawItem === 'object') {
+      const text = String(rawItem.text !== undefined ? rawItem.text : (rawItem.content || '')).trim();
+      const hasExplicitLabel =
+        Object.prototype.hasOwnProperty.call(rawItem, 'label') ||
+        Object.prototype.hasOwnProperty.call(rawItem, 'badge') ||
+        Object.prototype.hasOwnProperty.call(rawItem, 'title');
+
+      if (hasExplicitLabel) {
+        const rawLabel = rawItem.label !== undefined
+          ? rawItem.label
+          : (rawItem.badge !== undefined ? rawItem.badge : rawItem.title);
+        if (rawLabel === null || String(rawLabel).trim() === '') {
+          return {
+            mode: 'plain',
+            label: null,
+            indexText: String(idx + 1),
+            listStyle: rawItem.listStyle || (question && question.taskListStyle) || 'bullet',
+            text
+          };
+        }
+        const label = stripTrailingColon(rawLabel);
+        if (label) {
+          return { mode: 'badge', label, indexText: String(idx + 1), text };
+        }
+      }
+
+      const parsedFromObj = extractLeadingBoldLabel(text);
+      if (parsedFromObj) {
+        return { mode: 'badge', label: parsedFromObj.label, indexText: String(idx + 1), text: parsedFromObj.text };
+      }
+      if (question && typeof question.taskLabelPrefix === 'string' && question.taskLabelPrefix.trim()) {
+        return { mode: 'badge', label: `${question.taskLabelPrefix.trim()} ${idx + 1}`, indexText: String(idx + 1), text };
+      }
+      return {
+        mode: (question && question.taskListStyle === 'bullet') ? 'plain' : 'index',
+        label: null,
+        indexText: String(idx + 1),
+        listStyle: (question && question.taskListStyle) || 'numbered',
+        text
+      };
+    }
+
+    // Priority 2: Auto-detect leading bold title with colon in plain string
+    const str = String(rawItem || '').trim();
+    const parsed = extractLeadingBoldLabel(str);
+    if (parsed) {
+      return { mode: 'badge', label: parsed.label, indexText: String(idx + 1), text: parsed.text };
+    }
+
+    // Priority 3: Question-level shared label prefix (optional) or neutral fallback
+    if (question && typeof question.taskLabelPrefix === 'string' && question.taskLabelPrefix.trim()) {
+      return { mode: 'badge', label: `${question.taskLabelPrefix.trim()} ${idx + 1}`, indexText: String(idx + 1), text: str };
+    }
+
+    return {
+      mode: (question && question.taskListStyle === 'bullet') ? 'plain' : 'index',
+      label: null,
+      indexText: String(idx + 1),
+      listStyle: (question && question.taskListStyle) || 'numbered',
+      text: str
+    };
+  }
+
   window.Zincate.register('Utils.richText', {
     createMathNode,
     renderMathIn,
@@ -738,6 +832,8 @@
     buildPassageSourceElement,
     appendPassageWithClauses,
     extractReferencedClauseNumbers,
-    setPassageHoverHighlight
+    setPassageHoverHighlight,
+    extractLeadingBoldLabel,
+    resolveStimulusTaskItem
   });
 })();

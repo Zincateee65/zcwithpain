@@ -10,7 +10,7 @@
   const S = window.Zincate.State;
   const { el, createCheckIcon, createSvgIcon, announceSR } = window.Zincate.Utils.dom;
   const { formatScore } = window.Zincate.Utils.format;
-  const { renderMathIn, appendRichText, appendRichContent, buildPassageSourceElement, appendPassageWithClauses, extractReferencedClauseNumbers, setPassageHoverHighlight } = window.Zincate.Utils.richText;
+  const { renderMathIn, appendRichText, appendRichContent, buildPassageSourceElement, appendPassageWithClauses, extractReferencedClauseNumbers, setPassageHoverHighlight, resolveStimulusTaskItem } = window.Zincate.Utils.richText;
   const {
     isTrueFalseItem, isPassageItem, getItemCommandCount, getItemAnsweredCommandCount,
     isItemFullyAnswered, getItemCorrectCommandCount, getClusterSiblings, isClusterComplete,
@@ -32,6 +32,62 @@
     wrap.appendChild(inner);
     window.ZINCATE_MOTION.revealGrid(wrap);
     return wrap;
+  }
+
+
+  function getStimulusHeaderLabel(q, resolvedTasks) {
+    if (q && typeof q.contextLabel === 'string' && q.contextLabel.trim()) {
+      return q.contextLabel.trim();
+    }
+    const hasExplicitTaskLabel = Array.isArray(resolvedTasks) && resolvedTasks.some(
+      (t) => t.mode === 'badge' && /^nhi[eệ]m\s+v[uụ]\b/i.test(t.label || '')
+    );
+    return hasExplicitTaskLabel ? 'Tình huống sư phạm & Nhiệm vụ' : 'Tình huống & Ngữ liệu đánh giá';
+  }
+
+  function buildStimulusTaskList(q) {
+    if (!q || !Array.isArray(q.tasks) || !q.tasks.length) return { listEl: null, resolved: [] };
+    const resolved = q.tasks.map((raw, idx) => resolveStimulusTaskItem(raw, idx, q));
+    const badgeItems = resolved.filter((r) => r.mode === 'badge' && r.label);
+    const hasBadges = badgeItems.length > 0;
+
+    const taskList = el('ul', 'tf-tasks-list' + (hasBadges ? ' has-badges' : ' is-neutral-list'));
+    if (hasBadges) {
+      const maxLen = badgeItems.reduce((m, r) => Math.max(m, r.label.length), 0);
+      const colEm = Math.min(14.5, Math.max(6.8, Number((maxLen * 0.52 + 1.8).toFixed(2))));
+      taskList.style.setProperty('--tf-label-col', `${colEm}em`);
+    }
+
+    resolved.forEach((entry) => {
+      let itemCls = 'tf-task-item';
+      if (entry.mode === 'badge') {
+        itemCls += ' tf-task-item--badge';
+      } else if (entry.mode === 'plain' && entry.listStyle !== 'numbered') {
+        itemCls += ' tf-task-item--plain';
+      } else {
+        itemCls += ' tf-task-item--index';
+      }
+
+      const li = el('li', itemCls);
+      if (entry.mode === 'badge') {
+        li.appendChild(el('span', 'tf-task-label', entry.label));
+      } else if (entry.mode === 'plain' && entry.listStyle !== 'numbered') {
+        const dot = el('span', 'tf-task-bullet');
+        dot.setAttribute('aria-hidden', 'true');
+        li.appendChild(dot);
+      } else {
+        const idxEl = el('span', 'tf-task-index', entry.indexText);
+        idxEl.setAttribute('aria-hidden', 'true');
+        li.appendChild(idxEl);
+      }
+
+      const textSpan = el('span', 'tf-task-text');
+      appendRichText(textSpan, entry.text);
+      li.appendChild(textSpan);
+      taskList.appendChild(li);
+    });
+
+    return { listEl: taskList, resolved };
   }
 
   function buildQuestionCardElement(item, opts) {
@@ -99,6 +155,10 @@
       const ctxBody = el('div', 'q-context-text');
       appendRichContent(ctxBody, q.context);
       ctxBox.appendChild(ctxBody);
+      if (Array.isArray(q.tasks) && q.tasks.length) {
+        const { listEl } = buildStimulusTaskList(q);
+        if (listEl) ctxBox.appendChild(listEl);
+      }
       frag.appendChild(ctxBox);
     }
 
@@ -366,24 +426,16 @@
         'M7.5 10h5',
         'M7.5 13h5'
       ], 16));
-      ctxHead.appendChild(el('span', 'q-context-label', 'Tình huống sư phạm & Nhiệm vụ'));
+      const { listEl: cardTaskList, resolved: cardResolvedTasks } = buildStimulusTaskList(q);
+      ctxHead.appendChild(el('span', 'q-context-label', getStimulusHeaderLabel(q, cardResolvedTasks)));
       ctxBox.appendChild(ctxHead);
 
       const ctxBody = el('div', 'q-context-text');
       appendRichContent(ctxBody, q.context || '');
       ctxBox.appendChild(ctxBody);
 
-      if (Array.isArray(q.tasks) && q.tasks.length) {
-        const taskList = el('ul', 'tf-tasks-list');
-        q.tasks.forEach((taskText, idx) => {
-          const li = el('li', 'tf-task-item');
-          li.appendChild(el('span', 'tf-task-label', `Nhiệm vụ ${idx + 1}`));
-          const span = el('span', '');
-          appendRichText(span, taskText);
-          li.appendChild(span);
-          taskList.appendChild(li);
-        });
-        ctxBox.appendChild(taskList);
+      if (cardTaskList) {
+        ctxBox.appendChild(cardTaskList);
       }
       frag.appendChild(ctxBox);
     }
@@ -772,9 +824,10 @@
       });
       dossierPanel.appendChild(toggleBtn);
 
+      const { listEl: splitTaskList, resolved: splitResolvedTasks } = buildStimulusTaskList(q);
       const dHead = el('div', 'passage-head');
       const dHeadText = el('div');
-      dHeadText.appendChild(el('div', 'passage-eyebrow', 'Tình huống sư phạm & Nhiệm vụ'));
+      dHeadText.appendChild(el('div', 'passage-eyebrow', getStimulusHeaderLabel(q, splitResolvedTasks)));
       dHeadText.appendChild(el('h3', 'passage-title', `Bối cảnh câu ${index + 1} (${q.id})`));
       dHead.appendChild(dHeadText);
       dossierPanel.appendChild(dHead);
@@ -784,17 +837,8 @@
       appendRichContent(ctxText, q.context || '');
       dBody.appendChild(ctxText);
 
-      if (Array.isArray(q.tasks) && q.tasks.length) {
-        const taskList = el('ul', 'tf-tasks-list');
-        q.tasks.forEach((taskText, idx) => {
-          const li = el('li', 'tf-task-item');
-          li.appendChild(el('span', 'tf-task-label', `Nhiệm vụ ${idx + 1}`));
-          const span = el('span', '');
-          appendRichText(span, taskText);
-          li.appendChild(span);
-          taskList.appendChild(li);
-        });
-        dBody.appendChild(taskList);
+      if (splitTaskList) {
+        dBody.appendChild(splitTaskList);
       }
       dossierPanel.appendChild(dBody);
 

@@ -145,6 +145,13 @@
   .q-context-box {
     padding: var(--space-4);
   }
+  .tf-task-item--badge {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+  }
+  .tf-task-label {
+    margin-top: 0;
+  }
   .hero-left h1 {
     font-size: 1.45rem;
   }

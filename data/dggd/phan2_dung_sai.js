@@ -20,10 +20,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong chuỗi 3 tiết học chủ đề **Biện pháp tu từ** ở lớp 8, giáo viên tổ chức chuỗi 4 hoạt động đánh giá gắn liền với tiến trình dạy học như sau:",
     "tasks": [
-      "**Cuối tiết 1:** Giáo viên thu phiếu bài tập ngắn, ghi nhận xét cụ thể lỗi học sinh hay nhầm giữa ẩn dụ và hoán dụ để điều chỉnh ví dụ giảng ở tiết 2.",
-      "**Giữa tiết 2:** Học sinh dùng bảng tiêu chí do giáo viên hướng dẫn để góp ý đoạn văn theo cặp và tự viết kế hoạch sửa lỗi cá nhân.",
-      "**Cuối tiết 3:** Giáo viên cho học sinh làm bài kiểm tra viết 15 phút chấm điểm để ghi vào sổ theo dõi và tổng kết mức độ đạt yêu cầu cần đạt của chủ đề.",
-      "**Sau khi chấm bài tiết 3:** Một số học sinh đề nghị giáo viên lấy kết quả chấm chéo ở tiết 2 thay cho điểm kiểm tra 15 phút nhằm giảm áp lực thi cử."
+      {
+        "label": "Cuối tiết 1",
+        "text": "Giáo viên thu phiếu bài tập ngắn, ghi nhận xét cụ thể lỗi học sinh hay nhầm giữa ẩn dụ và hoán dụ để điều chỉnh ví dụ giảng ở tiết 2."
+      },
+      {
+        "label": "Giữa tiết 2",
+        "text": "Học sinh dùng bảng tiêu chí do giáo viên hướng dẫn để góp ý đoạn văn theo cặp và tự viết kế hoạch sửa lỗi cá nhân."
+      },
+      {
+        "label": "Cuối tiết 3",
+        "text": "Giáo viên cho học sinh làm bài kiểm tra viết 15 phút chấm điểm để ghi vào sổ theo dõi và tổng kết mức độ đạt yêu cầu cần đạt của chủ đề."
+      },
+      {
+        "label": "Sau khi chấm bài tiết 3",
+        "text": "Một số học sinh đề nghị giáo viên lấy kết quả chấm chéo ở tiết 2 thay cho điểm kiểm tra 15 phút nhằm giảm áp lực thi cử."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về triết lí và hình thức đánh giá trong tình huống trên:",
     "statements": [
@@ -56,7 +68,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "d",
         "key": "d",
-        "text": "Đề nghị ở nhiệm vụ 4 là phương án tối ưu để tăng tính công bằng và độ tin cậy của điểm kiểm tra thường xuyên vì đánh giá đồng đẳng có sự tham gia của nhiều học sinh.",
+        "text": "Đề nghị sau khi chấm bài tiết 3 là phương án tối ưu để tăng tính công bằng và độ tin cậy của điểm kiểm tra thường xuyên vì đánh giá đồng đẳng có sự tham gia của nhiều học sinh.",
         "answer": false,
         "cognitiveLevel": "van-dung-cao",
         "explanation": "Sai. đánh giá đồng đẳng ở tiết 2 nhằm rèn năng lực tự điều chỉnh trong quá trình học, dễ bị chi phối bởi cảm tính hoặc mức hiểu tiêu chí không đều giữa các học sinh; dùng điểm bạn chấm thay thế điểm xác nhận của giáo viên sẽ làm suy giảm độ tin cậy và tính công bằng.",
@@ -81,10 +93,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Khi dạy chủ đề **Acid – Base và độ pH của đất** (Khoa học tự nhiên 8), giáo viên thiết kế nhiệm vụ đánh giá theo khung **GRASPS**, yêu cầu học sinh đóng vai **kĩ thuật viên nông nghiệp** thực hiện 4 bước sau:",
     "tasks": [
-      "Lấy mẫu đất thực tế tại vườn trường và tiến hành đo độ pH bằng giấy chỉ thị theo đúng quy trình an toàn.",
-      "Đối chiếu kết quả đo pH với bảng yêu cầu sinh trưởng của các loại rau màu để chẩn đoán tình trạng chua, kiềm của đất.",
-      "Viết **Phiếu tư vấn cải tạo đất** gửi ban quản lí vườn trường kèm giải thích cơ sở khoa học.",
-      "Sử dụng bộ tiêu chí công khai gồm 4 mức độ chất lượng để học sinh tự rà soát trước khi nộp và giáo viên chấm sản phẩm."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Lấy mẫu đất thực tế tại vườn trường và tiến hành đo độ pH bằng giấy chỉ thị theo đúng quy trình an toàn."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Đối chiếu kết quả đo pH với bảng yêu cầu sinh trưởng của các loại rau màu để chẩn đoán tình trạng chua, kiềm của đất."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Viết **Phiếu tư vấn cải tạo đất** gửi ban quản lí vườn trường kèm giải thích cơ sở khoa học."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Sử dụng bộ tiêu chí công khai gồm 4 mức độ chất lượng để học sinh tự rà soát trước khi nộp và giáo viên chấm sản phẩm."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về bản chất đánh giá năng lực và thiết kế nhiệm vụ trong tình huống trên:",
     "statements": [
@@ -140,10 +164,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Sau bài kiểm tra định kì giữa học kì I môn Toán 7, giáo viên phân tích kết quả và triển khai chuỗi 4 hoạt động phản hồi – điều chỉnh như sau:",
     "tasks": [
-      "Thống kê tỉ lệ đạt theo từng câu hỏi cho thấy 75% học sinh làm tốt phần tính toán số hữu tỉ nhưng 55% học sinh mắc lỗi ở bài toán giải quyết vấn đề thực tế.",
-      "Trả bài sau 2 ngày kèm nhận xét cụ thể lỗi lập luận vào từng bài làm và không công bố điểm số cá nhân trước cả lớp.",
-      "Dành 20 phút chữa lỗi phổ biến chung, đồng thời tổ chức nhóm hỗ trợ tăng cường cho các em còn yếu ở tiết luyện tập kế tiếp.",
-      "Điều chỉnh lại trọng tâm ôn tập giữa học kì II bằng cách tăng dần bài tập gắn với bối cảnh thực tế cho toàn lớp."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Thống kê tỉ lệ đạt theo từng câu hỏi cho thấy 75% học sinh làm tốt phần tính toán số hữu tỉ nhưng 55% học sinh mắc lỗi ở bài toán giải quyết vấn đề thực tế."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Trả bài sau 2 ngày kèm nhận xét cụ thể lỗi lập luận vào từng bài làm và không công bố điểm số cá nhân trước cả lớp."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Dành 20 phút chữa lỗi phổ biến chung, đồng thời tổ chức nhóm hỗ trợ tăng cường cho các em còn yếu ở tiết luyện tập kế tiếp."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Điều chỉnh lại trọng tâm ôn tập giữa học kì II bằng cách tăng dần bài tập gắn với bối cảnh thực tế cho toàn lớp."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về quy trình tám bước và nguyên tắc đánh giá trong tình huống trên:",
     "statements": [
@@ -202,10 +238,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Cuối học kì I năm học 2025–2026, giáo viên chủ nhiệm lớp 7 phối hợp cùng giáo viên bộ môn rà soát hoạt động đánh giá học sinh Minh theo **Thông tư 22/2021/TT-BGDĐT** qua 4 minh chứng sau:",
     "tasks": [
-      "Ở các môn Giáo dục thể chất, Nghệ thuật (Âm nhạc, Mĩ thuật), Nội dung giáo dục của địa phương và Hoạt động trải nghiệm – hướng nghiệp, kết quả học tập của Minh được đánh giá bằng nhận xét theo hai mức **Đạt** và **Chưa đạt**.",
-      "Ở môn Khoa học tự nhiên, giáo viên thực hiện đánh giá thường xuyên qua hỏi – đáp, thí nghiệm, sản phẩm học tập kèm nhận xét nói/viết; đồng thời tổ chức 01 lần đánh giá giữa kì (bài thực hành) và 01 lần đánh giá cuối kì (bài kiểm tra viết).",
-      "Ở môn Ngữ văn, một giáo viên đề nghị chỉ nhập điểm số các bài kiểm tra theo thang điểm 10 vào sổ theo dõi mà bỏ qua phần nhận xét ưu điểm, hạn chế vì đã có điểm trung bình môn phản ánh kết quả.",
-      "Khi đánh giá kết quả rèn luyện học kì I của Minh theo 4 mức (**Tốt, Khá, Đạt, Chưa đạt**), giáo viên chủ nhiệm phối hợp các giáo viên bộ môn căn cứ vào yêu cầu cần đạt về phẩm chất chủ yếu, năng lực chung và năng lực đặc thù, đồng thời trao đổi riêng với Minh và gia đình về sự tiến bộ thay vì so sánh em với các bạn trong lớp."
+      {
+        "label": "Minh chứng 1",
+        "text": "Ở các môn Giáo dục thể chất, Nghệ thuật (Âm nhạc, Mĩ thuật), Nội dung giáo dục của địa phương và Hoạt động trải nghiệm – hướng nghiệp, kết quả học tập của Minh được đánh giá bằng nhận xét theo hai mức **Đạt** và **Chưa đạt**."
+      },
+      {
+        "label": "Minh chứng 2",
+        "text": "Ở môn Khoa học tự nhiên, giáo viên thực hiện đánh giá thường xuyên qua hỏi – đáp, thí nghiệm, sản phẩm học tập kèm nhận xét nói/viết; đồng thời tổ chức 01 lần đánh giá giữa kì (bài thực hành) và 01 lần đánh giá cuối kì (bài kiểm tra viết)."
+      },
+      {
+        "label": "Minh chứng 3",
+        "text": "Ở môn Ngữ văn, một giáo viên đề nghị chỉ nhập điểm số các bài kiểm tra theo thang điểm 10 vào sổ theo dõi mà bỏ qua phần nhận xét ưu điểm, hạn chế vì đã có điểm trung bình môn phản ánh kết quả."
+      },
+      {
+        "label": "Minh chứng 4",
+        "text": "Khi đánh giá kết quả rèn luyện học kì I của Minh theo 4 mức (**Tốt, Khá, Đạt, Chưa đạt**), giáo viên chủ nhiệm phối hợp các giáo viên bộ môn căn cứ vào yêu cầu cần đạt về phẩm chất chủ yếu, năng lực chung và năng lực đặc thù, đồng thời trao đổi riêng với Minh và gia đình về sự tiến bộ thay vì so sánh em với các bạn trong lớp."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về hoạt động đánh giá học sinh Minh theo Thông tư 22/2021/TT-BGDĐT:",
     "statements": [
@@ -261,17 +309,29 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong chủ đề **Cách mạng tháng Tám năm 1945** (Lịch sử và Địa lí 9), giáo viên thiết kế phối hợp 4 hoạt động đánh giá như sau:",
     "tasks": [
-      "**Trong tiết học (Hỏi – đáp):** Giáo viên đặt chuỗi câu hỏi gợi mở dẫn dắt học sinh phân tích thời cơ lịch sử, giữ 4 giây chờ trước khi gọi xen kẽ nhiều học sinh ở các mức độ học lực khác nhau.",
-      "**Cuối chủ đề (Kiểm tra viết 25 phút):** Đề gồm 8 câu hỏi nhiều lựa chọn kiểm tra mốc sự kiện, nguyên nhân và 1 câu tự luận mở yêu cầu đánh giá nghệ thuật chớp thời cơ.",
-      "**Trước khi chấm câu tự luận mở:** Giáo viên soạn sẵn bảng tiêu chí chấm điểm gồm 3 phương diện: tính chính xác của dẫn chứng lịch sử, chiều sâu lập luận và cấu trúc trình bày.",
-      "**Sau khi chấm thử 5 bài đầu:** Nhận thấy nhiều học sinh viết dài nhưng chỉ chép lại diễn biến mà thiếu lập luận đánh giá, giáo viên cân nhắc thay câu tự luận mở bằng 4 câu điền vào chỗ trống năm sự kiện cho lớp học sau."
+      {
+        "label": "Trong tiết học (Hỏi – đáp)",
+        "text": "Giáo viên đặt chuỗi câu hỏi gợi mở dẫn dắt học sinh phân tích thời cơ lịch sử, giữ 4 giây chờ trước khi gọi xen kẽ nhiều học sinh ở các mức độ học lực khác nhau."
+      },
+      {
+        "label": "Cuối chủ đề (Kiểm tra viết 25 phút)",
+        "text": "Đề gồm 8 câu hỏi nhiều lựa chọn kiểm tra mốc sự kiện, nguyên nhân và 1 câu tự luận mở yêu cầu đánh giá nghệ thuật chớp thời cơ."
+      },
+      {
+        "label": "Trước khi chấm câu tự luận mở",
+        "text": "Giáo viên soạn sẵn bảng tiêu chí chấm điểm gồm 3 phương diện: tính chính xác của dẫn chứng lịch sử, chiều sâu lập luận và cấu trúc trình bày."
+      },
+      {
+        "label": "Sau khi chấm thử 5 bài đầu",
+        "text": "Nhận thấy nhiều học sinh viết dài nhưng chỉ chép lại diễn biến mà thiếu lập luận đánh giá, giáo viên cân nhắc thay câu tự luận mở bằng 4 câu điền vào chỗ trống năm sự kiện cho lớp học sau."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về sự phối hợp phương pháp và công cụ đánh giá trong tình huống trên:",
     "statements": [
       {
         "id": "a",
         "key": "a",
-        "text": "Chuỗi câu hỏi dẫn dắt học sinh phân tích tư liệu lịch sử ở nhiệm vụ 1 thuộc dạng hỏi – đáp tổng kết nhằm kiểm tra mức độ ghi nhớ cuối bài.",
+        "text": "Chuỗi câu hỏi dẫn dắt học sinh phân tích tư liệu lịch sử trong tiết học thuộc dạng hỏi – đáp tổng kết nhằm kiểm tra mức độ ghi nhớ cuối bài.",
         "answer": false,
         "cognitiveLevel": "nhan-biet",
         "explanation": "Sai. hỏi – đáp dẫn dắt học sinh từng bước phân tích, rút ra nhận xét trong quá trình hình thành kiến thức thuộc dạng hỏi – đáp gợi mở, không phải hỏi – đáp tổng kết (dùng để hệ thống hóa kiến thức sau khi học xong).",
@@ -289,7 +349,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "c",
         "key": "c",
-        "text": "Việc xây dựng sẵn bảng tiêu chí chấm ở nhiệm vụ 3 là bắt buộc đối với câu tự luận mở nhằm kiểm soát tính chủ quan của người chấm và tăng độ tin cậy của điểm số.",
+        "text": "Việc xây dựng sẵn bảng tiêu chí chấm trước khi chấm câu tự luận mở là bắt buộc đối với câu tự luận mở nhằm kiểm soát tính chủ quan của người chấm và tăng độ tin cậy của điểm số.",
         "answer": true,
         "cognitiveLevel": "van-dung",
         "explanation": "Đúng. Tự luận mở cho phép học sinh tự do tổ chức lập luận nên dễ bị ảnh hưởng bởi cảm tính khi chấm; bảng tiêu chí (Rubric/hướng dẫn chấm) rõ ràng giúp thống nhất chuẩn đánh giá và bảo đảm độ tin cậy."
@@ -297,7 +357,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "d",
         "key": "d",
-        "text": "Phương án thay câu tự luận mở bằng 4 câu điền vào chỗ trống năm sự kiện ở nhiệm vụ 4 giúp vừa nâng cao độ tin cậy chấm điểm vừa giữ nguyên tính giá trị đo lường năng lực lập luận lịch sử.",
+        "text": "Phương án thay câu tự luận mở bằng 4 câu điền vào chỗ trống năm sự kiện sau khi chấm thử 5 bài đầu giúp vừa nâng cao độ tin cậy chấm điểm vừa giữ nguyên tính giá trị đo lường năng lực lập luận lịch sử.",
         "answer": false,
         "cognitiveLevel": "van-dung-cao",
         "explanation": "Sai. câu điền vào chỗ trống năm sự kiện có thể chấm khách quan và nhanh hơn, nhưng chỉ đo được khả năng tái hiện trí nhớ ngắn hạn, làm mất tính giá trị đo lường năng lực lập luận và đánh giá sự kiện lịch sử; giải pháp đúng là giữ câu tự luận mở và hướng dẫn rõ hơn yêu cầu lập luận trong đề hoặc quá trình dạy học.",
@@ -323,10 +383,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong tiết thực hành **Lắp mạch điện đơn giản** (Công nghệ 8) với lớp 36 học sinh chia thành 6 nhóm, giáo viên triển khai hoạt động quan sát đánh giá qua 4 nhiệm vụ:",
     "tasks": [
-      "Thiết kế **Bảng kiểm** gồm 6 chỉ báo thao tác an toàn điện đã xác định trước để theo dõi lần lượt từng nhóm trong quá trình thực hành.",
-      "Mang theo phiếu **Ghi chép các sự kiện thường nhật** để lưu nhanh các hành vi hợp tác nổi bật hoặc sự cố phát sinh ngoài dự kiến.",
-      "Khi thấy một nhóm nối nhầm cực nguồn ở phút đầu, giáo viên đặt 1 câu hỏi gợi mở và tiếp tục theo dõi cách nhóm tự phát hiện, điều chỉnh mạch.",
-      "Cuối tiết, giáo viên dự định gộp kết quả quan sát 1 tiết học với điểm sản phẩm mạch điện sáng đèn để chấm điểm kĩ năng thực hành cho từng cá nhân."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Thiết kế **Bảng kiểm** gồm 6 chỉ báo thao tác an toàn điện đã xác định trước để theo dõi lần lượt từng nhóm trong quá trình thực hành."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Mang theo phiếu **Ghi chép các sự kiện thường nhật** để lưu nhanh các hành vi hợp tác nổi bật hoặc sự cố phát sinh ngoài dự kiến."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Khi thấy một nhóm nối nhầm cực nguồn ở phút đầu, giáo viên đặt 1 câu hỏi gợi mở và tiếp tục theo dõi cách nhóm tự phát hiện, điều chỉnh mạch."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Cuối tiết, giáo viên dự định gộp kết quả quan sát 1 tiết học với điểm sản phẩm mạch điện sáng đèn để chấm điểm kĩ năng thực hành cho từng cá nhân."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về việc tổ chức phương pháp quan sát trong tình huống trên:",
     "statements": [
@@ -383,10 +455,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Khi thẩm định bản dự thảo đề kiểm tra định kì môn Sinh học 10 gồm 4 dạng câu hỏi trắc nghiệm khách quan, tổ chuyên môn ghi nhận 4 chi tiết kĩ thuật sau:",
     "tasks": [
-      "**Câu 1 (Câu hỏi nhiều lựa chọn):** Phần câu dẫn viết \"Phát biểu nào sau đây KHÔNG phải là đặc điểm KHÔNG có ở tế bào nhân sơ?\" và phương án D ghi \"Tất cả các phương án trên đều sai\".",
-      "**Câu 2 (Đúng/Sai):** Một nhận định viết \"Ti thể có màng kép và là nơi duy nhất trong tế bào diễn ra quá trình quang hợp\".",
-      "**Câu 3 (Ghép đôi):** Cột dẫn gồm 4 bào quan, cột trả lời gồm 6 chức năng cùng nhóm nội dung tế bào học và trình bày trọn vẹn trong cùng một trang giấy.",
-      "**Câu 4 (Trả lời ngắn):** Bài toán tính tỉ lệ phần trăm có ghi rõ \"Làm tròn kết quả đến một chữ số thập phân\" nhưng không nêu rõ đơn vị ghi kết quả (ghi `%` hay số thập phân)."
+      {
+        "label": "Câu 1 (Nhiều lựa chọn)",
+        "text": "Phần câu dẫn viết \"Phát biểu nào sau đây KHÔNG phải là đặc điểm KHÔNG có ở tế bào nhân sơ?\" và phương án D ghi \"Tất cả các phương án trên đều sai\"."
+      },
+      {
+        "label": "Câu 2 (Đúng/Sai)",
+        "text": "Một nhận định viết \"Ti thể có màng kép và là nơi duy nhất trong tế bào diễn ra quá trình quang hợp\"."
+      },
+      {
+        "label": "Câu 3 (Ghép đôi)",
+        "text": "Cột dẫn gồm 4 bào quan, cột trả lời gồm 6 chức năng cùng nhóm nội dung tế bào học và trình bày trọn vẹn trong cùng một trang giấy."
+      },
+      {
+        "label": "Câu 4 (Trả lời ngắn)",
+        "text": "Bài toán tính tỉ lệ phần trăm có ghi rõ \"Làm tròn kết quả đến một chữ số thập phân\" nhưng không nêu rõ đơn vị ghi kết quả (ghi `%` hay số thập phân)."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định thẩm định kĩ thuật biên soạn câu hỏi đối với 4 câu trên:",
     "statements": [
@@ -441,9 +525,18 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Khi biên soạn bộ câu hỏi trắc nghiệm khách quan cho bài kiểm tra môn Lịch sử lớp 10, một giáo viên xây dựng hai câu hỏi mẫu và nhờ tổ chuyên môn thẩm định trước khi sử dụng:",
     "tasks": [
-      "Câu 1 (Nhiều lựa chọn): \"Nguyên nhân nào sau đây KHÔNG phải là không góp phần dẫn đến thắng lợi của cuộc khởi nghĩa?\" kèm 4 phương án trong đó phương án đúng dài gấp đôi 3 phương án nhiễu.",
-      "Câu 2 (Nhiều lựa chọn): Câu dẫn kết thúc bằng từ \"một\", nhưng chỉ có phương án C mở đầu bằng danh từ phù hợp ngữ pháp, còn 3 phương án nhiễu đều mở đầu bằng động từ.",
-      "Câu 3 (Điền khuyết): Đục 4 chỗ trống liên tiếp trong cùng một câu văn ngắn khiến người đọc không rõ câu đang hỏi về thời kì lịch sử nào."
+      {
+        "label": "Câu 1 (Nhiều lựa chọn)",
+        "text": "\"Nguyên nhân nào sau đây KHÔNG phải là không góp phần dẫn đến thắng lợi của cuộc khởi nghĩa?\" kèm 4 phương án trong đó phương án đúng dài gấp đôi 3 phương án nhiễu."
+      },
+      {
+        "label": "Câu 2 (Nhiều lựa chọn)",
+        "text": "Câu dẫn kết thúc bằng từ \"một\", nhưng chỉ có phương án C mở đầu bằng danh từ phù hợp ngữ pháp, còn 3 phương án nhiễu đều mở đầu bằng động từ."
+      },
+      {
+        "label": "Câu 3 (Điền khuyết)",
+        "text": "Đục 4 chỗ trống liên tiếp trong cùng một câu văn ngắn khiến người đọc không rõ câu đang hỏi về thời kì lịch sử nào."
+      }
     ],
     "prompt": "Hãy xác định tính Đúng hoặc Sai của các nhận định thẩm định kĩ thuật đối với 3 câu hỏi mẫu trên:",
     "statements": [
@@ -501,10 +594,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Giáo viên Giáo dục công dân lớp 9 thiết kế một bài tập đánh giá chủ đề **Tiêu dùng thông minh** với 4 phần thiết kế sau:",
     "tasks": [
-      "**Mục tiêu & Ngữ cảnh:** Xác định mục tiêu phân tích và ra quyết định tiêu dùng; đưa tình huống học sinh có 1.000.000 đồng mua đồ dùng học tập trước nhiều chương trình giảm giá hấp dẫn nhưng không thật sự thiết yếu.",
-      "**Yêu cầu & Sản phẩm:** Yêu cầu học sinh phân tích tiêu chí lựa chọn, đề xuất phương án chi tiêu và lập luận bảo vệ quyết định bằng đoạn viết 150–200 chữ hoặc sơ đồ tư duy.",
-      "**Điều kiện & Tiêu chí:** Làm việc cá nhân trong 15 phút, chấm theo bảng 3 tiêu chí Đạt/Chưa đạt (cân đối ngân sách, phân biệt nhu cầu – mong muốn, lập luận hợp lí).",
-      "**Dự định điều chỉnh:** Để khuyến khích học sinh viết tự do hơn, giáo viên cân nhắc ẩn bảng 3 tiêu chí cho đến khi thu bài xong mới dùng để chấm."
+      {
+        "label": "Mục tiêu & Ngữ cảnh",
+        "text": "Xác định mục tiêu phân tích và ra quyết định tiêu dùng; đưa tình huống học sinh có 1.000.000 đồng mua đồ dùng học tập trước nhiều chương trình giảm giá hấp dẫn nhưng không thật sự thiết yếu."
+      },
+      {
+        "label": "Yêu cầu & Sản phẩm",
+        "text": "Yêu cầu học sinh phân tích tiêu chí lựa chọn, đề xuất phương án chi tiêu và lập luận bảo vệ quyết định bằng đoạn viết 150–200 chữ hoặc sơ đồ tư duy."
+      },
+      {
+        "label": "Điều kiện & Tiêu chí",
+        "text": "Làm việc cá nhân trong 15 phút, chấm theo bảng 3 tiêu chí Đạt/Chưa đạt (cân đối ngân sách, phân biệt nhu cầu – mong muốn, lập luận hợp lí)."
+      },
+      {
+        "label": "Dự định điều chỉnh",
+        "text": "Để khuyến khích học sinh viết tự do hơn, giáo viên cân nhắc ẩn bảng 3 tiêu chí cho đến khi thu bài xong mới dùng để chấm."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về cấu trúc bài tập và định hướng đánh giá năng lực trong tình huống trên:",
     "statements": [
@@ -539,7 +644,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "d",
         "key": "d",
-        "text": "Dự định ẩn bảng 3 tiêu chí cho đến sau khi thu bài ở nhiệm vụ 4 sẽ giúp tăng tính giá trị của bài tập vì đo được phản ứng tự nhiên nhất của học sinh mà không bị định hướng trước.",
+        "text": "Dự định ẩn bảng 3 tiêu chí cho đến sau khi thu bài ở phần Dự định điều chỉnh sẽ giúp tăng tính giá trị của bài tập vì đo được phản ứng tự nhiên nhất của học sinh mà không bị định hướng trước.",
         "answer": false,
         "cognitiveLevel": "van-dung-cao",
         "explanation": "Sai. ẩn tiêu chí không làm tăng tính giá trị mà gây bất công và làm nhiễu kết quả vì học sinh có thể mất điểm do hiểu sai kỳ vọng trình bày thay vì thiếu năng lực tiêu dùng thông minh; công khai tiêu chí trước khi làm bài giúp bảo đảm tính công bằng và tính minh bạch.",
@@ -564,17 +669,29 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong dự án môn Ngữ văn lớp 8 **Tập san giới thiệu văn học địa phương** (thời lượng 2 tuần), giáo viên thiết kế hệ thống công cụ đánh giá gồm 4 thành phần:",
     "tasks": [
-      "**Bảng kiểm (5 mục Có/Không):** Dùng vào cuối tuần 1 để rà soát nhanh tiến độ nộp bản thảo, đủ số bài viết và có trích dẫn nguồn.",
-      "**Thang đánh giá dạng mô tả (4 mức):** Dùng để các thành viên đánh giá mức độ tham gia và phối hợp thảo luận nhóm.",
-      "**Phiếu đánh giá theo tiêu chí (Rubric phân tích gồm 4 tiêu chí × 4 mức độ):** Công bố từ đầu dự án để chấm cuốn tập san hoàn chỉnh cuối tuần 2.",
-      "**Đề xuất điều chỉnh từ đồng nghiệp:** Một giáo viên góp ý nên chuyển Rubric phân tích 4 mức sang Rubric tổng thể 7 mức để phân hóa điểm chi tiết hơn cho từng bài."
+      {
+        "label": "Bảng kiểm (5 mục)",
+        "text": "Dùng vào cuối tuần 1 để rà soát nhanh tiến độ nộp bản thảo, đủ số bài viết và có trích dẫn nguồn."
+      },
+      {
+        "label": "Thang mô tả (4 mức)",
+        "text": "Dùng để các thành viên đánh giá mức độ tham gia và phối hợp thảo luận nhóm."
+      },
+      {
+        "label": "Rubric phân tích (4×4)",
+        "text": "Công bố từ đầu dự án để chấm cuốn tập san hoàn chỉnh cuối tuần 2."
+      },
+      {
+        "label": "Đề xuất điều chỉnh",
+        "text": "Một giáo viên góp ý nên chuyển Rubric phân tích 4 mức sang Rubric tổng thể 7 mức để phân hóa điểm chi tiết hơn cho từng bài."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về việc lựa chọn và nâng cao hiệu quả các công cụ đánh giá trong tình huống trên:",
     "statements": [
       {
         "id": "a",
         "key": "a",
-        "text": "Sử dụng Bảng kiểm (Có/Không) ở nhiệm vụ 1 phù hợp để xác nhận nhanh sự hiện diện của các yêu cầu tối thiểu về tiến độ và quy cách trích dẫn ở giai đoạn trung gian.",
+        "text": "Sử dụng Bảng kiểm (Có/Không) ở cuối tuần 1 phù hợp để xác nhận nhanh sự hiện diện của các yêu cầu tối thiểu về tiến độ và quy cách trích dẫn ở giai đoạn trung gian.",
         "answer": true,
         "cognitiveLevel": "nhan-biet",
         "explanation": "Đúng. Bảng kiểm là công cụ tối ưu để kiểm tra các chỉ báo nhị phân (đã thực hiện/chưa thực hiện) đối với quy trình hoặc yêu cầu bắt buộc."
@@ -582,7 +699,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "b",
         "key": "b",
-        "text": "Thang đánh giá dạng mô tả ở nhiệm vụ 2 có độ tin cậy thấp hơn thang đánh giá dạng số thuần túy vì diễn giải bằng lời dễ dài dòng và khó cộng điểm trung bình.",
+        "text": "Thang đánh giá dạng mô tả (4 mức) có độ tin cậy thấp hơn thang đánh giá dạng số thuần túy vì diễn giải bằng lời dễ dài dòng và khó cộng điểm trung bình.",
         "answer": false,
         "cognitiveLevel": "thong-hieu",
         "explanation": "Sai. thang đánh giá dạng mô tả diễn giải rõ ràng biểu hiện hành vi ở từng mức độ nên giúp người chấm hiểu nhất quán và ít cảm tính hơn nhiều so với thang chỉ ghi các con số trần (1–5).",
@@ -602,7 +719,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "d",
         "key": "d",
-        "text": "Đề xuất ở nhiệm vụ 4 không phù hợp về mặt kĩ thuật thiết kế vì chia tới 7 mức độ sẽ làm mờ ranh giới mô tả giữa các mức liền kề, gây khó phân biệt khi chấm và làm giảm độ tin cậy giữa các người đánh giá.",
+        "text": "Đề xuất điều chỉnh từ đồng nghiệp không phù hợp về mặt kĩ thuật thiết kế vì chia tới 7 mức độ sẽ làm mờ ranh giới mô tả giữa các mức liền kề, gây khó phân biệt khi chấm và làm giảm độ tin cậy giữa các người đánh giá.",
         "answer": true,
         "cognitiveLevel": "van-dung-cao",
         "explanation": "Đúng. Theo kĩ thuật xây dựng Rubric chuẩn, số mức độ chất lượng tối ưu thường nằm trong khoảng 3–5 mức; chia quá 5 mức (như 7 mức) khiến ngôn từ mô tả bị chồng lấn, khó phân định ranh giới và làm giảm độ tin cậy của kết quả chấm."
@@ -626,10 +743,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong học kì II môn Tiếng Anh lớp 11, giáo viên hướng dẫn mỗi học sinh xây dựng một **Hồ sơ học tập điện tử (e-Portfolio)** lưu trên nền tảng học tập trực tuyến với 4 thành phần:",
     "tasks": [
-      "Bản kế hoạch mục tiêu học tập cá nhân xác lập ngay từ đầu học kì.",
-      "4 bài viết luận lưu đủ tiến trình từ bản nháp đầu đến bản sửa cuối sau phản hồi, kèm nhật kí tự phản tư ngắn sau mỗi bài.",
-      "Mục học sinh tự tuyển chọn 2 sản phẩm tâm đắc nhất (gồm 1 bài luận và 1 video thuyết trình 3 phút) để báo cáo cuối kì.",
-      "Bảng tiêu chí chấm hồ sơ công khai đánh giá đồng thời sự tiến bộ qua các bản nháp, chất lượng sản phẩm tuyển chọn và chiều sâu tự phản tư."
+      {
+        "label": "Thành phần 1",
+        "text": "Bản kế hoạch mục tiêu học tập cá nhân xác lập ngay từ đầu học kì."
+      },
+      {
+        "label": "Thành phần 2",
+        "text": "4 bài viết luận lưu đủ tiến trình từ bản nháp đầu đến bản sửa cuối sau phản hồi, kèm nhật kí tự phản tư ngắn sau mỗi bài."
+      },
+      {
+        "label": "Thành phần 3",
+        "text": "Mục học sinh tự tuyển chọn 2 sản phẩm tâm đắc nhất (gồm 1 bài luận và 1 video thuyết trình 3 phút) để báo cáo cuối kì."
+      },
+      {
+        "label": "Thành phần 4",
+        "text": "Bảng tiêu chí chấm hồ sơ công khai đánh giá đồng thời sự tiến bộ qua các bản nháp, chất lượng sản phẩm tuyển chọn và chiều sâu tự phản tư."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về việc thiết kế và khai thác Hồ sơ học tập điện tử trong tình huống trên:",
     "statements": [
@@ -662,7 +791,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "d",
         "key": "d",
-        "text": "Nhiệm vụ 4 giúp khắc phục hạn chế lớn nhất của phương pháp hồ sơ học tập là tính chủ quan và tốn thời gian khi đánh giá tổng hợp nhiều loại minh chứng khác nhau.",
+        "text": "Thành phần 4 giúp khắc phục hạn chế lớn nhất của phương pháp hồ sơ học tập là tính chủ quan và tốn thời gian khi đánh giá tổng hợp nhiều loại minh chứng khác nhau.",
         "answer": true,
         "cognitiveLevel": "van-dung-cao",
         "explanation": "Đúng. Vì hồ sơ học tập chứa minh chứng đa dạng và mang tính cá nhân hóa cao, hạn chế lớn nhất là dễ chấm cảm tính và mất thời gian; việc thiết lập sẵn bảng tiêu chí công khai (Rubric) phân định rõ trọng số cho tiến bộ, sản phẩm và tự phản tư giúp chuẩn hóa quá trình chấm và tăng độ tin cậy."
@@ -684,9 +813,18 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong giờ học môn Toán lớp 7, giáo viên tổ chức một bài kiểm tra viết ngắn 15 phút gồm 8 câu hỏi trắc nghiệm và tự luận ngắn, chấm bài theo thang 10 điểm rồi phân tích kết quả để nhận định mức độ hiểu bài của từng nhóm học sinh trước khi điều chỉnh giáo án tiết kế tiếp.",
     "tasks": [
-      "Khâu biên soạn và cho học sinh làm bộ 8 câu hỏi định sẵn trong 15 phút để thu thập thông tin bài làm.",
-      "Khâu đối chiếu đáp án và gán điểm số cụ thể (ví dụ 6,5 điểm; 8,0 điểm) cho từng bài làm của học sinh.",
-      "Khâu phân tích phổ lỗi sai, nhận định mức đạt mục tiêu và quyết định dành 15 phút tiết sau để ôn tập phần kiến thức còn hổng."
+      {
+        "label": "Khâu 1",
+        "text": "Biên soạn và cho học sinh làm bộ 8 câu hỏi định sẵn trong 15 phút để thu thập thông tin bài làm."
+      },
+      {
+        "label": "Khâu 2",
+        "text": "Đối chiếu đáp án và gán điểm số cụ thể (ví dụ 6,5 điểm; 8,0 điểm) cho từng bài làm của học sinh."
+      },
+      {
+        "label": "Khâu 3",
+        "text": "Phân tích phổ lỗi sai, nhận định mức đạt mục tiêu và quyết định dành 15 phút tiết sau để ôn tập phần kiến thức còn hổng."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về các khái niệm cơ bản trong tình huống trên:",
     "statements": [
@@ -744,10 +882,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong chủ đề **Diện tích hình thang và giải toán thực tế** (Toán lớp 5), giáo viên triển khai chuỗi 4 hoạt động thu thập và xử lí thông tin học tập của học sinh như sau:",
     "tasks": [
-      "Đầu tiết 1, giáo viên phát phiếu 5 câu hỏi trắc nghiệm khách quan chuẩn bị sẵn để khảo sát kiến thức nền về đáy lớn, đáy nhỏ và đường cao của hình thang.",
-      "Trong tiết 2, giáo viên quan sát các nhóm đo kích thước mô hình bồn hoa hình thang bằng thước dây và ghi số điểm hoàn thành từng bước tính trên thang 10 vào sổ theo dõi cá nhân.",
-      "Cuối tiết 2, giáo viên đối chiếu bài làm và ghi chép quan sát với yêu cầu cần đạt, nhận định em An thuộc công thức nhưng hay nhầm đơn vị đo diện tích, đồng thời ghi lời khuyên cụ thể cho em.",
-      "Kết thúc chủ đề, giáo viên dùng nhận định quá trình để bổ sung bài tập đổi đơn vị đo cho nhóm học sinh còn yếu ở tiết luyện tập kế tiếp."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Đầu tiết 1, giáo viên phát phiếu 5 câu hỏi trắc nghiệm khách quan chuẩn bị sẵn để khảo sát kiến thức nền về đáy lớn, đáy nhỏ và đường cao của hình thang."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Trong tiết 2, giáo viên quan sát các nhóm đo kích thước mô hình bồn hoa hình thang bằng thước dây và ghi số điểm hoàn thành từng bước tính trên thang 10 vào sổ theo dõi cá nhân."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Cuối tiết 2, giáo viên đối chiếu bài làm và ghi chép quan sát với yêu cầu cần đạt, nhận định em An thuộc công thức nhưng hay nhầm đơn vị đo diện tích, đồng thời ghi lời khuyên cụ thể cho em."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Kết thúc chủ đề, giáo viên dùng nhận định quá trình để bổ sung bài tập đổi đơn vị đo cho nhóm học sinh còn yếu ở tiết luyện tập kế tiếp."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về các khái niệm cơ bản và quy định pháp lí trong tình huống trên:",
     "statements": [
@@ -806,10 +956,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong học kì I môn **Tin học lớp 10** (chủ đề *Lập trình Python cơ bản: cấu trúc rẽ nhánh và vòng lặp*), tổ chuyên môn và giáo viên thực hiện 4 nhiệm vụ đánh giá sau:",
     "tasks": [
-      "Trước khi dạy vòng lặp, giáo viên cho học sinh phân tích lỗi sai trong 3 đoạn mã có sẵn để phát hiện những em còn hổng kiến thức về biến và biểu thức điều kiện.",
-      "Trong các tiết thực hành phòng máy, giáo viên đi từng bàn xem mã nguồn, góp ý trực tiếp cách đặt điều kiện dừng vòng lặp để học sinh tự sửa lỗi ngay trên máy tính mà không lấy điểm.",
-      "Khi thấy gần 40% học sinh lớp 10A2 lúng túng lúc chuyển từ thuật toán sang mã lệnh, giáo viên bổ sung sơ đồ khối trực quan và thiết kế bài tập phân hóa hai mức độ cho tuần kế tiếp.",
-      "Cuối học kì I, nhà trường tổ chức kiểm tra chung trên máy tính cho toàn khối 10; Ban giám hiệu dùng dữ liệu điểm số để công nhận kết quả học kì, đồng thời lập kế hoạch nâng cấp phòng máy và báo cáo Sở GD&ĐT."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Trước khi dạy vòng lặp, giáo viên cho học sinh phân tích lỗi sai trong 3 đoạn mã có sẵn để phát hiện những em còn hổng kiến thức về biến và biểu thức điều kiện."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Trong các tiết thực hành phòng máy, giáo viên đi từng bàn xem mã nguồn, góp ý trực tiếp cách đặt điều kiện dừng vòng lặp để học sinh tự sửa lỗi ngay trên máy tính mà không lấy điểm."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Khi thấy gần 40% học sinh lớp 10A2 lúng túng lúc chuyển từ thuật toán sang mã lệnh, giáo viên bổ sung sơ đồ khối trực quan và thiết kế bài tập phân hóa hai mức độ cho tuần kế tiếp."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Cuối học kì I, nhà trường tổ chức kiểm tra chung trên máy tính cho toàn khối 10; Ban giám hiệu dùng dữ liệu điểm số để công nhận kết quả học kì, đồng thời lập kế hoạch nâng cấp phòng máy và báo cáo Sở GD&ĐT."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về vai trò và chức năng của đánh giá trong tình huống trên:",
     "statements": [
@@ -868,10 +1030,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong chủ đề **Kĩ thuật bật nhảy xa tại chỗ** (Giáo dục thể chất lớp 6), yêu cầu cần đạt là học sinh thực hiện đúng tư thế chuẩn bị, phối hợp đánh tay – giậm nhảy – tiếp đất an toàn và trung thực khi đo thành tích. Giáo viên triển khai 4 hoạt động đánh giá:",
     "tasks": [
-      "Trước khi kiểm tra, giáo viên công bố phiếu tiêu chí mô tả 3 mức độ thực hiện kĩ thuật và hướng dẫn học sinh cách đo khoảng cách đúng quy chuẩn.",
-      "Dùng phiếu quan sát có tiêu chí cụ thể để theo dõi thao tác bật nhảy của từng học sinh trên hố cát trong 2 lượt thử, ghi nhận cả kĩ thuật phối hợp lẫn mức độ tiến bộ so với buổi đầu.",
-      "Với một học sinh có thể trạng nhỏ nhưng thực hiện đúng quy trình kĩ thuật và tiến bộ rõ rệt, giáo viên vẫn xếp mức Chưa đạt vì em không đạt mốc khoảng cách tối thiểu áp chung theo nhóm học sinh nam cao lớn nhất lớp.",
-      "Do trời mưa ở tiết kiểm tra cuối chủ đề, giáo viên dự định thay thế bài thực hành bật nhảy bằng bài kiểm tra viết 15 câu hỏi nhiều lựa chọn về lí thuyết các giai đoạn bật nhảy để lấy điểm trên thang điểm 10."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Trước khi kiểm tra, giáo viên công bố phiếu tiêu chí mô tả 3 mức độ thực hiện kĩ thuật và hướng dẫn học sinh cách đo khoảng cách đúng quy chuẩn."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Dùng phiếu quan sát có tiêu chí cụ thể để theo dõi thao tác bật nhảy của từng học sinh trên hố cát trong 2 lượt thử, ghi nhận cả kĩ thuật phối hợp lẫn mức độ tiến bộ so với buổi đầu."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Với một học sinh có thể trạng nhỏ nhưng thực hiện đúng quy trình kĩ thuật và tiến bộ rõ rệt, giáo viên vẫn xếp mức Chưa đạt vì em không đạt mốc khoảng cách tối thiểu áp chung theo nhóm học sinh nam cao lớn nhất lớp."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Do trời mưa ở tiết kiểm tra cuối chủ đề, giáo viên dự định thay thế bài thực hành bật nhảy bằng bài kiểm tra viết 15 câu hỏi nhiều lựa chọn về lí thuyết các giai đoạn bật nhảy để lấy điểm trên thang điểm 10."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về các nguyên tắc đánh giá và quy định môn học trong tình huống trên:",
     "statements": [
@@ -927,10 +1101,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong chủ đề **Thiết kế thiệp chúc mừng từ vật liệu tái chế** (Mĩ thuật lớp 4, thời lượng 3 tiết), giáo viên dự kiến triển khai 4 nhiệm vụ đánh giá sau:",
     "tasks": [
-      "Giao học sinh tự thu gom giấy bìa, lá khô, vải vụn sẵn có ở nhà để sáng tạo thiệp gửi tặng người thân nhân dịp ngày lễ của gia đình.",
-      "Yêu cầu học sinh điền phiếu tự đánh giá chi tiết gồm 15 tiêu chí kèm phần tự giải trình vào cuối mỗi tiết trong cả 3 tiết, khiến thời lượng thực hành sáng tạo sản phẩm bị thu hẹp đáng kể.",
-      "Dự định dùng bảng kiểm 5 mục đánh dấu Có/Không để đánh giá đồng thời các tiêu chí về độ hài hòa màu sắc, bố cục và tính sáng tạo của tấm thiệp hoàn chỉnh.",
-      "Nhận xét sản phẩm của em Bảo (mép dán chưa đều nhưng phối màu độc đáo): *\"Ý tưởng phối màu bằng lá khô của em rất sáng tạo; ở mép dán góc phải em hãy phết hồ mỏng hơn và miết nhẹ tay để tấm thiệp phẳng đẹp hơn nữa nhé!\"*."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Giao học sinh tự thu gom giấy bìa, lá khô, vải vụn sẵn có ở nhà để sáng tạo thiệp gửi tặng người thân nhân dịp ngày lễ của gia đình."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Yêu cầu học sinh điền phiếu tự đánh giá chi tiết gồm 15 tiêu chí kèm phần tự giải trình vào cuối mỗi tiết trong cả 3 tiết, khiến thời lượng thực hành sáng tạo sản phẩm bị thu hẹp đáng kể."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Dự định dùng bảng kiểm 5 mục đánh dấu Có/Không để đánh giá đồng thời các tiêu chí về độ hài hòa màu sắc, bố cục và tính sáng tạo của tấm thiệp hoàn chỉnh."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Nhận xét sản phẩm của em Bảo (mép dán chưa đều nhưng phối màu độc đáo): *\"Ý tưởng phối màu bằng lá khô của em rất sáng tạo; ở mép dán góc phải em hãy phết hồ mỏng hơn và miết nhẹ tay để tấm thiệp phẳng đẹp hơn nữa nhé!\"*."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về tình huống trên:",
     "statements": [
@@ -988,10 +1174,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong chủ đề **Xây dựng kế hoạch hướng nghiệp và phục vụ cộng đồng** (Hoạt động trải nghiệm, hướng nghiệp lớp 11), nhà trường và giáo viên triển khai 4 nhiệm vụ đánh giá sau:",
     "tasks": [
-      "Mỗi học sinh lập hồ sơ khám phá sở thích nghề nghiệp cá nhân và tự đối chiếu với bộ tiêu chí mẫu để xác định hai điểm mạnh, một điểm cần rèn luyện.",
-      "Học sinh chia nhóm 5 người tổ chức buổi truyền thông phân loại rác tại khu dân cư; giáo viên dùng phiếu đánh giá theo tiêu chí (Rubric) cho sản phẩm nhóm kết hợp phiếu đánh giá đóng góp cá nhân và ghi chép quan sát.",
-      "Cuối học kì II, Ban giám hiệu chủ trì rà soát tổng thể kết quả thực hiện chủ đề trải nghiệm của các lớp trong trường nhằm cải tiến kế hoạch giáo dục nhà trường năm học sau.",
-      "Tại một lớp có sĩ số đông, giáo viên dự định lấy điểm đánh giá đồng đẳng do các thành viên nhóm tự chấm cho nhau làm kết quả chính thức thay cho minh chứng quan sát của giáo viên."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Mỗi học sinh lập hồ sơ khám phá sở thích nghề nghiệp cá nhân và tự đối chiếu với bộ tiêu chí mẫu để xác định hai điểm mạnh, một điểm cần rèn luyện."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Học sinh chia nhóm 5 người tổ chức buổi truyền thông phân loại rác tại khu dân cư; giáo viên dùng phiếu đánh giá theo tiêu chí (Rubric) cho sản phẩm nhóm kết hợp phiếu đánh giá đóng góp cá nhân và ghi chép quan sát."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Cuối học kì II, Ban giám hiệu chủ trì rà soát tổng thể kết quả thực hiện chủ đề trải nghiệm của các lớp trong trường nhằm cải tiến kế hoạch giáo dục nhà trường năm học sau."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Tại một lớp có sĩ số đông, giáo viên dự định lấy điểm đánh giá đồng đẳng do các thành viên nhóm tự chấm cho nhau làm kết quả chính thức thay cho minh chứng quan sát của giáo viên."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về tình huống trên:",
     "statements": [
@@ -1050,10 +1248,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong chủ đề **Các nền văn minh cổ đại phương Đông** (Lịch sử và Địa lí lớp 6), giáo viên thiết kế 4 nhiệm vụ đánh giá có tích hợp công nghệ số như sau:",
     "tasks": [
-      "Giữa tiết học, giáo viên cho cả lớp làm nhanh 5 câu trắc nghiệm trên ứng dụng trực tuyến để xem ngay tỉ lệ sai về điều kiện tự nhiên của Ai Cập và Lưỡng Hà, rồi dừng lại giảng sâu phần còn nhầm lẫn.",
-      "Học sinh tự lập sơ đồ tư duy so sánh thành tựu văn minh trên bảng tương tác trực tuyến, đối chiếu bộ tiêu chí đã thống nhất cùng lớp rồi tự viết ba dòng phản tư về điều đã rõ, điều còn mơ hồ và cách tự bổ sung.",
-      "Cuối chủ đề, học sinh làm bài kiểm tra viết 45 phút trên hệ thống LMS có bật chế độ khóa thẻ trình duyệt để lấy điểm kiểm tra định kì giữa học kì I.",
-      "Trong kế hoạch đánh giá cả học kì, giáo viên dành tỉ trọng thời gian lớn nhất cho các bài kiểm tra tổng kết lấy điểm như Nhiệm vụ 3, còn hoạt động tự phản tư như Nhiệm vụ 2 chỉ tổ chức một lần vào cuối năm."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Giữa tiết học, giáo viên cho cả lớp làm nhanh 5 câu trắc nghiệm trên ứng dụng trực tuyến để xem ngay tỉ lệ sai về điều kiện tự nhiên của Ai Cập và Lưỡng Hà, rồi dừng lại giảng sâu phần còn nhầm lẫn."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Học sinh tự lập sơ đồ tư duy so sánh thành tựu văn minh trên bảng tương tác trực tuyến, đối chiếu bộ tiêu chí đã thống nhất cùng lớp rồi tự viết ba dòng phản tư về điều đã rõ, điều còn mơ hồ và cách tự bổ sung."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Cuối chủ đề, học sinh làm bài kiểm tra viết 45 phút trên hệ thống LMS có bật chế độ khóa thẻ trình duyệt để lấy điểm kiểm tra định kì giữa học kì I."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Trong kế hoạch đánh giá cả học kì, giáo viên dành tỉ trọng thời gian lớn nhất cho các bài kiểm tra tổng kết lấy điểm như Nhiệm vụ 3, còn hoạt động tự phản tư như Nhiệm vụ 2 chỉ tổ chức một lần vào cuối năm."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về tình huống trên:",
     "statements": [
@@ -1109,10 +1319,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong chủ đề **Nói và nghe: Thuyết trình, phản biện về một vấn đề xã hội** (Ngữ văn lớp 10), giáo viên triển khai 4 nhiệm vụ đánh giá sau:",
     "tasks": [
-      "Trước buổi thuyết trình, giáo viên cho học sinh phân tích một bài nói mẫu để làm rõ 4 tiêu chí trong phiếu đánh giá theo tiêu chí (Rubric): lập luận, dẫn chứng thực tế, phong thái diễn đạt và tương tác phản biện.",
-      "Sau mỗi lượt thuyết trình nhóm, một nhóm bạn căn cứ vào phiếu đánh giá theo tiêu chí để nêu hai điểm thuyết phục và một câu hỏi phản biện; nhóm trình bày ghi chép góp ý để chỉnh sửa đề cương bài nói.",
-      "Ngay sau phần trình bày còn ngập ngừng của một học sinh, giáo viên nhận xét trước lớp: *\"Em thiếu sự tự tin bẩm sinh nên phần thuyết trình chưa đạt yêu cầu, cần mạnh dạn hơn ở lần sau\"* mà không nêu cách cải thiện cấu trúc ý hay kĩ thuật nói.",
-      "Để tiết kiệm thời gian chấm cho lớp đông, một đồng nghiệp đề xuất thay thế việc quan sát thuyết trình theo phiếu đánh giá bằng hỏi – đáp nhanh hai câu lí thuyết về bố cục bài nghị luận."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Trước buổi thuyết trình, giáo viên cho học sinh phân tích một bài nói mẫu để làm rõ 4 tiêu chí trong phiếu đánh giá theo tiêu chí (Rubric): lập luận, dẫn chứng thực tế, phong thái diễn đạt và tương tác phản biện."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Sau mỗi lượt thuyết trình nhóm, một nhóm bạn căn cứ vào phiếu đánh giá theo tiêu chí để nêu hai điểm thuyết phục và một câu hỏi phản biện; nhóm trình bày ghi chép góp ý để chỉnh sửa đề cương bài nói."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Ngay sau phần trình bày còn ngập ngừng của một học sinh, giáo viên nhận xét trước lớp: *\"Em thiếu sự tự tin bẩm sinh nên phần thuyết trình chưa đạt yêu cầu, cần mạnh dạn hơn ở lần sau\"* mà không nêu cách cải thiện cấu trúc ý hay kĩ thuật nói."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Để tiết kiệm thời gian chấm cho lớp đông, một đồng nghiệp đề xuất thay thế việc quan sát thuyết trình theo phiếu đánh giá bằng hỏi – đáp nhanh hai câu lí thuyết về bố cục bài nghị luận."
+      }
     ],
     "prompt": "Đánh giá tính Đúng hoặc Sai của các nhận định sau dựa trên tình huống vừa nêu:",
     "statements": [
@@ -1170,10 +1392,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Khi dạy chủ đề **Quản lí tiền và chi tiêu hợp lí** (Giáo dục công dân lớp 7), giáo viên đánh giá năng lực giải quyết vấn đề và phẩm chất *Trách nhiệm, Trung thực* qua 4 nhiệm vụ sau:",
     "tasks": [
-      "Giao tình huống theo mô hình GRASPS: học sinh đóng vai thủ quỹ câu lạc bộ thiện nguyện của lớp, lập bản kế hoạch dự trù thu – chi cho ngân sách 1.500.000 đồng có khoản phát sinh bất ngờ để trình bày trước Ban đại diện cha mẹ học sinh và giáo viên chủ nhiệm nhằm sử dụng quỹ minh bạch theo phiếu đánh giá 4 tiêu chí đã công bố.",
-      "Trong suốt học kì, giáo viên ghi chép ngắn gọn vào sổ theo dõi các sự kiện điển hình về hành vi thực tế của học sinh khi thực hiện trực nhật, giữ lời hứa và ghi chép quỹ lớp.",
-      "Để đánh giá nhanh phẩm chất *Trung thực* trong 15 phút, giáo viên phát bài kiểm tra trắc nghiệm gồm 10 câu hỏi về khái niệm trung thực kèm phiếu để học sinh tự viết bản cam kết rèn luyện.",
-      "Khi thấy một học sinh một lần quên nộp hóa đơn mua phấn viết bảng trị giá 15.000 đồng, giáo viên ghi nhận ngay mức Chưa đạt về phẩm chất *Trung thực* cho học kì đó mà chưa trao đổi tìm hiểu nguyên nhân."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Giao tình huống theo mô hình GRASPS: học sinh đóng vai thủ quỹ câu lạc bộ thiện nguyện của lớp, lập bản kế hoạch dự trù thu – chi cho ngân sách 1.500.000 đồng có khoản phát sinh bất ngờ để trình bày trước Ban đại diện cha mẹ học sinh và giáo viên chủ nhiệm nhằm sử dụng quỹ minh bạch theo phiếu đánh giá 4 tiêu chí đã công bố."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Trong suốt học kì, giáo viên ghi chép ngắn gọn vào sổ theo dõi các sự kiện điển hình về hành vi thực tế của học sinh khi thực hiện trực nhật, giữ lời hứa và ghi chép quỹ lớp."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Để đánh giá nhanh phẩm chất *Trung thực* trong 15 phút, giáo viên phát bài kiểm tra trắc nghiệm gồm 10 câu hỏi về khái niệm trung thực kèm phiếu để học sinh tự viết bản cam kết rèn luyện."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Khi thấy một học sinh một lần quên nộp hóa đơn mua phấn viết bảng trị giá 15.000 đồng, giáo viên ghi nhận ngay mức Chưa đạt về phẩm chất *Trung thực* cho học kì đó mà chưa trao đổi tìm hiểu nguyên nhân."
+      }
     ],
     "prompt": "Xác định mỗi nhận định dưới đây là Đúng hay Sai khi phân tích tình huống trên:",
     "statements": [
@@ -1233,10 +1467,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong chủ đề **Tách chất ra khỏi hỗn hợp** (Khoa học tự nhiên lớp 6), giáo viên đánh giá năng lực *Tìm hiểu tự nhiên* và *Giải quyết vấn đề* qua tình huống xử lí nước đục sau mưa lũ với 4 nhiệm vụ sau:",
     "tasks": [
-      "Học sinh làm việc nhóm thiết kế và lắp ráp mô hình lọc nước đơn giản từ chai nhựa, sỏi, cát, than hoạt tính, bông gòn để làm trong mẫu nước bùn lấy tại ao trường.",
-      "Trong lúc các nhóm thực hành, giáo viên dùng phiếu đánh giá theo tiêu chí (Rubric) mô tả 4 bậc phát triển (Mức 1: làm theo hướng dẫn từng bước; Mức 2: tự lắp đúng thứ tự vật liệu; Mức 3: giải thích vai trò từng lớp lọc và tự điều chỉnh khi nước chảy chậm; Mức 4: tối ưu mô hình và đề xuất lưu ý an toàn nước sau lọc).",
-      "Sau khi xác định nhóm 2 đang ở Mức 2, giáo viên ghi chú: *\"Nhóm đã xếp đúng thứ tự vật liệu; hãy thử thay đổi độ dày lớp cát mịn và giải thích vì sao tốc độ lọc thay đổi để tiến lên Mức 3\"*.",
-      "Khi trao đổi với phụ huynh, giáo viên giải thích rằng bài đánh giá năng lực đòi hỏi cao hơn bài đánh giá kiến thức, kĩ năng chủ yếu ở việc tăng số lượng câu hỏi để bao phủ nhiều nội dung sách giáo khoa hơn."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Học sinh làm việc nhóm thiết kế và lắp ráp mô hình lọc nước đơn giản từ chai nhựa, sỏi, cát, than hoạt tính, bông gòn để làm trong mẫu nước bùn lấy tại ao trường."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Trong lúc các nhóm thực hành, giáo viên dùng phiếu đánh giá theo tiêu chí (Rubric) mô tả 4 bậc phát triển (Mức 1: làm theo hướng dẫn từng bước; Mức 2: tự lắp đúng thứ tự vật liệu; Mức 3: giải thích vai trò từng lớp lọc và tự điều chỉnh khi nước chảy chậm; Mức 4: tối ưu mô hình và đề xuất lưu ý an toàn nước sau lọc)."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Sau khi xác định nhóm 2 đang ở Mức 2, giáo viên ghi chú: *\"Nhóm đã xếp đúng thứ tự vật liệu; hãy thử thay đổi độ dày lớp cát mịn và giải thích vì sao tốc độ lọc thay đổi để tiến lên Mức 3\"*."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Khi trao đổi với phụ huynh, giáo viên giải thích rằng bài đánh giá năng lực đòi hỏi cao hơn bài đánh giá kiến thức, kĩ năng chủ yếu ở việc tăng số lượng câu hỏi để bao phủ nhiều nội dung sách giáo khoa hơn."
+      }
     ],
     "prompt": "Dựa vào dữ liệu tình huống trên, hãy cho biết các nhận định sau là Đúng hay Sai:",
     "statements": [
@@ -1291,17 +1537,29 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Khi triển khai quy trình 8 bước đánh giá cho chủ đề **Giải bài toán có đến hai bước tính** (Toán lớp 3), một giáo viên thực hiện 4 công việc sau:",
     "tasks": [
-      "Bước xác định mục tiêu: giáo viên ghi mục tiêu đánh giá là *\"Học sinh hiểu bài và nắm chắc cách giải toán có lời văn\"* mà không nêu hành vi quan sát được hay mốc thời gian hoàn thành.",
-      "Bước tiến hành đánh giá vấn đáp: vừa đọc xong câu hỏi tìm bước tính thứ nhất, giáo viên gọi ngay em ngồi bàn đầu; thấy em chần chừ 2 giây, giáo viên ngắt lời và chuyển ngay sang em khác để giữ nhịp độ tiết học.",
-      "Bước phân tích và xử lí kết quả: sau bài luyện tập viết, giáo viên thống kê lỗi sai phổ biến (nhầm phép tính ở bước 2), chia tạm thời lớp thành 3 nhóm theo nhu cầu hỗ trợ và bảo mật kết quả cá nhân của học sinh.",
-      "Bước sử dụng kết quả để điều chỉnh: sau khi trả bài và ghi nhận xét cho từng em, giáo viên chuyển thẳng sang chủ đề mới vì cho rằng việc điều chỉnh kế hoạch dạy học chỉ nên thực hiện sau các đợt đánh giá định kì."
+      {
+        "label": "Bước 1 • Mục tiêu",
+        "text": "Giáo viên ghi mục tiêu đánh giá là *\"Học sinh hiểu bài và nắm chắc cách giải toán có lời văn\"* mà không nêu hành vi quan sát được hay mốc thời gian hoàn thành."
+      },
+      {
+        "label": "Bước 2 • Tiến hành",
+        "text": "Vừa đọc xong câu hỏi tìm bước tính thứ nhất, giáo viên gọi ngay em ngồi bàn đầu; thấy em chần chừ 2 giây, giáo viên ngắt lời và chuyển ngay sang em khác để giữ nhịp độ tiết học."
+      },
+      {
+        "label": "Bước 3 • Phân tích",
+        "text": "Sau bài luyện tập viết, giáo viên thống kê lỗi sai phổ biến (nhầm phép tính ở bước 2), chia tạm thời lớp thành 3 nhóm theo nhu cầu hỗ trợ và bảo mật kết quả cá nhân của học sinh."
+      },
+      {
+        "label": "Bước 4 • Điều chỉnh",
+        "text": "Sau khi trả bài và ghi nhận xét cho từng em, giáo viên chuyển thẳng sang chủ đề mới vì cho rằng việc điều chỉnh kế hoạch dạy học chỉ nên thực hiện sau các đợt đánh giá định kì."
+      }
     ],
     "prompt": "Nhận định nào sau đây Đúng, nhận định nào Sai đối với tình huống sư phạm trên?",
     "statements": [
       {
         "id": "a",
         "key": "a",
-        "text": "Cách viết mục tiêu đánh giá ở Nhiệm vụ 1 đã đáp ứng đầy đủ các tiêu chí của khung SMART vì diễn đạt ngắn gọn và bao quát trọng tâm của chủ đề.",
+        "text": "Cách viết mục tiêu đánh giá ở Bước 1 đã đáp ứng đầy đủ các tiêu chí của khung SMART vì diễn đạt ngắn gọn và bao quát trọng tâm của chủ đề.",
         "answer": false,
         "cognitiveLevel": "nhan-biet",
         "explanation": "Sai. Các động từ chung chung như \"hiểu bài\", \"nắm chắc\" thiếu tính cụ thể, không đo lường được bằng hành vi quan sát và thiếu mốc thời gian hoàn thành nên chưa đạt tiêu chí khung SMART.",
@@ -1311,7 +1569,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "b",
         "key": "b",
-        "text": "Thao tác đặt câu hỏi và chuyển lượt sau 2 giây ở Nhiệm vụ 2 giúp nâng cao hiệu quả thời gian vấn đáp mà không làm ảnh hưởng đến chất lượng minh chứng tư duy của học sinh.",
+        "text": "Thao tác đặt câu hỏi và chuyển lượt sau 2 giây ở Bước 2 giúp nâng cao hiệu quả thời gian vấn đáp mà không làm ảnh hưởng đến chất lượng minh chứng tư duy của học sinh.",
         "answer": false,
         "cognitiveLevel": "thong-hieu",
         "explanation": "Sai. Trong vấn đáp, học sinh (đặc biệt ở tiểu học) cần thời gian chờ tối thiểu 3–5 giây để xử lí câu hỏi; ngắt lời sau 2 giây tạo áp lực tâm lí và khiến giáo viên đánh giá nhầm học sinh tư duy chậm là không hiểu bài.",
@@ -1321,7 +1579,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "c",
         "key": "c",
-        "text": "Việc thống kê lỗi sai, phân nhóm hỗ trợ tạm thời kèm bảo mật kết quả cá nhân ở Nhiệm vụ 3 vận dụng đúng yêu cầu bước Phân tích và xử lí kết quả để phục vụ dạy học phân hóa.",
+        "text": "Việc thống kê lỗi sai, phân nhóm hỗ trợ tạm thời kèm bảo mật kết quả cá nhân ở Bước 3 vận dụng đúng yêu cầu bước Phân tích và xử lí kết quả để phục vụ dạy học phân hóa.",
         "answer": true,
         "cognitiveLevel": "van-dung",
         "explanation": "Đúng. Bước 6 (Phân tích và xử lí kết quả) đòi hỏi phát hiện xu hướng lỗi sai của lớp, tôn trọng bảo mật cá nhân và phân nhóm linh hoạt theo nhu cầu học tập hiện tại (không dán nhãn cố định)."
@@ -1329,7 +1587,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "d",
         "key": "d",
-        "text": "Quyết định ở Nhiệm vụ 4 giúp cân bằng hợp lí giữa tiến độ chương trình và quy trình đánh giá vì bước điều chỉnh dạy học chủ yếu phát huy tác dụng sau các kì kiểm tra định kì.",
+        "text": "Quyết định ở Bước 4 giúp cân bằng hợp lí giữa tiến độ chương trình và quy trình đánh giá vì bước điều chỉnh dạy học chủ yếu phát huy tác dụng sau các kì kiểm tra định kì.",
         "answer": false,
         "cognitiveLevel": "van-dung-cao",
         "explanation": "Sai. Quy trình 8 bước là vòng lặp cải tiến khép kín: bỏ qua bước 8 (điều chỉnh dạy học, ôn tập khắc phục lỗi bước 2) ngay trong tiến trình chủ đề sẽ khiến lỗ hổng kiến thức tích tụ sang các bài sau, làm mất ý nghĩa cốt lõi của đánh giá quá trình.",
@@ -1354,10 +1612,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Khi dạy chủ đề **Tỉ số phần trăm và giải toán có lời văn** (Toán lớp 5), giáo viên triển khai 4 nhiệm vụ đánh giá sau:",
     "tasks": [
-      "Đầu tiết học đầu tiên, giáo viên phát phiếu bài tập ngắn 3 câu để chẩn đoán kiến thức nền về phân số thập phân nhằm điều chỉnh tiến độ bài giảng.",
-      "Trong tiết luyện tập, học sinh tự đối chiếu bài giải của mình với tiêu chí mẫu rồi đổi vở nhận xét chéo theo cặp để bạn sửa ngay lỗi tính toán.",
-      "Cuối tiết luyện tập, giáo viên nêu công khai trước lớp rằng tốc độ tính toán của em Nam còn chậm và kém xa em Lan cùng bàn để nhắc nhở em cố gắng.",
-      "Cuối học kì I, nhà trường tổ chức bài kiểm tra viết 40 phút nhằm xác nhận mức độ hoàn thành yêu cầu cần đạt của chương trình và phục vụ tổng kết học kì."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Đầu tiết học đầu tiên, giáo viên phát phiếu bài tập ngắn 3 câu để chẩn đoán kiến thức nền về phân số thập phân nhằm điều chỉnh tiến độ bài giảng."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Trong tiết luyện tập, học sinh tự đối chiếu bài giải của mình với tiêu chí mẫu rồi đổi vở nhận xét chéo theo cặp để bạn sửa ngay lỗi tính toán."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Cuối tiết luyện tập, giáo viên nêu công khai trước lớp rằng tốc độ tính toán của em Nam còn chậm và kém xa em Lan cùng bàn để nhắc nhở em cố gắng."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Cuối học kì I, nhà trường tổ chức bài kiểm tra viết 40 phút nhằm xác nhận mức độ hoàn thành yêu cầu cần đạt của chương trình và phục vụ tổng kết học kì."
+      }
     ],
     "prompt": "Hãy xem xét tính Đúng hoặc Sai của từng nhận định sau về tình huống trên:",
     "statements": [
@@ -1415,10 +1685,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong môn **Tin học lớp 10** chủ đề **Thiết kế trang web tĩnh giới thiệu văn hóa vùng miền**, giáo viên tổ chức 4 nhiệm vụ đánh giá sau:",
     "tasks": [
-      "Đầu tiết 2, giáo viên cho cả lớp trả lời nhanh 5 câu trắc nghiệm trực tuyến về cấu trúc thẻ tạo trang web để phát hiện lỗ hổng kiến thức và giảng bổ sung ngay.",
-      "Trong tiết thực hành nhóm, giáo viên dùng bảng kiểm theo dõi 4 chỉ báo hợp tác và góp ý trực tiếp giúp các nhóm điều chỉnh phân công.",
-      "Giữa học kì, giáo viên tổ chức bài thực hành tạo một trang web giới thiệu bản thân trên máy tính trong 45 phút, chấm theo phiếu đánh giá theo tiêu chí (Rubric) đã công bố từ đầu tháng để lấy một đầu điểm giữa kì.",
-      "Cuối học kì, mỗi nhóm nộp dự án trang web hoàn chỉnh làm sản phẩm đánh giá cuối kì theo thang tiêu chí thống nhất của tổ chuyên môn và giáo viên dự định lấy chung một điểm sản phẩm cho mọi thành viên trong nhóm."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Đầu tiết 2, giáo viên cho cả lớp trả lời nhanh 5 câu trắc nghiệm trực tuyến về cấu trúc thẻ tạo trang web để phát hiện lỗ hổng kiến thức và giảng bổ sung ngay."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Trong tiết thực hành nhóm, giáo viên dùng bảng kiểm theo dõi 4 chỉ báo hợp tác và góp ý trực tiếp giúp các nhóm điều chỉnh phân công."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Giữa học kì, giáo viên tổ chức bài thực hành tạo một trang web giới thiệu bản thân trên máy tính trong 45 phút, chấm theo phiếu đánh giá theo tiêu chí (Rubric) đã công bố từ đầu tháng để lấy một đầu điểm giữa kì."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Cuối học kì, mỗi nhóm nộp dự án trang web hoàn chỉnh làm sản phẩm đánh giá cuối kì theo thang tiêu chí thống nhất của tổ chuyên môn và giáo viên dự định lấy chung một điểm sản phẩm cho mọi thành viên trong nhóm."
+      }
     ],
     "prompt": "Đối chiếu với lí luận đánh giá trong giáo dục, xác định tính Đúng hoặc Sai của các nhận định sau:",
     "statements": [
@@ -1475,10 +1757,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Tại một trường Tiểu học, giáo viên chủ nhiệm lớp 4 triển khai đánh giá học sinh theo **Thông tư số 27/2020/TT-BGDĐT** thông qua 4 hoạt động sau:",
     "tasks": [
-      "Trong các tiết Toán và Tiếng Việt, giáo viên kết hợp quan sát, vấn đáp, kiểm tra viết và đánh giá qua sản phẩm, hồ sơ học tập để nhận xét, hỗ trợ kịp thời từng học sinh.",
-      "Trong giờ sinh hoạt lớp, giáo viên tổ chức cho học sinh tự nhận xét, nhận xét bạn về biểu hiện phẩm chất chăm chỉ, trung thực và trao đổi định kì với cha mẹ học sinh để phối hợp động viên các em.",
-      "Vào giữa học kì I, cuối học kì I, giữa học kì II và cuối năm học, giáo viên chủ nhiệm phối hợp với giáo viên bộ môn tổng hợp nhận xét về sự hình thành, phát triển từng phẩm chất chủ yếu và năng lực cốt lõi.",
-      "Cuối năm học, để tạo sự liên thông sớm với cấp trung học cơ sở, giáo viên đề xuất đánh giá định kì phẩm chất và năng lực học sinh lớp 4 theo 4 mức: Tốt, Khá, Đạt, Chưa đạt."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Trong các tiết Toán và Tiếng Việt, giáo viên kết hợp quan sát, vấn đáp, kiểm tra viết và đánh giá qua sản phẩm, hồ sơ học tập để nhận xét, hỗ trợ kịp thời từng học sinh."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Trong giờ sinh hoạt lớp, giáo viên tổ chức cho học sinh tự nhận xét, nhận xét bạn về biểu hiện phẩm chất chăm chỉ, trung thực và trao đổi định kì với cha mẹ học sinh để phối hợp động viên các em."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Vào giữa học kì I, cuối học kì I, giữa học kì II và cuối năm học, giáo viên chủ nhiệm phối hợp với giáo viên bộ môn tổng hợp nhận xét về sự hình thành, phát triển từng phẩm chất chủ yếu và năng lực cốt lõi."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Cuối năm học, để tạo sự liên thông sớm với cấp trung học cơ sở, giáo viên đề xuất đánh giá định kì phẩm chất và năng lực học sinh lớp 4 theo 4 mức: Tốt, Khá, Đạt, Chưa đạt."
+      }
     ],
     "prompt": "Đánh giá tính Đúng hoặc Sai của các nhận định sau dựa trên tình huống vừa nêu:",
     "statements": [
@@ -1536,10 +1830,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Đầu năm học mới ở một trường THPT, tổ chuyên môn xây dựng kế hoạch đánh giá học sinh lớp 11 theo **Thông tư số 22/2021/TT-BGDĐT** gồm 4 nội dung dự kiến:",
     "tasks": [
-      "Trong đánh giá thường xuyên môn Vật lí, giáo viên kết hợp hỏi – đáp, thí nghiệm, thuyết trình và sản phẩm học tập, dùng hình thức nói hoặc viết để nhận xét sự tiến bộ, ưu điểm nổi bật và hạn chế chủ yếu của học sinh.",
-      "Trong mỗi học kì, môn Vật lí tổ chức một lần đánh giá giữa kì và một lần đánh giá cuối kì, kết hợp nhận xét với điểm số theo thang điểm 10.",
-      "Đối với môn Giáo dục thể chất và Hoạt động trải nghiệm, hướng nghiệp, nhà trường đánh giá kết quả học tập bằng nhận xét theo hai mức Đạt và Chưa đạt.",
-      "Đối với Cụm chuyên đề học tập Vật lí, tổ chuyên môn dự kiến tổ chức thêm một bài kiểm tra giữa kì và một bài kiểm tra cuối kì riêng để lấy điểm đánh giá định kì."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Trong đánh giá thường xuyên môn Vật lí, giáo viên kết hợp hỏi – đáp, thí nghiệm, thuyết trình và sản phẩm học tập, dùng hình thức nói hoặc viết để nhận xét sự tiến bộ, ưu điểm nổi bật và hạn chế chủ yếu của học sinh."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Trong mỗi học kì, môn Vật lí tổ chức một lần đánh giá giữa kì và một lần đánh giá cuối kì, kết hợp nhận xét với điểm số theo thang điểm 10."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Đối với môn Giáo dục thể chất và Hoạt động trải nghiệm, hướng nghiệp, nhà trường đánh giá kết quả học tập bằng nhận xét theo hai mức Đạt và Chưa đạt."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Đối với Cụm chuyên đề học tập Vật lí, tổ chuyên môn dự kiến tổ chức thêm một bài kiểm tra giữa kì và một bài kiểm tra cuối kì riêng để lấy điểm đánh giá định kì."
+      }
     ],
     "prompt": "Xác định mỗi nhận định dưới đây là Đúng hay Sai khi phân tích tình huống trên:",
     "statements": [
@@ -1597,10 +1903,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong chủ đề **Sử thi và viết văn bản nghị luận xã hội** (Ngữ văn lớp 10), giáo viên tổ chức 4 nhiệm vụ đánh giá sau:",
     "tasks": [
-      "Trong 5 phút đầu tiết 1, giáo viên lần lượt gọi 3 học sinh trả lời nhanh các câu hỏi ngắn về đặc trưng không gian, thời gian và nhân vật sử thi để kiểm tra mức độ sẵn sàng tiếp cận bài mới.",
-      "Trong tiết đọc hiểu, giáo viên đặt hệ thống câu hỏi dẫn dắt theo nhóm giúp học sinh tự rút ra thông điệp nhân văn từ các chi tiết nghệ thuật tiêu biểu trong đoạn trích.",
-      "Kết thúc chủ đề, giáo viên tổ chức bài kiểm tra viết tự luận 45 phút yêu cầu học sinh trình bày quan điểm cá nhân về khát vọng cộng đồng hiện nay, kèm đáp án mở và biểu điểm chi tiết.",
-      "Khi họp tổ chuyên môn, một đồng nghiệp đề xuất chuyển toàn bộ bài kiểm tra tự luận ở Nhiệm vụ 3 sang câu hỏi nhiều lựa chọn để vừa chấm nhanh bằng phần mềm vừa đánh giá tương đương khả năng lập luận và sáng tạo ngôn từ."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Trong 5 phút đầu tiết 1, giáo viên lần lượt gọi 3 học sinh trả lời nhanh các câu hỏi ngắn về đặc trưng không gian, thời gian và nhân vật sử thi để kiểm tra mức độ sẵn sàng tiếp cận bài mới."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Trong tiết đọc hiểu, giáo viên đặt hệ thống câu hỏi dẫn dắt theo nhóm giúp học sinh tự rút ra thông điệp nhân văn từ các chi tiết nghệ thuật tiêu biểu trong đoạn trích."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Kết thúc chủ đề, giáo viên tổ chức bài kiểm tra viết tự luận 45 phút yêu cầu học sinh trình bày quan điểm cá nhân về khát vọng cộng đồng hiện nay, kèm đáp án mở và biểu điểm chi tiết."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Khi họp tổ chuyên môn, một đồng nghiệp đề xuất chuyển toàn bộ bài kiểm tra tự luận ở Nhiệm vụ 3 sang câu hỏi nhiều lựa chọn để vừa chấm nhanh bằng phần mềm vừa đánh giá tương đương khả năng lập luận và sáng tạo ngôn từ."
+      }
     ],
     "prompt": "Dựa vào dữ liệu tình huống trên, hãy cho biết các nhận định sau là Đúng hay Sai:",
     "statements": [
@@ -1659,10 +1977,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong chủ đề **Phòng, chống bạo lực gia đình và bảo vệ môi trường** (Giáo dục công dân lớp 8), giáo viên triển khai 4 nhiệm vụ đánh giá sau:",
     "tasks": [
-      "Ngay sau khi hình thành kiến thức mới về quyền và nghĩa vụ công dân, giáo viên đặt câu hỏi cho cả lớp để học sinh hệ thống hóa trọng tâm, sửa ngay các cách hiểu chưa chính xác và mở rộng tình huống pháp lí.",
-      "Trong suốt 20 phút hỏi – đáp, giáo viên chủ yếu gọi lặp lại 4 học sinh ăn nói lưu loát nhất lớp, đồng thời căn cứ vào sự tự tin của 4 em để kết luận cả lớp đã nắm vững bài học.",
-      "Cuối chương, giáo viên tổ chức bài kiểm tra viết trên máy tính gồm 20 câu trắc nghiệm khách quan bám sát ma trận để bao quát rộng nội dung cho 42 học sinh.",
-      "Sau khi hệ thống chấm điểm tự động xong ở Nhiệm vụ 3, giáo viên chỉ nhập điểm vào sổ mà không phân tích tỉ lệ sai theo từng đơn vị kiến thức hay phản hồi cho học sinh."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Ngay sau khi hình thành kiến thức mới về quyền và nghĩa vụ công dân, giáo viên đặt câu hỏi cho cả lớp để học sinh hệ thống hóa trọng tâm, sửa ngay các cách hiểu chưa chính xác và mở rộng tình huống pháp lí."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Trong suốt 20 phút hỏi – đáp, giáo viên chủ yếu gọi lặp lại 4 học sinh ăn nói lưu loát nhất lớp, đồng thời căn cứ vào sự tự tin của 4 em để kết luận cả lớp đã nắm vững bài học."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Cuối chương, giáo viên tổ chức bài kiểm tra viết trên máy tính gồm 20 câu trắc nghiệm khách quan bám sát ma trận để bao quát rộng nội dung cho 42 học sinh."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Sau khi hệ thống chấm điểm tự động xong ở Nhiệm vụ 3, giáo viên chỉ nhập điểm vào sổ mà không phân tích tỉ lệ sai theo từng đơn vị kiến thức hay phản hồi cho học sinh."
+      }
     ],
     "prompt": "Nhận định nào sau đây Đúng, nhận định nào Sai đối với tình huống sư phạm trên?",
     "statements": [
@@ -1717,10 +2047,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong giờ **Giáo dục thể chất lớp 6** chủ đề **Kĩ thuật chạy cự li ngắn và phối hợp tiếp sức**, giáo viên thực hiện 4 nhiệm vụ đánh giá sau:",
     "tasks": [
-      "Trước khi học sinh luyện tập, giáo viên công khai 5 chỉ báo kĩ thuật xuất phát thấp và trao tín gậy trên bảng kiểm để theo dõi có chủ đích từng nhóm trong giờ thực hành.",
-      "Trong lúc lớp khởi động, giáo viên tình cờ nhận thấy em Hải có vẻ mặt căng thẳng, tránh né ánh nhìn và đứng tách khỏi nhóm nên ghi nhanh tình huống vào sổ ghi chép các sự kiện thường nhật.",
-      "Cuối tiết thực hành, do lớp đông 40 học sinh ngoài sân tập, giáo viên chỉ dựa vào trí nhớ và ấn tượng tổng thể để nhận xét đồng loạt mà không đối chiếu dữ liệu đã đánh dấu trên bảng kiểm.",
-      "Khi quan sát thấy một học sinh liên tục chậm nhịp lúc nhận tín gậy, giáo viên tiến hành hỏi – đáp ngắn trực tiếp với em đó để tìm hiểu nguyên nhân rồi điều chỉnh bài tập bổ trợ."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Trước khi học sinh luyện tập, giáo viên công khai 5 chỉ báo kĩ thuật xuất phát thấp và trao tín gậy trên bảng kiểm để theo dõi có chủ đích từng nhóm trong giờ thực hành."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Trong lúc lớp khởi động, giáo viên tình cờ nhận thấy em Hải có vẻ mặt căng thẳng, tránh né ánh nhìn và đứng tách khỏi nhóm nên ghi nhanh tình huống vào sổ ghi chép các sự kiện thường nhật."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Cuối tiết thực hành, do lớp đông 40 học sinh ngoài sân tập, giáo viên chỉ dựa vào trí nhớ và ấn tượng tổng thể để nhận xét đồng loạt mà không đối chiếu dữ liệu đã đánh dấu trên bảng kiểm."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Khi quan sát thấy một học sinh liên tục chậm nhịp lúc nhận tín gậy, giáo viên tiến hành hỏi – đáp ngắn trực tiếp với em đó để tìm hiểu nguyên nhân rồi điều chỉnh bài tập bổ trợ."
+      }
     ],
     "prompt": "Hãy xem xét tính Đúng hoặc Sai của từng nhận định sau về tình huống trên:",
     "statements": [
@@ -1779,10 +2121,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Khi dạy chủ đề **Thực hành đo tốc độ chuyển động của vật** (Khoa học tự nhiên lớp 7), giáo viên triển khai 4 nhiệm vụ đánh giá sau:",
     "tasks": [
-      "Giáo viên xây dựng thang đánh giá 4 mức với các chỉ báo nhìn thấy và nghe thấy được về thao tác bấm đồng hồ, đọc số đo và phân công trong nhóm.",
-      "Trong quá trình các nhóm tiến hành đo trên máng nghiêng, giáo viên di chuyển theo dõi cách học sinh trao đổi, quản lí thời gian và xử lí tình huống sai số đo.",
-      "Sau khi thực hành xong, các nhóm dán bảng số liệu và đồ thị quãng đường – thời gian lên bảng để thuyết trình; giáo viên và các nhóm khác cùng quan sát theo hai chỉ báo (độ chính xác của đồ thị; khả năng giải thích kết quả) để góp ý hoàn thiện.",
-      "Khi dự giờ rút kinh nghiệm, một đồng nghiệp đề xuất chuyển sang bài kiểm tra viết trên giấy yêu cầu mô tả lại các bước đo tốc độ vì cho rằng kiểm tra viết có tính chuẩn hóa cao hơn nên đo kĩ năng thực hành và hợp tác đáng tin cậy hơn quan sát."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Giáo viên xây dựng thang đánh giá 4 mức với các chỉ báo nhìn thấy và nghe thấy được về thao tác bấm đồng hồ, đọc số đo và phân công trong nhóm."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Trong quá trình các nhóm tiến hành đo trên máng nghiêng, giáo viên di chuyển theo dõi cách học sinh trao đổi, quản lí thời gian và xử lí tình huống sai số đo."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Sau khi thực hành xong, các nhóm dán bảng số liệu và đồ thị quãng đường – thời gian lên bảng để thuyết trình; giáo viên và các nhóm khác cùng quan sát theo hai chỉ báo (độ chính xác của đồ thị; khả năng giải thích kết quả) để góp ý hoàn thiện."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Khi dự giờ rút kinh nghiệm, một đồng nghiệp đề xuất chuyển sang bài kiểm tra viết trên giấy yêu cầu mô tả lại các bước đo tốc độ vì cho rằng kiểm tra viết có tính chuẩn hóa cao hơn nên đo kĩ năng thực hành và hợp tác đáng tin cậy hơn quan sát."
+      }
     ],
     "prompt": "Đối chiếu với lí luận đánh giá trong giáo dục, xác định tính Đúng hoặc Sai của các nhận định sau:",
     "statements": [
@@ -1842,10 +2196,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong dự án liên môn **Mĩ thuật – Lịch sử và Địa lí 6** mang tên **Thiết kế tập san và mô hình di sản văn hoá địa phương** (kéo dài 3 tuần), giáo viên tổ chức 4 nhiệm vụ:",
     "tasks": [
-      "Ở tiết khởi động, mỗi học sinh vẽ nhanh một sơ đồ phân loại di sản vật thể và phi vật thể trên phiếu học tập trong 15 phút.",
-      "Trước khi chia nhóm làm dự án, giáo viên nêu rõ yêu cầu nội dung, hình thức, thời hạn và công bố Phiếu đánh giá theo tiêu chí (Rubric) gồm 4 tiêu chí (tính chính xác lịch sử, tính thẩm mĩ, sự sáng tạo và khả năng thuyết trình).",
-      "Trong suốt 3 tuần thực hiện, giáo viên không xem kế hoạch hay biên bản phân công nhóm mà chỉ chờ ngày cuối thu tập san, mô hình hoàn chỉnh để chấm một điểm chung giống nhau cho các thành viên trong nhóm.",
-      "Tại buổi trưng bày, giáo viên tổ chức cho các nhóm tự đánh giá, đánh giá đồng đẳng dựa trên Rubric và viết phản hồi cụ thể điểm mạnh, điểm cần chỉnh sửa."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Ở tiết khởi động, mỗi học sinh vẽ nhanh một sơ đồ phân loại di sản vật thể và phi vật thể trên phiếu học tập trong 15 phút."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Trước khi chia nhóm làm dự án, giáo viên nêu rõ yêu cầu nội dung, hình thức, thời hạn và công bố Phiếu đánh giá theo tiêu chí (Rubric) gồm 4 tiêu chí (tính chính xác lịch sử, tính thẩm mĩ, sự sáng tạo và khả năng thuyết trình)."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Trong suốt 3 tuần thực hiện, giáo viên không xem kế hoạch hay biên bản phân công nhóm mà chỉ chờ ngày cuối thu tập san, mô hình hoàn chỉnh để chấm một điểm chung giống nhau cho các thành viên trong nhóm."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Tại buổi trưng bày, giáo viên tổ chức cho các nhóm tự đánh giá, đánh giá đồng đẳng dựa trên Rubric và viết phản hồi cụ thể điểm mạnh, điểm cần chỉnh sửa."
+      }
     ],
     "prompt": "Đánh giá tính Đúng hoặc Sai của các nhận định sau dựa trên tình huống vừa nêu:",
     "statements": [
@@ -1904,10 +2270,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong học kì I lớp 9, giáo viên chủ nhiệm phối hợp giáo viên môn Toán triển khai xây dựng **Hồ sơ học tập** qua 4 hoạt động:",
     "tasks": [
-      "Tháng đầu tiên, một số học sinh cất mọi tờ giấy nháp, phiếu bài tập rời rạc vào bìa hồ sơ mà không chọn lọc theo tiêu chí và không viết tự nhận xét.",
-      "Sau kiểm tra giữa kì, giáo viên hướng dẫn mỗi học sinh đối chiếu kết quả giữa nhiều môn (Toán, Ngữ văn, Khoa học tự nhiên, Tiếng Anh) để xác định điểm mạnh, hạn chế và lập kế hoạch nâng cao năng lực ở môn muốn cải thiện.",
-      "Ở chuyên mục riêng cuối bìa hồ sơ, học sinh chọn lọc các bài giải sáng tạo tiêu biểu và giấy chứng nhận sản phẩm khoa học kĩ thuật nổi trội của bản thân để khám phá năng khiếu riêng.",
-      "Xuyên suốt học kì, giáo viên sử dụng hồ sơ như một chiến lược sư phạm để theo dõi tiến bộ theo thời gian, phản hồi định kì và hướng dẫn học sinh tự điều chỉnh cách học."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Tháng đầu tiên, một số học sinh cất mọi tờ giấy nháp, phiếu bài tập rời rạc vào bìa hồ sơ mà không chọn lọc theo tiêu chí và không viết tự nhận xét."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Sau kiểm tra giữa kì, giáo viên hướng dẫn mỗi học sinh đối chiếu kết quả giữa nhiều môn (Toán, Ngữ văn, Khoa học tự nhiên, Tiếng Anh) để xác định điểm mạnh, hạn chế và lập kế hoạch nâng cao năng lực ở môn muốn cải thiện."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Ở chuyên mục riêng cuối bìa hồ sơ, học sinh chọn lọc các bài giải sáng tạo tiêu biểu và giấy chứng nhận sản phẩm khoa học kĩ thuật nổi trội của bản thân để khám phá năng khiếu riêng."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Xuyên suốt học kì, giáo viên sử dụng hồ sơ như một chiến lược sư phạm để theo dõi tiến bộ theo thời gian, phản hồi định kì và hướng dẫn học sinh tự điều chỉnh cách học."
+      }
     ],
     "prompt": "Xác định mỗi nhận định dưới đây là Đúng hay Sai khi phân tích tình huống trên:",
     "statements": [
@@ -1965,10 +2343,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong chủ đề **Cơ sở dữ liệu quan hệ và truy vấn SQL** (Tin học 11), giáo viên thiết kế phiếu kiểm tra viết cuối chủ đề gồm 4 câu hỏi tương ứng 4 nhiệm vụ:",
     "tasks": [
-      "\"Điều gì sẽ xảy ra đối với tính toàn vẹn dữ liệu của hệ thống quản lí thư viện nếu bảng Mượn_Sách không thiết lập khóa chính và khóa ngoại? Hãy phân tích và đề xuất cách khắc phục.\"",
-      "\"Hãy nêu khái niệm khóa chính, khóa ngoại và viết cú pháp câu lệnh SELECT cơ bản để truy vấn dữ liệu từ một bảng.\"",
-      "Câu hỏi nhiều lựa chọn có phần câu dẫn \"Phát biểu nào sau đây không phải là vai trò của khóa chính trong bảng dữ liệu?\" (từ phủ định viết thường), gồm 4 phương án trong đó hai phương án đồng nghĩa nhau và phương án đúng dài gấp đôi ba phương án còn lại.",
-      "Câu hỏi điền vào chỗ trống trích nguyên văn một đoạn sách giáo khoa với 7 chỗ trống, trong đó chỗ trống thứ 4 có thể điền nhiều thuật ngữ khác nhau đều đúng nghĩa."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "\"Điều gì sẽ xảy ra đối với tính toàn vẹn dữ liệu của hệ thống quản lí thư viện nếu bảng Mượn_Sách không thiết lập khóa chính và khóa ngoại? Hãy phân tích và đề xuất cách khắc phục.\""
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "\"Hãy nêu khái niệm khóa chính, khóa ngoại và viết cú pháp câu lệnh SELECT cơ bản để truy vấn dữ liệu từ một bảng.\""
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Câu hỏi nhiều lựa chọn có phần câu dẫn \"Phát biểu nào sau đây không phải là vai trò của khóa chính trong bảng dữ liệu?\" (từ phủ định viết thường), gồm 4 phương án trong đó hai phương án đồng nghĩa nhau và phương án đúng dài gấp đôi ba phương án còn lại."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Câu hỏi điền vào chỗ trống trích nguyên văn một đoạn sách giáo khoa với 7 chỗ trống, trong đó chỗ trống thứ 4 có thể điền nhiều thuật ngữ khác nhau đều đúng nghĩa."
+      }
     ],
     "prompt": "Dựa vào dữ liệu tình huống trên, hãy cho biết các nhận định sau là Đúng hay Sai:",
     "statements": [
@@ -2026,10 +2416,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Khi dạy chủ đề **Diện tích hình thang** (Toán 5, đối chiếu khung ba mức độ đánh giá định kì theo Thông tư 27/2020/TT-BGDĐT), giáo viên biên soạn 4 nhiệm vụ kiểm tra:",
     "tasks": [
-      "\"Hãy viết công thức tính diện tích hình thang và nêu ý nghĩa từng kí hiệu trong công thức.\"",
-      "\"Cho một hình thang có đáy lớn 1,2 m, đáy bé 8 dm, chiều cao 50 cm. Hãy tính diện tích hình thang theo đơn vị dm² và giải thích vì sao cần đổi đơn vị trước khi tính.\"",
-      "Câu hỏi trả lời ngắn: \"Một sân trường hình thang có đáy lớn 42,5 m, đáy bé 31,2 m và chiều cao 18,4 m. Diện tích sân trường đó là bao nhiêu?\" (đề không nêu yêu cầu đơn vị trả lời và quy tắc làm tròn).",
-      "\"Cho bản vẽ mảnh đất hình chữ nhật kích thước 20 m × 12 m bị cắt bớt một góc tam giác vuông để mở lối đi. Hãy chia mảnh đất còn lại thành các hình đã học (có ít nhất một hình thang), tính diện tích và đề xuất phương án mua gạch lát sân tiết kiệm chi phí nhất theo bảng giá cho trước.\""
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "\"Hãy viết công thức tính diện tích hình thang và nêu ý nghĩa từng kí hiệu trong công thức.\""
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "\"Cho một hình thang có đáy lớn 1,2 m, đáy bé 8 dm, chiều cao 50 cm. Hãy tính diện tích hình thang theo đơn vị dm² và giải thích vì sao cần đổi đơn vị trước khi tính.\""
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Câu hỏi trả lời ngắn: \"Một sân trường hình thang có đáy lớn 42,5 m, đáy bé 31,2 m và chiều cao 18,4 m. Diện tích sân trường đó là bao nhiêu?\" (đề không nêu yêu cầu đơn vị trả lời và quy tắc làm tròn)."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "\"Cho bản vẽ mảnh đất hình chữ nhật kích thước 20 m × 12 m bị cắt bớt một góc tam giác vuông để mở lối đi. Hãy chia mảnh đất còn lại thành các hình đã học (có ít nhất một hình thang), tính diện tích và đề xuất phương án mua gạch lát sân tiết kiệm chi phí nhất theo bảng giá cho trước.\""
+      }
     ],
     "prompt": "Nhận định nào sau đây Đúng, nhận định nào Sai đối với tình huống sư phạm trên?",
     "statements": [
@@ -2087,17 +2489,29 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong tiết ôn tập chủ đề **Các quốc gia cổ đại phương Đông** (Lịch sử và Địa lí 6), giáo viên phối hợp vấn đáp và kiểm tra viết qua 4 nhiệm vụ:",
     "tasks": [
-      "**Vấn đáp trên lớp:** \"Nếu em là hướng dẫn viên bảo tàng giới thiệu về kim tự tháp Ai Cập, em sẽ nhấn mạnh giá trị nào nhất và đề xuất quy định gì để du khách bảo vệ di tích?\"",
-      "**Viết – Ghép đôi:** Cột trái đánh chữ cái A, B, C, D ghi 4 quốc gia cổ đại; cột phải đánh số 1, 2, 3, 4 ghi đúng 4 thành tựu tiêu biểu tương ứng.",
-      "**Viết – Đúng/Sai:** Cho đoạn tư liệu ngắn về vai trò của sông Nin kèm 4 nhận định a, b, c, d, trong đó nhận định b chứa từ cực đoan hóa khẳng định tuyệt đối để tạo ý sai, còn nhận định c dùng kết quả của nhận định a làm tiền đề suy luận.",
-      "**Viết – Tự luận:** \"Em hãy trình bày về các quốc gia cổ đại phương Đông.\" (không giới hạn thời gian dự kiến, dung lượng hay trọng tâm nội dung)."
+      {
+        "label": "Vấn đáp trên lớp",
+        "text": "\"Nếu em là hướng dẫn viên bảo tàng giới thiệu về kim tự tháp Ai Cập, em sẽ nhấn mạnh giá trị nào nhất và đề xuất quy định gì để du khách bảo vệ di tích?\""
+      },
+      {
+        "label": "Viết – Ghép đôi",
+        "text": "Cột trái đánh chữ cái A, B, C, D ghi 4 quốc gia cổ đại; cột phải đánh số 1, 2, 3, 4 ghi đúng 4 thành tựu tiêu biểu tương ứng."
+      },
+      {
+        "label": "Viết – Đúng/Sai",
+        "text": "Cho đoạn tư liệu ngắn về vai trò của sông Nin kèm 4 nhận định a, b, c, d, trong đó nhận định b chứa từ cực đoan hóa khẳng định tuyệt đối để tạo ý sai, còn nhận định c dùng kết quả của nhận định a làm tiền đề suy luận."
+      },
+      {
+        "label": "Viết – Tự luận",
+        "text": "\"Em hãy trình bày về các quốc gia cổ đại phương Đông.\" (không giới hạn thời gian dự kiến, dung lượng hay trọng tâm nội dung)."
+      }
     ],
     "prompt": "Hãy xem xét tính Đúng hoặc Sai của từng nhận định sau về tình huống trên:",
     "statements": [
       {
         "id": "a",
         "key": "a",
-        "text": "Câu hỏi ghép đôi ở Nhiệm vụ 2 đúng chuẩn kĩ thuật trình bày vì bố trí số phần tử hai cột bằng nhau (4–4) để học sinh đối chiếu nhanh và cột trái đánh chữ cái giúp dễ đọc.",
+        "text": "Câu hỏi Viết – Ghép đôi đúng chuẩn kĩ thuật trình bày vì bố trí số phần tử hai cột bằng nhau (4–4) để học sinh đối chiếu nhanh và cột trái đánh chữ cái giúp dễ đọc.",
         "answer": false,
         "cognitiveLevel": "nhan-biet",
         "explanation": "Sai. Câu ghép đôi chuẩn cần có số phương án ở cột trả lời nhiều hơn số vấn đề ở cột dẫn (để hạn chế đoán mò bằng phương pháp loại trừ), đồng thời cột trái (phần dẫn) đánh số thứ tự và cột phải (phương án) đánh chữ cái.",
@@ -2107,15 +2521,15 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "b",
         "key": "b",
-        "text": "Nhiệm vụ 1 thuộc dạng câu hỏi tự luận mở gắn bối cảnh đóng vai, phù hợp với phương pháp vấn đáp nhằm đánh giá khả năng lập luận và vận dụng kiến thức bảo tồn di sản của học sinh.",
+        "text": "Câu hỏi vấn đáp trên lớp thuộc dạng câu hỏi tự luận mở gắn bối cảnh đóng vai, phù hợp với phương pháp vấn đáp nhằm đánh giá khả năng lập luận và vận dụng kiến thức bảo tồn di sản của học sinh.",
         "answer": true,
         "cognitiveLevel": "thong-hieu",
-        "explanation": "Đúng. Nhiệm vụ 1 không có một đáp án đóng duy nhất mà khuyến khích học sinh lựa chọn giá trị nổi bật, giải thích lí do và đề xuất hành động cụ thể, phát huy ưu thế tương tác của hỏi – đáp."
+        "explanation": "Đúng. Câu hỏi vấn đáp trên lớp không có một đáp án đóng duy nhất mà khuyến khích học sinh lựa chọn giá trị nổi bật, giải thích lí do và đề xuất hành động cụ thể, phát huy ưu thế tương tác của hỏi – đáp."
       },
       {
         "id": "c",
         "key": "c",
-        "text": "Nhiệm vụ 3 vi phạm đồng thời hai nguyên tắc biên soạn câu hỏi Đúng/Sai: dùng từ cực đoan hóa dễ làm lộ ý sai và tạo cấu trúc ý móc xích làm suy giảm tính độc lập giữa các nhận định.",
+        "text": "Câu hỏi Viết – Đúng/Sai vi phạm đồng thời hai nguyên tắc biên soạn câu hỏi Đúng/Sai: dùng từ cực đoan hóa dễ làm lộ ý sai và tạo cấu trúc ý móc xích làm suy giảm tính độc lập giữa các nhận định.",
         "answer": true,
         "cognitiveLevel": "van-dung",
         "explanation": "Đúng. Từ cực đoan hóa ở ý sai trở thành manh mối cho học sinh đoán đúng mà không cần hiểu bài, còn ý móc xích khiến sai sót ở nhận định a kéo theo sai sót dây chuyền ở nhận định c, làm giảm độ tin cậy phép đo."
@@ -2123,7 +2537,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "d",
         "key": "d",
-        "text": "Nhiệm vụ 4 có thể nâng cao tính giá trị và tính khách quan ngay lập tức mà không cần sửa lệnh hỏi, chỉ bằng cách yêu cầu học sinh viết dài tối thiểu hai trang giấy.",
+        "text": "Câu hỏi Viết – Tự luận có thể nâng cao tính giá trị và tính khách quan ngay lập tức mà không cần sửa lệnh hỏi, chỉ bằng cách yêu cầu học sinh viết dài tối thiểu hai trang giấy.",
         "answer": false,
         "cognitiveLevel": "van-dung-cao",
         "explanation": "Sai. Chỉ quy định độ dài không giải quyết được gốc rễ là lệnh hỏi quá mơ hồ, thiếu phạm vi và yêu cầu tư duy xác định; học sinh vẫn có thể viết lan man mà giáo viên không có cơ sở chấm nhất quán. Cần thu hẹp trọng tâm (ví dụ: so sánh điều kiện tự nhiên và thành tựu tiêu biểu của 2 quốc gia) kèm tiêu chí chấm rõ ràng.",
@@ -2148,17 +2562,29 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Khi dạy chủ đề **Âm thanh và chống ô nhiễm tiếng ồn** (Khoa học tự nhiên 7), giáo viên thiết kế và sử dụng 4 bài tập đánh giá như sau:",
     "tasks": [
-      "**Đầu chủ đề:** Giao bài tập nhanh yêu cầu học sinh kể tên 3 nơi thường nghe tiếng vang trong đời sống để nhận diện hiểu biết ban đầu, sau đó lấy điểm bài này ghi vào cột điểm kiểm tra định kì giữa kì.",
-      "**Trong chủ đề:** Giao bài tập đóng yêu cầu phân loại 8 vật liệu quen thuộc vào hai cột \"phản xạ âm tốt\" và \"hấp thụ âm tốt\".",
-      "**Trong chủ đề:** Giao bài tập thực nghiệm yêu cầu các nhóm tự bố trí thí nghiệm kiểm chứng sự truyền âm trong không khí, nước và gỗ, nhưng giáo viên chỉ chấm điểm qua tờ báo cáo kết quả viết tay mà không quan sát quá trình thao tác.",
-      "**Cuối chủ đề:** Giao bài tập thực tiễn theo khung GRASPS yêu cầu học sinh đóng vai thành viên Ban phòng chống tiếng ồn của trường, đo mức âm tại 3 khu vực bằng ứng dụng điện thoại và viết bản kiến nghị giải pháp gửi Ban giám hiệu, nhưng chưa công bố tiêu chí/Rubric khi giao đề."
+      {
+        "label": "Đầu chủ đề",
+        "text": "Giao bài tập nhanh yêu cầu học sinh kể tên 3 nơi thường nghe tiếng vang trong đời sống để nhận diện hiểu biết ban đầu, sau đó lấy điểm bài này ghi vào cột điểm kiểm tra định kì giữa kì."
+      },
+      {
+        "label": "Trong chủ đề",
+        "text": "Giao bài tập đóng yêu cầu phân loại 8 vật liệu quen thuộc vào hai cột \"phản xạ âm tốt\" và \"hấp thụ âm tốt\"."
+      },
+      {
+        "label": "Trong chủ đề",
+        "text": "Giao bài tập thực nghiệm yêu cầu các nhóm tự bố trí thí nghiệm kiểm chứng sự truyền âm trong không khí, nước và gỗ, nhưng giáo viên chỉ chấm điểm qua tờ báo cáo kết quả viết tay mà không quan sát quá trình thao tác."
+      },
+      {
+        "label": "Cuối chủ đề",
+        "text": "Giao bài tập thực tiễn theo khung GRASPS yêu cầu học sinh đóng vai thành viên Ban phòng chống tiếng ồn của trường, đo mức âm tại 3 khu vực bằng ứng dụng điện thoại và viết bản kiến nghị giải pháp gửi Ban giám hiệu, nhưng chưa công bố tiêu chí/Rubric khi giao đề."
+      }
     ],
     "prompt": "Đối chiếu với lí luận đánh giá trong giáo dục, xác định tính Đúng hoặc Sai của các nhận định sau:",
     "statements": [
       {
         "id": "a",
         "key": "a",
-        "text": "Trong cấu trúc của bài tập đánh giá theo khung GRASPS ở Nhiệm vụ 4, chữ S cuối cùng (Tiêu chuẩn và tiêu chí thành công) là thành phần tùy chọn vì có thể bổ sung sau khi học sinh đã nộp sản phẩm.",
+        "text": "Trong cấu trúc của bài tập đánh giá theo khung GRASPS ở cuối chủ đề, chữ S cuối cùng (Tiêu chuẩn và tiêu chí thành công) là thành phần tùy chọn vì có thể bổ sung sau khi học sinh đã nộp sản phẩm.",
         "answer": false,
         "cognitiveLevel": "nhan-biet",
         "explanation": "Sai. Trong khung GRASPS (Mục tiêu – Vai trò – Đối tượng – Bối cảnh – Sản phẩm – Tiêu chuẩn/Tiêu chí), thành phần S (Tiêu chuẩn và tiêu chí thành công) là yếu tố cốt lõi biến nhiệm vụ học tập thành bài tập đánh giá và phải công bố ngay khi giao nhiệm vụ.",
@@ -2168,7 +2594,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "b",
         "key": "b",
-        "text": "Nhiệm vụ 2 (bài tập đóng) có ưu thế kiểm tra nhanh mức độ nhận biết – thông hiểu về đặc tính vật liệu, trong khi Nhiệm vụ 4 (bài tập mở gắn bối cảnh thực tiễn) có ưu thế đo năng lực vận dụng giải quyết vấn đề.",
+        "text": "Bài tập đóng ở trong chủ đề (phân loại 8 vật liệu) có ưu thế kiểm tra nhanh mức độ nhận biết – thông hiểu về đặc tính vật liệu, trong khi bài tập mở theo khung GRASPS ở cuối chủ đề có ưu thế đo năng lực vận dụng giải quyết vấn đề.",
         "answer": true,
         "cognitiveLevel": "thong-hieu",
         "explanation": "Đúng. Bài tập đóng giúp chấm nhanh, bao phủ kiến thức nền; bài tập thực tiễn mở theo khung GRASPS cho phép học sinh huy động kiến thức vật lí, kĩ năng đo đạc và lập luận để đề xuất giải pháp thực tế."
@@ -2176,17 +2602,17 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "c",
         "key": "c",
-        "text": "Việc ghi điểm Nhiệm vụ 1 vào cột kiểm tra định kì giữa kì là phù hợp với Thông tư 22/2021/TT-BGDĐT vì giúp khuyến khích học sinh chuẩn bị bài nghiêm túc ngay từ đầu chủ đề.",
+        "text": "Việc ghi điểm bài tập nhanh ở đầu chủ đề vào cột kiểm tra định kì giữa kì là phù hợp với Thông tư 22/2021/TT-BGDĐT vì giúp khuyến khích học sinh chuẩn bị bài nghiêm túc ngay từ đầu chủ đề.",
         "answer": false,
         "cognitiveLevel": "van-dung",
-        "explanation": "Sai. Nhiệm vụ 1 là bài tập đánh giá chẩn đoán đầu chủ đề nhằm nhận diện kiến thức nền để điều chỉnh dạy học (đánh giá thường xuyên); theo Thông tư 22/2021/TT-BGDĐT, đánh giá định kì giữa kì được thực hiện sau một giai đoạn học tập thông qua bài kiểm tra, bài thực hành hoặc dự án học tập theo quy định, không dùng bài chẩn đoán đầu vào.",
-        "correction": "Nhiệm vụ 1 là bài tập đánh giá chẩn đoán đầu chủ đề thuộc đánh giá thường xuyên nhằm điều chỉnh dạy học, không được dùng để ghi điểm kiểm tra định kì giữa kì theo Thông tư 22/2021/TT-BGDĐT.",
+        "explanation": "Sai. bài tập nhanh ở đầu chủ đề là bài tập đánh giá chẩn đoán đầu chủ đề nhằm nhận diện kiến thức nền để điều chỉnh dạy học (đánh giá thường xuyên); theo Thông tư 22/2021/TT-BGDĐT, đánh giá định kì giữa kì được thực hiện sau một giai đoạn học tập thông qua bài kiểm tra, bài thực hành hoặc dự án học tập theo quy định, không dùng bài chẩn đoán đầu vào.",
+        "correction": "bài tập nhanh ở đầu chủ đề là bài tập đánh giá chẩn đoán đầu chủ đề thuộc đánh giá thường xuyên nhằm điều chỉnh dạy học, không được dùng để ghi điểm kiểm tra định kì giữa kì theo Thông tư 22/2021/TT-BGDĐT.",
         "misconceptionTag": "timing-error"
       },
       {
         "id": "d",
         "key": "d",
-        "text": "Cách chấm Nhiệm vụ 3 chỉ dựa trên báo cáo viết tay đã bảo đảm tính giá trị cao cho mục tiêu năng lực thực nghiệm vì kết quả thí nghiệm đúng phản ánh đầy đủ kĩ năng thao tác và mức độ an toàn của học sinh.",
+        "text": "Cách chấm bài tập thực nghiệm trong chủ đề chỉ dựa trên báo cáo viết tay đã bảo đảm tính giá trị cao cho mục tiêu năng lực thực nghiệm vì kết quả thí nghiệm đúng phản ánh đầy đủ kĩ năng thao tác và mức độ an toàn của học sinh.",
         "answer": false,
         "cognitiveLevel": "van-dung-cao",
         "explanation": "Sai. Một nhóm có thể chép số liệu hoặc thao tác thiếu chuẩn xác nhưng vẫn viết báo cáo đẹp; chỉ chấm báo cáo làm mất minh chứng cốt lõi về kĩ năng thực hành. Cần kết hợp quan sát quá trình kèm bảng kiểm hoặc Rubric thao tác thí nghiệm song song với chấm báo cáo.",
@@ -2211,8 +2637,14 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Để đánh giá năng lực giải quyết vấn đề môn Hóa học lớp 9 (chủ đề *Muối và phân bón hóa học*), hai giáo viên trong tổ đề xuất hai thiết kế bài tập khác nhau cho cùng một yêu cầu cần đạt:",
     "tasks": [
-      "Thiết kế A: Yêu cầu học sinh viết công thức hóa học của 5 loại phân đạm, phân lân, phân kali thường gặp và nêu hàm lượng dinh dưỡng từ bảng trong sách giáo khoa.",
-      "Thiết kế B: Cho bảng kết quả phân tích độ pH và thành phần dinh dưỡng của một mẫu đất canh tác tại địa phương, yêu cầu học sinh đề xuất loại phân bón phù hợp, tính toán lượng bón cho 500 m² và giải thích lí do tránh gây chua đất."
+      {
+        "label": "Thiết kế A",
+        "text": "Yêu cầu học sinh viết công thức hóa học của 5 loại phân đạm, phân lân, phân kali thường gặp và nêu hàm lượng dinh dưỡng từ bảng trong sách giáo khoa."
+      },
+      {
+        "label": "Thiết kế B",
+        "text": "Cho bảng kết quả phân tích độ pH và thành phần dinh dưỡng của một mẫu đất canh tác tại địa phương, yêu cầu học sinh đề xuất loại phân bón phù hợp, tính toán lượng bón cho 500 m² và giải thích lí do tránh gây chua đất."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định so sánh hai thiết kế bài tập trên:",
     "statements": [
@@ -2268,10 +2700,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong chủ đề **Bật xa tại chỗ** (Giáo dục thể chất 4, thực hiện đánh giá theo Thông tư 27/2020/TT-BGDĐT), giáo viên tổ chức 4 hoạt động đánh giá qua quan sát:",
     "tasks": [
-      "Thiết kế Bảng kiểm gồm 5 chỉ báo Có/Không xếp theo trình tự động tác (đứng vào vạch, đánh tay tạo đà, khuỵu gối, bật nhảy hai chân, tiếp đất), trong đó chỉ báo số 5 ghi \"Tiếp đất tốt và đẹp mắt\".",
-      "Thiết kế Thang đánh giá dạng số từ 1 đến 5 để ghi nhận mức độ phối hợp tay – chân khi bật nhảy nhưng trên phiếu chỉ in các chữ số 1, 2, 3, 4, 5 mà không có chú thích ý nghĩa từng mức.",
-      "Tổ chức cho học sinh bắt cặp, dùng bảng kiểm đơn giản 4 thao tác rõ ràng để quan sát và góp ý cho bạn trong giờ luyện tập.",
-      "Cuối chủ đề, giáo viên chỉ dùng Bảng kiểm Có/Không để phân loại 4 mức độ thành thạo kĩ thuật bật xa của học sinh nhằm viết nhận xét chi tiết theo Thông tư 27/2020/TT-BGDĐT."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Thiết kế Bảng kiểm gồm 5 chỉ báo Có/Không xếp theo trình tự động tác (đứng vào vạch, đánh tay tạo đà, khuỵu gối, bật nhảy hai chân, tiếp đất), trong đó chỉ báo số 5 ghi \"Tiếp đất tốt và đẹp mắt\"."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Thiết kế Thang đánh giá dạng số từ 1 đến 5 để ghi nhận mức độ phối hợp tay – chân khi bật nhảy nhưng trên phiếu chỉ in các chữ số 1, 2, 3, 4, 5 mà không có chú thích ý nghĩa từng mức."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Tổ chức cho học sinh bắt cặp, dùng bảng kiểm đơn giản 4 thao tác rõ ràng để quan sát và góp ý cho bạn trong giờ luyện tập."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Cuối chủ đề, giáo viên chỉ dùng Bảng kiểm Có/Không để phân loại 4 mức độ thành thạo kĩ thuật bật xa của học sinh nhằm viết nhận xét chi tiết theo Thông tư 27/2020/TT-BGDĐT."
+      }
     ],
     "prompt": "Đánh giá tính Đúng hoặc Sai của các nhận định sau dựa trên tình huống vừa nêu:",
     "statements": [
@@ -2331,10 +2775,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong chủ đề **Thiết kế áp phích tuyên truyền bảo vệ môi trường** (Nghệ thuật – Mĩ thuật 7), giáo viên triển khai 4 hoạt động xây dựng và sử dụng công cụ đánh giá:",
     "tasks": [
-      "Dùng Thang đánh giá dạng đồ thị (trục đường thẳng chia từ Mức 1 đến Mức 4 có mô tả ngắn ở mỗi mốc) để quan sát mức độ hợp tác nhóm, đánh dấu (×) vào khoảng giữa Mức 2 và Mức 3 cho một học sinh có biểu hiện trung gian.",
-      "Thiết kế một bảng gọi là \"Rubric đánh giá áp phích\" gồm 4 tiêu chí (Thông điệp, Bố cục, Màu sắc, Thuyết minh) và 4 cột mức độ (Chưa đạt, Đạt, Khá, Tốt) nhưng để trống phần mô tả chi tiết cho từng mức.",
-      "Khi hoàn thiện bản Rubric cho phần thuyết minh áp phích, giáo viên viết mô tả từ mức trung bình trước rồi mới suy ngược lên mức cao nhất và xuống mức thấp nhất.",
-      "Giáo viên giữ kín bản Rubric và chỉ công bố sau khi học sinh đã nộp sản phẩm để \"tránh gò bó sự sáng tạo\"."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Dùng Thang đánh giá dạng đồ thị (trục đường thẳng chia từ Mức 1 đến Mức 4 có mô tả ngắn ở mỗi mốc) để quan sát mức độ hợp tác nhóm, đánh dấu (×) vào khoảng giữa Mức 2 và Mức 3 cho một học sinh có biểu hiện trung gian."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Thiết kế một bảng gọi là \"Rubric đánh giá áp phích\" gồm 4 tiêu chí (Thông điệp, Bố cục, Màu sắc, Thuyết minh) và 4 cột mức độ (Chưa đạt, Đạt, Khá, Tốt) nhưng để trống phần mô tả chi tiết cho từng mức."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Khi hoàn thiện bản Rubric cho phần thuyết minh áp phích, giáo viên viết mô tả từ mức trung bình trước rồi mới suy ngược lên mức cao nhất và xuống mức thấp nhất."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Giáo viên giữ kín bản Rubric và chỉ công bố sau khi học sinh đã nộp sản phẩm để \"tránh gò bó sự sáng tạo\"."
+      }
     ],
     "prompt": "Xác định mỗi nhận định dưới đây là Đúng hay Sai khi phân tích tình huống trên:",
     "statements": [
@@ -2391,10 +2847,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong học kì I môn **Hoạt động trải nghiệm, hướng nghiệp 10** (chủ đề *Khám phá bản thân và định hướng nghề nghiệp*), giáo viên triển khai Hồ sơ học tập cá nhân qua 4 nhiệm vụ:",
     "tasks": [
-      "Học sinh tự chọn 4 minh chứng tiêu biểu qua các giai đoạn kèm phiếu chú giải (thời điểm, nhiệm vụ, kĩ năng thể hiện, lí do chọn) và đoạn tự phản tư về sự thay đổi của bản thân.",
-      "Ở một lớp cùng khối, giáo viên yêu cầu gom mọi tờ nháp, phiếu bài tập và ảnh sinh hoạt lớp vào cặp hồ sơ mà không đề ra mục tiêu hay nguyên tắc chọn lọc minh chứng.",
-      "Giáo viên dựa trên Rubric đã công bố từ đầu để nhận xét tiến bộ theo thời gian (đối chiếu sản phẩm đầu kì và cuối kì của chính học sinh đó) kết hợp trao đổi với phụ huynh.",
-      "Cuối học kì, tổ chuyên môn đề xuất lấy điểm trình bày hình thức của Hồ sơ học tập làm căn cứ duy nhất để đánh giá định kì và lập bảng xếp hạng so sánh giữa các học sinh."
+      {
+        "label": "Nhiệm vụ 1",
+        "text": "Học sinh tự chọn 4 minh chứng tiêu biểu qua các giai đoạn kèm phiếu chú giải (thời điểm, nhiệm vụ, kĩ năng thể hiện, lí do chọn) và đoạn tự phản tư về sự thay đổi của bản thân."
+      },
+      {
+        "label": "Nhiệm vụ 2",
+        "text": "Ở một lớp cùng khối, giáo viên yêu cầu gom mọi tờ nháp, phiếu bài tập và ảnh sinh hoạt lớp vào cặp hồ sơ mà không đề ra mục tiêu hay nguyên tắc chọn lọc minh chứng."
+      },
+      {
+        "label": "Nhiệm vụ 3",
+        "text": "Giáo viên dựa trên Rubric đã công bố từ đầu để nhận xét tiến bộ theo thời gian (đối chiếu sản phẩm đầu kì và cuối kì của chính học sinh đó) kết hợp trao đổi với phụ huynh."
+      },
+      {
+        "label": "Nhiệm vụ 4",
+        "text": "Cuối học kì, tổ chuyên môn đề xuất lấy điểm trình bày hình thức của Hồ sơ học tập làm căn cứ duy nhất để đánh giá định kì và lập bảng xếp hạng so sánh giữa các học sinh."
+      }
     ],
     "prompt": "Dựa vào dữ liệu tình huống trên, hãy cho biết các nhận định sau là Đúng hay Sai:",
     "statements": [
@@ -2449,9 +2917,18 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Đầu học kì II, một trường THCS tổ chức rà soát chất lượng môn Khoa học tự nhiên khối 8 bằng ba hoạt động nối tiếp nhau: khảo sát nhanh kiến thức nền đầu chương, theo dõi phản hồi bài tập hằng tuần trong lớp, và tổng hợp kết quả cuối học kì để báo cáo với hội đồng trường cùng phụ huynh.",
     "tasks": [
-      "Đầu chương: Giáo viên dùng phiếu khảo sát nhanh để phát hiện những học sinh còn hổng kiến thức về đơn vị đo và công thức cơ bản.",
-      "Trong quá trình học: Giáo viên góp ý trực tiếp vào vở bài tập, điều chỉnh tốc độ giảng bài và tổ chức nhóm hỗ trợ cho học sinh gặp khó khăn.",
-      "Cuối học kì: Nhà trường tổng hợp mức độ đạt chuẩn của từng lớp để xác nhận kết quả học tập, công bố cho phụ huynh và làm căn cứ phân bổ nguồn lực bồi dưỡng."
+      {
+        "label": "Đầu chương",
+        "text": "Giáo viên dùng phiếu khảo sát nhanh để phát hiện những học sinh còn hổng kiến thức về đơn vị đo và công thức cơ bản."
+      },
+      {
+        "label": "Trong quá trình học",
+        "text": "Giáo viên góp ý trực tiếp vào vở bài tập, điều chỉnh tốc độ giảng bài và tổ chức nhóm hỗ trợ cho học sinh gặp khó khăn."
+      },
+      {
+        "label": "Cuối học kì",
+        "text": "Nhà trường tổng hợp mức độ đạt chuẩn của từng lớp để xác nhận kết quả học tập, công bố cho phụ huynh và làm căn cứ phân bổ nguồn lực bồi dưỡng."
+      }
     ],
     "prompt": "Đánh giá tính Đúng hoặc Sai của các nhận định sau về vai trò và chức năng đánh giá trong tình huống trên:",
     "statements": [
@@ -2509,9 +2986,18 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong cùng một năm học tại một trường THPT, học sinh khối 11 tham gia ba hoạt động đánh giá ở các cấp độ phạm vi khác nhau: đánh giá hằng ngày trong tiết học Ngữ văn, kì kiểm tra chung toàn trường cuối học kì I do ban giám hiệu chủ trì, và đợt khảo sát năng lực đọc hiểu cấp quốc gia trên mẫu chọn ngẫu nhiên.",
     "tasks": [
-      "Hoạt động 1: Giáo viên Ngữ văn sử dụng câu hỏi vấn đáp và phiếu nhận xét ngắn trong từng tiết học để giúp học sinh sửa lỗi lập luận.",
-      "Hoạt động 2: Ban giám hiệu cùng tổ chuyên môn xây dựng đề kiểm tra chung cuối học kì I toàn khối và tổng hợp đánh giá rèn luyện phẩm chất học sinh.",
-      "Hoạt động 3: Bộ Giáo dục và Đào tạo tổ chức khảo sát diện rộng bằng đề thi chuẩn hóa kèm phiếu hỏi bối cảnh nhằm phục vụ hoạch định chính sách chương trình."
+      {
+        "label": "Hoạt động 1",
+        "text": "Giáo viên Ngữ văn sử dụng câu hỏi vấn đáp và phiếu nhận xét ngắn trong từng tiết học để giúp học sinh sửa lỗi lập luận."
+      },
+      {
+        "label": "Hoạt động 2",
+        "text": "Ban giám hiệu cùng tổ chuyên môn xây dựng đề kiểm tra chung cuối học kì I toàn khối và tổng hợp đánh giá rèn luyện phẩm chất học sinh."
+      },
+      {
+        "label": "Hoạt động 3",
+        "text": "Bộ Giáo dục và Đào tạo tổ chức khảo sát diện rộng bằng đề thi chuẩn hóa kèm phiếu hỏi bối cảnh nhằm phục vụ hoạch định chính sách chương trình."
+      }
     ],
     "prompt": "Hãy xác định tính Đúng hoặc Sai của các nhận định sau về ba hình thức đánh giá theo phạm vi:",
     "statements": [
@@ -2569,10 +3055,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong học kì I môn **Tiếng Anh 9**, tổ chuyên môn rà soát công tác đánh giá kĩ năng **Nói (giao tiếp ứng xử)** của học sinh qua 4 minh chứng thực tế:",
     "tasks": [
-      "**Đề A:** Bài trắc nghiệm 30 câu chọn trọng âm và ngữ pháp trên máy tính; khi cho cùng nhóm học sinh làm lại sau 1 tuần, kết quả điểm số của hầu hết học sinh gần như giữ nguyên ổn định và máy chấm hoàn toàn thống nhất.",
-      "**Đề B:** Học sinh thực hiện hội thoại tình huống 3 phút theo Rubric 4 tiêu chí đã công bố từ đầu tháng, nhưng hai giám khảo chấm độc lập không tập huấn chuẩn hóa nên chênh lệch tới 2,5 điểm trên cùng bài nói.",
-      "**Điều chỉnh lớp học:** Với một học sinh bị nói lắp nhẹ, giáo viên cho em thêm 30 giây chuẩn bị dàn ý ngắn trước khi nói và tập trung chấm nội dung, độ mạch lạc giao tiếp thay vì trừ nặng lỗi ngập ngừng phát âm.",
-      "**Đề xuất cải tiến của tổ:** Một thành viên đề nghị chuẩn hóa giám khảo Đề B bằng buổi chấm thử 3 băng ghi âm mẫu để thống nhất cách hiểu mức độ tiêu chí Rubric trước khi chấm đại trà."
+      {
+        "label": "Đề A",
+        "text": "Bài trắc nghiệm 30 câu chọn trọng âm và ngữ pháp trên máy tính; khi cho cùng nhóm học sinh làm lại sau 1 tuần, kết quả điểm số của hầu hết học sinh gần như giữ nguyên ổn định và máy chấm hoàn toàn thống nhất."
+      },
+      {
+        "label": "Đề B",
+        "text": "Học sinh thực hiện hội thoại tình huống 3 phút theo Rubric 4 tiêu chí đã công bố từ đầu tháng, nhưng hai giám khảo chấm độc lập không tập huấn chuẩn hóa nên chênh lệch tới 2,5 điểm trên cùng bài nói."
+      },
+      {
+        "label": "Điều chỉnh lớp học",
+        "text": "Với một học sinh bị nói lắp nhẹ, giáo viên cho em thêm 30 giây chuẩn bị dàn ý ngắn trước khi nói và tập trung chấm nội dung, độ mạch lạc giao tiếp thay vì trừ nặng lỗi ngập ngừng phát âm."
+      },
+      {
+        "label": "Đề xuất cải tiến",
+        "text": "Một thành viên đề nghị chuẩn hóa giám khảo Đề B bằng buổi chấm thử 3 băng ghi âm mẫu để thống nhất cách hiểu mức độ tiêu chí Rubric trước khi chấm đại trà."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về độ tin cậy, tính giá trị, tính khách quan và tính công bằng trong tình huống trên:",
     "statements": [
@@ -2597,7 +3095,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "c",
         "key": "c",
-        "text": "Cách hỗ trợ thêm 30 giây chuẩn bị ở Nhiệm vụ 3 phù hợp với nguyên tắc bảo đảm tính công bằng vì loại bỏ rào cản không liên quan đến năng lực giao tiếp mục tiêu thay vì áp đặt điều kiện cơ học.",
+        "text": "Cách hỗ trợ thêm 30 giây chuẩn bị ở mục Điều chỉnh lớp học phù hợp với nguyên tắc bảo đảm tính công bằng vì loại bỏ rào cản không liên quan đến năng lực giao tiếp mục tiêu thay vì áp đặt điều kiện cơ học.",
         "answer": true,
         "cognitiveLevel": "van-dung",
         "explanation": "Đúng. Tính công bằng trong đánh giá đòi hỏi tạo cơ hội bình đẳng để mọi người học bộc lộ đúng năng lực thực chất, không đồng nghĩa với cào bằng điều kiện một cách cứng nhắc đối với học sinh có khó khăn đặc thù."
@@ -2605,11 +3103,11 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "d",
         "key": "d",
-        "text": "So với phương án chuẩn hóa giám khảo ở Nhiệm vụ 4, việc chuyển sang dùng Đề A làm công cụ chính đánh giá kĩ năng Nói là lựa chọn hiệu quả hơn để đồng thời đạt tính khách quan và tính giá trị.",
+        "text": "So với phương án chuẩn hóa giám khảo ở mục Đề xuất cải tiến, việc chuyển sang dùng Đề A làm công cụ chính đánh giá kĩ năng Nói là lựa chọn hiệu quả hơn để đồng thời đạt tính khách quan và tính giá trị.",
         "answer": false,
         "cognitiveLevel": "van-dung-cao",
-        "explanation": "Sai. Dùng Đề A chỉ giải quyết tính khách quan bề mặt nhưng đánh mất hoàn toàn tính giá trị đo kĩ năng Nói; trái lại, giữ Đề B kết hợp tập huấn chấm mẫu ở Nhiệm vụ 4 mới vừa bảo toàn tính giá trị vừa nâng cao độ tin cậy liên giám khảo và tính khách quan.",
-        "correction": "Phương án tối ưu là giữ Đề B (bảo đảm tính giá trị kĩ năng Nói) và triển khai tập huấn chấm mẫu như Nhiệm vụ 4 để nâng cao tính khách quan và độ tin cậy giữa các giám khảo.",
+        "explanation": "Sai. Dùng Đề A chỉ giải quyết tính khách quan bề mặt nhưng đánh mất hoàn toàn tính giá trị đo kĩ năng Nói; trái lại, giữ Đề B kết hợp tập huấn chấm mẫu ở mục Đề xuất cải tiến mới vừa bảo toàn tính giá trị vừa nâng cao độ tin cậy liên giám khảo và tính khách quan.",
+        "correction": "Phương án tối ưu là giữ Đề B (bảo đảm tính giá trị kĩ năng Nói) và triển khai tập huấn chấm mẫu như Đề xuất cải tiến để nâng cao tính khách quan và độ tin cậy giữa các giám khảo.",
         "misconceptionTag": "contextual-misapplication"
       }
     ],
@@ -2630,10 +3128,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong học kì II môn **Sinh học 10**, giáo viên triển khai 4 hoạt động đánh giá nhằm phân tích mối quan hệ giữa ba triết lí (**Đánh giá kết quả học tập**, **Đánh giá vì sự tiến bộ của người học**, **Đánh giá như là hoạt động học tập**) với **đánh giá thường xuyên** và **đánh giá định kì**:",
     "tasks": [
-      "**Hoạt động 1 (trong tiết thực hành):** Học sinh tự đối chiếu tiêu bản kính hiển vi của mình với bảng tiêu chí minh họa, ghi nhật kí học tập nêu 1 lỗi thao tác và tự đề ra cách chỉnh tiêu cự cho lần sau.",
-      "**Hoạt động 2 (sau kiểm tra giữa kì):** Ngoài việc ghi điểm vào sổ theo Thông tư 22/2021/TT-BGDĐT, giáo viên thống kê tỉ lệ sai theo từng câu hỏi về phân bào để điều chỉnh kế hoạch ôn tập tuần kế tiếp.",
-      "**Hoạt động 3 (cuối chương):** Giáo viên cho làm bài kiểm tra 15 phút (lấy điểm đánh giá thường xuyên) nhưng chỉ thu bài chốt điểm vào sổ mà không trả bài hay phản hồi lỗi sai.",
-      "**Hoạt động 4 (trước kiểm tra cuối kì):** Giáo viên dùng kết quả tổng hợp từ phiếu phản hồi thường xuyên và bài giữa kì để tổ chức nhóm học sinh luyện tập phân hóa theo lỗ hổng kiến thức."
+      {
+        "label": "Hoạt động 1",
+        "text": "*(Trong tiết thực hành)* Học sinh tự đối chiếu tiêu bản kính hiển vi của mình với bảng tiêu chí minh họa, ghi nhật kí học tập nêu 1 lỗi thao tác và tự đề ra cách chỉnh tiêu cự cho lần sau."
+      },
+      {
+        "label": "Hoạt động 2",
+        "text": "*(Sau kiểm tra giữa kì)* Ngoài việc ghi điểm vào sổ theo Thông tư 22/2021/TT-BGDĐT, giáo viên thống kê tỉ lệ sai theo từng câu hỏi về phân bào để điều chỉnh kế hoạch ôn tập tuần kế tiếp."
+      },
+      {
+        "label": "Hoạt động 3",
+        "text": "*(Cuối chương)* Giáo viên cho làm bài kiểm tra 15 phút (lấy điểm đánh giá thường xuyên) nhưng chỉ thu bài chốt điểm vào sổ mà không trả bài hay phản hồi lỗi sai."
+      },
+      {
+        "label": "Hoạt động 4",
+        "text": "*(Trước kiểm tra cuối kì)* Giáo viên dùng kết quả tổng hợp từ phiếu phản hồi thường xuyên và bài giữa kì để tổ chức nhóm học sinh luyện tập phân hóa theo lỗ hổng kiến thức."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về mối quan hệ giữa ba triết lí đánh giá và hai hình thức đánh giá thường xuyên, đánh giá định kì:",
     "statements": [
@@ -2692,17 +3202,29 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong học kì I môn **Ngữ văn 9**, giáo viên tổ chức dự án viết kết hợp **Hồ sơ học tập**, tự đánh giá và đánh giá đồng đẳng qua 4 hoạt động:",
     "tasks": [
-      "**Sản phẩm đơn lẻ cuối chủ đề:** Mỗi học sinh nộp 01 bài nghị luận hoàn chỉnh về một tác phẩm truyện để giáo viên chấm theo Rubric 4 tiêu chí.",
-      "**Hồ sơ học tập cả học kì:** Học sinh lưu có chọn lọc 3 chu kì viết gồm bản nháp, phiếu góp ý đồng đẳng của bạn theo bảng tiêu chí, bản chỉnh sửa cuối và đoạn tự phản tư về tiến bộ của bản thân.",
-      "**Tập huấn phản hồi đồng đẳng:** Trước khi chấm chéo, giáo viên hướng dẫn cả lớp thực hành góp ý trên một bài viết mẫu bằng Rubric và yêu cầu nêu ít nhất 2 điểm đạt kèm 1 gợi ý chỉnh sửa cụ thể.",
-      "**Tổng kết cuối kì:** Giáo viên dự định dùng điểm trung bình do bạn học chấm chéo trong các phiếu góp ý đồng đẳng thay thế trực tiếp cho điểm bài kiểm tra cuối kì môn Ngữ văn."
+      {
+        "label": "Sản phẩm đơn lẻ",
+        "text": "Mỗi học sinh nộp 01 bài nghị luận hoàn chỉnh về một tác phẩm truyện để giáo viên chấm theo Rubric 4 tiêu chí."
+      },
+      {
+        "label": "Hồ sơ học tập",
+        "text": "Học sinh lưu có chọn lọc 3 chu kì viết gồm bản nháp, phiếu góp ý đồng đẳng của bạn theo bảng tiêu chí, bản chỉnh sửa cuối và đoạn tự phản tư về tiến bộ của bản thân."
+      },
+      {
+        "label": "Tập huấn phản hồi",
+        "text": "Trước khi chấm chéo, giáo viên hướng dẫn cả lớp thực hành góp ý trên một bài viết mẫu bằng Rubric và yêu cầu nêu ít nhất 2 điểm đạt kèm 1 gợi ý chỉnh sửa cụ thể."
+      },
+      {
+        "label": "Tổng kết cuối kì",
+        "text": "Giáo viên dự định dùng điểm trung bình do bạn học chấm chéo trong các phiếu góp ý đồng đẳng thay thế trực tiếp cho điểm bài kiểm tra cuối kì môn Ngữ văn."
+      }
     ],
     "prompt": "Nhận định nào sau đây Đúng, nhận định nào Sai đối với tình huống sư phạm trên?",
     "statements": [
       {
         "id": "a",
         "key": "a",
-        "text": "Điểm khác biệt cốt lõi giữa Hồ sơ học tập (Nhiệm vụ 2) với đánh giá sản phẩm học tập đơn lẻ (Nhiệm vụ 1) là Hồ sơ học tập lưu giữ có chọn lọc chuỗi minh chứng theo tiến trình thời gian gắn với sự tự phản tư của người học.",
+        "text": "Điểm khác biệt cốt lõi giữa Hồ sơ học tập với đánh giá sản phẩm học tập đơn lẻ là Hồ sơ học tập lưu giữ có chọn lọc chuỗi minh chứng theo tiến trình thời gian gắn với sự tự phản tư của người học.",
         "answer": true,
         "cognitiveLevel": "nhan-biet",
         "explanation": "Đúng. Đánh giá qua sản phẩm đơn lẻ phản ánh lát cắt chất lượng tại một thời điểm, còn Hồ sơ học tập thể hiện tiến trình phát triển có chọn lọc kèm năng lực tự phản tư theo thời gian."
@@ -2710,7 +3232,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "b",
         "key": "b",
-        "text": "Việc cho học sinh luyện góp ý trên bài mẫu theo Rubric ở Nhiệm vụ 3 giúp nâng cao độ tin cậy của đánh giá đồng đẳng vì hình thành chuẩn hiểu tiêu chí thống nhất và hạn chế nhận xét cảm tính.",
+        "text": "Việc cho học sinh luyện góp ý trên bài mẫu theo Rubric trong phần Tập huấn phản hồi giúp nâng cao độ tin cậy của đánh giá đồng đẳng vì hình thành chuẩn hiểu tiêu chí thống nhất và hạn chế nhận xét cảm tính.",
         "answer": true,
         "cognitiveLevel": "thong-hieu",
         "explanation": "Đúng. Tập huấn trên bài mẫu giúp học sinh nắm rõ ranh giới các mức độ trong Rubric, biết đưa ra phản hồi xây dựng dựa trên minh chứng thay vì khen chê chung chung."
@@ -2718,7 +3240,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "c",
         "key": "c",
-        "text": "Ở Nhiệm vụ 2, học sinh nên chỉ lưu bản chỉnh sửa đạt điểm cao nhất và bỏ bản nháp cùng phiếu góp ý của bạn để hồ sơ gọn gàng và thể hiện rõ quá trình tiến bộ năng lực viết.",
+        "text": "Trong Hồ sơ học tập, học sinh nên chỉ lưu bản chỉnh sửa đạt điểm cao nhất và bỏ bản nháp cùng phiếu góp ý của bạn để hồ sơ gọn gàng và thể hiện rõ quá trình tiến bộ năng lực viết.",
         "answer": false,
         "cognitiveLevel": "van-dung",
         "explanation": "Sai. Nếu loại bỏ bản nháp và phiếu góp ý đồng đẳng, hồ sơ chỉ còn các sản phẩm cuối cùng mà mất đi minh chứng trực tiếp về quá trình phát hiện lỗi, tiếp thu phản hồi và cải thiện bài viết theo thời gian.",
@@ -2728,7 +3250,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "d",
         "key": "d",
-        "text": "Dự định ở Nhiệm vụ 4 giúp giảm tải chấm bài cho giáo viên mà vẫn bảo đảm tính công bằng và tuân thủ thẩm quyền đánh giá định kì theo Thông tư 22/2021/TT-BGDĐT.",
+        "text": "Dự định ở phần Tổng kết cuối kì giúp giảm tải chấm bài cho giáo viên mà vẫn bảo đảm tính công bằng và tuân thủ thẩm quyền đánh giá định kì theo Thông tư 22/2021/TT-BGDĐT.",
         "answer": false,
         "cognitiveLevel": "van-dung-cao",
         "explanation": "Sai. Đánh giá đồng đẳng có giá trị cao trong đánh giá thường xuyên (Đánh giá vì sự tiến bộ của người học/là học tập) nhưng dễ chịu tác động bởi quan hệ bạn bè và độ chênh năng lực chấm; dùng điểm bạn chấm thay trực tiếp điểm kiểm tra cuối kì vừa làm suy giảm độ tin cậy – tính công bằng, vừa sai thẩm quyền đánh giá định kì của giáo viên bộ môn theo Thông tư 22/2021/TT-BGDĐT.",
@@ -2753,8 +3275,14 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Sau học kì I, một tổ chuyên môn môn Vật lí tổ chức phân tích kết quả học tập của cả 6 lớp khối 10. Tổ phát hiện các lớp đều làm tốt câu hỏi tính toán công thức cơ bản nhưng có tới 58% học sinh lúng túng khi đọc đồ thị thực nghiệm và giải thích hiện tượng vật lí đời sống.",
     "tasks": [
-      "Tổ chuyên môn thống nhất điều chỉnh kế hoạch dạy học học kì II, tăng thêm thời lượng hướng dẫn học sinh đọc và phân tích đồ thị từ số liệu thí nghiệm.",
-      "Một số giáo viên đề nghị giữ nguyên cách dạy cũ và chỉ loại bỏ các câu hỏi đồ thị khỏi đề kiểm tra cuối kì II để cải thiện tỉ lệ học sinh đạt điểm khá giỏi."
+      {
+        "label": null,
+        "text": "Tổ chuyên môn thống nhất điều chỉnh kế hoạch dạy học học kì II, tăng thêm thời lượng hướng dẫn học sinh đọc và phân tích đồ thị từ số liệu thí nghiệm."
+      },
+      {
+        "label": null,
+        "text": "Một số giáo viên đề nghị giữ nguyên cách dạy cũ và chỉ loại bỏ các câu hỏi đồ thị khỏi đề kiểm tra cuối kì II để cải thiện tỉ lệ học sinh đạt điểm khá giỏi."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về vai trò của đánh giá trong tình huống trên:",
     "statements": [
@@ -2810,10 +3338,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trước kì kiểm tra định kì giữa học kì I môn **Hóa học lớp 10**, tổ chuyên môn tiến hành **Bước 6 (Rà soát, hoàn thiện và hiệu chỉnh đề kiểm tra)** kết hợp phản biện đồng nghiệp (peer review) trên hồ sơ dự thảo đề và ghi nhận 4 minh chứng sau:",
     "tasks": [
-      "**Hồ sơ thiết kế (Minh chứng 1):** Đề kiểm tra có đủ ma trận phân bổ tỉ lệ Biết 40% – Hiểu 30% – Vận dụng 30% và bản đặc tả nêu rõ yêu cầu cần đạt, dạng thức câu hỏi và thao tác tư duy cho từng đơn vị kiến thức.",
-      "**Câu trắc nghiệm số 12 (Minh chứng 2):** Phần dẫn diễn đạt rõ ràng, truyền đạt ý hoàn chỉnh; 4 phương án A, B, C, D cùng cấu trúc ngữ pháp và có độ dài tương đương; 3 phương án nhiễu đều xuất phát từ những lỗi sai phổ biến của học sinh khi xác định cấu hình electron nguyên tử.",
-      "**Cặp câu trắc nghiệm số 18 – 19 (Minh chứng 3):** Câu 19 mở đầu bằng \"Dựa vào kết quả nguyên tố X vừa xác định ở Câu 18, hãy cho biết...\" và có phương án D là \"Tất cả các phương án trên đều đúng\", kèm một phương án nhiễu sử dụng từ \"không bao giờ\".",
-      "**Câu tự luận số 3 (Minh chứng 4):** Ma trận và bản đặc tả phân bổ 1,5 điểm ở mức Vận dụng, nhưng đề chỉ yêu cầu \"Phát biểu định nghĩa đồng vị và viết kí hiệu nguyên tử\" (mức Nhận biết); hướng dẫn chấm chỉ ghi một câu trả lời mẫu ngắn, không chia ý và không nêu tiêu chí cho các cách diễn đạt tương đương."
+      {
+        "label": "Minh chứng 1",
+        "text": "**Hồ sơ thiết kế:** Đề kiểm tra có đủ ma trận phân bổ tỉ lệ Biết 40% – Hiểu 30% – Vận dụng 30% và bản đặc tả nêu rõ yêu cầu cần đạt, dạng thức câu hỏi và thao tác tư duy cho từng đơn vị kiến thức."
+      },
+      {
+        "label": "Minh chứng 2",
+        "text": "**Câu trắc nghiệm số 12:** Phần dẫn diễn đạt rõ ràng, truyền đạt ý hoàn chỉnh; 4 phương án A, B, C, D cùng cấu trúc ngữ pháp và có độ dài tương đương; 3 phương án nhiễu đều xuất phát từ những lỗi sai phổ biến của học sinh khi xác định cấu hình electron nguyên tử."
+      },
+      {
+        "label": "Minh chứng 3",
+        "text": "**Cặp câu trắc nghiệm số 18 – 19:** Câu 19 mở đầu bằng \"Dựa vào kết quả nguyên tố X vừa xác định ở Câu 18, hãy cho biết...\" và có phương án D là \"Tất cả các phương án trên đều đúng\", kèm một phương án nhiễu sử dụng từ \"không bao giờ\"."
+      },
+      {
+        "label": "Minh chứng 4",
+        "text": "**Câu tự luận số 3:** Ma trận và bản đặc tả phân bổ 1,5 điểm ở mức Vận dụng, nhưng đề chỉ yêu cầu \"Phát biểu định nghĩa đồng vị và viết kí hiệu nguyên tử\" (mức Nhận biết); hướng dẫn chấm chỉ ghi một câu trả lời mẫu ngắn, không chia ý và không nêu tiêu chí cho các cách diễn đạt tương đương."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về ma trận, bản đặc tả, kĩ thuật biên soạn câu hỏi và rà soát đề kiểm tra trong tình huống trên:",
     "statements": [
@@ -2871,10 +3411,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong chủ đề **Thiết kế và thuyết trình dự án STEM: Đèn học chống cận** (Công nghệ lớp 8), giáo viên thiết kế hệ thống 4 công cụ và biện pháp đánh giá sau:",
     "tasks": [
-      "**Công cụ 1 (Bảng kiểm):** Gồm 6 mục Có/Không kiểm tra các bước an toàn điện tối thiểu trước khi cấp nguồn cho mạch đèn (ngắt nguồn trước khi nối dây, bọc cách điện mối nối, kiểm tra điện áp định mức...).",
-      "**Công cụ 2 (Thang đánh giá mô tả 4 mức):** Quan sát tần suất và mức độ chủ động hợp tác của từng thành viên trong các buổi làm việc nhóm (Chưa thực hiện – Thỉnh thoảng – Thường xuyên – Rất thường xuyên, kèm mô tả hành vi).",
-      "**Công cụ 3 (Phiếu đánh giá theo tiêu chí – Rubric phân tích):** Gồm 4 tiêu chí độc lập (Tính khoa học của mạch, Độ sáng an toàn, Tính thẩm mĩ, Kĩ năng thuyết trình), mỗi tiêu chí mô tả rõ ràng 4 mức độ chất lượng và được công bố từ tiết đầu dự án.",
-      "**Biện pháp chấm điểm nhóm:** Giáo viên dự kiến chỉ lấy một điểm chung theo Công cụ 3 ghi đồng loạt cho cả 5 thành viên trong nhóm và không sử dụng dữ liệu quan sát từ Công cụ 2 khi xác định điểm cá nhân."
+      {
+        "label": "Công cụ 1",
+        "text": "**Bảng kiểm:** Gồm 6 mục Có/Không kiểm tra các bước an toàn điện tối thiểu trước khi cấp nguồn cho mạch đèn (ngắt nguồn trước khi nối dây, bọc cách điện mối nối, kiểm tra điện áp định mức...)."
+      },
+      {
+        "label": "Công cụ 2",
+        "text": "**Thang đánh giá mô tả 4 mức:** Quan sát tần suất và mức độ chủ động hợp tác của từng thành viên trong các buổi làm việc nhóm (Chưa thực hiện – Thỉnh thoảng – Thường xuyên – Rất thường xuyên, kèm mô tả hành vi)."
+      },
+      {
+        "label": "Công cụ 3",
+        "text": "**Phiếu đánh giá theo tiêu chí – Rubric phân tích:** Gồm 4 tiêu chí độc lập (Tính khoa học của mạch, Độ sáng an toàn, Tính thẩm mĩ, Kĩ năng thuyết trình), mỗi tiêu chí mô tả rõ ràng 4 mức độ chất lượng và được công bố từ tiết đầu dự án."
+      },
+      {
+        "label": "Chấm điểm nhóm",
+        "text": "Giáo viên dự kiến chỉ lấy một điểm chung theo Công cụ 3 ghi đồng loạt cho cả 5 thành viên trong nhóm và không sử dụng dữ liệu quan sát từ Công cụ 2 khi xác định điểm cá nhân."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về lựa chọn, thiết kế và sử dụng Bảng kiểm, Thang đánh giá và Rubric trong tình huống trên:",
     "statements": [
@@ -2907,7 +3459,7 @@ window.QUIZ_DATA.dggd.push(
       {
         "id": "d",
         "key": "d",
-        "text": "Biện pháp chấm điểm nhóm ở Nhiệm vụ 4 bảo đảm tính công bằng và tính giá trị đánh giá năng lực cá nhân vì mọi thành viên trong nhóm đều cùng sở hữu một sản phẩm đèn học cuối cùng.",
+        "text": "Biện pháp chấm điểm nhóm ở mục Chấm điểm nhóm bảo đảm tính công bằng và tính giá trị đánh giá năng lực cá nhân vì mọi thành viên trong nhóm đều cùng sở hữu một sản phẩm đèn học cuối cùng.",
         "answer": false,
         "cognitiveLevel": "van-dung-cao",
         "explanation": "Sai. Cào bằng một điểm sản phẩm chung cho cả 5 thành viên mà bỏ qua minh chứng quá trình hợp tác cá nhân ở Công cụ 2 sẽ che giấu tình trạng ỷ lại trong nhóm, làm sai lệch tính giá trị đánh giá năng lực từng học sinh và vi phạm tính công bằng.",
@@ -2931,10 +3483,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong buổi sinh hoạt chuyên môn về **Chương trình GDPT 2018**, tổ giáo viên lập bảng đối chiếu giữa **Đánh giá theo định hướng phát triển năng lực (Cột A)** và **Đánh giá tiếp cận nội dung – kiến thức, kĩ năng (Cột B)** trên 4 phương diện:",
     "tasks": [
-      "**Phương diện 1 – Mục đích chủ yếu:** Cột A hướng tới đánh giá khả năng vận dụng kiến thức, kĩ năng đã học vào giải quyết vấn đề thực tiễn và vì sự tiến bộ của người học; Cột B chủ yếu xác định mức độ đạt kiến thức, kĩ năng theo mục tiêu chương trình và phân loại, xếp hạng.",
-      "**Phương diện 2 – Ngữ cảnh đánh giá:** Cột A gắn với bối cảnh thực tiễn đời sống có ý nghĩa; Cột B gắn chủ yếu với nội dung kiến thức hàn lâm trong sách giáo khoa.",
-      "**Phương diện 3 – Nội dung đánh giá:** Cột A đánh giá sự tích hợp kiến thức, kĩ năng, thái độ trong hành động thực hiện nhiệm vụ; Cột B tập trung kiểm tra các đơn vị kiến thức, kĩ năng riêng lẻ.",
-      "**Phương diện 4 – Kết quả đánh giá:** Cột A chú trọng độ khó, độ phức tạp của nhiệm vụ mà học sinh hoàn thành; Cột B chú trọng số lượng câu hỏi, bài tập trả lời đúng."
+      {
+        "label": "Mục đích chủ yếu",
+        "text": "Cột A hướng tới đánh giá khả năng vận dụng kiến thức, kĩ năng đã học vào giải quyết vấn đề thực tiễn và vì sự tiến bộ của người học; Cột B chủ yếu xác định mức độ đạt kiến thức, kĩ năng theo mục tiêu chương trình và phân loại, xếp hạng."
+      },
+      {
+        "label": "Ngữ cảnh đánh giá",
+        "text": "Cột A gắn với bối cảnh thực tiễn đời sống có ý nghĩa; Cột B gắn chủ yếu với nội dung kiến thức hàn lâm trong sách giáo khoa."
+      },
+      {
+        "label": "Nội dung đánh giá",
+        "text": "Cột A đánh giá sự tích hợp kiến thức, kĩ năng, thái độ trong hành động thực hiện nhiệm vụ; Cột B tập trung kiểm tra các đơn vị kiến thức, kĩ năng riêng lẻ."
+      },
+      {
+        "label": "Kết quả đánh giá",
+        "text": "Cột A chú trọng độ khó, độ phức tạp của nhiệm vụ mà học sinh hoàn thành; Cột B chú trọng số lượng câu hỏi, bài tập trả lời đúng."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau dựa trên bảng đối chiếu hai định hướng đánh giá:",
     "statements": [
@@ -2991,9 +3555,18 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong giờ học thực hành môn Sinh học lớp 10, giáo viên thiết kế hoạt động đánh giá dự án nhóm nhỏ với sự tham gia của nhiều chủ thể và ở nhiều thời điểm khác nhau nhằm bám sát các loại hình đánh giá trong giáo dục.",
     "tasks": [
-      "Trước dự án: Giáo viên khảo sát nhanh kiến thức nền của từng cá nhân học sinh để phân nhóm hợp lí.",
-      "Trong quá trình làm dự án: Học sinh sử dụng bảng tiêu chí để tự nhận xét phần việc của mình và góp ý chéo cho sản phẩm của nhóm bạn.",
-      "Cuối dự án: Giáo viên chấm sản phẩm chung của từng nhóm theo phiếu đánh giá theo tiêu chí đã công bố và kết hợp đánh giá đóng góp cá nhân."
+      {
+        "label": "Trước dự án",
+        "text": "Giáo viên khảo sát nhanh kiến thức nền của từng cá nhân học sinh để phân nhóm hợp lí."
+      },
+      {
+        "label": "Trong dự án",
+        "text": "Học sinh sử dụng bảng tiêu chí để tự nhận xét phần việc của mình và góp ý chéo cho sản phẩm của nhóm bạn."
+      },
+      {
+        "label": "Cuối dự án",
+        "text": "Giáo viên chấm sản phẩm chung của từng nhóm theo phiếu đánh giá theo tiêu chí đã công bố và kết hợp đánh giá đóng góp cá nhân."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về các loại hình đánh giá được vận dụng trong tình huống trên:",
     "statements": [
@@ -3051,10 +3624,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Sau bài kiểm tra giữa học kì I môn **Toán lớp 8** (cùng đề, thang 10 điểm), giáo viên thống kê dữ liệu hai lớp (mỗi lớp 40 học sinh) và đưa ra các hướng xử lí sau:",
     "tasks": [
-      "**Dữ liệu lớp 8A (40 HS):** Điểm từ 8,0 trở lên: 12 HS (30%); từ 6,5 đến 7,9: 16 HS (40%); từ 5,0 đến 6,4: 10 HS (25%); dưới 5,0: 2 HS (5%). Tỉ lệ làm đúng phần nhận biết: 92%, phần vận dụng giải toán thực tế: 68%.",
-      "**Dữ liệu lớp 8B (40 HS):** Điểm từ 8,0 trở lên: 5 HS (12,5%); từ 6,5 đến 7,9: 11 HS (27,5%); từ 5,0 đến 6,4: 14 HS (35%); dưới 5,0: 10 HS (25%). Tỉ lệ làm đúng phần nhận biết: 85%, phần vận dụng giải toán thực tế: 34%.",
-      "**Hành động sau kiểm tra ở lớp 8B:** Giáo viên giữ nguyên tiến độ dạy bài mới, công bố bảng xếp hạng điểm từ cao xuống thấp trước lớp để nhắc nhở 10 học sinh dưới 5,0 tự cố gắng.",
-      "**Đề xuất cho bài kiểm tra cuối kì:** Tổ chuyên môn đề nghị cắt giảm tỉ trọng bài toán vận dụng thực tế trong đề cuối kì của lớp 8B để nâng tỉ lệ đạt từ 5,0 điểm trở lên ngang bằng lớp 8A."
+      {
+        "label": "Dữ liệu lớp 8A",
+        "text": "Điểm từ 8,0 trở lên: 12 HS (30%); từ 6,5 đến 7,9: 16 HS (40%); từ 5,0 đến 6,4: 10 HS (25%); dưới 5,0: 2 HS (5%). Tỉ lệ làm đúng phần nhận biết: 92%, phần vận dụng giải toán thực tế: 68%."
+      },
+      {
+        "label": "Dữ liệu lớp 8B",
+        "text": "Điểm từ 8,0 trở lên: 5 HS (12,5%); từ 6,5 đến 7,9: 11 HS (27,5%); từ 5,0 đến 6,4: 14 HS (35%); dưới 5,0: 10 HS (25%). Tỉ lệ làm đúng phần nhận biết: 85%, phần vận dụng giải toán thực tế: 34%."
+      },
+      {
+        "label": "Hành động ở 8B",
+        "text": "Giáo viên giữ nguyên tiến độ dạy bài mới, công bố bảng xếp hạng điểm từ cao xuống thấp trước lớp để nhắc nhở 10 học sinh dưới 5,0 tự cố gắng."
+      },
+      {
+        "label": "Đề xuất cuối kì",
+        "text": "Tổ chuyên môn đề nghị cắt giảm tỉ trọng bài toán vận dụng thực tế trong đề cuối kì của lớp 8B để nâng tỉ lệ đạt từ 5,0 điểm trở lên ngang bằng lớp 8A."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về phân tích dữ liệu và thực hiện các chức năng đánh giá trong tình huống trên:",
     "statements": [
@@ -3113,10 +3698,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Khi biên soạn tài liệu tập huấn nội bộ về **Đánh giá trong giáo dục**, một giáo viên viết 4 nhận định về mối quan hệ giữa **Kiểm tra**, **Đo lường**, **Đánh giá** và **Trắc nghiệm**:",
     "tasks": [
-      "**Nhận định 1:** Đo lường trong giáo dục là quá trình thu thập thông tin định lượng về mức độ đạt được của người học (điểm số, số lỗi sai, thời gian hoàn thành) và tự con số đó đã mang sẵn phán xét giá trị sư phạm.",
-      "**Nhận định 2:** Đánh giá trong giáo dục có phạm vi rộng hơn kiểm tra và đo lường vì sử dụng cả thông tin định lượng lẫn định tính để nhận xét, phán xét giá trị và ra quyết định sư phạm.",
-      "**Nhận định 3:** Thuật ngữ Trắc nghiệm trong giáo dục dùng để chỉ các câu hỏi nhiều lựa chọn A, B, C, D chấm bằng máy, tách biệt và không bao gồm bài kiểm tra tự luận.",
-      "**Nhận định 4:** Kiểm tra là quá trình thu thập thông tin, minh chứng về kết quả học tập của học sinh làm cơ sở đầu vào cho hoạt động đánh giá."
+      {
+        "label": "Nhận định 1",
+        "text": "Đo lường trong giáo dục là quá trình thu thập thông tin định lượng về mức độ đạt được của người học (điểm số, số lỗi sai, thời gian hoàn thành) và tự con số đó đã mang sẵn phán xét giá trị sư phạm."
+      },
+      {
+        "label": "Nhận định 2",
+        "text": "Đánh giá trong giáo dục có phạm vi rộng hơn kiểm tra và đo lường vì sử dụng cả thông tin định lượng lẫn định tính để nhận xét, phán xét giá trị và ra quyết định sư phạm."
+      },
+      {
+        "label": "Nhận định 3",
+        "text": "Thuật ngữ Trắc nghiệm trong giáo dục dùng để chỉ các câu hỏi nhiều lựa chọn A, B, C, D chấm bằng máy, tách biệt và không bao gồm bài kiểm tra tự luận."
+      },
+      {
+        "label": "Nhận định 4",
+        "text": "Kiểm tra là quá trình thu thập thông tin, minh chứng về kết quả học tập của học sinh làm cơ sở đầu vào cho hoạt động đánh giá."
+      }
     ],
     "prompt": "Hãy thẩm định tính Đúng hoặc Sai của các nhận định sau đối với 4 phát biểu trong tài liệu tập huấn:",
     "statements": [
@@ -3173,10 +3770,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Một tổ chuyên môn xây dựng **quy trình đánh giá chủ đề liên môn** (Khoa học tự nhiên – Công nghệ lớp 8) nhưng bản dự thảo gồm 4 khâu sau bộc lộ một số vấn đề về trình tự và kĩ thuật:",
     "tasks": [
-      "**Khâu 1:** Chọn sẵn công cụ là đề trắc nghiệm 25 câu nhiều lựa chọn và 01 Rubric thuyết trình trước, sau đó mới rà soát lại yêu cầu cần đạt của chủ đề để ghép vào cho khớp.",
-      "**Khâu 2:** Xác định mục tiêu đánh giá được diễn đạt ngắn gọn là \"nắm vững kiến thức về năng lượng và có ý thức tiết kiệm điện\", không nêu chỉ báo hành vi quan sát được.",
-      "**Khâu 3:** Thu thập minh chứng bằng cách kết hợp quan sát thực hành, hỏi – đáp trên lớp và chấm sản phẩm mô hình theo bảng tiêu chí đã thống nhất.",
-      "**Khâu 4:** Sau khi chấm xong, giáo viên nhập điểm chính xác vào sổ điện tử, nhưng không phân tích lỗi sai phổ biến và không dùng kết quả để điều chỉnh kế hoạch dạy học chủ đề tiếp theo."
+      {
+        "label": "Khâu 1",
+        "text": "Chọn sẵn công cụ là đề trắc nghiệm 25 câu nhiều lựa chọn và 01 Rubric thuyết trình trước, sau đó mới rà soát lại yêu cầu cần đạt của chủ đề để ghép vào cho khớp."
+      },
+      {
+        "label": "Khâu 2",
+        "text": "Xác định mục tiêu đánh giá được diễn đạt ngắn gọn là \"nắm vững kiến thức về năng lượng và có ý thức tiết kiệm điện\", không nêu chỉ báo hành vi quan sát được."
+      },
+      {
+        "label": "Khâu 3",
+        "text": "Thu thập minh chứng bằng cách kết hợp quan sát thực hành, hỏi – đáp trên lớp và chấm sản phẩm mô hình theo bảng tiêu chí đã thống nhất."
+      },
+      {
+        "label": "Khâu 4",
+        "text": "Sau khi chấm xong, giáo viên nhập điểm chính xác vào sổ điện tử, nhưng không phân tích lỗi sai phổ biến và không dùng kết quả để điều chỉnh kế hoạch dạy học chủ đề tiếp theo."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định thẩm định quy trình đánh giá liên chương trong bản dự thảo trên:",
     "statements": [
@@ -3235,10 +3844,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong tài liệu hướng dẫn thực hiện **Thông tư 22/2021/TT-BGDĐT**, tổ chuyên môn lập bảng so sánh hai hình thức **Đánh giá thường xuyên (ĐGTX)** và **Đánh giá định kì (ĐGĐK)** trên 4 phương diện:",
     "tasks": [
-      "**Mục đích chính:** ĐGTX theo dõi tiến trình học tập, kịp thời phát hiện khó khăn để điều chỉnh hoạt động dạy và học; ĐGĐK đánh giá mức độ đạt yêu cầu cần đạt sau một giai đoạn học tập.",
-      "**Thời điểm thực hiện:** ĐGTX diễn ra liên tục trong suốt quá trình dạy học; ĐGĐK thực hiện theo mốc quy định vào giữa học kì và cuối học kì.",
-      "**Chủ thể tham gia:** ĐGTX huy động đa dạng chủ thể (giáo viên, học sinh tự đánh giá, bạn học đánh giá đồng đẳng, cha mẹ học sinh); ĐGĐK chủ yếu do giáo viên và nhà trường tổ chức thực hiện theo quy định.",
-      "**Hình thức tổ chức:** ĐGTX ưu tiên hỏi – đáp miệng và bài viết ngắn; ĐGĐK chỉ được tổ chức thông qua bài kiểm tra viết trên giấy tại phòng thi để bảo đảm tính đồng nhất."
+      {
+        "label": "Mục đích chính",
+        "text": "ĐGTX theo dõi tiến trình học tập, kịp thời phát hiện khó khăn để điều chỉnh hoạt động dạy và học; ĐGĐK đánh giá mức độ đạt yêu cầu cần đạt sau một giai đoạn học tập."
+      },
+      {
+        "label": "Thời điểm thực hiện",
+        "text": "ĐGTX diễn ra liên tục trong suốt quá trình dạy học; ĐGĐK thực hiện theo mốc quy định vào giữa học kì và cuối học kì."
+      },
+      {
+        "label": "Chủ thể tham gia",
+        "text": "ĐGTX huy động đa dạng chủ thể (giáo viên, học sinh tự đánh giá, bạn học đánh giá đồng đẳng, cha mẹ học sinh); ĐGĐK chủ yếu do giáo viên và nhà trường tổ chức thực hiện theo quy định."
+      },
+      {
+        "label": "Hình thức tổ chức",
+        "text": "ĐGTX ưu tiên hỏi – đáp miệng và bài viết ngắn; ĐGĐK chỉ được tổ chức thông qua bài kiểm tra viết trên giấy tại phòng thi để bảo đảm tính đồng nhất."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau dựa trên bảng so sánh ĐGTX và ĐGĐK theo Thông tư 22/2021/TT-BGDĐT:",
     "statements": [
@@ -3293,10 +3914,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong đợt dự giờ chuyên đề về **phương pháp hỏi – đáp và phương pháp kiểm tra viết** ở trường THCS, tổ chuyên môn ghi nhận 4 thao tác thực tế của giáo viên:",
     "tasks": [
-      "**Thao tác 1 (Hỏi – đáp trên lớp):** Giáo viên đặt một câu hỏi mức độ vận dụng rồi lập tức gọi học sinh giơ tay đầu tiên trả lời trong vòng 2 giây để tiết kiệm thời gian tiết học.",
-      "**Thao tác 2 (Hỏi – đáp gợi mở):** Khi học sinh trả lời chưa đầy đủ, giáo viên đặt thêm câu hỏi dẫn dắt nhỏ giúp học sinh tự phát hiện chỗ thiếu và hoàn thiện câu trả lời.",
-      "**Thao tác 3 (Kiểm tra viết tự luận):** Giáo viên xây dựng hướng dẫn chấm chi tiết theo từng ý và mức điểm rõ ràng, đồng thời chấm dọc từng câu cho cả lớp để hạn chế thiên vị.",
-      "**Thao tác 4 (Kiểm tra viết trắc nghiệm khách quan):** Giáo viên chỉ dùng đề câu hỏi nhiều lựa chọn 4 phương án để đánh giá năng lực lập luận sáng tạo và khả năng tổ chức bài viết nghị luận dài của học sinh."
+      {
+        "label": "Thao tác 1",
+        "text": "*(Hỏi – đáp trên lớp)* Giáo viên đặt một câu hỏi mức độ vận dụng rồi lập tức gọi học sinh giơ tay đầu tiên trả lời trong vòng 2 giây để tiết kiệm thời gian tiết học."
+      },
+      {
+        "label": "Thao tác 2",
+        "text": "*(Hỏi – đáp gợi mở)* Khi học sinh trả lời chưa đầy đủ, giáo viên đặt thêm câu hỏi dẫn dắt nhỏ giúp học sinh tự phát hiện chỗ thiếu và hoàn thiện câu trả lời."
+      },
+      {
+        "label": "Thao tác 3",
+        "text": "*(Kiểm tra viết tự luận)* Giáo viên xây dựng hướng dẫn chấm chi tiết theo từng ý và mức điểm rõ ràng, đồng thời chấm dọc từng câu cho cả lớp để hạn chế thiên vị."
+      },
+      {
+        "label": "Thao tác 4",
+        "text": "*(Kiểm tra viết trắc nghiệm khách quan)* Giáo viên chỉ dùng đề câu hỏi nhiều lựa chọn 4 phương án để đánh giá năng lực lập luận sáng tạo và khả năng tổ chức bài viết nghị luận dài của học sinh."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về 4 thao tác sử dụng phương pháp hỏi – đáp và kiểm tra viết:",
     "statements": [
@@ -3353,9 +3986,18 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong kì kiểm tra kĩ năng nói môn Tiếng Anh lớp 9 (sĩ số 40 học sinh), một lớp có 2 học sinh bị suy giảm thính lực nhẹ. Giáo viên chuẩn bị 20 chủ đề hội thoại gắn với tình huống giao tiếp hằng ngày, công bố trước bảng tiêu chí chấm và cho phép 2 học sinh suy giảm thính lực ngồi ở bàn đầu gần giáo viên để nghe rõ câu hỏi.",
     "tasks": [
-      "Về nội dung: Sử dụng tình huống giao tiếp thực tế hằng ngày và đánh giá đồng thời phát âm, từ vựng, phản xạ giao tiếp.",
-      "Về điều kiện tổ chức: Bố trí vị trí ngồi thuận lợi cho 2 học sinh suy giảm thính lực mà vẫn giữ nguyên chuẩn tiêu chí chấm năng lực nói như cả lớp.",
-      "Về chấm điểm: Do cuối buổi mệt mỏi, giáo viên chấm 10 học sinh cuối theo cảm nhận chung mà không đối chiếu lại bảng tiêu chí đã công bố."
+      {
+        "label": "Nội dung",
+        "text": "Sử dụng tình huống giao tiếp thực tế hằng ngày và đánh giá đồng thời phát âm, từ vựng, phản xạ giao tiếp."
+      },
+      {
+        "label": "Điều kiện tổ chức",
+        "text": "Bố trí vị trí ngồi thuận lợi cho 2 học sinh suy giảm thính lực mà vẫn giữ nguyên chuẩn tiêu chí chấm năng lực nói như cả lớp."
+      },
+      {
+        "label": "Chấm điểm",
+        "text": "Do cuối buổi mệt mỏi, giáo viên chấm 10 học sinh cuối theo cảm nhận chung mà không đối chiếu lại bảng tiêu chí đã công bố."
+      }
     ],
     "prompt": "Nhận định nào sau đây Đúng hay Sai khi đối chiếu tình huống trên với các nguyên tắc đánh giá trong giáo dục?",
     "statements": [
@@ -3413,10 +4055,22 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Một giáo viên **Khoa học tự nhiên lớp 8** lập kế hoạch lựa chọn giữa **quan sát có chủ đích (có cấu trúc)**, **quan sát ngẫu nhiên (phi cấu trúc)** và phương pháp khác cho 4 mục tiêu đánh giá trong học kì:",
     "tasks": [
-      "**Mục tiêu 1 (Kĩ năng thao tác đo cường độ dòng điện bằng ampe kế):** Giáo viên sử dụng phương pháp quan sát có chủ đích kết hợp Bảng kiểm 7 bước thao tác an toàn và chính xác.",
-      "**Mục tiêu 2 (Ghi nhận biểu hiện hứng thú, lúng túng hoặc phản ứng bất ngờ trong giờ thảo luận):** Giáo viên dùng quan sát ngẫu nhiên kết hợp sổ ghi chép các sự kiện thường nhật.",
-      "**Mục tiêu 3 (Đánh giá thái độ và hành vi hợp tác nhóm xuyên suốt 3 tuần dự án):** Để tiết kiệm thời gian, giáo viên thay quan sát quá trình bằng 01 bài kiểm tra trắc nghiệm 10 câu cuối chủ đề về khái niệm làm việc nhóm.",
-      "**Mục tiêu 4 (Kiểm soát chất lượng quan sát thực hành ở lớp 42 học sinh):** Giáo viên xác định trước tiêu chí quan sát cụ thể, phân nhóm luân phiên quan sát và ghi nhận ngay trong lúc hành vi diễn ra."
+      {
+        "label": "Mục tiêu 1",
+        "text": "*(Kĩ năng thao tác đo cường độ dòng điện bằng ampe kế)* Giáo viên sử dụng phương pháp quan sát có chủ đích kết hợp Bảng kiểm 7 bước thao tác an toàn và chính xác."
+      },
+      {
+        "label": "Mục tiêu 2",
+        "text": "*(Ghi nhận biểu hiện hứng thú, lúng túng hoặc phản ứng bất ngờ trong giờ thảo luận)* Giáo viên dùng quan sát ngẫu nhiên kết hợp sổ ghi chép các sự kiện thường nhật."
+      },
+      {
+        "label": "Mục tiêu 3",
+        "text": "*(Đánh giá thái độ và hành vi hợp tác nhóm xuyên suốt 3 tuần dự án)* Để tiết kiệm thời gian, giáo viên thay quan sát quá trình bằng 01 bài kiểm tra trắc nghiệm 10 câu cuối chủ đề về khái niệm làm việc nhóm."
+      },
+      {
+        "label": "Mục tiêu 4",
+        "text": "*(Kiểm soát chất lượng quan sát thực hành ở lớp 42 học sinh)* Giáo viên xác định trước tiêu chí quan sát cụ thể, phân nhóm luân phiên quan sát và ghi nhận ngay trong lúc hành vi diễn ra."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về vận dụng phương pháp quan sát và tính tương thích của phương pháp đánh giá:",
     "statements": [
@@ -3474,9 +4128,18 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong chủ đề *Bảo vệ nguồn nước địa phương* (Địa lí lớp 8), giáo viên áp dụng phương pháp đánh giá qua sản phẩm học tập bằng cách giao mỗi nhóm xây dựng một tờ rơi truyền thông kết hợp mô hình lọc nước đơn giản và thuyết minh trong 5 phút.",
     "tasks": [
-      "Sản phẩm yêu cầu huy động kiến thức về vòng tuần hoàn nước, kĩ năng thiết kế trực quan và năng lực hợp tác nhóm trong 2 tuần.",
-      "Trong quá trình thực hiện, giáo viên tổ chức một buổi kiểm tra tiến độ giữa chặng để góp ý bản phác thảo trước khi nhóm hoàn thiện sản phẩm.",
-      "Khi chấm sản phẩm cuối, giáo viên đánh giá dựa trên độ chính xác khoa học, tính khả thi của mô hình, hiệu quả truyền thông và phần trả lời câu hỏi thuyết minh."
+      {
+        "label": null,
+        "text": "Sản phẩm yêu cầu huy động kiến thức về vòng tuần hoàn nước, kĩ năng thiết kế trực quan và năng lực hợp tác nhóm trong 2 tuần."
+      },
+      {
+        "label": null,
+        "text": "Trong quá trình thực hiện, giáo viên tổ chức một buổi kiểm tra tiến độ giữa chặng để góp ý bản phác thảo trước khi nhóm hoàn thiện sản phẩm."
+      },
+      {
+        "label": null,
+        "text": "Khi chấm sản phẩm cuối, giáo viên đánh giá dựa trên độ chính xác khoa học, tính khả thi của mô hình, hiệu quả truyền thông và phần trả lời câu hỏi thuyết minh."
+      }
     ],
     "prompt": "Đánh giá tính Đúng hoặc Sai của các nhận định sau về phương pháp đánh giá qua sản phẩm học tập:",
     "statements": [
@@ -3534,9 +4197,18 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Giáo viên môn Khoa học tự nhiên lớp 8 thực hiện một hoạt động đánh giá thực hành kĩ năng lắp mạch điện đơn giản cho 40 học sinh theo quy trình đánh giá tám bước:",
     "tasks": [
-      "Giai đoạn chuẩn bị (Bước 1–4): Xác định mục đích hỗ trợ kĩ năng thực hành, cụ thể hóa 4 chỉ báo thao tác an toàn – chính xác, chọn phương pháp quan sát và thiết kế bảng kiểm kèm thang đánh giá 4 mức.",
-      "Giai đoạn triển khai và xử lí (Bước 5–6): Tổ chức cho học sinh thực hành theo nhóm 4 em, ghi nhận kết quả ngay tại bàn và thống kê thấy 45% học sinh mắc lỗi nối sai cực ampe kế.",
-      "Giai đoạn sau xử lí (Bước 7–8): Giáo viên chỉ nhập điểm vào sổ cá nhân để giữ bí mật, không trao đổi lại lỗi nối sai cực ampe kế với lớp và chuyển thẳng sang dạy bài mới ở tiết sau."
+      {
+        "label": "Chuẩn bị (Bước 1–4)",
+        "text": "Xác định mục đích hỗ trợ kĩ năng thực hành, cụ thể hóa 4 chỉ báo thao tác an toàn – chính xác, chọn phương pháp quan sát và thiết kế bảng kiểm kèm thang đánh giá 4 mức."
+      },
+      {
+        "label": "Triển khai & xử lí (Bước 5–6)",
+        "text": "Tổ chức cho học sinh thực hành theo nhóm 4 em, ghi nhận kết quả ngay tại bàn và thống kê thấy 45% học sinh mắc lỗi nối sai cực ampe kế."
+      },
+      {
+        "label": "Sau xử lí (Bước 7–8)",
+        "text": "Giáo viên chỉ nhập điểm vào sổ cá nhân để giữ bí mật, không trao đổi lại lỗi nối sai cực ampe kế với lớp và chuyển thẳng sang dạy bài mới ở tiết sau."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về quy trình tám bước đánh giá trong tình huống trên:",
     "statements": [
@@ -3591,9 +4263,18 @@ window.QUIZ_DATA.dggd.push(
     "tag": "tinh-huong-ds",
     "context": "Trong môn Giáo dục thể chất và Hoạt động trải nghiệm, hai giáo viên thiết kế thang đánh giá để theo dõi kĩ năng thực hành và mức độ hợp tác của học sinh theo các hình thức khác nhau:",
     "tasks": [
-      "Giáo viên A dùng thang đánh giá dạng số từ 1 đến 5 (1 = Chưa làm được; 2 = Còn lúng túng; 3 = Biết làm nhưng còn sai sót; 4 = Làm đúng; 5 = Làm đúng và thành thạo).",
-      "Giáo viên B dùng thang đánh giá dạng đồ thị biểu diễn các mức trên một đoạn thẳng liên tục có vạch mốc, cho phép đánh dấu cả những vị trí trung gian giữa hai mức.",
-      "Một đồng nghiệp góp ý nên mở rộng cả hai thang lên 12 mức độ chi tiết để tăng tối đa độ chính xác của phép đo."
+      {
+        "label": "Giáo viên A",
+        "text": "Dùng thang đánh giá dạng số từ 1 đến 5 (1 = Chưa làm được; 2 = Còn lúng túng; 3 = Biết làm nhưng còn sai sót; 4 = Làm đúng; 5 = Làm đúng và thành thạo)."
+      },
+      {
+        "label": "Giáo viên B",
+        "text": "Dùng thang đánh giá dạng đồ thị biểu diễn các mức trên một đoạn thẳng liên tục có vạch mốc, cho phép đánh dấu cả những vị trí trung gian giữa hai mức."
+      },
+      {
+        "label": "Góp ý đồng nghiệp",
+        "text": "Đề xuất nên mở rộng cả hai thang lên 12 mức độ chi tiết để tăng tối đa độ chính xác của phép đo."
+      }
     ],
     "prompt": "Xác định tính Đúng hoặc Sai của các nhận định sau về cấu trúc và thiết kế thang đánh giá:",
     "statements": [

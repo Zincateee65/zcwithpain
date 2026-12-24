@@ -264,6 +264,7 @@ const tfDiffDist = { 1: 0, 2: 0, 3: 0 };
 const tfTypeCounts = { true_false_group: 0, true_false: 0 };
 const tfCogDist = { 'nhan-biet': 0, 'thong-hieu': 0, 'van-dung': 0 };
 const tfPatterns = {};
+const tfTaskStats = { total: 0, objectBadge: 0, objectPlain: 0, legacyString: 0 };
 let tfTrue = 0;
 let tfFalse = 0;
 
@@ -322,6 +323,53 @@ tfs.forEach((g) => {
       }
     });
   }
+  if (g.tasks !== undefined) {
+    if (!Array.isArray(g.tasks)) {
+      errors.push(`${g.id}: tasks must be an array`);
+    } else {
+      g.tasks.forEach((taskItem, ti) => {
+        tfTaskStats.total++;
+        let label = null;
+        let text = '';
+        if (typeof taskItem === 'string') {
+          tfTaskStats.legacyString++;
+          text = taskItem.trim();
+        } else if (taskItem && typeof taskItem === 'object' && !Array.isArray(taskItem)) {
+          if (taskItem.label !== undefined && taskItem.label !== null && typeof taskItem.label !== 'string') {
+            errors.push(`${g.id}.tasks[${ti}]: label must be string, null, or undefined`);
+          }
+          label = typeof taskItem.label === 'string' ? taskItem.label.trim() : null;
+          if (label) tfTaskStats.objectBadge++;
+          else tfTaskStats.objectPlain++;
+          if (typeof taskItem.text !== 'string' || taskItem.text.trim().length < 10) {
+            errors.push(`${g.id}.tasks[${ti}]: object task missing valid text`);
+          } else {
+            text = taskItem.text.trim();
+          }
+        } else {
+          errors.push(`${g.id}.tasks[${ti}]: must be string or { label, text } object`);
+        }
+
+        if (text && text.length < 10) errors.push(`${g.id}.tasks[${ti}]: task text too short`);
+        [label || '', text].forEach((val) => {
+          if (!val) return;
+          if (/<\/?[A-Za-z][^>]*>/.test(val)) errors.push(`${g.id}.tasks[${ti}]: raw HTML detected`);
+          if ((val.match(/\*\*/g) || []).length % 2 !== 0) errors.push(`${g.id}.tasks[${ti}]: unbalanced **`);
+          if ((val.match(/`/g) || []).length % 2 !== 0) errors.push(`${g.id}.tasks[${ti}]: unbalanced backtick`);
+          if (FORBIDDEN_PHILOSOPHY_RE.test(val)) errors.push(`${g.id}.tasks[${ti}]: forbidden philosophy wording found`);
+          if (EDUCATOR_CITATION_RE.test(val)) errors.push(`${g.id}.tasks[${ti}]: educator/author name found`);
+        });
+
+        if (label && text) {
+          const escLabel = label.replace(/[.*+?^${}()|[\]\\]/g, '\\  if (!g.source || g.source.trim().length < 8) errors.push(`${g.id}: source missing`);');
+          const dupRe = new RegExp(`^(?:\\*\\*)?${escLabel}(?:\\*\\*)?\\s*[:：]`, 'i');
+          if (dupRe.test(text)) {
+            errors.push(`${g.id}.tasks[${ti}]: duplicate label prefix in text ("${label}")`);
+          }
+        }
+      });
+    }
+  }
   if (!g.source || g.source.trim().length < 8) errors.push(`${g.id}: source missing`);
   if (EDUCATOR_CITATION_RE.test(g.context || '') || EDUCATOR_CITATION_RE.test(g.takeaway || '')) {
     errors.push(`${g.id}: educator/author name found`);
@@ -361,6 +409,7 @@ const report = {
   tfStatementBalance: { true: tfTrue, false: tfFalse },
   tfStatementCognitiveDist: tfCogDist,
   tfPatternVariety: Object.keys(tfPatterns).length,
+  tfTaskStats,
   totalScoringUnits: mcqs.length + tfs.length * 4,
   errorsCount: errors.length,
   warningsCount: warnings.length,
