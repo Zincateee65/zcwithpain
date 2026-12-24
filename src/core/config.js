@@ -18,7 +18,8 @@
   const COGNITIVE_LABELS = {
     'nhan-biet': 'Nhận biết',
     'thong-hieu': 'Thông hiểu',
-    'van-dung': 'Vận dụng'
+    'van-dung': 'Vận dụng',
+    'van-dung-cao': 'Vận dụng cao'
   };
 
   const TYPE_LABELS = {
