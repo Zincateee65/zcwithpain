@@ -1182,3 +1182,33 @@ body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-win-fairy {
 }
 body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-win-fairy.f2 { animation-duration: 3.9s; animation-delay: -1.9s; }
 body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-win-fairy.f3 { animation-duration: 5.1s; animation-delay: -3.1s; }
+
+/* --------------------------------------------------------------------------
+   CRYSTALLINE FROSTED ICE SHIMMER (GPU-ONLY OPACITY BREATH)
+   -------------------------------------------------------------------------- */
+@keyframes xmasIceRefractionBreath {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-page-backdrop[data-xmas-profile="full"][data-xmas-static="false"] .xmas-ice-refraction {
+  animation: xmasIceRefractionBreath 18s ease-in-out infinite;
+}
+
+html.motion-reduced .xmas-page-backdrop * {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-page-backdrop * {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .xmas-page-backdrop,
+  .xmas-page-backdrop * {
+    display: none !important;
+    animation: none !important;
+  }
+}

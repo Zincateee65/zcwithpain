@@ -107,7 +107,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 175px;
+  max-width: 240px;
 }
 
 .main-nav {
@@ -200,32 +200,94 @@
 .font-controls {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 32, 0.06);
+}
+
+[data-theme="dark"] .font-controls {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.30);
+}
+
+.font-controls .icon-btn {
+  min-width: 38px;
+  min-height: 38px;
+  padding: 4px 6px;
+  border-radius: 7px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.82rem;
+}
+
+.font-controls .icon-btn:hover {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--primary-text);
+  transform: translateY(-0.5px);
+  box-shadow: 0 2px 6px rgba(15, 23, 32, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.60);
+}
+
+.font-controls .icon-btn:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.95);
+  box-shadow: inset 0 1.5px 3px rgba(15, 23, 32, 0.18);
 }
 
 .icon-btn {
   min-width: var(--touch-min);
   min-height: var(--touch-min);
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
   color: var(--text-2);
-  border-radius: var(--radius-sm);
+  border-radius: 9px;
   padding: var(--space-2);
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
-  transition: background-color var(--dur-fast, 180ms) var(--ease-out, ease), border-color var(--dur-fast, 180ms) var(--ease-out, ease), color var(--dur-fast, 180ms) var(--ease-out, ease), transform var(--dur-instant, 120ms) var(--ease-out, ease);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 32, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68);
+  transition:
+    background-color var(--dur-fast, 180ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color var(--dur-fast, 180ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    color var(--dur-fast, 180ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--dur-fast, 180ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--dur-instant, 110ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
+[data-theme="dark"] .icon-btn {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
 .icon-btn:hover {
   border-color: var(--primary-text);
   color: var(--primary-text);
-  background: var(--primary-soft);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--primary-soft) 50%, var(--surface)) 0%, var(--primary-soft) 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 10px -2px color-mix(in srgb, var(--primary) 22%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.icon-btn:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.95);
+  box-shadow: inset 0 2px 4px rgba(15, 23, 32, 0.18);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--focus-ring) 22%, transparent);
 }
 
 /* ==================== LAYOUT & COMMON ==================== */

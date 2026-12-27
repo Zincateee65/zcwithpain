@@ -92,6 +92,32 @@
   }
 
 
+  function openConfirmModal(cfg) {
+    const opts = cfg || {};
+    const titleEl = $('appConfirmTitle');
+    const bodyEl = $('appConfirmBody');
+    const cancelBtn = $('btnAppConfirmCancel');
+    const okBtn = $('btnAppConfirmOk');
+    if (!titleEl || !bodyEl || !cancelBtn || !okBtn) {
+      if (window.confirm(opts.message || 'Xác nhận thao tác?')) {
+        if (typeof opts.onConfirm === 'function') opts.onConfirm();
+      }
+      return;
+    }
+
+    titleEl.textContent = opts.title || 'Xác nhận thao tác';
+    bodyEl.textContent = '';
+    const msgP = el('p', 'modal-confirm-msg', opts.message || 'Bạn có chắc chắn muốn tiếp tục?');
+    bodyEl.appendChild(msgP);
+
+    cancelBtn.textContent = opts.cancelLabel || 'Hủy';
+    okBtn.textContent = opts.confirmLabel || 'Xác nhận';
+    okBtn.className = opts.danger === false ? 'btn btn-primary' : 'btn btn-danger';
+
+    S.ui.pendingConfirmAction = typeof opts.onConfirm === 'function' ? opts.onConfirm : null;
+    openModal('appConfirmModal');
+  }
+
   function openModal(id) {
     const modal = $(id);
     if (!modal) return;
@@ -113,6 +139,7 @@
   function closeModal(id, skipRestoreFocus) {
     const modal = $(id);
     if (!modal || (modal.hidden && !modal.classList.contains('is-open') && !modal.classList.contains('is-closing'))) return;
+    if (id === 'appConfirmModal') S.ui.pendingConfirmAction = null;
     const prevFocus = S.ui.lastFocusedElement;
     if (S.ui.activeModalId === id) S.ui.activeModalId = null;
     const restoreFocus = () => {
@@ -133,7 +160,8 @@
   window.Zincate.register('Components.modal', {
     openModal,
     closeModal,
-    openSubmitCheckDialog
+    openSubmitCheckDialog,
+    openConfirmModal
   });
 
 })();

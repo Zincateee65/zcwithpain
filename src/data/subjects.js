@@ -22,6 +22,12 @@ window.QUIZ_SUBJECTS = [
     heroLead: 'Ngân hàng 300 câu hỏi chuẩn mực theo Chương trình GDPT 2018, văn bản quy phạm Bộ GD&ĐT và các mô hình phát triển chương trình nhà trường.',
     legacyStorageKey: 'ptctnt_comm004_quiz_state_v1',
     legacySessionKey: 'ptctnt_comm004_quiz_sessions_v1',
+    dataScripts: [
+      'data/chuong1_co_ban.js?v=4',
+      'data/chuong2_quy_trinh.js?v=4',
+      'data/chuong3_ke_hoach.js?v=4'
+    ],
+    bankSummary: { totalQuestions: 300 },
     questionTypes: ['mcq'],
     examConfig: {
       durationMin: 60,
@@ -143,6 +149,13 @@ window.QUIZ_SUBJECTS = [
     eyebrow: 'Học phần COMM005 • 35 MCQ (7,0đ) + 3 Đ/S (3,0đ) • 60 phút • Thang 10,0 điểm',
     heroTitle: 'Ôn luyện Đánh giá trong giáo dục bám sát Ma trận 35 MCQ + 3 Đ/S',
     heroLead: 'Cấu trúc đề gồm 35 câu Trắc nghiệm nhiều lựa chọn (0,20đ/câu = 7,00đ) và 3 câu Đúng/Sai tình huống sư phạm (tối đa 1,00đ/câu theo thang lũy tiến Bộ GD&ĐT: 0,10 / 0,25 / 0,50 / 1,00đ = 3,00đ).',
+    dataScripts: [
+      'data/dggd/chuong1.js?v=4',
+      'data/dggd/chuong2.js?v=4',
+      'data/dggd/chuong3.js?v=4',
+      'data/dggd/phan2_dung_sai.js?v=4'
+    ],
+    bankSummary: { totalQuestions: 360 },
     questionTypes: ['mcq', 'true_false_group'],
     examConfig: {
       durationMin: 60,
@@ -269,6 +282,22 @@ window.QUIZ_SUBJECTS = [
     eyebrow: 'Học phần POLI202 • 40 câu (32 MCQ + 2 Chùm ngữ liệu) • 60 phút • Thang 10,0 điểm',
     heroTitle: 'Ôn luyện Tư tưởng Hồ Chí Minh bám sát 6 Chương & Chùm ngữ liệu',
     heroLead: 'Ngân hàng 726 câu hỏi gồm 438 câu trắc nghiệm độc lập và 72 chùm ngữ liệu nguyên văn (288 câu).',
+    dataScripts: [
+      'data/tthcm/chuong1.js?v=3',
+      'data/tthcm/chuong2.js?v=3',
+      'data/tthcm/chuong3.js?v=3',
+      'data/tthcm/chuong4.js?v=3',
+      'data/tthcm/chuong5.js?v=3',
+      'data/tthcm/chuong6.js?v=3',
+      'data/tthcm/chum_ngu_lieu.js?v=3',
+      'data/tthcm/chum_ngu_lieu_mo_rong_1.js?v=2',
+      'data/tthcm/chum_ngu_lieu_mo_rong_2.js?v=2',
+      'data/tthcm/chum_ngu_lieu_mo_rong_3.js?v=2',
+      'data/tthcm/chum_ngu_lieu_mo_rong_4.js?v=2',
+      'data/tthcm/chum_ngu_lieu_mo_rong_5.js?v=2',
+      'data/tthcm/chum_ngu_lieu_mo_rong_6.js?v=2'
+    ],
+    bankSummary: { totalQuestions: 726 },
     questionTypes: ['mcq', 'passage_cluster'],
     examConfig: {
       durationMin: 60,
@@ -477,6 +506,14 @@ window.QUIZ_SUBJECTS = [
     heroTitle: 'Ôn luyện Lịch sử Đảng Cộng sản Việt Nam bám sát 5 Chương & 15 Bài học',
     heroLead: 'Ngân hàng 485 câu trắc nghiệm 4 phương án A–D (410 câu chuẩn đề cương + 75 câu Vận dụng cao) phủ trọn 5 chương và 15 bài học từ năm 1930 đến nay.',
     subUnitLabel: 'bài',
+    dataScripts: [
+      'data/lsd/chuong0_nhap_mon.js?v=3',
+      'data/lsd/chuong1_1930_1945.js?v=3',
+      'data/lsd/chuong2_1945_1975.js?v=3',
+      'data/lsd/chuong3_1975_nay.js?v=3',
+      'data/lsd/chuong4_tong_ket.js?v=3'
+    ],
+    bankSummary: { totalQuestions: 750 },
     questionTypes: ['mcq'],
     examConfig: {
       durationMin: 60,
@@ -626,6 +663,12 @@ window.QUIZ_SUBJECTS = [
     subtitle: 'Tự luận · 90 phút · Chuẩn CLC',
     subjectFormat: 'essay',
     status: 'ready',
+    dataScripts: [
+      'data/ppdh1/theory_41.js?v=2',
+      'data/ppdh1/practical_q4.js?v=2',
+      'data/ppdh1/past_exams.js?v=1'
+    ],
+    bankSummary: { theoryTotal: 41, q4Total: 22 },
     accent: '#1b365d',
     accentVar: 'var(--primary)',
     examConfig: {
@@ -734,6 +777,16 @@ window.QUIZ_SUBJECTS = [
     accent: '#285e61',
     accentVar: 'var(--accent)',
     dataKeys: ['math211a'],
+    dataScripts: [
+      'data/math211a/concepts.js?v=4',
+      'data/math211a/algorithms.js?v=3',
+      'data/math211a/examples.js?v=2',
+      'data/math211a/calc_exercises.js?v=1',
+      'data/math211a/proof_exercises.js?v=1',
+      'data/math211a/past_exams.js?v=1',
+      'data/math211a/exam_bank.js?v=1'
+    ],
+    bankSummary: { conceptTotal: 35, exTotal: 63, totalItems: 142 },
     examConfig: {
       totalItems: 4,
       totalCommands: 4,

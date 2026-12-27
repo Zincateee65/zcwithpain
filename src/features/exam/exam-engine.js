@@ -441,6 +441,11 @@
     examUi().renderExamResult();
     window.scrollTo({ top: 0 });
     announceSR(`Đã nộp bài thi thử. Đạt ${formatScore(score)} trên ${formatScore(cfg.maxScore)} điểm.`);
+    try {
+      window.dispatchEvent(new CustomEvent('zincate:assessment-completed', {
+        detail: { source: 'mock-exam', score }
+      }));
+    } catch (e) { /* ignore */ }
   }
 
 

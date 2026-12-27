@@ -251,7 +251,7 @@ async function run() {
     const waitReady = async () => {
       for (let w = 0; w < 40; w++) {
         await sleep(200);
-        const ok = await cdp.evalJS('document.readyState === "complete" && Boolean(window.Zincate && window.ZINCATE_ROUTER && window.ZINCATE_XMAS && window.ZINCATE_MOTION && window.QUIZ_SUBJECTS && window.QUIZ_SUBJECTS.length === 6)');
+        const ok = await cdp.evalJS('document.readyState === "complete" && Boolean(window.Zincate && window.ZINCATE_ROUTER && window.ZINCATE_ATMOSPHERE && window.ZINCATE_MOTION && window.QUIZ_SUBJECTS && window.QUIZ_SUBJECTS.length === 6)');
         if (ok) return true;
       }
       return false;
@@ -269,16 +269,22 @@ async function run() {
       .filter((r) => r.url.startsWith(httpUrl) && r.status >= 400);
     assert('Zero HTTP 404/error responses on local origin', local404s.length === 0, JSON.stringify(local404s));
 
-    // Verify all 16 @import stylesheets resolved inside styles/main.css
+    // Verify all 18 parallel <link rel="stylesheet" href="styles/..."> stylesheets loaded
     const cssAudit = await cdp.evalJS(`(() => {
-      const sheets = Array.from(document.styleSheets).filter(s => s.href && s.href.includes('styles/main.css'));
-      if (!sheets.length) return { foundMain: false, imports: 0, unloaded: [] };
-      const rules = Array.from(sheets[0].cssRules || []);
-      const imports = rules.filter(r => r.styleSheet);
-      const unloaded = imports.filter(r => !r.styleSheet || !r.styleSheet.cssRules || r.styleSheet.cssRules.length === 0).map(r => r.href);
-      return { foundMain: true, importCount: imports.length, unloaded };
+      const sheets = Array.from(document.styleSheets).filter(s => s.href && s.href.includes('/styles/'));
+      const unloaded = sheets.filter(s => {
+        try { return !s.cssRules || s.cssRules.length === 0; } catch (e) { return true; }
+      }).map(s => s.href);
+      return { count: sheets.length, unloaded };
     })()`);
-    assert('All 16 layered CSS @imports loaded in HTTP mode', cssAudit.foundMain && cssAudit.importCount === 16 && cssAudit.unloaded.length === 0, JSON.stringify(cssAudit));
+    assert('All 18 parallel CSS stylesheets loaded in HTTP mode', cssAudit.count === 18 && cssAudit.unloaded.length === 0, JSON.stringify(cssAudit));
+
+    // Verify lazy-loading (ptctnt unloaded initially) & shared EXAM_SCHEDULE
+    const lazyInitCheck = await cdp.evalJS(`(() => ({
+      ptctntLoadedBefore: Zincate.Services.data.isSubjectDataLoaded('ptctnt'),
+      sharedSchedule: Zincate.Effects.seasonal.config.EXAM_SCHEDULE === Zincate.Features.subjects.schedule.EXAM_SCHEDULE
+    }))()`);
+    assert('Subject banks lazy-loaded & EXAM_SCHEDULE deduplicated', !lazyInitCheck.ptctntLoadedBefore && lazyInitCheck.sharedSchedule, JSON.stringify(lazyInitCheck));
 
     // Check namespaces & backward compatibility
     const nsCheck = await cdp.evalJS(`(() => ({
@@ -288,8 +294,8 @@ async function run() {
       hasServices: Boolean(Zincate.Services.data && Zincate.Services.storage && Zincate.Services.export),
       hasComponents: Boolean(Zincate.Components.toast && Zincate.Components.modal && Zincate.Components.palette && Zincate.Components.questionCard),
       hasFeatures: Boolean(Zincate.Features.subjects && Zincate.Features.practice && Zincate.Features.exam && Zincate.Features.review && Zincate.Features.preview && Zincate.Features.essay && Zincate.Features.mathProof),
-      hasEffects: Boolean(Zincate.Effects.motion && Zincate.Effects.seasonal && Zincate.Effects.seasonal.snowfall && Zincate.Effects.seasonal.avalanche && Zincate.Effects.seasonal.confetti && Zincate.Effects.seasonal.scenes && Zincate.Effects.seasonal.widgets && Zincate.Effects.seasonal.controller),
-      compat: Boolean(window.ZINCATE_ROUTER && window.ZINCATE_MOTION && window.ZINCATE_XMAS && window.ZINCATE_ESSAY && window.ZINCATE_MATH_PROOF && window.ZincateExamPdfExport),
+      hasEffects: Boolean(Zincate.Effects.motion && Zincate.Effects.themeManager && Zincate.Effects.seasonal && Zincate.Effects.atmosphere && Zincate.Effects.atmosphere.config && Zincate.Effects.atmosphere.scenes && Zincate.Effects.atmosphere.canvas && Zincate.Effects.atmosphere.routeTransition && Zincate.Effects.atmosphere.themeTransition && Zincate.Effects.atmosphere.widgets && Zincate.Effects.atmosphere.controller && Zincate.Features.subjects.schedule),
+      compat: Boolean(window.ZINCATE_ROUTER && window.ZINCATE_MOTION && window.ZINCATE_THEME && window.ZINCATE_ATMOSPHERE && window.ZINCATE_XMAS && window.ZINCATE_ESSAY && window.ZINCATE_MATH_PROOF && window.ZincateExamPdfExport),
       circularSmoke: true
     }))()`);
     assert('Full Zincate namespace & backward-compatible window APIs ready', Object.values(nsCheck).every(Boolean), JSON.stringify(nsCheck));
@@ -311,21 +317,57 @@ async function run() {
     const subjDashResults = {};
     for (const sid of ['ptctnt', 'dggd', 'lsd', 'tthcm', 'ppdh1', 'math211a']) {
       await cdp.evalJS(`window.ZINCATE_ROUTER.navigateHash('#/${sid}', { immediate: true })`);
-      await sleep(180);
+      await sleep(500);
+      for (let w = 0; w < 20; w++) {
+        const ready = await cdp.evalJS(`Zincate.Services.data.isSubjectDataLoaded('${sid}') && document.getElementById('view-dashboard').classList.contains('active')`);
+        if (ready) break;
+        await sleep(150);
+      }
       subjDashResults[sid] = await cdp.evalJS(`(() => {
         const dashActive = document.getElementById('view-dashboard').classList.contains('active');
+        const loaded = Zincate.Services.data.isSubjectDataLoaded('${sid}');
         const essayRoot = document.getElementById('essayDashboardRoot');
         const isCustom = !essayRoot.hidden;
         const text = (isCustom ? essayRoot.textContent : document.getElementById('view-dashboard').textContent) || '';
-        return { dashActive, isCustom, len: text.trim().length };
+        return { dashActive, loaded, isCustom, len: text.trim().length };
       })()`);
     }
-    const allDashOk = Object.values(subjDashResults).every((d) => d.dashActive && d.len > 100);
-    assert('All 6 subject Dashboards render properly', allDashOk, JSON.stringify(subjDashResults));
+    const allDashOk = Object.values(subjDashResults).every((d) => d.dashActive && d.loaded && d.len > 100);
+    assert('All 6 subject Dashboards lazy-load & render properly', allDashOk, JSON.stringify(subjDashResults));
 
-    // Practice flow: Passage Cluster (tthcm) Split <-> Vertical toggle
+    // Practice flow: Passage Cluster (tthcm) Split <-> Vertical toggle + keyword search
     await cdp.evalJS(`window.ZINCATE_ROUTER.navigateHash('#/tthcm/practice', { immediate: true })`);
-    await sleep(200);
+    await sleep(250);
+    const searchCheck = await cdp.evalJS(`(async () => {
+      const inp = document.getElementById('filterSearch');
+      const allText = document.getElementById('practiceMatchCount')?.textContent || '';
+      inp.value = 'dai hoi vi';
+      inp.dispatchEvent(new Event('input'));
+      await new Promise(r => setTimeout(r, 200));
+      const filteredText = document.getElementById('practiceMatchCount')?.textContent || '';
+      inp.value = '';
+      inp.dispatchEvent(new Event('input'));
+      await new Promise(r => setTimeout(r, 200));
+      const resetText = document.getElementById('practiceMatchCount')?.textContent || '';
+      return { allText, filteredText, resetText };
+    })()`);
+    assert('Practice keyword search filters Vietnamese without diacritics & resets', searchCheck.allText !== searchCheck.filteredText && searchCheck.resetText === searchCheck.allText, JSON.stringify(searchCheck));
+
+    const confirmModalCheck = await cdp.evalJS(`(async () => {
+      Zincate.Components.modal.openConfirmModal({
+        title: 'Test',
+        message: 'Confirm test',
+        onConfirm: () => {}
+      });
+      await new Promise(r => setTimeout(r, 80));
+      const open = !document.getElementById('appConfirmModal').hidden;
+      document.getElementById('btnAppConfirmCancel').click();
+      await new Promise(r => setTimeout(r, 320));
+      const closed = document.getElementById('appConfirmModal').hidden;
+      return { open, closed };
+    })()`);
+    assert('Custom #appConfirmModal opens & closes cleanly', confirmModalCheck.open && confirmModalCheck.closed, JSON.stringify(confirmModalCheck));
+
     const tthcmPrac = await cdp.evalJS(`(() => {
       document.getElementById('filterType').value = 'passage_mcq';
       document.getElementById('filterType').dispatchEvent(new Event('change'));
@@ -395,7 +437,7 @@ async function run() {
     // Cold-branch regression checks:
     // (a) TTHCM passage question in Review Vault (exercises examUi().renderReviewPassageDetails & appendPassageWithClauses)
     await cdp.evalJS(`window.ZINCATE_ROUTER.navigateHash('#/tthcm/review', { immediate: true })`);
-    await sleep(200);
+    await sleep(300);
     const tthcmRevCheck = await cdp.evalJS(`(() => {
       const bank = Zincate.Services.data.getSubjectBank('tthcm');
       const passageQ = bank.allQuestions.find(q => q.type === 'passage_mcq');
@@ -460,9 +502,9 @@ async function run() {
 
     // (e) Real browser hashchange (exercises router().getRouteDirection)
     await cdp.evalJS(`window.location.hash = '#/ptctnt';`);
-    await sleep(250);
-    const hashNavOk = await cdp.evalJS(`document.getElementById('view-dashboard').classList.contains('active')`);
-    assert('Direct browser hashchange navigates cleanly', hashNavOk, String(hashNavOk));
+    await sleep(600);
+    const hashNavOk = await cdp.evalJS(`document.getElementById('view-dashboard').classList.contains('active') && Zincate.Services.data.isSubjectDataLoaded('ptctnt')`);
+    assert('Direct browser hashchange lazy-loads & navigates cleanly', hashNavOk, String(hashNavOk));
     await cdp.evalJS(`window.location.hash = '#/';`);
     await sleep(250);
 
@@ -510,49 +552,110 @@ async function run() {
     })()`);
     assert('Light/Dark theme toggle & Font scale controls work', themeFontCheck.t0 !== themeFontCheck.t1 && themeFontCheck.t2 === themeFontCheck.t0 && themeFontCheck.fInc !== themeFontCheck.fDec, JSON.stringify(themeFontCheck));
 
-    // Seasonal Xmas Modes (Full / Static / Off Normal Mode) + Snowfall + Avalanche
-    const xmasCheck = await cdp.evalJS(`(async () => {
+    // Dual Theme Manager: Atmosphere (Rain/Glass & Meteors) <-> Xmas <-> Off strict mutual exclusion
+    const atmoCheck = await cdp.evalJS(`(async () => {
+      const tm = window.ZINCATE_THEME;
+      const a = window.ZINCATE_ATMOSPHERE;
       const x = window.ZINCATE_XMAS;
-      x.setMode('full');
-      await new Promise(r => setTimeout(r, 120));
-      const fullTheme = x.getEffectTheme();
-      const fullFlakes = x.getSnowFlakeCount();
-      const canAv = x.canRunAvalanche();
-      x.setMode('static');
-      const staticMode = x.getMode();
-      x.setMode('off');
-      await new Promise(r => setTimeout(r, 420)); // allow tickSnow to render academic sprites
-      const offTheme = x.getEffectTheme();
-      const offFlakes = x.getSnowFlakeCount();
-      x.setMode('full');
-      await new Promise(r => setTimeout(r, 120));
-      return { fullTheme, fullFlakes, canAv, staticMode, offTheme, offFlakes };
-    })()`);
-    assert('Xmas Full/Static/Off modes & Snowfall canvas work',
-      xmasCheck.fullTheme === 'xmas' && xmasCheck.fullFlakes > 0 && xmasCheck.staticMode === 'static' && xmasCheck.offTheme === 'academic',
-      JSON.stringify(xmasCheck));
 
-    // Trigger Avalanche transition and verify it returns to IDLE
-    await cdp.evalJS(`window.ZINCATE_XMAS.runAvalancheTransition({ direction: 'forward', fromView: 'subjects', toView: 'dashboard', onCover: () => window.ZINCATE_ROUTER.navigateHash('#/ptctnt', { immediate: true }) })`);
-    let avReturnedIdle = false;
-    for (let i = 0; i < 30; i++) {
+      // 1. Default Atmosphere Light
+      tm.setPack('atmosphere');
+      tm.setMode('full');
+      await new Promise(r => setTimeout(r, 150));
+      const mLight = a.getAmbientMetrics();
+      const bgZ = getComputedStyle(document.getElementById('atmoAmbientCanvas')).zIndex;
+      const heroBg = document.getElementById('atmoHeroSvgLightBg');
+      const heroFg = document.getElementById('atmoHeroSvgLightFg');
+      const heroCv = document.getElementById('atmoHeroCanvas');
+      const heroBgZ = heroBg ? getComputedStyle(heroBg).zIndex : '';
+      const heroZ = heroCv ? getComputedStyle(heroCv).zIndex : '';
+      const heroFgZ = heroFg ? getComputedStyle(heroFg).zIndex : '';
+      const copyZ = getComputedStyle(document.querySelector('.atmo-hero-copy')).zIndex;
+      const ids = Array.from(document.querySelectorAll('[id]')).map(el => el.id);
+      const dupIds = ids.filter((id, i) => ids.indexOf(id) !== i);
+      const atmoLightOk = document.body.classList.contains('atmo-active') &&
+        !document.body.classList.contains('theme-xmas') &&
+        mLight.activeLoops === 1 &&
+        bgZ === '0' &&
+        heroBgZ === '1' &&
+        Boolean(heroCv && heroCv.parentNode && heroCv.parentNode.id === 'atmoHeroPanorama' && heroZ === '2' && heroFgZ === '3' && copyZ === '4') &&
+        dupIds.length === 0 &&
+        x.isSuspended() === true &&
+        x.canRunAvalanche() === false &&
+        x.isSnowRunning() === false &&
+        mLight.rainCount >= 40 &&
+        mLight.glassDropCount >= 18;
+
+      // 2. Atmosphere Dark meteor counts
+      document.getElementById('btnThemeToggle').click();
+      await new Promise(r => setTimeout(r, 150));
+      const mDark = a.getAmbientMetrics();
+      const atmoDarkOk = mDark.theme === 'dark' && mDark.meteorCount >= 5 && mDark.activeLoops === 1;
+      document.getElementById('btnThemeToggle').click();
+      await new Promise(r => setTimeout(r, 120));
+
+      // 3. Switch to Xmas pack
+      tm.setPack('xmas');
+      await new Promise(r => setTimeout(r, 180));
+      const xmasOn = document.body.classList.contains('theme-xmas') &&
+        !document.body.classList.contains('atmo-active') &&
+        a.getAmbientMetrics().activeLoops === 0 &&
+        x.isSuspended() === false &&
+        x.canRunAvalanche() === true &&
+        !document.getElementById('xmasHeroPanorama').hidden &&
+        document.getElementById('atmoHeroContainer').hidden &&
+        document.getElementById('lobbyScheduleToggle').offsetParent === null &&
+        !document.getElementById('xmasToggleWrap');
+
+      // 4. Static mode check
+      tm.setPack('atmosphere');
+      tm.setMode('static');
+      await new Promise(r => setTimeout(r, 100));
+      const staticOk = a.getMode() === 'static' && !a.canRunRouteTransition() && a.getAmbientMetrics().activeLoops === 0 && !x.isSnowRunning();
+
+      // 5. Off mode check (zero loops, original warm paper bg, neutral schedule visible)
+      tm.setMode('off');
+      await new Promise(r => setTimeout(r, 140));
+      const offBg = getComputedStyle(document.body).backgroundColor;
+      const offOk = !document.body.classList.contains('atmo-active') &&
+        !document.body.classList.contains('theme-xmas') &&
+        a.getAmbientMetrics().activeLoops === 0 &&
+        x.isSuspended() === true &&
+        !x.isSnowRunning() &&
+        Boolean(document.getElementById('lobbyScheduleToggle') && document.getElementById('lobbyScheduleToggle').offsetParent !== null);
+
+      // Restore Atmosphere Full Light
+      tm.setPack('atmosphere');
+      tm.setMode('full');
+      await new Promise(r => setTimeout(r, 140));
+      return { atmoLightOk, atmoDarkOk, xmasOn, staticOk, offOk, offBg, rain: mLight.rainCount, glass: mLight.glassDropCount, meteors: mDark.meteorCount };
+    })()`);
+    assert('Dual Theme Pack mutual exclusion (Atmosphere Rain/Glass/Meteors <-> Xmas <-> Off)',
+      atmoCheck.atmoLightOk && atmoCheck.atmoDarkOk && atmoCheck.xmasOn && atmoCheck.staticOk && atmoCheck.offOk,
+      JSON.stringify(atmoCheck));
+
+    // Trigger Atmosphere Route Transition (Rainwave / Celestial Flyby) and verify commit & return to IDLE
+    await cdp.evalJS(`window.ZINCATE_ATMOSPHERE.runRouteTransition({ direction: 'forward', fromView: 'subjects', toView: 'dashboard', onCover: () => window.ZINCATE_ROUTER.navigateHash('#/ptctnt', { immediate: true }) })`);
+    let rtReturnedIdle = false;
+    for (let i = 0; i < 35; i++) {
       await sleep(150);
-      const st = await cdp.evalJS('window.ZINCATE_XMAS.getAvalancheState()');
-      if (st === 'IDLE') { avReturnedIdle = true; break; }
+      const st = await cdp.evalJS('window.ZINCATE_ATMOSPHERE.getRouteTransitionState()');
+      if (st === 'IDLE') { rtReturnedIdle = true; break; }
     }
-    const afterAvView = await cdp.evalJS('document.getElementById("view-dashboard").classList.contains("active")');
-    assert('Avalanche transition commits route & returns to IDLE', avReturnedIdle && afterAvView, JSON.stringify({ avReturnedIdle, afterAvView }));
+    const rtMetrics = await cdp.evalJS('window.ZINCATE_ATMOSPHERE.getRouteTransitionMetrics()');
+    const afterRtView = await cdp.evalJS('document.getElementById("view-dashboard").classList.contains("active")');
+    assert('Atmosphere route transition commits route (>=98% cover) & returns to IDLE', rtReturnedIdle && afterRtView && rtMetrics.commitCoveragePct >= 98, JSON.stringify({ rtReturnedIdle, afterRtView, cov: rtMetrics.commitCoveragePct }));
 
     // Reduced Motion check
     const reducedCheck = await cdp.evalJS(`(() => {
       window.ZINCATE_MOTION.setReducedMotion(true, false);
       const hasCls = document.documentElement.classList.contains('motion-reduced');
-      const canAvWhileReduced = window.ZINCATE_XMAS.canRunAvalanche();
+      const canRtWhileReduced = window.ZINCATE_ATMOSPHERE.canRunRouteTransition();
       window.ZINCATE_MOTION.setReducedMotion(false, false);
       const removedCls = !document.documentElement.classList.contains('motion-reduced');
-      return { hasCls, canAvWhileReduced, removedCls };
+      return { hasCls, canRtWhileReduced, removedCls };
     })()`);
-    assert('Reduced Motion pauses avalanche & toggles html.motion-reduced', reducedCheck.hasCls && !reducedCheck.canAvWhileReduced && reducedCheck.removedCls, JSON.stringify(reducedCheck));
+    assert('Reduced Motion pauses route transition & toggles html.motion-reduced', reducedCheck.hasCls && !reducedCheck.canRtWhileReduced && reducedCheck.removedCls, JSON.stringify(reducedCheck));
 
     // Responsive check: Desktop (1280x800) & Mobile (375x812)
     await cdp.evalJS(`window.ZINCATE_ROUTER.navigateHash('#/', { immediate: true })`);
@@ -592,12 +695,21 @@ async function run() {
     await sleep(500);
 
     const fileCssAudit = await cdp.evalJS(`(() => {
-      const sheets = Array.from(document.styleSheets).filter(s => s.href && s.href.includes('styles/main.css'));
+      const sheets = Array.from(document.styleSheets).filter(s => s.href && s.href.includes('/styles/'));
       const cards = document.querySelectorAll('#subjectsGrid .subject-card').length;
       const bodyBg = getComputedStyle(document.body).backgroundColor;
-      return { foundMain: sheets.length > 0, cards, bodyBg };
+      return { sheetCount: sheets.length, cards, bodyBg };
     })()`);
-    assert('file:// loads styles/main.css & renders 6 subjects', fileCssAudit.foundMain && fileCssAudit.cards === 6, JSON.stringify(fileCssAudit));
+    assert('file:// loads all 18 parallel stylesheets & renders 6 subjects', fileCssAudit.sheetCount === 18 && fileCssAudit.cards === 6, JSON.stringify(fileCssAudit));
+
+    await cdp.evalJS(`window.ZINCATE_ROUTER.navigateHash('#/ptctnt', { immediate: true })`);
+    let fileLazyOk = false;
+    for (let w = 0; w < 25; w++) {
+      await sleep(200);
+      fileLazyOk = await cdp.evalJS(`Zincate.Services.data.isSubjectDataLoaded('ptctnt') && document.getElementById('view-dashboard').classList.contains('active')`);
+      if (fileLazyOk) break;
+    }
+    assert('file:// lazy-loads ptctnt bank on demand', fileLazyOk, String(fileLazyOk));
 
     const fileExceptions = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown');
     assert('Zero JS exceptions on file:// protocol', fileExceptions.length === 0, JSON.stringify(fileExceptions));

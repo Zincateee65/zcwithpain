@@ -30,30 +30,18 @@
   --topbar-glass-scrolled: rgba(24, 26, 31, 0.96);
 }
 
-body.theme-xmas {
-  --xmas-topbar-bg-scrolled: rgba(251, 246, 236, 0.98);
-}
-
-[data-theme="dark"] body.theme-xmas {
-  --xmas-topbar-bg-scrolled: rgba(11, 26, 42, 0.98);
-}
-
-/* Pause ambient motion when tab is hidden, static mode, study/exam focus mode, or avalanche transition */
+/* Pause ambient motion when tab is hidden, static mode, study/exam focus mode, or route transition */
 html.motion-paused,
-body.xmas-mode-static,
-body.xmas-study-quiet,
+body.atmo-mode-static,
+body.atmo-study-quiet,
 body.motion-focus-mode,
-body.xmas-avalanche-busy {
+body.atmo-route-busy {
   --ambient-play-state: paused;
 }
 
 /* Focus/Exam Mode belt-and-suspenders ambient dimming */
-body.motion-focus-mode:not(.xmas-study-snow) #xmasSnowCanvas {
+body.motion-focus-mode #atmoAmbientCanvas {
   opacity: 0;
-}
-
-body.motion-focus-mode #xmasStringLights {
-  opacity: 0.22;
 }
 
 /* --------------------------------------------------------------------------
@@ -75,20 +63,8 @@ body.motion-focus-mode #xmasStringLights {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
 }
 
-body.theme-xmas .topbar::before {
-  box-shadow: 0 10px 26px rgba(96, 16, 22, 0.14);
-}
-
-[data-theme="dark"] body.theme-xmas .topbar::before {
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
-}
-
 .topbar.is-scrolled {
   background: var(--topbar-glass-scrolled);
-}
-
-body.theme-xmas .topbar.is-scrolled {
-  background: var(--xmas-topbar-bg-scrolled);
 }
 
 .topbar.is-scrolled::before {
@@ -103,11 +79,12 @@ body.theme-xmas .topbar.is-scrolled {
     background-color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
     transform var(--dur-instant) var(--ease-out);
 }
 
 .icon-btn:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: translateY(0.5px) scale(0.95);
 }
 
 .btn {
@@ -115,16 +92,18 @@ body.theme-xmas .topbar.is-scrolled {
     background-color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
     transform var(--dur-instant) var(--ease-out);
 }
 
 .btn:active:not(:disabled) {
-  transform: scale(0.985);
+  transform: translateY(0.5px) scale(0.985);
 }
 
 .btn-sm:active:not(:disabled),
+.lobby-schedule-toggle:active:not(:disabled),
 .xmas-schedule-toggle:active:not(:disabled) {
-  transform: scale(0.985);
+  transform: translateY(0.5px) scale(0.98);
 }
 
 .nav-btn {
@@ -132,6 +111,7 @@ body.theme-xmas .topbar.is-scrolled {
     color var(--dur-fast) var(--ease-out),
     background-color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
     transform var(--dur-instant) var(--ease-out);
 }
 
@@ -144,22 +124,24 @@ body.theme-xmas .topbar.is-scrolled {
   transition: transform var(--dur-instant) var(--ease-out);
 }
 
+.lobby-schedule-toggle,
 .xmas-schedule-toggle {
   transition:
     background-color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
     transform var(--dur-instant) var(--ease-out);
 }
 
-.xmas-mode-option {
+.atmo-mode-option {
   transition:
     background-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out),
     transform var(--dur-instant) var(--ease-out);
 }
 
-.xmas-mode-option:active {
+.atmo-mode-option:active {
   transform: scale(0.98);
 }
 
@@ -201,41 +183,40 @@ html[data-theme="dark"] #btnThemeToggle #iconSun {
 }
 
 /* --------------------------------------------------------------------------
-   4. SEASONAL SNOWFLAKE BUTTON
+   4. ATMOSPHERE MODE BUTTON
    -------------------------------------------------------------------------- */
 @keyframes motionSnowSpin {
   from { transform: rotate(0deg); }
   to { transform: rotate(180deg); }
 }
 
-#xmasToggleBtn svg {
+#atmoToggleBtn svg {
   transition: transform var(--dur-base) var(--ease-spring);
   transform-origin: center;
 }
 
-#xmasToggleBtn:hover svg {
-  transform: rotate(30deg);
+#atmoToggleBtn:hover svg {
+  transform: rotate(16deg);
 }
 
-#xmasToggleBtn[aria-expanded="true"] svg {
-  transform: rotate(90deg);
+#atmoToggleBtn[aria-expanded="true"] svg {
+  transform: rotate(28deg);
 }
 
-#xmasToggleBtn.is-spinning svg {
+#atmoToggleBtn.is-spinning svg {
   animation: motionSnowSpin var(--dur-slow) var(--ease-out);
 }
 
 /* --------------------------------------------------------------------------
    5. INSTANT THEME SWAP GUARD (zero repaint storm; smooth Hero SVG fade)
    -------------------------------------------------------------------------- */
-/* Instant Light <-> Dark UI color swap (zero repaint storm);
-   preserve ONLY Hero SVG cross-fade and theme toggle icon rotation. */
 html.theme-switching *,
 html.theme-switching *::before,
 html.theme-switching *::after {
   transition: none !important;
 }
 
+html.theme-switching .atmo-hero-svg,
 html.theme-switching .xmas-hero-svg {
   transition: opacity var(--dur-theme) var(--ease-out) !important;
 }
@@ -250,8 +231,8 @@ html.theme-switching #btnThemeToggle #iconSun {
 /* --------------------------------------------------------------------------
    6. DROPDOWNS & SCHEDULE DRAWER (no max-height, pure transform + opacity)
    -------------------------------------------------------------------------- */
-.xmas-mode-menu,
-.xmas-schedule-drawer {
+.atmo-mode-menu,
+.lobby-schedule-drawer {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -261,16 +242,16 @@ html.theme-switching #btnThemeToggle #iconSun {
     transform 180ms var(--ease-out);
 }
 
-.xmas-mode-menu {
+.atmo-mode-menu {
   transform-origin: top right;
 }
 
-.xmas-schedule-drawer {
+.lobby-schedule-drawer {
   transform-origin: top center;
 }
 
-.xmas-mode-menu.is-open,
-.xmas-schedule-drawer.is-open {
+.atmo-mode-menu.is-open,
+.lobby-schedule-drawer.is-open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -280,25 +261,15 @@ html.theme-switching #btnThemeToggle #iconSun {
     transform 220ms var(--ease-out);
 }
 
-.xmas-mode-menu.is-closing,
-.xmas-schedule-drawer.is-closing {
+.atmo-mode-menu.is-closing,
+.lobby-schedule-drawer.is-closing {
   opacity: 0;
   visibility: visible;
   transform: translateY(-8px) scale(0.97);
   pointer-events: none;
 }
 
-.xmas-mode-divider {
-  height: 1px;
-  margin: 4px 6px;
-  background: var(--border);
-}
-
-body.theme-xmas .xmas-mode-divider {
-  background: var(--xmas-border);
-}
-
-.xmas-schedule-chevron {
+.lobby-schedule-chevron {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -306,7 +277,7 @@ body.theme-xmas .xmas-mode-divider {
   transition: transform 220ms var(--ease-out);
 }
 
-.xmas-schedule-toggle[aria-expanded="true"] .xmas-schedule-chevron {
+.lobby-schedule-toggle[aria-expanded="true"] .lobby-schedule-chevron {
   transform: rotate(180deg);
 }
 
@@ -346,8 +317,9 @@ body.theme-xmas .xmas-mode-divider {
   position: absolute;
   top: 0;
   left: 0;
-  border-radius: var(--radius-xs);
-  background: var(--primary);
+  border-radius: 7px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 86%, #ffffff) 0%, var(--primary) 100%);
+  box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--primary) 42%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   pointer-events: none;
   z-index: 0;
   transform-origin: 0 0;
@@ -355,11 +327,6 @@ body.theme-xmas .xmas-mode-divider {
   transition:
     transform 260ms var(--ease-out),
     opacity var(--dur-fast) var(--ease-out);
-}
-
-body.theme-xmas .seg-indicator {
-  background: var(--xmas-secondary);
-  box-shadow: inset 0 0 0 1px var(--xmas-gold-border);
 }
 
 .seg-indicator.is-ready {
@@ -371,9 +338,7 @@ body.theme-xmas .seg-indicator {
 }
 
 .segmented.has-seg-indicator .seg-btn.active,
-.seg-control.has-seg-indicator .seg-btn.active,
-body.theme-xmas .segmented.has-seg-indicator .seg-btn.active,
-body.theme-xmas .seg-control.has-seg-indicator .seg-btn.active {
+.seg-control.has-seg-indicator .seg-btn.active {
   background: transparent;
   border-color: transparent;
 }
@@ -409,17 +374,9 @@ body.theme-xmas .seg-control.has-seg-indicator .seg-btn.active {
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48);
 }
 
-body.theme-xmas .subject-card::after {
-  box-shadow: var(--xmas-shadow-card-hover);
-}
-
 .subject-card:hover {
   transform: translateY(-4px);
   border-color: var(--primary);
-}
-
-body.theme-xmas .subject-card:hover {
-  border-color: var(--xmas-accent);
 }
 
 .subject-card:hover::after {
@@ -722,30 +679,19 @@ html.motion-reduced {
   --ambient-play-state: paused;
 }
 
-html.motion-reduced #xmasSnowCanvas,
-html.motion-reduced #xmasAvalancheCanvas {
+html.motion-reduced #atmoAmbientCanvas,
+html.motion-reduced #atmoRouteCanvas {
   display: none !important;
 }
 
-html.motion-reduced #xmasHeroPanorama {
-  --hero-play-state: paused;
-  --px-far-x: 0px;
-  --px-far-y: 0px;
-  --px-near-x: 0px;
-  --px-near-y: 0px;
-}
-
-html.motion-reduced .xmas-parallax-far,
-html.motion-reduced .xmas-parallax-near {
-  transform: none;
+html.motion-reduced #atmoHeroPanorama {
+  --atmo-hero-play: paused;
 }
 
 html.motion-reduced .kpi-cell.motion-stagger-enter,
 html.motion-reduced .subject-card.motion-card-enter,
 html.motion-reduced .subject-status-pill.is-ready .subject-status-dot,
-html.motion-reduced #xmasToggleBtn.is-spinning svg,
-html.motion-reduced body.theme-xmas .subject-card:hover .xmas-card-ornament,
-html.motion-reduced body.theme-xmas .subject-card:focus-within .xmas-card-ornament,
+html.motion-reduced #atmoToggleBtn.is-spinning svg,
 html.motion-reduced .motion-q-next,
 html.motion-reduced .motion-q-prev,
 html.motion-reduced .motion-q-enter,
@@ -755,118 +701,45 @@ html.motion-reduced .option-btn.motion-answer-wrong,
 html.motion-reduced .tf-choice-btn.motion-answer-wrong,
 html.motion-reduced .motion-check-svg.is-animating .motion-check-path,
 html.motion-reduced .check-draw-icon.is-animating path,
-html.motion-reduced .result-hero.motion-result-enter,
-html.motion-reduced body.theme-xmas .xmas-hero-svg *:not(.flame-rise):not(.flame-sway):not(.flame-base):not(.spark-rise):not(.spark-sway):not(.fire-ember-coal):not(.fire-glow-arch):not(.fire-glow-floor):not(.xmas-cat-rim),
-html.motion-reduced body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-hero-svg *:not(.flame-rise):not(.flame-sway):not(.flame-base):not(.spark-rise):not(.spark-sway):not(.fire-ember-coal):not(.fire-glow-arch):not(.fire-glow-floor):not(.xmas-cat-rim),
-html.motion-reduced .xmas-cloud,
-html.motion-reduced .xmas-smoke-puff,
-html.motion-reduced .xmas-lamp-halo,
-html.motion-reduced .xmas-plaza-tree-canopy,
-html.motion-reduced .xmas-fg-pine,
-html.motion-reduced .xmas-mote,
-html.motion-reduced .xmas-morning-sky-warmth,
-html.motion-reduced .xmas-ridge-lit,
-html.motion-reduced .xmas-village-sun-sweep,
-html.motion-reduced .xmas-roof-sun-rim,
-html.motion-reduced .xmas-plaza-sun-glint,
-html.motion-reduced .xmas-tree-sun-rim,
-html.motion-reduced .xmas-snow-sparkle,
-html.motion-reduced .xmas-sleigh-route,
-html.motion-reduced .xmas-sleigh-depth,
-html.motion-reduced .xmas-sleigh-shadow-depth,
-html.motion-reduced .xmas-sleigh-snow-envelope,
-html.motion-reduced .xmas-sleigh-shadow-route,
-html.motion-reduced .xmas-sleigh-bob,
-html.motion-reduced .xmas-reindeer-body,
-html.motion-reduced .xmas-reindeer-legs-f,
-html.motion-reduced .xmas-reindeer-legs-b,
-html.motion-reduced .xmas-sleigh-reins,
-html.motion-reduced .xmas-sleigh-snow,
-html.motion-reduced .xmas-walker-stroll-route,
-html.motion-reduced .xmas-walker-stroll-step,
-html.motion-reduced .xmas-walker-gift-route,
-html.motion-reduced .xmas-walker-gift-body,
-html.motion-reduced .xmas-carried-gift,
-html.motion-reduced .xmas-bird-flock,
-html.motion-reduced .xmas-bird-wing-l,
-html.motion-reduced .xmas-bird-wing-r,
-html.motion-reduced .xmas-bird-bob,
-html.motion-reduced .xmas-branch-tip,
-html.motion-reduced .xmas-drop-clump,
-html.motion-reduced .xmas-drop-flake,
-html.motion-reduced .xmas-roof-flag,
-html.motion-reduced .xmas-snowman-scarf,
-html.motion-reduced .xmas-perched-bird-head,
-html.motion-reduced .xmas-perched-bird-wing,
-html.motion-reduced .xmas-perched-bird-tail,
-html.motion-reduced .xmas-win-glint,
-html.motion-reduced .xmas-hero-stocking,
-html.motion-reduced .xmas-cat-breath,
-html.motion-reduced .xmas-cocoa-steam,
-html.motion-reduced .xmas-win-star,
-html.motion-reduced .xmas-moon-halo,
-html.motion-reduced .xmas-win-sleigh,
-html.motion-reduced .xmas-hanging-star,
-html.motion-reduced .xmas-candle-flame,
-html.motion-reduced .candle-flame-outer,
-html.motion-reduced .candle-flame-mid,
-html.motion-reduced .candle-flame-core,
-html.motion-reduced .xmas-hero-curtain,
-html.motion-reduced .xmas-win-fairy {
+html.motion-reduced .result-hero.motion-result-enter {
   animation: none;
-}
-
-html.motion-reduced .candle-flame-tip,
-html.motion-reduced .xmas-morning-sky-warmth,
-html.motion-reduced .xmas-ridge-lit,
-html.motion-reduced .xmas-village-sun-sweep,
-html.motion-reduced .xmas-roof-sun-rim,
-html.motion-reduced .xmas-plaza-sun-glint,
-html.motion-reduced .xmas-tree-sun-rim,
-html.motion-reduced .xmas-snow-sparkle,
-html.motion-reduced .xmas-bird-flock,
-html.motion-reduced .xmas-drop-flake,
-html.motion-reduced .xmas-sleigh-snow,
-html.motion-reduced .xmas-win-glint {
-  animation: none;
-  opacity: 0;
-}
-
-/* Freeze Gooey fireplace mid-burn cleanly when reduced motion is enabled */
-html.motion-reduced body.theme-xmas .flame-base,
-html.motion-reduced body.theme-xmas .flame-rise,
-html.motion-reduced body.theme-xmas .flame-sway,
-html.motion-reduced body.theme-xmas .fire-ember-coal,
-html.motion-reduced body.theme-xmas .spark-rise,
-html.motion-reduced body.theme-xmas .spark-sway,
-html.motion-reduced body.theme-xmas .fire-glow-arch,
-html.motion-reduced body.theme-xmas .fire-glow-floor,
-html.motion-reduced body.theme-xmas .xmas-cat-rim {
-  animation-play-state: paused !important;
 }
 
 html.motion-reduced .icon-btn:active:not(:disabled),
 html.motion-reduced .btn:active:not(:disabled),
 html.motion-reduced .btn-sm:active:not(:disabled),
+html.motion-reduced .btn-primary:hover:not(:disabled),
+html.motion-reduced .btn-secondary:hover:not(:disabled),
+html.motion-reduced .btn-outline:hover:not(:disabled),
+html.motion-reduced .btn-ghost:hover:not(:disabled),
+html.motion-reduced .btn-danger:hover:not(:disabled),
+html.motion-reduced .icon-btn:hover,
+html.motion-reduced .option-btn:hover:not(:disabled),
+html.motion-reduced .tf-choice-btn:hover:not(:disabled),
 html.motion-reduced .nav-btn:active:not(:disabled),
 html.motion-reduced .brand:active,
+html.motion-reduced .lobby-schedule-toggle:active:not(:disabled),
 html.motion-reduced .xmas-schedule-toggle:active:not(:disabled),
-html.motion-reduced .xmas-mode-option:active,
+html.motion-reduced .atmo-mode-option:active,
 html.motion-reduced .option-btn:active:not(:disabled),
 html.motion-reduced .tf-choice-btn:active:not(:disabled),
 html.motion-reduced .subject-card:hover,
-html.motion-reduced #xmasToggleBtn:hover svg,
-html.motion-reduced #xmasToggleBtn[aria-expanded="true"] svg,
-html.motion-reduced .xmas-schedule-toggle[aria-expanded="true"] .xmas-schedule-chevron {
+html.motion-reduced #atmoToggleBtn:hover svg,
+html.motion-reduced #atmoToggleBtn[aria-expanded="true"] svg,
+html.motion-reduced .lobby-schedule-toggle[aria-expanded="true"] .lobby-schedule-chevron {
   transform: none;
 }
 
-html.motion-reduced .xmas-mode-menu,
-html.motion-reduced .xmas-schedule-drawer,
-html.motion-reduced .xmas-mode-menu.is-open,
-html.motion-reduced .xmas-schedule-drawer.is-open,
-html.motion-reduced .xmas-mode-menu.is-closing,
-html.motion-reduced .xmas-schedule-drawer.is-closing,
+html.motion-reduced .btn-primary::after {
+  display: none;
+}
+
+html.motion-reduced .atmo-mode-menu,
+html.motion-reduced .lobby-schedule-drawer,
+html.motion-reduced .atmo-mode-menu.is-open,
+html.motion-reduced .lobby-schedule-drawer.is-open,
+html.motion-reduced .atmo-mode-menu.is-closing,
+html.motion-reduced .lobby-schedule-drawer.is-closing,
 html.motion-reduced .modal-backdrop .modal-card,
 html.motion-reduced .modal-backdrop.is-open .modal-card,
 html.motion-reduced .modal-backdrop.is-closing .modal-card,
@@ -902,8 +775,8 @@ html.motion-reduced .seg-indicator {
   transition: opacity 100ms linear;
 }
 
-html.motion-reduced.theme-switching .xmas-hero-svg,
-html.motion-reduced .xmas-hero-svg {
+html.motion-reduced.theme-switching .atmo-hero-svg,
+html.motion-reduced .atmo-hero-svg {
   transition: opacity 100ms linear !important;
 }
 

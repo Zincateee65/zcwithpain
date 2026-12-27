@@ -19,8 +19,19 @@
     showToast: null,
     updateNavBadge: null,
     openModal: null,
-    closeModal: null
+    closeModal: null,
+    openConfirmModal: null
   };
+
+  function confirmAction(opts) {
+    if (typeof hostCallbacks.openConfirmModal === 'function') {
+      hostCallbacks.openConfirmModal(opts);
+      return;
+    }
+    if (window.confirm(opts.message || 'Xác nhận thao tác?')) {
+      if (typeof opts.onConfirm === 'function') opts.onConfirm();
+    }
+  }
 
   let activeSubject = null;
   let essayState = null;
@@ -260,11 +271,26 @@
   function getLobbySummary(subjectId) {
     const data = getSubjectData(subjectId);
     const st = loadEssayState(subjectId);
-    const theoryTotal = data.theory.length;
-    const q4Total = data.practical.length;
-    const masteredCount = data.theory.filter((q) => st.mastery[q.id] === 'mastered').length;
-    const frameCount = data.theory.filter((q) => st.mastery[q.id] === 'frame').length;
-    const q4DoneCount = data.practical.filter((p) => st.practicalDone[p.id]).length;
+    let theoryTotal = data.theory.length;
+    let q4Total = data.practical.length;
+    let masteredCount = 0;
+    let frameCount = 0;
+    let q4DoneCount = 0;
+
+    if (theoryTotal > 0) {
+      masteredCount = data.theory.filter((q) => st.mastery[q.id] === 'mastered').length;
+      frameCount = data.theory.filter((q) => st.mastery[q.id] === 'frame').length;
+      q4DoneCount = data.practical.filter((p) => st.practicalDone[p.id]).length;
+    } else {
+      const reg = Array.isArray(window.QUIZ_SUBJECTS) ? window.QUIZ_SUBJECTS.find((s) => s.id === subjectId) : null;
+      const sum = (reg && reg.bankSummary) || {};
+      theoryTotal = sum.theoryTotal || 0;
+      q4Total = sum.q4Total || 0;
+      const masteryVals = Object.values(st.mastery || {});
+      masteredCount = masteryVals.filter((v) => v === 'mastered').length;
+      frameCount = masteryVals.filter((v) => v === 'frame').length;
+      q4DoneCount = Object.values(st.practicalDone || {}).filter(Boolean).length;
+    }
     const bestScore = st.examHistory.length
       ? Math.max(...st.examHistory.map((h) => Number(h.score) || 0))
       : null;
@@ -984,10 +1010,16 @@
     const clearBtn = $('essayBtnClearHistory');
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
-        if (!window.confirm('Xóa toàn bộ lịch sử thi thử của môn này?')) return;
-        essayState.examHistory = [];
-        persistState();
-        renderDashboard();
+        confirmAction({
+          title: 'Xóa lịch sử thi thử',
+          message: 'Xóa toàn bộ lịch sử thi thử của môn này?',
+          confirmLabel: 'Xóa lịch sử',
+          onConfirm: () => {
+            essayState.examHistory = [];
+            persistState();
+            renderDashboard();
+          }
+        });
       });
     }
   }
@@ -1591,6 +1623,11 @@
     saveEssaySessionDraft(activeSubject.id);
     renderExam();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    try {
+      window.dispatchEvent(new CustomEvent('zincate:assessment-completed', {
+        detail: { source: 'essay-exam' }
+      }));
+    } catch (e) { /* ignore */ }
   }
 
   function computeGradingTotals() {
@@ -1833,15 +1870,26 @@
 
     $('essayBtnPrintActive').addEventListener('click', () => printExamSheet(examSession));
     $('essayBtnFinishExam').addEventListener('click', () => {
-      if (!window.confirm('Bạn muốn nộp bài và chuyển sang màn hình đối chiếu đáp án + tự chấm theo Barem?')) return;
-      enterGradingPhase();
+      confirmAction({
+        title: 'Nộp bài thi tự luận',
+        message: 'Bạn muốn nộp bài và chuyển sang màn hình đối chiếu đáp án + tự chấm theo Barem?',
+        confirmLabel: 'Nộp bài',
+        danger: false,
+        onConfirm: () => enterGradingPhase()
+      });
     });
     $('essayBtnCancelExam').addEventListener('click', () => {
-      if (!window.confirm('Hủy bỏ đề thi hiện tại?')) return;
-      stopTimer();
-      examSession = null;
-      saveEssaySessionDraft(activeSubject.id);
-      renderExam();
+      confirmAction({
+        title: 'Hủy bỏ đề thi',
+        message: 'Hủy bỏ đề thi hiện tại?',
+        confirmLabel: 'Hủy đề',
+        onConfirm: () => {
+          stopTimer();
+          examSession = null;
+          saveEssaySessionDraft(activeSubject.id);
+          renderExam();
+        }
+      });
     });
 
     renderMath(root);

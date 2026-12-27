@@ -91,10 +91,29 @@
   /* ----------------------------------------------------------------------
      2. STICKY HEADER SCROLL STATE
      ---------------------------------------------------------------------- */
+  function isAnyRouteBusy() {
+    return Boolean(
+      (window.ZINCATE_THEME && typeof window.ZINCATE_THEME.isRouteTransitionBusy === 'function' && window.ZINCATE_THEME.isRouteTransitionBusy()) ||
+      (window.ZINCATE_ATMOSPHERE && typeof window.ZINCATE_ATMOSPHERE.isRouteTransitionBusy === 'function' && window.ZINCATE_ATMOSPHERE.isRouteTransitionBusy())
+    );
+  }
+
+  function getActiveHeroEl() {
+    if (document.body && document.body.classList.contains('theme-xmas')) {
+      var xh = document.getElementById('xmasHeroPanorama');
+      if (xh && !xh.hidden) return xh;
+    }
+    if (document.body && document.body.classList.contains('atmo-active')) {
+      var ah = document.getElementById('atmoHeroPanorama');
+      if (ah) return ah;
+    }
+    return document.getElementById('atmoHeroPanorama') || document.getElementById('xmasHeroPanorama') || document.querySelector('[data-zincate-hero]');
+  }
+
   function getScrollThreshold() {
     var lobbyView = document.getElementById('view-subjects');
     if (lobbyView && lobbyView.classList.contains('active')) {
-      var hero = document.getElementById('xmasHeroPanorama') || lobbyView.querySelector('.lobby-masthead');
+      var hero = getActiveHeroEl() || lobbyView.querySelector('.lobby-masthead');
       if (hero && hero.offsetHeight > 0) {
         return Math.min(120, Math.max(24, Math.round(hero.offsetHeight * 0.32)));
       }
@@ -123,7 +142,7 @@
     window.addEventListener('resize', scheduleStickyUpdate, { passive: true });
     window.addEventListener('hashchange', function () {
       lastScrolled = null;
-      if (window.ZINCATE_XMAS && typeof window.ZINCATE_XMAS.isAvalancheBusy === 'function' && window.ZINCATE_XMAS.isAvalancheBusy()) {
+      if (isAnyRouteBusy()) {
         Promise.resolve().then(updateStickyHeader);
       } else {
         window.setTimeout(scheduleStickyUpdate, 80);
@@ -237,7 +256,7 @@
     }, { passive: true });
 
     window.addEventListener('hashchange', function () {
-      if (window.ZINCATE_XMAS && typeof window.ZINCATE_XMAS.isAvalancheBusy === 'function' && window.ZINCATE_XMAS.isAvalancheBusy()) {
+      if (isAnyRouteBusy()) {
         Promise.resolve().then(function () {
           syncAllSegmentedIndicators(true, true);
         });
@@ -549,14 +568,13 @@
   }
 
   function canRunHeroParallax() {
-    return heroVisible &&
-      !document.hidden &&
-      !prefersReducedMotion() &&
-      isFinePointerDesktop() &&
-      document.body &&
-      document.body.classList.contains('theme-xmas') &&
-      !document.body.classList.contains('xmas-mode-static') &&
-      !document.body.classList.contains('motion-focus-mode');
+    var b = document.body;
+    if (!heroVisible || document.hidden || prefersReducedMotion() || !isFinePointerDesktop() || !b || b.classList.contains('motion-focus-mode')) {
+      return false;
+    }
+    var isAtmo = b.classList.contains('atmo-active') && !b.classList.contains('atmo-mode-static');
+    var isXmas = b.classList.contains('theme-xmas') && !b.classList.contains('xmas-mode-static');
+    return isAtmo || isXmas;
   }
 
   function applyParallaxVars(heroEl, x, y) {
@@ -617,9 +635,8 @@
   }
 
   function initHeroAmbient() {
-    var heroEl = document.getElementById('xmasHeroPanorama');
+    var heroEl = getActiveHeroEl();
     if (!heroEl) return;
-    if (heroAmbientBound && heroElRef === heroEl) return;
     heroElRef = heroEl;
     heroAmbientBound = true;
 
@@ -638,6 +655,9 @@
       }, { threshold: 0.02, rootMargin: '40px 0px' });
       heroObserver.observe(heroEl);
     }
+
+    if (heroEl.dataset.motionParallaxBound === '1') return;
+    heroEl.dataset.motionParallaxBound = '1';
 
     heroEl.addEventListener('pointermove', function (ev) {
       if (ev.pointerType && ev.pointerType !== 'mouse') return;
@@ -668,7 +688,7 @@
     syncFocusMode();
     document.addEventListener('visibilitychange', syncVisibilityPause);
     window.addEventListener('hashchange', function () {
-      if (window.ZINCATE_XMAS && typeof window.ZINCATE_XMAS.isAvalancheBusy === 'function' && window.ZINCATE_XMAS.isAvalancheBusy()) {
+      if (isAnyRouteBusy()) {
         Promise.resolve().then(function () { syncFocusMode(); });
       } else {
         window.setTimeout(function () { syncFocusMode(); }, 40);

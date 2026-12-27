@@ -11,6 +11,74 @@
   const SUBJECTS = Array.isArray(window.QUIZ_SUBJECTS) ? window.QUIZ_SUBJECTS : [];
   const SUBJECT_MAP = new Map(SUBJECTS.map((s) => [s.id, s]));
   const BANK_CACHE = new Map();
+  const LOADED_SCRIPTS = new Map();
+  const LOADED_SUBJECTS = new Set();
+  const SUBJECT_LOAD_PROMISES = new Map();
+
+  function loadScriptOnce(src) {
+    if (LOADED_SCRIPTS.has(src)) return LOADED_SCRIPTS.get(src);
+    const p = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = false;
+      s.onload = () => resolve(src);
+      s.onerror = () => {
+        LOADED_SCRIPTS.delete(src);
+        s.remove();
+        reject(new Error(`Failed to load script: ${src}`));
+      };
+      document.head.appendChild(s);
+    });
+    LOADED_SCRIPTS.set(src, p);
+    return p;
+  }
+
+  function isSubjectDataLoaded(subjectId) {
+    if (LOADED_SUBJECTS.has(subjectId)) return true;
+    const subject = SUBJECT_MAP.get(subjectId);
+    if (!subject) return false;
+    if (isEssaySubject(subject)) {
+      const d = window.QUIZ_DATA && window.QUIZ_DATA[subject.id];
+      return Boolean(d && Array.isArray(d.theory) && d.theory.length > 0);
+    }
+    if (isMathProofSubject(subject)) {
+      const d = window.QUIZ_DATA && window.QUIZ_DATA[subject.id];
+      return Boolean(
+        d &&
+        Array.isArray(d.concepts) && d.concepts.length > 0 &&
+        Array.isArray(d.calcExercises) && d.calcExercises.length > 0 &&
+        Array.isArray(d.proofExercises) && d.proofExercises.length > 0
+      );
+    }
+    return collectRawSubjectItems(subject).length > 0;
+  }
+
+  function ensureSubjectDataLoaded(subjectId) {
+    const subject = SUBJECT_MAP.get(subjectId);
+    if (!subject) return Promise.resolve(false);
+    if (isSubjectDataLoaded(subjectId)) {
+      LOADED_SUBJECTS.add(subjectId);
+      return Promise.resolve(true);
+    }
+    if (SUBJECT_LOAD_PROMISES.has(subjectId)) {
+      return SUBJECT_LOAD_PROMISES.get(subjectId);
+    }
+    if (!Array.isArray(subject.dataScripts) || !subject.dataScripts.length) {
+      return Promise.resolve(false);
+    }
+    const loadPromise = Promise.all(subject.dataScripts.map(loadScriptOnce))
+      .then(() => {
+        LOADED_SUBJECTS.add(subjectId);
+        BANK_CACHE.delete(subjectId);
+        return true;
+      })
+      .catch((err) => {
+        SUBJECT_LOAD_PROMISES.delete(subjectId);
+        throw err;
+      });
+    SUBJECT_LOAD_PROMISES.set(subjectId, loadPromise);
+    return loadPromise;
+  }
 
   function collectRawSubjectItems(subject) {
     const raw = [];
@@ -145,6 +213,7 @@
   function getSubjectBank(subjectId) {
     const subject = SUBJECT_MAP.get(subjectId);
     if (!subject) return null;
+    if (!isSubjectDataLoaded(subjectId)) return null;
     if (!BANK_CACHE.has(subjectId)) {
       const raw = collectRawSubjectItems(subject);
       BANK_CACHE.set(subjectId, normalizeQuestionList(raw, subject));
@@ -167,21 +236,10 @@
 
   function isSubjectReady(subject) {
     if (!subject || subject.status !== 'ready') return false;
-    if (isEssaySubject(subject)) {
-      const d = window.QUIZ_DATA && window.QUIZ_DATA[subject.id];
-      return Boolean(d && Array.isArray(d.theory) && d.theory.length > 0);
+    if (Array.isArray(subject.dataScripts) && subject.dataScripts.length > 0) {
+      return true;
     }
-    if (isMathProofSubject(subject)) {
-      const d = window.QUIZ_DATA && window.QUIZ_DATA[subject.id];
-      return Boolean(
-        d &&
-        Array.isArray(d.concepts) && d.concepts.length > 0 &&
-        Array.isArray(d.calcExercises) && d.calcExercises.length > 0 &&
-        Array.isArray(d.proofExercises) && d.proofExercises.length > 0
-      );
-    }
-    const bank = getSubjectBank(subject.id);
-    return Boolean(bank && bank.allQuestions.length > 0);
+    return isSubjectDataLoaded(subject.id);
   }
 
 
@@ -316,6 +374,8 @@
     BANK_CACHE,
     collectRawSubjectItems,
     normalizeQuestionList,
+    isSubjectDataLoaded,
+    ensureSubjectDataLoaded,
     getSubjectBank,
     isEssaySubject,
     isMathProofSubject,

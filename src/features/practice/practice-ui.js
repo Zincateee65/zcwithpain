@@ -59,6 +59,10 @@
     }
 
     populateSubFilter('all');
+    const pracSearch = $('filterSearch');
+    if (pracSearch) pracSearch.value = '';
+    const revSearch = $('reviewSearchInput');
+    if (revSearch) revSearch.value = '';
     $('chkInstantFeedback').checked = S.subjectState.settings.instantFeedback;
     $('chkShufflePractice').checked = S.subjectState.settings.shufflePractice;
   }

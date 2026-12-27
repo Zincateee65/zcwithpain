@@ -8,6 +8,7 @@
   const S = window.Zincate.State;
   const { $, el } = window.Zincate.Utils.dom;
   const { buildSessionItem } = window.Zincate.Utils.random;
+  const { stripVietnamese } = window.Zincate.Utils.format;
   const { renderMathIn, appendRichText, appendRichContent } = window.Zincate.Utils.richText;
   const { isTrueFalseItem, isPassageItem, getSubLabel, getTagLabel } = window.Zincate.Services.data;
   const storage = () => window.Zincate.Services.storage;
@@ -19,11 +20,27 @@
   function getReviewPoolIds() {
     if (!S.activeBank) return [];
     const topicVal = $('reviewTopicFilter').value;
+    const searchEl = $('reviewSearchInput');
+    const normQuery = searchEl ? stripVietnamese(searchEl.value.trim()) : '';
     const rawIds = S.ui.reviewTab === 'wrong' ? S.subjectState.wrongPool : S.subjectState.starred;
     return rawIds.filter((id) => {
       const q = S.activeBank.qMap.get(id);
       if (!q) return false;
       if (topicVal !== 'all' && q.topic !== topicVal) return false;
+      if (normQuery) {
+        const parts = [
+          q.id,
+          q.question,
+          q.prompt,
+          q.context,
+          q.passage,
+          q.clusterTitle,
+          q.explanation
+        ];
+        if (Array.isArray(q.options)) parts.push(q.options.join(' '));
+        if (Array.isArray(q.statements)) parts.push(q.statements.map((st) => st.text || '').join(' '));
+        if (!stripVietnamese(parts.filter(Boolean).join(' ')).includes(normQuery)) return false;
+      }
       return true;
     });
   }
@@ -38,10 +55,13 @@
     container.textContent = '';
 
     if (!ids.length) {
+      const hasSearch = Boolean($('reviewSearchInput') && $('reviewSearchInput').value.trim());
       container.appendChild(el('div', 'empty-state',
-        S.ui.reviewTab === 'wrong'
-          ? 'Tuyệt vời! Hiện không có câu làm sai nào trong mục này.'
-          : 'Chưa có câu hỏi nào được đánh dấu sao. Nhấn "☆ Đánh dấu sao" (hoặc phím S) khi luyện tập.'
+        hasSearch
+          ? 'Không tìm thấy câu hỏi nào khớp với từ khóa tìm kiếm.'
+          : (S.ui.reviewTab === 'wrong'
+            ? 'Tuyệt vời! Hiện không có câu làm sai nào trong mục này.'
+            : 'Chưa có câu hỏi nào được đánh dấu sao. Nhấn "☆ Đánh dấu sao" (hoặc phím S) khi luyện tập.')
       ));
       return;
     }

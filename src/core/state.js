@@ -83,6 +83,7 @@
       lobbyFilter: 'all',
       expandedSyllabus: new Set(),
       pendingSubmitAction: null,
+      pendingConfirmAction: null,
       activeModalId: null,
       lastFocusedElement: null,
       mobilePassageCollapsed: false

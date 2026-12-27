@@ -26,6 +26,16 @@
   overflow: hidden;
 }
 
+.modal-card-sm {
+  max-width: 440px;
+}
+
+.modal-confirm-msg {
+  margin: 0;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
 .modal-head {
   padding: var(--space-4) var(--space-5);
   border-bottom: 1px solid var(--border);

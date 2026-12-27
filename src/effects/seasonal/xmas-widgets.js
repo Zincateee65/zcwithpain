@@ -162,7 +162,7 @@
 
     var h1 = document.createElement('h1');
     h1.className = 'xmas-hero-greeting';
-    h1.textContent = 'Giáng sinh an lành';
+    h1.textContent = 'Một học kì toàn A!';
 
     var sub = document.createElement('p');
     sub.className = 'xmas-hero-sub';
@@ -304,23 +304,44 @@
   }
 
   /* ----------------------------------------------------------------------
-     5. SUBJECT CARD SNOW CAPS & 6 DISTINCT HANGING ORNAMENTS
+     5. SUBJECT CARD SNOW CAPS (NON-DISTORTING PATTERN) & 6 HANGING ORNAMENTS
      ---------------------------------------------------------------------- */
+  var _xmasSnowCapSeq = 0;
   function createCardSnowCapSvg() {
+    var patId = 'xmasCardSnowPat_' + (++_xmasSnowCapSeq);
     var svg = svgEl('svg', {
       'class': 'xmas-card-snow',
-      viewBox: '0 0 560 24',
-      preserveAspectRatio: 'none',
+      width: '100%',
+      height: '22',
       'aria-hidden': 'true',
       focusable: 'false'
     });
-    svg.appendChild(svgEl('path', {
-      d: 'M2 13 C2 6 12 2 24 4 C46 7 68 2 96 6 C126 10 156 1 190 5 C224 9 258 2 292 6 C324 9 360 1 398 5 C430 8 462 3 496 6 C522 8 544 4 554 11 C558 14 557 18 551 18 C542 18 536 13 525 13 C510 13 504 20 492 20 C480 20 474 13 456 13 C434 13 422 19 404 19 C386 19 374 12 348 12 C320 12 308 18 288 18 C268 18 256 12 230 12 C200 12 186 20 170 20 C154 20 144 12 118 12 C92 12 78 19 62 19 C46 19 38 12 18 14 C8 15 2 17 2 13 Z',
+    var defs = svgEl('defs');
+    var pat = svgEl('pattern', {
+      id: patId,
+      width: '220',
+      height: '22',
+      patternUnits: 'userSpaceOnUse'
+    });
+    pat.appendChild(svgEl('path', {
+      d: 'M0 12 C24 4 46 6 70 10 C96 14 120 3 148 7 C174 11 198 4 220 12 L220 16 C204 16 196 20 182 20 C166 20 158 13 140 13 C122 13 114 20 98 20 C82 20 74 13 56 13 C38 13 28 19 14 19 C6 19 2 16 0 16 Z',
       fill: 'var(--xmas-snow)',
       stroke: 'var(--xmas-snow-rim)',
-      'stroke-width': '1.2'
+      'stroke-width': '1.0'
+    }));
+    defs.appendChild(pat);
+    svg.appendChild(defs);
+    svg.appendChild(svgEl('rect', {
+      x: '0', y: '0', width: '100%', height: '22',
+      fill: 'url(#' + patId + ')'
     }));
     return svg;
+  }
+
+  function appendOrnNodes(parent, list) {
+    for (var i = 0; i < list.length; i++) {
+      parent.appendChild(svgEl(list[i][0], list[i][1]));
+    }
   }
 
   function createOrnamentSvg(kind) {
@@ -330,55 +351,60 @@
       'aria-hidden': 'true',
       focusable: 'false'
     });
-    var inner = '<line x1="23" y1="0" x2="23" y2="22" stroke="var(--xmas-accent)" stroke-width="1.8"/>';
+    svg.appendChild(svgEl('line', { x1: '23', y1: '0', x2: '23', y2: '22', stroke: 'var(--xmas-accent)', 'stroke-width': '1.8' }));
     if (kind === 'bell') {
-      inner +=
-        '<path d="M23 20 C16 12 9 17 17 22 M23 20 C30 12 37 17 29 22" fill="#C82534" stroke="#780D18" stroke-width="0.8"/>' +
-        '<circle cx="23" cy="20.5" r="2.5" fill="#E63946"/>' +
-        '<path d="M23 26 C14 26 11 36 10 44 C9 49 5 52 5 54 L41 54 C41 52 37 49 36 44 C35 36 32 26 23 26 Z" fill="#F2BF4A" stroke="#8F6112" stroke-width="1.2"/>' +
-        '<rect x="6" y="50" width="34" height="4" rx="2" fill="#D9A441" stroke="#8F6112" stroke-width="0.8"/>' +
-        '<path d="M16 32 C15 38 14 43 12.5 47" fill="none" stroke="#FFFDF0" stroke-width="2" stroke-linecap="round" opacity="0.72"/>' +
-        '<circle cx="23" cy="57.5" r="4" fill="#9E1B24" stroke="#5E0E14" stroke-width="0.8"/>';
+      appendOrnNodes(svg, [
+        ['path', { d: 'M23 20 C16 12 9 17 17 22 M23 20 C30 12 37 17 29 22', fill: '#C82534', stroke: '#780D18', 'stroke-width': '0.8' }],
+        ['circle', { cx: '23', cy: '20.5', r: '2.5', fill: '#E63946' }],
+        ['path', { d: 'M23 26 C14 26 11 36 10 44 C9 49 5 52 5 54 L41 54 C41 52 37 49 36 44 C35 36 32 26 23 26 Z', fill: '#F2BF4A', stroke: '#8F6112', 'stroke-width': '1.2' }],
+        ['rect', { x: '6', y: '50', width: '34', height: '4', rx: '2', fill: '#D9A441', stroke: '#8F6112', 'stroke-width': '0.8' }],
+        ['path', { d: 'M16 32 C15 38 14 43 12.5 47', fill: 'none', stroke: '#FFFDF0', 'stroke-width': '2', 'stroke-linecap': 'round', opacity: '0.72' }],
+        ['circle', { cx: '23', cy: '57.5', r: '4', fill: '#9E1B24', stroke: '#5E0E14', 'stroke-width': '0.8' }]
+      ]);
     } else if (kind === 'stocking') {
-      inner +=
-        '<rect x="13" y="21" width="20" height="7" rx="3" fill="#FFFFFF" stroke="#B6C8DA" stroke-width="1"/>' +
-        '<path d="M15 28 H31 V44 C31 49 30 52 24 55 L14 60 C9 62 6 58 8 52 C9.5 47.5 15 47 15 42 Z" fill="#C82534" stroke="#780D18" stroke-width="1.2"/>' +
-        '<path d="M10 53 Q15 55 18 59" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.9"/>' +
-        '<circle cx="23" cy="36" r="2.2" fill="#F4CE74"/>';
+      appendOrnNodes(svg, [
+        ['rect', { x: '13', y: '21', width: '20', height: '7', rx: '3', fill: '#FFFFFF', stroke: '#B6C8DA', 'stroke-width': '1' }],
+        ['path', { d: 'M15 28 H31 V44 C31 49 30 52 24 55 L14 60 C9 62 6 58 8 52 C9.5 47.5 15 47 15 42 Z', fill: '#C82534', stroke: '#780D18', 'stroke-width': '1.2' }],
+        ['path', { d: 'M10 53 Q15 55 18 59', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '3', 'stroke-linecap': 'round', opacity: '0.9' }],
+        ['circle', { cx: '23', cy: '36', r: '2.2', fill: '#F4CE74' }]
+      ]);
     } else if (kind === 'candycane') {
-      inner +=
-        '<path d="M17 34 C17 21 31 21 31 32 L31 58" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>' +
-        '<path d="M17 34 C17 21 31 21 31 32 L31 58" fill="none" stroke="#96A8BA" stroke-width="10.4" stroke-linecap="round" opacity="0.28"/>' +
-        '<path d="M17 34 C17 21 31 21 31 32 L31 58" fill="none" stroke="#FFFFFF" stroke-width="8.6" stroke-linecap="round"/>' +
-        '<path d="M15 29 L20 25 M23 22 L28 27 M27 33 L35 30 M27 42 L35 39 M27 51 L35 48" stroke="#C82534" stroke-width="3.6" stroke-linecap="round"/>' +
-        '<path d="M23 22 C18 16 14 20 20 23 M23 22 C28 16 32 20 26 23" fill="#14563B"/>';
+      appendOrnNodes(svg, [
+        ['path', { d: 'M17 34 C17 21 31 21 31 32 L31 58', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '9', 'stroke-linecap': 'round' }],
+        ['path', { d: 'M17 34 C17 21 31 21 31 32 L31 58', fill: 'none', stroke: '#96A8BA', 'stroke-width': '10.4', 'stroke-linecap': 'round', opacity: '0.28' }],
+        ['path', { d: 'M17 34 C17 21 31 21 31 32 L31 58', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '8.6', 'stroke-linecap': 'round' }],
+        ['path', { d: 'M15 29 L20 25 M23 22 L28 27 M27 33 L35 30 M27 42 L35 39 M27 51 L35 48', stroke: '#C82534', 'stroke-width': '3.6', 'stroke-linecap': 'round' }],
+        ['path', { d: 'M23 22 C18 16 14 20 20 23 M23 22 C28 16 32 20 26 23', fill: '#14563B' }]
+      ]);
     } else if (kind === 'snowman') {
-      inner +=
-        '<circle cx="23" cy="48" r="12" fill="#FFFFFF" stroke="#9AB2C9" stroke-width="1.2"/>' +
-        '<circle cx="23" cy="32" r="8.5" fill="#FFFFFF" stroke="#9AB2C9" stroke-width="1.2"/>' +
-        '<rect x="15" y="38.5" width="16" height="3.8" rx="1.9" fill="#C82534"/>' +
-        '<path d="M26 42 L30 50 L27 51 L24 42 Z" fill="#9E1B24"/>' +
-        '<circle cx="20" cy="30.5" r="1.2" fill="#1E293B"/>' +
-        '<circle cx="26" cy="30.5" r="1.2" fill="#1E293B"/>' +
-        '<path d="M23 32 L29 33.4 L23 34.6 Z" fill="#EA7A2A"/>' +
-        '<circle cx="23" cy="46" r="1.3" fill="#1E293B"/>' +
-        '<circle cx="23" cy="51.5" r="1.3" fill="#1E293B"/>' +
-        '<path d="M16 26 C17 19 29 19 30 26 Z" fill="#C82534"/>' +
-        '<rect x="14.5" y="24.2" width="17" height="3" rx="1.5" fill="#FFFFFF"/>';
+      appendOrnNodes(svg, [
+        ['circle', { cx: '23', cy: '48', r: '12', fill: '#FFFFFF', stroke: '#9AB2C9', 'stroke-width': '1.2' }],
+        ['circle', { cx: '23', cy: '32', r: '8.5', fill: '#FFFFFF', stroke: '#9AB2C9', 'stroke-width': '1.2' }],
+        ['rect', { x: '15', y: '38.5', width: '16', height: '3.8', rx: '1.9', fill: '#C82534' }],
+        ['path', { d: 'M26 42 L30 50 L27 51 L24 42 Z', fill: '#9E1B24' }],
+        ['circle', { cx: '20', cy: '30.5', r: '1.2', fill: '#1E293B' }],
+        ['circle', { cx: '26', cy: '30.5', r: '1.2', fill: '#1E293B' }],
+        ['path', { d: 'M23 32 L29 33.4 L23 34.6 Z', fill: '#EA7A2A' }],
+        ['circle', { cx: '23', cy: '46', r: '1.3', fill: '#1E293B' }],
+        ['circle', { cx: '23', cy: '51.5', r: '1.3', fill: '#1E293B' }],
+        ['path', { d: 'M16 26 C17 19 29 19 30 26 Z', fill: '#C82534' }],
+        ['rect', { x: '14.5', y: '24.2', width: '17', height: '3', rx: '1.5', fill: '#FFFFFF' }]
+      ]);
     } else if (kind === 'gift') {
-      inner +=
-        '<rect x="9" y="30" width="28" height="26" rx="3" fill="#C82534" stroke="#780D18" stroke-width="1.1"/>' +
-        '<rect x="20" y="30" width="6" height="26" fill="#F4CE74"/>' +
-        '<rect x="9" y="40.5" width="28" height="5.5" fill="#F4CE74"/>' +
-        '<rect x="7" y="26" width="32" height="7" rx="2" fill="#DE3542" stroke="#780D18" stroke-width="1"/>' +
-        '<rect x="20" y="26" width="6" height="7" fill="#FFE08C"/>' +
-        '<path d="M23 26 C16 18 11 22 20 26 M23 26 C30 18 35 22 26 26" fill="none" stroke="#F4CE74" stroke-width="2.6" stroke-linecap="round"/>';
+      appendOrnNodes(svg, [
+        ['rect', { x: '9', y: '30', width: '28', height: '26', rx: '3', fill: '#C82534', stroke: '#780D18', 'stroke-width': '1.1' }],
+        ['rect', { x: '20', y: '30', width: '6', height: '26', fill: '#F4CE74' }],
+        ['rect', { x: '9', y: '40.5', width: '28', height: '5.5', fill: '#F4CE74' }],
+        ['rect', { x: '7', y: '26', width: '32', height: '7', rx: '2', fill: '#DE3542', stroke: '#780D18', 'stroke-width': '1' }],
+        ['rect', { x: '20', y: '26', width: '6', height: '7', fill: '#FFE08C' }],
+        ['path', { d: 'M23 26 C16 18 11 22 20 26 M23 26 C30 18 35 22 26 26', fill: 'none', stroke: '#F4CE74', 'stroke-width': '2.6', 'stroke-linecap': 'round' }]
+      ]);
     } else {
-      inner +=
-        '<path d="M23 21 L27.6 31.8 L39.2 32.6 L30.3 40.3 L33.1 51.8 L23 45.6 L12.9 51.8 L15.7 40.3 L6.8 32.6 L18.4 31.8 Z" fill="#F2BF4A" stroke="#9A6914" stroke-width="1.3" stroke-linejoin="round"/>' +
-        '<path d="M23 26 L26 33 L32.5 34 L27.4 38.5 L28.8 45 L23 41.5 Z" fill="#FFF2B2" opacity="0.52"/>';
+      appendOrnNodes(svg, [
+        ['path', { d: 'M23 21 L27.6 31.8 L39.2 32.6 L30.3 40.3 L33.1 51.8 L23 45.6 L12.9 51.8 L15.7 40.3 L6.8 32.6 L18.4 31.8 Z', fill: '#F2BF4A', stroke: '#9A6914', 'stroke-width': '1.3', 'stroke-linejoin': 'round' }],
+        ['path', { d: 'M23 26 L26 33 L32.5 34 L27.4 38.5 L28.8 45 L23 41.5 Z', fill: '#FFF2B2', opacity: '0.52' }]
+      ]);
     }
-    svg.innerHTML = inner;
     return svg;
   }
 
@@ -487,33 +513,31 @@
       { cx: 68, cy: 60, c: '#FFE07D' },
       { cx: 80, cy: 62, c: '#FFF2B2' }
     ];
-    var bulbSvg = '';
+    var svg = svgEl('svg', { viewBox: '0 0 148 158', width: '132', height: '142', 'aria-hidden': 'true' });
+    appendOrnNodes(svg, [
+      ['ellipse', { cx: '74', cy: '146', rx: '46', ry: '7', fill: 'rgba(0,0,0,0.28)' }],
+      ['rect', { x: '65', y: '132', width: '18', height: '16', rx: '2', fill: '#5A331C' }],
+      ['path', { d: 'M74 74 L24 134 Q74 143 124 134 Z', fill: '#104D34' }],
+      ['path', { d: 'M74 48 L36 102 Q74 111 112 102 Z', fill: '#176B46' }],
+      ['path', { d: 'M74 28 L49 70 Q74 77 99 70 Z', fill: '#23885B' }],
+      ['path', { d: 'M36 128 Q74 138 112 128', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '3.2', 'stroke-linecap': 'round', opacity: '0.88' }],
+      ['path', { d: 'M46 97 Q74 106 102 97', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '2.6', 'stroke-linecap': 'round', opacity: '0.90' }]
+    ]);
     for (var i = 0; i < bulbs.length; i++) {
       var b = bulbs[i];
-      var isLit = i < litCount;
-      if (isLit) {
-        bulbSvg += '<circle cx="' + b.cx + '" cy="' + b.cy + '" r="8" fill="' + b.c + '" opacity="0.34"/>';
-        bulbSvg += '<circle cx="' + b.cx + '" cy="' + b.cy + '" r="4.2" fill="' + b.c + '"/>';
+      if (i < litCount) {
+        svg.appendChild(svgEl('circle', { cx: b.cx, cy: b.cy, r: '8', fill: b.c, opacity: '0.34' }));
+        svg.appendChild(svgEl('circle', { cx: b.cx, cy: b.cy, r: '4.2', fill: b.c }));
       } else {
-        bulbSvg += '<circle cx="' + b.cx + '" cy="' + b.cy + '" r="3.4" fill="#355246" opacity="0.8"/>';
+        svg.appendChild(svgEl('circle', { cx: b.cx, cy: b.cy, r: '3.4', fill: '#355246', opacity: '0.8' }));
       }
     }
-
-    var starHtml = starLit
-      ? '<circle cx="74" cy="22" r="18" fill="#FFD27A" opacity="0.52" class="xmas-topper-halo"/>' +
-        '<path d="M74 6 L78.4 16.5 L89.6 17 L81 24.4 L83.8 35.6 L74 29.4 L64.2 35.6 L67 24.4 L58.4 17 L69.6 16.5 Z" fill="#FFE285" stroke="#B77D16" stroke-width="1"/>'
-      : '<path d="M74 9 L77.5 17.5 L86.6 18 L79.8 24 L82 33 L74 28 L66 33 L68.2 24 L61.4 18 L70.5 17.5 Z" fill="#6E7B78" opacity="0.48" stroke="#4D5C58" stroke-width="1"/>';
-
-    var svg = svgEl('svg', { viewBox: '0 0 148 158', width: '132', height: '142', 'aria-hidden': 'true' });
-    svg.innerHTML =
-      '<ellipse cx="74" cy="146" rx="46" ry="7" fill="rgba(0,0,0,0.28)"/>' +
-      '<rect x="65" y="132" width="18" height="16" rx="2" fill="#5A331C"/>' +
-      '<path d="M74 74 L24 134 Q74 143 124 134 Z" fill="#104D34"/>' +
-      '<path d="M74 48 L36 102 Q74 111 112 102 Z" fill="#176B46"/>' +
-      '<path d="M74 28 L49 70 Q74 77 99 70 Z" fill="#23885B"/>' +
-      '<path d="M36 128 Q74 138 112 128" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.88"/>' +
-      '<path d="M46 97 Q74 106 102 97" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.90"/>' +
-      bulbSvg + starHtml;
+    if (starLit) {
+      svg.appendChild(svgEl('circle', { cx: '74', cy: '22', r: '18', fill: '#FFD27A', opacity: '0.52', 'class': 'xmas-topper-halo' }));
+      svg.appendChild(svgEl('path', { d: 'M74 6 L78.4 16.5 L89.6 17 L81 24.4 L83.8 35.6 L74 29.4 L64.2 35.6 L67 24.4 L58.4 17 L69.6 16.5 Z', fill: '#FFE285', stroke: '#B77D16', 'stroke-width': '1' }));
+    } else {
+      svg.appendChild(svgEl('path', { d: 'M74 9 L77.5 17.5 L86.6 18 L79.8 24 L82 33 L74 28 L66 33 L68.2 24 L61.4 18 L70.5 17.5 Z', fill: '#6E7B78', opacity: '0.48', stroke: '#4D5C58', 'stroke-width': '1' }));
+    }
     return svg;
   }
 
@@ -611,15 +635,18 @@
     btn.setAttribute('aria-label', 'Mở hộp quà xem điểm thi');
 
     var svg = svgEl('svg', { viewBox: '0 0 96 86', width: '84', height: '76', 'aria-hidden': 'true' });
-    svg.innerHTML =
-      '<g class="xmas-gift-lid">' +
-        '<rect x="10" y="20" width="76" height="16" rx="4" fill="#D12D39" stroke="#7A0F17" stroke-width="2"/>' +
-        '<rect x="42" y="20" width="12" height="16" fill="#F4CE74"/>' +
-        '<path d="M48 20 C34 4 22 14 44 20 M48 20 C62 4 74 14 52 20" fill="none" stroke="#F4CE74" stroke-width="5" stroke-linecap="round"/>' +
-      '</g>' +
-      '<rect x="16" y="36" width="64" height="44" rx="5" fill="#9E1B24" stroke="#7A0F17" stroke-width="2"/>' +
-      '<rect x="42" y="36" width="12" height="44" fill="#F4CE74"/>' +
-      '<rect x="16" y="54" width="64" height="10" fill="#F4CE74"/>';
+    var lidG = svgEl('g', { 'class': 'xmas-gift-lid' });
+    appendOrnNodes(lidG, [
+      ['rect', { x: '10', y: '20', width: '76', height: '16', rx: '4', fill: '#D12D39', stroke: '#7A0F17', 'stroke-width': '2' }],
+      ['rect', { x: '42', y: '20', width: '12', height: '16', fill: '#F4CE74' }],
+      ['path', { d: 'M48 20 C34 4 22 14 44 20 M48 20 C62 4 74 14 52 20', fill: 'none', stroke: '#F4CE74', 'stroke-width': '5', 'stroke-linecap': 'round' }]
+    ]);
+    svg.appendChild(lidG);
+    appendOrnNodes(svg, [
+      ['rect', { x: '16', y: '36', width: '64', height: '44', rx: '5', fill: '#9E1B24', stroke: '#7A0F17', 'stroke-width': '2' }],
+      ['rect', { x: '42', y: '36', width: '12', height: '44', fill: '#F4CE74' }],
+      ['rect', { x: '16', y: '54', width: '64', height: '10', fill: '#F4CE74' }]
+    ]);
 
     var label = document.createElement('span');
     label.textContent = 'Mở quà xem điểm';
@@ -713,6 +740,10 @@
   }
 
   function injectModeControl() {
+    if ((window.Zincate && window.Zincate.Effects && (window.Zincate.Effects.atmosphere || window.Zincate.Effects.themeManager)) ||
+        document.getElementById('atmoToggleWrap')) {
+      return;
+    }
     if (document.getElementById('xmasToggleWrap')) {
       S.toggleWrapEl = document.getElementById('xmasToggleWrap');
       S.toggleBtnEl = document.getElementById('xmasToggleBtn');

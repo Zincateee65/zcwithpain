@@ -8,7 +8,7 @@
   const { LETTERS } = window.Zincate.Config;
   const S = window.Zincate.State;
   const { $, el, announceSR } = window.Zincate.Utils.dom;
-  const { formatScore } = window.Zincate.Utils.format;
+  const { formatScore, stripVietnamese } = window.Zincate.Utils.format;
   const { createFreshSeed, mulberry32, shuffle, weightedOrder, buildSessionItem } = window.Zincate.Utils.random;
   const {
     isTrueFalseItem, isPassageItem, getItemCommandCount, getItemAnsweredCommandCount,
@@ -21,6 +21,22 @@
   const toast = () => window.Zincate.Components.toast;
   const practiceUi = () => window.Zincate.Features.practice.ui;
 
+  function matchesSearchQuery(q, normQuery) {
+    if (!normQuery) return true;
+    const parts = [
+      q.id,
+      q.question,
+      q.prompt,
+      q.context,
+      q.passage,
+      q.clusterTitle,
+      q.explanation
+    ];
+    if (Array.isArray(q.options)) parts.push(q.options.join(' '));
+    if (Array.isArray(q.statements)) parts.push(q.statements.map((st) => st.text || '').join(' '));
+    return stripVietnamese(parts.filter(Boolean).join(' ')).includes(normQuery);
+  }
+
   function getFilteredPracticeQuestions() {
     if (!S.activeBank) return [];
     const topicVal = $('filterTopic').value;
@@ -30,6 +46,8 @@
     const cogVal = $('filterCognitive') ? $('filterCognitive').value : 'all';
     const tagVal = $('filterTag').value;
     const statusVal = $('filterStatus').value;
+    const searchEl = $('filterSearch');
+    const normQuery = searchEl ? stripVietnamese(searchEl.value.trim()) : '';
 
     return S.activeBank.allQuestions.filter((q) => {
       if (topicVal !== 'all' && q.topic !== topicVal) return false;
@@ -44,6 +62,7 @@
       if (statusVal === 'unanswered' && S.subjectState.progress[q.id]) return false;
       if (statusVal === 'wrong' && !S.subjectState.wrongPool.includes(q.id)) return false;
       if (statusVal === 'starred' && !S.subjectState.starred.includes(q.id)) return false;
+      if (!matchesSearchQuery(q, normQuery)) return false;
       return true;
     });
   }
@@ -417,6 +436,11 @@
     practiceUi().renderPracticeCurrent();
     storage().saveSessionDrafts();
     toast().showToast(`Đã nộp phiên luyện tập: ${rightUnits}/${totalUnits} ${unitLabel} đúng!`);
+    try {
+      window.dispatchEvent(new CustomEvent('zincate:assessment-completed', {
+        detail: { source: 'practice-batch', pct }
+      }));
+    } catch (e) { /* ignore */ }
   }
 
 

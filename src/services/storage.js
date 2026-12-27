@@ -372,11 +372,29 @@
         subjectsData[subj.id] = loadSubjectState(subj.id);
       }
     });
+    const themeMgr = window.ZINCATE_THEME || null;
+    let themePack = null;
+    let atmosphereMode = null;
+    try {
+      themePack = (themeMgr && typeof themeMgr.getPack === 'function')
+        ? themeMgr.getPack()
+        : localStorage.getItem('zincate_theme_pack_v1');
+      atmosphereMode = (themeMgr && typeof themeMgr.getMode === 'function')
+        ? themeMgr.getMode()
+        : localStorage.getItem('zincate_atmosphere_mode_v1');
+    } catch { /* ignore storage errors */ }
+
+    const globalExport = {
+      ...S.globalSettings,
+      ...(themePack === 'atmosphere' || themePack === 'xmas' ? { themePack } : {}),
+      ...(atmosphereMode === 'full' || atmosphereMode === 'static' || atmosphereMode === 'off' ? { atmosphereMode } : {})
+    };
+
     const payload = {
       format: 'zincate-multi-quiz-v2',
       author: 'Zincate',
       exportedAt: new Date().toISOString(),
-      global: S.globalSettings,
+      global: globalExport,
       subjects: subjectsData
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -405,9 +423,32 @@
           if (parsed.global && typeof parsed.global === 'object') {
             S.globalSettings = {
               theme: parsed.global.theme === 'dark' ? 'dark' : 'light',
-              fontScale: typeof parsed.global.fontScale === 'number' ? parsed.global.fontScale : 1
+              fontScale: typeof parsed.global.fontScale === 'number' ? parsed.global.fontScale : 1,
+              readingLayout: parsed.global.readingLayout === 'vertical' ? 'vertical' : 'split'
             };
             saveGlobalSettings();
+
+            const nextPack = (parsed.global.themePack === 'atmosphere' || parsed.global.themePack === 'xmas')
+              ? parsed.global.themePack
+              : null;
+            const nextMode = (parsed.global.atmosphereMode === 'full' || parsed.global.atmosphereMode === 'static' || parsed.global.atmosphereMode === 'off')
+              ? parsed.global.atmosphereMode
+              : null;
+            if (nextPack || nextMode) {
+              const tm = window.ZINCATE_THEME || null;
+              if (tm && typeof tm.applySelection === 'function') {
+                tm.applySelection(
+                  nextPack || (typeof tm.getPack === 'function' ? tm.getPack() : 'atmosphere'),
+                  nextMode || (typeof tm.getMode === 'function' ? tm.getMode() : 'full'),
+                  true
+                );
+              } else {
+                try {
+                  if (nextPack) localStorage.setItem('zincate_theme_pack_v1', nextPack);
+                  if (nextMode) localStorage.setItem('zincate_atmosphere_mode_v1', nextMode);
+                } catch { /* ignore storage errors */ }
+              }
+            }
           }
           SUBJECTS.forEach((subj) => {
             if (parsed.subjects[subj.id]) {

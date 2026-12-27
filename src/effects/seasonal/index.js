@@ -35,6 +35,7 @@
      10. STATE SYNCHRONIZATION & OBSERVERS
      ---------------------------------------------------------------------- */
   function syncViewState() {
+    if (S.suspended) return;
     var vid = getActiveViewId();
     S.isQuietView = isQuietStudyView();
     var nextProfile = getSnowProfileForView(vid);
@@ -57,7 +58,51 @@
       var ptree = document.getElementById('xmasProgressTree');
       if (ptree) ptree.remove();
     }
+    if (NS.scenes && typeof NS.scenes.syncBackdropState === 'function') {
+      NS.scenes.syncBackdropState({
+        suspended: Boolean(S.suspended),
+        mode: S.mode,
+        profile: S.snowProfile,
+        reducedMotion: isReducedMotionActive(),
+        tabHidden: document.visibilityState !== 'visible',
+        printing: isPrinting()
+      });
+    }
     NS.snowfall.syncSnowLoop();
+  }
+
+  function setSuspended(flag) {
+    S.suspended = Boolean(flag);
+    var body = document.body;
+    if (S.suspended) {
+      if (body) {
+        body.classList.remove(THEME_CLASS, MODE_FULL_CLASS, MODE_STATIC_CLASS, STUDY_QUIET_CLASS, STUDY_SNOW_CLASS, STUDY_SNOW_OFF_CLASS);
+      }
+      if (S.topbarGarlandEl) S.topbarGarlandEl.hidden = true;
+      if (S.stringLightsEl) S.stringLightsEl.hidden = true;
+      if (S.heroPanoramaEl) S.heroPanoramaEl.hidden = true;
+      if (S.footerSceneEl) S.footerSceneEl.hidden = true;
+      var ptree = document.getElementById('xmasProgressTree');
+      if (ptree) ptree.remove();
+      if (NS.scenes && typeof NS.scenes.syncBackdropState === 'function') {
+        NS.scenes.syncBackdropState({
+          suspended: true,
+          mode: S.mode,
+          profile: 'off',
+          reducedMotion: isReducedMotionActive(),
+          tabHidden: document.visibilityState !== 'visible',
+          printing: isPrinting()
+        });
+      }
+      NS.snowfall.stopSnow();
+      NS.confetti.stopConfetti();
+      if (NS.avalanche.isAvalancheBusy()) {
+        NS.avalanche.cancelAvalanche({ commitPending: false });
+      }
+    } else {
+      setMode(S.mode, false);
+    }
+    return S.suspended;
   }
 
   function setMode(nextMode, persist) {
@@ -68,6 +113,7 @@
       safeSetLocal(STORAGE_KEY_V2, S.mode);
       safeSetLocal(LEGACY_STORAGE_KEY, S.mode === 'off' ? 'off' : 'on');
     }
+    if (S.suspended) return S.mode;
 
     function commitMode() {
       var body = document.body;
@@ -130,6 +176,7 @@
       htmlObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
       var bodyObs = new MutationObserver(function () {
+        if (S.suspended) return;
         if (isPrinting()) {
           NS.snowfall.stopSnow();
           NS.confetti.stopConfetti();
@@ -137,26 +184,39 @@
         } else {
           NS.snowfall.syncSnowLoop();
         }
+        if (NS.scenes && typeof NS.scenes.syncBackdropState === 'function') {
+          NS.scenes.syncBackdropState({
+            suspended: Boolean(S.suspended),
+            mode: S.mode,
+            profile: S.snowProfile,
+            reducedMotion: isReducedMotionActive(),
+            tabHidden: document.visibilityState !== 'visible',
+            printing: isPrinting()
+          });
+        }
       });
       bodyObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
       var grid = document.getElementById('subjectsGrid');
       if (grid) {
         var gridObs = new MutationObserver(function () {
-          if (S.mode !== 'off') NS.widgets.decorateSubjectCards();
+          if (!S.suspended && S.mode !== 'off') NS.widgets.decorateSubjectCards();
         });
         gridObs.observe(grid, { childList: true });
       }
 
       var dashStats = document.getElementById('dashboardStats');
       if (dashStats) {
-        var dsObs = new MutationObserver(function () { NS.widgets.syncDashboardProgressTree(); });
+        var dsObs = new MutationObserver(function () {
+          if (!S.suspended) NS.widgets.syncDashboardProgressTree();
+        });
         dsObs.observe(dashStats, { childList: true, subtree: true });
       }
 
       var essayRoot = document.getElementById('essayDashboardRoot');
       if (essayRoot) {
         var erObs = new MutationObserver(function (mutations) {
+          if (S.suspended) return;
           for (var i = 0; i < mutations.length; i++) {
             if (mutations[i].target === essayRoot || (mutations[i].addedNodes && mutations[i].addedNodes.length)) {
               if (!essayRoot.querySelector('#xmasProgressTree')) {
@@ -171,13 +231,15 @@
 
       var resultHero = document.getElementById('examResultHero');
       if (resultHero) {
-        var resObs = new MutationObserver(function () { NS.widgets.attachGiftRevealIfNeeded(); });
+        var resObs = new MutationObserver(function () {
+          if (!S.suspended) NS.widgets.attachGiftRevealIfNeeded();
+        });
         resObs.observe(resultHero, { childList: true, subtree: true });
       }
 
       var syncQueued = false;
       function scheduleSyncViewState() {
-        if (syncQueued) return;
+        if (S.suspended || syncQueued) return;
         syncQueued = true;
         var run = function () {
           syncQueued = false;
@@ -221,6 +283,7 @@
     }
 
     window.addEventListener('hashchange', function () {
+      if (S.suspended) return;
       if (NS.avalanche.isAvalancheBusy()) {
         if (typeof Promise === 'function' && Promise.resolve) {
           Promise.resolve().then(syncViewState);
@@ -233,6 +296,7 @@
     });
 
     window.addEventListener('zincate:avalanche-end', function () {
+      if (S.suspended) return;
       if (S.pendingPostAvalancheSync) {
         S.pendingPostAvalancheSync = false;
         syncViewState();
@@ -240,6 +304,7 @@
     });
 
     document.addEventListener('visibilitychange', function () {
+      if (S.suspended) return;
       if (document.visibilityState === 'hidden') {
         NS.snowfall.stopSnow();
         NS.confetti.stopConfetti();
@@ -248,9 +313,20 @@
         NS.widgets.renderExamCountdown();
         NS.snowfall.syncSnowLoop();
       }
+      if (NS.scenes && typeof NS.scenes.syncBackdropState === 'function') {
+        NS.scenes.syncBackdropState({
+          suspended: Boolean(S.suspended),
+          mode: S.mode,
+          profile: S.snowProfile,
+          reducedMotion: isReducedMotionActive(),
+          tabHidden: document.visibilityState !== 'visible',
+          printing: isPrinting()
+        });
+      }
     });
 
     window.addEventListener('resize', function () {
+      if (S.suspended) return;
       if (NS.avalanche.isAvalancheBusy()) {
         NS.avalanche.resizeAvalancheCanvas();
       }
@@ -267,13 +343,19 @@
       NS.snowfall.stopSnow();
       NS.confetti.stopConfetti();
       NS.avalanche.cancelAvalanche({ commitPending: true });
+      if (NS.scenes && typeof NS.scenes.syncBackdropState === 'function') {
+        NS.scenes.syncBackdropState({ suspended: Boolean(S.suspended), mode: S.mode, profile: S.snowProfile, printing: true });
+      }
     });
     window.addEventListener('afterprint', function () {
-      NS.snowfall.syncSnowLoop();
+      if (!S.suspended) NS.snowfall.syncSnowLoop();
+      if (NS.scenes && typeof NS.scenes.syncBackdropState === 'function') {
+        NS.scenes.syncBackdropState({ suspended: Boolean(S.suspended), mode: S.mode, profile: S.snowProfile, printing: false });
+      }
     });
 
     document.addEventListener('click', function (ev) {
-      if (S.mode !== 'full') return;
+      if (S.suspended || S.mode !== 'full') return;
       var btn = ev.target && typeof ev.target.closest === 'function' ? ev.target.closest('button') : null;
       if (btn && !btn.disabled && FINISH_BTN_IDS[btn.id]) {
         window.setTimeout(NS.confetti.launchConfetti, 120);
@@ -281,7 +363,7 @@
     }, true);
 
     S.countdownTimer = window.setInterval(function () {
-      if (document.visibilityState !== 'hidden' && S.mode !== 'off') {
+      if (!S.suspended && document.visibilityState !== 'hidden' && S.mode !== 'off') {
         NS.widgets.renderExamCountdown();
       }
     }, 60000);
@@ -291,20 +373,29 @@
     readThemeMode();
     S.qualityTier = detectInitialQualityTier();
     S.mode = loadInitialMode();
+    S.suspended = H.safeGetLocal('zincate_theme_pack_v1') !== 'xmas';
 
     NS.widgets.injectModeControl();
+    if (NS.scenes && typeof NS.scenes.injectPageBackdrop === 'function') {
+      NS.scenes.injectPageBackdrop();
+    }
     NS.scenes.injectTopbarDecor();
     NS.widgets.injectHeroPanorama();
     NS.scenes.injectFooterScene();
-    NS.widgets.decorateSubjectCards();
     bindObservers();
-    setMode(S.mode, false);
+    if (S.suspended) {
+      setSuspended(true);
+    } else {
+      NS.widgets.decorateSubjectCards();
+      setMode(S.mode, false);
+    }
     NS.avalanche.scheduleSpriteWarmup();
   }
 
   window.Zincate.register('Effects.seasonal.controller', {
     syncViewState: syncViewState,
     setMode: setMode,
+    setSuspended: setSuspended,
     cycleMode: cycleMode,
     init: init
   });
@@ -312,6 +403,9 @@
   window.ZINCATE_XMAS = {
     setMode: function (m) { return setMode(m, true); },
     getMode: function () { return S.mode; },
+    setSuspended: setSuspended,
+    isSuspended: function () { return Boolean(S.suspended); },
+    isSnowRunning: NS.snowfall.isRunning,
     toggle: cycleMode,
     enable: function () { return setMode('full', true); },
     disable: function () { return setMode('off', true); },

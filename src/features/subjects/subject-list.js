@@ -105,12 +105,16 @@
         return;
       }
       const bank = getSubjectBank(subj.id);
-      const bankCount = bank ? bank.allQuestions.length : 0;
+      const bankCount = bank
+        ? bank.allQuestions.length
+        : ((subj.bankSummary && subj.bankSummary.totalQuestions) || 0);
       totalBankQuestions += bankCount;
 
       const subjState = storage().loadSubjectState(subj.id);
       if (bank) {
         totalAnswered += Object.keys(subjState.progress).filter((id) => bank.qMap.has(id)).length;
+      } else {
+        totalAnswered += Math.min(bankCount, Object.keys(subjState.progress || {}).length);
       }
       const draft = getSubjectSessionSummary(subj.id);
       if (draft) activeDrafts++;
@@ -175,6 +179,11 @@
 
       const card = el('article', 'subject-card');
       card.style.setProperty('--subject-accent', subj.accentVar || subj.accent);
+      if (ready && window.Zincate.Services.data && typeof window.Zincate.Services.data.ensureSubjectDataLoaded === 'function') {
+        card.addEventListener('pointerenter', () => {
+          window.Zincate.Services.data.ensureSubjectDataLoaded(subj.id).catch(() => {});
+        }, { once: true });
+      }
 
       // Header: Icon + Code + Single-line Status Pill
       const head = el('div', 'subject-card-head');
@@ -275,8 +284,10 @@
       }
 
       // Ready Subject: Draft Banner + Progress Meter
-      if (ready && bank) {
-        const done = Object.keys(subjState.progress).filter((id) => bank.qMap.has(id)).length;
+      if (ready && !customMode) {
+        const done = bank
+          ? Object.keys(subjState.progress).filter((id) => bank.qMap.has(id)).length
+          : Math.min(bankCount, Object.keys(subjState.progress || {}).length);
         const pct = bankCount ? Math.round((done / bankCount) * 100) : 0;
         const bestExam = subjState.examHistory.length
           ? Math.max(...subjState.examHistory.map((h) => h.score))

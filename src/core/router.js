@@ -7,7 +7,8 @@
 
   const S = window.Zincate.State;
   const { $ } = window.Zincate.Utils.dom;
-  const { SUBJECT_MAP, getSubjectBank, isEssaySubject, isMathProofSubject, isCustomEngineSubject, isSubjectReady } = window.Zincate.Services.data;
+  const { SUBJECT_MAP, getSubjectBank, isEssaySubject, isMathProofSubject, isCustomEngineSubject, isSubjectReady, isSubjectDataLoaded, ensureSubjectDataLoaded } = window.Zincate.Services.data;
+  let routeLoadSeq = 0;
   const storage = () => window.Zincate.Services.storage;
   const toast = () => window.Zincate.Components.toast;
   const subjectList = () => window.Zincate.Features.subjects.list;
@@ -133,15 +134,16 @@
     const to = parseRouteFromHash(target);
 
     function commitNow() {
-      S.router.suppressNextHashAvalanche = true;
       if (window.location.hash === target) {
-        S.router.suppressNextHashAvalanche = false;
         handleHashChange();
       } else {
+        S.router.suppressHashCount = (S.router.suppressHashCount || 0) + 1;
+        S.router.suppressNextHashAvalanche = true;
         window.location.hash = target;
         window.setTimeout(() => {
-          S.router.suppressNextHashAvalanche = false;
-        }, 120);
+          if (S.router.suppressHashCount > 0) S.router.suppressHashCount--;
+          if (!S.router.suppressHashCount) S.router.suppressNextHashAvalanche = false;
+        }, 160);
       }
     }
 
@@ -151,18 +153,22 @@
       return;
     }
 
-    const xmas = window.ZINCATE_XMAS;
-    if (xmas && typeof xmas.isAvalancheBusy === 'function' && xmas.isAvalancheBusy()) {
-      if (typeof xmas.cancelAvalanche === 'function') {
-        xmas.cancelAvalanche({ commitPending: false });
+    if (to.subjectId && to.view !== 'subjects' && to.view !== 'preview') {
+      ensureSubjectDataLoaded(to.subjectId).catch(() => {});
+    }
+
+    const fx = window.ZINCATE_THEME || window.ZINCATE_ATMOSPHERE;
+    if (fx && typeof fx.isRouteTransitionBusy === 'function' && fx.isRouteTransitionBusy()) {
+      if (typeof fx.cancelRouteTransition === 'function') {
+        fx.cancelRouteTransition({ commitPending: false });
       }
       commitNow();
       return;
     }
-    if (xmas && typeof xmas.canRunAvalanche === 'function' && xmas.canRunAvalanche() &&
-        typeof xmas.runAvalancheTransition === 'function') {
+    if (fx && typeof fx.canRunRouteTransition === 'function' && fx.canRunRouteTransition() &&
+        typeof fx.runRouteTransition === 'function') {
       const direction = getRouteDirection(from, to);
-      const started = xmas.runAvalancheTransition({
+      const started = fx.runRouteTransition({
         direction,
         fromView: from.view,
         toView: to.view,
@@ -344,7 +350,67 @@
     }
   }
 
+  function finishSubjectRoute(subj, viewName) {
+    activateSubjectContext(subj.id);
+    updateShellChrome('subject', subj);
+    activateViewSection(viewName);
+
+    if (isEssaySubject(subj) && window.ZINCATE_ESSAY) {
+      updateMainSplitContainer(false);
+      window.ZINCATE_ESSAY.renderCurrentView(viewName);
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    if (isMathProofSubject(subj) && window.ZINCATE_MATH_PROOF) {
+      updateMainSplitContainer(false);
+      window.ZINCATE_MATH_PROOF.renderCurrentView(viewName);
+      window.scrollTo({ top: 0 });
+      return;
+    }
+
+    if (viewName !== 'exam') {
+      examEngine().pauseExamTimer();
+    }
+
+    if (viewName === 'dashboard') {
+      updateMainSplitContainer(false);
+      subjectDashboard().renderDashboard();
+    } else if (viewName === 'practice') {
+      if (S.practice.active) {
+        $('practiceFilterPanel').hidden = true;
+        $('practiceWorkspace').hidden = false;
+        practiceUi().renderPracticeCurrent();
+      } else {
+        updateMainSplitContainer(false);
+        $('practiceFilterPanel').hidden = false;
+        $('practiceWorkspace').hidden = true;
+        practiceUi().updatePracticeMatchCount();
+      }
+    } else if (viewName === 'exam') {
+      if (S.exam.status === 'active') {
+        $('examSetupView').hidden = true;
+        $('examResultView').hidden = true;
+        $('examActiveView').hidden = false;
+        examEngine().startExamTimer();
+        examUi().renderExamCurrent();
+      } else if (S.exam.status === 'result' && S.exam.lastResult) {
+        updateMainSplitContainer(false);
+        examUi().renderExamResult();
+      } else {
+        updateMainSplitContainer(false);
+        examUi().renderExamSetup();
+      }
+    } else if (viewName === 'review') {
+      updateMainSplitContainer(false);
+      reviewUi().renderReviewView();
+    }
+
+    storage().saveSessionDrafts();
+    window.scrollTo({ top: 0 });
+  }
+
   function handleHashChange() {
+    const seq = ++routeLoadSeq;
     const parsed = parseHashRoute();
 
     if (parsed.view === 'subjects') {
@@ -394,62 +460,21 @@
       return;
     }
 
-    activateSubjectContext(subj.id);
-    updateShellChrome('subject', subj);
-    activateViewSection(parsed.view);
-
-    if (isEssaySubject(subj) && window.ZINCATE_ESSAY) {
-      updateMainSplitContainer(false);
-      window.ZINCATE_ESSAY.renderCurrentView(parsed.view);
-      window.scrollTo({ top: 0 });
-      return;
-    }
-    if (isMathProofSubject(subj) && window.ZINCATE_MATH_PROOF) {
-      updateMainSplitContainer(false);
-      window.ZINCATE_MATH_PROOF.renderCurrentView(parsed.view);
-      window.scrollTo({ top: 0 });
+    if (isSubjectDataLoaded(subj.id)) {
+      finishSubjectRoute(subj, parsed.view);
       return;
     }
 
-    if (parsed.view !== 'exam') {
-      examEngine().pauseExamTimer();
-    }
-
-    if (parsed.view === 'dashboard') {
-      updateMainSplitContainer(false);
-      subjectDashboard().renderDashboard();
-    } else if (parsed.view === 'practice') {
-      if (S.practice.active) {
-        $('practiceFilterPanel').hidden = true;
-        $('practiceWorkspace').hidden = false;
-        practiceUi().renderPracticeCurrent();
-      } else {
-        updateMainSplitContainer(false);
-        $('practiceFilterPanel').hidden = false;
-        $('practiceWorkspace').hidden = true;
-        practiceUi().updatePracticeMatchCount();
-      }
-    } else if (parsed.view === 'exam') {
-      if (S.exam.status === 'active') {
-        $('examSetupView').hidden = true;
-        $('examResultView').hidden = true;
-        $('examActiveView').hidden = false;
-        examEngine().startExamTimer();
-        examUi().renderExamCurrent();
-      } else if (S.exam.status === 'result' && S.exam.lastResult) {
-        updateMainSplitContainer(false);
-        examUi().renderExamResult();
-      } else {
-        updateMainSplitContainer(false);
-        examUi().renderExamSetup();
-      }
-    } else if (parsed.view === 'review') {
-      updateMainSplitContainer(false);
-      reviewUi().renderReviewView();
-    }
-
-    storage().saveSessionDrafts();
-    window.scrollTo({ top: 0 });
+    ensureSubjectDataLoaded(subj.id)
+      .then(() => {
+        if (seq !== routeLoadSeq) return;
+        finishSubjectRoute(subj, parsed.view);
+      })
+      .catch(() => {
+        if (seq !== routeLoadSeq) return;
+        toast().showToast('Không thể tải dữ liệu học phần. Vui lòng thử lại.');
+        navigateHash('#/', { immediate: true });
+      });
   }
 
   window.Zincate.register('Core.router', {

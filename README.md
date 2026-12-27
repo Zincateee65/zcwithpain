@@ -118,8 +118,21 @@ zincate/
 │   │   └── math-proof/         # Engine 5 trụ cột Chứng minh Toán (MATH211A)
 │   │
 │   └── effects/                # Hiệu ứng chuyển động & chủ đề theo mùa
+│       ├── theme-manager.js    # Facade thống nhất điều phối Atmo <-> Xmas <-> Off
 │       ├── motion/
 │       │   └── motion.js       # Micro-interactions, sticky header, sliding pill, Reduced Motion
+│       ├── atmosphere/         # Bộ chủ đề Khí quyển (Nhà kính mưa / Đài thiên văn)
+│       │   ├── atmo-config.js         # Token, trạng thái, quality tier & helper
+│       │   ├── atmo-scenes.js         # SVG Hero phân lớp (bg / fg) & vi sinh cảnh
+│       │   ├── atmo-background.js     # Nền khí quyển cấp trang Light/Dark (#atmoPageBackdrop)
+│       │   ├── atmo-rain-renderer.js  # Mưa rơi 3 tầng chiều sâu, gió gust & splash
+│       │   ├── atmo-glass-renderer.js # Giọt kính hữu cơ, tụ giọt O(1), vệt chảy & khúc xạ
+│       │   ├── atmo-sky-renderer.js   # Bầu trời sao phân cấp, aurora & sao băng hiếm
+│       │   ├── atmo-canvas.js         # Scheduler 1 RAF loop duy nhất cho 3 surface Canvas
+│       │   ├── atmo-route-transition.js # Chuyển cảnh route Rainwave / Celestial Flyby
+│       │   ├── atmo-transition.js     # Chuyển theme Sáng/Tối tại chỗ
+│       │   ├── atmo-widgets.js        # Popover Theme Gallery (preview Atmo/Xmas) & hero mount
+│       │   └── index.js               # Điều phối & xuất window.ZINCATE_ATMOSPHERE
 │       └── seasonal/
 │           ├── xmas-config.js  # Token, lịch thi, state nội bộ & helper
 │           ├── snowfall.js     # Canvas tuyết rơi parallax (chế độ Giáng sinh & Học thuật)

@@ -41,7 +41,11 @@
       S.globalSettings.theme = isDark ? 'dark' : 'light';
       storage().saveGlobalSettings();
     };
-    if (opts && opts.animate && window.ZINCATE_MOTION && typeof window.ZINCATE_MOTION.transitionTheme === 'function') {
+    if (opts && opts.animate && window.ZINCATE_THEME && typeof window.ZINCATE_THEME.transitionTheme === 'function') {
+      window.ZINCATE_THEME.transitionTheme(commitTheme, { animate: true, toTheme: isDark ? 'dark' : 'light' });
+    } else if (opts && opts.animate && window.ZINCATE_ATMOSPHERE && typeof window.ZINCATE_ATMOSPHERE.transitionTheme === 'function') {
+      window.ZINCATE_ATMOSPHERE.transitionTheme(commitTheme, { animate: true, toTheme: isDark ? 'dark' : 'light' });
+    } else if (opts && opts.animate && window.ZINCATE_MOTION && typeof window.ZINCATE_MOTION.transitionTheme === 'function') {
       window.ZINCATE_MOTION.transitionTheme(commitTheme, { animate: true });
     } else {
       commitTheme();
@@ -125,10 +129,17 @@
     });
 
     $('btnClearHistory').addEventListener('click', () => {
-      if (!S.activeSubjectId || !window.confirm('Xóa toàn bộ lịch sử các lần thi thử của môn này?')) return;
-      S.subjectState.examHistory = [];
-      storage().saveSubjectState(S.activeSubjectId, S.subjectState);
-      subjectDashboard().renderDashboard();
+      if (!S.activeSubjectId) return;
+      modal().openConfirmModal({
+        title: 'Xóa lịch sử thi thử',
+        message: 'Xóa toàn bộ lịch sử các lần thi thử của môn này?',
+        confirmLabel: 'Xóa lịch sử',
+        onConfirm: () => {
+          S.subjectState.examHistory = [];
+          storage().saveSubjectState(S.activeSubjectId, S.subjectState);
+          subjectDashboard().renderDashboard();
+        }
+      });
     });
 
     $('filterTopic').addEventListener('change', (e) => {
@@ -139,6 +150,17 @@
       const node = $(id);
       if (node) node.addEventListener('change', () => practiceUi().updatePracticeMatchCount());
     });
+    const filterSearchEl = $('filterSearch');
+    if (filterSearchEl) {
+      let pracSearchTimer = null;
+      filterSearchEl.addEventListener('input', () => {
+        if (pracSearchTimer) clearTimeout(pracSearchTimer);
+        pracSearchTimer = setTimeout(() => {
+          pracSearchTimer = null;
+          practiceUi().updatePracticeMatchCount();
+        }, 120);
+      });
+    }
     $('chkInstantFeedback').addEventListener('change', (e) => {
       S.subjectState.settings.instantFeedback = e.target.checked;
       storage().saveSubjectState(S.activeSubjectId, S.subjectState);
@@ -267,6 +289,17 @@
       reviewUi().renderReviewView();
     });
     $('reviewTopicFilter').addEventListener('change', () => reviewUi().renderReviewView());
+    const reviewSearchEl = $('reviewSearchInput');
+    if (reviewSearchEl) {
+      let revSearchTimer = null;
+      reviewSearchEl.addEventListener('input', () => {
+        if (revSearchTimer) clearTimeout(revSearchTimer);
+        revSearchTimer = setTimeout(() => {
+          revSearchTimer = null;
+          reviewUi().renderReviewView();
+        }, 150);
+      });
+    }
     $('btnPracticeReviewSet').addEventListener('click', () => {
       const ids = reviewUi().getReviewPoolIds();
       if (!ids.length) { toast().showToast('Danh sách trống!'); return; }
@@ -276,12 +309,18 @@
     });
     $('btnClearReviewSet').addEventListener('click', () => {
       const label = S.ui.reviewTab === 'wrong' ? 'câu làm sai' : 'câu đánh dấu sao';
-      if (!window.confirm(`Xóa toàn bộ danh sách ${label}?`)) return;
-      if (S.ui.reviewTab === 'wrong') S.subjectState.wrongPool = [];
-      else S.subjectState.starred = [];
-      storage().saveSubjectState(S.activeSubjectId, S.subjectState);
-      router().updateNavBadge();
-      reviewUi().renderReviewView();
+      modal().openConfirmModal({
+        title: 'Xóa danh sách ôn tập',
+        message: `Xóa toàn bộ danh sách ${label}?`,
+        confirmLabel: 'Xóa danh sách',
+        onConfirm: () => {
+          if (S.ui.reviewTab === 'wrong') S.subjectState.wrongPool = [];
+          else S.subjectState.starred = [];
+          storage().saveSubjectState(S.activeSubjectId, S.subjectState);
+          router().updateNavBadge();
+          reviewUi().renderReviewView();
+        }
+      });
     });
 
     // Preview Controls (Zero localStorage writes)
@@ -336,6 +375,16 @@
       if (typeof fn === 'function') fn();
     });
 
+    const appConfirmOkBtn = $('btnAppConfirmOk');
+    if (appConfirmOkBtn) {
+      appConfirmOkBtn.addEventListener('click', () => {
+        const fn = S.ui.pendingConfirmAction;
+        S.ui.pendingConfirmAction = null;
+        modal().closeModal('appConfirmModal', true);
+        if (typeof fn === 'function') fn();
+      });
+    }
+
     $('btnBackupModal').addEventListener('click', () => modal().openModal('backupModal'));
     $('btnShortcuts').addEventListener('click', () => modal().openModal('shortcutsModal'));
     document.querySelectorAll('[data-close-modal]').forEach((btn) => {
@@ -356,75 +405,87 @@
 
     $('btnResetCurrentSubject').addEventListener('click', () => {
       if (!S.activeSubjectId) return;
-      if (!window.confirm(`Xóa toàn bộ tiến độ học tập của môn ${S.activeSubject.code}?`)) return;
-      if (isEssaySubject(S.activeSubject) && window.ZINCATE_ESSAY) {
-        window.ZINCATE_ESSAY.stopTimer();
-        localStorage.removeItem(storage().sessionStorageKey(S.activeSubjectId));
-        window.ZINCATE_ESSAY.saveEssayState(S.activeSubjectId, window.ZINCATE_ESSAY.defaultEssayState());
-        window.ZINCATE_ESSAY.activate(S.activeSubject);
-        router().updateNavBadge();
-        modal().closeModal('backupModal');
-        router().handleHashChange();
-        toast().showToast(`Đã xóa tiến độ môn ${S.activeSubject.code}.`);
-        return;
-      }
-      if (isMathProofSubject(S.activeSubject) && window.ZINCATE_MATH_PROOF) {
-        window.ZINCATE_MATH_PROOF.stopTimer();
-        localStorage.removeItem(storage().sessionStorageKey(S.activeSubjectId));
-        window.ZINCATE_MATH_PROOF.saveState(S.activeSubjectId, window.ZINCATE_MATH_PROOF.defaultState());
-        window.ZINCATE_MATH_PROOF.activate(S.activeSubject);
-        router().updateNavBadge();
-        modal().closeModal('backupModal');
-        router().handleHashChange();
-        toast().showToast(`Đã đặt lại tiến độ môn ${S.activeSubject.code}.`);
-        return;
-      }
-      if (S.exam.timerId) clearInterval(S.exam.timerId);
-      S.resetRuntimeSessions();
-      localStorage.removeItem(storage().sessionStorageKey(S.activeSubjectId));
-      S.subjectState = S.defaultSubjectState();
-      storage().saveSubjectState(S.activeSubjectId, S.subjectState);
-      router().updateNavBadge();
-      modal().closeModal('backupModal');
-      router().handleHashChange();
-      toast().showToast(`Đã đặt lại tiến độ môn ${S.activeSubject.code}.`);
+      const code = S.activeSubject.code;
+      modal().closeModal('backupModal', true);
+      modal().openConfirmModal({
+        title: `Đặt lại tiến độ ${code}`,
+        message: `Xóa toàn bộ tiến độ học tập của môn ${code}?`,
+        confirmLabel: 'Đặt lại tiến độ',
+        onConfirm: () => {
+          if (isEssaySubject(S.activeSubject) && window.ZINCATE_ESSAY) {
+            window.ZINCATE_ESSAY.stopTimer();
+            localStorage.removeItem(storage().sessionStorageKey(S.activeSubjectId));
+            window.ZINCATE_ESSAY.saveEssayState(S.activeSubjectId, window.ZINCATE_ESSAY.defaultEssayState());
+            window.ZINCATE_ESSAY.activate(S.activeSubject);
+            router().updateNavBadge();
+            router().handleHashChange();
+            toast().showToast(`Đã xóa tiến độ môn ${code}.`);
+            return;
+          }
+          if (isMathProofSubject(S.activeSubject) && window.ZINCATE_MATH_PROOF) {
+            window.ZINCATE_MATH_PROOF.stopTimer();
+            localStorage.removeItem(storage().sessionStorageKey(S.activeSubjectId));
+            window.ZINCATE_MATH_PROOF.saveState(S.activeSubjectId, window.ZINCATE_MATH_PROOF.defaultState());
+            window.ZINCATE_MATH_PROOF.activate(S.activeSubject);
+            router().updateNavBadge();
+            router().handleHashChange();
+            toast().showToast(`Đã đặt lại tiến độ môn ${code}.`);
+            return;
+          }
+          if (S.exam.timerId) clearInterval(S.exam.timerId);
+          S.resetRuntimeSessions();
+          localStorage.removeItem(storage().sessionStorageKey(S.activeSubjectId));
+          S.subjectState = S.defaultSubjectState();
+          storage().saveSubjectState(S.activeSubjectId, S.subjectState);
+          router().updateNavBadge();
+          router().handleHashChange();
+          toast().showToast(`Đã đặt lại tiến độ môn ${code}.`);
+        }
+      });
     });
 
     $('btnResetAllData').addEventListener('click', () => {
-      if (!window.confirm('Bạn có chắc chắn muốn xóa toàn bộ tiến độ của TẤT CẢ các môn học?')) return;
-      if (S.exam.timerId) clearInterval(S.exam.timerId);
-      S.resetRuntimeSessions();
-      SUBJECTS.forEach((subj) => {
-        localStorage.removeItem(storage().stateStorageKey(subj.id));
-        localStorage.removeItem(storage().sessionStorageKey(subj.id));
+      modal().closeModal('backupModal', true);
+      modal().openConfirmModal({
+        title: 'Đặt lại toàn bộ tiến độ',
+        message: 'Bạn có chắc chắn muốn xóa toàn bộ tiến độ của TẤT CẢ các môn học?',
+        confirmLabel: 'Xóa toàn bộ',
+        onConfirm: () => {
+          if (S.exam.timerId) clearInterval(S.exam.timerId);
+          S.resetRuntimeSessions();
+          SUBJECTS.forEach((subj) => {
+            localStorage.removeItem(storage().stateStorageKey(subj.id));
+            localStorage.removeItem(storage().sessionStorageKey(subj.id));
+          });
+          S.subjectState = S.defaultSubjectState();
+          router().updateNavBadge();
+          router().navigateHash('#/');
+          toast().showToast('Đã đặt lại toàn bộ tiến độ tất cả các môn.');
+        }
       });
-      S.subjectState = S.defaultSubjectState();
-      router().updateNavBadge();
-      modal().closeModal('backupModal');
-      router().navigateHash('#/');
-      toast().showToast('Đã đặt lại toàn bộ tiến độ tất cả các môn.');
     });
 
     // Global Hash Router Listener
     window.addEventListener('hashchange', () => {
-      if (S.router.suppressNextHashAvalanche) {
-        S.router.suppressNextHashAvalanche = false;
+      if (S.router.suppressHashCount > 0 || S.router.suppressNextHashAvalanche) {
+        if (S.router.suppressHashCount > 0) S.router.suppressHashCount--;
+        if (!S.router.suppressHashCount) S.router.suppressNextHashAvalanche = false;
         router().handleHashChange();
         return;
       }
       const prevRoute = { view: S.currentRouteView, subjectId: S.activeSubjectId };
-      const xmas = window.ZINCATE_XMAS;
-      if (xmas && typeof xmas.isAvalancheBusy === 'function' && xmas.isAvalancheBusy() &&
-          typeof xmas.cancelAvalanche === 'function') {
-        xmas.cancelAvalanche({ commitPending: false });
+      const fx = window.ZINCATE_THEME || window.ZINCATE_ATMOSPHERE;
+      if (fx && typeof fx.isRouteTransitionBusy === 'function' && fx.isRouteTransitionBusy() &&
+          typeof fx.cancelRouteTransition === 'function') {
+        fx.cancelRouteTransition({ commitPending: false });
       }
       router().handleHashChange();
       if (S.router.hasInitializedRoute &&
           (S.currentRouteView !== prevRoute.view || S.activeSubjectId !== prevRoute.subjectId) &&
-          xmas && typeof xmas.canRunAvalanche === 'function' && xmas.canRunAvalanche() &&
-          typeof xmas.runAvalancheReveal === 'function') {
+          fx && typeof fx.canRunRouteTransition === 'function' && fx.canRunRouteTransition() &&
+          typeof fx.runRouteReveal === 'function') {
         const direction = router().getRouteDirection(prevRoute, { view: S.currentRouteView, subjectId: S.activeSubjectId });
-        xmas.runAvalancheReveal({ direction });
+        fx.runRouteReveal({ direction });
       }
     });
 
@@ -565,7 +626,8 @@
         showToast: toast().showToast,
         updateNavBadge: router().updateNavBadge,
         openModal: modal().openModal,
-        closeModal: modal().closeModal
+        closeModal: modal().closeModal,
+        openConfirmModal: modal().openConfirmModal
       });
     }
     if (window.ZINCATE_MATH_PROOF) {
@@ -574,7 +636,8 @@
         showToast: toast().showToast,
         updateNavBadge: router().updateNavBadge,
         openModal: modal().openModal,
-        closeModal: modal().closeModal
+        closeModal: modal().closeModal,
+        openConfirmModal: modal().openConfirmModal
       });
     }
     applyTheme(S.globalSettings.theme);

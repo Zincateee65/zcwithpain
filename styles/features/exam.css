@@ -281,9 +281,15 @@
   flex-wrap: wrap;
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border-radius: 10px;
   padding: 3px;
-  gap: 4px;
+  gap: 3px;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 32, 0.07);
+}
+
+[data-theme="dark"] .segmented,
+[data-theme="dark"] .seg-control {
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.34);
 }
 
 .seg-control.seg-sm .seg-btn {
@@ -302,10 +308,14 @@
   font-size: 0.875rem;
   font-weight: 600;
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-xs);
+  border-radius: 7px;
   cursor: pointer;
   touch-action: manipulation;
-  transition: background-color var(--dur-fast, 180ms) var(--ease-out, ease), color var(--dur-fast, 180ms) var(--ease-out, ease);
+  transition:
+    background-color var(--dur-fast, 180ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    color var(--dur-fast, 180ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--dur-fast, 180ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--dur-instant, 110ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .seg-btn:hover {
@@ -313,9 +323,15 @@
   color: var(--text);
 }
 
+.seg-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .seg-btn.active {
-  background: var(--primary);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 86%, #ffffff) 0%, var(--primary) 100%);
   color: var(--on-primary);
+  box-shadow: 0 2px 6px rgba(15, 23, 32, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .review-toolbar {

@@ -13,8 +13,8 @@
    -------------------------------------------------------------------------- */
 body.theme-xmas {
   /* Light Mode — "Sáng Giáng sinh" */
-  --xmas-page-bg: #FBF6EC;
-  --xmas-page-bg-2: #F3EAD9;
+  --xmas-page-bg: #eef5fa;
+  --xmas-page-bg-2: #e3eff7;
   --xmas-hero-bg: #9E1B24;
   --xmas-hero-sky-top: #520C14;
   --xmas-hero-sky-mid: #7F1520;
@@ -131,12 +131,15 @@ body.theme-xmas {
   --xmas-kpi-label: #5C4B38;
   --xmas-kpi-divider: rgba(158, 27, 36, 0.14);
 
-  --xmas-shadow-hero: 0 18px 42px rgba(96, 16, 22, 0.20);
-  --xmas-shadow-card: 0 8px 24px rgba(74, 46, 24, 0.08), 0 2px 6px rgba(158, 27, 36, 0.05);
-  --xmas-shadow-card-hover: 0 14px 32px rgba(96, 16, 22, 0.14), 0 0 0 1px rgba(217, 164, 65, 0.50);
+  --xmas-shadow-hero: 0 20px 46px rgba(96, 16, 22, 0.22);
+  --xmas-shadow-card: 0 8px 26px rgba(74, 46, 24, 0.08), 0 2px 6px rgba(158, 27, 36, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --xmas-shadow-card-hover: 0 16px 36px rgba(96, 16, 22, 0.16), 0 0 0 1px rgba(217, 164, 65, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.92);
 
   --xmas-ambient-dot: rgba(158, 27, 36, 0.055);
   --xmas-ambient-star: rgba(217, 164, 65, 0.11);
+  --xmas-page-glow:
+    linear-gradient(180deg, #f3f9fc 0%, #e7f1f8 52%, #dae8f2 100%);
+  --xmas-study-card-bg: rgba(252, 254, 255, 0.90);
 
   /* Remap core Zincate tokens inside theme-xmas for seamless contrast */
   --bg: var(--xmas-page-bg);
@@ -157,8 +160,8 @@ body.theme-xmas {
 
 [data-theme="dark"] body.theme-xmas {
   /* Dark Mode — "Đêm Noel" */
-  --xmas-page-bg: #0B1A2A;
-  --xmas-page-bg-2: #081320;
+  --xmas-page-bg: #071320;
+  --xmas-page-bg-2: #0a1b2c;
   --xmas-hero-bg: #0F3D2E;
   --xmas-hero-sky-top: #061321;
   --xmas-hero-sky-mid: #0A2528;
@@ -273,12 +276,15 @@ body.theme-xmas {
   --xmas-kpi-label: #B5C8D8;
   --xmas-kpi-divider: rgba(255, 210, 122, 0.18);
 
-  --xmas-shadow-hero: 0 22px 48px rgba(0, 0, 0, 0.50);
-  --xmas-shadow-card: 0 10px 28px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(255, 210, 122, 0.10);
-  --xmas-shadow-card-hover: 0 16px 36px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(255, 210, 122, 0.44);
+  --xmas-shadow-hero: 0 24px 54px rgba(0, 0, 0, 0.58);
+  --xmas-shadow-card: 0 12px 30px rgba(0, 0, 0, 0.40), 0 0 0 1px rgba(255, 210, 122, 0.14), inset 0 1px 0 rgba(255, 232, 180, 0.12);
+  --xmas-shadow-card-hover: 0 18px 40px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(255, 210, 122, 0.50), inset 0 1px 0 rgba(255, 232, 180, 0.20);
 
   --xmas-ambient-dot: rgba(255, 210, 122, 0.075);
   --xmas-ambient-star: rgba(220, 238, 255, 0.09);
+  --xmas-page-glow:
+    linear-gradient(180deg, #06101c 0%, #091829 52%, #0d2236 100%);
+  --xmas-study-card-bg: rgba(14, 30, 48, 0.88);
 
   /* Remap core Zincate tokens in dark Christmas */
   --bg: var(--xmas-page-bg);
@@ -297,14 +303,148 @@ body.theme-xmas {
   --focus-ring: var(--xmas-accent);
 }
 
-/* Full-page festive background texture */
+/* Full-page Crystalline Frosted Ice Canvas (#xmasPageBackdrop, z-index: 0) */
 body.theme-xmas {
+  min-height: 100vh;
   background-color: var(--xmas-page-bg);
-  background-image:
-    radial-gradient(circle at 12% 16%, var(--xmas-ambient-star) 0, transparent 24%),
-    radial-gradient(circle at 88% 68%, var(--xmas-ambient-dot) 0, transparent 26%),
-    radial-gradient(var(--xmas-ambient-dot) 1.25px, transparent 1.25px);
-  background-size: 100% 100%, 100% 100%, 42px 42px;
+  background-image: var(--xmas-page-glow);
+  background-attachment: fixed;
+}
+
+.xmas-page-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  contain: strict;
+}
+
+body:not(.theme-xmas) .xmas-page-backdrop,
+.xmas-page-backdrop[data-xmas-hidden="true"] {
+  display: none;
+}
+
+.xmas-bg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.xmas-bg-light { display: block; }
+.xmas-bg-dark { display: none; }
+[data-theme="dark"] .xmas-bg-light { display: none; }
+[data-theme="dark"] .xmas-bg-dark { display: block; }
+
+.xmas-ice-base,
+.xmas-ice-refraction,
+.xmas-ice-crystals,
+.xmas-ice-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Light Xmas — Glacial Frosted Window Pane */
+.xmas-ice-base-light {
+  background:
+    radial-gradient(ellipse 90% 60% at 15% 10%, rgba(255, 255, 255, 0.88) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 55% at 88% 92%, rgba(208, 228, 244, 0.56) 0%, transparent 68%),
+    linear-gradient(160deg, rgba(244, 250, 255, 0.62) 0%, rgba(226, 239, 248, 0.42) 55%, rgba(212, 229, 242, 0.54) 100%);
+}
+
+.xmas-ice-refraction-light {
+  background:
+    linear-gradient(
+      118deg,
+      transparent 0%,
+      transparent 22%,
+      rgba(255, 255, 255, 0.48) 31%,
+      rgba(255, 255, 255, 0.14) 37%,
+      transparent 45%,
+      transparent 66%,
+      rgba(255, 255, 255, 0.36) 74%,
+      transparent 82%
+    );
+}
+
+.xmas-ice-crystals-light {
+  background-image: var(--xmas-frost-light-url, none);
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  opacity: 0.84;
+}
+
+.xmas-ice-vignette-light {
+  background:
+    radial-gradient(ellipse 84% 78% at 50% 48%, transparent 56%, rgba(164, 198, 224, 0.32) 86%, rgba(128, 168, 202, 0.44) 100%);
+  box-shadow: inset 0 0 64px rgba(255, 255, 255, 0.58);
+}
+
+/* Dark Xmas — Arctic Night Frosted Ice Glass */
+.xmas-ice-base-dark {
+  background:
+    radial-gradient(ellipse 85% 58% at 84% 8%, rgba(126, 182, 228, 0.16) 0%, transparent 66%),
+    radial-gradient(ellipse 75% 54% at 12% 88%, rgba(62, 118, 168, 0.14) 0%, transparent 66%),
+    linear-gradient(160deg, rgba(8, 22, 36, 0.42) 0%, rgba(10, 27, 44, 0.24) 55%, rgba(15, 38, 60, 0.38) 100%);
+}
+
+.xmas-ice-refraction-dark {
+  background:
+    linear-gradient(
+      118deg,
+      transparent 0%,
+      transparent 20%,
+      rgba(196, 228, 255, 0.085) 30%,
+      rgba(196, 228, 255, 0.02) 38%,
+      transparent 46%,
+      transparent 66%,
+      rgba(176, 218, 252, 0.065) 75%,
+      transparent 84%
+    );
+}
+
+.xmas-ice-crystals-dark {
+  background-image: var(--xmas-frost-dark-url, none);
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  opacity: 0.74;
+}
+
+.xmas-ice-vignette-dark {
+  background:
+    radial-gradient(ellipse 86% 80% at 50% 46%, transparent 52%, rgba(152, 206, 248, 0.09) 82%, rgba(188, 226, 255, 0.16) 100%);
+  box-shadow: inset 0 0 72px rgba(132, 194, 242, 0.14);
+}
+
+/* 4 Pure-SVG Corner Crystalline Frost Ferns (non-distorting, desktop/tablet) */
+.xmas-frost-corner {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  pointer-events: none;
+  display: block;
+  opacity: 0.70;
+  transition: opacity 280ms ease;
+}
+
+[data-theme="dark"] .xmas-frost-corner {
+  opacity: 0.58;
+}
+
+.xmas-frost-corner.is-tl { top: 0; left: 0; }
+.xmas-frost-corner.is-tr { top: 0; right: 0; }
+.xmas-frost-corner.is-bl { bottom: 0; left: 0; }
+.xmas-frost-corner.is-br { bottom: 0; right: 0; }
+
+.xmas-page-backdrop[data-xmas-profile="study"] .xmas-ice-crystals { opacity: 0.36; }
+.xmas-page-backdrop[data-xmas-profile="study"] .xmas-frost-corner { opacity: 0.24; }
+.xmas-page-backdrop[data-xmas-profile="study"] .xmas-ice-refraction { opacity: 0.55; }
+
+@media (max-width: 767px) {
+  .xmas-frost-corner { display: none !important; }
 }
 
 /* Ensure main content sits cleanly above background particle canvas (both Xmas & Academic modes) */
@@ -318,7 +458,8 @@ body.theme-xmas {
   z-index: 3;
 }
 
-/* Hide Christmas-only DOM immediately when theme is off (keep shared particle canvases for Academic Mode) */
+/* Hide Christmas-only DOM & snow canvas immediately when theme is off or suspended */
+body:not(.theme-xmas) #xmasSnowCanvas,
 body:not(.theme-xmas) #xmasConfettiCanvas,
 body:not(.theme-xmas) #xmasTopbarGarland,
 body:not(.theme-xmas) #xmasStringLights,
@@ -426,10 +567,18 @@ body.theme-xmas #xmasConfettiCanvas {
 /* --------------------------------------------------------------------------
    3. TOPBAR: GARLAND, MULTICOLOR STRING LIGHTS, LOGO SANTA HAT, 3-LEVEL MENU
    -------------------------------------------------------------------------- */
+/* Subtle frosted-glass topbar polish */
 body.theme-xmas .topbar {
   background: var(--xmas-topbar-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom-color: transparent;
   overflow: visible;
+  box-shadow: 0 2px 14px rgba(96, 20, 26, 0.08);
+}
+
+[data-theme="dark"] body.theme-xmas .topbar {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
 }
 
 body.theme-xmas .topbar-inner {
@@ -487,16 +636,18 @@ body.theme-xmas .xmas-garland-strip {
   top: 0;
   left: 0;
   right: 0;
-  height: 44px;
+  height: 15px;
   overflow: hidden;
   pointer-events: none;
-  z-index: 2;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.92) 60%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.92) 60%, rgba(0, 0, 0, 0) 100%);
 }
 
 body.theme-xmas .xmas-garland-svg {
   display: block;
   width: 100%;
-  height: 44px;
+  height: 28px;
   pointer-events: none;
 }
 
@@ -548,8 +699,10 @@ body.theme-xmas .xmas-string-lights {
   transition: opacity var(--dur-slow, 420ms) var(--ease-out, ease);
 }
 
-body.theme-xmas.xmas-study-quiet .xmas-string-lights {
-  opacity: 0.22;
+body.theme-xmas.xmas-study-quiet .xmas-topbar-garland,
+body.theme-xmas.xmas-study-quiet .xmas-string-lights,
+body.theme-xmas.xmas-study-quiet .xmas-footer-scene {
+  opacity: 0.38;
 }
 
 body.theme-xmas .xmas-string-lights-svg {
@@ -671,18 +824,19 @@ body.theme-xmas .nav-btn.active .ui-icon {
    -------------------------------------------------------------------------- */
 body.theme-xmas .lobby-masthead {
   position: relative;
-  border-radius: 20px;
+  border-radius: 18px;
   overflow: hidden;
   background: #EBF5FC;
   border: 1.5px solid var(--xmas-gold-border);
   border-top-width: 1.5px;
   border-top-color: var(--xmas-gold-border);
-  box-shadow: var(--xmas-shadow-hero);
+  box-shadow: var(--xmas-shadow-hero), inset 0 1px 0 rgba(255, 255, 255, 0.55);
   margin-bottom: 28px;
 }
 
 [data-theme="dark"] body.theme-xmas .lobby-masthead {
   background: #140D11;
+  box-shadow: var(--xmas-shadow-hero), inset 0 1px 0 rgba(255, 224, 150, 0.18);
 }
 
 /* Hide plain original masthead copy only while Christmas theme is on */
@@ -1009,20 +1163,22 @@ body.theme-xmas .subjects-grid {
 body.theme-xmas .subject-card {
   position: relative;
   overflow: visible;
-  background: var(--xmas-surface);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 247, 238, 0.94) 100%);
   border: 1.5px solid var(--xmas-border);
   border-top: 4px solid var(--xmas-hero-bg);
   box-shadow: var(--xmas-shadow-card);
   padding-top: 26px;
-  transition: transform var(--dur-fast, 180ms) var(--ease-out, ease), border-color var(--dur-fast, 180ms) var(--ease-out, ease);
+  transition: transform var(--dur-fast, 180ms) var(--ease-out, ease), border-color var(--dur-fast, 180ms) var(--ease-out, ease), box-shadow 220ms ease;
 }
 
 [data-theme="dark"] body.theme-xmas .subject-card {
+  background: linear-gradient(180deg, rgba(22, 46, 70, 0.92) 0%, rgba(15, 33, 50, 0.94) 100%);
   border-top-color: var(--xmas-accent);
 }
 
 body.theme-xmas .subject-card:hover {
   border-color: var(--xmas-gold-border);
+  box-shadow: var(--xmas-shadow-card-hover);
 }
 
 body.theme-xmas .subject-card-head {
@@ -1077,14 +1233,41 @@ body.theme-xmas .progress-fill {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.14);
 }
 
-/* Snow-topped Red Primary Button */
+/* Jewel-toned Ruby-Crimson Primary CTA with champagne-gold bevel & snow cap */
 body.theme-xmas .btn-primary {
   position: relative;
-  background: var(--xmas-btn-bg);
+  background: linear-gradient(180deg, #c62834 0%, var(--xmas-btn-bg) 52%, #761119 100%);
   color: var(--xmas-btn-text);
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 4px 12px rgba(126, 19, 27, 0.22);
+  border-color: rgba(110, 14, 22, 0.78);
+  box-shadow:
+    0 3px 6px rgba(96, 16, 22, 0.24),
+    0 10px 22px -6px rgba(158, 27, 36, 0.42),
+    inset 0 1px 0 rgba(255, 232, 186, 0.48),
+    inset 0 -1.5px 0 rgba(56, 6, 10, 0.32);
   overflow: visible;
+}
+
+body.theme-xmas .btn-primary::after {
+  clip-path: inset(0 round 8px);
+  background: linear-gradient(
+    112deg,
+    transparent 18%,
+    rgba(255, 240, 200, 0.34) 40%,
+    rgba(255, 255, 255, 0.16) 52%,
+    transparent 74%
+  );
+  background-size: 240% 100%;
+  background-position: 140% 0;
+}
+
+[data-theme="dark"] body.theme-xmas .btn-primary {
+  background: linear-gradient(180deg, #e2424d 0%, #bd2631 52%, #8d1720 100%);
+  border-color: rgba(255, 210, 122, 0.56);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.48),
+    0 10px 24px -6px rgba(200, 50, 60, 0.40),
+    inset 0 1px 0 rgba(255, 232, 180, 0.44),
+    inset 0 -1.5px 0 rgba(56, 6, 10, 0.36);
 }
 
 body.theme-xmas .btn-primary::before {
@@ -1095,33 +1278,142 @@ body.theme-xmas .btn-primary::before {
   right: 6px;
   height: 12px;
   pointer-events: none;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 14' preserveAspectRatio='none'%3E%3Cpath d='M1 8 C12 2 28 3 44 6 C60 9 76 1 94 5 C112 9 130 1 148 5 C166 9 184 1 204 5 C213 7 219 5 219 9 C219 12 212 12 202 11 C190 9 180 13 168 11 C156 9 148 13 136 10 C120 7 104 13 90 11 C76 9 62 7 48 11 C34 14 20 8 8 11 C3 12 1 10 1 8 Z' fill='%23FFFFFF' stroke='%23A6BDD2' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center top;
+  background-size: 110px 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='12' viewBox='0 0 110 12'%3E%3Cpath d='M0 7 C14 1 28 3 44 6 C60 8 76 1 92 5 C100 7 106 6 110 7 L110 10 C102 10 96 11 86 10 C74 8 64 12 52 10 C38 8 28 12 16 10 C8 9 3 10 0 10 Z' fill='%23FFFFFF' stroke='%23A6BDD2' stroke-width='0.9'/%3E%3C/svg%3E");
   filter: drop-shadow(0 1.5px 1.5px rgba(56, 86, 114, 0.28));
 }
 
 body.theme-xmas .btn-primary:hover:not(:disabled) {
-  background: var(--xmas-btn-hover);
+  background: linear-gradient(180deg, #b5202b 0%, var(--xmas-btn-hover) 52%, #620d14 100%);
   color: var(--xmas-btn-text);
+  box-shadow:
+    0 5px 12px rgba(96, 16, 22, 0.28),
+    0 14px 26px -6px rgba(158, 27, 36, 0.50),
+    inset 0 1px 0 rgba(255, 240, 200, 0.56);
+}
+
+[data-theme="dark"] body.theme-xmas .btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #d43540 0%, #b0202b 52%, #84141d 100%);
+  border-color: rgba(255, 224, 150, 0.88);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.54),
+    0 0 16px rgba(255, 210, 122, 0.24),
+    0 12px 26px -6px rgba(180, 38, 48, 0.46),
+    inset 0 1px 0 rgba(255, 240, 200, 0.48);
 }
 
 body.theme-xmas .btn-primary:disabled::before {
   opacity: 0.45;
 }
 
+/* Frosted-Ice Tactile Secondary / Outline / Icon Controls / Pill Group */
+body.theme-xmas .btn-secondary,
+body.theme-xmas .icon-btn,
+body.theme-xmas .xmas-schedule-toggle {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(232, 242, 250, 0.88) 100%);
+  border-color: rgba(132, 168, 198, 0.52);
+  color: #162f46;
+  box-shadow:
+    0 1px 3px rgba(32, 64, 96, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(108, 148, 182, 0.14);
+}
+
+body.theme-xmas .btn-secondary:hover:not(:disabled),
+body.theme-xmas .icon-btn:hover,
+body.theme-xmas .xmas-schedule-toggle:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e6f1fa 100%);
+  border-color: var(--xmas-hero-bg);
+  color: var(--xmas-hero-bg);
+  box-shadow:
+    0 5px 14px -4px rgba(158, 27, 36, 0.20),
+    inset 0 1px 0 #ffffff;
+}
+
+body.theme-xmas .font-controls {
+  background: rgba(218, 232, 244, 0.72);
+  border-color: rgba(132, 168, 198, 0.48);
+  box-shadow: inset 0 1px 2px rgba(32, 64, 96, 0.10);
+}
+
+body.theme-xmas .font-controls .icon-btn {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+body.theme-xmas .font-controls .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(158, 27, 36, 0.36);
+  color: var(--xmas-hero-bg);
+  box-shadow: 0 2px 6px rgba(32, 64, 96, 0.14), inset 0 1px 0 #ffffff;
+}
+
+[data-theme="dark"] body.theme-xmas .btn-secondary,
+[data-theme="dark"] body.theme-xmas .icon-btn,
+[data-theme="dark"] body.theme-xmas .xmas-schedule-toggle {
+  background: linear-gradient(180deg, rgba(24, 52, 78, 0.88) 0%, rgba(14, 32, 52, 0.92) 100%);
+  border-color: rgba(182, 220, 250, 0.30);
+  color: #e6f2fc;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(216, 238, 255, 0.20),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.36);
+}
+
+[data-theme="dark"] body.theme-xmas .btn-secondary:hover:not(:disabled),
+[data-theme="dark"] body.theme-xmas .icon-btn:hover,
+[data-theme="dark"] body.theme-xmas .xmas-schedule-toggle:hover {
+  background: linear-gradient(180deg, rgba(34, 68, 98, 0.94) 0%, rgba(19, 44, 68, 0.96) 100%);
+  border-color: rgba(255, 210, 122, 0.72);
+  color: #ffd27a;
+  box-shadow:
+    0 4px 14px -3px rgba(255, 210, 122, 0.20),
+    0 0 0 1px rgba(255, 210, 122, 0.18),
+    inset 0 1px 0 rgba(255, 232, 180, 0.26);
+}
+
+[data-theme="dark"] body.theme-xmas .font-controls {
+  background: rgba(8, 20, 34, 0.82);
+  border-color: rgba(176, 216, 248, 0.26);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.44);
+}
+
+[data-theme="dark"] body.theme-xmas .font-controls .icon-btn {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: #cde2f4;
+}
+
+[data-theme="dark"] body.theme-xmas .font-controls .icon-btn:hover {
+  background: rgba(34, 66, 96, 0.88);
+  border-color: rgba(255, 210, 122, 0.56);
+  color: #ffd27a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 232, 180, 0.22);
+}
+
 /* Segmented filter chips */
 body.theme-xmas .seg-btn.active {
-  background: var(--xmas-secondary);
+  background: linear-gradient(180deg, #1b6d4c 0%, var(--xmas-secondary) 100%);
   color: #FFFFFF;
   border-color: var(--xmas-gold-border);
+  box-shadow: 0 2px 8px rgba(20, 86, 59, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+[data-theme="dark"] body.theme-xmas .seg-btn.active {
+  background: linear-gradient(180deg, #d83b46 0%, #a8202a 100%);
+  border-color: rgba(255, 210, 122, 0.56);
+  box-shadow: 0 2px 10px rgba(200, 50, 60, 0.28), inset 0 1px 0 rgba(255, 232, 180, 0.30);
 }
 
 body.theme-xmas .seg-btn:hover:not(.active) {
   border-color: var(--xmas-gold-border);
 }
 
-/* Clean readable surfaces for questions, panels, modals */
+/* Clean frosted readable surfaces for questions, panels, modals (cross-pollinated from Atmosphere) */
 body.theme-xmas .question-card,
 body.theme-xmas .panel,
 body.theme-xmas .modal-card,
@@ -1129,6 +1421,17 @@ body.theme-xmas .hero-card,
 body.theme-xmas .topic-card {
   background: var(--xmas-surface);
   border-color: var(--xmas-border);
+  box-shadow: var(--xmas-shadow-card);
+}
+
+body.theme-xmas #view-practice .panel,
+body.theme-xmas #view-practice .question-card,
+body.theme-xmas #view-exam .panel,
+body.theme-xmas #view-exam .question-card,
+body.theme-xmas #view-exam .exam-topbar {
+  background: var(--xmas-study-card-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 body.theme-xmas .hero-card {
@@ -1477,9 +1780,11 @@ body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-win-snow-fall.w2 {
    11. RESPONSIVE (MOBILE <= 640px & 320px ZERO OVERFLOW)
    -------------------------------------------------------------------------- */
 @media (max-width: 1023px) {
-  body.theme-xmas .xmas-garland-strip,
+  body.theme-xmas .xmas-garland-strip {
+    height: 14px;
+  }
   body.theme-xmas .xmas-garland-svg {
-    height: 28px;
+    height: 24px;
   }
   body.theme-xmas .xmas-footer-corner.is-left {
     width: 104px;
@@ -1637,6 +1942,7 @@ body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-win-snow-fall.w2 {
    12. PRINT & A4 PDF SAFETY (100% CLEAN PAPER, ZERO DECORATIONS)
    -------------------------------------------------------------------------- */
 @media print {
+  #xmasPageBackdrop,
   #xmasSnowCanvas,
   #xmasAvalancheCanvas,
   #xmasConfettiCanvas,
@@ -1686,6 +1992,9 @@ body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-win-snow-fall.w2 {
   }
 }
 
+body.is-printing-mp #xmasPageBackdrop,
+body.is-printing-exam #xmasPageBackdrop,
+body:has(#mpPrintModal) #xmasPageBackdrop,
 body.is-printing-mp #xmasSnowCanvas,
 body.is-printing-exam #xmasSnowCanvas,
 body:has(#mpPrintModal) #xmasSnowCanvas,

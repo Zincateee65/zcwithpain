@@ -15,65 +15,14 @@
   var AVALANCHE_BUSY_CLASS = 'xmas-avalanche-busy';
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
-  /* Personal Exam Schedule (exact timestamps in Asia/Ho_Chi_Minh +07:00) */
-  var EXAM_SCHEDULE = [
-    {
-      subjectId: 'ppdh1',
-      code: 'MATH352A',
-      name: 'Lý luận và Phương pháp dạy học bộ môn Toán 1',
-      displayTime: 'Thứ 3, 29/12 • 09:30 – 11:00',
-      start: '2026-12-29T09:30:00+07:00',
-      end: '2026-12-29T11:00:00+07:00'
-    },
-    {
-      subjectId: 'math211a',
-      code: 'MATH211A',
-      name: 'Cấu trúc đại số cơ bản',
-      displayTime: 'Thứ 4, 30/12 • 07:30 – 09:00',
-      start: '2026-12-30T07:30:00+07:00',
-      end: '2026-12-30T09:00:00+07:00'
-    },
-    {
-      subjectId: 'dggd',
-      code: 'COMM005',
-      name: 'Đánh giá trong giáo dục',
-      displayTime: 'Thứ 4, 30/12 • 13:30 – 15:00',
-      start: '2026-12-30T13:30:00+07:00',
-      end: '2026-12-30T15:00:00+07:00'
-    },
-    {
-      subjectId: 'lsd',
-      code: 'POLI204',
-      name: 'Lịch sử Đảng Cộng sản Việt Nam',
-      displayTime: 'Thứ 4, 30/12 • 15:30 – 17:00',
-      start: '2026-12-30T15:30:00+07:00',
-      end: '2026-12-30T17:00:00+07:00'
-    },
-    {
-      subjectId: 'ptctnt',
-      code: 'COMM004',
-      name: 'Phát triển chương trình nhà trường',
-      displayTime: 'Thứ 2, 04/01/2027 • 13:30 – 15:00',
-      start: '2027-01-04T13:30:00+07:00',
-      end: '2027-01-04T15:00:00+07:00'
-    },
-    {
-      subjectId: 'tthcm',
-      code: 'POLI202',
-      name: 'Tư tưởng Hồ Chí Minh',
-      displayTime: 'Thứ 3, 05/01/2027 • 15:30 – 17:00',
-      start: '2027-01-05T15:30:00+07:00',
-      end: '2027-01-05T17:00:00+07:00'
-    },
-    {
-      subjectId: null,
-      code: 'Giải tích',
-      name: 'Giải tích thực một biến',
-      displayTime: 'Thứ 6, 08/01/2027 • 07:30 – 09:00',
-      start: '2027-01-08T07:30:00+07:00',
-      end: '2027-01-08T09:00:00+07:00'
-    }
-  ];
+  /* Personal Exam Schedule (single source of truth from Features.subjects.schedule) */
+  var EXAM_SCHEDULE = (
+    window.Zincate &&
+    window.Zincate.Features &&
+    window.Zincate.Features.subjects &&
+    window.Zincate.Features.subjects.schedule &&
+    Array.isArray(window.Zincate.Features.subjects.schedule.EXAM_SCHEDULE)
+  ) ? window.Zincate.Features.subjects.schedule.EXAM_SCHEDULE : [];
 
   var MODE_META = {
     full: { label: 'Đầy đủ', sub: 'Trang trí & hiệu ứng' },
@@ -98,6 +47,7 @@
 
   var state = {
     mode: 'full',
+    suspended: true,
     isDark: false,
     isQuietView: false,
     snowProfile: 'full',
@@ -239,8 +189,8 @@
   }
 
   function getEffectTheme() {
+    if (state.suspended) return 'none';
     if (state.mode === 'full') return 'xmas';
-    if (state.mode === 'off') return 'academic';
     return 'none';
   }
 

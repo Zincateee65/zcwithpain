@@ -208,7 +208,8 @@
   }
 
   function canRunSnow() {
-    return getEffectTheme() !== 'none' &&
+    return !S.suspended &&
+      getEffectTheme() !== 'none' &&
       S.snowProfile !== 'off' &&
       !S.avalanchePausesSnow &&
       !isPrinting() &&
@@ -346,7 +347,8 @@
     stopSnow,
     syncSnowLoop,
     getFlakeCount: function () { return flakes.length; },
-    hasCanvas: function () { return Boolean(snowCanvas); }
+    hasCanvas: function () { return Boolean(snowCanvas); },
+    isRunning: function () { return snowRafId !== null; }
   });
 
 })();

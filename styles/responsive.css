@@ -177,7 +177,8 @@
   .exam-top-actions .btn {
     width: 100%;
   }
-  .review-filter-field {
+  .review-filter-field,
+  .review-search-field {
     max-width: none;
     width: 100%;
   }

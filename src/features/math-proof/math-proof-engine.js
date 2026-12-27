@@ -619,13 +619,30 @@
     const bank = getBank(subjectId);
     const sess = loadSession(subjectId);
     const allEx = bank.calcExercises.concat(bank.proofExercises);
-    const exTotal = allEx.length;
-    const conceptTotal = bank.concepts.length;
-    const totalItems = conceptTotal + bank.algorithms.length + bank.examples.length + exTotal;
-    const masteredEx = allEx.filter((e) => st.exStatus[e.id] === 'mastered').length;
-    const masteredConcepts = bank.concepts.filter((c) => st.conceptStatus[c.id] === 'mastered').length;
-    const masteredAlgos = bank.algorithms.filter((a) => st.algoStatus[a.id] === 'mastered').length;
-    const masteredExamples = bank.examples.filter((e) => st.exampleStatus[e.id] === 'mastered').length;
+    let exTotal = allEx.length;
+    let conceptTotal = bank.concepts.length;
+    let totalItems = conceptTotal + bank.algorithms.length + bank.examples.length + exTotal;
+    let masteredEx = 0;
+    let masteredConcepts = 0;
+    let masteredAlgos = 0;
+    let masteredExamples = 0;
+
+    if (conceptTotal > 0 || bank.calcExercises.length > 0) {
+      masteredEx = allEx.filter((e) => st.exStatus[e.id] === 'mastered').length;
+      masteredConcepts = bank.concepts.filter((c) => st.conceptStatus[c.id] === 'mastered').length;
+      masteredAlgos = bank.algorithms.filter((a) => st.algoStatus[a.id] === 'mastered').length;
+      masteredExamples = bank.examples.filter((e) => st.exampleStatus[e.id] === 'mastered').length;
+    } else {
+      const reg = Array.isArray(window.QUIZ_SUBJECTS) ? window.QUIZ_SUBJECTS.find((s) => s.id === subjectId) : null;
+      const sum = (reg && reg.bankSummary) || {};
+      exTotal = sum.exTotal || 0;
+      conceptTotal = sum.conceptTotal || 0;
+      totalItems = sum.totalItems || (conceptTotal + exTotal);
+      masteredEx = Object.values(st.exStatus || {}).filter((v) => v === 'mastered').length;
+      masteredConcepts = Object.values(st.conceptStatus || {}).filter((v) => v === 'mastered').length;
+      masteredAlgos = Object.values(st.algoStatus || {}).filter((v) => v === 'mastered').length;
+      masteredExamples = Object.values(st.exampleStatus || {}).filter((v) => v === 'mastered').length;
+    }
     const bestScore = st.examHistory.length
       ? Math.max.apply(null, st.examHistory.map((h) => Number(h.score || 0)))
       : null;
@@ -2029,6 +2046,11 @@
           totalPoints: sess.totalPoints,
           date: new Date().toISOString()
         });
+        try {
+          window.dispatchEvent(new CustomEvent('zincate:assessment-completed', {
+            detail: { source: 'math-proof-exam', score: Number(total.toFixed(2)) }
+          }));
+        } catch (e) { /* ignore */ }
         persist();
         examSession = null;
         saveSession(activeSubjectId, null);
