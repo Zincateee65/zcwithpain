@@ -4431,16 +4431,16 @@ window.QUIZ_DATA.lsd.push(
     "tag": "khang-chien-1945-1975",
     "question": "Cuối năm 1945, dù gần 20 vạn quân Trung Hoa Dân Quốc đang đóng ở miền Bắc, vì sao Chỉ thị \"Kháng chiến kiến quốc\" vẫn xác định thực dân Pháp là kẻ thù chính của nhân dân ta?",
     "options": [
-      "Vì quân Trung Hoa Dân Quốc không có âm mưu chống phá chính quyền cách mạng ở miền Bắc",
-      "Vì quân đội Pháp ở Đông Dương có quân số áp đảo và được sự ủng hộ của mọi nước lớn",
+      "Vì quân Trung Hoa Dân Quốc chủ yếu giữ vai trò trung lập, chưa gây sức ép chính trị lên Chính phủ ta",
+      "Vì quân đội Pháp ở Đông Dương đã kiểm soát cả hai miền Nam – Bắc với lực lượng vượt trội về quân số",
       "Vì Pháp đã trực tiếp xâm lược Nam Bộ và mang dã tâm tái chiếm lâu dài toàn bộ Việt Nam",
       "Vì chính quyền Trung Hoa Dân Quốc đã cam kết rút quân khỏi miền Bắc ngay trong năm 1945"
     ],
     "answer": 2,
     "explanation": "Đảng phân tích rõ bản chất từng đối thủ: quân Tưởng mang danh nghĩa Đồng minh vào giải giáp quân Nhật, tuy có âm mưu \"diệt Cộng, cầm Hồ\" nhưng lại gặp khó khăn từ cuộc nội chiến trong nước và mâu thuẫn với Pháp nên khó ở lại lâu dài. Ngược lại, thực dân Pháp đã nổ súng tái xâm lược Nam Bộ từ 23/9/1945 và nuôi dã tâm đặt lại ách thống trị thực dân lâu dài trên toàn Đông Dương. Vì vậy, Pháp được xác định là kẻ thù chính cần tập trung ngọn lửa đấu tranh.",
     "optionRationales": [
-      "Sai: Quân Tưởng thực chất vẫn mang âm mưu thâm độc \"diệt Cộng, cầm Hồ\" và bao che cho tay sai Việt Quốc, Việt Cách chống phá chính quyền.",
-      "Sai: Tháng 9/1945, lực lượng Pháp quay lại Đông Dương còn phân tán và yếu hơn sau Thế chiến II, không hề có quân số áp đảo ở cả hai miền.",
+      "Sai: Quân Tưởng không hề trung lập mà mang âm mưu \"diệt Cộng, cầm Hồ\" và hậu thuẫn Việt Quốc, Việt Cách chống phá chính quyền.",
+      "Sai: Cuối năm 1945, quân Pháp mới quay lại Nam Bộ, lực lượng còn phân tán và chưa hề kiểm soát được miền Bắc.",
       "Đúng: Thực dân Pháp đã nổ súng ở Nam Bộ và quyết tâm tái thiết lập ách thống trị lâu dài, đe dọa trực tiếp nhất đến độc lập dân tộc.",
       "Sai: Đến tận ngày 28/2/1946, Pháp và Tưởng mới ký Hiệp ước Trùng Khánh thỏa thuận việc quân Pháp ra Bắc thay thế quân Tưởng rút về."
     ],
@@ -4495,17 +4495,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "khang-chien-1945-1975",
     "question": "Nguyên nhân chủ yếu khiến cả Hội nghị trù bị Đà Lạt (4–5/1946) và Hội nghị chính thức Phôngtennơblô (7–9/1946) giữa Việt Nam và Pháp đều rơi vào bế tắc là gì?",
     "options": [
-      "Phái đoàn Việt Nam kiên quyết từ chối mọi thỏa thuận về quyền lợi kinh tế và văn hóa với Pháp",
+      "Phái đoàn Việt Nam không chấp nhận nhượng bộ về quyền lợi kinh tế và văn hóa của Pháp tại Đông Dương",
       "Quân Trung Hoa Dân Quốc vẫn bám trụ ở miền Bắc nên gây cản trở tiến trình thương lượng hai bên",
-      "Chính phủ Liên hiệp kháng chiến của Việt Nam chưa nhận được sự ủng hộ của nhân dân ở Nam Bộ",
+      "Chính phủ Liên hiệp ở Hà Nội gặp bất đồng nội bộ về khuôn khổ Liên hiệp Pháp nên chưa thống nhất lập trường",
       "Phía Pháp ngoan cố bám giữ lập trường thực dân, mưu toan tách Nam Bộ khỏi nước Việt Nam thống nhất"
     ],
     "answer": 3,
     "explanation": "Tại cả Đà Lạt lẫn Phôngtennơblô, thiện chí hòa bình của Việt Nam vấp phải lập trường hiếu chiến của giới cầm quyền Pháp. Pháp muốn duy trì Đông Dương trong khuôn khổ thuộc địa, trì hoãn trưng cầu dân ý và thậm chí lập \"Chính phủ Cộng hòa Nam Kỳ tự trị\" (1/6/1946) nhằm chia cắt Việt Nam. Do vấn đề cốt lõi là độc lập và thống nhất lãnh thổ không được Pháp tôn trọng nên các vòng đàm phán đều thất bại.",
     "optionRationales": [
-      "Sai: Việt Nam sẵn sàng nhân nhượng một số quyền lợi kinh tế, văn hóa của Pháp tại Đông Dương (thể hiện rõ sau đó trong Tạm ước 14/9/1946).",
+      "Sai: Việt Nam sẵn sàng nhân nhượng một số quyền lợi kinh tế, văn hóa của Pháp (thể hiện rõ sau đó trong Tạm ước 14/9/1946).",
       "Sai: Tháng 5–6/1946 quân Tưởng đã bắt đầu rút dần về nước theo Hiệp ước Trùng Khánh, không phải nguyên nhân chính làm hỏng đàm phán ở Pháp.",
-      "Sai: Nhân dân Nam Bộ kiên quyết hướng về Chính phủ Việt Nam Dân chủ Cộng hòa và tích cực chiến đấu chống âm mưu chia cắt đất nước.",
+      "Sai: Phái đoàn Việt Nam tham gia đàm phán với lập trường thống nhất là độc lập và thống nhất đất nước trong khuôn khổ Liên hiệp Pháp.",
       "Đúng: Thực dân Pháp cố tình phủ nhận nền độc lập và tính thống nhất của Việt Nam, ngang ngược mưu tách Nam Bộ nên đàm phán không thể thành công."
     ],
     "misconceptionTags": [
@@ -4527,17 +4527,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "khang-chien-1945-1975",
     "question": "Mục tiêu tư tưởng quan trọng nhất của Chỉ thị \"Hòa để tiến\" (9/3/1946) trong việc định hướng nhận thức cho cán bộ, đảng viên và nhân dân sau Hiệp định Sơ bộ là gì?",
     "options": [
-      "Khẳng định cuộc chiến tranh với thực dân Pháp đã hoàn toàn chấm dứt nhờ bàn đàm phán hòa bình",
+      "Khẳng định cuộc đàm phán Việt – Pháp đã giải quyết dứt điểm mâu thuẫn cơ bản về độc lập dân tộc",
       "Làm rõ hòa hoãn là biện pháp tạm thời để bảo toàn thực lực, đồng thời giữ vững tinh thần sẵn sàng chiến đấu",
-      "Phát động ngay cuộc tổng phản công trên khắp cả nước khi quân Pháp vừa đặt chân ra cảng Hải Phòng",
-      "Thuyết phục toàn dân từ bỏ nhiệm vụ củng cố lực lượng vũ trang để dồn toàn lực cho phát triển ngoại giao"
+      "Chuẩn bị phát động ngay cuộc tổng phản công trên khắp cả nước khi quân Pháp vừa đổ bộ ra Hải Phòng",
+      "Định hướng tạm ngừng xây dựng lực lượng vũ trang để dồn sức cho đấu tranh nghị trường và ngoại giao"
     ],
     "answer": 1,
     "explanation": "Chỉ thị \"Hòa để tiến\" giúp uốn nắn hai khuynh hướng lệch lạc: một là tư tưởng hữu khuynh, ngây thơ tin rằng Pháp sẽ thực thi nghiêm chỉnh Hiệp định; hai là tư tưởng tả khuynh, nóng vội muốn đánh ngay bất chấp tương quan lực lượng. Chỉ thị nhấn mạnh ta hòa để tiến tới giành độc lập hoàn toàn, do đó tuyệt đối không được ngừng một phút công việc sửa soạn, sẵn sàng kháng chiến bất cứ lúc nào Pháp bội ước.",
     "optionRationales": [
-      "Sai: Đảng hiểu rõ bản chất thực dân của Pháp nên cảnh báo nguy cơ chiến tranh vẫn cận kề chứ không hề tin hòa bình đã vĩnh viễn được bảo đảm.",
+      "Sai: Đảng nhận rõ bản chất thực dân của Pháp và cảnh báo nguy cơ chiến tranh vẫn cận kề chứ không coi đàm phán đã giải quyết dứt điểm xung đột.",
       "Đúng: Chỉ thị xác định rõ mục tiêu \"hòa\" để tranh thủ thời gian chuẩn bị \"tiến\", nhắc nhở cảnh giác và củng cố thực lực sẵn sàng kháng chiến.",
-      "Sai: Tháng 3/1946 lực lượng ta chưa đủ mạnh để tổng phản công toàn quốc; Hiệp định Sơ bộ được ký chính là để tránh đụng độ bất lợi ngay lúc đó.",
+      "Sai: Tháng 3/1946 lực lượng ta chưa đủ mạnh để tổng phản công; Hiệp định Sơ bộ được ký chính là để tránh đụng độ bất lợi ngay lúc đó.",
       "Sai: Việc xây dựng và huấn luyện lực lượng vũ trang vẫn được đẩy mạnh liên tục trong suốt giai đoạn hòa hoãn năm 1946."
     ],
     "misconceptionTags": [
@@ -4560,7 +4560,7 @@ window.QUIZ_DATA.lsd.push(
     "question": "So với thắng lợi của cuộc Tổng tuyển cử ngày 6/1/1946, việc ban hành Hiến pháp năm 1946 đã nâng cao thêm vị thế của chế độ mới ở phương diện cốt lõi nào?",
     "options": [
       "Chính thức đưa Đảng Cộng sản Đông Dương trở lại hoạt động công khai trong hệ thống nhà nước",
-      "Xóa bỏ tức khắc toàn bộ quan hệ sở hữu ruộng đất phong kiến trên phạm vi ba miền đất nước",
+      "Thực hiện cải cách ruộng đất triệt để nhằm xóa bỏ chế độ sở hữu phong kiến trên địa bàn nông thôn cả nước",
       "Đạt được sự công nhận chính thức về mặt ngoại giao từ các nước lớn trong Hội đồng Bảo an",
       "Thể chế hóa về mặt hiến định quyền làm chủ của nhân dân và cơ cấu nhà nước dân chủ nhân dân"
     ],
@@ -4568,7 +4568,7 @@ window.QUIZ_DATA.lsd.push(
     "explanation": "Tổng tuyển cử 6/1/1946 lập ra cơ quan đại diện quyền lực tối cao là Quốc hội, còn Hiến pháp 9/11/1946 hoàn thiện bước kế tiếp khi ghi nhận thành đạo luật gốc các quyền tự do, dân chủ, bình đẳng nam nữ và bình đẳng dân tộc của công dân, đồng thời xác lập nguyên tắc tổ chức bộ máy nhà nước của nhân dân. Nhờ đó, tính hợp hiến và tiến bộ của Nhà nước Việt Nam Dân chủ Cộng hòa được xác lập vững chắc.",
     "optionRationales": [
       "Sai: Hiến pháp năm 1946 không tuyên bố tên gọi hay sự hoạt động công khai của Đảng; Đảng chỉ ra hoạt động công khai tại Đại hội II (2/1951).",
-      "Sai: Việc xóa bỏ chế độ sở hữu ruộng đất phong kiến chỉ được tiến hành triệt để thông qua cải cách ruộng đất từ năm 1953 trở đi.",
+      "Sai: Việc xóa bỏ chế độ sở hữu ruộng đất phong kiến chỉ được tiến hành triệt để thông qua Luật Cải cách ruộng đất từ năm 1953 trở đi.",
       "Sai: Phải tới đầu năm 1950 các nước xã hội chủ nghĩa như Trung Quốc và Liên Xô mới công nhận và đặt quan hệ ngoại giao với nước ta.",
       "Đúng: Hiến pháp 1946 lần đầu tiên hiến định quyền công dân bình đẳng và bộ máy nhà nước dân chủ nhân dân, hoàn thiện tính hợp hiến của chế độ."
     ],
@@ -4623,18 +4623,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Tháng 9/1946, dù Hội nghị Phôngtennơblô đã đổ vỡ hoàn toàn, vì sao Chủ tịch Hồ Chí Minh vẫn chủ động ký Tạm ước 14/9/1946 trước khi rời Pháp thay vì kêu gọi phát động chiến tranh toàn quốc ngay lập tức?",
     "options": [
-      "Vì Việt Nam muốn tranh thủ nguồn viện trợ vũ khí mới do Chính phủ Pháp vừa cam kết chuyển giao",
-      "Vì các tỉnh Nam Bộ đã đình chiến hoàn toàn nên mặt trận quân sự phía Nam không còn sức ép nào",
+      "Vì Việt Nam muốn tranh thủ nguồn viện trợ tài chính và kỹ thuật theo kế hoạch tái thiết của Liên hiệp Pháp",
+      "Vì chiến sự tại Nam Bộ tạm thời lắng dịu sau khi lệnh ngừng bắn ở Phôngtennơblô có hiệu lực",
       "Vì cần kéo dài thêm khoảng hòa bình quý giá để chuẩn bị lực lượng và tỏ rõ thiện chí trước dư luận quốc tế",
-      "Vì Đảng dự định giao toàn quyền đàm phán giai đoạn tiếp theo cho Mặt trận Liên Việt và Liên Hợp Quốc"
+      "Vì Đảng dự định chuyển giao quyền đàm phán chính thức sang Mặt trận Liên Việt ở giai đoạn tiếp theo"
     ],
     "answer": 2,
     "explanation": "Trước thời điểm cuối năm 1946, quân và dân ta vẫn cần thêm từng ngày, từng tháng để xây dựng lực lượng vũ trang, di chuyển máy móc, tích trữ lương thực và kiện toàn căn cứ địa. Việc ký Tạm ước 14/9 vừa kéo dài thời gian hòa bình quý giá (tới 19/12/1946), vừa chứng minh thiện chí thiết tha hòa bình của Việt Nam trước nhân dân Pháp và thế giới, khiến thực dân Pháp hoàn toàn mất chính nghĩa khi bội ước gây chiến.",
     "optionRationales": [
-      "Sai: Thực dân Pháp đang chuẩn bị chiến tranh tái chiếm Việt Nam nên hoàn toàn không có chuyện cam kết viện trợ vũ khí cho Chính phủ ta.",
-      "Sai: Chiến sự ở Nam Bộ thực tế vẫn diễn ra căng thẳng do Pháp liên tục lấn chiếm và phá hoại Hiệp định Sơ bộ.",
+      "Sai: Thực dân Pháp đang chuẩn bị chiến tranh tái chiếm Việt Nam, không có chuyện hỗ trợ tài chính tái thiết thực chất cho Chính phủ ta.",
+      "Sai: Chiến sự ở Nam Bộ thực tế vẫn diễn ra căng thẳng do Pháp liên tục lấn chiếm và phá hoại các điều khoản ngừng bắn.",
       "Đúng: Ký Tạm ước 14/9 giúp tranh thủ thêm thời gian chuẩn bị thực lực kháng chiến và phân hóa dư luận Pháp, khẳng định thiện chí hòa bình.",
-      "Sai: Đường lối đối ngoại và chỉ đạo thời chiến vẫn do Đảng và Chính phủ Việt Nam Dân chủ Cộng hòa trực tiếp nắm giữ, không giao cho Liên Hợp Quốc."
+      "Sai: Đường lối đối ngoại và chỉ đạo thời chiến vẫn do Đảng và Chính phủ Việt Nam Dân chủ Cộng hòa trực tiếp nắm giữ."
     ],
     "misconceptionTags": [
       "contextual-misapplication",
@@ -4655,17 +4655,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Trong giai đoạn 1945–1946, việc Đảng chỉ đạo đồng thời diệt giặc đói, diệt giặc dốt và củng cố tài chính song song với hoạt động ngoại giao linh hoạt phản ánh mối quan hệ nhân – quả nào?",
     "options": [
-      "Các thắng lợi ngoại giao có thể thay thế hoàn toàn nhu cầu giải quyết những khó khăn kinh tế trong nước",
+      "Thắng lợi ngoại giao có vai trò quyết định, đủ sức khắc phục những khó khăn kinh tế – xã hội trong nước",
       "Nội lực dân sinh, dân trí và tiềm lực tài chính vững lên chính là chỗ dựa quyết định để bảo vệ độc lập",
-      "Chính sách giải quyết nạn đói chỉ có hiệu quả khi nhiều quốc gia lớn đã công nhận nền độc lập Việt Nam",
-      "Hoạt động đối ngoại phải tạm ngừng cho tới khi hoàn thành xóa nạn mù chữ trên phạm vi toàn quốc"
+      "Giải quyết nạn đói chỉ đạt kết quả bền vững khi có nguồn viện trợ thương mại từ các cường quốc lớn",
+      "Cần ưu tiên hoàn thành xóa nạn mù chữ và ổn định tiền tệ trước khi mở rộng các cuộc đàm phán đối ngoại"
     ],
     "answer": 1,
     "explanation": "Ngoại giao muốn có sức nặng và tránh rơi vào thế lệ thuộc thì phải bắt nguồn từ thực lực bên trong. Khi người dân thoát nạn đói, biết chữ để thực thi quyền công dân và tự nguyện đóng góp vào Quỹ Độc lập, Tuần lễ Vàng, niềm tin của quần chúng đối với chế độ mới được củng cố vững chắc. Nhờ sức mạnh nội sinh đó, Đảng và Chính phủ mới đủ bản lĩnh đứng vững trước sức ép từ cả quân Tưởng lẫn thực dân Pháp.",
     "optionRationales": [
       "Sai: Ngoại giao không thể thay thế thực lực kinh tế – xã hội; không có hậu phương dân sinh ổn định thì sách lược hòa hoãn rất dễ sụp đổ.",
       "Đúng: Chăm lo đời sống, nâng cao dân trí và tự chủ tài chính tạo dựng thực lực tổng hợp và niềm tin dân chúng, làm nền tảng vững chắc cho đối ngoại và quốc phòng.",
-      "Sai: Thực tế ta đã đẩy lùi nạn đói cơ bản ngay cuối năm 1945 – đầu 1946 dù chưa có quốc gia nào chính thức công nhận ngoại giao.",
+      "Sai: Thực tế ta đã đẩy lùi nạn đói cơ bản ngay cuối năm 1945 – đầu 1946 nhờ nội lực nhân dân, chưa có viện trợ thương mại từ nước lớn.",
       "Sai: Đảng kết hợp nhịp nhàng cả hai mặt trận nội trị và ngoại giao cùng lúc, không trì hoãn đối ngoại chờ xóa mù chữ xong."
     ],
     "misconceptionTags": [
@@ -4687,7 +4687,7 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Quyết định tuyên bố \"tự giải tán\" (11/11/1945) để rút vào hoạt động bí mật đồng thời xúc tiến mở rộng mặt trận qua Hội Liên hiệp quốc dân Việt Nam (5/1946) gợi mở bài học thực tiễn gì cho công tác xây dựng và bảo vệ Tổ quốc hiện nay?",
     "options": [
-      "Thu hẹp phạm vi đoàn kết xã hội để giảm bớt sức ép tranh luận từ các luồng quan điểm khác biệt",
+      "Ưu tiên siết chặt tiêu chuẩn chính trị để thu hẹp thành phần mặt trận trong bối cảnh chịu nhiều sức ép",
       "Đặt việc đổi mới tên gọi của các tổ chức chính trị lên cao hơn nhiệm vụ củng cố vai trò lãnh đạo thực chất",
       "Chủ động nhượng lại quyền định hướng chiến lược cho các liên minh dân sự trong tình huống nhạy cảm",
       "Giữ vững bản chất và vai trò lãnh đạo, nhưng linh hoạt hình thức tổ chức để quy tụ rộng rãi nhất lực lượng"
@@ -4695,7 +4695,7 @@ window.QUIZ_DATA.lsd.push(
     "answer": 3,
     "explanation": "Năm 1945–1946, bằng việc giữ vững vai trò hạt nhân lãnh đạo trong bí mật và mở rộng Mặt trận Liên Việt (bao gồm cả những người chưa gia nhập Việt Minh), Đảng đã hóa giải sức ép chống cộng cực đoan đồng thời tập hợp tối đa sức mạnh đại đoàn kết dân tộc. Vận dụng vào hiện nay, bài học là phải kiên định nguyên tắc lãnh đạo và mục tiêu độc lập dân tộc, song luôn linh hoạt trong phương thức vận động quần chúng và hợp tác quốc tế để \"thêm bạn bớt thù\".",
     "optionRationales": [
-      "Sai: Bài học thực tế là mở rộng tối đa khối đại đoàn kết qua Liên Việt chứ không hề thu hẹp phạm vi tập hợp quần chúng.",
+      "Sai: Bài học thực tế là mở rộng tối đa khối đại đoàn kết qua Liên Việt chứ không thu hẹp thành phần mặt trận.",
       "Sai: Đổi hình thức hay tên gọi chỉ là biện pháp chiến thuật; điều cốt lõi nhất vẫn là giữ vững bản chất và sự lãnh đạo thực chất.",
       "Sai: Khi rút vào bí mật tháng 11/1945, Đảng vẫn nắm chặt quyền lãnh đạo cách mạng chứ không chuyển giao định hướng chiến lược.",
       "Đúng: Sự kết hợp giữa kiên định vai trò lãnh đạo và linh hoạt hình thức mặt trận giúp tối đa hóa sự đồng thuận xã hội và cô lập đối tượng cực đoan."
@@ -4848,17 +4848,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Trong đường lối kháng chiến chống thực dân Pháp, mục tiêu chiến lược cốt lõi mà Đảng hướng tới thông qua phương châm \"kháng chiến lâu dài\" (trường kỳ) là gì?",
     "options": [
       "Tạo thời gian tiêu hao sinh lực địch và bồi dưỡng lực lượng ta để từng bước chuyển hóa tương quan",
-      "Tránh hoàn toàn mọi cuộc giao chiến quy mô lớn cho tới khi quân đội Pháp tự động rút khỏi Đông Dương",
-      "Kéo dài vô thời hạn cuộc chiến tranh nhằm chờ đợi viện trợ vũ khí toàn diện từ các cường quốc ngoài",
-      "Giữ nguyên trạng thái cầm cự thụ động tại vùng rừng núi phía Bắc để bảo vệ Thủ đô Hà Nội nguyên vẹn"
+      "Hạn chế tối đa các chiến dịch tiến công lớn để duy trì thế giằng co kéo dài trên vùng đồng bằng",
+      "Kéo dài thời gian kháng chiến chủ yếu để tranh thủ nguồn viện trợ vũ khí từ các nước xã hội chủ nghĩa",
+      "Giữ vững thế phòng ngự bị động tại căn cứ địa Việt Bắc nhằm tránh tiêu hao lực lượng chủ lực"
     ],
     "answer": 0,
     "explanation": "Đầu cuộc kháng chiến, thực dân Pháp mạnh hơn ta về vũ khí, phương tiện chiến tranh và quân đội nhà nghề. Đánh lâu dài không phải là kéo dài vô thời hạn hay phòng ngự thụ động, mà là quá trình chủ động đánh tiêu hao, phá âm mưu \"đánh nhanh, thắng nhanh\" của địch, đồng thời xây dựng và rèn luyện lực lượng ta ngày càng trưởng thành, chuyển hóa từ yếu thành mạnh để giành thắng lợi quyết định.",
     "optionRationales": [
       "Đúng: Đánh lâu dài giúp chuyển hóa dần tương quan lực lượng: càng đánh địch càng suy yếu và sa lầy, ta càng mạnh lên tiến tới tổng phản công.",
-      "Sai: Trong thực tiễn ta chủ động mở nhiều chiến dịch tiến công lớn như Biên giới (1950), Tây Bắc (1952) và Điện Biên Phủ (1954), không né tránh giao chiến.",
-      "Sai: Phương châm lâu dài đi kèm \"dựa vào sức mình là chính\", không mang tư tưởng ỷ lại ngồi chờ viện trợ bên ngoài hay kéo dài vô thời hạn.",
-      "Sai: Ngay từ đầu năm 1947 quân ta đã rút khỏi Hà Nội để bảo toàn lực lượng và triển khai chiến tranh nhân dân trên cả nước, không cầm cự thụ động."
+      "Sai: Trong thực tiễn ta chủ động mở nhiều chiến dịch tiến công lớn như Biên giới (1950), Tây Bắc (1952) và Điện Biên Phủ (1954), không chỉ giằng co.",
+      "Sai: Phương châm lâu dài đi kèm \"dựa vào sức mình là chính\", không ỷ lại hay lấy mục đích chờ viện trợ bên ngoài làm trọng tâm.",
+      "Sai: Ngay từ sau năm 1947 ta đã từng bước chuyển sang phản công và chủ động tiến công chiến lược, không phòng ngự bị động."
     ],
     "misconceptionTags": [
       null,
@@ -4879,10 +4879,10 @@ window.QUIZ_DATA.lsd.push(
     "tag": "khang-chien-1945-1975",
     "question": "Quan điểm \"dựa vào sức mình là chính\" (tự lực cánh sinh) trong đường lối kháng chiến chống Pháp giải quyết đúng đắn mối quan hệ giữa nội lực và ngoại lực như thế nào?",
     "options": [
-      "Khép kín hoàn toàn công tác đối ngoại để tránh mọi sự lệ thuộc về chính trị vào các nước bạn",
+      "Hạn chế mở rộng quan hệ đối ngoại nhằm giảm nguy cơ lệ thuộc chính trị vào các cường quốc lớn",
       "Lấy sự viện trợ vật chất từ bên ngoài làm nhân tố quyết định trước khi động viên nguồn lực nhân dân",
       "Coi sức mạnh nội sinh của dân tộc là nhân tố quyết định, đồng thời tranh thủ tối đa ủng hộ quốc tế",
-      "Ưu tiên thương lượng với các nước tư bản phương Tây thay cho việc xây dựng hậu phương trong nước"
+      "Tranh thủ sự dàn xếp của các nước phương Tây như giải pháp chủ yếu thay cho xây dựng hậu phương"
     ],
     "answer": 2,
     "explanation": "Đảng khẳng định độc lập thật sự phải dựa vào sức mạnh của chính dân tộc mình. Vì thế, \"dựa vào sức mình là chính\" giữ vai trò quyết định, nhất là trong những năm đầu bị bao vây tứ phía (1945–1949). Tuy nhiên, Đảng không chủ trương biệt lập mà tích cực mở rộng ngoại giao và tranh thủ sự giúp đỡ của Trung Quốc, Liên Xô, các nước Đông Âu cùng nhân loại tiến bộ như một điều kiện quốc tế quan trọng nhân lên sức mạnh.",
@@ -4890,7 +4890,7 @@ window.QUIZ_DATA.lsd.push(
       "Sai: Việt Nam rất coi trọng ngoại giao kháng chiến và tích cực vận động các nước xã hội chủ nghĩa cùng nhân dân tiến bộ Pháp ủng hộ.",
       "Sai: Nhận định này đảo ngược mối quan hệ nhân – quả; sức mạnh nhân dân trong nước mới là gốc rễ quyết định, viện trợ quốc tế là yếu tố hỗ trợ.",
       "Đúng: Nội lực dân tộc giữ vai trò quyết định thắng lợi, còn sự ủng hộ và viện trợ quốc tế là điều kiện quan trọng để gia tăng sức mạnh kháng chiến.",
-      "Sai: Đường lối kháng chiến kiên trì xây dựng hậu phương vững mạnh toàn diện và hướng ngoại giao chủ yếu vào phe xã hội chủ nghĩa và phong trào hòa bình."
+      "Sai: Đường lối kháng chiến kiên trì xây dựng hậu phương vững mạnh và hướng ngoại giao chủ yếu vào phe xã hội chủ nghĩa và phong trào hòa bình."
     ],
     "misconceptionTags": [
       "concept-confusion",
@@ -4913,16 +4913,16 @@ window.QUIZ_DATA.lsd.push(
     "options": [
       "Đặt ngang hàng đồng thời xóa bỏ địa chủ phong kiến với đánh đuổi Pháp ngay từ đầu cuộc kháng chiến",
       "Đặt nhiệm vụ giải phóng dân tộc lên hàng đầu và từng bước thực hiện cải cách ruộng đất phục vụ kháng chiến",
-      "Tạm ngừng vĩnh viễn mọi chính sách dân chủ với nông dân để tập trung bảo vệ quyền lợi của tầng lớp địa chủ",
-      "Xác định cuộc cách mạng Đông Dương phải trực tiếp bỏ qua giai đoạn dân tộc dân chủ để xây dựng chủ nghĩa xã hội"
+      "Gác lại các chính sách dân chủ đối với nông dân nhằm tập trung bảo vệ lợi ích kinh tế của tầng lớp địa chủ",
+      "Xác định cách mạng Đông Dương có thể tiến thẳng lên xây dựng chủ nghĩa xã hội ngay khi kháng chiến kết thúc"
     ],
     "answer": 1,
     "explanation": "Khắc phục hạn chế nặng về đấu tranh giai cấp và coi nhẹ vấn đề dân tộc của Luận cương 10/1930, Chính cương 1951 đặt nhiệm vụ đánh đuổi đế quốc xâm lược, hoàn thành giải phóng dân tộc lên vị trí hàng đầu. Đồng thời, nhiệm vụ xóa bỏ di tích phong kiến được triển khai có trọng tâm, từng bước (từ giảm tô, giảm tức tiến tới cải cách ruộng đất) nhằm giữ vững mặt trận dân tộc thống nhất và bồi dưỡng sức dân cho kháng chiến.",
     "optionRationales": [
       "Sai: Đặt hai nhiệm vụ cứng nhắc ngang hàng và dồn đánh toàn bộ địa chủ ngay lập tức sẽ làm thu hẹp mặt trận đoàn kết chống thực dân Pháp.",
       "Đúng: Chính cương 1951 linh hoạt ưu tiên hoàn thành giải phóng dân tộc và phân kỳ hợp lý nhiệm vụ dân chủ (ruộng đất) phục vụ thiết thực cho kháng chiến.",
-      "Sai: Đảng không từ bỏ quyền lợi nông dân mà tích cực thực hiện giảm tô, giảm tức và sau đó ban hành Luật Cải cách ruộng đất năm 1953.",
-      "Sai: Chính cương 1951 nêu rõ phải trải qua giai đoạn cách mạng dân tộc dân chủ nhân dân trước khi tiến lên xây dựng chủ nghĩa xã hội."
+      "Sai: Đảng không gác lại quyền lợi nông dân mà tích cực thực hiện giảm tô, giảm tức và ban hành Luật Cải cách ruộng đất năm 1953.",
+      "Sai: Chính cương 1951 nêu rõ phải hoàn thành cách mạng dân tộc dân chủ nhân dân trước khi tiến lên xây dựng chủ nghĩa xã hội."
     ],
     "misconceptionTags": [
       "concept-confusion",
@@ -4945,16 +4945,16 @@ window.QUIZ_DATA.lsd.push(
     "options": [
       "Cách mạng do giai cấp công nhân lãnh đạo, xây dựng chế độ dân chủ nhân dân có mầm mống xã hội chủ nghĩa",
       "Nền kinh tế Việt Nam năm 1951 đã hoàn tất quá trình công nghiệp hóa hiện đại trên phạm vi toàn quốc",
-      "Cơ cấu giai cấp xã hội Việt Nam không còn tồn tại giai cấp tư sản dân tộc lẫn tầng lớp địa chủ phong kiến",
-      "Thực dân Pháp và can thiệp Mỹ đã đồng ý thừa nhận định hướng xã hội chủ nghĩa tại vùng tự do Việt Bắc"
+      "Cơ cấu xã hội Việt Nam đã xóa bỏ xong giai cấp địa chủ và tư sản thông qua cải cách ruộng đất",
+      "Các cường quốc phương Tây đã ngầm thừa nhận định hướng xã hội chủ nghĩa tại vùng tự do Việt Bắc"
     ],
     "answer": 0,
     "explanation": "Chính cương 1951 chỉ rõ cách mạng Việt Nam mang tính chất dân tộc dân chủ nhân dân tiến lên chủ nghĩa xã hội vì được đặt dưới sự lãnh đạo của giai cấp công nhân thông qua Đảng Lao động Việt Nam, dựa trên nền tảng liên minh công – nông – lao động trí thức và gắn với trào lưu cách mạng thế giới. Các yếu tố kinh tế, chính trị xã hội chủ nghĩa từng bước hình thành ngay trong lòng chế độ dân chủ nhân dân kháng chiến.",
     "optionRationales": [
       "Đúng: Quyền lãnh đạo của Đảng tiên phong và sự phát triển các mầm mống kinh tế, xã hội mới bảo đảm triển vọng tất yếu tiến lên chủ nghĩa xã hội.",
       "Sai: Năm 1951 kinh tế Việt Nam vẫn là nền nông nghiệp lạc hậu, bị chiến tranh tàn phá nặng nề và chưa hề bước vào công nghiệp hóa.",
-      "Sai: Xã hội Việt Nam lúc này vẫn mang tính chất dân chủ nhân dân, một phần thuộc địa và nửa phong kiến, còn tồn tại cả địa chủ và tư sản dân tộc.",
-      "Sai: Pháp và Mỹ tìm mọi cách bao vây, tiêu diệt chế độ dân chủ nhân dân Việt Nam chứ không bao giờ thừa nhận định hướng xã hội chủ nghĩa."
+      "Sai: Năm 1951 chưa tiến hành cải cách ruộng đất; xã hội Việt Nam vẫn mang tính chất dân chủ nhân dân, một phần thuộc địa và nửa phong kiến.",
+      "Sai: Pháp và Mỹ tìm cách bao vây, tiêu diệt chế độ dân chủ nhân dân Việt Nam chứ không thừa nhận định hướng xã hội chủ nghĩa."
     ],
     "misconceptionTags": [
       null,
@@ -4976,15 +4976,15 @@ window.QUIZ_DATA.lsd.push(
     "question": "Tại sao vào tháng 1/1953, Hội nghị lần thứ tư Ban Chấp hành Trung ương Đảng (khóa II) lại quyết định chuyển từ giảm tô thông thường sang phát động quần chúng triệt để giảm tô và tiến hành cải cách ruộng đất?",
     "options": [
       "Nhằm hoàn thành ngay nhiệm vụ hợp tác hóa nông nghiệp trước khi mở các chiến dịch lớn tại miền Bắc",
-      "Nhằm thực hiện điều khoản bắt buộc do các nước lớn đề ra tại cuộc đàm phán sơ bộ chuẩn bị Giơnevơ",
-      "Nhằm nhanh chóng thu hẹp vai trò đóng góp của nông dân vùng tự do để tập trung lực lượng từ đô thị",
+      "Nhằm đáp ứng yêu cầu thống nhất chính sách nông nghiệp với các nước đồng minh trước thềm năm 1954",
+      "Nhằm giảm bớt gánh nặng đóng góp của nông dân vùng tự do bằng cách chuyển trọng tâm huy động ra đô thị",
       "Nhằm giải phóng sức sản xuất nông thôn và huy động cao độ sức người, sức của của nông dân cho kháng chiến"
     ],
     "answer": 3,
     "explanation": "Đến năm 1953, cuộc kháng chiến bước vào giai đoạn quyết liệt đòi hỏi hậu phương lớn phải chi viện khổng lồ cho tiền tuyến. Nông dân chiếm hơn 90% dân số và là lực lượng chủ yếu của quân đội, dân công nhưng phần lớn vẫn thiếu ruộng đất. Chủ trương triệt để giảm tô và cải cách ruộng đất đáp ứng nguyện vọng thiết tha \"người cày có ruộng\", giải phóng sức sản xuất và tạo khí thế mạnh mẽ phục vụ các chiến dịch Đông – Xuân 1953–1954.",
     "optionRationales": [
       "Sai: Hợp tác hóa nông nghiệp thuộc giai đoạn cải tạo xã hội chủ nghĩa ở miền Bắc (1958–1960), sau khi đã hoàn thành cải cách ruộng đất.",
-      "Sai: Hội nghị Giơnevơ chỉ diễn ra năm 1954; quyết định cải cách ruộng đất năm 1953 xuất phát từ nhu cầu nội tại của kháng chiến Việt Nam.",
+      "Sai: Quyết định cải cách ruộng đất năm 1953 xuất phát từ yêu cầu nội tại của kháng chiến Việt Nam, không phải điều kiện do đồng minh áp đặt.",
       "Sai: Ngược lại, chủ trương này nhằm khơi dậy và phát huy cao độ đóng góp to lớn của đông đảo nông dân vùng tự do cho tiền tuyến.",
       "Đúng: Đáp ứng yêu cầu cấp bách về ruộng đất giúp nông dân hăng hái sản xuất, tòng quân và đi dân công phục vụ giai đoạn quyết chiến."
     ],
@@ -5007,18 +5007,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "khang-chien-1945-1975",
     "question": "Trong Kế hoạch quân sự Nava (1953), thực dân Pháp có Mỹ giúp sức đã đặt trọng tâm xây dựng một khối quân cơ động chiến lược mạnh ở đồng bằng Bắc Bộ nhằm đạt mục tiêu chính trị – quân sự nào?",
     "options": [
-      "Rút toàn bộ quân viễn chinh Pháp về nước an toàn mà không cần qua bất kỳ cuộc đàm phán nào",
+      "Tổ chức rút quân viễn chinh Pháp về nước theo lộ trình an toàn mà không qua đàm phán quốc tế",
       "Giành lại quyền chủ động chiến lược trong vòng 18 tháng để buộc ta đàm phán trên thế mạnh",
-      "Cắt đứt tuyến biên giới Việt – Trung ngay lập tức trước khi tiến công xuống khu vực Nam Bộ",
-      "Mở rộng chiến tranh sang toàn bộ khu vực Đông Nam Á bằng lực lượng quân đội đồng minh NATO"
+      "Khóa chặt tuyến biên giới Việt – Trung trước khi mở các chiến dịch tiến công xuống vùng Nam Bộ",
+      "Mở rộng quy mô chiến tranh sang khu vực Đông Nam Á bằng lực lượng quân sự của khối liên minh NATO"
     ],
     "answer": 1,
     "explanation": "Bị sa lầy và mất dần thế chủ động từ sau năm 1950, Pháp (với viện trợ tài chính ngày càng lớn của Mỹ) triển khai Kế hoạch Nava gồm hai bước: bước 1 phòng ngự chiến lược ở miền Bắc và bình định miền Nam để tập trung binh lực; bước 2 chuyển lực lượng ra Bắc mở cuộc tiến công quyết định. Mục đích cuối cùng là xoay chuyển cục diện trong 18 tháng, giành lại thế chủ động và kết thúc chiến tranh trong danh dự.",
     "optionRationales": [
-      "Sai: Pháp vẫn nuôi hy vọng xoay chuyển chiến cục trên chiến trường để có lợi thế mặc cả chứ không có kế hoạch rút quân không điều kiện.",
+      "Sai: Pháp vẫn nuôi hy vọng xoay chuyển chiến cục trên chiến trường để tạo lợi thế mặc cả chứ không chủ trương rút quân không điều kiện.",
       "Đúng: Kế hoạch Nava nhằm tạo ra \"quả đấm thép\" cơ động để chuyển bại thành thắng trong 18 tháng, ép ta kết thúc chiến tranh có lợi cho Pháp.",
-      "Sai: Tuyến biên giới Việt – Trung đã do ta kiểm soát vững từ năm 1950; bước đầu của Nava là giữ thế phòng ngự ở Bắc Bộ chứ chưa đánh biên giới.",
-      "Sai: Kế hoạch Nava giới hạn trong chiến trường Đông Dương, chưa phải kế hoạch mở rộng chiến tranh của cả khối NATO ra toàn Đông Nam Á."
+      "Sai: Khóa chặt biên giới Việt – Trung là mục tiêu của Kế hoạch Rơve (1949), không phải trọng tâm bước đầu của Kế hoạch Nava (1953).",
+      "Sai: Kế hoạch Nava giới hạn trong chiến trường Đông Dương, chưa phải kế hoạch mở rộng chiến tranh của khối NATO ra Đông Nam Á."
     ],
     "misconceptionTags": [
       "concept-confusion",
@@ -5039,16 +5039,16 @@ window.QUIZ_DATA.lsd.push(
     "tag": "khang-chien-1945-1975",
     "question": "Cuộc tiến công chiến lược Đông – Xuân 1953–1954 của ta với các đòn đánh đồng loạt ở Tây Bắc, Thượng Lào, Trung Lào, Hạ Lào và Bắc Tây Nguyên đã làm phá sản ý đồ cốt lõi nào của tướng Nava?",
     "options": [
-      "Làm sụp đổ hoàn toàn tuyến phòng ngự của quân đội Pháp tại đồng bằng Nam Bộ và vùng đô thị Sài Gòn",
-      "Buộc đế quốc Mỹ ngừng ngay lập tức mọi khoản viện trợ quân sự và tài chính cho quân đội Pháp",
+      "Làm sụp đổ tuyến phòng ngự cơ bản của quân đội Pháp tại đồng bằng Nam Bộ và vùng đô thị Sài Gòn",
+      "Buộc đế quốc Mỹ cắt giảm mạnh nguồn viện trợ tài chính và vũ khí cho cuộc chiến tranh Đông Dương",
       "Buộc lực lượng cơ động chiến lược của Pháp phải phân tán bị động ra nhiều địa bàn rừng núi xa xôi",
-      "Tiêu diệt toàn bộ các binh đoàn lính dù tinh nhuệ của Pháp trước khi Chiến dịch Điện Biên Phủ bắt đầu"
+      "Tiêu diệt phần lớn các binh đoàn lính dù cơ động của Pháp trước khi mở Chiến dịch Điện Biên Phủ"
     ],
     "answer": 2,
     "explanation": "Sức mạnh của Kế hoạch Nava phụ thuộc vào việc tập trung binh lực cơ động tại đồng bằng Bắc Bộ. Bằng nghệ thuật \"điều địch\" linh hoạt trên 5 hướng chiến lược khác nhau (đều là nơi địch yếu nhưng không thể bỏ), quân ta đã ép tướng Nava phải xé nhỏ khối cơ động chiến lược tới các vùng rừng núi hiểm trở (trong đó Điện Biên Phủ trở thành nơi tập trung binh lực bất đắc dĩ thứ hai), làm phá sản bước đầu kế hoạch tập trung quân của địch.",
     "optionRationales": [
-      "Sai: Chiến trường chính của Đông – Xuân 1953–1954 nằm ở vùng núi Bắc Bộ, Tây Nguyên và các hướng phối hợp ở Lào, Campuchia chứ chưa làm sụp đổ Sài Gòn.",
-      "Sai: Ngược lại, cuối năm 1953 – đầu 1954 Mỹ thậm chí còn tăng cường viện trợ quân sự để cố gắng cứu vãn tình thế của Pháp tại Đông Dương.",
+      "Sai: Chiến trường chính của Đông – Xuân 1953–1954 nằm ở vùng núi Bắc Bộ, Tây Nguyên và các hướng phối hợp ở Lào, chưa làm sụp đổ Sài Gòn.",
+      "Sai: Ngược lại, cuối năm 1953 – đầu 1954 Mỹ càng tăng cường viện trợ quân sự để cố gắng cứu vãn tình thế của Pháp tại Đông Dương.",
       "Đúng: Đòn tiến công ở 5 hướng chiến lược đã xé nát khối cơ động của Nava, khiến quân Pháp bị động phân tán lực lượng và bộc lộ nhiều sơ hở.",
       "Sai: Lực lượng cơ động và lính dù tinh nhuệ của Pháp chủ yếu chỉ bị tiêu diệt và bắt sống trong Chiến dịch Điện Biên Phủ (3–5/1954)."
     ],
@@ -5074,7 +5074,7 @@ window.QUIZ_DATA.lsd.push(
       "Tôn trọng thực tiễn khách quan, dám điều chỉnh phương án và kiên định nguyên tắc chắc thắng mới đánh",
       "Tuân thủ cứng nhắc kế hoạch ban đầu để giữ vững kỷ luật mệnh lệnh dù tương quan chiến trường thay đổi",
       "Chủ yếu dựa vào yếu tố bất ngờ mạo hiểm để giải quyết nhanh các mục tiêu kiên cố có hỏa lực vượt trội",
-      "Tránh mọi cuộc công kích kéo dài để giảm bớt nhu cầu vận tải và hậu cần từ hậu phương lên mặt trận"
+      "Hạn chế các trận công kích kéo dài để giảm bớt áp lực vận tải hậu cần từ hậu phương lên mặt trận"
     ],
     "answer": 0,
     "explanation": "Thay đổi quyết định ngay khi pháo đã kéo vào trận địa là biểu hiện đỉnh cao của bản lĩnh chỉ huy vì sinh mạng bộ đội và vận mệnh dân tộc. Do tình hình thực tế thay đổi (Pháp tăng cường binh lực và hệ thống phòng ngự), việc chuyển sang \"đánh chắc, tiến chắc\" thể hiện tư duy tôn trọng thực tiễn khách quan, khắc phục chủ quan duy ý chí, đặt mục tiêu chiến thắng vững chắc lên trên danh dự cá nhân hay tính nóng vội.",
@@ -5103,10 +5103,10 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Khi đặt Chiến dịch Việt Bắc Thu – Đông 1947 và Chiến dịch Biên giới Thu – Đông 1950 trong tiến trình phát triển chiến lược, điều kiện quốc tế mang tính bước ngoặt nào mà thắng lợi Biên giới 1950 tạo ra mà Việt Bắc 1947 chưa có?",
     "options": [
-      "Buộc Pháp phải ngừng ngay các cuộc hành quân tại đồng bằng Bắc Bộ và rút quân khỏi khu vực Hà Nội",
-      "Khiến đế quốc Mỹ từ bỏ hoàn toàn chủ trương viện trợ kinh tế và quân sự cho cuộc chiến tranh Đông Dương",
+      "Buộc Pháp chấm dứt các cuộc hành quân ở đồng bằng Bắc Bộ và rút quân khỏi khu vực Hà Nội",
+      "Khiến đế quốc Mỹ thu hẹp dần chủ trương viện trợ kinh tế và quân sự cho cuộc chiến của Pháp",
       "Khai thông tuyến biên giới Việt – Trung, nối căn cứ địa Việt Bắc với hậu phương phe xã hội chủ nghĩa",
-      "Thuyết phục Hội đồng Bảo an Liên Hợp Quốc can thiệp quân sự trực tiếp nhằm lập lại hòa bình Đông Dương"
+      "Thúc đẩy Hội đồng Bảo an Liên Hợp Quốc đứng ra làm trung gian hòa giải trực tiếp tại Đông Dương"
     ],
     "answer": 2,
     "explanation": "Việt Bắc Thu – Đông 1947 giúp bảo toàn cơ quan đầu não và đánh bại kế hoạch \"đánh nhanh, thắng nhanh\", nhưng đất nước ta vẫn nằm trong vòng vây phong tỏa tứ phía. Đến Chiến dịch Biên giới Thu – Đông 1950, ta không chỉ giành quyền chủ động chiến lược mà còn giải phóng tuyến biên giới dài khoảng 750 km từ Cao Bằng đến Đình Lập, trực tiếp thông nối căn cứ địa với Trung Quốc, Liên Xô và phe xã hội chủ nghĩa, tạo nguồn lực vật chất – chính trị to lớn cho giai đoạn kháng chiến tiếp theo.",
@@ -5114,7 +5114,7 @@ window.QUIZ_DATA.lsd.push(
       "Sai: Sau năm 1950 Pháp vẫn chiếm giữ Hà Nội và đồng bằng Bắc Bộ, thậm chí còn thực hiện Kế hoạch Đờ Lát đờ Tátxinhi để củng cố vùng tạm chiếm.",
       "Sai: Tháng 5/1950 và sau chiến thắng Biên giới, Mỹ càng tăng cường can thiệp sâu và viện trợ tài chính, vũ khí cho Pháp tại Đông Dương.",
       "Đúng: Giải phóng tuyến biên giới Việt – Trung khoảng 750 km giúp phá tan thế bao vây phong tỏa, nối liền Việt Nam với hậu phương quốc tế.",
-      "Sai: Liên Hợp Quốc không có sự can thiệp quân sự nào vào Việt Nam sau thắng lợi Chiến dịch Biên giới Thu – Đông 1950."
+      "Sai: Hội đồng Bảo an Liên Hợp Quốc không đứng ra hòa giải trực tiếp tại Đông Dương sau Chiến dịch Biên giới Thu – Đông 1950."
     ],
     "misconceptionTags": [
       "scope-confusion",
@@ -5135,18 +5135,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Đánh giá mối quan hệ giữa chiến trường Điện Biên Phủ và bàn đàm phán Giơnevơ (21/7/1954), lý do nào giải thích sâu sắc nhất vì sao kết quả Hiệp định chưa phản ánh trọn vẹn thắng lợi quân sự trên chiến trường?",
     "options": [
-      "Vì các điều khoản Hiệp định Giơnevơ đã bác bỏ hoàn toàn quyền độc lập và chủ quyền của nhân dân Việt Nam",
+      "Vì Hiệp định Giơnevơ chưa đề cập rõ ràng đến các quyền độc lập và chủ quyền cơ bản của Việt Nam",
       "Vì bối cảnh quốc tế phức tạp và sự dàn xếp giữa các nước lớn khiến đất nước tạm thời bị chia cắt ở vĩ tuyến 17",
-      "Vì quân đội Việt Nam chưa tiêu diệt được trung tâm chỉ huy của tập đoàn cứ điểm Điện Biên Phủ khi ký kết",
-      "Vì phái đoàn Việt Nam tại Hội nghị Giơnevơ không có đại diện chính thức của Chính phủ Việt Nam Dân chủ Cộng hòa"
+      "Vì quân đội Việt Nam chưa giải quyết dứt điểm chiến cục tại tập đoàn cứ điểm Điện Biên Phủ khi ký kết",
+      "Vì phái đoàn Việt Nam tại hội nghị chỉ giữ vai trò quan sát viên, chưa được tham gia đàm phán trực tiếp"
     ],
     "answer": 1,
     "explanation": "Hiệp định Giơnevơ là thắng lợi lịch sử to lớn khi buộc Pháp và các nước dự hội nghị công nhận độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Việt Nam, Lào, Campuchia, đồng thời giải phóng hoàn toàn miền Bắc. Tuy nhiên, trong cục diện Chiến tranh Lạnh với sự chi phối phức tạp của các cường quốc và mưu đồ can thiệp mới của Mỹ, ta chưa thể giải phóng cả nước ngay lập tức mà phải chấp nhận tạm thời giới tuyến quân sự vĩ tuyến 17 chờ tổng tuyển cử sau 2 năm.",
     "optionRationales": [
       "Sai: Hiệp định Giơnevơ vẫn chính thức công nhận 4 quyền dân tộc cơ bản của cả ba nước Đông Dương: độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ.",
       "Đúng: Sự chi phối của lợi ích chiến lược giữa các nước lớn và cục diện quốc tế phức tạp khiến ta mới giành được hòa bình ở miền Bắc, tạm lấy vĩ tuyến 17 làm giới tuyến.",
-      "Sai: Tập đoàn cứ điểm Điện Biên Phủ đã thất thủ hoàn toàn từ ngày 7/5/1954, tức hơn 2 tháng trước khi ký Hiệp định Giơnevơ ngày 21/7/1954.",
-      "Sai: Phái đoàn chính thức của Chính phủ Việt Nam Dân chủ Cộng hòa do Phó Thủ tướng Phạm Văn Đồng làm Trưởng đoàn đã tham gia đàm phán trực tiếp."
+      "Sai: Tập đoàn cứ điểm Điện Biên Phủ đã thất thủ từ ngày 7/5/1954, tức hơn 2 tháng trước khi ký Hiệp định Giơnevơ ngày 21/7/1954.",
+      "Sai: Phái đoàn chính thức của Chính phủ Việt Nam Dân chủ Cộng hòa do Phó Thủ tướng Phạm Văn Đồng làm Trưởng đoàn đã đàm phán trực tiếp."
     ],
     "misconceptionTags": [
       "reversal",
@@ -5167,16 +5167,16 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Bài học \"vừa kháng chiến, vừa kiến quốc\" kết hợp tổ chức lực lượng vũ trang ba thứ quân thời kỳ 1946–1954 gợi mở định hướng cốt lõi nào cho chiến lược bảo vệ Tổ quốc Việt Nam hiện nay?",
     "options": [
-      "Tách rời hoàn toàn nhiệm vụ xây dựng quân đội chính quy khỏi công tác phát triển đời sống kinh tế – xã hội",
-      "Chỉ tập trung đầu tư vào lực lượng dân quân tự vệ địa phương để thay thế toàn bộ quân đội chủ lực tinh nhuệ",
-      "Đặt trọng tâm vào việc mua sắm vũ khí ngoại nhập thay vì đầu tư củng cố tiềm lực công nghiệp quốc phòng",
+      "Ưu tiên tách riêng nhiệm vụ xây dựng quân đội chính quy khỏi công tác phát triển kinh tế – xã hội",
+      "Tập trung nguồn lực cho dân quân tự vệ địa phương để dần giảm vai trò tác chiến của quân chủ lực",
+      "Đặt trọng tâm vào nhập khẩu vũ khí hiện đại thay vì đầu tư nâng cao năng lực công nghiệp quốc phòng",
       "Kết hợp chặt chẽ phát triển kinh tế – xã hội với củng cố nền quốc phòng toàn dân và thế trận lòng dân vững chắc"
     ],
     "answer": 3,
     "explanation": "Trong kháng chiến chống Pháp, tiền tuyến đánh thắng nhờ hậu phương không ngừng kiến thiết kinh tế, giáo dục, chăm lo dân sinh; đồng thời bộ đội chủ lực phát huy tối đa sức mạnh khi gắn kết với bộ đội địa phương và dân quân du kích. Ngày nay, bài học đó được vận dụng sáng tạo vào chủ trương kết hợp chặt chẽ phát triển kinh tế – xã hội với tăng cường quốc phòng – an ninh, xây dựng quân đội nhân dân cách mạng, chính quy, tinh nhuệ gắn với thế trận lòng dân vững chắc.",
     "optionRationales": [
-      "Sai: Lịch sử khẳng định sức mạnh quốc phòng luôn gắn chặt với tiềm lực kinh tế và đời sống nhân dân, không thể tách rời hai nhiệm vụ.",
-      "Sai: Ba thứ quân có vị trí phối hợp chặt chẽ; dân quân địa phương không thể thay thế vai trò nòng cốt tác chiến của bộ đội chủ lực hiện đại.",
+      "Sai: Lịch sử khẳng định sức mạnh quốc phòng luôn gắn chặt với tiềm lực kinh tế và đời sống nhân dân, không tách rời hai nhiệm vụ.",
+      "Sai: Ba thứ quân có vị trí phối hợp chặt chẽ; dân quân địa phương không thay thế được vai trò nòng cốt tác chiến của bộ đội chủ lực hiện đại.",
       "Sai: Bài học tự lực cánh sinh đòi hỏi kết hợp hiện đại hóa vũ khí với nâng cao năng lực tự chủ công nghiệp quốc phòng và nội lực đất nước.",
       "Đúng: Sự gắn kết hài hòa giữa phát triển kinh tế – xã hội, xây dựng lực lượng vũ trang đồng bộ và củng cố thế trận lòng dân bảo đảm năng lực bảo vệ Tổ quốc lâu dài."
     ],
@@ -5202,7 +5202,7 @@ window.QUIZ_DATA.lsd.push(
       "Nhân dân miền Nam chỉ có con đường cách mạng để tự cứu mình khỏi ách thống trị Mỹ - Diệm.",
       "Nhân dân miền Nam cần kiên trì hiệp thương hòa bình để thực hiện tổng tuyển cử tự do.",
       "Nhân dân miền Nam phải phát động tổng tiến công quân sự ngay vào các đô thị lớn.",
-      "Nhân dân miền Nam nên tạm thời giải thể tổ chức đảng để bảo toàn lực lượng cơ sở."
+      "Nhân dân miền Nam cần thu hẹp hoạt động đấu tranh để tránh đối đầu trực tiếp với Mỹ - Diệm."
     ],
     "answer": 0,
     "explanation": "Tháng 8/1956, trước thực tế Mỹ và chính quyền Ngô Đình Diệm phá hoại Hiệp định Giơnevơ, đồng chí Lê Duẩn đã dự thảo Đề cương cách mạng miền Nam tại Nam Bộ. Văn kiện khẳng định chế độ Mỹ - Diệm là kẻ thù tàn bạo, nên nhân dân miền Nam không có con đường nào khác ngoài con đường cách mạng để lật đổ ách thống trị thực dân kiểu mới. Luận điểm này đặt nền tảng lý luận quan trọng cho sự ra đời của Nghị quyết Trung ương 15 khóa II (1/1959).",
@@ -5210,7 +5210,7 @@ window.QUIZ_DATA.lsd.push(
       "Đúng: Đề cương cách mạng miền Nam (8/1956) khẳng định con đường cơ bản của nhân dân miền Nam là con đường cách mạng chống Mỹ - Diệm.",
       "Sai: Việc đòi hiệp thương tổng tuyển cử là hình thức đấu tranh thời kỳ đầu sau 7/1954, không còn là con đường khả thi khi Mỹ - Diệm công khai xé bỏ hiệp định.",
       "Sai: Chủ trương tổng tiến công quân sự vào các đô thị lớn chỉ xuất hiện ở giai đoạn sau như Tết Mậu Thân 1968 hoặc Xuân 1975, không phải nội dung năm 1956.",
-      "Sai: Đề cương chủ trương bám đất, bám dân và củng cố cơ sở đảng bí mật để lãnh đạo quần chúng chứ không chủ trương giải thể tổ chức đảng."
+      "Sai: Đề cương chủ trương bám đất, bám dân và củng cố cơ sở đảng bí mật để lãnh đạo quần chúng đấu tranh chứ không thu hẹp phong trào."
     ],
     "misconceptionTags": [
       null,
@@ -5359,18 +5359,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "khang-chien-1945-1975",
     "question": "Vì sao sau Hiệp định Giơnevơ năm 1954, Đảng Cộng sản Việt Nam quyết định tiến hành đồng thời hai chiến lược cách mạng khác nhau ở hai miền Bắc và Nam?",
     "options": [
-      "Do tình hình quốc tế yêu cầu Việt Nam phải duy trì lâu dài chế độ phân chia lãnh thổ.",
+      "Do các cường quốc tham dự Giơnevơ yêu cầu Việt Nam duy trì lâu dài hai thể chế chính trị riêng biệt.",
       "Do hai miền có đặc điểm chính trị, kinh tế và nhiệm vụ cách mạng cụ thể khác nhau.",
-      "Do miền Bắc chưa hoàn thành giải phóng dân tộc nên cần chờ miền Nam đi lên trước.",
-      "Do nguồn viện trợ xã hội chủ nghĩa bị hạn chế nên không thể tiến hành cách mạng chung."
+      "Do miền Bắc chưa hoàn thành giải phóng dân tộc nên cần chờ miền Nam ổn định mới xây dựng chế độ mới.",
+      "Do điều kiện viện trợ quốc tế chưa đồng bộ nên chưa thể triển khai thống nhất một kế hoạch kinh tế chung."
     ],
     "answer": 1,
     "explanation": "Sau tháng 7/1954, đất nước tạm thời bị chia cắt thành hai miền với hai chế độ chính trị - xã hội hoàn toàn khác biệt: miền Bắc đã được hoàn toàn giải phóng, đủ điều kiện quá độ lên chủ nghĩa xã hội; miền Nam lại bị đế quốc Mỹ biến thành thuộc địa kiểu mới, phải tiếp tục cách mạng dân tộc dân chủ nhân dân. Xuất phát từ thực tiễn khách quan đó, Đảng hoạch định hai chiến lược khác nhau nhưng gắn bó chặt chẽ, cùng hướng tới mục tiêu chung là hòa bình, thống nhất Tổ quốc.",
     "optionRationales": [
-      "Sai: Đảng luôn kiên trì mục tiêu thống nhất đất nước, tuyệt đối không chấp nhận việc chia cắt lâu dài Việt Nam thành hai quốc gia riêng biệt.",
+      "Sai: Hiệp định Giơnevơ quy định vĩ tuyến 17 chỉ là giới tuyến quân sự tạm thời; Đảng luôn kiên trì mục tiêu thống nhất đất nước.",
       "Đúng: Sự khác biệt về điều kiện lịch sử và nhiệm vụ cụ thể giữa miền Bắc đã giải phóng và miền Nam còn dưới ách Mỹ - Diệm buộc Đảng phải thực hiện hai chiến lược song song.",
-      "Sai: Thực tế ngược lại hoàn toàn: miền Bắc đã hoàn toàn giải phóng và quá độ lên CNXH trước để làm hậu phương cho miền Nam.",
-      "Sai: Sau 1954, hệ thống các nước XHCN ngày càng lớn mạnh và ủng hộ Việt Nam, chứ không phải lý do buộc ta chia hai chiến lược."
+      "Sai: Thực tế ngược lại: miền Bắc đã giải phóng và quá độ lên CNXH trước để làm hậu phương vững chắc cho tiền tuyến miền Nam.",
+      "Sai: Hai chiến lược bắt nguồn từ khác biệt thực tiễn chính trị – xã hội của hai miền, không phải do nguồn viện trợ quốc tế thiếu đồng bộ."
     ],
     "misconceptionTags": [
       "reversal",
@@ -5423,17 +5423,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "khang-chien-1945-1975",
     "question": "Chủ trương cải tạo xã hội chủ nghĩa đối với giai cấp tư sản dân tộc ở miền Bắc trong kế hoạch 3 năm (1958–1960) có điểm nổi bật nào?",
     "options": [
-      "Tịch thu toàn bộ nhà máy, xí nghiệp của tư sản mà không thực hiện chính sách đền bù.",
-      "Giữ nguyên quyền sở hữu tư nhân không hạn chế để khuyến khích cạnh tranh tự do lâu dài.",
-      "Chuyển toàn bộ công nhân công nghiệp sang sản xuất nông nghiệp để củng cố hợp tác xã.",
+      "Tịch thu trực tiếp nhà máy, xí nghiệp của tư sản mà không áp dụng chính sách bồi thường.",
+      "Duy trì cơ chế sở hữu tư nhân không giới hạn để khuyến khích cạnh tranh tự do trong công nghiệp.",
+      "Điều chuyển phần lớn công nhân nhà máy về nông thôn để ưu tiên củng cố hợp tác xã nông nghiệp.",
       "Thực hiện cải tạo hòa bình bằng hình thức công tư hợp doanh kết hợp đoàn kết, giáo dục."
     ],
     "answer": 3,
     "explanation": "Khác với cách xóa bỏ giai cấp địa chủ phong kiến, Đảng xác định tư sản dân tộc miền Bắc có tinh thần yêu nước nhất định, nên trong cải tạo XHCN (1958–1960) áp dụng phương pháp cải tạo hòa bình. Nhà nước không tịch thu trực tiếp mà thực hiện chuộc lại tư liệu sản xuất thông qua hình thức công tư hợp doanh, đồng thời cải tạo họ thành người lao động trong chế độ mới. Cách làm mềm dẻo này giúp ổn định kinh tế và duy trì khối đại đoàn kết dân tộc.",
     "optionRationales": [
-      "Sai: Tịch thu cưỡng bức không bồi thường là biện pháp dùng với địa chủ phản động, không phải chính sách đối với giai cấp tư sản dân tộc miền Bắc.",
-      "Sai: Cải tạo XHCN nhằm xóa bỏ chế độ bóc lột tư bản chủ nghĩa và thiết lập quan hệ sản xuất XHCN chứ không duy trì tự do cạnh tranh không hạn chế.",
-      "Sai: Miền Bắc giai đoạn 1958–1960 vừa hợp tác hóa nông nghiệp vừa phát triển công nghiệp quốc doanh, không giải thể lực lượng công nhân công nghiệp.",
+      "Sai: Tịch thu không bồi thường là biện pháp dùng với địa chủ phản động, không phải chính sách đối với giai cấp tư sản dân tộc miền Bắc.",
+      "Sai: Cải tạo XHCN nhằm xóa bỏ quan hệ bóc lột tư bản chủ nghĩa và thiết lập quan hệ sản xuất XHCN chứ không duy trì tự do cạnh tranh không giới hạn.",
+      "Sai: Giai đoạn 1958–1960 miền Bắc vừa hợp tác hóa nông nghiệp vừa phát triển công nghiệp quốc doanh, không chuyển công nhân về làm ruộng.",
       "Đúng: Cải tạo hòa bình thông qua hình thức công tư hợp doanh, kết hợp giáo dục và sắp xếp việc làm là chủ trương sáng tạo đối với tư sản dân tộc."
     ],
     "misconceptionTags": [
@@ -5457,16 +5457,16 @@ window.QUIZ_DATA.lsd.push(
     "options": [
       "Từ đấu tranh chính trị hòa bình giữ gìn lực lượng sang khởi nghĩa vũ trang giành chính quyền.",
       "Từ chiến tranh chính quy quy mô lớn sang hoạt động du kích phân tán ở vùng rừng núi.",
-      "Từ liên minh quân sự quốc tế sang tự cô lập ngoại giao để tránh xung đột với đế quốc Mỹ.",
-      "Từ tập trung đánh phá đô thị sang rút toàn bộ lực lượng vũ trang ra xây dựng miền Bắc."
+      "Từ dựa vào liên minh quân sự khu vực sang giảm dần quan hệ đối ngoại để tránh xung đột với Mỹ.",
+      "Từ tập trung đánh phá đô thị sang rút các đơn vị vũ trang chủ lực ra xây dựng căn cứ miền Bắc."
     ],
     "answer": 0,
     "explanation": "Giai đoạn 1954–1956, theo Hội nghị Bộ Chính trị (9/1954), cách mạng miền Nam chuyển từ đấu tranh vũ trang sang đấu tranh chính trị hòa bình nhằm đòi thi hành Hiệp định Giơnevơ và giữ gìn lực lượng. Khi Mỹ - Diệm điên cuồng đàn áp khốc liệt, nhận thức của Đảng phát triển qua Đề cương cách mạng miền Nam (8/1956) và hoàn chỉnh tại Nghị quyết Trung ương 15 (1/1959), khẳng định con đường bạo lực cách mạng, khởi nghĩa giành chính quyền. Sự chuyển hướng đúng lúc này đã mở đường cho cao trào Đồng khởi.",
     "optionRationales": [
       "Đúng: Nhận thức chiến lược của Đảng đã chuyển kịp thời từ giữ gìn lực lượng, đấu tranh chính trị sang kết hợp bạo lực cách mạng để khởi nghĩa giành chính quyền.",
       "Sai: Giai đoạn 1954–1958 quân dân miền Nam không tiến hành chiến tranh chính quy quy mô lớn mà đấu tranh chính trị đòi thi hành Hiệp định Giơnevơ.",
-      "Sai: Đảng luôn kết hợp sức mạnh dân tộc với sự ủng hộ quốc tế chứ không bao giờ chủ trương tự cô lập ngoại giao.",
-      "Sai: Theo Hiệp định Giơnevơ, bộ đội đã tập kết ra Bắc từ 1954–1955; giai đoạn 1959 là lúc xây dựng và phát triển lực lượng vũ trang ngay tại miền Nam."
+      "Sai: Đảng luôn kết hợp sức mạnh dân tộc với sự ủng hộ quốc tế chứ không thu hẹp quan hệ đối ngoại để né tránh xung đột.",
+      "Sai: Theo Hiệp định Giơnevơ, bộ đội đã tập kết ra Bắc từ 1954–1955; giai đoạn 1959 là lúc xây dựng lực lượng vũ trang ngay tại miền Nam."
     ],
     "misconceptionTags": [
       null,
@@ -5522,7 +5522,7 @@ window.QUIZ_DATA.lsd.push(
       "Lần đầu tiên đánh thắng các đơn vị quân viễn chinh Mỹ trực tiếp đổ bộ vào Quảng Ngãi.",
       "Buộc chính quyền Mỹ phải ngừng ném bom phá hoại miền Bắc và chấp nhận đàm phán Pari.",
       "Bộ đội chủ lực tiêu diệt gọn đơn vị cơ động cấp tiểu đoàn, làm phá sản cơ bản Chiến tranh đặc biệt.",
-      "Giải phóng hoàn toàn vùng Tây Nguyên và mở ra thời cơ giải phóng Sài Gòn ngay lập tức."
+      "Giải phóng cơ bản vùng Tây Nguyên và mở ra thời cơ chiến lược đánh thẳng vào đô thị Sài Gòn."
     ],
     "answer": 2,
     "explanation": "Nếu chiến thắng Ấp Bắc (1/1963) mở ra khả năng đánh bại các chiến thuật mới của Mỹ (“trực thăng vận”, “thiết xa vận”), thì chiến thắng Bình Giã (Bà Rịa, 12/1964 – 1/1965) đánh dấu sự trưởng thành vượt bậc của bộ đội chủ lực giải phóng. Tại Bình Giã, ta tiêu diệt gọn các đơn vị chủ lực cơ động dự bị chiến lược của quân đội Sài Gòn, làm phá sản về cơ bản chiến lược “Chiến tranh đặc biệt”. Sau đó, các trận Ba Gia và Đồng Xoài (1965) tiếp tục đẩy chiến lược này tới chỗ sụp đổ hoàn toàn.",
@@ -5530,7 +5530,7 @@ window.QUIZ_DATA.lsd.push(
       "Sai: Trận đầu tiên đánh thắng quân viễn chinh Mỹ tại Quảng Ngãi là chiến thắng Vạn Tường (8/1965) trong giai đoạn chống “Chiến tranh cục bộ”.",
       "Sai: Việc buộc Mỹ ngừng ném bom miền Bắc và ngồi vào bàn đàm phán là kết quả của cuộc Tổng tiến công và nổi dậy Tết Mậu Thân 1968.",
       "Đúng: Chiến thắng Bình Giã chứng tỏ bộ đội chủ lực miền Nam có thể đánh tiêu diệt gọn cấp tiểu đoàn cơ động của Sài Gòn, làm phá sản cơ bản “Chiến tranh đặc biệt”.",
-      "Sai: Giải phóng hoàn toàn Tây Nguyên là kết quả của Chiến dịch Tây Nguyên mở màn Tổng tiến công mùa Xuân năm 1975."
+      "Sai: Giải phóng vùng Tây Nguyên mở ra thời cơ đánh chiếm Sài Gòn là kết quả của Chiến dịch Tây Nguyên mùa Xuân năm 1975."
     ],
     "misconceptionTags": [
       "timing-error",
@@ -5551,17 +5551,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Tại Đại hội III (9/1960), nếu hiểu sai vai trò “quyết định nhất” của miền Bắc và “quyết định trực tiếp” của miền Nam theo hướng tách rời hai nhiệm vụ, sai lầm chiến lược nào sẽ xảy ra?",
     "options": [
-      "Sẽ dẫn tới chủ trương hoàn toàn không xây dựng chủ nghĩa xã hội trên phạm vi cả nước.",
+      "Sẽ dẫn tới chủ trương trì hoãn lâu dài mục tiêu xây dựng chủ nghĩa xã hội trên phạm vi cả nước.",
       "Sẽ buộc miền Nam phải tự tiến hành cách mạng xã hội chủ nghĩa khi chưa có chính quyền.",
-      "Sẽ khiến Việt Nam phải chấm dứt mọi quan hệ ngoại giao với các nước xã hội chủ nghĩa.",
+      "Sẽ khiến Việt Nam đánh mất sự ủng hộ và viện trợ quốc tế từ các nước trong hệ thống xã hội chủ nghĩa.",
       "Sẽ làm mất tính hậu phương chi viện của miền Bắc hoặc làm suy giảm mũi tiến công ở miền Nam."
     ],
     "answer": 3,
     "explanation": "Nghị quyết Đại hội III xác định mối quan hệ biện chứng giữa hai chiến lược: miền Bắc giữ vai trò quyết định nhất vì xây dựng tiềm lực kinh tế - quốc phòng làm hậu phương lớn, còn miền Nam giữ vai trò quyết định trực tiếp vì trực tiếp đánh đổ ách thống trị Mỹ - ngụy trên tiền tuyến. Nếu tuyệt đối hóa miền Bắc mà buông lỏng miền Nam, mục tiêu giải phóng dân tộc sẽ bị trì hoãn; ngược lại, nếu dồn hết nguồn lực bỏ bê miền Bắc, hậu phương sẽ suy kiệt. Nhờ giữ đúng sự thống nhất biện chứng này, hai miền đã tương trợ lẫn nhau đi tới thắng lợi trọn vẹn.",
     "optionRationales": [
-      "Sai: Đại hội III xác định rõ cả nước hướng tới mục tiêu độc lập, thống nhất và đi lên CNXH chứ không phủ nhận con đường XHCN.",
+      "Sai: Đại hội III xác định rõ cả nước hướng tới mục tiêu độc lập, thống nhất và đi lên CNXH chứ không trì hoãn vô điều kiện con đường XHCN.",
       "Sai: Miền Nam vẫn làm nhiệm vụ cách mạng dân tộc dân chủ nhân dân vì còn dưới ách thực dân kiểu mới, không thể làm cách mạng XHCN khi chưa giành chính quyền.",
-      "Sai: Quan hệ đối ngoại với phe XHCN luôn là hậu thuẫn quốc tế quan trọng, không bị cắt đứt bởi sai lệch nội bộ giữa hai miền.",
+      "Sai: Hậu thuẫn quốc tế từ phe XHCN vẫn là điều kiện quan trọng; nguy cơ chính của việc tách rời là lệch lạc quan hệ hậu phương – tiền tuyến.",
       "Đúng: Tách rời hai vai trò sẽ dẫn tới thiên lệch: hoặc coi nhẹ tiền tuyến trực tiếp (miền Nam), hoặc làm suy yếu hậu phương quyết định nhất (miền Bắc)."
     ],
     "misconceptionTags": [
@@ -5584,17 +5584,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Khi triển khai một chính sách xã hội quy mô lớn nhưng phát sinh biểu hiện máy móc, quy kết sai đối tượng ở cơ sở, bài học từ Hội nghị Trung ương 10 khóa II (9/1956) gợi mở hướng xử lý nào đúng nguyên tắc?",
     "options": [
       "Nhìn thẳng sự thật, công khai tự phê bình, sửa sai triệt để và khôi phục quyền lợi người bị oan.",
-      "Tạm giấu kín khuyết điểm để giữ uy tín bề ngoài, sau đó điều chỉnh lặng lẽ trong nội bộ.",
-      "Dừng vĩnh viễn chủ trương cải cách ban đầu và quy toàn bộ trách nhiệm cho cấp cơ sở.",
-      "Mở rộng thêm chiến dịch thanh tra cứng rắn để buộc đối tượng bị oan chấp nhận kết luận cũ."
+      "Hạn chế công khai khuyết điểm ra ngoài xã hội và ưu tiên điều chỉnh dần thông qua kênh nội bộ.",
+      "Tạm dừng chủ trương cải cách cốt lõi và quy trách nhiệm chủ yếu cho việc thi hành ở cấp cơ sở.",
+      "Tiếp tục đẩy mạnh kiểm tra hành chính nhằm bảo vệ tính thống nhất của các kết luận đã ban hành."
     ],
     "answer": 0,
     "explanation": "Trước những sai lầm nghiêm trọng trong cải cách ruộng đất (1953–1956), Hội nghị Trung ương 10 khóa II (9/1956) đã kiên quyết tự phê bình trước nhân dân, kỷ luật những người có trách nhiệm cao (trong đó đồng chí Trường Chinh thôi giữ chức Tổng Bí thư, Chủ tịch Hồ Chí Minh tạm kiêm nhiệm), trả lại danh dự và tài sản cho người bị quy oan. Cách xử lý dũng cảm này giữ được bản chất đúng đắn của chính sách lớn và củng cố niềm tin của quần chúng đối với Đảng.",
     "optionRationales": [
       "Đúng: Bản lĩnh của Đảng tại HNTW 10 (9/1956) là công khai nhận lỗi trước dân, sửa sai triệt để và minh oan kịp thời, lấy lại niềm tin xã hội.",
       "Sai: Che giấu khuyết điểm sẽ làm mâu thuẫn âm ỉ kéo dài và xói mòn nghiêm trọng uy tín của tổ chức lãnh đạo trước nhân dân.",
-      "Sai: Hội nghị TW 10 vẫn khẳng định thắng lợi cơ bản của cải cách ruộng đất và nhận trách nhiệm từ cấp lãnh đạo trung ương chứ không đổ hết cho cơ sở.",
-      "Sai: Bao che kết luận sai và đàn áp phản ánh đúng đắn là phản nguyên tắc tập trung dân chủ và trái ngược tinh thần sửa sai của Đảng."
+      "Sai: Hội nghị TW 10 vẫn khẳng định thắng lợi cơ bản của cải cách ruộng đất và nhận trách nhiệm từ cấp lãnh đạo trung ương.",
+      "Sai: Bao che kết luận sai để giữ tính thống nhất hình thức là trái nguyên tắc tập trung dân chủ và ngược tinh thần sửa sai của Đảng."
     ],
     "misconceptionTags": [
       null,
@@ -5615,18 +5615,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Tại sao việc duy trì đấu tranh chính trị giữ gìn lực lượng (1954–1958) rồi kịp thời chuyển sang bạo lực cách mạng (1959) thể hiện nghệ thuật nắm bắt thời điểm của Đảng?",
     "options": [
-      "Tránh được hoàn toàn mọi tổn thất cho cán bộ miền Nam trong suốt năm năm đầu sau Giơnevơ.",
+      "Giúp lực lượng cách mạng tránh được hầu hết tổn thất về cán bộ trong năm năm đầu sau Giơnevơ.",
       "Vừa bảo đảm cơ sở pháp lý chính nghĩa ban đầu, vừa không để phong trào bị tiêu diệt khi địch khủng bố.",
-      "Khiến chính quyền Ngô Đình Diệm tự nguyện thi hành tổng tuyển cử thống nhất hai miền.",
-      "Buộc đế quốc Mỹ phải rút hết cố vấn quân sự khỏi miền Nam ngay trước khi Đại hội III diễn ra."
+      "Tạo sức ép buộc chính quyền Ngô Đình Diệm đồng ý mở hiệp thương tổng tuyển cử thống nhất đất nước.",
+      "Buộc đế quốc Mỹ phải giảm dần đội ngũ cố vấn quân sự tại miền Nam trước thềm Đại hội III của Đảng."
     ],
     "answer": 1,
     "explanation": "Nếu phát động đấu tranh vũ trang ngay năm 1954, cách mạng Việt Nam dễ gặp bất lợi về mặt pháp lý quốc tế theo Hiệp định Giơnevơ và tương quan lực lượng khi Mỹ vừa can thiệp. Ngược lại, nếu kéo dài đấu tranh chính trị thuần túy sau khi Mỹ - Diệm ban hành Đạo luật 10/59, lực lượng cách mạng sẽ bị khủng bố đến tan rã. Việc chuyển hướng kịp thời bằng Nghị quyết Trung ương 15 (1/1959) thể hiện bản lĩnh linh hoạt, vừa giữ chính nghĩa quốc tế vừa đáp ứng yêu cầu sống còn của quần chúng.",
     "optionRationales": [
-      "Sai: Trong giai đoạn 1954–1958, cách mạng miền Nam vẫn chịu nhiều hy sinh nặng nề do chính sách “tố cộng, diệt cộng” tàn bạo của Mỹ - Diệm.",
+      "Sai: Trong giai đoạn 1954–1958, cách mạng miền Nam vẫn chịu nhiều tổn thất nặng nề do chính sách \"tố cộng, diệt cộng\" tàn bạo của Mỹ - Diệm.",
       "Đúng: Sự kết hợp giữa kiên nhẫn đấu tranh hòa bình lúc đầu và chuyển sang bạo lực đúng thời điểm giúp Đảng giữ vững chính nghĩa và cứu vãn phong trào.",
-      "Sai: Chính quyền Ngô Đình Diệm công khai cự tuyệt hiệp thương tổng tuyển cử với sự hậu thuẫn của Mỹ chứ không tự nguyện thi hành.",
-      "Sai: Mỹ không rút cố vấn trước Đại hội III (9/1960), thậm chí từ năm 1961 còn tăng cường mạnh để triển khai “Chiến tranh đặc biệt”."
+      "Sai: Chính quyền Ngô Đình Diệm công khai cự tuyệt hiệp thương tổng tuyển cử với sự hậu thuẫn của Mỹ chứ không nhượng bộ thi hành.",
+      "Sai: Mỹ không rút cố vấn trước Đại hội III (9/1960), thậm chí từ năm 1961 còn tăng cường mạnh để triển khai \"Chiến tranh đặc biệt\"."
     ],
     "misconceptionTags": [
       "threshold-error",
@@ -5647,16 +5647,16 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Việc Đảng sớm mở tuyến vận tải Trường Sơn trên bộ (Đoàn 559, tháng 5/1959) và trên biển (Đoàn 759, tháng 10/1961) trong giai đoạn miền Bắc xây dựng Kế hoạch 5 năm lần thứ nhất minh chứng cho tư duy chiến lược nào?",
     "options": [
-      "Tách biệt hoàn toàn việc phát triển kinh tế miền Bắc khỏi nhiệm vụ chi viện chiến trường miền Nam.",
-      "Chỉ tập trung phát triển lực lượng hải quân hiện đại để thay thế hoàn toàn chiến tranh du kích.",
+      "Tách riêng mục tiêu phát triển kinh tế miền Bắc khỏi yêu cầu chi viện trực tiếp cho chiến trường miền Nam.",
+      "Ưu tiên xây dựng lực lượng hải quân chính quy để dần thay thế phương thức chiến tranh du kích ven biển.",
       "Gắn kết chặt chẽ giữa xây dựng tiềm lực hậu phương với chuẩn bị năng lực chi viện tiền tuyến từ sớm.",
-      "Ưu tiên giao thương kinh tế tư nhân xuyên biên giới để giảm bớt vai trò quản lý của Nhà nước."
+      "Khuyến khích vận tải hàng hóa tư nhân xuyên biên giới nhằm giảm bớt gánh nặng quản lý của Nhà nước."
     ],
     "answer": 2,
     "explanation": "Ngay khi Nghị quyết Trung ương 15 (1/1959) mở đường cho phong trào Đồng khởi, Trung ương Đảng đã chủ động thành lập Đoàn 559 (5/1959) mở đường Hồ Chí Minh trên bộ và Đoàn 759 (10/1961) mở đường Hồ Chí Minh trên biển. Trong lúc miền Bắc dốc sức thực hiện Kế hoạch 5 năm lần thứ nhất (1961–1965), hai tuyến đường này đã biến tiềm lực hậu phương thành nguồn sức mạnh trực tiếp chi viện vũ khí, cán bộ cho miền Nam. Đây là minh chứng sâu sắc cho tư duy gắn kết phát triển kinh tế với quốc phòng, an ninh trong mọi hoàn cảnh.",
     "optionRationales": [
       "Sai: Đường Trường Sơn trên bộ và trên biển là cầu nối trực tiếp gắn chặt kinh tế miền Bắc với nhu cầu chiến đấu của chiến trường miền Nam.",
-      "Sai: Đoàn 759 vận chuyển bằng “tàu không số” bí mật nhằm chi viện vũ khí, không nhằm thay thế chiến tranh du kích bằng hạm đội hải quân.",
+      "Sai: Đoàn 759 vận chuyển bằng \"tàu không số\" bí mật nhằm chi viện vũ khí, không nhằm thay thế chiến tranh du kích bằng hạm đội hải quân.",
       "Đúng: Chủ động thiết lập mạng lưới chi viện chiến lược song song với xây dựng kinh tế giúp hậu phương luôn sẵn sàng tiếp sức cho tiền tuyến.",
       "Sai: Đây là các tuyến vận tải quân sự bí mật do Nhà nước và Quân đội trực tiếp tổ chức, không phải giao thương tư nhân."
     ],
@@ -5680,16 +5680,16 @@ window.QUIZ_DATA.lsd.push(
     "question": "Nguyên nhân cốt lõi nào giải thích vì sao đế quốc Mỹ dù đổ nhiều tiền của, cố vấn và chiến thuật hiện đại vẫn thất bại trong chiến lược “Chiến tranh đặc biệt” (1961–1965)?",
     "options": [
       "Do Mỹ thiếu ưu thế về hỏa lực không quân và phương tiện cơ giới so với quân giải phóng.",
-      "Do các nước Tây Âu đồng loạt đem quân hỗ trợ trực tiếp cho Mặt trận Dân tộc giải phóng.",
-      "Do miền Bắc đã hoàn thành công nghiệp hóa hiện đại và sản xuất đủ máy bay phản lực.",
+      "Do phong trào phản chiến ở Mỹ đã buộc Washington cắt đứt viện trợ cho Sài Gòn từ năm 1963.",
+      "Do miền Bắc đã hoàn tất công nghiệp hóa hiện đại và tự chủ sản xuất vũ khí hạng nặng từ năm 1961.",
       "Do bản chất xâm lược phi nghĩa, công cụ quân đội Sài Gòn rệu rã và vấp phải chiến tranh nhân dân."
     ],
     "answer": 3,
     "explanation": "Trong chiến lược “Chiến tranh đặc biệt”, Mỹ nắm ưu thế lớn về tiền của, vũ khí, trực thăng và xe thiết giáp, nhưng lại dựa vào một công cụ chính trị - quân sự yếu kém là chính quyền Sài Gòn thường xuyên đảo chính, lục đục (đỉnh điểm là vụ lật đổ anh em Diệm - Nhu tháng 11/1963). Quan trọng hơn, chiến tranh xâm lược phi nghĩa và thủ đoạn dồn dân lập “ấp chiến lược” đã kích động sự phản kháng đồng bộ của toàn dân theo thế trận ba mũi giáp công trên cả ba vùng chiến lược.",
     "optionRationales": [
       "Sai: Quân đội Mỹ - Sài Gòn nắm ưu thế vượt trội về không quân, trực thăng và xe bọc thép so với lực lượng cách mạng miền Nam giai đoạn 1961–1965.",
-      "Sai: Không có nước Tây Âu nào đem quân tham chiến ủng hộ Mặt trận Dân tộc giải phóng miền Nam Việt Nam.",
-      "Sai: Giai đoạn 1961–1965 miền Bắc mới bắt đầu thực hiện Kế hoạch 5 năm lần thứ nhất, chưa hoàn thành công nghiệp hóa hiện đại hay tự sản xuất máy bay phản lực.",
+      "Sai: Giai đoạn 1963–1965 Mỹ vẫn tăng cường mạnh viện trợ quân sự và chuẩn bị ồ ạt đổ quân chiến đấu vào miền Nam chứ chưa cắt viện trợ.",
+      "Sai: Giai đoạn 1961–1965 miền Bắc mới bắt đầu thực hiện Kế hoạch 5 năm lần thứ nhất, chưa hoàn tất công nghiệp hóa hiện đại.",
       "Đúng: Mâu thuẫn nội tại của chính quyền tay sai phi nghĩa cộng với sức mạnh chiến tranh nhân dân sáng tạo là nguyên nhân gốc rễ đánh bại “Chiến tranh đặc biệt”."
     ],
     "misconceptionTags": [
@@ -5871,10 +5871,10 @@ window.QUIZ_DATA.lsd.push(
     "tag": "khang-chien-1945-1975",
     "question": "So với Hội nghị Trung ương 11 (3/1965), nội dung trọng tâm được Hội nghị Trung ương 12 khóa III (12/1965) bổ sung và khẳng định rõ hơn là gì?",
     "options": [
-      "Quyết định chuyển toàn bộ nền kinh tế miền Bắc từ thời chiến sang thời bình khôi phục sản xuất.",
+      "Quyết định chuyển nền kinh tế miền Bắc từ thời chiến sang thời bình để ưu tiên khôi phục sản xuất.",
       "Đánh giá bản chất chiến tranh cục bộ khi Mỹ tăng quân ồ ạt vẫn ở thế thua và đề ra quyết tâm đánh thắng.",
-      "Chủ trương rút lui toàn bộ lực lượng vũ trang giải phóng lên vùng rừng núi để tránh giao tranh.",
-      "Kêu gọi ngừng ngay các trận đánh lớn để mở hội nghị hòa bình bốn bên ngay trong đầu năm 1966."
+      "Chủ trương đưa các đơn vị chủ lực giải phóng rút lên vùng rừng núi để tránh tổn thất giao tranh.",
+      "Đề nghị tạm giảm các trận đánh lớn để mở sớm mặt trận đàm phán ngoại giao ngay đầu năm 1966."
     ],
     "answer": 1,
     "explanation": "Hội nghị Trung ương 11 (3/1965) họp khi Mỹ mới bắt đầu đổ quân chiến đấu và leo thang đánh phá miền Bắc, chủ yếu quyết định chuyển miền Bắc sang thời chiến và phát động kháng chiến chống Mỹ trên cả nước. Đến cuối năm 1965, khi Mỹ tăng quân ồ ạt đẩy mạnh “Chiến tranh cục bộ”, Hội nghị Trung ương 12 (12/1965) đi sâu phân tích tương quan lực lượng, khẳng định Mỹ vẫn lâm vào “thế thua, thế bị động” và đề ra đường lối đánh bại chiến lược mới này. Hai hội nghị bổ sung chặt chẽ cho nhau, hoàn chỉnh đường lối chống Mỹ trong giai đoạn cả nước có chiến tranh.",
@@ -5903,18 +5903,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "khang-chien-1945-1975",
     "question": "Vì sao phải đến Hội nghị Trung ương 13 khóa III (1/1967), Đảng mới chính thức mở mặt trận ngoại giao thực hiện phương châm “vừa đánh vừa đàm”?",
     "options": [
-      "Vì đến năm 1967 chính quyền Sài Gòn đã hoàn toàn sụp đổ và không còn quân đội Mỹ hỗ trợ.",
-      "Vì Việt Nam buộc phải chấp nhận rút khỏi mặt trận quân sự theo sức ép của các nước lớn.",
+      "Vì đến đầu năm 1967 chính quyền Sài Gòn đã rơi vào khủng hoảng nghiêm trọng và mất sự hỗ trợ từ Mỹ.",
+      "Vì ta cần thu hẹp dần mặt trận quân sự nhằm giảm sức ép từ dư luận hòa bình của các nước lớn.",
       "Vì ta đã giành thắng lợi lớn qua các mùa khô, tạo thế chiến trường vững chắc làm hậu thuẫn ngoại giao.",
-      "Vì trước năm 1967 Việt Nam Dân chủ Cộng hòa chưa thiết lập quan hệ ngoại giao với nước nào."
+      "Vì trước năm 1967 nước ta chưa có kinh nghiệm đàm phán tại các diễn đàn ngoại giao quốc tế lớn."
     ],
     "answer": 2,
     "explanation": "Đầu năm 1967, sau khi đánh bại cuộc phản công mùa khô lần thứ nhất (1965–1966) và đang bẻ gãy mùa khô lần thứ hai (1966–1967) của Mỹ, quân dân ta đã giữ vững thế chủ động trên chiến trường. Đúng thời điểm này, Hội nghị Trung ương 13 (1/1967) chủ trương đẩy mạnh đấu tranh ngoại giao thành một mặt trận độc lập, phối hợp nhịp nhàng với quân sự và chính trị. Nhờ có thực lực chiến trường làm điểm tựa, ta chủ động tiến công ngoại giao, tranh thủ tối đa dư luận tiến bộ thế giới và cô lập chính quyền Mỹ.",
     "optionRationales": [
-      "Sai: Đầu năm 1967 Mỹ vẫn còn hơn 40 vạn quân chiến đấu ở miền Nam và chính quyền Sài Gòn chưa hề sụp đổ.",
-      "Sai: Mở mặt trận ngoại giao là để phối hợp tiến công cùng mặt trận quân sự và chính trị (“đánh đi đôi với đàm”), không phải từ bỏ đấu tranh quân sự.",
+      "Sai: Đầu năm 1967 Mỹ vẫn còn hơn 40 vạn quân chiến đấu ở miền Nam và tiếp tục hậu thuẫn mạnh cho chính quyền Sài Gòn.",
+      "Sai: Mở mặt trận ngoại giao là để phối hợp tiến công cùng quân sự và chính trị (\"đánh đi đôi với đàm\"), không phải thu hẹp mặt trận quân sự.",
       "Đúng: Đấu tranh ngoại giao muốn đạt hiệu quả phải xuất phát từ thắng lợi thực tế trên chiến trường nhằm tạo thế và lực trên bàn đàm phán.",
-      "Sai: Nước ta đã đặt quan hệ ngoại giao với Trung Quốc, Liên Xô và các nước dân chủ nhân dân Đông Âu ngay từ năm 1950."
+      "Sai: Trước đó Việt Nam đã tích lũy nhiều kinh nghiệm ngoại giao lớn, tiêu biểu là Hội nghị Giơnevơ năm 1954 về Đông Dương."
     ],
     "misconceptionTags": [
       "timing-error",
@@ -5935,16 +5935,16 @@ window.QUIZ_DATA.lsd.push(
     "tag": "khang-chien-1945-1975",
     "question": "So với chiến lược “Chiến tranh đặc biệt” (1961–1965), chiến lược “Việt Nam hóa chiến tranh” (1969–1973) của Mỹ có điểm khác biệt nổi bật nào?",
     "options": [
-      "Không còn sử dụng lực lượng quân đội Sài Gòn làm nòng cốt cho các cuộc hành quân bình định.",
-      "Chấm dứt toàn bộ mọi hoạt động viện trợ tài chính và vũ khí hiện đại cho chính quyền Sài Gòn.",
-      "Giới hạn chiến tranh hoàn toàn trong phạm vi phía nam vĩ tuyến 17, không đánh sang nước láng giềng.",
+      "Không còn đặt quân đội Sài Gòn làm lực lượng nòng cốt trong các cuộc hành quân bình định nông thôn.",
+      "Cắt giảm mạnh nguồn viện trợ tài chính và vũ khí hiện đại dành cho quân đội chính quyền Sài Gòn.",
+      "Thu hẹp phạm vi tác chiến về phía nam vĩ tuyến 17, không mở rộng chiến tranh sang nước láng giềng.",
       "Diễn ra khi Mỹ buộc phải rút dần quân chiến đấu, kết hợp thủ đoạn ngoại giao và mở rộng sang Đông Dương."
     ],
     "answer": 3,
     "explanation": "Điểm giống nhau giữa “Chiến tranh đặc biệt” và “Việt Nam hóa chiến tranh” là đều sử dụng quân đội Sài Gòn làm lực lượng nòng cốt dưới sự cố vấn và viện trợ Mỹ (“dùng người Việt đánh người Việt”). Tuy nhiên, “Việt Nam hóa chiến tranh” mang bối cảnh khác biệt sâu sắc: Mỹ phải vừa đánh vừa rút dần quân viễn chinh sau Mậu Thân 1968, mở rộng chiến tranh sang Lào và Campuchia (“Đông Dương hóa chiến tranh”), đồng thời ráo riết thực hiện ngoại giao nước lớn để cô lập Việt Nam.",
     "optionRationales": [
       "Sai: Cả hai chiến lược đều đặt quân đội Sài Gòn làm xương sống và lực lượng tác chiến chính trên bộ.",
-      "Sai: Trong “Việt Nam hóa chiến tranh”, Mỹ vẫn đổ lượng viện trợ tài chính, vũ khí khổng lồ và tiếp tục yểm trợ tối đa bằng không quân, hải quân.",
+      "Sai: Trong \"Việt Nam hóa chiến tranh\", Mỹ vẫn đổ lượng viện trợ tài chính, vũ khí rất lớn và yểm trợ mạnh bằng không quân, hải quân.",
       "Sai: Ngược lại, Mỹ đã mở rộng chiến tranh xâm lược sang Campuchia (1970) và Lào (1971) nhằm cắt đứt tuyến đường Trường Sơn.",
       "Đúng: “Việt Nam hóa” diễn ra trong thế xuống thang rút quân, gắn với “Đông Dương hóa chiến tranh” và thủ đoạn ngoại giao xảo quyệt nhằm cô lập cách mạng ta."
     ],
@@ -5968,17 +5968,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Các phong trào “Ba sẵn sàng” của thanh niên, “Ba đảm đang” của phụ nữ và “Tay cày, tay súng” ở miền Bắc (1965–1972) có vai trò chiến lược gì đối với cả nước?",
     "options": [
       "Huy động tối đa sức người, sức của vừa chống chiến tranh phá hoại vừa bảo đảm chi viện miền Nam.",
-      "Thay thế hoàn toàn vai trò lãnh đạo sản xuất của các hợp tác xã và xí nghiệp công nghiệp quốc doanh.",
-      "Cho phép miền Bắc tập trung hoàn toàn cho hòa bình mà tạm ngừng cung cấp lương thực cho tiền tuyến.",
-      "Chuyển toàn bộ lực lượng dân quân tự vệ ra chiến đấu bên ngoài lãnh thổ biên giới quốc gia."
+      "Đảm nhận trực tiếp vai trò quản lý sản xuất của các hợp tác xã và xí nghiệp công nghiệp quốc doanh.",
+      "Giúp miền Bắc dồn sức khôi phục kinh tế thời bình, tạm giảm nhịp độ chi viện lương thực cho tiền tuyến.",
+      "Huy động lực lượng dân quân tự vệ miền Bắc sang phối hợp chiến đấu trực tiếp trên chiến trường nước ngoài."
     ],
     "answer": 0,
     "explanation": "Trước cuộc chiến tranh phá hoại ác liệt bằng không quân và hải quân của đế quốc Mỹ, miền Bắc phải thực hiện đồng thời hai nhiệm vụ: vừa sản xuất, chiến đấu bảo vệ hậu phương, vừa chi viện sức người, sức của cho tiền tuyến lớn miền Nam. Các phong trào như “Ba sẵn sàng”, “Ba đảm đang”, “Tay cày, tay súng”, “Tay búa, tay súng” đã khơi dậy chủ nghĩa anh hùng cách mạng quần chúng, giữ vững nhịp độ sản xuất, giao thông vận tải và thực hiện khẩu hiệu “Thóc không thiếu một cân, quân không thiếu một người”.",
     "optionRationales": [
       "Đúng: Những phong trào quần chúng này kết hợp chặt chẽ giữa chiến đấu bảo vệ hậu phương và giữ vững mạch máu sản xuất, chi viện cho tiền tuyến miền Nam.",
       "Sai: Các phong trào thi đua là động lực thúc đẩy hợp tác xã và nhà máy quốc doanh hoạt động hiệu quả chứ không thay thế bộ máy quản lý sản xuất.",
-      "Sai: Tinh thần trọng tâm của hậu phương miền Bắc giai đoạn này là sẵn sàng chi viện cao nhất cho miền Nam, hoàn toàn không ngừng cấp lương thực, vũ khí.",
-      "Sai: Dân quân tự vệ miền Bắc chủ yếu bám đất sản xuất, bảo vệ bầu trời và mục tiêu giao thông tại địa phương, không đưa toàn bộ ra nước ngoài."
+      "Sai: Tinh thần trọng tâm của hậu phương miền Bắc giai đoạn này là dốc sức chi viện cao nhất cho miền Nam, không giảm cấp lương thực, vũ khí.",
+      "Sai: Dân quân tự vệ miền Bắc chủ yếu bám đất sản xuất, bảo vệ bầu trời và mục tiêu giao thông tại địa phương."
     ],
     "misconceptionTags": [
       null,
@@ -5999,18 +5999,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "khang-chien-1945-1975",
     "question": "Tại sao Hội nghị Trung ương 21 khóa III (7/1973) kiên quyết khẳng định con đường cách mạng miền Nam sau Hiệp định Pari vẫn là con đường bạo lực cách mạng?",
     "options": [
-      "Vì Hiệp định Pari đã bị hủy bỏ ngay từ khi các bên vừa kết thúc lễ ký kết chính thức.",
+      "Vì Hiệp định Pari đã mất hiệu lực pháp lý ngay sau khi các bên kết thúc lễ ký kết tại Pháp.",
       "Vì chính quyền Sài Gòn được Mỹ hậu thuẫn liên tục phá hoại hiệp định và lấn chiếm vùng giải phóng.",
-      "Vì quân đội Mỹ không hề rút bất kỳ đơn vị bộ binh nào khỏi lãnh thổ miền Nam trong năm 1973.",
-      "Vì Đảng quyết định chấm dứt hoàn toàn việc vận dụng đấu tranh chính trị và pháp lý sau năm 1973."
+      "Vì quân chiến đấu Mỹ vẫn duy trì lực lượng bộ binh quy mô lớn tại miền Nam trong suốt năm 1973.",
+      "Vì Đảng đánh giá đấu tranh chính trị và pháp lý không còn phát huy tác dụng sau khi ký Hiệp định."
     ],
     "answer": 1,
     "explanation": "Mặc dù Mỹ buộc phải rút hết quân chiến đấu khỏi miền Nam sau Hiệp định Pari (27/1/1973), đế quốc Mỹ vẫn giữ lại cố vấn và viện trợ mạnh để chính quyền Nguyễn Văn Thiệu tiến hành chiến dịch “tràn ngập lãnh thổ”, lấn chiếm vùng giải phóng. Trước thực tế đó, Hội nghị Trung ương 21 (7/1973) kịp thời khắc phục tư tưởng do dự, ảo tưởng hòa bình, khẳng định con đường cách mạng miền Nam vẫn là con đường bạo lực cách mạng, kiên quyết phản công và tiến công trên cả ba mặt trận quân sự, chính trị, ngoại giao.",
     "optionRationales": [
-      "Sai: Hiệp định Pari vẫn có hiệu lực pháp lý quốc tế và buộc Mỹ phải rút hết quân chiến đấu, vấn đề là phía Mỹ - Sài Gòn cố tình vi phạm nhiều điều khoản.",
+      "Sai: Hiệp định Pari vẫn có hiệu lực pháp lý quốc tế và buộc Mỹ phải rút quân chiến đấu, vấn đề là phía Mỹ - Sài Gòn cố tình vi phạm nhiều điều khoản.",
       "Đúng: Do Mỹ - Thiệu tiếp tục vi phạm hiệp định, mở rộng bình định và lấn chiếm, cách mạng miền Nam phải dùng bạo lực cách mạng để bảo vệ và phát triển thành quả.",
       "Sai: Thực tế đến ngày 29/3/1973, người lính Mỹ cuối cùng đã phải rút khỏi miền Nam Việt Nam theo đúng điều khoản Hiệp định Pari.",
-      "Sai: Hội nghị TW 21 vẫn nhấn mạnh kết hợp chặt chẽ cả ba mặt trận chính trị, quân sự và ngoại giao chứ không loại bỏ đấu tranh chính trị, pháp lý."
+      "Sai: Hội nghị TW 21 vẫn nhấn mạnh kết hợp chặt chẽ cả ba mặt trận chính trị, quân sự và ngoại giao chứ không gạt bỏ đấu tranh chính trị, pháp lý."
     ],
     "misconceptionTags": [
       "concept-confusion",
@@ -6031,18 +6031,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "khang-chien-1945-1975",
     "question": "Trong kế hoạch chiến lược giải phóng miền Nam đề ra tại Hội nghị Bộ Chính trị (12/1974 – 1/1975), yếu tố linh hoạt nhất thể hiện tư duy dự báo thời cơ của Đảng là gì?",
     "options": [
-      "Ấn định cứng nhắc thời điểm giải phóng hoàn toàn phải kéo dài sang tận cuối năm 1978.",
-      "Hoãn vô thời hạn việc tiến công đô thị cho đến khi Liên Hợp Quốc ra nghị quyết mới.",
+      "Xác định cố định kế hoạch giải phóng miền Nam phải hoàn tất chậm nhất vào cuối năm 1978.",
+      "Trì hoãn việc tiến công các đô thị lớn để chờ kết quả biểu quyết mới từ diễn đàn quốc tế.",
       "Dự kiến giải phóng trong hai năm 1975–1976 nhưng sẵn sàng dứt điểm ngay năm 1975 nếu có thời cơ.",
-      "Chỉ giải phóng riêng vùng nông thôn rừng núi để duy trì lâu dài thế chia cắt hai chính quyền."
+      "Ưu tiên giải phóng vùng nông thôn rừng núi nhằm củng cố thế cầm cự hai chính quyền lâu dài."
     ],
     "answer": 2,
     "explanation": "Tại Hội nghị Bộ Chính trị đợt 2 (18/12/1974 – 8/1/1975), Đảng đề ra kế hoạch cơ bản giải phóng hoàn toàn miền Nam trong hai năm 1975 và 1976 để bảo đảm chắc thắng và chuẩn bị lực lượng chu đáo. Tuy nhiên, Đảng đồng thời đặt ra kế hoạch linh hoạt: nếu thời cơ đến vào đầu hoặc cuối năm 1975 thì lập tức giải phóng miền Nam ngay trong năm 1975. Chính sự chủ động cả hai phương án này giúp Bộ Chính trị phản ứng thần tốc ngay sau thắng lợi Tây Nguyên và Huế – Đà Nẵng.",
     "optionRationales": [
-      "Sai: Kế hoạch cơ bản là hai năm 1975–1976, hoàn toàn không dự kiến kéo dài chiến tranh đến năm 1978.",
-      "Sai: Đường lối của Đảng luôn giữ vững độc lập tự chủ, không chờ đợi nghị quyết bên ngoài để quyết định vận mệnh giải phóng đất nước.",
+      "Sai: Kế hoạch cơ bản là hai năm 1975–1976, không dự kiến kéo dài chiến tranh đến năm 1978.",
+      "Sai: Đường lối của Đảng luôn giữ vững độc lập tự chủ, không chờ đợi nghị quyết bên ngoài để quyết định thời điểm giải phóng đất nước.",
       "Đúng: Phương án “hai năm 1975–1976, nhưng nếu thời cơ đến thì giải phóng ngay trong năm 1975” là đỉnh cao của nghệ thuật dự báo thời cơ.",
-      "Sai: Mục tiêu chiến lược của Hội nghị Bộ Chính trị là giải phóng hoàn toàn miền Nam, thống nhất đất nước chứ không duy trì hai chính quyền."
+      "Sai: Mục tiêu chiến lược của Hội nghị Bộ Chính trị là giải phóng miền Nam, thống nhất đất nước chứ không duy trì hai chính quyền."
     ],
     "misconceptionTags": [
       "timing-error",
@@ -6065,7 +6065,7 @@ window.QUIZ_DATA.lsd.push(
     "options": [
       "Vây lấn lâu dài suốt nhiều tháng để làm suy kiệt dần nguồn tiếp tế của quân đội Sài Gòn.",
       "Chủ yếu dựa vào lực lượng du kích mật trong nội thành mà không sử dụng quân chủ lực.",
-      "Pháo kích hủy diệt toàn bộ trung tâm thành phố trước khi đưa bộ binh vào tiếp quản.",
+      "Pháo kích dữ dội vào trung tâm hành chính đô thị trước khi cho bộ binh tiến vào tiếp quản thành phố.",
       "Hợp đồng binh chủng quy mô lớn, năm cánh quân tiến công thần tốc vào năm mục tiêu đầu não."
     ],
     "answer": 3,
@@ -6073,7 +6073,7 @@ window.QUIZ_DATA.lsd.push(
     "optionRationales": [
       "Sai: Phương châm chiến dịch là đánh thần tốc, dứt điểm nhanh trước mùa mưa chứ không vây lấn kéo dài nhiều tháng.",
       "Sai: Lực lượng chủ lực hợp đồng binh chủng giữ vai trò mũi đột phá quyết định, phối hợp với lực lượng tại chỗ và quần chúng nổi dậy.",
-      "Sai: Bộ Chính trị và Bộ Chỉ huy chiến dịch chỉ đạo tiến công chính xác vào đầu não địch để hạn chế tối đa thương vong dân thường và bảo vệ thành phố.",
+      "Sai: Bộ Chính trị và Bộ Chỉ huy chiến dịch chỉ đạo tiến công chính xác vào đầu não địch để hạn chế thương vong dân thường và bảo vệ thành phố.",
       "Đúng: Năm cánh quân hợp đồng binh chủng tiến công đồng loạt vào năm mục tiêu trọng yếu, kết thúc chiến tranh lúc 11 giờ 30 phút ngày 30/4/1975."
     ],
     "misconceptionTags": [
@@ -6129,15 +6129,15 @@ window.QUIZ_DATA.lsd.push(
     "options": [
       "Đưa nhượng bộ tối đa ngay trên bàn đàm phán trước khi củng cố được thực lực ở trong nước.",
       "Giữ vững độc lập tự chủ, lấy thực lực bên trong làm hậu thuẫn và biết giành thắng lợi từng bước.",
-      "Tránh đối thoại quốc tế kéo dài vì ngoại giao không thể đóng góp vào việc giải quyết xung đột.",
-      "Phụ thuộc hoàn toàn vào kết quả thương lượng giữa các cường quốc để bảo đảm an ninh quốc gia."
+      "Hạn chế đối thoại quốc tế kéo dài vì ngoại giao ít phát huy hiệu quả trong giải quyết tranh chấp.",
+      "Đặt niềm tin chủ yếu vào sự dàn xếp giữa các cường quốc để bảo đảm an ninh và chủ quyền quốc gia."
     ],
     "answer": 1,
     "explanation": "Cuộc đàm phán Pari kéo dài gần 5 năm cho thấy ngoại giao Việt Nam luôn kiên định nguyên tắc độc lập dân tộc, lấy thắng lợi quân sự trên chiến trường làm điểm tựa để giữ thế chủ động thương lượng. Đồng thời, nghệ thuật “giành thắng lợi từng bước” — thực hiện bước “đánh cho Mỹ cút” tại Hiệp định Pari 1973 để tạo tiền đề “đánh cho ngụy nhào” năm 1975 — để lại bài học lớn cho đối ngoại hiện nay: kết hợp nguyên tắc bất biến với sách lược mềm dẻo trên nền tảng thực lực quốc gia vững mạnh.",
     "optionRationales": [
       "Sai: Nhượng bộ vô nguyên tắc khi thiếu thực lực sẽ đánh mất lợi ích cốt lõi và rơi vào thế bị động trước sức ép bên ngoài.",
       "Đúng: Thực lực bên trong, bản lĩnh độc lập tự chủ và tư duy giành thắng lợi từng bước là bài học xuyên suốt từ đàm phán Pari đến ngoại giao hiện đại.",
-      "Sai: Đảng luôn coi ngoại giao là một mặt trận chiến lược quan trọng nhằm hóa giải xung đột, tranh thủ sự ủng hộ và bảo vệ lợi ích quốc gia.",
+      "Sai: Đảng luôn coi ngoại giao là một mặt trận chiến lược quan trọng nhằm hóa giải xung đột, tranh thủ ủng hộ và bảo vệ lợi ích quốc gia.",
       "Sai: Lịch sử kháng chiến chống Mỹ khẳng định vận mệnh đất nước do chính nhân dân ta quyết định, không phó mặc cho sự dàn xếp giữa các nước lớn."
     ],
     "misconceptionTags": [
@@ -6159,15 +6159,15 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Thắng lợi giải phóng tỉnh Phước Long (6/1/1975) có ý nghĩa như một trận “trinh sát chiến lược” vì đã giúp Bộ Chính trị kiểm chứng điều cốt yếu nào trước khi mở Tổng tiến công?",
     "options": [
-      "Chứng minh không còn bất kỳ lực lượng quân sự nào của chính quyền Sài Gòn đóng ở vùng ven biển.",
-      "Chứng minh chiến trường Tây Nguyên không có tầm quan trọng bằng mặt trận đồng bằng sông Cửu Long.",
+      "Chứng minh quân đội Sài Gòn đã suy sụp mạnh, khó duy trì phòng thủ tại các tỉnh ven biển miền Trung.",
+      "Chứng minh mặt trận Tây Nguyên ít giữ vai trò trọng yếu hơn so với vùng đồng bằng sông Cửu Long.",
       "Chứng minh quân Sài Gòn đã suy yếu, không đủ sức tái chiếm và Mỹ khó quay lại can thiệp quân sự.",
-      "Chứng minh lực lượng vũ trang giải phóng chỉ có thể giành thắng lợi ở những huyện vùng sâu, vùng xa."
+      "Chứng minh lực lượng giải phóng mới chỉ phù hợp tiến công ở các địa bàn huyện vùng sâu, vùng xa."
     ],
     "answer": 2,
     "explanation": "Trước khi hạ quyết tâm cuối cùng tại Hội nghị Bộ Chính trị đợt 2 (12/1974 – 1/1975), Đảng vẫn cần kiểm chứng hai yếu tố nhạy cảm: khả năng phản kích của quân đội Sài Gòn và phản ứng của Mỹ khi một tỉnh trọng yếu thất thủ. Chiến thắng Phước Long (6/1/1975) — tỉnh đầu tiên hoàn toàn giải phóng ngay sát Sài Gòn — đã trả lời rõ: quân đội Sài Gòn suy yếu nghiêm trọng không thể tái chiếm, còn Mỹ chỉ phản ứng yếu ớt bằng tuyên bố ngoại giao. Nhờ đó, Đảng có cơ sở thực tiễn vững chắc để hoạch định thời cơ giải phóng miền Nam.",
     "optionRationales": [
-      "Sai: Quân đội Sài Gòn vẫn còn giữ lực lượng rất lớn ở các đô thị và tỉnh ven biển miền Trung (như Đà Nẵng, Huế) sau trận Phước Long.",
+      "Sai: Sau trận Phước Long, quân đội Sài Gòn vẫn còn giữ lực lượng rất lớn ở các đô thị và tỉnh ven biển miền Trung như Huế, Đà Nẵng.",
       "Sai: Ngay sau Phước Long, Bộ Chính trị chọn Tây Nguyên làm hướng tiến công chiến lược chủ yếu đầu tiên của mùa Xuân 1975.",
       "Đúng: Chiến thắng Phước Long xác nhận sự suy yếu của quân đội Sài Gòn và khả năng can thiệp trở lại rất thấp của Mỹ, giúp hạ quyết tâm chiến lược.",
       "Sai: Phước Long là một tỉnh lỵ trọng yếu nằm ngay phía bắc Sài Gòn, không phải chỉ là một huyện lẻ ở vùng sâu vùng xa."
@@ -6191,15 +6191,15 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Khi Mỹ triển khai “Việt Nam hóa chiến tranh” đi liền với “Đông Dương hóa chiến tranh” (1969–1971), vì sao việc tổ chức Hội nghị cấp cao ba nước Đông Dương (4/1970) là đối sách tất yếu?",
     "options": [
-      "Nhằm giải thể quân đội riêng của từng nước để lập một chính phủ thống nhất toàn bán đảo.",
-      "Nhằm thuyết phục Mỹ chuyển toàn bộ cuộc chiến tranh từ Việt Nam sang lãnh thổ nước láng giềng.",
-      "Nhằm thay thế hoàn toàn nhiệm vụ xây dựng hậu phương miền Bắc trong giai đoạn cuối cuộc chiến.",
+      "Nhằm hợp nhất quân đội riêng của từng nước thành một chính phủ liên bang chung trên bán đảo.",
+      "Nhằm kéo giãn sự chú ý của Mỹ để chuyển trọng tâm chiến tranh sang lãnh thổ hai nước láng giềng.",
+      "Nhằm giảm bớt vai trò chi viện của hậu phương miền Bắc trong giai đoạn quyết định của cuộc chiến.",
       "Nhằm tạo mặt trận đoàn kết chung đánh bại âm mưu chia rẽ và cắt đứt tuyến chi viện Trường Sơn."
     ],
     "answer": 3,
     "explanation": "Trong chiến lược “Việt Nam hóa chiến tranh”, đế quốc Mỹ mở rộng xâm lược sang Campuchia (3/1970) và Lào (đỉnh điểm là hành quân Lam Sơn 719 đầu năm 1971) nhằm bao vây, cô lập cách mạng miền Nam và bóp nghẹt tuyến chi viện chiến lược Trường Sơn. Trước âm mưu biến cả Đông Dương thành một chiến trường thống nhất của địch, Hội nghị cấp cao ba nước Đông Dương (24–25/4/1970) đã củng cố liên minh chiến đấu Việt Nam – Lào – Campuchia. Nhờ đó, quân dân ba nước phối hợp đập tan các cuộc hành quân quy mô lớn của Mỹ - Sài Gòn.",
     "optionRationales": [
-      "Sai: Việt Nam luôn tôn trọng độc lập, chủ quyền riêng của Lào và Campuchia chứ không bao giờ chủ trương sáp nhập thành một chính phủ chung.",
+      "Sai: Việt Nam luôn tôn trọng độc lập, chủ quyền riêng của Lào và Campuchia chứ không chủ trương sáp nhập thành một chính phủ liên bang chung.",
       "Sai: Liên minh ba nước nhằm đánh bại chiến tranh mở rộng của Mỹ, bảo vệ độc lập cả ba dân tộc chứ không đẩy chiến tranh sang nước bạn.",
       "Sai: Hậu phương miền Bắc vẫn giữ vai trò chi viện quyết định nhất cho chiến trường miền Nam xuyên suốt tới năm 1975.",
       "Đúng: Trước mưu đồ “Đông Dương hóa chiến tranh”, đoàn kết chiến đấu ba nước là đối sách then chốt để bảo vệ hành lang Trường Sơn và đánh bại địch."
@@ -6225,8 +6225,8 @@ window.QUIZ_DATA.lsd.push(
     "options": [
       "Kết hợp sức mạnh dân tộc với sức mạnh thời đại trên cơ sở kiên định độc lập, tự chủ trong đường lối.",
       "Ưu tiên liên minh với một phía cường quốc để đổi lấy cam kết bảo đảm an ninh lâu dài.",
-      "Tạm hoãn mọi quyết sách quân sự lớn tại chiến trường miền Nam cho tới khi các nước lớn hòa giải.",
-      "Dựa chủ yếu vào nguồn lực vật chất bên ngoài và coi nhẹ vai trò chiến đấu tự lực của nhân dân."
+      "Chủ động điều chỉnh chậm nhịp độ các chiến dịch lớn tại miền Nam để chờ hai nước lớn hòa giải.",
+      "Đặt trọng tâm vào nguồn viện trợ bên ngoài nhằm giảm sức ép huy động nguồn lực trong nhân dân."
     ],
     "answer": 0,
     "explanation": "Thập niên 1960–1970, mâu thuẫn Xô – Trung diễn ra căng thẳng, tạo thách thức đối ngoại vô cùng nhạy cảm cho cuộc kháng chiến chống Mỹ của Việt Nam. Nhờ đường lối đối ngoại khéo léo, giữ vững độc lập, tự chủ, không ngả hẳn về bên nào và kiên trì mục tiêu thống nhất đất nước, Đảng đã tranh thủ được sự giúp đỡ to lớn cả từ Liên Xô, Trung Quốc lẫn phong trào phản chiến ngay trong lòng nước Mỹ. Đây là minh chứng sinh động cho bài học kết hợp sức mạnh dân tộc với sức mạnh thời đại.",

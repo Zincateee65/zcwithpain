@@ -4177,7 +4177,7 @@ window.QUIZ_DATA.lsd.push(
     "options": [
       "Chủ trương chuyển hướng chiến lược từ bảo vệ biên giới sang mở rộng chiến tranh sang lãnh thổ láng giềng.",
       "Quyết tâm chính nghĩa huy động sức mạnh toàn dân tộc tự vệ, bảo vệ độc lập và chủ quyền Tổ quốc.",
-      "Biện pháp tạm thời nhằm thay thế hoàn toàn nhiệm vụ xây dựng kinh tế bằng cơ chế thời chiến lâu dài.",
+      "Biện pháp nhằm chuyển trọng tâm cả nước sang cơ chế thời chiến, tạm thu hẹp kế hoạch xây dựng kinh tế.",
       "Hệ quả trực tiếp từ việc Việt Nam không nhận được sự ủng hộ ngoại giao của cộng đồng quốc tế."
     ],
     "answer": 1,
@@ -4185,7 +4185,7 @@ window.QUIZ_DATA.lsd.push(
     "optionRationales": [
       "Sai: Việt Nam không có chủ trương mở rộng chiến tranh sang lãnh thổ nước khác mà thực hiện chiến đấu tự vệ chính đáng ngay trên địa bàn biên giới bị xâm phạm.",
       "Đúng: Lệnh Tổng động viên ngày 5/3/1979 khẳng định ý chí quật cường, huy động sức mạnh toàn dân để bảo vệ vững chắc độc lập, chủ quyền và toàn vẹn lãnh thổ Việt Nam.",
-      "Sai: Trong bối cảnh hai đầu biên giới bị uy hiếp, Đảng vẫn xác định song hành nhiệm vụ xây dựng chủ nghĩa xã hội và bảo vệ Tổ quốc, không từ bỏ hoàn toàn mục tiêu xây dựng kinh tế.",
+      "Sai: Trong bối cảnh hai đầu biên giới bị uy hiếp, Đảng vẫn xác định song hành hai nhiệm vụ chiến lược là xây dựng chủ nghĩa xã hội và bảo vệ Tổ quốc, không thu hẹp mục tiêu xây dựng kinh tế thành cơ chế thời chiến.",
       "Sai: Cuộc chiến đấu tự vệ chính nghĩa của Việt Nam đã nhận được sự đồng tình, ủng hộ rộng rãi từ dư luận tiến bộ trên thế giới và các nước xã hội chủ nghĩa anh em."
     ],
     "misconceptionTags": [
@@ -4207,16 +4207,16 @@ window.QUIZ_DATA.lsd.push(
     "tag": "doi-moi-1975-nay",
     "question": "Điểm khác biệt căn bản về nội dung giữa bước đột phá thứ hai (Hội nghị Trung ương 8 khóa V, 6/1985) so với bước đột phá thứ nhất (Hội nghị Trung ương 6 khóa IV, 8/1979) là gì?",
     "options": [
-      "Trung ương 6 khóa IV bàn về kinh tế đối ngoại, còn Trung ương 8 khóa V chỉ bàn về nông nghiệp.",
-      "Trung ương 6 khóa IV đòi xóa bỏ ngay hợp tác xã, còn Trung ương 8 khóa V chủ trương củng cố bao cấp.",
+      "Trung ương 6 khóa IV bàn về mở rộng kinh tế đối ngoại, còn Trung ương 8 khóa V trọng tâm về công nghiệp nhẹ.",
+      "Trung ương 6 khóa IV nhấn mạnh chấn chỉnh giá – lương – tiền, còn Trung ương 8 khóa V tháo gỡ cho sản xuất.",
       "Trung ương 6 khóa IV tháo gỡ cho sản xuất bung ra, còn Trung ương 8 khóa V đánh thẳng vào giá – lương – tiền.",
       "Trung ương 6 khóa IV đề ra ba chương trình lớn, còn Trung ương 8 khóa V xác lập mô hình kinh tế thị trường."
     ],
     "answer": 2,
     "explanation": "Hội nghị Trung ương 6 khóa IV (8/1979) chủ yếu khắc phục các khuyết điểm, tháo gỡ những rào cản cục bộ để sản xuất 'bung ra' nhưng vẫn trong khuôn khổ cơ chế cũ. Đến Hội nghị Trung ương 8 khóa V (6/1985), Đảng tiến thêm một bước dài về nhận thức lý luận khi dứt khoát chủ trương xóa bỏ cơ chế tập trung quan liêu, bao cấp thông qua khâu đột phá giá – lương – tiền và thừa nhận sản xuất hàng hóa.",
     "optionRationales": [
-      "Sai: Cả hai hội nghị đều trọng tâm tháo gỡ nút thắt kinh tế trong nước; Trung ương 8 khóa V bàn toàn diện về giá – lương – tiền chứ không giới hạn ở nông nghiệp.",
-      "Sai: Trung ương 6 khóa IV không đòi xóa bỏ hợp tác xã, và Trung ương 8 khóa V ngược lại chủ trương xóa bỏ bao cấp chứ không phải củng cố cơ chế bao cấp.",
+      "Sai: Cả hai hội nghị đều trọng tâm tháo gỡ nút thắt kinh tế trong nước; Trung ương 6 khóa IV không bàn chủ yếu về đối ngoại, còn Trung ương 8 khóa V đột phá về giá – lương – tiền chứ không phải công nghiệp nhẹ.",
+      "Sai: Phương án này hoán đổi nội dung hai hội nghị: Trung ương 6 khóa IV (8/1979) mới tháo gỡ cho sản xuất \"bung ra\", còn Trung ương 8 khóa V (6/1985) mới đặt trọng tâm xóa bao cấp qua giá – lương – tiền.",
       "Đúng: Sự tiến triển từ TW 6 khóa IV ('bung ra' cục bộ) sang TW 8 khóa V (xóa bao cấp qua giá – lương – tiền, thừa nhận sản xuất hàng hóa) đánh dấu bước chuyển căn bản trong tư duy kinh tế.",
       "Sai: Ba chương trình kinh tế lớn thuộc Kết luận Bộ Chính trị khóa V (8/1986), còn khái niệm mô hình kinh tế thị trường định hướng XHCN được xác lập tại Đại hội IX (2001)."
     ],
@@ -4272,17 +4272,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Khi xác định hai nhiệm vụ chiến lược là xây dựng chủ nghĩa xã hội và bảo vệ Tổ quốc tại Đại hội V (3/1982), Đảng đã xác lập mối quan hệ ưu tiên giữa hai nhiệm vụ này như thế nào?",
     "options": [
       "Đặt xây dựng chủ nghĩa xã hội lên hàng đầu nhưng không một phút lơi lỏng nhiệm vụ bảo vệ Tổ quốc.",
-      "Tạm gác xây dựng chủ nghĩa xã hội để tập trung toàn bộ lực lượng cho chiến tranh biên giới hai đầu.",
+      "Đặt nhiệm vụ bảo vệ Tổ quốc lên hàng đầu và điều chỉnh tiến độ xây dựng kinh tế ở các vùng trọng điểm.",
       "Đặt nhiệm vụ đối ngoại lên vị trí trung tâm nhằm sớm phá thế bao vây, cô lập và cấm vận quốc tế.",
-      "Tách biệt hoàn toàn công cuộc phát triển kinh tế miền Nam với nhiệm vụ củng cố quốc phòng miền Bắc."
+      "Phân định hai nhiệm vụ theo địa bàn, ưu tiên kinh tế ở miền Nam và tập trung quốc phòng ở miền Bắc."
     ],
     "answer": 0,
     "explanation": "Trước tình hình đất nước vừa có hòa bình, vừa phải đối mặt với kiểu chiến tranh phá hoại nhiều mặt và nguy cơ xung đột biên giới, Đại hội V (3/1982) khẳng định hai nhiệm vụ chiến lược có quan hệ mật thiết với nhau. Trong đó, Đảng nhấn mạnh phải đặt nhiệm vụ xây dựng chủ nghĩa xã hội lên hàng đầu nhằm tạo thực lực kinh tế – xã hội vững mạnh, đồng thời không một phút lơi lỏng nhiệm vụ bảo vệ Tổ quốc.",
     "optionRationales": [
       "Đúng: Đại hội V xác định xây dựng CNXH là nhiệm vụ hàng đầu, gắn kết chặt chẽ và không được lơi lỏng nhiệm vụ sẵn sàng chiến đấu bảo vệ Tổ quốc XHCN.",
-      "Sai: Đại hội V không chủ trương tạm gác xây dựng chủ nghĩa xã hội; ngược lại coi phát triển kinh tế, ổn định đời sống nhân dân là yếu tố quyết định bảo vệ chế độ.",
+      "Sai: Đại hội V xác định nhiệm vụ hàng đầu là xây dựng chủ nghĩa xã hội nhằm tạo thực lực vững mạnh, đồng thời không một phút lơi lỏng bảo vệ Tổ quốc, chứ không đảo ngược thứ tự ưu tiên.",
       "Sai: Đối ngoại là mặt trận hỗ trợ quan trọng chứ không được Đại hội V đặt lên trên hai nhiệm vụ chiến lược cơ bản của cách mạng Việt Nam.",
-      "Sai: Hai nhiệm vụ chiến lược được đặt trong chỉnh thể thống nhất trên phạm vi cả nước, không chia tách cục bộ theo ranh giới địa lý hai miền."
+      "Sai: Hai nhiệm vụ chiến lược được triển khai đồng bộ trong chỉnh thể thống nhất trên phạm vi cả nước, không phân chia cục bộ theo địa bàn hai miền Nam – Bắc."
     ],
     "misconceptionTags": [
       null,
@@ -4303,18 +4303,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "So với Đại hội IV (1976), vì sao Đại hội V (1982) chuyển hướng coi nông nghiệp là mặt trận hàng đầu và kết hợp phát triển nông nghiệp với công nghiệp nhẹ, công nghiệp nặng?",
     "options": [
-      "Vì Việt Nam đã hoàn thành xong hệ thống cơ sở công nghiệp nặng then chốt ngay trong kế hoạch 1976 – 1980.",
+      "Vì cơ sở vật chất công nghiệp nặng đã bước đầu đáp ứng nhu cầu nội địa sau kế hoạch 1976 – 1980.",
       "Vì thực tiễn thiếu lương thực và bế tắc công nghiệp hóa buộc phải đi từ lợi thế và nhu cầu cấp thiết.",
-      "Vì Hội đồng Tương trợ Kinh tế yêu cầu Việt Nam ngừng hẳn sản xuất công nghiệp để chuyên xuất khẩu lúa gạo.",
-      "Vì mô hình công nghiệp hóa ở các nước xã hội chủ nghĩa Đông Âu lúc đó đã hoàn toàn chuyển sang nông nghiệp."
+      "Vì Việt Nam chủ trương chuyển hẳn mô hình tăng trưởng sang xuất khẩu lúa gạo theo phân công của khối SEV.",
+      "Vì xu hướng chung của các nước xã hội chủ nghĩa đầu thập niên 1980 là ưu tiên phát triển kinh tế nông nghiệp."
     ],
     "answer": 1,
     "explanation": "Kế hoạch 5 năm 1976 – 1980 không đạt các chỉ tiêu công nghiệp nặng đề ra do thiếu vốn, thiếu năng lượng và vật tư, trong khi sản xuất lương thực chững lại khiến đời sống nhân dân gặp nhiều khó khăn. Từ thực tiễn đó, Đại hội V (1982) bước đầu điều chỉnh tư duy công nghiệp hóa phù hợp với chặng đường đầu tiên: lấy nông nghiệp làm mặt trận hàng đầu để giải quyết ăn, mặc, ở và tạo tích lũy cho phát triển công nghiệp về sau.",
     "optionRationales": [
-      "Sai: Đến năm 1982, nhiều công trình công nghiệp nặng còn dở dang và kế hoạch 1976–1980 không hoàn thành các mục tiêu công nghiệp hóa đã đề ra.",
+      "Sai: Kế hoạch 5 năm 1976 – 1980 không đạt các chỉ tiêu công nghiệp nặng đề ra; nhiều công trình còn dở dang, thiếu vốn và năng lượng, chưa thể đáp ứng nhu cầu nội địa.",
       "Đúng: Sự điều chỉnh của Đại hội V xuất phát từ yêu cầu thực tiễn: giải quyết khủng hoảng lương thực, hàng tiêu dùng và tạo nền tảng tích lũy phù hợp với xuất phát điểm thấp.",
-      "Sai: Không có yêu cầu nào của SEV buộc Việt Nam ngừng phát triển công nghiệp; Đại hội V vẫn chủ trương phát triển công nghiệp nặng có chọn lọc phục vụ nông nghiệp và công nghiệp nhẹ.",
-      "Sai: Hầu hết các nước Đông Âu thời điểm đầu thập niên 1980 vẫn duy trì tỷ trọng lớn công nghiệp nặng, chưa hề chuyển hoàn toàn sang nền kinh tế nông nghiệp."
+      "Sai: Không có phân công của khối SEV chuyển Việt Nam sang chuyên xuất khẩu lúa gạo; Đại hội V vẫn coi trọng công nghiệp hóa xã hội chủ nghĩa nhưng triển khai phù hợp chặng đường đầu tiên.",
+      "Sai: Hầu hết các nước xã hội chủ nghĩa đầu thập niên 1980 vẫn duy trì tỷ trọng lớn công nghiệp nặng, chưa hình thành xu hướng chung ưu tiên nông nghiệp."
     ],
     "misconceptionTags": [
       "reversal",
@@ -4335,16 +4335,16 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Cuộc tổng điều chỉnh giá – lương – tiền tháng 9/1985 dù mang tư duy đột phá đúng hướng của Hội nghị Trung ương 8 khóa V nhưng lại đẩy lạm phát vọt lên 774,7% năm 1986 chủ yếu do đâu?",
     "options": [
-      "Do Đảng vẫn giữ nguyên chủ trương tem phiếu bao cấp mà không thực hiện điều chỉnh tiền tệ và đổi tiền.",
-      "Do ngành nông nghiệp cả nước chịu trận mất mùa toàn diện làm chấm dứt hoàn toàn nguồn cung lương thực.",
+      "Do vẫn giữ nguyên chế độ bao cấp hiện vật và trì hoãn việc đổi tiền nên sức mua xã hội không ổn định.",
+      "Do sản lượng nông nghiệp cả nước sụt giảm mạnh vì thiên tai liên tiếp, làm thiếu hụt nguồn cung lương thực.",
       "Do chỉ đạo vội vã, thiếu đồng bộ về hàng hóa và tài chính khi cơ chế quản lý cũ chưa được đổi mới.",
       "Do Việt Nam chuyển sang áp dụng tỷ giá hối đoái thả nổi tự do ngay từ sau Đại hội Đảng lần thứ V."
     ],
     "answer": 2,
     "explanation": "Chủ trương xóa bỏ bao cấp trong giá và lương của Hội nghị Trung ương 8 khóa V (6/1985) là một đột phá quan trọng về tư duy lý luận. Tuy nhiên, khi triển khai cuộc tổng điều chỉnh giá – lương – tiền tháng 9/1985, công tác chỉ đạo lại nóng vội, đổi tiền thiếu chuẩn bị, ngân sách không cân đối được hàng hóa – tiền tệ khiến lượng tiền phát hành tăng vọt và đẩy lạm phát năm 1986 lên tới 774,7%.",
     "optionRationales": [
-      "Sai: Cuộc tổng điều chỉnh tháng 9/1985 thực tế có tiến hành đổi tiền (14/9/1985) và tính đủ chi phí vào giá, lương nhưng lại mắc lỗi trong cách làm và thời điểm thực hiện.",
-      "Sai: Mặc dù có thiên tai cục bộ, sản xuất nông nghiệp giai đoạn 1981–1985 nhìn chung tăng nhờ Chỉ thị 100 chứ không bị mất mùa toàn diện gây ra siêu lạm phát 774,7%.",
+      "Sai: Cuộc tổng điều chỉnh tháng 9/1985 thực tế đã tiến hành đổi tiền (14/9/1985) và chuyển sang tính đủ chi phí vào giá – lương, nhưng lại mắc khuyết điểm trong chỉ đạo thực hiện và thời điểm tiến hành.",
+      "Sai: Dù có thiên tai cục bộ ở một số nơi, sản xuất nông nghiệp giai đoạn 1981 – 1985 nhìn chung tăng nhờ Chỉ thị 100 chứ không sụt giảm mạnh gây ra mức siêu lạm phát 774,7%.",
       "Đúng: Sự thất bại trong tổ chức thực hiện bắt nguồn từ nóng vội, thiếu chuẩn bị dự trữ hàng hóa – tiền tệ và chưa đổi mới đồng bộ toàn bộ cơ chế quản lý kinh tế.",
       "Sai: Việt Nam không áp dụng tỷ giá hối đoái thả nổi tự do sau Đại hội V; cơ chế tỷ giá sát thị trường hơn chỉ được từng bước điều chỉnh từ giai đoạn 1989 trở đi."
     ],
@@ -4367,17 +4367,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Mặc dù tạo động lực mạnh mẽ ở giai đoạn 1981 – 1985, hạn chế cấu trúc nào của Chỉ thị 100-CT/TW (1/1981) khiến sản xuất nông nghiệp chững lại vào những năm 1986 – 1987?",
     "options": [
-      "Nhà nước thu hồi toàn bộ ruộng đất của xã viên để giao cho các nông trường quốc doanh trực tiếp quản lý.",
-      "Nông dân được tự do mua bán đất nông nghiệp quá sớm khiến tình trạng tích tụ và tranh chấp đất bùng phát.",
-      "Chỉ thị chỉ áp dụng thí điểm tại một số tỉnh đồng bằng sông Hồng mà không triển khai ở các tỉnh miền Nam.",
+      "Hợp tác xã giảm mạnh diện tích canh tác của xã viên để tập trung lập các nông trường quốc doanh ở địa phương.",
+      "Cho phép xã viên chuyển nhượng quyền sử dụng đất sớm dẫn đến tích tụ ruộng đất và thiếu việc làm ở nông thôn.",
+      "Cơ chế khoán mới áp dụng chưa đồng đều, chủ yếu tập trung ở miền Bắc và chưa triển khai vào các tỉnh miền Nam.",
       "Hợp tác xã vẫn nắm giữ nhiều khâu then chốt và hộ gia đình chưa được thừa nhận là đơn vị kinh tế tự chủ."
     ],
     "answer": 3,
     "explanation": "Chỉ thị 100-CT/TW (13/1/1981) mới khoán 3 khâu lao động thủ công đến nhóm và người lao động, trong khi hợp tác xã vẫn điều hành 5 khâu chủ yếu (như làm đất, thủy lợi, giống, phân bón, bảo vệ thực vật). Vì hộ gia đình xã viên chưa thực sự tự chủ, định mức khoán còn hay thay đổi và thu nhập thực nhận có nơi bị khấu trừ lớn nên đến năm 1986–1987, động lực sản xuất giảm sút, đòi hỏi phải tiến tới Khoán 10 (4/1988).",
     "optionRationales": [
-      "Sai: Chỉ thị 100-CT/TW vẫn dựa trên khung hợp tác xã nông nghiệp chứ không thu hồi toàn bộ ruộng đất chuyển sang mô hình nông trường quốc doanh.",
-      "Sai: Chỉ thị 100-CT/TW tuyệt đối không cho phép mua bán đất nông nghiệp; quyền chuyển nhượng quyền sử dụng đất chỉ được luật hóa trong Luật Đất đai năm 1993.",
-      "Sai: Chỉ thị 100-CT/TW được triển khai trên phạm vi cả nước trong các hợp tác xã và tập đoàn sản xuất nông nghiệp, không phải chỉ thí điểm cục bộ ở miền Bắc.",
+      "Sai: Chỉ thị 100-CT/TW vẫn vận hành trong khuôn khổ hợp tác xã nông nghiệp chứ không thu hồi ruộng đất của xã viên để chuyển thành nông trường quốc doanh.",
+      "Sai: Chỉ thị 100-CT/TW không cho phép chuyển nhượng quyền sử dụng đất; quyền này chỉ được luật hóa khi Quốc hội thông qua Luật Đất đai năm 1993.",
+      "Sai: Chỉ thị 100-CT/TW được triển khai trên phạm vi cả nước trong các hợp tác xã và tập đoàn sản xuất nông nghiệp, không phải chưa triển khai ở miền Nam.",
       "Đúng: Giới hạn nửa vời khi hợp tác xã giữ 5 khâu then chốt và hộ nông dân chưa là đơn vị tự chủ đã làm triệt tiêu động lực thâm canh sau vài năm đầu."
     ],
     "misconceptionTags": [
@@ -4401,7 +4401,7 @@ window.QUIZ_DATA.lsd.push(
     "options": [
       "Kết nối đồng bộ ba trụ cột: cơ cấu sản xuất – đầu tư, cải tạo xã hội chủ nghĩa và cơ chế quản lý.",
       "Chính thức thông qua Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội.",
-      "Thay thế hoàn toàn vai trò của kế hoạch hóa nhà nước bằng thị trường tự do không có sự điều tiết.",
+      "Chủ trương vận hành cơ chế thị trường tự do, thu hẹp chức năng kế hoạch hóa và điều tiết vĩ mô của Nhà nước.",
       "Khởi xướng tiến trình đàm phán gia nhập Hiệp hội các quốc gia Đông Nam Á để mở rộng xuất khẩu."
     ],
     "answer": 0,
@@ -4409,7 +4409,7 @@ window.QUIZ_DATA.lsd.push(
     "optionRationales": [
       "Đúng: Kết luận Bộ Chính trị tháng 8/1986 vượt trội ở tính đồng bộ trên ba mặt cơ bản: cơ cấu sản xuất – đầu tư, cải tạo XHCN và cơ chế quản lý kinh tế.",
       "Sai: Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH được thông qua tại Đại hội đại biểu toàn quốc lần thứ VII (6/1991), không phải tháng 8/1986.",
-      "Sai: Kết luận Bộ Chính trị 8/1986 chủ trương đổi mới cơ chế quản lý kết hợp kế hoạch với thị trường, không chủ trương thả nổi thị trường tự do hoàn toàn.",
+      "Sai: Kết luận Bộ Chính trị 8/1986 chủ trương đổi mới cơ chế quản lý theo hướng kết hợp kế hoạch với sử dụng đúng đắn quan hệ hàng hóa – tiền tệ, không thả nổi theo thị trường tự do.",
       "Sai: Tiến trình gia nhập ASEAN diễn ra trong nửa đầu thập niên 1990 và Việt Nam chính thức gia nhập ASEAN vào tháng 7/1995."
     ],
     "misconceptionTags": [
@@ -4589,7 +4589,7 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
     "tag": "doi-moi-1975-nay",
-    "question": "Trong bốn bài học kinh nghiệm của Đại hội VI (12/1986), bài học thứ ba về kết hợp sức mạnh dân tộc với sức mạnh thời đại trong điều kiện mới nhấn mạnh yêu cầu gì?",
+    "question": "Trong bốn bài học kinh nghiệm của Đại hội VI (12/1986), bài học kết hợp sức mạnh dân tộc với sức mạnh thời đại trong điều kiện mới nhấn mạnh yêu cầu gì?",
     "options": [
       "Dựa vào nguồn viện trợ bên ngoài làm động lực thay thế cho quá trình tích lũy trong nước.",
       "Hạn chế hợp tác với các nước ngoài hệ thống xã hội chủ nghĩa để giữ vững độc lập tự chủ.",
@@ -4623,17 +4623,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "doi-moi-1975-nay",
     "question": "Quan điểm của Đại hội VI (12/1986) về cải tạo xã hội chủ nghĩa và cơ cấu kinh tế nhiều thành phần thể hiện bước đổi mới tư duy căn bản nào?",
     "options": [
-      "Coi cải tạo là chiến dịch xóa bỏ nhanh kinh tế tư nhân để thiết lập công hữu thuần nhất.",
-      "Đặt mục tiêu tư nhân hóa toàn bộ các xí nghiệp quốc doanh ngay trong chặng đường đầu tiên.",
-      "Cho phép kinh tế tư nhân nắm giữ hoàn toàn vai trò chủ đạo thay thế cho kinh tế nhà nước.",
+      "Xem cải tạo xã hội chủ nghĩa là nhiệm vụ ưu tiên trước mắt nhằm sớm thu hẹp kinh tế tư nhân, cá thể.",
+      "Đẩy nhanh cổ phần hóa phần lớn xí nghiệp quốc doanh ngay trong chặng đường đầu tiên của thời kỳ quá độ.",
+      "Xác định kinh tế tư nhân là một động lực giữ vai trò chủ đạo bên cạnh khu vực kinh tế hợp tác xã.",
       "Thừa nhận sự tồn tại khách quan của nhiều thành phần kinh tế, gắn cải tạo với sử dụng phù hợp."
     ],
     "answer": 3,
     "explanation": "Khắc phục bệnh nóng vội, giản đơn trước đây muốn nhanh chóng xóa bỏ các thành phần kinh tế phi xã hội chủ nghĩa, Đại hội VI khẳng định phải nhất quán chính sách phát triển cơ cấu kinh tế nhiều thành phần trong suốt thời kỳ quá độ. Cải tạo xã hội chủ nghĩa được nhận thức lại là một quá trình liên tục bằng những hình thức, bước đi thích hợp, kết hợp sử dụng và phát huy mọi tiềm năng sản xuất vì lợi ích của nền kinh tế.",
     "optionRationales": [
-      "Sai: Đây là tư duy cũ nóng vội trước Đổi mới dẫn đến triệt tiêu động lực sản xuất và lãng phí nguồn lực xã hội, đã được Đại hội VI phê phán.",
-      "Sai: Đại hội VI chủ trương củng cố và nâng cao hiệu quả kinh tế quốc doanh bằng hạch toán kinh doanh chứ không tư nhân hóa toàn bộ xí nghiệp nhà nước.",
-      "Sai: Trong nền kinh tế nhiều thành phần, Đại hội VI vẫn xác định kinh tế quốc doanh giữ vai trò chủ đạo, không chuyển giao vai trò đó cho tư nhân.",
+      "Sai: Đây là tư duy nóng vội trước Đổi mới dẫn đến triệt tiêu động lực sản xuất và lãng phí nguồn lực xã hội, vốn đã được Đại hội VI thẳng thắn phê phán.",
+      "Sai: Chủ trương cổ phần hóa doanh nghiệp nhà nước mới được thí điểm từ đầu thập niên 1990 (Quyết định 202-CT năm 1992), không phải chủ trương của Đại hội VI năm 1986.",
+      "Sai: Vai trò chủ đạo luôn thuộc về kinh tế quốc doanh (kinh tế nhà nước); còn nhận định kinh tế tư nhân là \"một động lực quan trọng\" chỉ được khẳng định rõ từ Hội nghị TW 5 khóa XII (2017).",
       "Đúng: Đại hội VI thừa nhận tính khách quan lâu dài của kinh tế nhiều thành phần, thực hiện cải tạo bằng bước đi thích hợp gắn với sử dụng đúng đắn."
     ],
     "misconceptionTags": [
@@ -4656,17 +4656,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Quyết định số 217-HĐBT ngày 14/11/1987 của Hội đồng Bộ trưởng cụ thể hóa đường lối xóa bỏ cơ chế bao cấp của Đại hội VI bằng giải pháp trọng tâm nào?",
     "options": [
       "Trao quyền tự chủ về kế hoạch và tài chính cho xí nghiệp quốc doanh theo hạch toán kinh doanh.",
-      "Chuyển toàn bộ đất đai hợp tác xã nông nghiệp sang cho hộ gia đình xã viên nhận khoán trọn khâu.",
+      "Mở rộng quyền tự chủ sản xuất cho hộ gia đình xã viên theo cơ chế khoán gọn sản phẩm trong nông nghiệp.",
       "Cho phép ngân hàng thương mại nâng lãi suất tiết kiệm vượt trên tỷ lệ lạm phát hàng tháng.",
-      "Xóa bỏ hoàn toàn hệ thống thuế nông nghiệp đối với các hộ sản xuất lương thực ở miền Nam."
+      "Cắt giảm các khoản thu thuế nông nghiệp và đơn giản hóa nghĩa vụ đóng góp lương thực tại các tỉnh phía Nam."
     ],
     "answer": 0,
     "explanation": "Triển khai tinh thần đổi mới cơ chế quản lý kinh tế của Đại hội VI, ngày 14/11/1987 Hội đồng Bộ trưởng ban hành Quyết định số 217-HĐBT. Văn bản này trao quyền tự chủ thực chất hơn về kế hoạch hóa, tài chính, tiêu thụ sản phẩm và phân phối thu nhập cho các xí nghiệp quốc doanh, tạo bước chuyển mạnh từ bao cấp sang hạch toán kinh doanh xã hội chủ nghĩa.",
     "optionRationales": [
       "Đúng: Quyết định 217-HĐBT (14/11/1987) mở rộng quyền tự chủ sản xuất, kế hoạch và tài chính cho các xí nghiệp quốc doanh theo cơ chế hạch toán kinh doanh.",
-      "Sai: Chủ trương chuyển giao quyền tự chủ và khoán trọn khâu cho hộ gia đình xã viên trong nông nghiệp thuộc Nghị quyết 10-NQ/TW ngày 5/4/1988 (Khoán 10).",
+      "Sai: Chủ trương công nhận hộ gia đình xã viên là đơn vị kinh tế tự chủ và khoán gọn sản phẩm trong nông nghiệp thuộc Nghị quyết 10-NQ/TW ngày 5/4/1988 (Khoán 10).",
       "Sai: Giải pháp nâng lãi suất tiết kiệm thực dương để hút tiền và chống siêu lạm phát được triển khai quyết liệt vào tháng 3/1989.",
-      "Sai: Trong thời kỳ Đổi mới giai đoạn đầu, hộ nông dân vẫn thực hiện nghĩa vụ nộp thuế nông nghiệp thống nhất thay cho nhiều khoản thu tùy tiện trước kia."
+      "Sai: Quyết định 217-HĐBT hướng trực tiếp vào đổi mới quản lý xí nghiệp công nghiệp quốc doanh, không phải chính sách cắt giảm thuế nông nghiệp tại miền Nam."
     ],
     "misconceptionTags": [
       null,
@@ -4689,16 +4689,16 @@ window.QUIZ_DATA.lsd.push(
     "options": [
       "Dân chủ phải mở đường cho chế độ đa đảng đối lập nhằm kiểm soát quyền lực của nhà nước.",
       "Dân chủ phải gắn liền với tập trung, kỷ luật và pháp luật dưới sự lãnh đạo của Đảng.",
-      "Dân chủ chỉ áp dụng trong lĩnh vực kinh tế, còn lĩnh vực xã hội chưa cần mở rộng dân chủ.",
-      "Dân chủ được thực hiện tách rời khỏi nhiệm vụ đấu tranh chống các thế lực phá hoại chế độ."
+      "Dân chủ được mở rộng ưu tiên trong lĩnh vực kinh tế trước khi từng bước triển khai sang lĩnh vực chính trị – xã hội.",
+      "Dân chủ hóa xã hội cần đặt lên trên kỷ luật hành chính nhằm phát huy tính chủ động sáng tạo của cơ sở."
     ],
     "answer": 1,
     "explanation": "Hội nghị Trung ương 6 khóa VI (3/1989) khẳng định xây dựng nền dân chủ xã hội chủ nghĩa vừa là mục tiêu, vừa là động lực của sự nghiệp xây dựng chủ nghĩa xã hội. Tuy nhiên, Đảng chỉ rõ dân chủ phải có lãnh đạo, đi đôi với tập trung, kỷ luật và pháp luật; đồng thời kiên quyết chống khuynh hướng đa nguyên chính trị, đa đảng đối lập và giữ vững chuyên chính với kẻ thù phá hoại chế độ.",
     "optionRationales": [
       "Sai: Việt Nam nhất quán khẳng định sự lãnh đạo của Đảng Cộng sản Việt Nam là điều kiện quyết định và dứt khoát không chấp nhận đa đảng đối lập.",
       "Đúng: Nguyên tắc chỉ đạo nêu rõ dân chủ phải có lãnh đạo, đi đôi với tập trung, kỷ luật và pháp luật để phát huy quyền làm chủ gắn với giữ vững ổn định.",
-      "Sai: Nền dân chủ xã hội chủ nghĩa được mở rộng trên các lĩnh vực kinh tế, chính trị, văn hóa và xã hội, không bị thu hẹp riêng ở kinh tế.",
-      "Sai: Hội nghị nêu rõ thực hiện dân chủ rộng rãi với nhân dân phải đi đôi với kiên quyết trấn áp các thế lực thù địch chống phá chế độ."
+      "Sai: Hội nghị nhấn mạnh thực hiện dân chủ xã hội chủ nghĩa trên các lĩnh vực của đời sống xã hội chứ không tách rời kinh tế khỏi chính trị – xã hội.",
+      "Sai: Hội nghị chỉ rõ dân chủ phải có lãnh đạo, gắn chặt với tập trung, kỷ luật và pháp luật; không đối lập hay đặt dân chủ tách khỏi kỷ cương."
     ],
     "misconceptionTags": [
       "concept-confusion",
@@ -4719,18 +4719,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "doi-moi-1975-nay",
     "question": "Vì sao Đại hội VI (12/1986) chọn ba chương trình kinh tế lớn (lương thực – thực phẩm, hàng tiêu dùng, hàng xuất khẩu) thay vì tập trung dồn vốn cho công nghiệp nặng như trước?",
     "options": [
-      "Vì công nghiệp nặng không còn vai trò gì trong toàn bộ quá trình xây dựng chủ nghĩa xã hội.",
+      "Vì định hướng phát triển công nghiệp nặng đã không còn phù hợp với mục tiêu xây dựng chủ nghĩa xã hội lâu dài.",
       "Vì Việt Nam đã xuất khẩu dư thừa máy móc công nghiệp nặng sang thị trường các nước Đông Âu.",
       "Vì vừa giải quyết nhu cầu cấp thiết của dân, vừa tạo việc làm và nguồn tích lũy cho công nghiệp hóa.",
-      "Vì ba chương trình này hoàn toàn không cần đến đầu tư vốn ngân sách và kỹ thuật hiện đại."
+      "Vì ba chương trình này tận dụng lao động sẵn có nên ít đòi hỏi vốn đầu tư và tiến bộ khoa học – kỹ thuật."
     ],
     "answer": 2,
     "explanation": "Trước năm 1986, việc dồn vốn cho công nghiệp nặng quy mô lớn vượt khả năng chịu đựng đã gây lãng phí và thiếu hụt nghiêm trọng hàng thiết yếu. Đại hội VI cụ thể hóa nội dung công nghiệp hóa trong chặng đường đầu tiên bằng ba chương trình kinh tế lớn nhằm ổn định đời sống nhân dân, tạo thêm nhiều việc làm, tăng nhanh nguồn tích lũy nội bộ và ngoại tệ để chuẩn bị điều kiện vững chắc cho các bước công nghiệp hóa tiếp theo.",
     "optionRationales": [
-      "Sai: Đại hội VI không phủ nhận vai trò của công nghiệp nặng mà chủ trương phát triển công nghiệp nặng có trọng điểm để phục vụ nông nghiệp và hàng tiêu dùng.",
+      "Sai: Đại hội VI không gạt bỏ công nghiệp nặng khỏi chiến lược dài hạn mà chỉ điều chỉnh phát triển có trọng điểm nhằm phục vụ trực tiếp nông nghiệp và hàng tiêu dùng.",
       "Sai: Thực tế năm 1986, nền công nghiệp Việt Nam còn lạc hậu, thiếu vật tư và chưa có khả năng xuất khẩu dư thừa máy móc công nghiệp nặng.",
       "Đúng: Ba chương trình kinh tế lớn phù hợp với quy mô và năng lực hiện có, trực tiếp giải quyết nhu cầu dân sinh đồng thời tạo nguồn tích lũy và ngoại tệ.",
-      "Sai: Phát triển ba chương trình lớn vẫn đòi hỏi tập trung đầu tư vốn, vật tư và ứng dụng tiến bộ khoa học – kỹ thuật, nhất là trong nông nghiệp và chế biến xuất khẩu."
+      "Sai: Ba chương trình kinh tế lớn vẫn đòi hỏi tập trung đầu tư vốn, vật tư và ứng dụng khoa học – kỹ thuật, nhất là trong thâm canh nông nghiệp và chế biến hàng xuất khẩu."
     ],
     "misconceptionTags": [
       "reversal",
@@ -4751,16 +4751,16 @@ window.QUIZ_DATA.lsd.push(
     "tag": "doi-moi-1975-nay",
     "question": "Gắn với tinh thần Nghị quyết 13-NQ/TW (5/1988), sự kiện Việt Nam hoàn thành rút toàn bộ quân tình nguyện khỏi Campuchia vào tháng 9/1989 mang ý nghĩa đối ngoại nổi bật nào?",
     "options": [
-      "Đánh dấu việc Việt Nam đã hoàn toàn gia nhập Tổ chức Thương mại Thế giới và Hiệp hội ASEAN.",
-      "Khép lại toàn bộ sự hợp tác hữu nghị truyền thống giữa Việt Nam với Campuchia trong khu vực.",
-      "Buộc Hoa Kỳ lập tức dỡ bỏ hoàn toàn lệnh cấm vận và thiết lập quan hệ ngoại giao năm 1989.",
+      "Tạo điều kiện để Việt Nam gia nhập Hiệp hội các quốc gia Đông Nam Á (ASEAN) ngay trong năm 1989.",
+      "Chuyển trọng tâm quan hệ với Campuchia từ hợp tác toàn diện sang khuôn khổ thương mại song phương hạn chế.",
+      "Mở đường để Hoa Kỳ dỡ bỏ cấm vận thương mại và bình thường hóa quan hệ ngoại giao ngay đầu năm 1990.",
       "Góp phần tháo gỡ thế bị cô lập ngoại giao, mở đường bình thường hóa quan hệ khu vực và quốc tế."
     ],
     "answer": 3,
     "explanation": "Sau khi giúp nhân dân Campuchia đánh đổ chế độ diệt chủng và từng bước khôi phục lực lượng bảo vệ đất nước, tháng 9/1989 Việt Nam hoàn thành việc rút toàn bộ quân tình nguyện về nước. Hành động thiện chí phù hợp với tinh thần Nghị quyết 13-NQ/TW đã góp phần giải quyết vấn đề Campuchia bằng giải pháp chính trị, làm suy yếu luận điệu bao vây cấm vận và mở đường bình thường hóa quan hệ với Trung Quốc (1991), ASEAN và Hoa Kỳ (1995).",
     "optionRationales": [
-      "Sai: Việt Nam gia nhập ASEAN vào tháng 7/1995 và chính thức gia nhập Tổ chức Thương mại Thế giới (WTO) vào tháng 1/2007.",
-      "Sai: Việc rút quân tình nguyện không làm chấm dứt tình hữu nghị Việt Nam – Campuchia mà chuyển sang giai đoạn hợp tác hòa bình trên cơ sở tôn trọng độc lập, chủ quyền.",
+      "Sai: Việt Nam chỉ chính thức gia nhập ASEAN vào ngày 28/7/1995 tại Brunei, không phải ngay trong năm 1989.",
+      "Sai: Việc rút quân tình nguyện không thu hẹp quan hệ Việt Nam – Campuchia mà mở sang giai đoạn hợp tác hữu nghị trên cơ sở tôn trọng độc lập, chủ quyền.",
       "Sai: Hoa Kỳ chỉ dỡ bỏ cấm vận thương mại đối với Việt Nam vào tháng 2/1994 và bình thường hóa quan hệ ngoại giao vào tháng 7/1995.",
       "Đúng: Hoàn thành rút quân tình nguyện tháng 9/1989 đã tháo gỡ nút thắt ngoại giao quan trọng, tạo điều kiện phá thế bao vây cấm vận và mở rộng đối ngoại."
     ],
@@ -4784,17 +4784,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "So sánh Khoán 100 (Chỉ thị 100-CT/TW, 1/1981) với Khoán 10 (Nghị quyết 10-NQ/TW, 4/1988), thay đổi bản chất nào về đơn vị nhận khoán giúp Khoán 10 giải phóng sức sản xuất vượt trội?",
     "options": [
       "Chuyển từ khoán ba khâu cho nhóm/người lao động sang công nhận hộ gia đình là đơn vị kinh tế tự chủ.",
-      "Chuyển từ giao đất ổn định cho hộ gia đình sang tập trung toàn bộ ruộng đất về đội sản xuất chuyên trách.",
-      "Chuyển từ cơ chế tự do mua bán nông sản trên thị trường sang chế độ thu mua độc quyền của Nhà nước.",
-      "Chuyển từ sở hữu toàn dân về đất đai sang tư nhân hóa hoàn toàn ruộng đất cho từng hộ nông dân."
+      "Chuyển từ khoán hộ gia đình sang tập trung ruộng đất về đội sản xuất chuyên trách để cơ giới hóa đồng bộ.",
+      "Chuyển từ cơ chế tự tiêu thụ phần vượt khoán sang bán nông sản theo giá chỉ đạo ổn định của Nhà nước.",
+      "Chuyển từ giao quyền sử dụng đất có thời hạn sang sở hữu tư nhân ruộng đất lâu dài cho hộ nông dân."
     ],
     "answer": 0,
     "explanation": "Điểm đột phá mang tính cách mạng của Khoán 10 (5/4/1988) so với Khoán 100 (13/1/1981) nằm ở sự thay đổi địa vị kinh tế của người nông dân. Nếu Khoán 100 mới giao ba khâu lao động giản đơn cho nhóm hoặc người lao động trong khi hợp tác xã vẫn chi phối sản xuất, thì Khoán 10 chính thức thừa nhận hộ gia đình xã viên là đơn vị kinh tế tự chủ, được chủ động tổ chức toàn bộ quá trình canh tác trên thửa ruộng nhận khoán.",
     "optionRationales": [
       "Đúng: Khoán 10 vượt lên trên Khoán 100 khi xác lập hộ gia đình xã viên là đơn vị kinh tế tự chủ và khoán gọn hầu hết các khâu sản xuất đến hộ.",
-      "Sai: Phương án này đảo ngược hoàn toàn chiều hướng cải cách; đưa ruộng đất về đội sản xuất tập trung chính là cơ chế bao cấp trước thời kỳ Đổi mới.",
-      "Sai: Khoán 10 mở rộng quyền tự do lưu thông và bán phần sản phẩm dư thừa của hộ nông dân theo giá thỏa thuận, không quay lại chế độ thu mua độc quyền.",
-      "Sai: Nghị quyết 10-NQ/TW trao quyền sử dụng đất ổn định lâu dài cho hộ nhận khoán nhưng vẫn giữ nguyên chế độ sở hữu toàn dân về đất đai."
+      "Sai: Phương án này đảo ngược chiều hướng cải cách; đưa ruộng đất về đội sản xuất tập trung gắn với cơ chế bao cấp trước thời kỳ Đổi mới.",
+      "Sai: Khoán 10 mở rộng quyền tự chủ tiêu thụ phần sản phẩm vượt khoán của hộ nông dân theo giá thỏa thuận trên thị trường, không áp giá chỉ đạo.",
+      "Sai: Nghị quyết 10-NQ/TW giao quyền sử dụng đất ổn định lâu dài cho hộ nhận khoán nhưng vẫn giữ vững chế độ sở hữu toàn dân về đất đai."
     ],
     "misconceptionTags": [
       null,
@@ -4815,7 +4815,7 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Sự kết hợp giữa cơ chế giao khoán ổn định (ổn định mức khoán 5 năm, định hướng diện tích 15 năm, hưởng phần vượt khoán) của Khoán 10 và thực tiễn năm 1989 chứng minh điều gì?",
     "options": [
-      "Tăng sản lượng lương thực chủ yếu nhờ Việt Nam nhập khẩu lượng lớn phân bón từ thị trường châu Mỹ.",
+      "Tăng sản lượng lương thực chủ yếu nhờ các gói viện trợ vật tư nông nghiệp từ Liên Xô và Đông Âu tăng mạnh.",
       "Khi lợi ích gắn chặt và ổn định lâu dài, Việt Nam từ thiếu ăn đã xuất khẩu khoảng 1,4 triệu tấn gạo.",
       "Cơ chế định mức ngắn hạn hàng năm của Khoán 100 tạo ra bước nhảy vọt xuất khẩu lớn hơn Khoán 10.",
       "Sản lượng lúa gạo tăng nhanh nhưng lạm phát lương thực khiến người dân đô thị vẫn thiếu gạo kéo dài."
@@ -4823,7 +4823,7 @@ window.QUIZ_DATA.lsd.push(
     "answer": 1,
     "explanation": "Khắc phục tình trạng định mức bấp bênh và phân chia manh mún của Khoán 100, Nghị quyết 10-NQ/TW (4/1988) định hướng giao diện tích ổn định trong khoảng 15 năm, ổn định mức khoán 5 năm và cho phép hộ nông dân hưởng toàn bộ phần vượt khoán sau khi hoàn thành nghĩa vụ. Chính sách này tạo ra cú hích mạnh mẽ về tâm lý và đầu tư thâm canh, giúp nước ta từ tình trạng thiếu đói năm 1988 bứt phá xuất khẩu khoảng 1,4 triệu tấn gạo ngay trong năm 1989.",
     "optionRationales": [
-      "Sai: Động lực quyết định của bước nhảy vọt năm 1989 đến từ cơ chế chính sách Khoán 10 giải phóng người lao động, không phải từ nhập khẩu phân bón châu Mỹ.",
+      "Sai: Cuối thập niên 1980, nguồn viện trợ từ Liên Xô và Đông Âu sụt giảm nghiêm trọng; động lực quyết định của bước nhảy vọt năm 1989 đến từ cơ chế Khoán 10.",
       "Đúng: Sự ổn định về đất đai, mức khoán và quyền hưởng phần vượt khoán giúp Việt Nam tự chủ lương thực và lần đầu xuất khẩu khoảng 1,4 triệu tấn gạo năm 1989.",
       "Sai: Ngược lại, cơ chế khoán ngắn hạn và thiếu tự chủ của Khoán 100 làm động lực chững lại năm 1986–1987; chỉ từ Khoán 10 mới tạo bước nhảy xuất khẩu gạo năm 1989.",
       "Sai: Năm 1989, thị trường lương thực cả nước trở nên dồi dào, chấm dứt cảnh xếp hàng mua gạo theo tem phiếu và kiềm chế mạnh giá lương thực."
@@ -4847,18 +4847,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Các giải pháp đồng bộ năm 1989 (áp dụng cơ chế một giá, nâng lãi suất tiết kiệm dương thực, ngừng phát hành tiền bù bội chi) đã đem lại kết quả vĩ mô tiêu biểu nào?",
     "options": [
-      "Đưa Việt Nam chính thức thoát hoàn toàn khỏi cuộc khủng hoảng kinh tế – xã hội ngay cuối năm 1989.",
+      "Đưa Việt Nam cơ bản ra khỏi cuộc khủng hoảng kinh tế – xã hội và bước vào thời kỳ công nghiệp hóa.",
       "Thiết lập lại cơ chế hai giá nhằm tiếp tục bảo vệ mức giá thấp cho khu vực xí nghiệp quốc doanh.",
       "Kéo lạm phát từ đỉnh 774,7% năm 1986 giảm mạnh xuống 34,7% năm 1989 và ổn định lưu thông tiền tệ.",
-      "Xóa bỏ hoàn toàn nợ công và đạt mức thặng dư ngân sách liên tục trong suốt giai đoạn 1989 – 1991."
+      "Cân đối thu – chi ngân sách nhà nước và đạt mức thặng dư tài khóa ổn định trong giai đoạn 1989 – 1991."
     ],
     "answer": 2,
     "explanation": "Khác với cách làm vội vã của năm 1985, năm 1989 Nhà nước kết hợp đồng bộ các công cụ thị trường: xóa bỏ cơ chế hai giá, nâng lãi suất tiết kiệm cao hơn chỉ số tăng giá để hút tiền về và hạn chế phát hành tiền bù đắp thâm hụt ngân sách. Kết quả nổi bật là lạm phát phi mã từ mức đỉnh 774,7% (1986) giảm xuống còn 34,7% (1989), góp phần khôi phục niềm tin của người dân vào đồng tiền Việt Nam.",
     "optionRationales": [
-      "Sai: Việt Nam chỉ được Đại hội VIII (6/1996) đánh giá là đã ra khỏi khủng hoảng kinh tế – xã hội, không phải hoàn thành ngay cuối năm 1989.",
+      "Sai: Phải đến Đại hội VIII (6/1996), Đảng mới đánh giá nước ta đã ra khỏi khủng hoảng kinh tế – xã hội và chuyển sang thời kỳ đẩy mạnh CNH, HĐH.",
       "Sai: Chính sách năm 1989 nhằm xóa bỏ cơ chế hai giá bao cấp để chuyển sang cơ chế một giá theo thị trường, không phải thiết lập lại cơ chế hai giá.",
       "Đúng: Bộ giải pháp tài chính – tiền tệ đồng bộ năm 1989 đã kiềm chế lạm phát từ 774,7% (1986) xuống 34,7% (1989) và bước đầu ổn định lưu thông hàng hóa – tiền tệ.",
-      "Sai: Ngân sách nhà nước giai đoạn 1989–1991 vẫn còn bội chi và đối mặt nhiều khó khăn do viện trợ từ Liên Xô và Đông Âu sụt giảm mạnh."
+      "Sai: Ngân sách nhà nước giai đoạn 1989 – 1991 vẫn còn bội chi và chịu sức ép lớn do viện trợ từ Liên Xô và Đông Âu suy giảm mạnh."
     ],
     "misconceptionTags": [
       "timing-error",
@@ -4945,7 +4945,7 @@ window.QUIZ_DATA.lsd.push(
     "options": [
       "Hoàn thành cơ bản công nghiệp hóa, đưa nước ta trở thành nước công nghiệp hiện đại",
       "Ra khỏi khủng hoảng, ổn định kinh tế – xã hội, vượt qua nước nghèo và kém phát triển",
-      "Xóa bỏ hoàn toàn cơ chế bao cấp và đạt tăng trưởng GDP gấp ba lần so với năm 1990",
+      "Khắc phục cơ bản tình trạng thiếu hụt hàng hóa và đạt tăng trưởng GDP gấp ba lần so với năm 1990",
       "Gia nhập Tổ chức Thương mại Thế giới và hình thành xong hệ thống hạ tầng đồng bộ"
     ],
     "answer": 1,
@@ -4953,7 +4953,7 @@ window.QUIZ_DATA.lsd.push(
     "optionRationales": [
       "Sai: Phấn đấu cơ bản trở thành nước công nghiệp theo hướng hiện đại là mục tiêu năm 2020 do Đại hội VIII xác định.",
       "Đúng: Chiến lược 1991–2000 đặt mục tiêu ra khỏi khủng hoảng, ổn định tình hình và vượt qua nước nghèo, kém phát triển.",
-      "Sai: Chiến lược 1991–2000 đề ra chỉ tiêu GDP năm 2000 tăng gấp đôi năm 1990 chứ không phải tăng gấp ba lần.",
+      "Sai: Chiến lược ổn định và phát triển kinh tế – xã hội 1991–2000 đặt chỉ tiêu tăng GDP năm 2000 gấp đôi năm 1990 chứ không phải gấp ba lần.",
       "Sai: Việt Nam gia nhập Tổ chức Thương mại Thế giới vào năm 2007, nằm ngoài mục tiêu Chiến lược 1991–2000."
     ],
     "misconceptionTags": [
@@ -5069,7 +5069,7 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
     "tag": "doi-moi-1975-nay",
-    "question": "Khi đối chiếu đặc trưng thứ nhất của chủ nghĩa xã hội giữa Cương lĩnh năm 1991 và Cương lĩnh bổ sung, phát triển năm 2011, điểm khác biệt về chủ thể làm chủ được thể hiện như thế nào?",
+    "question": "Khi đối chiếu đặc trưng về chủ thể làm chủ của xã hội xã hội chủ nghĩa giữa Cương lĩnh năm 1991 và Cương lĩnh bổ sung, phát triển năm 2011, điểm phát triển mới được thể hiện như thế nào?",
     "options": [
       "Cương lĩnh 1991 nêu do giai cấp công nhân làm chủ; Cương lĩnh 2011 sửa thành do liên minh công – nông làm chủ",
       "Cương lĩnh 1991 nêu do nhân dân lao động làm chủ; Cương lĩnh 2011 khái quát rộng hơn là do nhân dân làm chủ",
@@ -5077,9 +5077,9 @@ window.QUIZ_DATA.lsd.push(
       "Cương lĩnh 1991 nêu do nhân dân làm chủ chung; Cương lĩnh 2011 thu hẹp lại thành do nhân dân lao động làm chủ"
     ],
     "answer": 1,
-    "explanation": "Cương lĩnh năm 1991 xác định đặc trưng đầu tiên là xã hội \"do nhân dân lao động làm chủ\". Qua thực tiễn 20 năm phát huy sức mạnh khối đại đoàn kết toàn dân tộc, Cương lĩnh năm 2011 đã điều chỉnh cách diễn đạt thành \"do nhân dân làm chủ\" để bao quát rộng rãi hơn mọi tầng lớp nhân dân Việt Nam yêu nước. Sự thay đổi tinh tế này phản ánh bước tiến về tư duy dân chủ và đại đoàn kết.",
+    "explanation": "Cương lĩnh năm 1991 xác định ở đặc trưng đầu tiên là xã hội \"do nhân dân lao động làm chủ\". Qua thực tiễn 20 năm phát huy sức mạnh khối đại đoàn kết toàn dân tộc, Cương lĩnh năm 2011 đã điều chỉnh cách diễn đạt ở đặc trưng thứ hai (đứng sau đặc trưng tổng quát \"Dân giàu, nước mạnh, dân chủ, công bằng, văn minh\") thành \"do nhân dân làm chủ\" để bao quát rộng rãi hơn mọi tầng lớp nhân dân Việt Nam yêu nước. Sự thay đổi tinh tế này phản ánh bước tiến về tư duy dân chủ và đại đoàn kết.",
     "optionRationales": [
-      "Sai: Cương lĩnh 1991 không thu hẹp chủ thể làm chủ của đặc trưng thứ nhất chỉ trong giai cấp công nhân.",
+      "Sai: Cương lĩnh 1991 không thu hẹp chủ thể làm chủ của đặc trưng này chỉ trong giai cấp công nhân mà ghi rõ \"do nhân dân lao động làm chủ\".",
       "Đúng: Cương lĩnh 1991 viết \"do nhân dân lao động làm chủ\", còn Cương lĩnh 2011 mở rộng thành \"do nhân dân làm chủ\".",
       "Sai: Nhà nước pháp quyền xã hội chủ nghĩa là một đặc trưng riêng mới được bổ sung rõ từ Đại hội X và Cương lĩnh 2011.",
       "Sai: Phương án này đảo ngược hoàn toàn tiến trình mở rộng khái niệm giữa Cương lĩnh năm 1991 và Cương lĩnh năm 2011."
@@ -5090,7 +5090,7 @@ window.QUIZ_DATA.lsd.push(
       "concept-confusion",
       "reversal"
     ],
-    "takeaway": "Đặc trưng 1 chuyển từ **nhân dân lao động làm chủ** (1991) sang **nhân dân làm chủ** (2011).",
+    "takeaway": "Đặc trưng về chủ thể làm chủ chuyển từ **nhân dân lao động làm chủ** (đặc trưng thứ nhất, Cương lĩnh 1991) sang **nhân dân làm chủ** (đặc trưng thứ hai, Cương lĩnh 2011).",
     "source": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam • Bổ sung — Chương 3"
   },
   {
@@ -5201,16 +5201,16 @@ window.QUIZ_DATA.lsd.push(
     "options": [
       "Ưu tiên nguồn vốn vay nước ngoài làm động lực chính để rút ngắn thời gian tích lũy ban đầu",
       "Dựa vào nguồn lực trong nước là chính đi đôi với tranh thủ tối đa nguồn lực từ bên ngoài",
-      "Tự lực cánh sinh khép kín hoàn toàn để tránh lệ thuộc kinh tế vào các nước phát triển",
-      "Giao quyền điều phối toàn bộ nguồn lực công nghiệp hóa cho khu vực đầu tư tư nhân quốc tế"
+      "Tập trung phát huy nội lực theo hướng tự cung tự cấp nhằm giảm thiểu rủi ro từ bên ngoài",
+      "Giao quyền dẫn dắt nguồn lực công nghiệp hóa chủ yếu cho khu vực đầu tư tư nhân quốc tế"
     ],
     "answer": 1,
     "explanation": "Quan điểm đầu tiên trong sáu quan điểm về công nghiệp hóa tại Đại hội VIII là giữ vững độc lập, tự chủ đi đôi với mở rộng hợp tác quốc tế, đa phương hóa, đa dạng hóa quan hệ đối ngoại. Cụ thể, Đảng xác định phải dựa vào nguồn lực trong nước là chính đi đôi với tranh thủ tối đa nguồn lực bên ngoài để xây dựng nền kinh tế mở, hướng mạnh về xuất khẩu. Cách tiếp cận này giúp tránh cả tư tưởng ỷ lại lẫn xu hướng đóng cửa.",
     "optionRationales": [
       "Sai: Nếu dựa chủ yếu vào vốn vay nước ngoài sẽ làm suy giảm độc lập tự chủ và gia tăng rủi ro mất ổn định vĩ mô.",
       "Đúng: Đại hội VIII xác định nội lực giữ vai trò quyết định, đồng thời chủ động tranh thủ tối đa ngoại lực.",
-      "Sai: Đại hội VIII chủ trương xây dựng nền kinh tế mở, hội nhập khu vực và thế giới thay vì đóng cửa khép kín.",
-      "Sai: Đảng nhấn mạnh vai trò chủ đạo của kinh tế nhà nước và chủ quyền quốc gia trong điều phối công nghiệp hóa."
+      "Sai: Đại hội VIII chủ trương xây dựng nền kinh tế mở, hướng mạnh về xuất khẩu và hội nhập khu vực thay vì tự cung tự cấp.",
+      "Sai: Đảng nhấn mạnh giữ vững độc lập tự chủ và vai trò chủ đạo của kinh tế nhà nước trong định hướng, điều phối công nghiệp hóa."
     ],
     "misconceptionTags": [
       "reversal",
@@ -5231,16 +5231,16 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "So với Cương lĩnh năm 1991, việc Cương lĩnh bổ sung, phát triển năm 2011 điều chỉnh đặc trưng kinh tế từ \"chế độ công hữu về các tư liệu sản xuất chủ yếu\" sang \"quan hệ sản xuất tiến bộ phù hợp\" phản ánh bước chuyển lý luận sâu sắc nào?",
     "options": [
-      "Từ bỏ mục tiêu xây dựng xã hội chủ nghĩa để chuyển hẳn sang kinh tế tư bản nhà nước",
-      "Xóa bỏ hoàn toàn vai trò của kinh tế nhà nước và kinh tế tập thể trong thời kỳ quá độ",
+      "Chuyển định hướng phát triển từ kinh tế thị trường định hướng XHCN sang kinh tế tư bản nhà nước",
+      "Giảm dần vai trò nền tảng của kinh tế nhà nước và kinh tế tập thể trong các ngành kinh tế then chốt",
       "Nhận thức biện chứng hơn về quy luật quan hệ sản xuất phải phù hợp trình độ lực lượng sản xuất",
       "Hạ thấp tầm quan trọng của việc phát triển lực lượng sản xuất hiện đại trong công nghiệp hóa"
     ],
     "answer": 2,
     "explanation": "Trong Cương lĩnh năm 1991, kinh tế xã hội chủ nghĩa được mô tả dựa trên lực lượng sản xuất hiện đại và \"chế độ công hữu về các tư liệu sản xuất chủ yếu\". Qua thực tiễn đổi mới phát triển kinh tế nhiều thành phần, Cương lĩnh 2011 sửa thành \"quan hệ sản xuất tiến bộ phù hợp\" để gắn chặt hơn với quy luật khách quan của chủ nghĩa Mác – Lênin trong thời kỳ quá độ lâu dài. Điều này cho phép huy động hợp pháp mọi hình thức sở hữu vì mục tiêu chung mà vẫn giữ định hướng xã hội chủ nghĩa.",
     "optionRationales": [
-      "Sai: Cương lĩnh 2011 kiên định mục tiêu độc lập dân tộc gắn liền với chủ nghĩa xã hội, không hề từ bỏ định hướng.",
-      "Sai: Kinh tế nhà nước vẫn giữ vai trò chủ đạo và kinh tế tập thể ngày càng trở thành nền tảng vững chắc của nền kinh tế.",
+      "Sai: Cương lĩnh 2011 kiên định mục tiêu độc lập dân tộc gắn liền với chủ nghĩa xã hội và phát triển KTTT định hướng XHCN, không chuyển sang kinh tế tư bản nhà nước.",
+      "Sai: Kinh tế nhà nước vẫn giữ vai trò chủ đạo và kinh tế tập thể ngày càng trở thành nền tảng vững chắc cùng kinh tế nhà nước của nền kinh tế quốc dân.",
       "Đúng: Sự điều chỉnh thể hiện tư duy tôn trọng quy luật khách quan về sự phù hợp của quan hệ sản xuất với lực lượng sản xuất.",
       "Sai: Cương lĩnh 2011 vẫn đặt phát triển lực lượng sản xuất hiện đại gắn với kinh tế tri thức ở vị trí trung tâm."
     ],
@@ -5263,17 +5263,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Vì sao Hội nghị đại biểu toàn quốc giữa nhiệm kỳ khóa VII (1/1994) phải đặt nguy cơ \"tụt hậu xa hơn về kinh tế\" và \"tham nhũng, quan liêu\" ngang hàng với nguy cơ \"diễn biến hòa bình\"?",
     "options": [
-      "Vì các thế lực thù địch bên ngoài đã chấm dứt hoàn toàn mọi hoạt động chống phá sau Chiến tranh lạnh",
-      "Vì phát triển kinh tế thị trường tự động xóa bỏ tham nhũng mà không cần đổi mới công tác xây dựng Đảng",
-      "Vì nguy cơ tụt hậu kinh tế chỉ mang tính tạm thời, dễ khắc phục hơn nhiều so với chống tham nhũng",
+      "Vì áp lực chống phá từ bên ngoài đã giảm mạnh sau khi Chiến tranh lạnh kết thúc năm 1991",
+      "Vì tăng trưởng kinh tế thị trường sẽ dần thu hẹp tệ tham nhũng mà ít cần cải cách bộ máy",
+      "Vì nguy cơ tụt hậu kinh tế mang tính chu kỳ ngắn hạn, dễ hóa giải hơn so với chống tham nhũng",
       "Vì suy yếu nội tại vừa trực tiếp bào mòn niềm tin dân tộc vừa tạo kẽ hở cho tác động chống phá bên ngoài"
     ],
     "answer": 3,
     "explanation": "Trong bối cảnh hội nhập sau Chiến tranh lạnh, thách thức đối với một đảng cầm quyền không chỉ đến từ áp lực bên ngoài mà còn nảy sinh ngay từ bên trong. Nếu kinh tế tụt hậu kéo dài hoặc nạn tham nhũng, quan liêu lan rộng, uy tín lãnh đạo của Đảng và sức mạnh của chế độ sẽ suy giảm nghiêm trọng, tạo điều kiện cho \"diễn biến hòa bình\" phát huy tác dụng. Do đó, giữ vững ổn định đòi hỏi giải quyết đồng bộ cả nhiệm vụ phát triển kinh tế, chỉnh đốn Đảng và bảo vệ an ninh chính trị.",
     "optionRationales": [
-      "Sai: Hội nghị giữa nhiệm kỳ khóa VII vẫn cảnh báo rõ \"diễn biến hòa bình\" là một trong bốn nguy cơ lớn hiện hữu.",
-      "Sai: Mặt trái của kinh tế thị trường nếu thiếu kiểm soát chặt chẽ còn có thể làm gia tăng nguy cơ tham nhũng, quan liêu.",
-      "Sai: Nguy cơ tụt hậu xa hơn về kinh tế trong cạnh tranh toàn cầu là thách thức dài hạn, rất khó thu hẹp nếu thiếu đột phá.",
+      "Sai: Hội nghị giữa nhiệm kỳ khóa VII vẫn cảnh báo rõ \"diễn biến hòa bình\" là một trong bốn nguy cơ lớn hiện hữu sau Chiến tranh lạnh.",
+      "Sai: Mặt trái của kinh tế thị trường nếu thiếu kiểm soát pháp lý chặt chẽ còn có thể làm gia tăng nguy cơ tham nhũng, quan liêu.",
+      "Sai: Nguy cơ tụt hậu xa hơn về kinh tế trong cạnh tranh toàn cầu là thách thức dài hạn, đòi hỏi đổi mới đồng bộ chứ không mang tính chu kỳ ngắn hạn.",
       "Đúng: Bốn nguy cơ có mối liên hệ nhân – quả chặt chẽ; hạn chế nội tại là nguyên nhân tạo môi trường cho tác động bên ngoài."
     ],
     "misconceptionTags": [
@@ -5327,18 +5327,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Quan điểm \"văn hóa vừa là mục tiêu, vừa là động lực của phát triển kinh tế – xã hội\" tại Hội nghị Trung ương 5 khóa VIII (7/1998) giải quyết trực tiếp lệch lạc nào trong quá trình công nghiệp hóa?",
     "options": [
-      "Xu hướng đầu tư quá mức cho bảo tồn di sản mà trì hoãn hoàn toàn việc mở rộng khu công nghiệp mới",
+      "Xu hướng dồn vốn cho bảo tồn di sản mà chậm triển khai quy hoạch các khu công nghiệp mới",
       "Xu hướng chạy theo tăng trưởng kinh tế thuần túy, xem nhẹ đạo đức xã hội và bản sắc văn hóa dân tộc",
       "Xu hướng đồng nhất quá trình xây dựng nền văn hóa với việc chỉ phát triển riêng khoa học tự nhiên",
-      "Xu hướng đóng cửa thị trường thông tin để hạn chế mọi ảnh hưởng giao lưu nghệ thuật từ quốc tế"
+      "Xu hướng thu hẹp giao lưu thông tin nhằm hạn chế ảnh hưởng văn hóa bên ngoài vào trong nước"
     ],
     "answer": 1,
     "explanation": "Trong quá trình mở cửa thị trường và đẩy mạnh công nghiệp hóa, luôn tồn tại nguy cơ sùng bái lợi nhuận ngắn hạn, dẫn đến suy thoái đạo đức, lối sống thực dụng và phai nhạt bản sắc dân tộc. Khi đặt văn hóa ngang tầm kinh tế và coi văn hóa vừa là mục tiêu vừa là động lực, Nghị quyết Trung ương 5 khóa VIII giúp định hướng tăng trưởng phải đi liền với tiến bộ xã hội và hoàn thiện con người. Nhờ đó, phát triển đất nước mới bảo đảm được tính bền vững lâu dài.",
     "optionRationales": [
-      "Sai: Nghị quyết không hề đối lập bảo tồn văn hóa với phát triển công nghiệp mà nhấn mạnh gắn kết hài hòa hai mặt.",
+      "Sai: Nghị quyết không đối lập bảo tồn di sản văn hóa với phát triển công nghiệp mà nhấn mạnh gắn kết hài hòa hai mặt kinh tế và văn hóa.",
       "Đúng: Đặt văn hóa là mục tiêu và động lực trực tiếp khắc phục lệch lạc chạy theo tăng trưởng kinh tế thuần túy.",
       "Sai: Văn hóa theo nghĩa rộng bao gồm đạo đức, lối sống, nghệ thuật, tri thức và hệ giá trị con người Việt Nam.",
-      "Sai: Nghị quyết khuyến khích chủ động giao lưu, tiếp thu tinh hoa văn hóa nhân loại chứ không đóng cửa cô lập."
+      "Sai: Nghị quyết khuyến khích chủ động giao lưu, tiếp thu tinh hoa văn hóa nhân loại có chọn lọc chứ không thu hẹp giao lưu quốc tế."
     ],
     "misconceptionTags": [
       "reversal",
@@ -5487,18 +5487,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "doi-moi-1975-nay",
     "question": "So với Đại hội IX (2001), Đại hội X (2006) đã có bước phát triển mới nào trong cách diễn đạt đường lối hội nhập kinh tế quốc tế?",
     "options": [
-      "Thu hẹp phạm vi từ hội nhập kinh tế toàn cầu về chỉ hợp tác song phương khu vực",
-      "Chuyển từ hợp tác bình đẳng đa phương sang hội nhập kinh tế theo mô hình khép kín",
+      "Thu hẹp trọng tâm từ hội nhập kinh tế toàn cầu về tăng cường hợp tác song phương khu vực",
+      "Chuyển từ hợp tác đa phương sang ưu tiên bảo hộ nội địa theo hướng phát triển khép kín",
       "Bổ sung từ \"chủ động\" thành \"chủ động và tích cực\" hội nhập kinh tế quốc tế",
-      "Tách rời hoàn toàn hội nhập kinh tế khỏi yêu cầu mở rộng hợp tác trên các lĩnh vực khác"
+      "Ưu tiên hội nhập kinh tế trước khi mở rộng hợp tác sang các lĩnh vực chính trị và văn hóa"
     ],
     "answer": 2,
     "explanation": "Tại Đại hội IX (2001), Đảng xác định chủ trương \"chủ động hội nhập kinh tế quốc tế\". Đến Đại hội X (2006), trước thềm gia nhập WTO, Đảng nâng nhận thức lên một bước thành \"chủ động và tích cực hội nhập kinh tế quốc tế, đồng thời mở rộng hợp tác quốc tế trên các lĩnh vực khác\". Việc thêm chữ \"tích cực\" thể hiện tâm thế tự tin hơn, không chỉ tham gia theo luật chơi mà còn góp phần định hình chuẩn mực hợp tác cùng có lợi.",
     "optionRationales": [
-      "Sai: Đại hội X mở rộng quy mô hội nhập kinh tế toàn cầu sâu rộng hơn chứ không thu hẹp trong khu vực.",
-      "Sai: Đường lối đối ngoại Đổi mới phát triển theo hướng ngày càng rộng mở, hoàn toàn ngược lại với khép kín.",
+      "Sai: Đại hội X mở rộng phạm vi hội nhập kinh tế toàn cầu sâu rộng hơn trước thềm gia nhập WTO chứ không thu hẹp về hợp tác song phương khu vực.",
+      "Sai: Đường lối đối ngoại Đổi mới phát triển theo hướng ngày càng rộng mở, đa phương hóa chứ không quay lại bảo hộ khép kín.",
       "Đúng: Đại hội X phát triển từ \"chủ động\" (ĐH IX) lên \"chủ động và tích cực\" hội nhập kinh tế quốc tế.",
-      "Sai: Đại hội X nhấn mạnh đồng thời mở rộng hợp tác quốc tế sang cả các lĩnh vực chính trị, văn hóa, xã hội."
+      "Sai: Đại hội X chủ trương \"chủ động và tích cực hội nhập kinh tế quốc tế, đồng thời mở rộng hợp tác quốc tế trên các lĩnh vực khác\" chứ không trì hoãn hợp tác chính trị, văn hóa."
     ],
     "misconceptionTags": [
       "scope-confusion",
@@ -5552,7 +5552,7 @@ window.QUIZ_DATA.lsd.push(
     "question": "Nhận thức mới mang tính biện chứng về \"đối tác\" và \"đối tượng\" tại Hội nghị Trung ương 8 khóa IX (7/2003) dựa trên tiêu chí cốt lõi nào?",
     "options": [
       "Thái độ tôn trọng độc lập, chủ quyền, hợp tác bình đẳng hoặc hành động chống phá Tổ quốc",
-      "Sự tương đồng hay khác biệt hoàn toàn về chế độ chính trị và hệ tư tưởng giữa các nước",
+      "Sự tương đồng hay khác biệt về chế độ chính trị và hệ tư tưởng giữa Việt Nam với các nước",
       "Mức độ quy mô dân số, tiềm lực quân sự và vị thế của từng nước tại Hội đồng Bảo an",
       "Trình độ phát triển thu nhập bình quân đầu người và kim ngạch viện trợ không hoàn lại"
     ],
@@ -5560,7 +5560,7 @@ window.QUIZ_DATA.lsd.push(
     "explanation": "Nghị quyết Trung ương 8 khóa IX xác định rõ: những ai chủ trương tôn trọng độc lập, chủ quyền, thiết lập và mở rộng quan hệ hữu nghị, hợp tác bình đẳng, cùng có lợi với Việt Nam đều là đối tác. Ngược lại, bất kỳ thế lực nào có âm mưu và hành động chống phá mục tiêu của nước ta trong sự nghiệp xây dựng và bảo vệ Tổ quốc đều là đối tượng đấu tranh. Thậm chí trong một đối tác vẫn có thể tồn tại mặt khác biệt cần đấu tranh, và trong đối tượng vẫn có thể tranh thủ hợp tác.",
     "optionRationales": [
       "Đúng: HNTW 8 khóa IX lấy lợi ích dân tộc, tôn trọng độc lập chủ quyền và thái độ hợp tác hay chống phá làm tiêu chí.",
-      "Sai: Đây là tư duy phân tuyến cứng nhắc thời Chiến tranh lạnh mà Hội nghị Trung ương 8 khóa IX đã vượt qua.",
+      "Sai: Đây là tư duy phân tuyến cứng nhắc thời Chiến tranh lạnh mà Hội nghị Trung ương 8 khóa IX đã vượt qua bằng tiêu chí lợi ích quốc gia – dân tộc.",
       "Sai: Quy mô lực lượng quân sự hay vị thế quốc tế không quyết định một quốc gia là đối tác hay đối tượng.",
       "Sai: Tiêu chí phân định mang tính chính trị – lợi ích dân tộc chứ không dựa trên mức thu nhập hay viện trợ."
     ],
@@ -5618,7 +5618,7 @@ window.QUIZ_DATA.lsd.push(
       "Từ kinh tế thị trường định hướng xã hội chủ nghĩa chuyển dần về kinh tế kế hoạch hóa tập trung",
       "Từ thừa nhận kinh tế tư nhân giữ vai trò chủ đạo chuyển sang thu hẹp dần kinh tế hàng hóa",
       "Từ thừa nhận kinh tế hàng hóa nhiều thành phần tiến tới xác định mô hình KTTT định hướng XHCN",
-      "Từ mô hình kinh tế mở cửa hoàn toàn chuyển dần về cơ chế hạch toán kết hợp với bao cấp giá"
+      "Từ mô hình kinh tế mở cửa tự do chuyển sang cơ chế hạch toán kết hợp với điều tiết giá hành chính"
     ],
     "answer": 2,
     "explanation": "Đổi mới tư duy kinh tế của Đảng là một quá trình kế thừa và phát triển liên tục qua từng kỳ đại hội. Đại hội VI (1986) xóa bỏ bao cấp, thừa nhận nền kinh tế nhiều thành phần; Đại hội VII (1991) và VIII (1996) xác định nền kinh tế hàng hóa nhiều thành phần vận động theo cơ chế thị trường có sự quản lý của Nhà nước theo định hướng XHCN. Đến Đại hội IX (2001), Đảng chính thức khái quát thành mô hình kinh tế tổng quát: kinh tế thị trường định hướng xã hội chủ nghĩa.",
@@ -5626,7 +5626,7 @@ window.QUIZ_DATA.lsd.push(
       "Sai: Phương án này đảo ngược hoàn toàn tiến trình đổi mới từ cơ chế bao cấp sang kinh tế thị trường.",
       "Sai: Đảng luôn xác định kinh tế nhà nước giữ vai trò chủ đạo và từng bước mở rộng kinh tế hàng hóa nhiều thành phần.",
       "Đúng: Nhận thức tiến từ kinh tế hàng hóa nhiều thành phần (ĐH VI–VIII) lên mô hình KTTT định hướng XHCN (ĐH IX).",
-      "Sai: Đường lối Đổi mới đi từ xóa bỏ bao cấp giá – lương – tiền tới mở cửa hội nhập sâu rộng chứ không quay lại bao cấp."
+      "Sai: Đường lối Đổi mới đi từ xóa bỏ bao cấp giá – lương – tiền tới mở cửa hội nhập sâu rộng chứ không quay lại điều tiết giá hành chính."
     ],
     "misconceptionTags": [
       "reversal",
@@ -5647,17 +5647,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Sự chuyển dịch tư duy về \"đối tác\" và \"đối tượng\" từ Hội nghị Trung ương 8 khóa IX (7/2003) có giá trị vận dụng thực tiễn gì nổi bật cho Việt Nam trong quan hệ với các nước lớn?",
     "options": [
-      "Cho phép Việt Nam từ bỏ hoàn toàn nhiệm vụ quốc phòng để dồn toàn bộ ngân sách cho thương mại",
-      "Xác lập mối quan hệ đồng minh quân sự cố định nhằm ngăn chặn hoàn toàn mọi cạnh tranh quốc tế",
-      "Buộc mọi quốc gia muốn hợp tác kinh tế đều phải chia sẻ chung mô hình hệ thống chính trị với ta",
+      "Giúp thu hẹp chi tiêu quốc phòng để tập trung nguồn lực ngân sách cho mở rộng thương mại quốc tế",
+      "Giúp thiết lập khuôn khổ liên minh quân sự ổn định nhằm cân bằng cạnh tranh giữa các nước lớn",
+      "Giúp lựa chọn đối tác kinh tế dựa trên sự tương đồng về mô hình thể chế chính trị – xã hội",
       "Giúp xử lý linh hoạt quan hệ đan xen vừa hợp tác vừa đấu tranh, giữ vững chủ quyền để phát triển"
     ],
     "answer": 3,
     "explanation": "Trong bối cảnh toàn cầu hóa hiện đại, quan hệ giữa các quốc gia hiếm khi thuần nhất chỉ là bạn hay thù mà thường đan xen nhiều chiều lợi ích. Nhận thức biện chứng của Hội nghị Trung ương 8 khóa IX giúp Việt Nam linh hoạt phân định: tranh thủ tối đa mặt tương đồng để hợp tác kinh tế, khoa học với các nước lớn, đồng thời kiên quyết đấu tranh trước mọi hành vi xâm phạm chủ quyền, lợi ích quốc gia. Đây là nền tảng tư duy giúp Việt Nam giữ vững môi trường hòa bình bền vững.",
     "optionRationales": [
-      "Sai: Phát triển kinh tế luôn phải gắn chặt với củng cố quốc phòng – an ninh để bảo vệ vững chắc Tổ quốc.",
-      "Sai: Việt Nam không chọn giải pháp liên minh quân sự cố định mà kiên định đường lối đối ngoại độc lập, tự chủ.",
-      "Sai: Việt Nam hợp tác bình đẳng, cùng có lợi với tất cả các nước không phân biệt khác biệt chế độ chính trị.",
+      "Sai: Phát triển kinh tế và mở rộng thương mại luôn phải gắn chặt với củng cố quốc phòng – an ninh để bảo vệ vững chắc chủ quyền Tổ quốc.",
+      "Sai: Việt Nam kiên định đường lối đối ngoại độc lập, tự chủ và nguyên tắc không tham gia liên minh quân sự để chống nước khác.",
+      "Sai: Việt Nam chủ trương hợp tác bình đẳng, cùng có lợi với các nước trên cơ sở tôn trọng độc lập, chủ quyền chứ không chọn lọc theo mô hình thể chế.",
       "Đúng: Tư duy đối tác – đối tượng cho phép xử lý mềm dẻo tình huống vừa hợp tác vừa đấu tranh vì lợi ích quốc gia."
     ],
     "misconceptionTags": [
@@ -5680,17 +5680,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Khi gia nhập WTO (2006–2007) theo tinh thần \"chủ động và tích cực hội nhập kinh tế quốc tế\" của Đại hội X, vì sao Đảng vẫn nhấn mạnh yêu cầu giữ vững độc lập, tự chủ?",
     "options": [
       "Vì hội nhập mở rộng thị trường nhưng cũng tăng áp lực cạnh tranh và nguy cơ lệ thuộc vào biến động ngoài nước",
-      "Vì việc gia nhập WTO chỉ mang lại thách thức kinh tế mà hầu như không tạo ra cơ hội xuất khẩu hàng hóa",
+      "Vì gia nhập WTO chủ yếu làm gia tăng sức ép cạnh tranh hơn là mở rộng cơ hội xuất khẩu hàng hóa",
       "Vì doanh nghiệp trong nước đã vượt trội toàn cầu nên cần thu hẹp tốc độ thu hút đầu tư nước ngoài",
-      "Vì độc lập, tự chủ đòi hỏi phải bảo hộ nghiêm ngặt toàn bộ ngành hàng nội địa bằng hàng rào hành chính"
+      "Vì giữ vững độc lập, tự chủ đòi hỏi bảo hộ lâu dài các ngành hàng nội địa bằng hàng rào thuế quan"
     ],
     "answer": 0,
     "explanation": "Hội nhập sâu rộng vào WTO mang lại thị trường rộng lớn, nguồn vốn và công nghệ hiện đại, nhưng đồng thời buộc nền kinh tế còn nhỏ phải đối mặt trực tiếp với cạnh tranh toàn cầu và cú sốc tài chính bên ngoài. Nếu thiếu bản lĩnh độc lập, tự chủ và cải cách nội lực, nền kinh tế rất dễ rơi vào bẫy gia công, lệ thuộc thị trường hoặc suy yếu doanh nghiệp trong nước. Vì vậy, nâng cao nội lực là điều kiện để hội nhập thực chất và hiệu quả.",
     "optionRationales": [
       "Đúng: Hội nhập WTO là con dao hai lưỡi, tạo cơ hội lớn song cũng làm tăng sức ép cạnh tranh và rủi ro lệ thuộc.",
-      "Sai: Thực tế sau khi gia nhập WTO, kim ngạch xuất khẩu và thu hút FDI của Việt Nam tăng trưởng rất mạnh mẽ.",
+      "Sai: Thực tế sau khi gia nhập WTO, kim ngạch xuất khẩu và thu hút FDI của Việt Nam tăng trưởng mạnh mẽ, tạo cả cơ hội lớn lẫn sức ép cạnh tranh.",
       "Sai: Sau năm 2007, sức cạnh tranh của doanh nghiệp nội địa nhìn chung còn hạn chế và vẫn cần cải thiện mạnh.",
-      "Sai: Các cam kết WTO đòi hỏi cắt giảm thuế quan và bảo hộ hành chính bất hợp lý, chuyển sang cạnh tranh lành mạnh."
+      "Sai: Các cam kết WTO yêu cầu cắt giảm dần thuế quan và trợ cấp bảo hộ bất hợp lý, chuyển sang nâng cao năng lực cạnh tranh lành mạnh."
     ],
     "misconceptionTags": [
       null,
@@ -5711,17 +5711,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Từ chủ trương phát triển kinh tế tư nhân (HNTW 5 khóa IX, Đại hội X) đến hoàn thiện thể chế KTTT định hướng XHCN (HNTW 6 khóa X, 2008), vì sao Đảng nhấn mạnh tạo môi trường cạnh tranh bình đẳng giữa các thành phần kinh tế?",
     "options": [
-      "Để buộc các doanh nghiệp nhà nước phải cổ phần hóa và giải thể toàn bộ ngay trong nhiệm kỳ khóa X",
+      "Để đẩy nhanh tiến trình cổ phần hóa và thu hẹp diện doanh nghiệp nhà nước ngay trong khóa X",
       "Để xóa bỏ rào cản hành chính và phân biệt đối xử, khơi thông mọi nguồn lực xã hội dưới quản lý vĩ mô",
-      "Để chuyển vai trò điều tiết vĩ mô nền kinh tế từ Nhà nước sang hoàn toàn cho các hiệp hội tư nhân",
+      "Để chuyển dần vai trò điều tiết vĩ mô nền kinh tế từ Nhà nước sang các hiệp hội doanh nghiệp",
       "Để duy trì ưu đãi tín dụng riêng biệt cho khu vực kinh tế cá thể nhằm hạn chế doanh nghiệp có vốn ngoại"
     ],
     "answer": 1,
     "explanation": "Nền kinh tế thị trường định hướng xã hội chủ nghĩa muốn vận hành thông suốt cần tuân thủ các quy luật khách quan như cạnh tranh và giá trị. Khi còn độc quyền hành chính hay đối xử bất bình đẳng về tiếp cận đất đai, tín dụng và pháp lý, nguồn lực xã hội sẽ bị phân bổ kém hiệu quả. Do đó, hoàn thiện thể chế nhằm bảo đảm mọi thành phần kinh tế đều kinh doanh theo pháp luật và bình đẳng trước pháp luật, giúp phát huy sức mạnh tổng hợp.",
     "optionRationales": [
-      "Sai: Kinh tế nhà nước vẫn được sắp xếp, đổi mới để giữ vai trò chủ đạo trong những lĩnh vực then chốt chứ không giải thể toàn bộ.",
+      "Sai: Mục tiêu sắp xếp, đổi mới doanh nghiệp nhà nước là nâng cao hiệu quả để giữ vai trò chủ đạo ở lĩnh vực then chốt chứ không nhằm thu hẹp bằng mọi giá.",
       "Đúng: Cạnh tranh bình đẳng, minh bạch giúp xóa bỏ xin – cho và huy động tối đa nguồn lực cho phát triển.",
-      "Sai: Nhà nước pháp quyền XHCN vẫn giữ vai trò quản lý, định hướng và điều tiết vĩ mô toàn nền kinh tế.",
+      "Sai: Nhà nước pháp quyền XHCN vẫn giữ vai trò quản lý, định hướng và điều tiết vĩ mô nền kinh tế chứ không chuyển giao cho các hiệp hội doanh nghiệp.",
       "Sai: Chủ trương của Đảng là xóa bỏ phân biệt đối xử, không ưu đãi bất hợp lý để cản trở khu vực kinh tế khác."
     ],
     "misconceptionTags": [
@@ -5746,7 +5746,7 @@ window.QUIZ_DATA.lsd.push(
       "Tập trung nguồn lực cho đô thị công nghiệp trước, tạm hoãn đầu tư hạ tầng nông thôn đến sau năm 2020",
       "Giữ nguyên mô hình sản xuất nông nghiệp manh mún truyền thống để hấp thụ lao động dư thừa tại chỗ",
       "Gắn công nghiệp hóa với hiện đại hóa nông nghiệp và xây dựng nông thôn mới, nâng cao đời sống nông dân",
-      "Chuyển toàn bộ lao động nông thôn sang làm việc tại các khu công nghiệp nặng ở ven biển miền Trung"
+      "Chuyển dịch phần lớn lao động nông thôn sang các khu công nghiệp nặng tập trung ở ven biển"
     ],
     "answer": 2,
     "explanation": "Việt Nam bước vào công nghiệp hóa khi đại bộ phận dân cư và lực lượng lao động vẫn gắn với khu vực nông thôn. Nếu tách rời công nghiệp hóa khỏi nông nghiệp và nông dân sẽ làm gia tăng khoảng cách giàu nghèo và mất ổn định xã hội. Nghị quyết 26-NQ/TW (8/2008) xác định giải quyết vấn đề \"tam nông\" phải đồng bộ, gắn phát triển công nghiệp và dịch vụ với tái cơ cấu nông nghiệp hiện đại, xây dựng nông thôn mới văn minh và lấy nông dân làm chủ thể.",
@@ -5754,7 +5754,7 @@ window.QUIZ_DATA.lsd.push(
       "Sai: Việc bỏ quên hạ tầng nông thôn sẽ khoét sâu chênh lệch vùng miền và làm suy yếu hậu phương của công nghiệp hóa.",
       "Sai: Nghị quyết hướng tới chuyển dịch cơ cấu lao động và hiện đại hóa sản xuất thay vì giữ lối sản xuất manh mún.",
       "Đúng: Giải quyết đồng bộ \"tam nông\" gắn CNH – HĐH với xây dựng nông thôn mới và nâng cao vị thế người nông dân.",
-      "Sai: Nghị quyết phát triển hài hòa công nghiệp – dịch vụ ngay tại nông thôn các vùng miền, không dồn toàn bộ về một khu vực."
+      "Sai: Nghị quyết 26-NQ/TW chủ trương phát triển hài hòa công nghiệp – dịch vụ gắn với nông nghiệp ngay tại các vùng nông thôn trên cả nước, không dồn lao động về một khu vực."
     ],
     "misconceptionTags": [
       "timing-error",
@@ -6061,7 +6061,7 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
     "tag": "doi-moi-1975-nay",
-    "question": "So với Văn kiện Đại hội X (2006), đặc trưng đầu tiên của xã hội xã hội chủ nghĩa trong Cương lĩnh bổ sung, phát triển năm 2011 có điểm điều chỉnh tinh tế nào?",
+    "question": "So với Văn kiện Đại hội X (2006), đặc trưng tổng quát về mục tiêu của xã hội xã hội chủ nghĩa trong Cương lĩnh bổ sung, phát triển năm 2011 có điểm điều chỉnh tinh tế nào?",
     "options": [
       "Bổ sung lần đầu tiên hai giá trị \"công bằng, văn minh\" vào đặc trưng tổng quát",
       "Thay cụm từ \"dân giàu, nước mạnh\" bằng cụm từ \"phát triển nhanh, bền vững\"",
@@ -6095,18 +6095,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Vận dụng tư duy của Nghị quyết số 28-NQ/TW (25/10/2013) về Chiến lược bảo vệ Tổ quốc trong tình hình mới, phương án nào xử lý phù hợp nhất các tranh chấp chủ quyền trên biển trong bối cảnh hội nhập?",
     "options": [
-      "Tạm ngừng mở rộng hợp tác kinh tế biển quốc tế nhằm hạn chế phát sinh tranh chấp mới",
+      "Thu hẹp tiến độ mở rộng hợp tác kinh tế biển quốc tế nhằm giảm thiểu phát sinh tranh chấp mới",
       "Giữ vững hòa bình, kết hợp đấu tranh pháp lý và ngoại giao để bảo vệ Tổ quốc từ sớm, từ xa",
       "Gia nhập các liên minh quân sự đa phương với cường quốc để bảo đảm an ninh vùng biển",
-      "Gác lại mục tiêu hội nhập kinh tế quốc tế cho đến khi giải quyết xong mọi vấn đề biên giới"
+      "Tạm ưu tiên xử lý dứt điểm các vấn đề biên giới trước khi đẩy mạnh hội nhập kinh tế quốc tế"
     ],
     "answer": 1,
     "explanation": "Nghị quyết số 28-NQ/TW ngày 25/10/2013 của Hội nghị Trung ương 8 khóa XI đánh dấu bước chuyển từ bị động ứng phó sang chủ động phòng ngừa theo phương châm bảo vệ Tổ quốc từ sớm, từ xa. Trong tranh chấp chủ quyền trên biển, vận dụng đúng nghị quyết đòi hỏi kiên quyết bảo vệ độc lập, chủ quyền song song với giữ vững môi trường hòa bình, ổn định bằng biện pháp pháp lý quốc tế và ngoại giao, trên tinh thần vừa hợp tác vừa đấu tranh.",
     "optionRationales": [
-      "Sai: Đóng cửa hoặc tạm ngừng hợp tác kinh tế biển làm suy yếu nội lực và tự đánh mất cơ hội gắn kết lợi ích quốc tế theo đường lối hội nhập.",
+      "Sai: Thu hẹp hợp tác kinh tế biển làm suy yếu nội lực và bỏ lỡ cơ hội gắn kết lợi ích quốc tế phù hợp đường lối hội nhập.",
       "Đúng: Phương châm bảo vệ từ sớm, từ xa kết hợp kiên quyết về nguyên tắc chủ quyền với mềm dẻo về đối ngoại và thượng tôn luật pháp quốc tế.",
       "Sai: Gia nhập liên minh quân sự trái ngược với đường lối đối ngoại độc lập, tự chủ và nguyên tắc quốc phòng không tham gia liên minh quân sự.",
-      "Sai: Đặt việc phát triển kinh tế và bảo vệ Tổ quốc tách rời làm tổn hại cả hai nhiệm vụ chiến lược mà Đảng luôn yêu cầu gắn kết chặt chẽ."
+      "Sai: Hai nhiệm vụ chiến lược phát triển kinh tế – hội nhập và bảo vệ chủ quyền biên giới, biển đảo phải được thực hiện gắn kết đồng bộ, không đặt nối tiếp tách rời."
     ],
     "misconceptionTags": [
       "contextual-misapplication",

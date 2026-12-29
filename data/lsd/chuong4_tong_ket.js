@@ -848,9 +848,9 @@ window.QUIZ_DATA.lsd.push(
     "question": "Tại Đại hội đại biểu toàn quốc lần thứ XIII (2021), Đảng Cộng sản Việt Nam đã tổng kết thành tựu 35 năm Đổi mới bằng nhận định nổi tiếng nào sau đây?",
     "options": [
       "Đất nước ta chưa bao giờ có được cơ đồ, tiềm lực, vị thế và uy tín quốc tế như ngày nay.",
-      "Đất nước ta đã hoàn thành toàn bộ mục tiêu công nghiệp hóa, hiện đại hóa theo hướng hiện đại.",
-      "Đất nước ta đã vượt qua mọi nguy cơ, thách thức và chính thức bước vào chủ nghĩa xã hội phát triển.",
-      "Đất nước ta đã trở thành quốc gia phát triển có thu nhập cao đứng đầu khu vực Đông Nam Á."
+      "Đất nước ta cơ bản đã trở thành một nước công nghiệp theo hướng hiện đại, thu nhập trung bình cao.",
+      "Đất nước ta đã vượt qua giai đoạn quá độ lên chủ nghĩa xã hội và đạt trình độ phát triển bền vững.",
+      "Đất nước ta đã trở thành quốc gia phát triển, có thu nhập cao theo tầm nhìn chiến lược đề ra."
     ],
     "answer": 0,
     "explanation": "Văn kiện Đại hội XIII (tháng 1/2021) khẳng định với tất cả sự khiêm tốn rằng sau 35 năm Đổi mới, đất nước ta chưa bao giờ có được cơ đồ, tiềm lực, vị thế và uy tín quốc tế như ngày nay. Nhận định này khái quát bước phát triển vượt bậc về kinh tế, xã hội, quốc phòng, an ninh và đối ngoại kể từ năm 1986. Đồng thời, Đại hội vẫn nhìn nhận thẳng thắn các hạn chế, thách thức cần tiếp tục vượt qua để hiện thực hóa mục tiêu đến năm 2030 và 2045.",
@@ -877,20 +877,20 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 1,
     "cognitiveLevel": "nhan-biet",
     "tag": "tong-ket-bai-hoc",
-    "question": "Theo Giáo trình Lịch sử Đảng Cộng sản Việt Nam (2021), những thắng lợi vĩ đại của cách mạng Việt Nam dưới sự lãnh đạo của Đảng được khái quát qua ba nhóm dấu mốc nào?",
+    "question": "Những thắng lợi vĩ đại của cách mạng Việt Nam dưới sự lãnh đạo của Đảng từ năm 1930 đến nay được khái quát qua ba dấu mốc lớn nào?",
     "options": [
       "Phong trào Xô viết Nghệ – Tĩnh 1930, kháng chiến chống Pháp 1945–1954 và quá trình gia nhập WTO năm 2007.",
       "Cách mạng Tháng Tám 1945, kháng chiến giải phóng dân tộc – bảo vệ Tổ quốc (1945–1975) và công cuộc Đổi mới từ 1986.",
       "Hội nghị thành lập Đảng 1930, cuộc vận động dân chủ 1936–1939 và chiến dịch giải phóng biên giới 1950.",
-      "Khởi nghĩa Bắc Sơn 1940, cuộc Tổng tuyển cử năm 1946 và Đại hội thống nhất nước nhà lần thứ IV năm 1976."
+      "Khởi nghĩa Bắc Sơn 1940, Tổng tuyển cử bầu Quốc hội khóa I năm 1946 và Đại hội đại biểu toàn quốc lần thứ IV năm 1976."
     ],
     "answer": 1,
     "explanation": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (2021) khái quát ba thắng lợi vĩ đại mang ý nghĩa lịch sử và tầm vóc thời đại kể từ khi Đảng ra đời. Đó là thắng lợi của Cách mạng Tháng Tám 1945 lập nước Việt Nam Dân chủ Cộng hòa, thắng lợi của các cuộc kháng chiến giải phóng dân tộc và bảo vệ Tổ quốc (tiêu biểu 1945–1975), cùng thắng lợi của sự nghiệp đổi mới và từng bước đưa đất nước quá độ lên chủ nghĩa xã hội từ năm 1986 đến nay. Cách phân chia này phản ánh trọn vẹn ba chặng đường chiến lược của dân tộc.",
     "optionRationales": [
       "Sai: Đây chỉ là các sự kiện bộ phận hoặc một mốc hội nhập kinh tế, chưa đại diện cho trọn vẹn ba thắng lợi chiến lược của cả tiến trình lịch sử Đảng.",
       "Đúng: Giáo trình 2021 tổng kết đúng ba thắng lợi vĩ đại: Cách mạng Tháng Tám 1945, các cuộc kháng chiến giải phóng – bảo vệ Tổ quốc, và sự nghiệp Đổi mới từ 1986.",
-      "Sai: Cả ba mốc này đều là các sự kiện quan trọng giai đoạn 1930–1950, bỏ sót hoàn toàn kháng chiến chống Mỹ và công cuộc Đổi mới.",
-      "Sai: Các sự kiện này chỉ là những cột mốc cụ thể, không tương đương với cấu trúc khái quát ba thắng lợi vĩ đại trong phần tổng kết của Giáo trình."
+      "Sai: Cả ba mốc này đều là các sự kiện quan trọng giai đoạn 1930–1950, chưa bao quát kháng chiến chống Mỹ và công cuộc Đổi mới.",
+      "Sai: Các sự kiện này chỉ là những cột mốc cụ thể, không tương đương với cấu trúc khái quát ba thắng lợi vĩ đại xuyên suốt lịch sử cách mạng."
     ],
     "misconceptionTags": [
       "scope-confusion",
@@ -1005,7 +1005,7 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 1,
     "cognitiveLevel": "nhan-biet",
     "tag": "tong-ket-bai-hoc",
-    "question": "Khi diễn đạt bài học kinh nghiệm thứ năm, Cương lĩnh năm 2011 đã thay cụm từ “nhân tố hàng đầu bảo đảm” của Cương lĩnh năm 1991 bằng cụm từ nào?",
+    "question": "Khi diễn đạt bài học kinh nghiệm về vai trò lãnh đạo đúng đắn của Đảng đối với thắng lợi của cách mạng Việt Nam, Cương lĩnh năm 2011 đã thay cụm từ “nhân tố hàng đầu bảo đảm” của Cương lĩnh năm 1991 bằng cụm từ nào?",
     "options": [
       "Nhân tố trực tiếp thúc đẩy.",
       "Nhân tố hàng đầu quyết định.",
@@ -1037,7 +1037,7 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 1,
     "cognitiveLevel": "nhan-biet",
     "tag": "tong-ket-bai-hoc",
-    "question": "Trong bài học thứ hai về vai trò của nhân dân, Cương lĩnh năm 2011 đã bổ sung tệ nạn nào vào nhóm nguy cơ “quan liêu, mệnh lệnh, xa rời nhân dân” so với Cương lĩnh năm 1991?",
+    "question": "Trong bài học “Sự nghiệp cách mạng là của nhân dân, do nhân dân và vì nhân dân”, Cương lĩnh năm 2011 đã bổ sung tệ nạn nào vào nhóm nguy cơ “quan liêu, mệnh lệnh, xa rời nhân dân” so với Cương lĩnh năm 1991?",
     "options": [
       "Cục bộ, địa phương.",
       "Giáo điều, bảo thủ.",
@@ -1104,17 +1104,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Điểm mới nổi bật về phạm vi của Kết luận số 21-KL/TW (25/10/2021) của Hội nghị Trung ương 4 khóa XIII so với Nghị quyết Trung ương 4 khóa XI và khóa XII là gì?",
     "options": [
       "Mở rộng phạm vi từ xây dựng, chỉnh đốn Đảng sang xây dựng, chỉnh đốn Đảng và hệ thống chính trị.",
-      "Chuyển toàn bộ công tác phòng, chống tham nhũng từ cấp Trung ương về cho các địa phương tự chủ.",
-      "Thay thế hoàn toàn các quy định về kiểm tra, giám sát trong Điều lệ Đảng bằng luật của Quốc hội.",
-      "Thu hẹp đối tượng tự phê bình và phê bình xuống riêng nhóm cán bộ giữ chức vụ lãnh đạo cấp tỉnh."
+      "Bổ sung lần đầu tiên danh mục 27 biểu hiện suy thoái và “tự diễn biến”, “tự chuyển hóa” trong nội bộ Đảng.",
+      "Chuyển trọng tâm từ xây dựng Đảng về chính trị, tư tưởng sang cải cách thủ tục hành chính trong khối kinh tế.",
+      "Lần đầu xác định ba vấn đề cấp bách cần tập trung thực hiện trong nhiệm kỳ, nhấn mạnh về công tác cán bộ."
     ],
     "answer": 0,
     "explanation": "Kết luận số 21-KL/TW ngày 25/10/2021 kế thừa Nghị quyết Trung ương 4 khóa XI và XII nhưng mở rộng phạm vi từ “xây dựng, chỉnh đốn Đảng” thành “xây dựng, chỉnh đốn Đảng và hệ thống chính trị”. Bước phát triển này đòi hỏi Nhà nước, Mặt trận Tổ quốc và các tổ chức chính trị – xã hội phải được chỉnh đốn đồng bộ với Đảng. Qua đó nâng cao năng lực cầm quyền và bảo đảm sự gắn kết chặt chẽ giữa Đảng với nhân dân.",
     "optionRationales": [
       "Đúng: Kết luận 21-KL/TW mở rộng phạm vi đồng bộ ra toàn hệ thống chính trị chứ không chỉ giới hạn trong nội bộ các tổ chức đảng.",
-      "Sai: Công tác phòng, chống tham nhũng vẫn được chỉ đạo tập trung, thống nhất từ Ban Chỉ đạo Trung ương kết hợp với ban chỉ đạo cấp tỉnh.",
-      "Sai: Kết luận 21-KL/TW tăng cường kết hợp giữa kỷ luật Đảng và pháp luật Nhà nước, không xóa bỏ hay thay thế Điều lệ Đảng.",
-      "Sai: Kết luận yêu cầu toàn bộ cán bộ, đảng viên, công chức, viên chức trong hệ thống chính trị thực hiện tự soi, tự sửa, trọng tâm là người đứng đầu."
+      "Sai: Danh mục 27 biểu hiện suy thoái và “tự diễn biến”, “tự chuyển hóa” là điểm mới của Nghị quyết Trung ương 4 khóa XII (10/2016), không phải điểm mới về phạm vi của Kết luận 21.",
+      "Sai: Kết luận 21-KL/TW đặt trọng tâm xây dựng Đảng về chính trị, tư tưởng, đạo đức, tổ chức và cán bộ gắn với cả hệ thống chính trị, không thu hẹp sang thủ tục hành chính kinh tế.",
+      "Sai: Ba vấn đề cấp bách về xây dựng Đảng là nội dung đặc trưng của Nghị quyết Trung ương 4 khóa XI (1/2012), không phải điểm mới của Kết luận 21 khóa XIII."
     ],
     "misconceptionTags": [
       null,
@@ -1135,18 +1135,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "tong-ket-bai-hoc",
     "question": "Tại Hội nghị Đối ngoại toàn quốc tháng 12/2021, trường phái đối ngoại “cây tre Việt Nam” được Đảng ta khái quát bằng bộ đặc trưng hình tượng nào?",
     "options": [
-      "Lá xanh, rễ rộng, ngọn vươn thẳng.",
+      "Gốc sâu, thân thẳng, tán tỏa rộng.",
       "Gốc vững, thân chắc, cành uyển chuyển.",
-      "Thân mềm, gốc sâu, tán tỏa đều.",
-      "Cành cứng, gốc gọn, mầm sinh sôi."
+      "Rễ bền, thân dẻo, ngọn vươn cao.",
+      "Gốc bền, thân cao, cành vươn xa."
     ],
     "answer": 1,
     "explanation": "Trường phái đối ngoại và ngoại giao mang đậm bản sắc “cây tre Việt Nam” được khái quát rõ bằng hình tượng “gốc vững, thân chắc, cành uyển chuyển”. Trong đó, “gốc vững” là lợi ích quốc gia – dân tộc và đường lối độc lập tự chủ; “thân chắc” là nguyên tắc đối ngoại hòa bình, hữu nghị, hợp tác; còn “cành uyển chuyển” là sách lược mềm dẻo, linh hoạt theo phương châm “dĩ bất biến, ứng vạn biến”. Đây là sự vận dụng sinh động bài học kết hợp sức mạnh dân tộc với sức mạnh thời đại.",
     "optionRationales": [
-      "Sai: Hình ảnh “lá xanh, rễ rộng, ngọn vươn thẳng” không phải công thức diễn đạt chính thức của trường phái ngoại giao “cây tre Việt Nam”.",
+      "Sai: Cụm hình ảnh “gốc sâu, thân thẳng, tán tỏa rộng” không phải công thức diễn đạt chính thức của trường phái ngoại giao “cây tre Việt Nam”.",
       "Đúng: Bộ ba đặc trưng chuẩn là “gốc vững, thân chắc, cành uyển chuyển”, thể hiện sự thống nhất giữa nguyên tắc kiên định và sách lược linh hoạt.",
-      "Sai: Ngoại giao Việt Nam giữ vững nguyên tắc cứng rắn về chủ quyền và lợi ích cốt lõi chứ không mô tả phần thân là “thân mềm”.",
-      "Sai: Cụm “cành cứng” đi ngược lại bản chất linh hoạt, mềm dẻo trong ứng xử đối ngoại của nghệ thuật ngoại giao Việt Nam."
+      "Sai: Cách diễn đạt “thân dẻo, ngọn vươn cao” sai khác nguyên văn và làm mờ đi tính vững chắc về nguyên tắc ở phần “thân chắc”.",
+      "Sai: Cụm “cành vươn xa” không phản ánh đúng tinh thần mềm dẻo, linh hoạt (“cành uyển chuyển”) trong sách lược đối ngoại Việt Nam."
     ],
     "misconceptionTags": [
       "concept-confusion",
@@ -1167,18 +1167,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "tong-ket-bai-hoc",
     "question": "Xét trên tầm vóc quốc tế, thắng lợi của cuộc Cách mạng Tháng Tám năm 1945 ở Việt Nam có ý nghĩa thời đại nổi bật nhất là gì?",
     "options": [
-      "Đánh dấu sự kết thúc hoàn toàn hệ thống chủ nghĩa thực dân kiểu mới trên phạm vi toàn cầu.",
-      "Thiết lập mô hình liên minh quân sự phòng thủ chung giữa các quốc gia Đông Nam Á vừa độc lập.",
+      "Đánh dấu sự tan rã cơ bản của chủ nghĩa thực dân kiểu cũ trên địa bàn châu Á và châu Phi.",
+      "Chấm dứt vai trò thống trị của chủ nghĩa thực dân kiểu mới tại khu vực Đông Dương và Đông Nam Á.",
       "Chọc thủng khâu yếu của hệ thống thuộc địa, cổ vũ mạnh mẽ phong trào giải phóng dân tộc thế giới.",
-      "Buộc các nước tư bản phát triển xóa bỏ ngay lập tức mọi quyền bảo hộ tại khu vực châu Phi."
+      "Hình thành liên minh quân sự chống phát xít của các nước vừa giành được độc lập ở Đông Nam Á."
     ],
     "answer": 2,
     "explanation": "Giáo trình Lịch sử Đảng 2021 nhấn mạnh Cách mạng Tháng Tám 1945 không chỉ mở ra kỷ nguyên độc lập dân tộc gắn liền với chủ nghĩa xã hội cho Việt Nam mà còn có tầm vóc thời đại sâu rộng. Đây là thắng lợi đầu tiên của một dân tộc thuộc địa tự đứng lên giành chính quyền dưới sự lãnh đạo của một Đảng Cộng sản non trẻ, chọc thủng một khâu quan trọng của chủ nghĩa đế quốc – thực dân và cổ vũ mạnh mẽ các dân tộc bị áp bức trên thế giới.",
     "optionRationales": [
-      "Sai: Chủ nghĩa thực dân kiểu mới chỉ thực sự sụp đổ mạnh vào cuối thế kỷ XX; ngay cả chủ nghĩa thực dân cũ năm 1945 vẫn chưa tan rã hoàn toàn.",
-      "Sai: Cách mạng Tháng Tám năm 1945 nhằm giành độc lập cho Việt Nam, không thiết lập liên minh quân sự phòng thủ chung ở Đông Nam Á.",
+      "Sai: Cách mạng Tháng Tám 1945 mới chọc thủng một khâu yếu; làn sóng tan rã cơ bản của chủ nghĩa thực dân kiểu cũ ở châu Á – châu Phi diễn ra chủ yếu từ thập niên 1950–1960.",
+      "Sai: Đây là ý nghĩa của Đại thắng mùa Xuân năm 1975 đánh bại chủ nghĩa thực dân mới của Mỹ, không phải tầm vóc của Cách mạng Tháng Tám năm 1945.",
       "Đúng: Thắng lợi này phá vỡ một mắt xích quan trọng của hệ thống thuộc địa, trở thành nguồn cổ vũ to lớn cho phong trào giải phóng dân tộc.",
-      "Sai: Các nước thực dân châu Âu chỉ lần lượt trao trả độc lập ở châu Phi chủ yếu từ cuối thập niên 1950 đến thập niên 1970, không phải ngay năm 1945."
+      "Sai: Cách mạng Tháng Tám năm 1945 nhằm giành độc lập cho Việt Nam, không hình thành liên minh quân sự chung giữa các nước Đông Nam Á."
     ],
     "misconceptionTags": [
       "timing-error",
@@ -1199,17 +1199,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "tong-ket-bai-hoc",
     "question": "Vì sao chiến thắng lịch sử Điện Biên Phủ (1954) và Hiệp định Giơnevơ được tổng kết là bước mở đầu quá trình sụp đổ của chủ nghĩa thực dân cũ trên thế giới?",
     "options": [
-      "Vì sau trận đánh này, toàn bộ lực lượng quân sự của Pháp và Mỹ lập tức rút khỏi lãnh thổ Việt Nam.",
-      "Vì chiến thắng đã chuyển hóa ngay nền kinh tế miền Bắc từ sản xuất nhỏ sang công nghiệp hiện đại.",
-      "Vì Hiệp định Giơnevơ trực tiếp buộc Liên Hợp Quốc phải giải thể Hội đồng Bảo an để cải tổ thể chế.",
+      "Vì ngay sau chiến thắng này, các cường quốc phương Tây đã chấm dứt sự can thiệp tại Đông Dương.",
+      "Vì chiến thắng giúp miền Bắc bước thẳng vào thời kỳ đẩy mạnh công nghiệp hóa hiện đại ở tầm cao.",
+      "Vì Hiệp định Giơnevơ đã chính thức thống nhất đất nước và mở rộng hệ thống XHCN xuống miền Nam.",
       "Vì lần đầu tiên một nước thuộc địa nhỏ đánh thắng một cường quốc thực dân lớn bằng chiến tranh nhân dân."
     ],
     "answer": 3,
     "explanation": "Thắng lợi Điện Biên Phủ năm 1954 (“lừng lẫy năm châu, chấn động địa cầu”) chứng minh một dân tộc nhỏ bé, kinh tế lạc hậu nếu có đường lối đúng đắn và đoàn kết chiến đấu thì hoàn toàn có thể đánh bại quân đội nhà nghề của một cường quốc thực dân phương Tây. Thực tiễn đó làm lung lay tận gốc hệ thống thuộc địa của Pháp và các đế quốc cũ khác, thúc đẩy làn sóng độc lập bùng nổ ở châu Phi và châu Á trong những năm 1960.",
     "optionRationales": [
-      "Sai: Sau Hiệp định Giơnevơ, Pháp rút về phía Nam vĩ tuyến 17 rồi mới rút dần khỏi Đông Dương, trong khi Mỹ nhanh chóng thế chân ở miền Nam Việt Nam.",
-      "Sai: Sau năm 1954 miền Bắc mới bước vào khôi phục kinh tế, cải tạo xã hội chủ nghĩa và xây dựng cơ sở vật chất ban đầu của chủ nghĩa xã hội.",
-      "Sai: Hiệp định Giơnevơ 1954 là thỏa thuận về lập lại hòa bình ở Đông Dương, không liên quan đến việc giải thể hay cải tổ Hội đồng Bảo an Liên Hợp Quốc.",
+      "Sai: Sau Hiệp định Giơnevơ, Pháp rút quân theo lộ trình nhưng Mỹ nhanh chóng thay thế can thiệp sâu và lập chính quyền tay sai ở miền Nam Việt Nam.",
+      "Sai: Sau năm 1954 miền Bắc mới bước vào khôi phục kinh tế, cải tạo XHCN; thời kỳ đẩy mạnh công nghiệp hóa, hiện đại hóa bắt đầu từ Đại hội VIII (1996).",
+      "Sai: Hiệp định Giơnevơ tạm lấy vĩ tuyến 17 làm giới tuyến quân sự chờ tổng tuyển cử thống nhất sau hai năm; miền Nam chưa được giải phóng năm 1954.",
       "Đúng: Chiến thắng này khẳng định tính tất yếu thất bại của chủ nghĩa thực dân cũ khi đối đầu với cuộc chiến tranh nhân dân giải phóng dân tộc."
     ],
     "misconceptionTags": [
@@ -1229,20 +1229,20 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
     "tag": "tong-ket-bai-hoc",
-    "question": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (2021) đánh giá ý nghĩa bước ngoặt của Đại thắng mùa Xuân năm 1975 đối với tiến trình cách mạng trong nước như thế nào?",
+    "question": "Ý nghĩa bước ngoặt của Đại thắng mùa Xuân năm 1975 đối với tiến trình cách mạng Việt Nam được khẳng định như thế nào?",
     "options": [
       "Hoàn thành cách mạng dân tộc dân chủ nhân dân, thống nhất đất nước, đưa cả nước đi lên chủ nghĩa xã hội.",
-      "Chấm dứt hoàn toàn mọi khó khăn kinh tế và hoàn thành xây dựng cơ sở vật chất của chủ nghĩa xã hội.",
-      "Kết thúc thời kỳ quá độ lên chủ nghĩa xã hội tại miền Bắc và đưa Việt Nam gia nhập khối ASEAN.",
-      "Đánh dấu sự hoàn tất toàn bộ công cuộc công nghiệp hóa gắn với kinh tế thị trường định hướng XHCN."
+      "Kết thúc thời kỳ quá độ lên chủ nghĩa xã hội trên cả nước, mở đầu giai đoạn phát triển kinh tế thị trường.",
+      "Chấm dứt tình trạng khủng hoảng kinh tế – xã hội kéo dài, tạo tiền đề đẩy mạnh công nghiệp hóa, hiện đại hóa.",
+      "Hoàn thành quá trình xây dựng cơ sở vật chất – kỹ thuật của chủ nghĩa xã hội trên phạm vi miền Bắc."
     ],
     "answer": 0,
     "explanation": "Đại thắng mùa Xuân năm 1975 chấm dứt ách thống trị của chủ nghĩa thực dân mới và chế độ ngụy quyền, kết thúc 30 năm chiến tranh giải phóng dân tộc và bảo vệ Tổ quốc kể từ năm 1945. Trên bình diện chiến lược trong nước, thắng lợi này hoàn thành trọn vẹn cuộc cách mạng dân tộc dân chủ nhân dân trên phạm vi cả nước, mở ra kỷ nguyên độc lập, thống nhất, cả nước cùng quá độ lên chủ nghĩa xã hội.",
     "optionRationales": [
       "Đúng: Đại thắng 1975 hoàn thành cuộc cách mạng dân tộc dân chủ nhân dân, thống nhất non sông và đưa cả nước cùng đi lên chủ nghĩa xã hội.",
-      "Sai: Sau năm 1975 đất nước còn chồng chất hậu quả chiến tranh và bước vào khủng hoảng kinh tế – xã hội kéo dài đến trước thời kỳ Đổi mới.",
-      "Sai: Miền Bắc năm 1975 chưa kết thúc thời kỳ quá độ và phải tới 20 năm sau (tháng 7/1995) Việt Nam mới chính thức gia nhập ASEAN.",
-      "Sai: Tư duy kinh tế thị trường định hướng XHCN chỉ hình thành trong thời kỳ Đổi mới (từ 1986, khái quát rõ tại Đại hội IX năm 2001)."
+      "Sai: Năm 1975 mở đầu thời kỳ cả nước quá độ lên chủ nghĩa xã hội chứ chưa kết thúc; kinh tế thị trường định hướng XHCN chỉ hình thành trong thời kỳ Đổi mới.",
+      "Sai: Đây là đánh giá của Đại hội VIII (1996) về thành tựu 10 năm Đổi mới thoát khỏi khủng hoảng kinh tế – xã hội, không phải ý nghĩa của mốc 1975.",
+      "Sai: Sau năm 1975, đất nước còn gánh chịu hậu quả chiến tranh nặng nề và chưa xây dựng xong cơ sở vật chất – kỹ thuật của chủ nghĩa xã hội."
     ],
     "misconceptionTags": [
       null,
@@ -1261,20 +1261,20 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
     "tag": "tong-ket-bai-hoc",
-    "question": "Khi tổng kết thắng lợi của các cuộc chiến tranh bảo vệ biên giới Tây Nam và phía Bắc (1975–1979), Giáo trình Lịch sử Đảng 2021 nhấn mạnh giá trị cốt lõi nào?",
+    "question": "Thắng lợi của các cuộc chiến tranh bảo vệ biên giới Tây Nam và phía Bắc (1975–1979) khẳng định giá trị lịch sử cốt lõi nào?",
     "options": [
-      "Ưu tiên mở rộng phạm vi lãnh thổ biên giới để thiết lập vùng đệm phòng thủ phía Tây và phía Bắc.",
+      "Khẳng định việc thiết lập liên minh quân sự thường trực nhằm bảo đảm an ninh chung ở Đông Dương.",
       "Bảo vệ vững chắc độc lập, chủ quyền, toàn vẹn lãnh thổ và làm tròn nghĩa vụ quốc tế trong sáng.",
-      "Khởi động ngay quá trình bình thường hóa toàn diện quan hệ thương mại với các cường quốc phương Tây.",
-      "Thay đổi hoàn toàn mục tiêu xây dựng chủ nghĩa xã hội sang tập trung giải quyết xung đột khu vực."
+      "Tạo điều kiện trực tiếp để bình thường hóa quan hệ ngoại giao với các nước lớn ngay trong năm 1979.",
+      "Chuyển trọng tâm chiến lược của đất nước sang giải quyết xung đột khu vực, tạm gác nhiệm vụ xây dựng."
     ],
     "answer": 1,
     "explanation": "Trong tổng kết những thắng lợi vĩ đại bảo vệ Tổ quốc, Đảng ta luôn đánh giá cao cuộc chiến đấu bảo vệ biên giới Tây Nam và biên giới phía Bắc sau năm 1975. Các cuộc chiến đấu chính nghĩa này khẳng định ý chí bảo vệ độc lập, chủ quyền, toàn vẹn lãnh thổ của nhân dân Việt Nam, đồng thời thể hiện tinh thần quốc tế trong sáng khi giúp nhân dân Campuchia thoát khỏi họa diệt chủng.",
     "optionRationales": [
-      "Sai: Việt Nam không theo đuổi chính sách bành trướng hay mở rộng lãnh thổ mà kiên quyết tự vệ để giữ vững đường biên giới hợp pháp.",
+      "Sai: Cuộc chiến đấu sau năm 1975 mang tính tự vệ bảo vệ chủ quyền và cứu nhân dân Campuchia khỏi nạn diệt chủng, không hướng tới liên minh quân sự áp đặt.",
       "Đúng: Thắng lợi khẳng định song hành hai giá trị lớn là tự vệ bảo vệ chủ quyền quốc gia và nghĩa vụ quốc tế cao cả trước nhân dân Campuchia.",
-      "Sai: Chiến tranh biên giới và vấn đề Campuchia khiến Việt Nam chịu bao vây, cấm vận nhiều năm trước khi bình thường hóa quan hệ vào đầu thập niên 1990.",
-      "Sai: Dù khó khăn, Đảng vẫn kiên trì hai nhiệm vụ chiến lược là xây dựng chủ nghĩa xã hội và bảo vệ vững chắc Tổ quốc xã hội chủ nghĩa."
+      "Sai: Trong giai đoạn này Việt Nam còn chịu bao vây, cấm vận nhiều năm trước khi bình thường hóa quan hệ ngoại giao vào đầu thập niên 1990.",
+      "Sai: Dù gặp nhiều khó khăn, Đảng vẫn kiên trì thực hiện đồng thời hai nhiệm vụ chiến lược là xây dựng chủ nghĩa xã hội và bảo vệ Tổ quốc."
     ],
     "misconceptionTags": [
       "reversal",
@@ -1295,18 +1295,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "tong-ket-bai-hoc",
     "question": "Dựa trên logic của bài học “Nắm vững ngọn cờ độc lập dân tộc và chủ nghĩa xã hội”, hệ quả nào sẽ nảy sinh nếu tách rời mục tiêu độc lập dân tộc khỏi định hướng xã hội chủ nghĩa?",
     "options": [
-      "Nền kinh tế thị trường sẽ tự động xóa bỏ khoảng cách giàu nghèo và đạt công bằng xã hội.",
-      "Đất nước có thể bỏ qua hoàn toàn thời kỳ quá độ để tiến thẳng lên hình thái cộng sản chủ nghĩa.",
+      "Cơ chế thị trường sẽ tự cân bằng các vấn đề an sinh và thu hẹp khoảng cách phân hóa giàu nghèo.",
+      "Đất nước có thể rút ngắn đáng kể thời kỳ quá độ để sớm tiến lên trình độ phát triển kinh tế cao.",
       "Độc lập dân tộc thiếu cơ sở bảo đảm vững chắc, dễ lệ thuộc mới và lệch hướng giải phóng con người.",
-      "Vai trò quản lý của Nhà nước pháp quyền xã hội chủ nghĩa được tăng cường nhanh hơn so với trước."
+      "Vai trò quản lý của Nhà nước pháp quyền xã hội chủ nghĩa được củng cố nhanh hơn trong thời kỳ mở cửa."
     ],
     "answer": 2,
     "explanation": "Hai ngọn cờ độc lập dân tộc và chủ nghĩa xã hội gắn bó biện chứng như tiền đề và bảo đảm của nhau. Nếu chỉ dừng ở độc lập dân tộc mà rời bỏ định hướng xã hội chủ nghĩa, thành quả độc lập sẽ thiếu nền tảng kinh tế – xã hội bền vững, lợi ích đại đa số nhân dân lao động không được bảo đảm và đất nước dễ rơi vào lệ thuộc mới. Thực tiễn cách mạng Việt Nam và biến động thế giới đều kiểm chứng quy luật này.",
     "optionRationales": [
-      "Sai: Kinh tế thị trường thuần túy nếu thiếu định hướng xã hội chủ nghĩa thường kéo theo phân hóa giàu nghèo gay gắt thay vì tự động tạo công bằng.",
-      "Sai: Rời bỏ định hướng xã hội chủ nghĩa là đi ngược lại quy luật tiến lên chủ nghĩa cộng sản, không thể làm rút ngắn thời kỳ quá độ.",
+      "Sai: Kinh tế thị trường thiếu định hướng xã hội chủ nghĩa thường làm gia tăng phân hóa giàu nghèo thay vì tự động bảo đảm công bằng xã hội.",
+      "Sai: Rời bỏ định hướng xã hội chủ nghĩa làm chệch quy luật phát triển bền vững, không thể giúp rút ngắn thời kỳ quá độ.",
       "Đúng: Không có chủ nghĩa xã hội làm cơ sở bảo đảm vững chắc thì độc lập dân tộc dễ suy yếu, chệch mục tiêu ấm no, hạnh phúc cho nhân dân.",
-      "Sai: Tách rời mục tiêu xã hội chủ nghĩa sẽ làm biến chất Nhà nước pháp quyền xã hội chủ nghĩa chứ không thể tăng cường bản chất của nó."
+      "Sai: Tách rời mục tiêu xã hội chủ nghĩa sẽ làm biến chất Nhà nước pháp quyền xã hội chủ nghĩa chứ không thể củng cố bản chất của nó."
     ],
     "misconceptionTags": [
       "reversal",
@@ -1327,17 +1327,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "tong-ket-bai-hoc",
     "question": "Ý nghĩa nhân văn sâu sắc nhất của việc Đại hội XIII (2021) bổ sung thành tố “dân thụ hưởng” vào phương châm thực hiện dân chủ là gì?",
     "options": [
-      "Chuyển toàn bộ trách nhiệm quản lý hành chính ở cấp cơ sở sang cho các tổ chức xã hội tự nguyện.",
-      "Hạn chế các nghĩa vụ đóng góp lao động công ích của công dân trong thời kỳ hội nhập quốc tế sâu rộng.",
-      "Đồng nhất quyền sở hữu tài sản tư nhân của doanh nghiệp với quyền lực chính trị của toàn thể nhân dân.",
+      "Đề cao quyền tự quyết hành chính của cộng đồng dân cư thay cho cơ chế quản lý tập trung của Nhà nước.",
+      "Nhấn mạnh vai trò tham gia xây dựng và giám sát chính sách của người dân ở khâu hoạch định chủ trương.",
+      "Thu hẹp vai trò điều tiết phân phối của Nhà nước để người dân tự bảo đảm nhu cầu phúc lợi xã hội.",
       "Khẳng định mục đích cuối cùng của mọi chính sách phát triển là nâng cao đời sống thực chất của nhân dân."
     ],
     "answer": 3,
     "explanation": "Trước Đại hội XIII, phương châm dân chủ mới dừng ở bốn khâu tham gia quá trình (“biết, bàn, làm, kiểm tra”). Việc bổ sung “dân giám sát” và nhất là “dân thụ hưởng” khép kín vòng tròn quyền làm chủ: nhân dân không chỉ là người đóng góp nguồn lực mà phải là chủ thể hưởng lợi chính đáng từ tăng trưởng kinh tế và tiến bộ xã hội. Quan điểm này cụ thể hóa trực tiếp vế “vì nhân dân” trong bài học lớn thứ hai của Đảng.",
     "optionRationales": [
-      "Sai: “Dân thụ hưởng” đề cập đến mục tiêu phân phối thành quả phát triển chứ không thay thế chức năng quản lý của chính quyền nhà nước.",
-      "Sai: Quyền thụ hưởng luôn đi đôi với nghĩa vụ công dân và trách nhiệm đóng góp xây dựng đất nước trong khâu “dân làm”.",
-      "Sai: Điều này nhầm lẫn phạm trù kinh tế với quyền lực chính trị và làm sai lệch bản chất dân chủ xã hội chủ nghĩa.",
+      "Sai: “Dân thụ hưởng” hướng đến thành quả phát triển phục vụ nhân dân chứ không thay thế chức năng quản lý của chính quyền nhà nước.",
+      "Sai: Tham gia xây dựng và theo dõi chủ trương phản ánh các khâu “dân bàn” và “dân giám sát”, chưa chốt đúng ý nghĩa hưởng lợi của “dân thụ hưởng”.",
+      "Sai: Thành tố “dân thụ hưởng” đòi hỏi Nhà nước chú trọng hơn tới an sinh và công bằng phân phối chứ không thu hẹp trách nhiệm điều tiết phúc lợi.",
       "Đúng: “Dân thụ hưởng” nhấn mạnh thước đo cao nhất của phát triển là chất lượng đời sống vật chất và tinh thần của chính người dân."
     ],
     "misconceptionTags": [
@@ -1357,20 +1357,20 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
     "tag": "tong-ket-bai-hoc",
-    "question": "Vì sao trong bài học thứ hai, cả Cương lĩnh 2011 lẫn Giáo trình 2021 đều cảnh báo quan liêu, tham nhũng, xa rời nhân dân có thể dẫn đến “tổn thất khôn lường”?",
+    "question": "Trong bài học “Sự nghiệp cách mạng là của nhân dân, do nhân dân và vì nhân dân”, vì sao Cương lĩnh năm 2011 cảnh báo tình trạng quan liêu, tham nhũng, xa rời nhân dân có thể dẫn đến “tổn thất khôn lường”?",
     "options": [
       "Vì chúng làm xói mòn niềm tin quần chúng, cắt đứt cội nguồn sức mạnh và đe dọa sự tồn vong chế độ.",
-      "Vì chúng làm suy giảm ngay lập tức tỷ lệ tăng trưởng xuất khẩu nông sản sang các thị trường truyền thống.",
-      "Vì chúng buộc Nhà nước phải tạm dừng toàn bộ hoạt động đối ngoại đa phương với các tổ chức quốc tế.",
-      "Vì chúng làm triệt tiêu ngay lập tức vai trò phản biện xã hội của Mặt trận Tổ quốc ở các địa phương."
+      "Vì chúng chủ yếu ảnh hưởng tới năng lực điều hành kinh tế vĩ mô và hiệu quả giải ngân đầu tư công.",
+      "Vì chúng khiến bộ máy hành chính khó thích ứng với yêu cầu hội nhập kinh tế quốc tế sâu rộng hiện nay.",
+      "Vì chúng trực tiếp thay đổi nguyên tắc tổ chức tập trung dân chủ sang cơ chế phân quyền theo địa phương."
     ],
     "answer": 0,
     "explanation": "Sức mạnh của Đảng cầm quyền không tự sinh ra mà bắt nguồn từ sự gắn bó máu thịt và niềm tin của nhân dân. Khi một bộ phận cán bộ, đảng viên mắc bệnh quan liêu, mệnh lệnh, tham nhũng và xa rời nhân dân, họ tự phá vỡ nền tảng chính danh của sự lãnh đạo. Do đó, các văn kiện cảnh báo đây không đơn thuần là sai phạm cá nhân mà là nguy cơ gây tổn thất khôn lường đối với vận mệnh đất nước, chế độ xã hội chủ nghĩa và của Đảng.",
     "optionRationales": [
       "Đúng: Xa rời nhân dân do quan liêu, tham nhũng làm đứt gãy mối quan hệ máu thịt giữa Đảng với dân, trực tiếp đe dọa tồn vong chế độ.",
-      "Sai: Đây chỉ là tác động thương mại cục bộ giả định, chưa phản ánh bản chất chính trị sâu xa của cụm từ “tổn thất khôn lường”.",
-      "Sai: Chống tham nhũng và quan liêu luôn đi song hành với đẩy mạnh đối ngoại và hội nhập, không làm ngưng trệ quan hệ quốc tế.",
-      "Sai: Mặt trận Tổ quốc vẫn giữ chức năng giám sát, phản biện; chính tệ nạn quan liêu mới làm giảm hiệu quả lắng nghe phản biện chứ không triệt tiêu ngay thể chế này."
+      "Sai: Cách hiểu này thu hẹp tác hại vào khía cạnh điều hành kinh tế, chưa phản ánh bản chất chính trị sâu xa của cảnh báo “tổn thất khôn lường”.",
+      "Sai: Khó khăn trong thích ứng hội nhập chỉ là một hệ quả phái sinh; mối nguy gốc rễ là làm mất lòng tin của nhân dân vào sự lãnh đạo của Đảng.",
+      "Sai: Quan liêu, tham nhũng là tệ nạn thoái hóa quyền lực cần đấu tranh loại bỏ, không đồng nhất với sự thay đổi nguyên tắc tập trung dân chủ trong Điều lệ."
     ],
     "misconceptionTags": [
       null,
@@ -1389,19 +1389,19 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
     "tag": "tong-ket-bai-hoc",
-    "question": "Trong cấu trúc bốn tầng đoàn kết của bài học thứ ba, mối quan hệ tương tác giữa đoàn kết toàn dân và đoàn kết quốc tế được hiểu như thế nào?",
+    "question": "Trong bài học “Không ngừng củng cố, tăng cường đoàn kết: đoàn kết toàn Đảng, đoàn kết toàn dân, đoàn kết dân tộc, đoàn kết quốc tế”, mối quan hệ tương tác giữa đoàn kết toàn dân và đoàn kết quốc tế được hiểu như thế nào?",
     "options": [
-      "Đoàn kết quốc tế thay thế cho sự đồng thuận trong nước khi đất nước bước vào hội nhập toàn diện.",
+      "Đoàn kết quốc tế có vai trò bù đắp cho sự hạn chế về đồng thuận trong nước khi hội nhập sâu rộng.",
       "Đoàn kết toàn dân tạo nguồn lực nội sinh vững chắc, đoàn kết quốc tế mở rộng sự ủng hộ và thế trận.",
-      "Đoàn kết toàn dân chỉ có ý nghĩa trong thời chiến, còn đoàn kết quốc tế chỉ phát huy trong thời bình.",
-      "Đoàn kết quốc tế là tiền đề bắt buộc hình thành trước rồi mới xây dựng được khối đại đoàn kết dân tộc."
+      "Đoàn kết toàn dân giữ vai trò chính trong kháng chiến, đoàn kết quốc tế giữ vai trò chính thời bình.",
+      "Đoàn kết quốc tế là tiền đề hình thành trước, làm cơ sở dẫn dắt việc xây dựng khối đoàn kết dân tộc."
     ],
     "answer": 1,
     "explanation": "Bài học thứ ba nêu bốn cấp độ gắn kết: đoàn kết toàn Đảng, đoàn kết toàn dân, đoàn kết dân tộc và đoàn kết quốc tế. Trong đó, đoàn kết toàn Đảng là hạt nhân, đoàn kết toàn dân và dân tộc tạo nên nguồn sức mạnh nội sinh cơ bản của quốc gia, còn đoàn kết quốc tế giúp tranh thủ thiện chí, sự đồng tình ủng hộ và nguồn lực của nhân loại tiến bộ. Hai cấp độ này hỗ trợ lẫn nhau nhưng nội lực toàn dân luôn là gốc rễ.",
     "optionRationales": [
-      "Sai: Đoàn kết quốc tế không thể thay thế cho sự đồng thuận và sức mạnh của nhân dân trong nước, vốn là yếu tố quyết định.",
+      "Sai: Đoàn kết quốc tế là yếu tố bổ sung quan trọng chứ không thể bù đắp hay thay thế sự đồng thuận, sức mạnh của nhân dân trong nước.",
       "Đúng: Sự gắn kết nội lực toàn dân tạo nền tảng bền vững, đồng thời đoàn kết quốc tế tạo thêm ngoại lực và môi trường thuận lợi.",
-      "Sai: Cả hai cấp độ đoàn kết đều phát huy vai trò to lớn trong cả chiến tranh giải phóng lẫn công cuộc xây dựng, bảo vệ Tổ quốc thời bình.",
+      "Sai: Cả hai cấp độ đoàn kết đều giữ vai trò thiết yếu xuyên suốt cả thời chiến giải phóng dân tộc lẫn thời bình xây dựng, bảo vệ Tổ quốc.",
       "Sai: Đây là đảo ngược nhân – quả; khối đại đoàn kết vững mạnh bên trong mới thu hút và tạo uy tín để mở rộng đoàn kết quốc tế."
     ],
     "misconceptionTags": [
@@ -1423,16 +1423,16 @@ window.QUIZ_DATA.lsd.push(
     "tag": "tong-ket-bai-hoc",
     "question": "Sự kiện lịch sử nào trong giai đoạn “ngàn cân treo sợi tóc” (1945–1946) minh chứng điển hình cho nghệ thuật mở rộng khối đại đoàn kết toàn dân để bảo vệ chính quyền cách mạng?",
     "options": [
-      "Ban hành sắc lệnh đóng cửa toàn bộ các trường học để tập trung nguồn lực cho kháng chiến ở Nam Bộ.",
-      "Thực hiện chế độ phân phối lương thực theo tem phiếu nhằm kiểm soát chặt chẽ thị trường nội địa.",
+      "Chuyển trọng tâm sang giải quyết nhiệm vụ ruộng đất nhằm thực hiện triệt để khẩu hiệu người cày có ruộng.",
+      "Đẩy mạnh cải tạo xã hội chủ nghĩa đối với công thương nghiệp tư bản tư doanh ở các đô thị lớn miền Bắc.",
       "Tổ chức Tổng tuyển cử bầu Quốc hội khóa I và thành lập Hội Liên hiệp Quốc dân Việt Nam (Liên Việt).",
-      "Thành lập Hội đồng tương trợ kinh tế khu vực nhằm liên kết chặt chẽ với các nước Đông Âu xã hội chủ nghĩa."
+      "Gia nhập Hội đồng tương trợ kinh tế (SEV) nhằm liên kết chặt chẽ với các nước Đông Âu xã hội chủ nghĩa."
     ],
     "answer": 2,
     "explanation": "Giai đoạn 1945–1946, chính quyền non trẻ đối mặt với thù trong giặc ngoài, nạn đói và nạn dốt. Đảng và Chủ tịch Hồ Chí Minh đã phát huy cao độ bài học đoàn kết thông qua Tổng tuyển cử toàn quốc ngày 6/1/1946 bầu Quốc hội đại diện cho mọi tầng lớp, lập Chính phủ liên hiệp kháng chiến và tháng 5/1946 thành lập Hội Liên Việt để mở rộng mặt trận bên cạnh Mặt trận Việt Minh. Nhờ vậy, sức mạnh toàn dân được quy tụ vững chắc trước khi toàn quốc kháng chiến.",
     "optionRationales": [
-      "Sai: Trái ngược lịch sử, năm 1945–1946 Chính phủ còn phát động phong trào Bình dân học vụ và mở lại trường học để diệt giặc dốt.",
-      "Sai: Cơ chế phân phối theo tem phiếu thuộc thời kỳ bao cấp sau năm 1954 và nhất là giai đoạn 1975–1986, không phải biện pháp đoàn kết năm 1945–1946.",
+      "Sai: Giai đoạn 1945–1946 Đảng chủ trương tạm gác cải cách ruộng đất triệt để, chỉ giảm tô, giảm tức để quy tụ rộng rãi các tầng lớp vào mặt trận dân tộc.",
+      "Sai: Cải tạo xã hội chủ nghĩa đối với công thương nghiệp tư bản tư doanh diễn ra ở miền Bắc giai đoạn 1958–1960, không phải năm 1945–1946.",
       "Đúng: Tổng tuyển cử 6/1/1946 và thành lập Hội Liên Việt (5/1946) là biểu hiện mẫu mực của việc mở rộng tối đa khối đại đoàn kết toàn dân.",
       "Sai: Hội đồng tương trợ kinh tế (SEV) thành lập năm 1949 tại châu Âu và Việt Nam chỉ chính thức gia nhập vào năm 1978."
     ],
@@ -1453,19 +1453,19 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
     "tag": "tong-ket-bai-hoc",
-    "question": "Xét trên cơ sở lý luận và thực tiễn của bài học thứ tư, vì sao Giáo trình phân định nội lực dân tộc giữ vai trò quyết định còn ngoại lực thời đại giữ vai trò quan trọng?",
+    "question": "Xét trên cơ sở lý luận và thực tiễn của bài học “Kết hợp sức mạnh dân tộc với sức mạnh thời đại, sức mạnh trong nước với sức mạnh quốc tế”, vì sao nội lực dân tộc giữ vai trò quyết định còn ngoại lực thời đại giữ vai trò quan trọng?",
     "options": [
-      "Vì các quốc gia phát triển trên thế giới chưa từng chuyển giao công nghệ hay đầu tư vào nước đang phát triển.",
-      "Vì đường lối đối ngoại của Đảng chỉ ưu tiên quan hệ song phương mà hạn chế tham gia các diễn đàn đa phương.",
-      "Vì sự phụ thuộc vào nguồn viện trợ bên ngoài luôn bảo đảm tốc độ tăng trưởng cao hơn trong ngắn hạn.",
+      "Vì nội lực và ngoại lực có tác động ngang nhau, nhưng nội lực dễ huy động hơn khi hội nhập khu vực.",
+      "Vì nguồn lực bên ngoài chủ yếu mang ý nghĩa bổ trợ về tài chính, ít tác động tới trình độ công nghệ.",
+      "Vì ngoại lực giữ vai trò dẫn dắt định hướng phát triển còn nội lực chỉ phát huy khi có vốn đầu tư.",
       "Vì ngoại lực chỉ chuyển hóa thành sức mạnh thực tế khi dựa trên tiềm lực, ý chí tự chủ và đường lối đúng."
     ],
     "answer": 3,
     "explanation": "Sức mạnh thời đại (khoa học – công nghệ, vốn, thị trường, sự ủng hộ quốc tế) có tác dụng rất quan trọng, giúp rút ngắn thời gian phát triển. Tuy nhiên, theo phép biện chứng nội nhân – ngoại nhân, nếu trong nước thiếu đường lối tự chủ, nguồn nhân lực sẵn sàng tiếp nhận và ý chí tự lực tự cường thì ngoại lực dễ bị lãng phí hoặc dẫn đến phụ thuộc. Do đó, nội lực mới là yếu tố quyết định chiều hướng và tính bền vững của phát triển.",
     "optionRationales": [
-      "Sai: Trên thực tế, dòng vốn FDI và chuyển giao công nghệ quốc tế đã đóng góp đáng kể vào tăng trưởng của nhiều nền kinh tế đang phát triển, gồm Việt Nam.",
-      "Sai: Việt Nam chủ trương đa phương hóa, đa dạng hóa và tham gia tích cực nhiều tổ chức khu vực, toàn cầu như ASEAN, APEC, WTO, Liên Hợp Quốc.",
-      "Sai: Viện trợ hay phụ thuộc bên ngoài không thể tạo phát triển bền vững mà dễ gây tổn thương kinh tế và đánh mất tính tự chủ chiến lược.",
+      "Sai: Đảng không xếp ngang hàng nội lực và ngoại lực; nội lực giữ vai trò quyết định, còn ngoại lực giữ vai trò quan trọng.",
+      "Sai: Sức mạnh thời đại ngày nay bao hàm rất rộng từ khoa học – công nghệ, quản trị hiện đại đến thị trường và hòa bình, không chỉ dừng ở tài chính.",
+      "Sai: Phương án này đảo ngược quan hệ biện chứng nội nhân – ngoại nhân, biến yếu tố bên ngoài thành yếu tố chi phối định hướng phát triển.",
       "Đúng: Ngoại lực là điều kiện cần thiết, song nội lực dân tộc và đường lối tự chủ quyết định khả năng hấp thụ, chuyển hóa ngoại lực thành sức mạnh riêng."
     ],
     "misconceptionTags": [
@@ -1485,20 +1485,20 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
     "tag": "tong-ket-bai-hoc",
-    "question": "Việc Cương lĩnh 2011 thay từ “bảo đảm” (trong Cương lĩnh 1991) thành từ “quyết định” ở bài học thứ năm phản ánh nhận thức sâu sắc hơn về vấn đề nào?",
+    "question": "Việc Cương lĩnh năm 2011 thay từ “bảo đảm” (trong Cương lĩnh năm 1991) bằng từ “quyết định” trong bài học về sự lãnh đạo đúng đắn của Đảng phản ánh nhận thức sâu sắc hơn về vấn đề nào?",
     "options": [
       "Khẳng định mạnh mẽ vai trò lãnh đạo, năng lực và trách nhiệm cầm quyền của Đảng trước vận mệnh dân tộc.",
-      "Cho phép thu hẹp vai trò quản lý của Nhà nước pháp quyền xã hội chủ nghĩa trong điều tiết nền kinh tế.",
-      "Thay đổi bản chất giai cấp công nhân của Đảng sang mô hình liên minh chính trị đa nguyên, đa đảng.",
-      "Phủ nhận toàn bộ những hạn chế, khuyết điểm chủ quan từng xảy ra trong quá trình lãnh đạo trước Đổi mới."
+      "Tăng cường phương thức Đảng trực tiếp điều hành các hoạt động hành chính thay cho bộ máy Nhà nước.",
+      "Đề cao nhân tố lãnh đạo của Đảng lên trên vị trí và vai trò chủ thể lịch sử của quần chúng nhân dân.",
+      "Nhấn mạnh yêu cầu giảm dần chức năng tự phê bình nội bộ để bảo đảm sự ổn định trong công tác cán bộ."
     ],
     "answer": 0,
     "explanation": "Lịch sử hơn 80 năm (tính đến 2011) chứng minh sự lãnh đạo đúng đắn của Đảng là nhân tố trực tiếp quyết định thành bại của cách mạng: khi đường lối đúng thì giành thắng lợi vĩ đại, khi sai lầm chủ quan thì vấp phải khủng hoảng. Đổi “bảo đảm” thành “quyết định” vừa đề cao vai trò lãnh đạo không thể thay thế của Đảng, vừa đặt ra yêu cầu khắt khe hơn về năng lực, bản lĩnh và trách nhiệm tự đổi mới, chỉnh đốn Đảng.",
     "optionRationales": [
       "Đúng: Cụm từ “quyết định” đánh giá chuẩn xác tầm vóc và trách nhiệm lịch sử trực tiếp của Đảng cầm quyền đối với thành bại cách mạng.",
-      "Sai: Đề cao sự lãnh đạo của Đảng đi cùng với xây dựng Nhà nước pháp quyền XHCN trong sạch, vững mạnh, hiệu lực và hiệu quả chứ không thu hẹp.",
-      "Sai: Cương lĩnh 2011 tiếp tục kiên định bản chất giai cấp công nhân và giữ vững vai trò cầm quyền của Đảng Cộng sản Việt Nam, bác bỏ đa nguyên đa đảng.",
-      "Sai: Đảng ta luôn giữ thái độ nhìn thẳng vào sự thật, tự phê bình nghiêm khắc các khuyết điểm chủ quan, duy ý chí trước và trong thời kỳ Đổi mới."
+      "Sai: Đảng lãnh đạo bằng đường lối, chủ trương chứ không bao biện, làm thay chức năng điều hành hành chính của Nhà nước pháp quyền XHCN.",
+      "Sai: Vai trò lãnh đạo của Đảng thống nhất với bài học “chính nhân dân là người làm nên lịch sử”, không đối lập hay hạ thấp chủ thể nhân dân.",
+      "Sai: Vai trò cầm quyền càng lớn thì Đảng càng phải đẩy mạnh tự phê bình, phê bình và chỉnh đốn Đảng chứ không giảm nhẹ."
     ],
     "misconceptionTags": [
       null,
@@ -1517,20 +1517,20 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
     "tag": "tong-ket-bai-hoc",
-    "question": "So với Cương lĩnh năm 1991, nội hàm bài học thứ tư trong Cương lĩnh bổ sung, phát triển năm 2011 được mở rộng trọng tâm ở phương diện nào để thích ứng toàn cầu hóa?",
+    "question": "So với Cương lĩnh năm 1991, nội hàm bài học “Kết hợp sức mạnh dân tộc với sức mạnh thời đại, sức mạnh trong nước với sức mạnh quốc tế” trong Cương lĩnh bổ sung, phát triển năm 2011 được mở rộng trọng tâm ở phương diện nào để thích ứng với toàn cầu hóa?",
     "options": [
-      "Chuyển từ hợp tác rộng mở với mọi quốc gia sang giới hạn quan hệ thương mại trong khối xã hội chủ nghĩa.",
+      "Chuyển từ hội nhập quốc tế sâu rộng sang tập trung củng cố thị trường nội địa và liên kết song phương.",
       "Chuyển từ tranh thủ hợp tác quốc tế sang chủ trương chủ động và tích cực hội nhập quốc tế sâu rộng.",
-      "Chuyển từ dựa vào nội lực tự cường sang đặt hoàn toàn động lực công nghiệp hóa vào nguồn vốn nước ngoài.",
-      "Chuyển từ đa phương hóa quan hệ đối ngoại sang ưu tiên liên minh quân sự song phương để bảo đảm an ninh."
+      "Chuyển từ ưu tiên mở rộng quan hệ kinh tế sang giới hạn hợp tác trong khuôn khổ an ninh khu vực.",
+      "Chuyển từ chủ động hội nhập đa phương sang thận trọng hạn chế tham gia các hiệp định thương mại lớn."
     ],
     "answer": 1,
     "explanation": "Năm 1991, khi hệ thống xã hội chủ nghĩa ở Liên Xô và Đông Âu sụp đổ, Việt Nam vẫn bị bao vây cấm vận nên Cương lĩnh 1991 chủ yếu nhấn mạnh mở rộng hợp tác quốc tế. Sau 20 năm, khi đất nước đã gia nhập ASEAN, APEC, WTO, Cương lĩnh 2011 nâng tầm nhận thức thành chủ động và tích cực hội nhập quốc tế, không chỉ về kinh tế mà mở rộng sang chính trị, quốc phòng, an ninh, văn hóa và xã hội.",
     "optionRationales": [
-      "Sai: Định hướng của Đảng từ 1991 đến 2011 là ngày càng mở rộng làm bạn và đối tác tin cậy với các nước trên thế giới, không tự thu hẹp phạm vi.",
+      "Sai: Nhận định này đảo ngược tiến trình lịch sử; năm 1991 Việt Nam mới bắt đầu phá bao vây cấm vận, tới năm 2011 mới nâng tầm hội nhập sâu rộng.",
       "Đúng: Cương lĩnh 2011 phát triển nội hàm bài học thứ tư lên tầm “chủ động và tích cực hội nhập quốc tế” để tận dụng thời cơ toàn cầu hóa.",
-      "Sai: Cả hai Cương lĩnh đều kiên định quan điểm nguồn lực trong nước giữ vai trò quyết định, còn nguồn lực bên ngoài là quan trọng.",
-      "Sai: Chính sách quốc phòng và đối ngoại Việt Nam kiên trì nguyên tắc không tham gia liên minh quân sự đối đầu với bất kỳ quốc gia nào."
+      "Sai: Cương lĩnh 2011 mở rộng hội nhập trên nhiều lĩnh vực (kinh tế, chính trị, quốc phòng, an ninh, văn hóa), không tự bó hẹp trong an ninh khu vực.",
+      "Sai: Chủ trương nhất quán của Đảng qua các kỳ Đại hội là chủ động, tích cực tham gia các định chế đa phương và hiệp định thương mại thế hệ mới."
     ],
     "misconceptionTags": [
       "reversal",
@@ -1549,20 +1549,20 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
     "tag": "tong-ket-bai-hoc",
-    "question": "Khi đối chiếu hệ thống 5 bài học lớn giữa Cương lĩnh 1991, Cương lĩnh 2011 và Giáo trình Lịch sử Đảng 2021, nhận định nào phản ánh đúng điểm thống nhất xuyên suốt?",
+    "question": "Khi đối chiếu hệ thống 5 bài học lớn của cách mạng Việt Nam giữa Cương lĩnh năm 1991 và Cương lĩnh bổ sung, phát triển năm 2011, nhận định nào phản ánh đúng tính kế thừa xuyên suốt?",
     "options": [
-      "Mỗi văn kiện đều loại bỏ ít nhất hai bài học cũ để thay bằng các nguyên lý mới phù hợp từng nhiệm kỳ.",
+      "Mỗi bản Cương lĩnh đều loại bỏ ít nhất hai bài học cũ để thay bằng các nguyên lý mới phù hợp từng giai đoạn.",
       "Thứ tự bài học được đảo lại ở năm 2011 nhằm xếp vai trò lãnh đạo của Đảng lên trên mục tiêu độc lập.",
-      "Ba văn kiện đều kế thừa nguyên vẹn cốt lõi và thứ tự 5 bài học nhằm bảo đảm tính nhất quán của đường lối.",
-      "Giáo trình 2021 thu gọn hệ thống bài học xuống còn ba bài học lớn để tập trung riêng vào thời kỳ Đổi mới."
+      "Cả hai bản Cương lĩnh đều kế thừa nguyên vẹn cốt lõi và thứ tự 5 bài học nhằm bảo đảm tính nhất quán của đường lối.",
+      "Cương lĩnh năm 2011 thu gọn hệ thống xuống còn ba bài học lớn để tập trung riêng vào thời kỳ Đổi mới."
     ],
     "answer": 2,
-    "explanation": "Giữa Cương lĩnh 1991, Cương lĩnh 2011 và Giáo trình Lịch sử Đảng Cộng sản Việt Nam (2021) có sự kế thừa nhất quán đáng chú ý: cả ba đều giữ nguyên số lượng 5 bài học lớn, tên gọi cốt lõi và thứ tự sắp xếp từ bài học nền tảng “độc lập dân tộc và chủ nghĩa xã hội” đến bài học “sự lãnh đạo đúng đắn của Đảng”. Sự phát triển chủ yếu nằm ở việc bổ sung, làm sâu sắc câu chữ và nội hàm để phản ánh thực tiễn mới.",
+    "explanation": "Giữa Cương lĩnh năm 1991 và Cương lĩnh bổ sung, phát triển năm 2011 có sự kế thừa nhất quán nổi bật: cả hai bản Cương lĩnh đều giữ nguyên số lượng 5 bài học lớn, tên gọi cốt lõi và thứ tự sắp xếp từ bài học nền tảng “độc lập dân tộc và chủ nghĩa xã hội” đến bài học “sự lãnh đạo đúng đắn của Đảng”. Sự phát triển của Cương lĩnh 2011 chủ yếu thể hiện ở việc bổ sung, chuẩn xác hóa câu chữ và làm sâu sắc nội hàm để phản ánh thực tiễn 20 năm đổi mới.",
     "optionRationales": [
       "Sai: Không có bài học nào trong 5 bài học lớn bị loại bỏ; Đảng chỉ điều chỉnh và bổ sung nội hàm cho chính xác, sát thực tiễn hơn.",
-      "Sai: Thứ tự 5 bài học vẫn được giữ nguyên hoàn toàn trong Cương lĩnh 2011, đặt ngọn cờ độc lập dân tộc và CNXH ở vị trí đầu tiên.",
-      "Đúng: Sự kế thừa nguyên vẹn khung 5 bài học và thứ tự ưu tiên khẳng định tính ổn định, nhất quán về lý luận của cách mạng Việt Nam.",
-      "Sai: Giáo trình Lịch sử Đảng 2021 trình bày đầy đủ 5 bài học lớn tổng kết toàn bộ tiến trình từ năm 1930 đến nay, không rút gọn xuống ba bài."
+      "Sai: Thứ tự 5 bài học vẫn được giữ nguyên trong Cương lĩnh 2011, đặt ngọn cờ độc lập dân tộc và CNXH ở vị trí đầu tiên.",
+      "Đúng: Sự kế thừa nguyên vẹn khung 5 bài học và thứ tự ưu tiên giữa hai bản Cương lĩnh khẳng định tính ổn định, nhất quán về lý luận của đường lối cách mạng Việt Nam.",
+      "Sai: Cương lĩnh năm 2011 vẫn trình bày đầy đủ 5 bài học lớn tổng kết toàn bộ tiến trình cách mạng từ năm 1930, không thu gọn xuống ba bài học."
     ],
     "misconceptionTags": [
       "concept-confusion",
@@ -1570,7 +1570,7 @@ window.QUIZ_DATA.lsd.push(
       null,
       "scope-confusion"
     ],
-    "takeaway": "Cương lĩnh 1991, 2011 và Giáo trình 2021 đều **giữ nguyên khung và thứ tự 5 bài học lớn**, chỉ **bổ sung nội hàm**.",
+    "takeaway": "Cương lĩnh 1991 và Cương lĩnh 2011 đều **giữ nguyên khung và thứ tự 5 bài học lớn**, chỉ **bổ sung nội hàm**.",
     "source": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam • Bổ sung — Chương 4"
   },
   {
@@ -1581,19 +1581,19 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
     "tag": "tong-ket-bai-hoc",
-    "question": "Vì sao trong điều kiện một Đảng cầm quyền, kiểm soát quyền lực và đề cao trách nhiệm nêu gương được xác định là đòi hỏi tất yếu của bài học thứ năm?",
+    "question": "Vì sao trong điều kiện một Đảng cầm quyền, kiểm soát quyền lực và đề cao trách nhiệm nêu gương là đòi hỏi tất yếu của bài học “Sự lãnh đạo đúng đắn của Đảng là nhân tố hàng đầu quyết định thắng lợi của cách mạng Việt Nam”?",
     "options": [
-      "Vì cơ chế kiểm soát quyền lực nhằm giảm bớt số lượng tổ chức cơ sở đảng tại các địa phương lớn.",
-      "Vì trách nhiệm nêu gương cho phép cán bộ cấp trên tự quyết định công việc không cần thông qua tập thể.",
-      "Vì kiểm soát quyền lực giúp chuyển hóa quyền lãnh đạo của Đảng sang các hiệp hội doanh nghiệp tư nhân.",
+      "Vì cơ chế kiểm soát quyền lực giúp rút ngắn quy trình ban hành nghị quyết và tinh giản cấp trung gian.",
+      "Vì trách nhiệm nêu gương nhằm tập trung thẩm quyền quyết định trực tiếp vào cá nhân người đứng đầu.",
+      "Vì kiểm soát quyền lực là phương thức chủ yếu để tách rời hoạt động xây dựng Đảng khỏi kỷ luật pháp luật.",
       "Vì quyền lực thiếu giám sát dễ phát sinh tha hóa, làm suy yếu sức chiến đấu và uy tín cầm quyền của Đảng."
     ],
     "answer": 3,
     "explanation": "Lịch sử các đảng cầm quyền trên thế giới cho thấy quyền lực khi thiếu cơ chế kiểm soát chặt chẽ rất dễ bị lạm dụng dẫn đến quan liêu, tham nhũng, lợi ích nhóm. Do đó, muốn sự lãnh đạo của Đảng giữ vững vai trò “nhân tố hàng đầu quyết định thắng lợi”, Đảng phải tự thiết lập lồng cơ chế kiểm soát quyền lực và phát huy trách nhiệm nêu gương của cán bộ, đảng viên, nhất là người đứng đầu.",
     "optionRationales": [
-      "Sai: Mục đích của kiểm soát quyền lực là phòng chống lạm quyền và nâng cao chất lượng lãnh đạo, không nhằm cắt giảm cơ học số lượng tổ chức đảng.",
-      "Sai: Trách nhiệm nêu gương đòi hỏi người đứng đầu tuân thủ nghiêm nguyên tắc tập trung dân chủ và tập thể lãnh đạo, không được độc đoán cá nhân.",
-      "Sai: Kiểm soát quyền lực nhằm làm trong sạch Đảng và Nhà nước pháp quyền XHCN chứ không chuyển giao quyền lãnh đạo cho các hiệp hội tư nhân.",
+      "Sai: Mục tiêu cốt lõi của kiểm soát quyền lực là phòng chống lạm quyền, suy thoái chứ không nhằm rút ngắn thủ tục ban hành nghị quyết hay tinh giản cơ học.",
+      "Sai: Trách nhiệm nêu gương đòi hỏi người đứng đầu chấp hành nghiêm nguyên tắc tập trung dân chủ và tập thể lãnh đạo, không tập trung quyền lực độc đoán cá nhân.",
+      "Sai: Kiểm soát quyền lực gắn chặt kỷ luật Đảng với pháp luật Nhà nước và giám sát của nhân dân, không tách rời xây dựng Đảng khỏi pháp quyền.",
       "Đúng: Cơ chế kiểm soát quyền lực kết hợp nêu gương ngăn chặn tha hóa quyền lực, bảo vệ uy tín và năng lực cầm quyền bền vững của Đảng."
     ],
     "misconceptionTags": [
@@ -1613,20 +1613,20 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 3,
     "cognitiveLevel": "van-dung",
     "tag": "van-dung-cao",
-    "question": "Trước biến động kinh tế khu vực, có ý kiến cho rằng nên “gác lại định hướng xã hội chủ nghĩa để phát triển thị trường tự do hoàn toàn nhằm tăng trưởng nhanh”. Dựa vào bài học thứ nhất, lập luận phản biện nào chuẩn xác nhất?",
+    "question": "Trước biến động kinh tế khu vực, có ý kiến cho rằng nên “gác lại định hướng xã hội chủ nghĩa để phát triển thị trường tự do hoàn toàn nhằm tăng trưởng nhanh”. Dựa trên bài học nắm vững ngọn cờ độc lập dân tộc và chủ nghĩa xã hội, lập luận phản biện nào chuẩn xác nhất?",
     "options": [
       "Tách rời định hướng xã hội chủ nghĩa sẽ làm tăng bất bình đẳng, mất ổn định và suy yếu nền tảng độc lập.",
-      "Kinh tế thị trường tự do hoàn toàn không tồn tại ở bất kỳ quốc gia nào trên thế giới trong suốt lịch sử.",
-      "Đảng ta chủ trương đóng cửa nền kinh tế để ngăn chặn hoàn toàn ảnh hưởng của thị trường quốc tế.",
-      "Tốc độ tăng trưởng GDP hoàn toàn phụ thuộc vào yếu tố địa lý nên không liên quan đến mô hình phát triển."
+      "Kinh tế thị trường tự do khó đạt tốc độ tăng trưởng cao vì thiếu sự hỗ trợ từ nguồn vốn đầu tư nhà nước.",
+      "Cần hạn chế mở rộng quy mô thành phần kinh tế tư nhân để giữ nguyên tỷ trọng chi phối của kinh tế nhà nước.",
+      "Tốc độ tăng trưởng kinh tế chủ yếu phụ thuộc vào lợi thế tài nguyên thiên nhiên hơn là mô hình thể chế."
     ],
     "answer": 0,
     "explanation": "Vận dụng bài học “nắm vững ngọn cờ độc lập dân tộc và chủ nghĩa xã hội” vào quản lý kinh tế đòi hỏi kết hợp cơ chế thị trường năng động với định hướng xã hội chủ nghĩa bảo đảm công bằng, an sinh và tiến bộ xã hội. Nếu chạy theo thị trường tự do hoang dã, đất nước đối mặt với phân hóa giàu nghèo gay gắt, suy giảm đồng thuận xã hội và nguy cơ phụ thuộc vào các thế lực kinh tế bên ngoài, đe dọa chính nền độc lập tự chủ.",
     "optionRationales": [
       "Đúng: Lập luận này vận dụng chính xác mối quan hệ biện chứng giữa độc lập dân tộc và định hướng xã hội chủ nghĩa trong phát triển kinh tế.",
-      "Sai: Lập luận này chỉ mang tính mô tả hình thức bên ngoài, chưa giải quyết bản chất hậu quả xã hội và chính trị theo bài học thứ nhất của Đảng.",
-      "Sai: Quan điểm Đổi mới của Đảng là chủ động mở cửa, hội nhập quốc tế sâu rộng chứ không bao giờ quay lại khép kín, đóng cửa kinh tế.",
-      "Sai: Lập luận quy giản địa lý là phi khoa học, phủ nhận hoàn toàn vai trò của đường lối thể chế đối với chất lượng tăng trưởng."
+      "Sai: Cách phản biện này mới chạm đến vai trò vốn đầu tư, chưa giải quyết bản chất chính trị – xã hội của định hướng xã hội chủ nghĩa theo bài học thứ nhất.",
+      "Sai: Đường lối Đổi mới coi kinh tế tư nhân là một động lực quan trọng của nền kinh tế; định hướng XHCN không đối lập với việc phát triển kinh tế tư nhân.",
+      "Sai: Lập luận quy giản lợi thế tài nguyên không phản ánh đúng vai trò của đường lối và thể chế đối với chất lượng, tính bền vững của tăng trưởng."
     ],
     "misconceptionTags": [
       null,
@@ -1647,18 +1647,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Một địa phương triển khai dự án hạ tầng trọng điểm nhưng thiếu công khai quy hoạch, bỏ qua khâu lấy ý kiến và cản trở người dân theo dõi tiến độ, dẫn đến khiếu kiện kéo dài. Tình huống này vi phạm trực tiếp những khâu nào trong cơ chế dân chủ Đại hội XIII?",
     "options": [
-      "Chủ yếu vi phạm các quy định kỹ thuật xây dựng và tiến độ giải ngân vốn đầu tư công của tỉnh.",
+      "Vi phạm chủ yếu ở khâu “dân làm” và “dân thụ hưởng” do người dân chưa trực tiếp tham gia thi công.",
       "Vi phạm trực tiếp các khâu “dân biết”, “dân bàn” và “dân giám sát”, làm xói mòn đồng thuận xã hội.",
       "Chỉ ảnh hưởng đến khâu “dân thụ hưởng” sau khi công trình đã được bàn giao và đưa vào sử dụng.",
-      "Chủ yếu vi phạm quy trình đối ngoại nhân dân và nghĩa vụ hợp tác kinh tế với các địa phương bạn."
+      "Chủ yếu vi phạm nguyên tắc tập trung dân chủ trong nội bộ cơ quan chuyên môn thẩm định kỹ thuật."
     ],
     "answer": 1,
     "explanation": "Đối chiếu từng hành vi cụ thể với phương châm sáu thành tố tại Đại hội XIII: “thiếu công khai quy hoạch” vi phạm khâu “dân biết”; “bỏ qua khâu lấy ý kiến” vi phạm khâu “dân bàn”; và “cản trở theo dõi tiến độ” vi phạm trực tiếp khâu “dân giám sát” (cùng “dân kiểm tra”). Hệ quả là người dân mất niềm tin, sinh bức xúc và khiếu kiện, đi ngược lại bài học “sự nghiệp cách mạng là của nhân dân, do nhân dân và vì nhân dân”.",
     "optionRationales": [
-      "Sai: Đề bài không nêu sai phạm về kỹ thuật hay chậm giải ngân; vấn đề cốt lõi nằm ở vi phạm quy chế thực hiện dân chủ ở cơ sở.",
+      "Sai: Tình huống không yêu cầu người dân trực tiếp thi công công trình; vấn đề cốt lõi nằm ở thiếu công khai, không lấy ý kiến và cản trở theo dõi.",
       "Đúng: Ba hành vi thiếu công khai, bỏ lấy ý kiến và cản trở theo dõi tương ứng trực tiếp với vi phạm “dân biết”, “dân bàn” và “dân giám sát”.",
       "Sai: Tác hại xảy ra ngay từ giai đoạn lập kế hoạch và triển khai dự án chứ không chỉ giới hạn ở khâu thụ hưởng cuối cùng.",
-      "Sai: Đây là vấn đề quản trị nội bộ và dân chủ cơ sở với người dân địa phương, không liên quan đến hoạt động đối ngoại nhân dân."
+      "Sai: Đây là vi phạm quy chế thực hiện dân chủ ở cơ sở giữa chính quyền với nhân dân, không phải vấn đề sinh hoạt nội bộ của cơ quan thẩm định."
     ],
     "misconceptionTags": [
       "scope-confusion",
@@ -1679,18 +1679,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Trong kháng chiến chống Mỹ, cứu nước (1954–1975), Đảng ta vừa huy động sức mạnh nhân dân cả hai miền Nam – Bắc, vừa tranh thủ sự giúp đỡ của Liên Xô, Trung Quốc và phong trào phản chiến ở Mỹ. Cách làm đó minh họa trực tiếp sự kết hợp cặp bài học lớn nào?",
     "options": [
-      "Bài học kiên định định hướng xã hội chủ nghĩa kết hợp với bài học tinh giản bộ máy hành chính.",
-      "Bài học cải cách cơ chế quản lý kinh tế kết hợp với bài học chủ động phòng ngừa tham nhũng.",
+      "Bài học kiên định ngọn cờ độc lập dân tộc, CNXH kết hợp với bài học sự lãnh đạo đúng đắn của Đảng.",
+      "Bài học cách mạng là sự nghiệp của nhân dân kết hợp với bài học giữ vững vai trò lãnh đạo của Đảng.",
       "Bài học tăng cường đại đoàn kết kết hợp với bài học kết hợp sức mạnh dân tộc với sức mạnh thời đại.",
-      "Bài học phát huy kinh tế nhiều thành phần kết hợp với bài học xây dựng Nhà nước pháp quyền."
+      "Bài học nắm vững ngọn cờ độc lập dân tộc, CNXH kết hợp với bài học tăng cường đại đoàn kết dân tộc."
     ],
     "answer": 2,
     "explanation": "Huy động đồng bào hai miền Nam – Bắc tạo nên khối đại đoàn kết toàn dân tộc thống nhất một ý chí giải phóng đất nước (bài học thứ ba). Đồng thời, tranh thủ viện trợ quốc tế từ các nước xã hội chủ nghĩa và sự đồng tình của nhân dân yêu chuộng hòa bình trên thế giới (kể cả ngay trong lòng nước Mỹ) là đỉnh cao của việc kết hợp sức mạnh dân tộc với sức mạnh thời đại (bài học thứ tư), tạo thế bao vây chiến lược đối với đối phương.",
     "optionRationales": [
-      "Sai: “Tinh giản bộ máy hành chính” không nằm trong tên gọi của 5 bài học lớn của cách mạng Việt Nam trong Cương lĩnh và Giáo trình.",
-      "Sai: Hai nội dung này gắn nhiều hơn với thời kỳ Đổi mới sau năm 1986, không trực tiếp khái quát nghệ thuật huy động lực lượng thời chiến 1954–1975.",
+      "Sai: Cặp bài học này không bao quát trực tiếp việc tranh thủ viện trợ quốc tế và phong trào phản chiến ở Mỹ thuộc bài học sức mạnh thời đại.",
+      "Sai: Tuy sự lãnh đạo của Đảng và vai trò nhân dân đều quan trọng, cặp bài học này chưa chỉ ra yếu tố đoàn kết quốc tế và sức mạnh thời đại trong tình huống.",
       "Đúng: Sự phối hợp đồng bộ lực lượng trong nước hai miền với mặt trận nhân dân thế giới ủng hộ Việt Nam phản ánh trực tiếp cặp bài học thứ ba và thứ tư.",
-      "Sai: Kinh tế nhiều thành phần và Nhà nước pháp quyền là các nhận thức lý luận được phát triển sâu ở giai đoạn Đổi mới, không phải cặp bài học hỏi tới."
+      "Sai: Cặp bài học này phản ánh mục tiêu chiến lược và đoàn kết trong nước nhưng bỏ sót vế “kết hợp sức mạnh dân tộc với sức mạnh thời đại” ở tình huống."
     ],
     "misconceptionTags": [
       "classification-error",
@@ -1709,18 +1709,18 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 3,
     "cognitiveLevel": "van-dung",
     "tag": "van-dung-cao",
-    "question": "Khi Việt Nam tham gia các hiệp định thương mại tự do thế hệ mới (như CPTPP, EVFTA) nhưng đồng thời củng cố vững chắc an ninh lương thực và công nghiệp nền tảng trong nước, điều đó vận dụng nguyên tắc nào của bài học thứ tư?",
+    "question": "Khi Việt Nam tham gia các hiệp định thương mại tự do thế hệ mới (như CPTPP, EVFTA) nhưng đồng thời củng cố vững chắc an ninh lương thực và công nghiệp nền tảng trong nước, điều đó vận dụng nguyên tắc nào của bài học “Kết hợp sức mạnh dân tộc với sức mạnh thời đại, sức mạnh trong nước với sức mạnh quốc tế”?",
     "options": [
-      "Đóng góp toàn bộ năng lực sản xuất trong nước vào chuỗi cung ứng quốc tế mà không cần năng lực dự phòng.",
-      "Ưu tiên bảo hộ thị trường nội địa bằng cách rút dần khỏi các cam kết mở cửa thương mại đã ký kết.",
-      "Chờ các đối tác nước ngoài hoàn tất chuyển giao công nghệ rồi mới tiến hành nâng cấp nội lực quốc gia.",
+      "Ưu tiên hội nhập sâu rộng vào chuỗi cung ứng khu vực, coi nguồn lực quốc tế là động lực quyết định.",
+      "Tập trung bảo hộ sản xuất trong nước là chủ yếu, từng bước thu hẹp phạm vi thực thi các cam kết mở cửa.",
+      "Đợi đối tác nước ngoài hoàn tất chuyển giao công nghệ rồi mới chủ động nâng cấp năng lực tự chủ trong nước.",
       "Chủ động hội nhập để tranh thủ ngoại lực, đồng thời giữ vững nền tảng nội lực tự chủ mang tính quyết định."
     ],
     "answer": 3,
     "explanation": "Tham gia CPTPP, EVFTA mở rộng thị trường xuất khẩu, thu hút đầu tư chất lượng cao và tiếp cận chuẩn mực quản trị hiện đại (tranh thủ sức mạnh thời đại). Song song đó, giữ vững an ninh lương thực và phát triển công nghiệp nền tảng giúp đất nước chống chịu trước các cú sốc đứt gãy chuỗi cung ứng toàn cầu (bảo toàn sức mạnh dân tộc). Đó là mô hình cân bằng đúng nguyên lý: nội lực quyết định, ngoại lực quan trọng.",
     "optionRationales": [
-      "Sai: Thiếu năng lực dự phòng và tự chủ chiến lược sẽ đẩy nền kinh tế vào thế bị động khi thị trường thế giới biến động mạnh.",
-      "Sai: Rút khỏi các cam kết FTA là đi ngược lại chủ trương chủ động, tích cực hội nhập quốc tế và làm mất uy tín quốc gia.",
+      "Sai: Quan điểm này đảo ngược vị trí của hai nguồn lực; Đảng xác định nội lực trong nước giữ vai trò quyết định còn ngoại lực giữ vai trò quan trọng.",
+      "Sai: Thu hẹp cam kết mở cửa đi ngược lại chủ trương chủ động, tích cực hội nhập quốc tế và làm suy giảm uy tín đối ngoại của Việt Nam.",
       "Sai: Thụ động chờ ngoại lực làm mất cơ hội vươn lên; nội lực phải được chủ động xây dựng và nâng cấp song hành với hội nhập.",
       "Đúng: Kết hợp mở rộng FTA với củng cố ngành nền tảng là minh họa mẫu mực của việc phát huy song hành ngoại lực và nội lực tự chủ."
     ],
@@ -1744,17 +1744,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Trong bối cảnh cuộc Cách mạng công nghiệp lần thứ tư và chuyển đổi số quốc gia, cách tiếp cận nào của doanh nghiệp Việt Nam vận dụng đúng nhất bài học “kết hợp sức mạnh dân tộc với sức mạnh thời đại”?",
     "options": [
       "Chủ động tiếp thu công nghệ số toàn cầu gắn với phát huy trí tuệ Việt để làm chủ sản phẩm, dữ liệu lõi.",
-      "Sao chép nguyên xi quy trình vận hành từ nước ngoài và gia công phần mềm giản đơn để tối ưu chi phí.",
-      "Tự xây dựng các chuẩn mực công nghệ biệt lập hoàn toàn, tránh kết nối với hệ sinh thái số quốc tế.",
-      "Thu hẹp đầu tư cho nghiên cứu phát triển nội bộ vì có thể mua trọn gói bản quyền công nghệ từ bên ngoài."
+      "Tập trung khai thác thế mạnh gia công phần mềm chi phí thấp dựa trên nền tảng và quy trình nước ngoài.",
+      "Ưu tiên tự phát triển hệ sinh thái công nghệ riêng, hạn chế kết nối chuẩn mực với thị trường quốc tế.",
+      "Đẩy mạnh nhập khẩu công nghệ tiên tiến từ đối tác ngoài thay cho đầu tư dài hạn vào nghiên cứu nội bộ."
     ],
     "answer": 0,
     "explanation": "Sức mạnh thời đại ngày nay tập trung mạnh ở khoa học – công nghệ, trí tuệ nhân tạo, dữ liệu lớn và kinh tế số. Doanh nghiệp Việt Nam nếu chỉ gia công giản đơn hoặc mua trọn gói công nghệ sẽ mãi đứng ở phân khúc thấp và phụ thuộc; ngược lại, nếu tự biệt lập sẽ tụt hậu nhanh chóng. Vận dụng đúng bài học thứ tư là mở cửa tiếp thu tinh hoa công nghệ thế giới nhưng dựa vào năng lực sáng tạo của người Việt để từng bước làm chủ sản phẩm lõi.",
     "optionRationales": [
       "Đúng: Sự kết hợp giữa tiếp nhận công nghệ tiên tiến thế giới với năng lực tự chủ đổi mới sáng tạo trong nước tạo sức mạnh tổng hợp bền vững.",
-      "Sai: Phụ thuộc vào gia công giá trị thấp không giúp nâng cao sức mạnh nội sinh và dễ bị đào thải khi công nghệ tự động hóa phát triển.",
-      "Sai: Biệt lập về chuẩn mực công nghệ làm đứt gãy cơ hội hợp tác, đi ngược lại bản chất mở rộng kết nối của bài học thời đại.",
-      "Sai: Bỏ qua nghiên cứu phát triển (R&D) khiến doanh nghiệp mất khả năng hấp thụ và lệ thuộc kéo dài vào nhà cung cấp nước ngoài."
+      "Sai: Dựa lâu dài vào gia công giá trị thấp không giúp nâng cao sức mạnh nội sinh và dễ bị thay thế khi công nghệ tự động hóa phát triển.",
+      "Sai: Khép kín và hạn chế kết nối chuẩn mực quốc tế làm giảm cơ hội hợp tác, đi ngược lại bản chất tranh thủ sức mạnh thời đại.",
+      "Sai: Thay thế đầu tư nghiên cứu nội bộ bằng nhập khẩu công nghệ khiến doanh nghiệp thiếu năng lực làm chủ và kéo dài sự phụ thuộc bên ngoài."
     ],
     "misconceptionTags": [
       null,
@@ -1775,18 +1775,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Trước cạnh tranh chiến lược gay gắt giữa các nước lớn, việc Việt Nam kiên định chính sách quốc phòng “bốn không” nhưng linh hoạt nâng cấp đối tác với nhiều cường quốc thể hiện rõ cặp đặc trưng nào của ngoại giao “cây tre”?",
     "options": [
-      "“Cành cứng” để ngăn chặn mọi thỏa thuận thương mại kết hợp với “thân mềm” để nhượng bộ về lãnh thổ.",
+      "“Gốc vững” trong liên minh quân sự phòng thủ kết hợp với “thân chắc” trong bảo hộ thị trường nội địa.",
       "“Gốc vững” về độc lập, lợi ích dân tộc kết hợp với “cành uyển chuyển” trong sách lược đa phương hóa.",
-      "“Thân rỗng” để dễ dàng đổi chiều lập trường kết hợp với “lá rụng” khi tình hình thế giới bất ổn.",
-      "“Gốc di động” để liên tục thay đổi mục tiêu chiến lược kết hợp với “cành bất biến” khi đối thoại."
+      "“Thân chắc” để giữ nguyên khuôn khổ đối ngoại cũ kết hợp với “cành uyển chuyển” khi điều chỉnh chủ quyền.",
+      "“Cành uyển chuyển” trong mục tiêu chiến lược kết hợp với “gốc vững” khi thay đổi hình thức đối thoại."
     ],
     "answer": 1,
     "explanation": "Chính sách quốc phòng “bốn không” (không tham gia liên minh quân sự, không liên kết nước này chống nước kia, không cho nước ngoài đặt căn cứ quân sự, không sử dụng hay đe dọa sử dụng vũ lực) thể hiện sự kiên định độc lập, tự chủ (“gốc vững”). Đồng thời, việc thiết lập mạng lưới đối tác chiến lược, đối tác chiến lược toàn diện với nhiều nước lớn phản ánh sự mềm dẻo, khôn khéo (“cành uyển chuyển”) để giữ môi trường hòa bình, ổn định phục vụ phát triển.",
     "optionRationales": [
-      "Sai: Việt Nam không bao giờ nhượng bộ về chủ quyền lãnh thổ và cũng không đóng cửa thương mại với các đối tác quốc tế.",
+      "Sai: Chính sách quốc phòng “bốn không” khẳng định không tham gia liên minh quân sự, đồng thời Việt Nam chủ trương mở cửa hội nhập chứ không bảo hộ khép kín.",
       "Đúng: Độc lập, tự chủ qua nguyên tắc “bốn không” là “gốc vững”, còn đa phương hóa linh hoạt với các nước lớn là “cành uyển chuyển”.",
-      "Sai: Đây là cách hiểu xuyên tạc; ngoại giao Việt Nam giữ vững lập trường chính nghĩa và luật pháp quốc tế chứ không đổi chiều cơ hội.",
-      "Sai: Đã đảo ngược hoàn toàn bản chất: mục tiêu chiến lược phải bất biến (“gốc vững”), còn sách lược ứng xử mới linh hoạt (“cành uyển chuyển”)."
+      "Sai: Việt Nam không nhân nhượng, điều chỉnh về chủ quyền lãnh thổ; sự linh hoạt chỉ nằm ở sách lược đối ngoại trên nền tảng nguyên tắc kiên định.",
+      "Sai: Cách ghép này đảo ngược phương châm “dĩ bất biến, ứng vạn biến”: mục tiêu chiến lược phải kiên định (“gốc vững”), còn hình thức đối thoại mới linh hoạt."
     ],
     "misconceptionTags": [
       "reversal",
@@ -1805,20 +1805,20 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 3,
     "cognitiveLevel": "van-dung",
     "tag": "van-dung-cao",
-    "question": "Tại một chi bộ, một số đảng viên có biểu hiện “nói một đằng, làm một nẻo”, ngại góp ý thẳng thắn để giữ hòa khí giả tạo. Đối chiếu với bài học thứ năm và Nghị quyết Trung ương 4 khóa XII, hiện tượng này trực tiếp làm suy yếu yếu tố nào trước hết?",
+    "question": "Tại một chi bộ, một số đảng viên có biểu hiện “nói một đằng, làm một nẻo”, ngại góp ý thẳng thắn để giữ hòa khí giả tạo. Đối chiếu với bài học về sự lãnh đạo đúng đắn của Đảng và Nghị quyết Trung ương 4 khóa XII, hiện tượng này trực tiếp làm suy yếu yếu tố nào trước hết?",
     "options": [
-      "Làm gián đoạn ngay tiến độ thực hiện các dự án liên doanh thương mại tại địa bàn của địa phương.",
-      "Làm thay đổi cơ cấu thành phần kinh tế tư nhân trong chiến lược phát triển công nghiệp tỉnh.",
+      "Làm suy giảm năng lực hoạch định chính sách phát triển kinh tế – xã hội vĩ mô của cấp ủy cấp tỉnh.",
+      "Làm thu hẹp vai trò giám sát và phản biện xã hội của các tổ chức chính trị – xã hội ngoài xã hội.",
       "Làm xói mòn nguyên tắc tự phê bình, phê bình và tập trung dân chủ, nuôi dưỡng suy thoái nội bộ.",
-      "Làm mất hiệu lực pháp lý của Hiến pháp đối với các tổ chức quốc tế hoạt động trên lãnh thổ Việt Nam."
+      "Làm gián đoạn cơ chế phân công nhiệm vụ giữa cơ quan lập pháp và cơ quan hành pháp ở trung ương."
     ],
     "answer": 2,
     "explanation": "Tự phê bình và phê bình là quy luật phát triển của Đảng, gắn chặt với nguyên tắc tập trung dân chủ để giữ gìn sự đoàn kết thống nhất thật sự. Biểu hiện “nói không đi đôi với làm” và dĩ hòa vi quý, thấy sai không dám đấu tranh (được nêu rõ trong 27 biểu hiện của Nghị quyết TW 4 khóa XII) tạo ra sự đoàn kết giả tạo, khiến khuyết điểm tích tụ và dẫn đến suy thoái từ ngay bên trong tổ chức đảng, đe dọa trực tiếp bài học thứ năm.",
     "optionRationales": [
-      "Sai: Đây không phải là hậu quả trực tiếp đầu tiên về mặt nguyên tắc tổ chức sinh hoạt đảng mà tình huống đề cập.",
-      "Sai: Cơ cấu kinh tế tư nhân thuộc chính sách phát triển kinh tế vĩ mô, không chịu tác động trực tiếp trước nhất từ suy yếu sinh hoạt chi bộ này.",
+      "Sai: Đây không phải tác động trực tiếp trước nhất từ yếu kém sinh hoạt tại một chi bộ cơ sở, dù về lâu dài chất lượng tổ chức đảng có thể ảnh hưởng tới lãnh đạo chung.",
+      "Sai: Tình huống đề cập đến nguyên tắc sinh hoạt nội bộ của đảng viên trong chi bộ chứ không trực tiếp nói đến chức năng phản biện của Mặt trận và đoàn thể.",
       "Đúng: Né tránh đấu tranh và nói khác làm làm tê liệt vũ khí tự phê bình, phê bình, tạo kẽ hở cho suy thoái âm thầm lan rộng trong chi bộ.",
-      "Sai: Biểu hiện yếu kém ở một chi bộ không thể làm mất hiệu lực của Hiến pháp đối với các tổ chức quốc tế."
+      "Sai: Phối hợp giữa cơ quan lập pháp và hành pháp ở trung ương thuộc cơ chế vận hành bộ máy nhà nước, không chịu tác động trực tiếp đầu tiên từ tình huống chi bộ."
     ],
     "misconceptionTags": [
       "contextual-misapplication",
@@ -1837,19 +1837,19 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 3,
     "cognitiveLevel": "van-dung",
     "tag": "van-dung-cao",
-    "question": "Liên hệ thực tiễn đấu tranh phòng, chống tham nhũng theo tinh thần “không có vùng cấm, không có ngoại lệ”, việc xử lý nghiêm cả cán bộ cấp cao vi phạm đem lại tác động chiến lược nào gắn với bài học thứ hai và thứ năm?",
+    "question": "Liên hệ thực tiễn đấu tranh phòng, chống tham nhũng theo tinh thần “không có vùng cấm, không có ngoại lệ”, việc xử lý nghiêm cả cán bộ cấp cao vi phạm đem lại tác động chiến lược nào gắn với bài học về vai trò của nhân dân và sự lãnh đạo đúng đắn của Đảng?",
     "options": [
-      "Tạo ra sự chia rẽ trong hệ thống chính trị khiến xã hội mất ổn định trong thời gian ngắn và dài hạn.",
-      "Cho thấy công tác đào tạo và quy hoạch cán bộ của Đảng hoàn toàn không đạt được kết quả tích cực.",
-      "Làm giảm sức hấp dẫn của môi trường đầu tư nước ngoài do gia tăng tâm lý lo ngại về kỷ luật công vụ.",
+      "Dễ phát sinh tâm lý e ngại trách nhiệm, làm chậm tiến độ điều hành nếu thiếu cơ chế bảo vệ cán bộ.",
+      "Chủ yếu phản ánh hạn chế của công tác quy hoạch cán bộ, ít tạo chuyển biến về uy tín của tổ chức Đảng.",
+      "Có thể làm gia tăng sự thận trọng ngắn hạn của một số nhà đầu tư do lo ngại biến động nhân sự quản lý.",
       "Giữ nghiêm kỷ luật, làm trong sạch bộ máy Đảng và củng cố vững chắc niềm tin của nhân dân với chế độ."
     ],
     "answer": 3,
     "explanation": "Xử lý nghiêm minh sai phạm, kể cả ở cấp cao, không phải là tự làm yếu Đảng mà ngược lại giúp “cắt bỏ những u nhọt” để cơ thể Đảng khỏe mạnh hơn (bài học thứ năm). Đồng thời, sự công bằng trước kỷ luật Đảng và pháp luật đáp ứng trực tiếp mong mỏi của nhân dân về công lý xã hội, qua đó củng cố niềm tin bền vững của quần chúng đối với sự nghiệp đổi mới (bài học thứ hai).",
     "optionRationales": [
-      "Sai: Kiên quyết xử lý tham nhũng củng cố sự thống nhất trên nền tảng kỷ luật chứ không gây chia rẽ hay làm bất ổn xã hội.",
-      "Sai: Nhận định này mang tính phiến diện, bỏ qua thực tế đại đa số cán bộ, đảng viên vẫn tận tụy, đóng góp tích cực cho sự phát triển.",
-      "Sai: Ngược lại, minh bạch hóa quản trị và chống tham nhũng làm tăng niềm tin của nhà đầu tư quốc tế vào môi trường kinh doanh công bằng.",
+      "Sai: Tâm lý sợ sai, đùn đẩy chỉ là vướng mắc cục bộ cần khắc phục bằng cơ chế khuyến khích bảo vệ cán bộ dám nghĩ, dám làm, không phải tác động chiến lược của cuộc đấu tranh này.",
+      "Sai: Cách nhìn này phiến diện vì thực tế việc xử lý nghiêm minh sai phạm chứng tỏ bản lĩnh tự chỉnh đốn và nâng cao rõ rệt uy tín lãnh đạo của Đảng.",
+      "Sai: Minh bạch hóa quản trị và kiên quyết phòng, chống tham nhũng về bản chất làm tăng niềm tin của nhà đầu tư quốc tế vào môi trường kinh doanh công bằng.",
       "Đúng: Tinh thần “không có vùng cấm” vừa nâng cao sức chiến đấu, tính kỷ luật của Đảng, vừa bồi đắp trực tiếp niềm tin của nhân dân."
     ],
     "misconceptionTags": [
@@ -1869,20 +1869,20 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 3,
     "cognitiveLevel": "van-dung",
     "tag": "van-dung-cao",
-    "question": "Trong môi trường mạng xã hội hiện nay, các thông tin xấu độc thường xuyên xuyên tạc lịch sử Đảng và kích động chia rẽ dân tộc. Vận dụng bài học thứ ba và thứ năm, sinh viên cần thể hiện hành động thiết thực nào?",
+    "question": "Trong môi trường mạng xã hội hiện nay, các thông tin xấu độc thường xuyên xuyên tạc lịch sử Đảng và kích động chia rẽ dân tộc. Vận dụng bài học tăng cường khối đại đoàn kết và giữ vững sự lãnh đạo đúng đắn của Đảng, sinh viên cần thể hiện hành động thiết thực nào?",
     "options": [
       "Kiểm chứng nguồn tin chính thống, phản bác luận điệu sai trái và lan tỏa tinh thần đoàn kết tích cực.",
-      "Chia sẻ lại nhanh các tin gây sốc chưa kiểm chứng để cộng đồng mạng cùng tự bàn luận đúng sai.",
-      "Đóng kín hoàn toàn tài khoản và tránh tiếp cận mọi tài liệu nghiên cứu về lịch sử chính trị Việt Nam.",
-      "Tiếp nhận thụ động mọi nhận định trên diễn đàn nước ngoài vì cho rằng thông tin bên ngoài khách quan hơn."
+      "Đăng tải lại thông tin trái chiều kèm câu hỏi mở để người dùng tự do tranh luận và đánh giá đúng sai.",
+      "Hạn chế theo dõi các chủ đề lịch sử – chính trị trực tuyến để tập trung riêng cho kiến thức chuyên môn.",
+      "Ưu tiên tham khảo nhận định từ diễn đàn quốc tế thay vì đối chiếu với tài liệu lịch sử đã công bố."
     ],
     "answer": 0,
     "explanation": "Trước nguy cơ thông tin sai lệch tác động trực tiếp đến nhận thức giới trẻ, bài học thứ năm đặt ra yêu cầu bảo vệ nền tảng tư tưởng và sự thật lịch sử của Đảng, còn bài học thứ ba đòi hỏi giữ gìn sự gắn kết cộng đồng, dân tộc. Hành động đúng của sinh viên là nâng cao “sức đề kháng số” qua kiểm chứng nguồn tin khoa học, giữ thái độ bình tĩnh, phản bác có lý có tình và lan tỏa thông tin tích cực.",
     "optionRationales": [
       "Đúng: Chủ động kiểm chứng, đấu tranh bảo vệ sự thật lịch sử và gắn kết cộng đồng là vận dụng thiết thực cả bài học đoàn kết lẫn vai trò Đảng.",
-      "Sai: Chia sẻ tin chưa kiểm chứng dù với mục đích nào cũng vô tình tiếp tay phát tán tin giả, gây hoang mang và chia rẽ dư luận.",
-      "Sai: Né tránh thông tin lịch sử là thái độ tiêu cực, làm sinh viên thiếu tri thức để tự bảo vệ trước các luận điệu xuyên tạc.",
-      "Sai: Tin tưởng mù quáng vào nguồn tin bên ngoài là thiếu tư duy phản biện độc lập và dễ rơi vào “tự diễn biến” về nhận thức."
+      "Sai: Chia sẻ lại thông tin chưa kiểm chứng dù dưới dạng câu hỏi mở vẫn vô tình khuếch tán luận điệu xuyên tạc và gây nhiễu loạn dư luận.",
+      "Sai: Thái độ bàng quan, né tránh thông tin lịch sử – chính trị làm giảm sức đề kháng nhận thức và thiếu trách nhiệm công dân của sinh viên.",
+      "Sai: Ưu tiên cảm tính cho nguồn tin diễn đàn thiếu kiểm chứng thay vì tư liệu lịch sử chính thống dễ dẫn tới nhận thức lệch lạc."
     ],
     "misconceptionTags": [
       null,
@@ -1903,18 +1903,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Đại hội XIII xác định mục tiêu đến năm 2045 đưa Việt Nam trở thành nước phát triển, thu nhập cao. Tổng hợp cả 5 bài học lớn của cách mạng Việt Nam, đâu là định hướng hành động phù hợp nhất cho thế hệ trẻ hiện nay?",
     "options": [
-      "Chỉ tập trung nâng cao lợi ích kinh tế cá nhân, tách rời khỏi mục tiêu phát triển chung của đất nước.",
+      "Tập trung phát triển chuyên môn nghề nghiệp và khởi nghiệp cá nhân, ít gắn với mục tiêu cộng đồng.",
       "Gắn lý tưởng độc lập dân tộc, CNXH với học tập làm chủ khoa học – công nghệ và cống hiến cộng đồng.",
-      "Ưu tiên chờ đợi chính sách hỗ trợ tài chính từ Nhà nước rồi mới chủ động khởi nghiệp sáng tạo.",
-      "Sao chép hoàn toàn lối sống phương Tây và giảm bớt gắn bó với bản sắc văn hóa dân tộc truyền thống."
+      "Chú trọng rèn luyện phẩm chất đạo đức truyền thống nhưng thận trọng trước xu thế chuyển đổi số quốc tế.",
+      "Ưu tiên tiếp cận các mô hình văn hóa hiện đại nước ngoài, xem nhẹ giá trị bản sắc văn hóa dân tộc."
     ],
     "answer": 1,
     "explanation": "Khát vọng năm 2045 chỉ có thể thành hiện thực khi thế hệ trẻ kết tinh trọn vẹn 5 bài học lịch sử của Đảng. Cụ thể là giữ vững lý tưởng độc lập dân tộc gắn CNXH (bài học 1), hướng tới phục vụ nhân dân – cộng đồng (bài học 2) và tăng cường đoàn kết hợp tác rộng mở (bài học 3). Đồng thời, mỗi người cần tự cường học tập làm chủ khoa học – công nghệ thời đại mới (bài học 4), tin tưởng và tích cực tham gia xây dựng Đảng, hệ thống chính trị trong sạch (bài học 5).",
     "optionRationales": [
-      "Sai: Lợi ích cá nhân tách rời lợi ích dân tộc và cộng đồng đi ngược lại tinh thần lý tưởng của bài học thứ nhất và thứ hai.",
+      "Sai: Dù phát triển chuyên môn rất cần thiết, nếu thiếu định hướng gắn với cộng đồng và đất nước sẽ chưa thể hiện tinh thần bài học thứ nhất và thứ hai.",
       "Đúng: Định hướng này tích hợp hài hòa lý tưởng chính trị, năng lực làm chủ công nghệ thời đại và tinh thần cống hiến vì nhân dân.",
-      "Sai: Tâm lý ỷ lại vào bao cấp hay chờ đợi thụ động trái với tinh thần tự lực, tự cường phát huy nội lực của bài học thứ tư.",
-      "Sai: Đánh mất bản sắc văn hóa dân tộc làm suy yếu “sức mạnh dân tộc”, khiến việc hội nhập quốc tế mất nền tảng gốc rễ."
+      "Sai: Giữ gìn đạo đức truyền thống là đúng nhưng nếu e ngại chuyển đổi số sẽ bỏ lỡ cơ hội tranh thủ sức mạnh thời đại của bài học thứ tư.",
+      "Sai: Xem nhẹ bản sắc văn hóa dân tộc làm suy yếu “sức mạnh dân tộc”, khiến việc hội nhập quốc tế mất đi nền tảng gốc rễ."
     ],
     "misconceptionTags": [
       "concept-confusion",

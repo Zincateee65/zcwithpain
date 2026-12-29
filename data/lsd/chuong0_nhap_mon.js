@@ -1584,17 +1584,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Sự kiện thành lập Ban Nghiên cứu Lịch sử Đảng trực thuộc Trung ương ngày 24-1-1962 có ý nghĩa trực tiếp gì đối với ngành Lịch sử Đảng?",
     "options": [
       "Đánh dấu mốc ra đời chính thức của ngành nghiên cứu Lịch sử Đảng chuyên trách",
-      "Hoàn thành lần đầu tiên việc xuất bản toàn bộ bộ Văn kiện Đảng toàn tập",
-      "Quyết định đưa môn Lịch sử Đảng thành học phần bắt buộc ở bậc trung học",
-      "Thông qua bản Cương lĩnh chính trị đầu tiên về con đường cách mạng Việt Nam"
+      "Xuất bản lần đầu bộ Văn kiện Đảng toàn tập phục vụ nghiên cứu lý luận",
+      "Quyết định đưa môn Lịch sử Đảng thành môn học bắt buộc bậc đại học toàn quốc",
+      "Lần đầu tiên nêu rõ nhiệm vụ nghiên cứu, tổng kết lịch sử của Đảng ta"
     ],
     "answer": 0,
     "explanation": "Triển khai tinh thần Đại hội III (1960), ngày 24-1-1962 Ban Nghiên cứu Lịch sử Đảng trực thuộc Trung ương được thành lập nhằm chuyên trách công tác sưu tầm, nghiên cứu và biên soạn lịch sử Đảng. Đây là dấu mốc chính thức khai sinh ngành nghiên cứu Lịch sử Đảng Cộng sản Việt Nam và là tiền thân của Viện Lịch sử Đảng hiện nay. Cần phân biệt sự kiện tổ chức năm 1962 này với quyết định định hướng nhiệm vụ tại Đại hội III (1960).",
     "optionRationales": [
       "Đúng: Sự kiện thành lập Ban Nghiên cứu Lịch sử Đảng năm 1962 chính thức đánh dấu sự hình thành tổ chức chuyên trách và ngành nghiên cứu Lịch sử Đảng.",
-      "Sai: Bộ Văn kiện Đảng toàn tập được biên soạn và xuất bản theo nhiều tập trong thời kỳ Đổi mới sau này, chứ chưa hoàn tất vào năm 1962.",
-      "Sai: Môn Lịch sử Đảng Cộng sản Việt Nam là học phần lý luận chính trị ở bậc đại học và đào tạo cán bộ, không phải môn bắt buộc ở bậc trung học.",
-      "Sai: Cương lĩnh chính trị đầu tiên do lãnh tụ Nguyễn Ái Quốc soạn thảo và được thông qua tại Hội nghị thành lập Đảng đầu năm 1930."
+      "Sai: Bộ Văn kiện Đảng toàn tập được biên soạn và xuất bản theo nhiều tập trong thời kỳ Đổi mới sau này, chưa hoàn tất hay xuất bản lần đầu vào năm 1962.",
+      "Sai: Ban Nghiên cứu Lịch sử Đảng là cơ quan nghiên cứu trực thuộc Trung ương, không phải quyết định ban hành chương trình môn học bắt buộc ở bậc đại học.",
+      "Sai: Nhiệm vụ nghiên cứu, tổng kết lịch sử Đảng đã được nêu rõ trước đó tại Đại hội đại biểu toàn quốc lần thứ III (tháng 9-1960), không phải đến ngày 24-1-1962."
     ],
     "misconceptionTags": [
       null,
@@ -1618,15 +1618,15 @@ window.QUIZ_DATA.lsd.push(
       "Lễ thành lập Chính phủ lâm thời nước Việt Nam Dân chủ Cộng hòa năm 1945",
       "Dịp kỷ niệm 30 năm Ngày thành lập Đảng Cộng sản Việt Nam đầu năm 1960",
       "Phiên khai mạc Đại hội đại biểu toàn quốc lần thứ II của Đảng năm 1951",
-      "Lễ phát động phong trào thi đua kháng chiến kiến quốc toàn dân năm 1948"
+      "Lễ kỷ niệm 10 năm Ngày Toàn quốc kháng chiến chống thực dân Pháp năm 1956"
     ],
     "answer": 1,
     "explanation": "Trong bài thơ viết nhân dịp kỷ niệm 30 năm Ngày thành lập Đảng (đầu năm 1960), Chủ tịch Hồ Chí Minh khẳng định Đảng ta là đạo đức, là văn minh và ví ba mươi năm lịch sử Đảng như cả một pho lịch sử bằng vàng. Nhận định này khái quát giá trị vô giá của truyền thống cách mạng, bài học kinh nghiệm và bản lĩnh lãnh đạo của Đảng qua ba thập niên thử thách. Dấu mốc 30 năm kể từ năm 1930 chính là năm 1960.",
     "optionRationales": [
       "Sai: Năm 1945 Đảng mới tròn 15 năm thành lập nên không thể có nhận định tổng kết ba mươi năm lịch sử Đảng vào thời điểm này.",
-      "Đúng: Dịp đầu năm 1960 kỷ niệm đúng 30 năm thành lập Đảng (1930–1960), Chủ tịch Hồ Chí Minh đã viết câu thơ ca ngợi giá trị lịch sử của Đảng.",
+      "Đúng: Dịp đầu năm 1960 kỷ niệm đúng 30 năm thành lập Đảng (1930–1960), Chủ tịch Hồ Chí Minh đã khẳng định giá trị lịch sử quý báu của Đảng.",
       "Sai: Đại hội II họp tháng 2-1951, khi Đảng tròn 21 năm ra đời và chuyển sang hoạt động công khai với tên gọi Đảng Lao động Việt Nam.",
-      "Sai: Năm 1948 là năm phát động thi đua ái quốc trong kháng chiến chống Pháp, cách mốc kỷ niệm 30 năm thành lập Đảng hơn một thập kỷ."
+      "Sai: Năm 1956 kỷ niệm 10 năm Toàn quốc kháng chiến và Đảng mới hoạt động được 26 năm, chưa đến mốc 30 năm thành lập Đảng."
     ],
     "misconceptionTags": [
       "timing-error",
@@ -1650,7 +1650,7 @@ window.QUIZ_DATA.lsd.push(
       "Viện Sử học trực thuộc Viện Hàn lâm Khoa học xã hội Việt Nam hiện nay",
       "Cục Văn thư và Lưu trữ nhà nước trực thuộc Bộ Nội vụ Việt Nam hiện nay",
       "Viện Lịch sử Đảng trực thuộc Học viện Chính trị quốc gia Hồ Chí Minh",
-      "Trung tâm Nghiên cứu chiến lược thuộc Văn phòng Chính phủ Việt Nam"
+      "Viện Lịch sử quân sự Việt Nam trực thuộc Bộ Quốc phòng hiện nay"
     ],
     "answer": 2,
     "explanation": "Qua quá trình kiện toàn tổ chức, Ban Nghiên cứu Lịch sử Đảng Trung ương thành lập năm 1962 được chuyển thành Viện Lịch sử Đảng trực thuộc Học viện Chính trị quốc gia Hồ Chí Minh. Cơ quan này giữ vai trò đầu ngành trong nghiên cứu, biên soạn Lịch sử Đảng Cộng sản Việt Nam và chỉ đạo chuyên môn trên toàn quốc. Cần phân biệt rõ giữa Viện Lịch sử Đảng với Viện Sử học nghiên cứu lịch sử dân tộc nói chung.",
@@ -1658,7 +1658,7 @@ window.QUIZ_DATA.lsd.push(
       "Sai: Viện Sử học trực thuộc Viện Hàn lâm Khoa học xã hội Việt Nam chuyên nghiên cứu lịch sử dân tộc và thế giới nói chung, không phải cơ quan kế thừa Ban Nghiên cứu Lịch sử Đảng.",
       "Sai: Cục Văn thư và Lưu trữ nhà nước là cơ quan quản lý tài liệu lưu trữ quốc gia, không phải viện nghiên cứu chuyên ngành trực thuộc hệ thống Đảng.",
       "Đúng: Viện Lịch sử Đảng thuộc Học viện Chính trị quốc gia Hồ Chí Minh là cơ quan kế thừa trực tiếp từ Ban Nghiên cứu Lịch sử Đảng Trung ương.",
-      "Sai: Văn phòng Chính phủ thực hiện chức năng tham mưu hành chính nhà nước, không trực tiếp quản lý viện nghiên cứu chuyên ngành lịch sử Đảng."
+      "Sai: Viện Lịch sử quân sự Việt Nam chuyên nghiên cứu lịch sử chiến tranh và nghệ thuật quân sự, không phải cơ quan kế thừa trực tiếp Ban Nghiên cứu Lịch sử Đảng."
     ],
     "misconceptionTags": [
       "subject-confusion",
@@ -1679,18 +1679,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "nhap-mon",
     "question": "Trong nghiên cứu khoa học Lịch sử Đảng, nhóm nguồn sử liệu nào giữ vai trò gốc rễ và có độ tin cậy chính thức cao nhất khi xác minh đường lối của Đảng?",
     "options": [
-      "Các bài bình luận báo chí nước ngoài viết về tình hình Đông Dương xưa",
-      "Các câu chuyện truyền miệng dân gian tại vùng căn cứ địa cách mạng",
-      "Các tác phẩm tiểu thuyết lịch sử tái hiện không khí kháng chiến cũ",
+      "Các bài báo quốc tế và tài liệu bình luận của giới nghiên cứu nước ngoài",
+      "Các hồi ký của nhân chứng cách mạng và tư liệu truyền khẩu lịch sử",
+      "Các công trình chuyên khảo và giáo trình tổng kết của giới sử học",
       "Các văn kiện, nghị quyết, chỉ thị chính thức của Đại hội và Trung ương"
     ],
     "answer": 3,
-    "explanation": "Văn kiện, nghị quyết, chỉ thị chính thức của các kỳ Đại hội đại biểu toàn quốc và Hội nghị Ban Chấp hành Trung ương là nguồn sử liệu gốc phản ánh trực tiếp, chính xác tư duy lý luận và quyết sách của Đảng. Những nguồn tư liệu khác như báo chí quốc tế, truyền miệng hay văn học chỉ có giá trị tham khảo bổ trợ và cần đối chiếu cẩn trọng. Đây là nguyên tắc nền tảng để bảo đảm tính chân thực trong biên soạn lịch sử Đảng.",
+    "explanation": "Văn kiện, nghị quyết, chỉ thị chính thức của các kỳ Đại hội đại biểu toàn quốc và Hội nghị Ban Chấp hành Trung ương là nguồn sử liệu gốc phản ánh trực tiếp, chính xác tư duy lý luận và quyết sách của Đảng. Những nguồn tư liệu khác như công trình chuyên khảo, hồi ký nhân chứng hay tài liệu nghiên cứu quốc tế đều có giá trị tham khảo bổ trợ nhưng cần đối chiếu với nguồn gốc chính thức. Đây là nguyên tắc nền tảng để bảo đảm tính chân thực trong biên soạn lịch sử Đảng.",
     "optionRationales": [
-      "Sai: Báo chí nước ngoài cung cấp góc nhìn tham khảo bên ngoài nhưng dễ chịu chi phối bởi lập trường chính trị và thiếu thông tin nội bộ chính xác.",
-      "Sai: Tư liệu truyền miệng mang tính bổ sung sinh động về bối cảnh xã hội song dễ sai lệch về mốc thời gian và thuật ngữ văn kiện theo năm tháng.",
-      "Sai: Tiểu thuyết lịch sử có yếu tố hư cấu nghệ thuật nên không thể dùng làm nguồn sử liệu gốc để xác minh chính xác đường lối của Đảng.",
-      "Đúng: Văn kiện, nghị quyết, chỉ thị chính thức của Đảng là nguồn sử liệu gốc có giá trị pháp lý và độ tin cậy cao nhất khi xác minh đường lối."
+      "Sai: Báo chí và nghiên cứu quốc tế cung cấp góc nhìn tham khảo bên ngoài nhưng có thể chịu chi phối bởi lập trường chính trị và thiếu thông tin nội bộ gốc.",
+      "Sai: Hồi ký và tư liệu truyền khẩu bổ sung chi tiết sinh động về thực tiễn nhưng dễ sai lệch mốc thời gian hoặc diễn đạt văn kiện do hạn chế trí nhớ.",
+      "Sai: Chuyên khảo và giáo trình là nguồn tư liệu thứ cấp được biên soạn lại trên cơ sở văn kiện gốc, không có giá trị nguồn gốc cao nhất để xác minh đường lối.",
+      "Đúng: Văn kiện, nghị quyết, chỉ thị chính thức của Đảng là nguồn sử liệu gốc có độ tin cậy cao nhất khi xác minh đường lối và chủ trương."
     ],
     "misconceptionTags": [
       "contextual-misapplication",
@@ -1709,20 +1709,20 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 1,
     "cognitiveLevel": "nhan-biet",
     "tag": "nhap-mon",
-    "question": "Theo cấu trúc Giáo trình Lịch sử Đảng Cộng sản Việt Nam (2021), nội dung chính của Chương 3 bao quát thời kỳ lịch sử nào?",
+    "question": "Trong phân kỳ lịch sử Đảng Cộng sản Việt Nam, nội dung trọng tâm của thời kỳ từ năm 1975 đến năm 2018 được khái quát là gì?",
     "options": [
-      "Đảng lãnh đạo cả nước quá độ lên chủ nghĩa xã hội và tiến hành đổi mới (1975–2018)",
-      "Đảng lãnh đạo hai cuộc kháng chiến giải phóng dân tộc và xây dựng miền Bắc (1945–1975)",
-      "Đảng ra đời và lãnh đạo nhân dân đấu tranh giành chính quyền cách mạng (1930–1945)",
-      "Đảng tổng kết thực tiễn 30 năm kháng chiến và chuẩn bị tổng khởi nghĩa (1930–1960)"
+      "Đảng lãnh đạo cả nước quá độ lên chủ nghĩa xã hội và tiến hành công cuộc đổi mới",
+      "Đảng lãnh đạo hai cuộc kháng chiến giải phóng dân tộc và xây dựng miền Bắc",
+      "Đảng ra đời và lãnh đạo nhân dân đấu tranh giành chính quyền cách mạng",
+      "Đảng tổng kết thực tiễn 30 năm kháng chiến và chuẩn bị tổng khởi nghĩa"
     ],
     "answer": 0,
-    "explanation": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (2021) dành cho bậc đại học hệ không chuyên gồm Chương Nhập môn và ba chương nội dung chính tương ứng ba thời kỳ lịch sử lớn. Chương 1 trình bày giai đoạn 1930–1945, Chương 2 trình bày giai đoạn 1945–1975, còn Chương 3 nghiên cứu thời kỳ từ sau năm 1975 khi cả nước quá độ lên chủ nghĩa xã hội và tiến hành công cuộc đổi mới. Mốc kết thúc của các sự kiện hệ thống hóa trong ấn bản 2021 là năm 2018 (tổng kết đến Hội nghị Trung ương 8 khóa XII).",
+    "explanation": "Tiến trình lịch sử Đảng Cộng sản Việt Nam từ năm 1930 đến năm 2018 được phân kỳ thành ba thời kỳ lớn gắn với các nhiệm vụ chiến lược khác nhau. Thời kỳ 1930–1945 tập trung vào sự ra đời của Đảng và đấu tranh giành chính quyền cách mạng; thời kỳ 1945–1975 tập trung lãnh đạo hai cuộc kháng chiến giải phóng dân tộc và xây dựng miền Bắc xã hội chủ nghĩa; còn thời kỳ 1975–2018 là giai đoạn Đảng lãnh đạo cả nước quá độ lên chủ nghĩa xã hội và tiến hành công cuộc đổi mới (tổng kết đến Hội nghị Trung ương 8 khóa XII).",
     "optionRationales": [
-      "Đúng: Chương 3 của giáo trình xuất bản năm 2021 nghiên cứu giai đoạn Đảng lãnh đạo cả nước quá độ lên chủ nghĩa xã hội và đổi mới từ 1975 đến 2018.",
-      "Sai: Giai đoạn 1945–1975 với hai cuộc kháng chiến chống Pháp, chống Mỹ và xây dựng miền Bắc thuộc nội dung của Chương 2.",
-      "Sai: Thời kỳ Đảng ra đời và lãnh đạo đấu tranh giành chính quyền cách mạng từ năm 1930 đến năm 1945 thuộc nội dung của Chương 1.",
-      "Sai: Không có chương nào trong giáo trình gộp riêng mốc 1930–1960 với tiêu đề chuẩn bị tổng khởi nghĩa sau khi Cách mạng Tháng Tám đã thắng lợi năm 1945."
+      "Đúng: Từ sau đại thắng mùa Xuân năm 1975 đến năm 2018, trọng tâm lãnh đạo của Đảng là đưa cả nước quá độ lên chủ nghĩa xã hội và tiến hành công cuộc đổi mới.",
+      "Sai: Đây là nội dung trọng tâm của thời kỳ 1945–1975, khi Đảng lãnh đạo hai cuộc kháng chiến chống Pháp, chống Mỹ và xây dựng chủ nghĩa xã hội ở miền Bắc.",
+      "Sai: Đây là nội dung trọng tâm của thời kỳ 1930–1945, kết thúc bằng thắng lợi của Cách mạng Tháng Tám và sự ra đời của nước Việt Nam Dân chủ Cộng hòa.",
+      "Sai: Diễn đạt này sai lệch về phân kỳ lịch sử vì nhiệm vụ chuẩn bị tổng khởi nghĩa diễn ra trước năm 1945, trong khi 30 năm kháng chiến kết thúc vào năm 1975."
     ],
     "misconceptionTags": [
       null,
@@ -1730,7 +1730,7 @@ window.QUIZ_DATA.lsd.push(
       "sequence-error",
       "timing-error"
     ],
-    "takeaway": "Ba chương nội dung của Giáo trình 2021 chia theo ba mốc: **Chương 1 (1930–1945)**, **Chương 2 (1945–1975)**, **Chương 3 (1975–2018)**.",
+    "takeaway": "Ba thời kỳ lớn trong phân kỳ lịch sử Đảng: **1930–1945** (giành chính quyền), **1945–1975** (hai cuộc kháng chiến), **1975–2018** (quá độ lên CNXH và đổi mới).",
     "source": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam • Bổ sung — Chương Nhập môn"
   },
   {
@@ -1743,18 +1743,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "nhap-mon",
     "question": "Trong hệ thống bốn nhiệm vụ của khoa học Lịch sử Đảng, nhiệm vụ trình bày có hệ thống Cương lĩnh, đường lối của Đảng nhằm mục tiêu trực tiếp nào?",
     "options": [
-      "Thay thế toàn bộ chương trình giảng dạy của các môn lịch sử dân tộc học",
+      "Phục dựng diễn biến sự kiện và các dấu mốc phát triển qua từng thời kỳ lịch sử",
       "Khẳng định và chứng minh giá trị khoa học, tính hiện thực của mục tiêu cách mạng",
-      "Tập trung thống kê số liệu tăng trưởng kinh tế từng địa phương theo từng quý",
-      "Soạn thảo các quy định xử phạt hành chính đối với hành vi vi phạm giao thông"
+      "Tổng kết chặng đường lịch sử để rút ra bài học kinh nghiệm và quy luật chung",
+      "Làm sáng tỏ năng lực tổ chức và sức chiến đấu của hệ thống tổ chức Đảng các cấp"
     ],
     "answer": 1,
-    "explanation": "Giáo trình 2021 xác định nhiệm vụ đầu tiên của khoa học Lịch sử Đảng là trình bày có hệ thống Cương lĩnh, đường lối của Đảng nhằm khẳng định và chứng minh giá trị khoa học, tính hiện thực của mục tiêu chiến lược, sách lược cách mạng. Qua đó làm sáng tỏ sự lựa chọn con đường độc lập dân tộc gắn liền với chủ nghĩa xã hội là phù hợp quy luật khách quan. Các công việc hành chính, thống kê kinh tế chi tiết hay thay thế môn lịch sử dân tộc không thuộc nhiệm vụ này.",
+    "explanation": "Trong bốn nhiệm vụ cơ bản của khoa học Lịch sử Đảng, nhiệm vụ trình bày có hệ thống Cương lĩnh, đường lối của Đảng nhằm trực tiếp khẳng định và chứng minh giá trị khoa học, tính hiện thực của những mục tiêu chiến lược và sách lược cách mạng mà Đảng đề ra. Qua đó làm sáng tỏ con đường độc lập dân tộc gắn liền với chủ nghĩa xã hội là phù hợp quy luật khách quan. Ba phương án còn lại tương ứng với ba nhiệm vụ khác: tái hiện tiến trình lịch sử, tổng kết lịch sử và làm rõ vai trò của hệ thống tổ chức Đảng.",
     "optionRationales": [
-      "Sai: Lịch sử Đảng và Lịch sử dân tộc là hai chuyên ngành có quan hệ mật thiết nhưng độc lập về đối tượng trọng tâm, không thay thế nhau.",
-      "Đúng: Trình bày có hệ thống Cương lĩnh, đường lối nhằm chứng minh cơ sở khoa học và tính khả thi thực tiễn của đường lối cách mạng Việt Nam.",
-      "Sai: Thống kê kinh tế ngắn hạn theo quý là nhiệm vụ của cơ quan thống kê nhà nước, không phải mục tiêu trình bày Cương lĩnh, đường lối của khoa học Lịch sử Đảng.",
-      "Sai: Soạn thảo quy định xử phạt hành chính thuộc lĩnh vực lập quy, quản lý nhà nước chứ không phải nhiệm vụ nghiên cứu Cương lĩnh của Đảng."
+      "Sai: Đây là mục tiêu trực tiếp của nhiệm vụ tái hiện tiến trình lịch sử lãnh đạo, đấu tranh của Đảng chứ không phải nhiệm vụ trình bày Cương lĩnh, đường lối.",
+      "Đúng: Trình bày có hệ thống Cương lĩnh, đường lối nhằm chứng minh giá trị khoa học và tính hiện thực của mục tiêu chiến lược, sách lược cách mạng.",
+      "Sai: Đây là nội dung của nhiệm vụ tổng kết lịch sử Đảng nhằm rút ra kinh nghiệm, bài học và quy luật phát triển của cách mạng Việt Nam.",
+      "Sai: Đây là nội dung của nhiệm vụ làm rõ vai trò, sức chiến đấu của hệ thống tổ chức Đảng từ Trung ương đến cơ sở trong thực tiễn."
     ],
     "misconceptionTags": [
       "scope-confusion",
@@ -1773,20 +1773,20 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 1,
     "cognitiveLevel": "nhan-biet",
     "tag": "nhap-mon",
-    "question": "Bên cạnh trình bày Cương lĩnh, tái hiện tiến trình và tổng kết lịch sử, nhiệm vụ thứ tư của khoa học Lịch sử Đảng theo Giáo trình 2021 là gì?",
+    "question": "Bên cạnh trình bày Cương lĩnh, tái hiện tiến trình và tổng kết lịch sử, khoa học Lịch sử Đảng còn có nhiệm vụ cơ bản nào sau đây?",
     "options": [
-      "Xây dựng kế hoạch phân bổ ngân sách nhà nước cho các bộ ngành trung ương",
-      "Nghiên cứu chuyên sâu lịch sử cổ đại và trung đại của khu vực Đông Nam Á",
+      "Hoạch định trực tiếp cơ chế quản lý kinh tế và kế hoạch phát triển nhà nước",
+      "Phục dựng tiến trình đấu tranh yêu nước trước khi Đảng Cộng sản ra đời",
       "Làm rõ vai trò, sức chiến đấu của hệ thống tổ chức Đảng từ Trung ương đến cơ sở",
-      "Giám sát hoạt động thương mại quốc tế của các doanh nghiệp ngoài nhà nước"
+      "Thực hiện chức năng giáo dục lý tưởng cách mạng và dự báo xu thế phát triển"
     ],
     "answer": 2,
-    "explanation": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (2021) xác định bốn nhiệm vụ: trình bày có hệ thống Cương lĩnh, đường lối; tái hiện tiến trình lịch sử lãnh đạo, đấu tranh; tổng kết lịch sử để rút ra bài học, quy luật; và làm rõ vai trò, sức chiến đấu của hệ thống tổ chức Đảng từ Trung ương đến cơ sở. Nhiệm vụ thứ tư này gắn chặt với đối tượng nghiên cứu về công tác xây dựng Đảng qua các thời kỳ lịch sử. Nó giúp hiểu rõ cơ chế biến đường lối đúng thành hiện thực sinh động trong đời sống.",
+    "explanation": "Bốn nhiệm vụ cơ bản của khoa học Lịch sử Đảng gồm: trình bày có hệ thống Cương lĩnh, đường lối; tái hiện tiến trình lịch sử lãnh đạo, đấu tranh; tổng kết lịch sử để rút ra bài học, quy luật; và làm rõ vai trò, sức chiến đấu của hệ thống tổ chức Đảng từ Trung ương đến cơ sở. Nhiệm vụ làm rõ vai trò tổ chức Đảng gắn chặt với đối tượng nghiên cứu về công tác xây dựng Đảng qua các thời kỳ. Cần phân biệt rạch ròi giữa nhiệm vụ khoa học với chức năng của môn học (giáo dục, dự báo) hoặc thẩm quyền quản lý kinh tế của Nhà nước.",
     "optionRationales": [
-      "Sai: Phân bổ ngân sách nhà nước là thẩm quyền của Quốc hội và Chính phủ trong quản lý tài chính công, nằm ngoài nhiệm vụ khoa học Lịch sử Đảng.",
-      "Sai: Lịch sử cổ đại và trung đại Đông Nam Á thuộc phạm vi ngành Sử học thế giới và khu vực, xa với thời kỳ ra đời của Đảng từ năm 1930.",
-      "Đúng: Nhiệm vụ thứ tư làm sáng tỏ vai trò lãnh đạo, năng lực tổ chức và sức chiến đấu của hệ thống tổ chức Đảng các cấp từ Trung ương xuống cơ sở.",
-      "Sai: Giám sát hoạt động thương mại quốc tế thuộc chức năng quản lý kinh tế nhà nước, không phải nhiệm vụ cốt lõi của khoa học Lịch sử Đảng."
+      "Sai: Hoạch định cơ chế quản lý kinh tế và kế hoạch phát triển là thẩm quyền lãnh đạo, quản lý thực tiễn của Đảng và Nhà nước, không phải nhiệm vụ của bộ môn khoa học lịch sử.",
+      "Sai: Phong trào yêu nước trước năm 1930 là tiền đề bối cảnh lịch sử, thuộc phạm vi trọng tâm của lịch sử dân tộc cận đại chứ không phải nhiệm vụ cơ bản của lịch sử Đảng.",
+      "Đúng: Nhiệm vụ cơ bản còn lại là làm sáng tỏ vai trò lãnh đạo, năng lực tổ chức và sức chiến đấu của hệ thống tổ chức Đảng các cấp từ Trung ương xuống cơ sở.",
+      "Sai: Giáo dục lý tưởng và dự báo xu thế thuộc hệ thống chức năng cơ bản của khoa học Lịch sử Đảng, không phải tên của một trong bốn nhiệm vụ."
     ],
     "misconceptionTags": [
       "scope-confusion",
@@ -1794,7 +1794,7 @@ window.QUIZ_DATA.lsd.push(
       null,
       "classification-error"
     ],
-    "takeaway": "Nhiệm vụ thứ tư của khoa học Lịch sử Đảng là làm rõ **vai trò, sức chiến đấu của hệ thống tổ chức Đảng** các cấp.",
+    "takeaway": "Nhiệm vụ còn lại trong bốn nhiệm vụ cơ bản của khoa học Lịch sử Đảng là làm rõ **vai trò, sức chiến đấu của hệ thống tổ chức Đảng** các cấp.",
     "source": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam • Bổ sung — Chương Nhập môn"
   },
   {
@@ -1807,18 +1807,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "nhap-mon",
     "question": "Nền tảng triết học mácxít làm cơ sở phương pháp luận chung cho nghiên cứu khoa học Lịch sử Đảng Cộng sản Việt Nam là gì?",
     "options": [
-      "Chủ nghĩa thực dụng phương Tây và thuyết tiến hóa sinh học xã hội",
-      "Chủ nghĩa duy tâm khách quan và học thuyết đạo đức Nho giáo truyền thống",
-      "Chủ nghĩa duy cảm trực quan và thuyết quyết định luận địa lý tự nhiên",
+      "Chủ nghĩa xã hội không tưởng và kinh tế chính trị học cổ điển Anh",
+      "Chủ nghĩa duy vật siêu hình và phương pháp tư duy kinh nghiệm cảm tính",
+      "Kinh tế chính trị học Mác – Lênin và nguyên tắc tổ chức tập trung dân chủ",
       "Chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử của Mác – Lênin"
     ],
     "answer": 3,
-    "explanation": "Khoa học Lịch sử Đảng lấy chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử làm nền tảng thế giới quan, phương pháp luận để phân tích sự vận động khách quan của xã hội và vai trò lãnh đạo của Đảng. Trên cơ sở đó, người nghiên cứu mới đánh giá đúng mối liên hệ nhân quả, mâu thuẫn chủ yếu và quy luật phát triển lịch sử. Các trường phái duy tâm, thực dụng hay quyết định luận địa lý không thể lý giải đúng bản chất đấu tranh cách mạng Việt Nam.",
+    "explanation": "Khoa học Lịch sử Đảng lấy chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử làm nền tảng triết học, phương pháp luận chung để phân tích sự vận động khách quan của xã hội và vai trò lãnh đạo của Đảng. Trên cơ sở đó, người nghiên cứu mới đánh giá đúng mối liên hệ nhân quả, mâu thuẫn chủ yếu và quy luật phát triển lịch sử. Các tiền đề lý luận trước Mác, chủ nghĩa duy vật siêu hình hay nguyên tắc tổ chức Đảng không thay thế được nền tảng triết học mácxít này.",
     "optionRationales": [
-      "Sai: Chủ nghĩa thực dụng và thuyết tiến hóa xã hội đề cao lợi ích cá nhân hoặc cạnh tranh sinh tồn, trái với lập trường phương pháp luận mácxít.",
-      "Sai: Chủ nghĩa duy tâm khách quan và Nho giáo không cung cấp công cụ phân tích quy luật kinh tế – xã hội và đấu tranh giai cấp cách mạng.",
-      "Sai: Duy cảm trực quan dừng ở bề ngoài hiện tượng, còn quyết định luận địa lý quy mọi biến đổi lịch sử về điều kiện tự nhiên đơn thuần.",
-      "Đúng: Chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử là nền tảng phương pháp luận khoa học của nghiên cứu Lịch sử Đảng."
+      "Sai: Đây là những tiền đề tư tưởng lý luận trước Mác được kế thừa, cải tạo khi hình thành chủ nghĩa Mác, không phải nền tảng triết học mácxít.",
+      "Sai: Duy vật siêu hình và kinh nghiệm cảm tính xem xét sự vật cô lập, tĩnh tại, không phản ánh đúng tư duy biện chứng và lịch sử của chủ nghĩa Mác – Lênin.",
+      "Sai: Kinh tế chính trị học là bộ phận cấu thành khác của chủ nghĩa Mác – Lênin, còn tập trung dân chủ là nguyên tắc tổ chức Đảng chứ không phải nền tảng triết học.",
+      "Đúng: Chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử là nền tảng triết học và phương pháp luận chung của nghiên cứu Lịch sử Đảng."
     ],
     "misconceptionTags": [
       "concept-confusion",
@@ -1840,17 +1840,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Giữa hai sự kiện diễn ra trong cùng năm 1945 là nạn đói khủng khiếp do phát xít Nhật gây ra và Chỉ thị “Nhật – Pháp bắn nhau và hành động của chúng ta”, tiêu chí nào quyết định sự kiện thứ hai thuộc đối tượng trực tiếp của lịch sử Đảng?",
     "options": [
       "Sự kiện thứ hai thể hiện trực tiếp hoạt động hoạch định chủ trương, lãnh đạo của Đảng",
-      "Sự kiện thứ hai có số lượng người trực tiếp đọc văn bản lớn hơn nạn đói năm 1945",
-      "Sự kiện thứ hai xảy ra hoàn toàn ở ngoài biên giới Việt Nam và có yếu tố ngoại giao",
-      "Sự kiện thứ hai chỉ liên quan đến lĩnh vực văn học nghệ thuật chứ không dính chính trị"
+      "Sự kiện thứ hai tác động rộng lớn hơn đến đời sống kinh tế – xã hội của quần chúng",
+      "Sự kiện thứ hai diễn ra sau Cách mạng Tháng Tám khi Đảng đã chính thức cầm quyền",
+      "Sự kiện thứ hai gắn với biến động chung của lịch sử dân tộc và cục diện khu vực"
     ],
     "answer": 0,
     "explanation": "Nạn đói năm 1945 là sự kiện kinh tế – xã hội tạo nên bối cảnh lịch sử khách quan, còn Chỉ thị “Nhật – Pháp bắn nhau và hành động của chúng ta” (12-3-1945) là văn kiện chỉ đạo chiến lược của Ban Thường vụ Trung ương Đảng. Vì vậy, yếu tố bản chất để phân định sự kiện lịch sử Đảng chính là sự gắn kết trực tiếp với vai trò đề ra đường lối, chủ trương và tổ chức thực tiễn của Đảng. Sự kiện kinh tế – xã hội vẫn được xem xét nhưng ở tư cách bối cảnh tác động tới quyết sách của Đảng.",
     "optionRationales": [
       "Đúng: Sự kiện lịch sử Đảng phải phản ánh trực tiếp hoạt động lãnh đạo, đề ra chủ trương và chỉ đạo thực tiễn cách mạng của tổ chức Đảng.",
-      "Sai: Tiêu chí phân loại không dựa vào số lượng người tiếp cận văn bản ngay thời điểm xảy ra mà dựa vào chủ thể và bản chất lãnh đạo chính trị.",
-      "Sai: Chỉ thị ngày 12-3-1945 được ban hành tại Hội nghị Ban Thường vụ Trung ương ở Đình Bảng (Bắc Ninh), ngay trong nước chứ không ở nước ngoài.",
-      "Sai: Đây là chỉ thị chính trị – quân sự cấp bách chuyển hướng đấu tranh cách mạng, hoàn toàn không phải sự kiện văn học nghệ thuật đơn thuần."
+      "Sai: Nạn đói năm 1945 tác động trực tiếp, rộng lớn đến đời sống quần chúng nhưng là sự kiện kinh tế – xã hội thuộc bối cảnh khách quan, không phải tiêu chí xác định sự kiện lịch sử Đảng.",
+      "Sai: Chỉ thị ngày 12-3-1945 được ban hành trước Cách mạng Tháng Tám năm 1945 khi Đảng còn hoạt động bí mật, chưa giành được chính quyền.",
+      "Sai: Sự gắn liền với biến động chung của lịch sử dân tộc và khu vực là tiêu chí rộng của lịch sử dân tộc, chưa tách bạch đặc thù lãnh đạo của Đảng."
     ],
     "misconceptionTags": [
       null,
@@ -1871,18 +1871,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "nhap-mon",
     "question": "Trong cấu trúc đối tượng nghiên cứu của khoa học Lịch sử Đảng, mối quan hệ biện chứng giữa “Cương lĩnh, đường lối” và “quá trình chỉ đạo, tổ chức thực tiễn” được hiểu như thế nào?",
     "options": [
-      "Đường lối tồn tại hoàn toàn độc lập và tách rời kết quả chỉ đạo thực tế ở cơ sở",
+      "Đường lối là phạm trù lý luận độc lập, tách biệt với hoạt động chỉ đạo ở cấp cơ sở",
       "Đường lối định hướng hành động, còn chỉ đạo thực tiễn kiểm nghiệm và bổ sung đường lối",
-      "Chỉ đạo thực tiễn chỉ cần mô phỏng nguyên xi lý luận cổ điển mà không cần đường lối",
-      "Hai nội dung này thay thế lẫn nhau nên chỉ cần nghiên cứu một trong hai phương diện"
+      "Chỉ đạo thực tiễn đi trước quyết định mục tiêu, còn đường lối chỉ tổng kết lại sau",
+      "Cả hai phương diện đều quan trọng nhưng chỉ cần nghiên cứu văn kiện là đủ hiểu rõ"
     ],
     "answer": 1,
     "explanation": "Cương lĩnh, đường lối giữ vai trò kim chỉ nam định hướng mục tiêu, lực lượng và phương pháp cách mạng đúng đắn. Tuy nhiên, đường lối chỉ phát huy sức mạnh thông qua quá trình chỉ đạo, tổ chức thực tiễn; đồng thời chính thực tiễn sinh động lại kiểm nghiệm tính đúng đắn, bộc lộ hạn chế và thúc đẩy Đảng bổ sung, hoàn thiện đường lối. Hai phương diện này luôn tác động qua lại biện chứng, bổ sung cho nhau trong suốt tiến trình lịch sử.",
     "optionRationales": [
-      "Sai: Đường lối nếu tách rời thực tiễn sẽ rơi vào giáo điều, không thể biến thành thắng lợi cách mạng hay được kiểm chứng khách quan.",
+      "Sai: Đường lối nếu tách biệt với hoạt động chỉ đạo ở cơ sở sẽ rơi vào giáo điều, không thể biến thành thắng lợi cách mạng hay được kiểm chứng khách quan.",
       "Đúng: Cương lĩnh, đường lối soi đường cho thực tiễn; ngược lại thực tiễn kiểm chứng hiệu quả và làm căn cứ để điều chỉnh, phát triển đường lối.",
-      "Sai: Tổ chức thực tiễn không thể hành động mù quáng hay rập khuôn sách vở mà bắt buộc phải có đường lối cách mạng phù hợp định hướng.",
-      "Sai: Thiếu đường lối thì thiếu định hướng; thiếu chỉ đạo thực tiễn thì không thấy kết quả hiện thực hóa, nên phải nghiên cứu đồng bộ cả hai."
+      "Sai: Quan điểm này đảo ngược quan hệ biện chứng vì đường lối giữ vai trò định hướng mục tiêu trước, còn thực tiễn vừa thực thi vừa kiểm nghiệm, bổ sung.",
+      "Sai: Nghiên cứu văn kiện riêng lẻ chưa thể hiện được kết quả hiện thực hóa và những điều chỉnh sáng tạo trong quá trình tổ chức thực tiễn."
     ],
     "misconceptionTags": [
       "scope-confusion",
@@ -1903,18 +1903,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "nhap-mon",
     "question": "Vì sao trong mối quan hệ giữa các chức năng của khoa học Lịch sử Đảng, chức năng nhận thức lại giữ vai trò nền tảng, tiền đề cho chức năng giáo dục và dự báo?",
     "options": [
-      "Vì chức năng nhận thức chỉ yêu cầu học thuộc tên nhân vật nên dễ triển khai trước",
-      "Vì chức năng giáo dục và dự báo không liên quan đến những bài học trong quá khứ",
+      "Vì chức năng nhận thức giúp hệ thống hóa niên biểu, dễ nhớ trước khi phân tích sâu",
+      "Vì giáo dục và dự báo đi trước định hướng, sau đó nhận thức mới kiểm chứng lại sau",
       "Vì hiểu đúng sự thật và quy luật lịch sử mới tạo dựng niềm tin và tầm nhìn khoa học",
-      "Vì nhận thức lịch sử tự động thay thế hoàn toàn nhiệm vụ xây dựng Đảng ở hiện tại"
+      "Vì nhận thức lịch sử đồng thời đảm nhiệm luôn vai trò lãnh đạo thực tiễn của Đảng"
     ],
     "answer": 2,
     "explanation": "Chức năng nhận thức cung cấp hệ thống tri thức khách quan về sự kiện, đường lối, thành công, khuyết điểm và quy luật vận động của cách mạng. Nếu không có nhận thức đúng và sâu sắc, việc giáo dục truyền thống dễ rơi vào sáo rỗng, còn dự báo xu hướng phát triển sẽ thiếu cơ sở khoa học, mang tính cảm tính. Do đó, nhận thức chân thực là điều kiện tiên quyết để thực hiện hiệu quả các chức năng giáo dục, dự báo và phê phán.",
     "optionRationales": [
-      "Sai: Nhận thức khoa học không đơn thuần là học thuộc máy móc tên người, ngày tháng mà phải nắm bản chất, nguyên nhân và quy luật lịch sử.",
-      "Sai: Cả giáo dục lý tưởng lẫn dự báo tương lai đều bắt nguồn trực tiếp từ những bài học kinh nghiệm rút ra qua nhận thức lịch sử.",
+      "Sai: Chức năng nhận thức không dừng ở việc hệ thống hóa niên biểu cơ học mà đi sâu nắm bản chất, nguyên nhân và quy luật vận động lịch sử.",
+      "Sai: Quan điểm này đảo ngược trình tự logic vì phải nhận thức đúng quá khứ trước thì giáo dục mới thuyết phục và dự báo mới có cơ sở khoa học.",
       "Đúng: Có nhận thức khách quan về sự thật và quy luật lịch sử mới hình thành niềm tin vững chắc, phê phán đúng và dự báo có căn cứ.",
-      "Sai: Nhận thức đúng hỗ trợ đắc lực cho công tác xây dựng Đảng, nhưng không thể thay thế hoạt động rèn luyện và chỉnh đốn thực tế."
+      "Sai: Lãnh đạo thực tiễn là vai trò chính trị của Đảng đối với cách mạng, không phải chức năng của bộ môn khoa học Lịch sử Đảng."
     ],
     "misconceptionTags": [
       "concept-confusion",
@@ -1935,17 +1935,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "nhap-mon",
     "question": "Điểm khác biệt chủ yếu về hướng tác động giữa “chức năng dự báo” và “chức năng phê phán” của khoa học Lịch sử Đảng nằm ở đâu?",
     "options": [
-      "Dự báo chỉ xét yếu tố kinh tế, còn phê phán chỉ xét hoạt động văn hóa giáo dục",
-      "Dự báo áp dụng cho thời kỳ 1930–1945, còn phê phán chỉ áp dụng sau năm 1986",
-      "Dự báo dựa vào suy đoán cảm tính, còn phê phán chỉ lặp lại khẩu hiệu tuyên truyền",
+      "Dự báo tập trung vào kinh tế – xã hội, còn phê phán tập trung vào công tác tư tưởng",
+      "Dự báo vận dụng cho giai đoạn đổi mới, còn phê phán chủ yếu dành cho thời kỳ trước 1975",
+      "Dự báo xây dựng mục tiêu chiến lược mới, còn phê phán tái hiện trung thực các mốc cũ",
       "Dự báo hướng tới xu hướng tương lai từ quy luật; phê phán bác bỏ xuyên tạc và tự chỉnh đốn"
     ],
     "answer": 3,
     "explanation": "Cả dự báo và phê phán đều dựa trên cơ sở tri thức và quy luật lịch sử đã được tổng kết. Tuy nhiên, chức năng dự báo hướng về tương lai nhằm nhận diện xu thế vận động, thời cơ và thách thức để phục vụ hoạch định đường lối đúng đắn. Trong khi đó, chức năng phê phán hướng vào việc đấu tranh bác bỏ các luận điệu xuyên tạc lịch sử, đồng thời tự phê bình nghiêm túc những hạn chế, khuyết điểm chủ quan để làm trong sạch tổ chức.",
     "optionRationales": [
-      "Sai: Cả hai chức năng đều bao quát toàn diện lĩnh vực chính trị, kinh tế, xã hội, văn hóa và xây dựng Đảng chứ không bị cắt khúc hẹp.",
-      "Sai: Đây là hai chức năng thường xuyên xuyên suốt mọi thời kỳ lịch sử Đảng, không bị giới hạn vào riêng giai đoạn 1930–1945 hay sau 1986.",
-      "Sai: Cả dự báo lẫn phê phán trong khoa học Lịch sử Đảng đều phải dựa trên luận cứ khách quan, chứng cứ lịch sử và quy luật khoa học.",
+      "Sai: Cả hai chức năng đều bao quát rộng khắp các lĩnh vực chính trị, kinh tế, xã hội, văn hóa và xây dựng Đảng chứ không tách riêng theo mảng.",
+      "Sai: Đây là hai chức năng thường xuyên xuyên suốt tiến trình lịch sử Đảng, không bị chia cắt theo mốc trước hay sau năm 1975.",
+      "Sai: Việc xây dựng mục tiêu chiến lược là hoạt động lãnh đạo của Đảng, còn tái hiện các mốc lịch sử cũ là nhiệm vụ tái hiện chứ không phải chức năng phê phán.",
       "Đúng: Dự báo soi sáng xu hướng phát triển tương lai dựa trên quy luật; phê phán bác bỏ sai trái và chỉ ra hạn chế để khắc phục."
     ],
     "misconceptionTags": [
@@ -1968,17 +1968,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Xét về cấp độ tư duy nhận thức, sự khác nhau căn bản giữa nhiệm vụ “tái hiện tiến trình lịch sử” và nhiệm vụ “tổng kết lịch sử Đảng” là gì?",
     "options": [
       "Tái hiện phục dựng diễn biến khách quan; tổng kết khái quát thành kinh nghiệm và quy luật",
-      "Tái hiện chỉ chọn sự kiện thắng lợi; tổng kết chỉ tập trung liệt kê các mặt hạn chế",
-      "Tái hiện dựa vào tưởng tượng nghệ thuật; tổng kết dựa vào điều tra dư luận xã hội",
-      "Tái hiện dùng cho bậc học phổ thông; tổng kết chỉ dành riêng cho cơ quan đối ngoại"
+      "Tái hiện nhấn mạnh thành tựu và thắng lợi; tổng kết chủ yếu rút ra hạn chế, khuyết điểm",
+      "Tái hiện chứng minh giá trị của Cương lĩnh; tổng kết làm rõ vai trò tổ chức Đảng cơ sở",
+      "Tái hiện chủ yếu phục vụ nghiên cứu lý luận; tổng kết chỉ phục vụ công tác tuyên truyền"
     ],
     "answer": 0,
     "explanation": "Nhiệm vụ tái hiện tiến trình lịch sử đòi hỏi phục dựng trung thực, sinh động các sự kiện, dấu mốc và giai đoạn đã diễn ra dựa trên nguồn tư liệu tin cậy. Trên nền dữ kiện khách quan đó, nhiệm vụ tổng kết lịch sử Đảng tiến lên cấp độ khái quát hóa lý luận để rút ra kinh nghiệm, bài học lớn và quy luật phát triển của cách mạng Việt Nam. Hai nhiệm vụ nối tiếp chặt chẽ từ cụ thể đến trừu tượng.",
     "optionRationales": [
       "Đúng: Tái hiện dựng lại bức tranh sự kiện khách quan, sinh động; tổng kết nâng lên tầm khái quát thành bài học, kinh nghiệm và quy luật.",
       "Sai: Cả tái hiện và tổng kết đều phải phản ánh trung thực cả thành tựu vĩ đại lẫn hạn chế, khuyết điểm lịch sử chứ không thiên lệch một chiều.",
-      "Sai: Cả hai nhiệm vụ đều dựa trên tư liệu khoa học xác thực, hoàn toàn không dựa vào tưởng tượng nghệ thuật hay khảo sát cảm tính.",
-      "Sai: Trong đào tạo đại học và nghiên cứu lý luận của Đảng, cả tái hiện lẫn tổng kết đều là hai nhiệm vụ khoa học gắn bó mật thiết."
+      "Sai: Phương án này nhầm lẫn hai nhiệm vụ đang xét với hai nhiệm vụ khác là trình bày Cương lĩnh, đường lối và làm rõ vai trò hệ thống tổ chức Đảng.",
+      "Sai: Cả tái hiện lẫn tổng kết đều là nhiệm vụ khoa học gắn kết chặt chẽ từ cụ thể đến khái quát, phục vụ cả nghiên cứu lý luận lẫn tuyên truyền giáo dục."
     ],
     "misconceptionTags": [
       null,
@@ -1999,18 +1999,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "nhap-mon",
     "question": "Nếu trong nghiên cứu Lịch sử Đảng, một tác giả nhấn mạnh một chiều “tính đảng” theo lối tô hồng sự kiện và xa rời “tính khoa học”, hệ quả tất yếu sẽ là gì?",
     "options": [
-      "Tăng tính thuyết phục vì loại bỏ được mọi thông tin trái chiều về quá khứ",
+      "Nâng cao sức thuyết phục nhờ tập trung làm nổi bật những thành tựu tích cực",
       "Rơi vào chủ quan giáo điều, làm suy giảm giá trị chân thực và chính tính đảng",
-      "Giúp bài viết ngắn gọn hơn mà vẫn phản ánh đầy đủ quy luật khách quan",
-      "Khắc phục triệt để nguy cơ xuyên tạc lịch sử trên các diễn đàn học thuật"
+      "Thu gọn dung lượng trình bày mà vẫn giữ được quy luật vận động khách quan",
+      "Hạn chế được ảnh hưởng của các quan điểm trái chiều trên diễn đàn học thuật"
     ],
     "answer": 1,
     "explanation": "Tính đảng cộng sản chân chính được xây dựng trên nền tảng của tính khoa học, tức là dám nhìn thẳng vào sự thật, đánh giá đúng sự thật và nói rõ sự thật. Nếu tô hồng một chiều, né tránh khuyết điểm thì công trình nghiên cứu sẽ trở nên giáo điều, thiếu sức thuyết phục trước thực tiễn. Khi đánh mất tính khoa học, bản thân tính đảng cũng bị tổn hại vì không giúp Đảng tự chỉnh đốn và trưởng thành.",
     "optionRationales": [
-      "Sai: Che giấu thông tin trái chiều hoặc khuyết điểm khiến người đọc hoài nghi, làm giảm sút nghiêm trọng tính thuyết phục của công trình.",
+      "Sai: Chỉ nhấn mạnh thành tựu và né tránh khuyết điểm khiến người đọc hoài nghi, làm giảm sút nghiêm trọng sức thuyết phục của công trình.",
       "Đúng: Tách rời tính khoa học biến lập trường chính trị thành chủ quan giáo điều, làm mất chân lý khách quan và suy yếu tính đảng chân chính.",
-      "Sai: Lược bỏ hoặc bóp méo bối cảnh làm biến dạng tiến trình lịch sử, khiến việc nắm bắt quy luật khách quan trở nên sai lệch.",
-      "Sai: Cách viết tô hồng thiếu luận cứ chính là kẽ hở dễ bị các quan điểm sai trái lợi dụng để công kích và phủ nhận thành quả cách mạng."
+      "Sai: Lược bỏ bối cảnh và sự kiện bất lợi làm biến dạng tiến trình lịch sử, khiến việc nắm bắt quy luật khách quan trở nên sai lệch.",
+      "Sai: Cách viết tô hồng thiếu luận cứ chính là kẽ hở dễ bị các quan điểm sai trái lợi dụng để công kích và nghi ngờ thành quả cách mạng."
     ],
     "misconceptionTags": [
       "reversal",
@@ -2031,18 +2031,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "nhap-mon",
     "question": "Một báo cáo học tập chỉ liệt kê dày đặc ngày tháng và tên các hội nghị theo trình tự năm mà xem nhẹ phương pháp logic sẽ mắc phải hạn chế điển hình nào?",
     "options": [
-      "Bị đánh giá là quá trừu tượng, thiếu các mốc thời gian và số liệu cụ thể",
-      "Lệch sang hướng bình luận văn học nghệ thuật thay vì tư liệu chính trị",
+      "Quá nặng về khái quát lý luận trừu tượng, thiếu các mốc thời gian và dẫn chứng",
+      "Rơi vào suy diễn chủ quan, áp đặt công thức có sẵn lên diễn biến lịch sử",
       "Rơi vào mô tả vụn vặt, rời rạc, khó phát hiện bản chất và quy luật vận động",
-      "Thổi phồng vai trò cá nhân mà bỏ qua hoàn toàn bối cảnh quốc tế thời đó"
+      "Thu hẹp phạm vi trình bày về hoạt động tổ chức nội bộ, xa rời bối cảnh chung"
     ],
     "answer": 2,
     "explanation": "Phương pháp lịch sử giúp tái hiện diễn biến cụ thể theo không gian, thời gian, còn phương pháp logic giúp lược bỏ chi tiết ngẫu nhiên để vạch ra mối liên hệ bản chất và quy luật chung. Khi chỉ dùng thuần túy cách liệt kê theo mốc năm mà thiếu phân tích logic, bài viết sẽ trở thành bản biên niên rời rạc, dàn trải. Người đọc dù nhớ nhiều con số vẫn khó lý giải vì sao Đảng đề ra bước ngoặt đường lối.",
     "optionRationales": [
       "Sai: Quá trừu tượng và thiếu mốc thời gian là lỗi của việc dùng phương pháp logic tách rời lịch sử, ngược với tình huống liệt kê dày đặc mốc năm.",
-      "Sai: Liệt kê mốc hội nghị là thiên về biên niên sự kiện chính trị khô khan, không phải lỗi chuyển hướng sang bình luận văn học.",
+      "Sai: Suy diễn chủ quan và áp đặt công thức khô cứng là sai lầm khi lạm dụng phương pháp logic trừu tượng mà thiếu điểm tựa lịch sử cụ thể.",
       "Đúng: Thiếu phương pháp logic khiến chuỗi sự kiện chỉ là liệt kê rời rạc, không làm bật lên sợi chỉ đỏ bản chất và quy luật phát triển.",
-      "Sai: Việc bỏ qua bối cảnh quốc tế là thiếu quan điểm toàn diện; hạn chế điển hình nhất của liệt kê biên niên là thiếu khái quát bản chất."
+      "Sai: Việc thu hẹp vào tổ chức nội bộ là thiếu quan điểm toàn diện; hạn chế điển hình nhất của liệt kê biên niên là thiếu khái quát bản chất."
     ],
     "misconceptionTags": [
       "reversal",
@@ -2063,17 +2063,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "nhap-mon",
     "question": "Ngược lại, nếu người học chỉ khái quát quy luật bằng phương pháp logic trừu tượng mà tách rời phương pháp lịch sử cụ thể thì dễ dẫn đến sai lầm nào?",
     "options": [
-      "Sa lầy vào việc sao chép từng chữ các bài báo cũ mà không có nhận định riêng",
-      "Ghi nhớ chính xác quá mức từng tiểu tiết diễn biến của chiến dịch quân sự",
-      "Mở rộng phạm vi nghiên cứu vượt ra ngoài giai đoạn Đảng ra đời năm 1930",
+      "Sa đà vào liệt kê biên niên vụn vặt, dàn trải và thiếu khái quát quy luật",
+      "Lệ thuộc nặng vào trích dẫn tư liệu gốc, thiếu nhận định phân tích của cá nhân",
+      "Thu hẹp nội dung nghiên cứu vào các sự kiện riêng lẻ ở cấp địa phương, cơ sở",
       "Suy diễn chủ quan, áp đặt công thức khô cứng, làm mất bối cảnh sinh động"
     ],
     "answer": 3,
     "explanation": "Trong quan hệ biện chứng giữa hai phương pháp, logic phải phản ánh đúng lịch sử chứ không được tùy tiện áp đặt lên sự kiện. Nếu bỏ qua diễn biến, điều kiện và hoàn cảnh cụ thể do phương pháp lịch sử cung cấp, khái quát logic sẽ biến thành những kết luận trừu tượng, giáo điều và suy diễn chủ quan. Do đó, mọi kết luận lý luận về Lịch sử Đảng đều phải có điểm tựa từ thực tế lịch sử sinh động.",
     "optionRationales": [
-      "Sai: Sao chép nguyên văn báo cũ thiếu nhận định là biểu hiện của sự thiếu tư duy phân tích logic chứ không phải lạm dụng khái quát trừu tượng.",
-      "Sai: Chú trọng quá mức tiểu tiết diễn biến là lỗi sa đà vào biên niên lịch sử cụ thể, trái ngược với lỗi tách rời lịch sử.",
-      "Sai: Phạm vi nghiên cứu được quyết định bởi đối tượng ngành học từ năm 1930 trở đi, không phát sinh trực tiếp từ việc thiên về logic.",
+      "Sai: Liệt kê biên niên vụn vặt, thiếu khái quát là hạn chế của việc dùng phương pháp lịch sử mà xem nhẹ phương pháp logic, ngược với câu hỏi.",
+      "Sai: Lệ thuộc trích dẫn tư liệu mà thiếu phân tích là biểu hiện của sự thiếu tư duy khái quát logic chứ không phải lạm dụng logic trừu tượng.",
+      "Sai: Chỉ nghiên cứu sự kiện riêng lẻ ở cơ sở là sai lệch về phạm vi và tính cụ thể, không phải hệ quả trực tiếp của việc tách rời lịch sử cụ thể.",
       "Đúng: Tách rời phương pháp lịch sử khiến nhận định logic thiếu điểm tựa thực tiễn, dễ rơi vào công thức khô cứng và suy diễn chủ quan."
     ],
     "misconceptionTags": [
@@ -2096,17 +2096,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Khi đối chiếu đường lối công nghiệp hóa qua các kỳ Đại hội IV, VI và XIII theo trục thời gian (so sánh lịch đại), giá trị nhận thức nổi bật nhất mà phương pháp này mang lại là gì?",
     "options": [
       "Làm rõ sự kế thừa, điều chỉnh và bước phát triển tư duy lý luận của Đảng",
-      "Xác định chính xác tổng số đại biểu tham dự từng kỳ Đại hội của Đảng",
-      "Chứng minh mọi chủ trương ban đầu hoàn toàn không cần bổ sung theo thực tế",
-      "Thay thế hoàn toàn việc đọc trực tiếp các văn kiện gốc của từng Đại hội"
+      "Phục dựng chi tiết bối cảnh kinh tế – xã hội tại cùng một thời điểm cụ thể",
+      "Chứng minh đường lối qua các kỳ Đại hội hầu như giữ nguyên nội dung ban đầu",
+      "Tập trung thống kê các chỉ tiêu sản lượng công nghiệp qua từng nhiệm kỳ"
     ],
     "answer": 0,
     "explanation": "So sánh lịch đại là phép đối chiếu cùng một vấn đề đường lối qua nhiều giai đoạn nối tiếp nhau trong tiến trình lịch sử. Nhờ cách tiếp cận này, người học nhận thấy rõ bước chuyển từ công nghiệp hóa ưu tiên công nghiệp nặng (thời kỳ bao cấp) sang công nghiệp hóa, hiện đại hóa gắn với kinh tế tri thức và chuyển đổi số hiện nay. Nó làm sáng tỏ sự vận động, kế thừa và đổi mới tư duy của Đảng trước yêu cầu thực tiễn mới.",
     "optionRationales": [
       "Đúng: So sánh theo trục thời gian giúp thấy rõ mạch kế thừa những nguyên tắc cốt lõi và sự điều chỉnh, bổ sung sáng tạo qua từng giai đoạn.",
-      "Sai: Số lượng đại biểu là dữ kiện thống kê đơn lẻ của từng kỳ Đại hội, không phải giá trị phân tích nổi bật của phép so sánh lịch đại về đường lối.",
-      "Sai: Chính phép so sánh lịch đại lại chứng minh tư duy lý luận luôn được bổ sung và hoàn thiện theo sự biến đổi của điều kiện thực tiễn.",
-      "Sai: Muốn so sánh chính xác thì người nghiên cứu càng phải đọc kỹ văn kiện gốc của từng Đại hội chứ không thể thay thế việc đọc nguồn."
+      "Sai: Đối chiếu, phục dựng các yếu tố trong cùng một thời điểm cụ thể là đặc trưng của so sánh đồng đại, không phải so sánh lịch đại theo trục thời gian.",
+      "Sai: Chính phép so sánh lịch đại lại cho thấy tư duy lý luận về công nghiệp hóa luôn được đổi mới, bổ sung phù hợp thực tiễn từng thời kỳ.",
+      "Sai: Thống kê chỉ tiêu sản lượng chỉ là dữ liệu minh họa kinh tế, không phải giá trị nhận thức nổi bật nhất của phương pháp so sánh lịch đại về đường lối."
     ],
     "misconceptionTags": [
       null,
@@ -2125,20 +2125,20 @@ window.QUIZ_DATA.lsd.push(
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
     "tag": "nhap-mon",
-    "question": "Trong Chương Nhập môn, phương pháp làm việc nhóm được khuyến khích áp dụng trong học tập môn Lịch sử Đảng nhằm đạt hiệu quả cốt lõi nào?",
+    "question": "Phương pháp làm việc nhóm được khuyến khích áp dụng trong học tập môn Lịch sử Đảng Cộng sản Việt Nam nhằm đạt hiệu quả cốt lõi nào?",
     "options": [
-      "Giúp sinh viên không cần tự đọc giáo trình mà vẫn hoàn thành phần thuyết trình",
+      "Rèn luyện kỹ năng thuyết trình nhanh dựa trên nguồn tư liệu do đại diện nhóm tổng hợp",
       "Phát huy thảo luận phản biện, kết nối góc nhìn đa chiều để hiểu sâu sự kiện",
-      "Chia rời hoàn toàn các giai đoạn lịch sử để mỗi người chỉ cần học một chương",
-      "Giảm bớt yêu cầu kiểm chứng tư liệu gốc nhờ dựa vào ý kiến số đông trong nhóm"
+      "Tách riêng từng thời kỳ lịch sử để mỗi thành viên nắm vững phần nội dung phụ trách",
+      "Đảm nhiệm vai trò phương pháp nghiên cứu chủ đạo của khoa học Lịch sử Đảng"
     ],
     "answer": 1,
     "explanation": "Làm việc nhóm trong học tập Lịch sử Đảng không phải là lối làm việc manh mún “mỗi người chép một mẩu rồi ghép lại”, mà là quá trình hợp tác trao đổi, phản biện trên cơ sở đọc tài liệu nghiêm túc. Thông qua thảo luận và trình bày chuyên đề, sinh viên rèn luyện tư duy lịch sử đa chiều, kỹ năng bảo vệ luận cứ khoa học và tinh thần tập thể. Cách học này chuyển hóa người học từ thụ động sang chủ động chiếm lĩnh tri thức.",
     "optionRationales": [
-      "Sai: Để thảo luận nhóm đạt chất lượng, từng thành viên vẫn phải chủ động đọc trước giáo trình và tài liệu tham khảo chính thống.",
+      "Sai: Phụ thuộc vào tư liệu do một đại diện tổng hợp làm giảm tính chủ động đọc tài liệu và tư duy độc lập của các thành viên còn lại trong nhóm.",
       "Đúng: Thảo luận nhóm tạo môi trường phản biện khoa học, giúp các thành viên nhìn nhận đường lối và sự kiện lịch sử sâu sắc, đa diện hơn.",
-      "Sai: Lịch sử Đảng là một tiến trình liên tục; chia cắt manh mún khiến người học đứt gãy mạch nhận thức và bỏ lỡ tính hệ thống.",
-      "Sai: Độ tin cậy lịch sử phải dựa trên bằng chứng và văn kiện xác thực, chứ không thể lấy biểu quyết số đông thay cho kiểm chứng sử liệu."
+      "Sai: Tiến trình lịch sử Đảng có tính liên tục và hệ thống; tách riêng từng giai đoạn để học rời rạc dễ làm đứt gãy mạch nhận thức tổng thể.",
+      "Sai: Làm việc nhóm chỉ là phương pháp tổ chức học tập tích cực, không thay thế vai trò chủ đạo của phương pháp lịch sử và phương pháp logic."
     ],
     "misconceptionTags": [
       "partial-truth",
@@ -2159,18 +2159,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Khi thực hiện tiểu luận về quá trình đổi mới tư duy của Đảng về kinh tế thị trường định hướng xã hội chủ nghĩa từ Đại hội VI (1986) đến Đại hội XIII (2021), cách triển khai nào vận dụng đúng sự kết hợp giữa phương pháp lịch sử và phương pháp logic?",
     "options": [
-      "Chỉ chép lại toàn văn các nghị quyết kinh tế mà không rút ra nhận định tổng kết nào",
-      "Đưa ngay kết luận tổng quát ở phần đầu rồi bỏ qua bối cảnh khủng hoảng trước năm 1986",
+      "Hệ thống hóa đầy đủ nội dung các nghị quyết theo năm nhưng ít khái quát quy luật chung",
+      "Khái quát ngay mô hình kinh tế hiện nay rồi lược bỏ bối cảnh khủng hoảng trước 1986",
       "Trình bày đúng trình tự các mốc Đại hội gắn bối cảnh, rồi khái quát bước tiến nhận thức",
-      "Chỉ chọn trích dẫn một vài câu phát biểu nổi bật trên mạng để khái quát cả giai đoạn"
+      "So sánh đồng đại với mô hình kinh tế phương Tây hiện nay thay cho đối chiếu các Đại hội"
     ],
     "answer": 2,
-    "explanation": "Kết hợp nhuần nhuyễn phương pháp lịch sử và phương pháp logic đòi hỏi hai thao tác gắn bó chặt chẽ. Trước hết phải phục dựng tiến trình nhận thức theo đúng trình tự các kỳ Đại hội trong bối cảnh thực tiễn từng thời kỳ (từ khủng hoảng trước Đổi mới tới hội nhập sâu rộng); sau đó mới phân tích, khái quát thành bước phát triển mang tính quy luật của tư duy lý luận kinh tế. Ba hướng làm còn lại đều thiên lệch một chiều hoặc thiếu nguồn tin cậy.",
+    "explanation": "Kết hợp nhuần nhuyễn phương pháp lịch sử và phương pháp logic đòi hỏi hai thao tác gắn bó chặt chẽ. Trước hết phải phục dựng tiến trình nhận thức theo đúng trình tự các kỳ Đại hội trong bối cảnh thực tiễn từng thời kỳ (từ khủng hoảng trước Đổi mới tới hội nhập sâu rộng); sau đó mới phân tích, khái quát thành bước phát triển mang tính quy luật của tư duy lý luận kinh tế. Ba hướng làm còn lại đều thiên lệch một chiều hoặc sai lệch về phương pháp nghiên cứu tiến trình lịch sử.",
     "optionRationales": [
-      "Sai: Sao chép nguyên văn nghị quyết mà thiếu khái quát tổng kết mới dừng ở thu thập tư liệu thô, bỏ rơi hoàn toàn phương pháp logic.",
-      "Sai: Tách rời bối cảnh lịch sử cụ thể trước năm 1986 khiến người đọc không hiểu được tính tất yếu khách quan dẫn tới bước ngoặt đổi mới tư duy.",
+      "Sai: Hệ thống hóa nghị quyết theo năm mà thiếu khái quát quy luật mới chỉ nghiêng về phương pháp lịch sử, chưa phát huy vai trò của phương pháp logic.",
+      "Sai: Lược bỏ bối cảnh lịch sử cụ thể trước năm 1986 khiến người đọc không hiểu được tính tất yếu khách quan dẫn tới bước ngoặt đổi mới tư duy.",
       "Đúng: Dựng đúng mạch mốc Đại hội gắn với bối cảnh (lịch sử) rồi rút ra quy luật tiến triển nhận thức (logic) là vận dụng chuẩn xác cả hai phương pháp.",
-      "Sai: Trích dẫn phiến diện từ mạng xã hội thiếu nguồn gốc văn kiện chính thống vi phạm nghiêm trọng yêu cầu tính khoa học của nghiên cứu lịch sử."
+      "Sai: So sánh đồng đại với mô hình bên ngoài không làm rõ được quá trình vận động, kế thừa và đổi mới tư duy qua các kỳ Đại hội từ 1986 đến 2021."
     ],
     "misconceptionTags": [
       "partial-truth",
@@ -2191,18 +2191,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Trên mạng xã hội, một bài viết cắt ghép tư liệu rời rạc nhằm phủ nhận vai trò lãnh đạo của Đảng trong Cách mạng Tháng Tám 1945. Cách phản biện nào của sinh viên thể hiện đúng nhất chức năng phê phán gắn với tính khoa học – tính đảng?",
     "options": [
-      "Dùng lời lẽ gay gắt công kích cá nhân tác giả bài viết mà bỏ qua dẫn chứng lịch sử",
-      "Chia sẻ lại nguyên bài viết đó để thu hút tranh cãi tự phát mà không đính chính gì",
-      "Chỉ nêu khẩu hiệu chung chung rằng lịch sử đã công nhận nên không cần phải chứng minh",
+      "Dùng lập luận sắc bén để bác bỏ động cơ cá nhân của tác giả bài viết trên mạng",
+      "Chia sẻ bài viết kèm lời nhắc cảnh giác chung mà chưa phân tích dữ kiện gốc",
+      "Dẫn lại các nhận định tổng kết chung về thắng lợi năm 1945 mà thiếu chứng cứ văn kiện",
       "Đối chiếu văn kiện gốc, bối cảnh chuẩn bị từ 1939–1945 để bóc tách điểm cắt ghép sai lệch"
     ],
     "answer": 3,
-    "explanation": "Chức năng phê phán theo quan điểm khoa học mácxít đòi hỏi đấu tranh bác bỏ luận điệu sai trái bằng sức mạnh của chân lý, chứng cứ xác thực và lập luận chặt chẽ. Đối chiếu nguồn văn kiện chính thống (như Hội nghị Trung ương 8 năm 1941, Chỉ thị 12-3-1945, Quân lệnh số 1) đặt trong toàn bộ tiến trình chuẩn bị lực lượng 1939–1945 mới làm sáng tỏ sự cắt ghép xuyên tạc. Công kích cảm tính hay nói khẩu hiệu chung đều làm giảm sức thuyết phục của phản biện.",
+    "explanation": "Chức năng phê phán theo quan điểm khoa học mácxít đòi hỏi đấu tranh bác bỏ luận điệu sai trái bằng sức mạnh của chân lý, chứng cứ xác thực và lập luận chặt chẽ. Đối chiếu nguồn văn kiện chính thống (như Hội nghị Trung ương 8 năm 1941, Chỉ thị 12-3-1945, Quân lệnh số 1) đặt trong tiến trình chuẩn bị lực lượng 1939–1945 mới làm sáng tỏ sự cắt ghép xuyên tạc. Nhắc nhở chung chung, dẫn nhận định thiếu chứng cứ hay công kích động cơ cá nhân đều làm giảm sức thuyết phục của phản biện.",
     "optionRationales": [
-      "Sai: Công kích cá nhân bằng cảm xúc thiếu luận cứ khoa học không giải quyết được vấn đề nhận thức và đi ngược chuẩn mực tranh luận học thuật.",
-      "Sai: Chia sẻ lại thông tin sai lệch mà không phản bác càng vô tình tiếp tay phát tán quan điểm xuyên tạc tới cộng đồng người đọc.",
-      "Sai: Nêu khẩu hiệu khẳng định suông mà từ chối chứng minh không thuyết phục được người đang băn khoăn, bỏ lỡ tinh thần của tính khoa học.",
-      "Đúng: Dùng văn kiện gốc và đặt sự kiện trong toàn cảnh 1939–1945 giúp bác bỏ logic cắt ghép một cách khách quan, thuyết phục và đúng lập trường."
+      "Sai: Công kích động cơ cá nhân thay vì phân tích luận cứ lịch sử đi chệch chuẩn mực học thuật và chưa giải quyết được bản chất sự cắt ghép tư liệu.",
+      "Sai: Chia sẻ lại bài viết xuyên tạc khi chưa bóc tách chứng cứ có thể làm mở rộng độ lan truyền của thông tin sai lệch trong cộng đồng mạng.",
+      "Sai: Chỉ dẫn nhận định tổng kết chung mà thiếu văn kiện gốc làm giảm tính thuyết phục khoa học trước những người đang còn băn khoăn về tư liệu.",
+      "Đúng: Dùng văn kiện gốc và đặt sự kiện trong bối cảnh 1939–1945 giúp bác bỏ logic cắt ghép một cách khách quan, thuyết phục và đúng lập trường."
     ],
     "misconceptionTags": [
       "contextual-misapplication",
@@ -2224,17 +2224,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Một cán bộ trẻ tham mưu chương trình phát triển vùng núi đã rút kinh nghiệm từ thời kỳ Đổi mới về việc gắn kết tăng trưởng kinh tế với an sinh xã hội để chủ động phòng ngừa rủi ro chênh lệch vùng miền. Việc làm này vận dụng trực tiếp chức năng nào của khoa học Lịch sử Đảng?",
     "options": [
       "Chức năng dự báo dựa trên bài học và quy luật thực tiễn đã được kiểm nghiệm",
-      "Chức năng tái hiện nhằm sao chép lại từng con số kế hoạch cũ của giai đoạn trước",
-      "Chức năng phê phán nhằm bác bỏ các luận điệu xuyên tạc chủ trương đối ngoại mới",
-      "Chức năng lưu trữ nhằm bảo quản hồ sơ hành chính cũ trong kho tài liệu cơ quan"
+      "Chức năng nhận thức nhằm hệ thống hóa sự kiện và quy luật phát triển đã qua",
+      "Chức năng phê phán nhằm bác bỏ các luận điệu xuyên tạc chủ trương an sinh xã hội",
+      "Chức năng giáo dục nhằm bồi dưỡng truyền thống yêu nước và lý tưởng cách mạng"
     ],
     "answer": 0,
-    "explanation": "Bằng cách phân tích bài học lịch sử về giải quyết hài hòa tăng trưởng kinh tế với tiến bộ, công bằng xã hội để chủ động lường trước nguy cơ chênh lệch phát triển và đề xuất biện pháp phòng ngừa, người cán bộ đang chuyển hóa tri thức quá khứ thành tầm nhìn tương lai. Đó chính là biểu hiện sống động của chức năng dự báo trong khoa học Lịch sử Đảng. Lưu ý rằng tái hiện là nhiệm vụ (không phải tên chức năng), còn lưu trữ không thuộc hệ chức năng cơ bản của môn học.",
+    "explanation": "Bằng cách phân tích bài học lịch sử về giải quyết hài hòa tăng trưởng kinh tế với tiến bộ, công bằng xã hội để chủ động lường trước nguy cơ chênh lệch phát triển và đề xuất biện pháp phòng ngừa, người cán bộ đang chuyển hóa tri thức quá khứ thành tầm nhìn tương lai. Đó chính là biểu hiện sống động của chức năng dự báo trong khoa học Lịch sử Đảng. Dù vẫn dựa trên nền tảng nhận thức lịch sử, trọng tâm hành động của tình huống là chủ động định hướng và phòng ngừa rủi ro sắp tới.",
     "optionRationales": [
       "Đúng: Vận dụng bài học lịch sử đã được kiểm chứng để lường trước rủi ro và định hướng giải pháp cho tương lai thể hiện trực tiếp chức năng dự báo.",
-      "Sai: Tái hiện là nhiệm vụ phục dựng quá khứ chứ không phải chức năng dự báo, và đây là rút kinh nghiệm sáng tạo chứ không sao chép số liệu cũ.",
-      "Sai: Tình huống không nhằm đấu tranh bác bỏ luận điệu xuyên tạc đối ngoại mà tập trung chủ động phòng ngừa rủi ro phát triển trong tương lai.",
-      "Sai: Bảo quản hồ sơ là nghiệp vụ văn thư lưu trữ kỹ thuật, không phải một trong bốn chức năng cơ bản của khoa học Lịch sử Đảng."
+      "Sai: Nhận thức là nền tảng cung cấp hiểu biết về quy luật quá khứ, còn việc chủ động phòng ngừa rủi ro cho chương trình mới là bước vận dụng chức năng dự báo.",
+      "Sai: Tình huống không nhằm đấu tranh bác bỏ luận điệu xuyên tạc về an sinh xã hội mà tập trung chủ động đề xuất giải pháp phòng ngừa chênh lệch vùng miền.",
+      "Sai: Chức năng giáo dục hướng tới bồi dưỡng tình cảm, truyền thống và lý tưởng cách mạng, khác với trọng tâm tham mưu dự phòng rủi ro phát triển."
     ],
     "misconceptionTags": [
       null,
@@ -2257,16 +2257,16 @@ window.QUIZ_DATA.lsd.push(
     "options": [
       "Trình bày có hệ thống các bản Cương lĩnh chiến lược qua những kỳ Đại hội",
       "Làm rõ vai trò, sức chiến đấu của hệ thống tổ chức Đảng từ Trung ương đến cơ sở",
-      "Tái hiện lại diễn biến các chiến dịch quân sự diễn ra trong kháng chiến cũ",
-      "Biên dịch các công trình nghiên cứu về phong trào công nhân quốc tế sang tiếng Việt"
+      "Tái hiện tiến trình lịch sử lãnh đạo, đấu tranh của Đảng qua các thời kỳ",
+      "Tổng kết lịch sử Đảng để làm rõ kinh nghiệm, bài học và quy luật cách mạng"
     ],
     "answer": 1,
     "explanation": "Sức mạnh lãnh đạo của Đảng không chỉ nằm ở đường lối đúng của Trung ương mà còn phụ thuộc trực tiếp vào năng lực tổ chức thực thi của các chi bộ cơ sở gần dân nhất. Phân tích cơ chế sinh hoạt dân chủ, kỷ luật nội bộ và mối liên hệ máu thịt với nhân dân tại một chi bộ xã chính là cụ thể hóa nhiệm vụ làm rõ vai trò, sức chiến đấu của hệ thống tổ chức Đảng từ Trung ương đến cơ sở. Ba lựa chọn kia không phản ánh trọng tâm tổ chức cơ sở trong tình huống này.",
     "optionRationales": [
       "Sai: Cương lĩnh là văn kiện chiến lược vĩ mô ở cấp toàn Đảng, khác với trọng tâm khảo sát cơ chế hoạt động thực tế của một chi bộ xã vùng sâu.",
       "Đúng: Nghiên cứu hiệu quả lãnh đạo, kỷ luật và sự gắn bó với dân của chi bộ xã trực tiếp làm rõ vai trò, sức chiến đấu của tổ chức Đảng cơ sở.",
-      "Sai: Xây dựng nông thôn mới hiện nay là nhiệm vụ phát triển kinh tế – xã hội thời bình, không phải tái hiện chiến dịch quân sự kháng chiến.",
-      "Sai: Biên dịch tài liệu quốc tế chỉ là hoạt động bổ trợ nghiên cứu, không phải nhiệm vụ trực tiếp gắn với khảo sát năng lực lãnh đạo chi bộ."
+      "Sai: Tái hiện tiến trình hướng đến phục dựng các sự kiện, giai đoạn và dấu mốc phát triển căn bản chứ không chuyên sâu phân tích năng lực chi bộ cơ sở hiện nay.",
+      "Sai: Tổng kết lịch sử khái quát bài học, quy luật ở tầm cả chặng đường cách mạng; tình huống cụ thể này gắn trực tiếp hơn với nhiệm vụ làm rõ sức chiến đấu của tổ chức Đảng."
     ],
     "misconceptionTags": [
       "scope-confusion",
@@ -2287,18 +2287,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Một đơn vị áp dụng nguyên xi hình thức tuyên truyền miệng thời kỳ kháng chiến năm 1950 vào chiến dịch chuyển đổi số cho thanh niên đô thị hiện nay nhưng đạt hiệu quả rất thấp. Lỗi phương pháp luận cốt lõi nhất dẫn đến thất bại này là gì?",
     "options": [
-      "Chưa đọc đủ toàn bộ lịch sử hình thành phong trào cộng sản ở khu vực châu Âu",
-      "Từ bỏ hoàn toàn mục tiêu phục vụ nhân dân vốn là bản chất tốt đẹp của Đảng",
+      "Áp dụng phương pháp so sánh lịch đại thay cho phương pháp so sánh đồng đại",
+      "Đặt nặng tính khoa học khách quan mà xem nhẹ tính đảng trong công tác tư tưởng",
       "Tách rời nguyên tắc lịch sử cụ thể và thiếu gắn kết lý luận với thực tiễn mới",
-      "Chú trọng quá mức vào nghiên cứu hành vi tiếp nhận thông tin của giới trẻ nay"
+      "Thiên lệch về khái quát logic mà chưa tái hiện đầy đủ bối cảnh thời chiến cũ"
     ],
     "answer": 2,
     "explanation": "Mỗi hình thức tổ chức và vận động đều chỉ phát huy hiệu quả tối đa trong điều kiện lịch sử – xã hội cụ thể đã sản sinh ra nó. Bê nguyên mô hình năm 1950 (bối cảnh chiến tranh, dân trí và phương tiện truyền thông hoàn toàn khác) vào môi trường số đô thị hiện đại là vi phạm nguyên tắc lịch sử cụ thể và xa rời tinh thần tổng kết thực tiễn sáng tạo. Cách vận dụng đúng là kế thừa tinh thần gần dân nhưng đổi mới phương thức cho phù hợp đối tượng hôm nay.",
     "optionRationales": [
-      "Sai: Nguyên nhân trực tiếp nằm ở việc áp dụng cứng nhắc mô hình cũ cho hoàn cảnh mới, không phải do thiếu tư liệu phong trào cộng sản châu Âu.",
-      "Sai: Đơn vị vẫn hướng tới phục vụ nhiệm vụ tuyên truyền cho thanh niên; sai lầm thuộc về phương pháp vận dụng thực tiễn chứ không phải từ bỏ mục tiêu.",
+      "Sai: Lỗi cốt lõi không phải ở việc chọn phép so sánh lịch đại hay đồng đại mà ở chỗ bê nguyên hình thức tuyên truyền cũ vào môi trường số khác biệt.",
+      "Sai: Đơn vị không vi phạm lập trường chính trị hay xem nhẹ tính đảng; thất bại bắt nguồn từ cách vận dụng phương thức tuyên truyền máy móc, giáo điều.",
       "Đúng: Sao chép máy móc kinh nghiệm năm 1950 sang thời đại số là vi phạm quan điểm lịch sử cụ thể và bệnh giáo điều, xa rời thực tiễn.",
-      "Sai: Ngược lại, đơn vị thất bại chính vì chưa khảo sát đầy đủ thói quen tiếp nhận thông tin số của thanh niên đô thị ngày nay."
+      "Sai: Ngược lại, đơn vị bám cứng vào hình thức thời chiến cũ mà thiếu phân tích điều kiện hiện tại để đổi mới cách tiếp cận thanh niên đô thị."
     ],
     "misconceptionTags": [
       "scope-confusion",
@@ -2319,17 +2319,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Trong buổi thảo luận nhóm, các sinh viên tranh cãi gay gắt về việc Đảng tạm gác khẩu hiệu cách mạng ruộng đất giai đoạn 1939–1941. Nhóm trưởng cần điều phối theo hướng nào để đúng phương pháp nghiên cứu Lịch sử Đảng?",
     "options": [
-      "Tạm dừng thảo luận ngay lập tức để mọi thành viên biểu quyết theo đa số phiếu",
-      "Chọn đại ý kiến của thành viên nói to và thuyết phục cảm xúc nhất trong nhóm",
-      "Đánh giá sự kiện bằng tiêu chuẩn kinh tế hiện nay mà bỏ qua bối cảnh chiến tranh",
+      "Tạm kết thúc tranh luận để lấy kết quả biểu quyết theo ý kiến số đông trong nhóm",
+      "Khái quát hóa theo mô hình lý luận chung thay vì đi sâu vào diễn biến từng năm",
+      "Dùng kết quả cải cách ruộng đất sau năm 1954 để đánh giá lại chủ trương năm 1939",
       "Đưa cả nhóm quay lại bối cảnh nguy cơ mất nước và văn kiện Hội nghị Trung ương"
     ],
     "answer": 3,
-    "explanation": "Khi có quan điểm trái chiều về một quyết sách lịch sử nhạy cảm, cách giải quyết chuẩn xác theo phương pháp luận mácxít là đặt vấn đề trở lại đúng hoàn cảnh lịch sử cụ thể và đối chiếu trực tiếp văn kiện chính thức của thời kỳ đó. Giai đoạn 1939–1941, Chiến tranh thế giới thứ hai bùng nổ, mâu thuẫn dân tộc nổi lên hàng đầu, nên Hội nghị Trung ương 6 và 8 quyết định đặt nhiệm vụ giải phóng dân tộc lên trên hết để tập hợp toàn dân. Biểu quyết cảm tính hay áp chuẩn hiện tại đều làm sai lệch bản chất lịch sử.",
+    "explanation": "Khi có quan điểm trái chiều về một quyết sách lịch sử nhạy cảm, cách giải quyết chuẩn xác theo phương pháp luận mácxít là đặt vấn đề trở lại đúng hoàn cảnh lịch sử cụ thể và đối chiếu trực tiếp văn kiện chính thức của thời kỳ đó. Giai đoạn 1939–1941, Chiến tranh thế giới thứ hai bùng nổ, mâu thuẫn dân tộc nổi lên hàng đầu, nên Hội nghị Trung ương 6 và 8 quyết định đặt nhiệm vụ giải phóng dân tộc lên trên hết để tập hợp toàn dân. Biểu quyết cảm tính, khái quát xa rời diễn biến hay lấy sự kiện sau 1954 áp ngược về năm 1939 đều làm sai lệch bản chất lịch sử.",
     "optionRationales": [
       "Sai: Biểu quyết theo số đông khi chưa làm rõ tư liệu không bảo đảm tính chân thực khoa học của nhận định lịch sử.",
-      "Sai: Chân lý lịch sử được chứng minh bằng văn kiện và quy luật khách quan, không phụ thuộc vào giọng điệu hay cảm xúc cá nhân.",
-      "Sai: Lấy tiêu chuẩn kinh tế thời bình hiện nay áp ngược về giai đoạn 1939–1941 là phạm lỗi hiện đại hóa lịch sử, mất bối cảnh cụ thể.",
+      "Sai: Khái quát lý luận tách rời bối cảnh và diễn biến từng năm sẽ dễ rơi vào giáo điều, không lý giải được bước chuyển chiến lược linh hoạt của Đảng.",
+      "Sai: Lấy kết quả của cải cách ruộng đất sau năm 1954 áp ngược về đánh giá giai đoạn 1939–1941 là phạm lỗi hồi tố, làm mất bối cảnh lịch sử cụ thể.",
       "Đúng: Dựa vào bối cảnh thực tiễn 1939–1941 và văn kiện Trung ương 6, 8 giúp nhóm hiểu rõ tính đúng đắn, sáng tạo của bước chuyển chiến lược."
     ],
     "misconceptionTags": [
@@ -2352,17 +2352,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Một sinh viên khối kỹ thuật băn khoăn rằng môn Lịch sử Đảng chỉ cần thiết cho người làm công tác chính trị. Lập luận nào giải thích thuyết phục nhất ý nghĩa thực tiễn của môn học đối với người làm nghề chuyên môn tương lai?",
     "options": [
       "Bồi dưỡng tư duy hệ thống, bản lĩnh chính trị và trách nhiệm công dân trước đất nước",
-      "Thay thế trực tiếp các học phần thuật toán, vật lý hay chuyên môn kỹ thuật cốt lõi",
-      "Đảm bảo mọi sinh viên ra trường đều được bổ nhiệm giữ chức vụ quản lý nhà nước",
-      "Cung cấp quy trình lập trình chi tiết để vận hành các thiết bị công nghiệp hiện đại"
+      "Trang bị kiến thức chuyên sâu về nghiệp vụ công tác tổ chức và xây dựng chi bộ",
+      "Đáp ứng điều kiện bắt buộc để tham gia biên soạn các công trình nghiên cứu sử học",
+      "Cung cấp tri thức quản lý hành chính công và kỹ thuật soạn thảo văn bản pháp quy"
     ],
     "answer": 0,
-    "explanation": "Đối với sinh viên hệ đại học không chuyên lý luận chính trị, học tập Lịch sử Đảng không nhằm biến tất cả thành nhà nghiên cứu chính trị hay thay thế kiến thức chuyên ngành kỹ thuật. Môn học giúp người học hiểu rõ nguồn cội, quy luật phát triển của đất nước, từ đó hình thành tư duy nhìn nhận vấn đề có hệ thống, bản lĩnh phản biện thông tin sai lệch và ý thức trách nhiệm công dân khi đóng góp nghề nghiệp cho xã hội. Đây là nền tảng nhân văn – chính trị quan trọng cho mọi trí thức trẻ.",
+    "explanation": "Đối với sinh viên hệ đại học không chuyên lý luận chính trị, học tập Lịch sử Đảng không nhằm đào tạo nghiệp vụ công tác Đảng chuyên sâu, kỹ thuật hành chính công hay nghiệp vụ nghiên cứu sử học chuyên nghiệp. Môn học giúp người học hiểu rõ nguồn cội, quy luật phát triển của đất nước, từ đó hình thành tư duy nhìn nhận vấn đề có hệ thống, bản lĩnh phản biện thông tin sai lệch và ý thức trách nhiệm công dân khi đóng góp nghề nghiệp cho xã hội. Đây là nền tảng nhân văn – chính trị quan trọng cho mọi trí thức trẻ.",
     "optionRationales": [
       "Đúng: Môn học bồi đắp bản lĩnh chính trị, phương pháp tư duy lịch sử – logic và trách nhiệm phụng sự xã hội cho trí thức mọi ngành nghề.",
-      "Sai: Lịch sử Đảng bổ trợ về nhận thức xã hội và đạo đức công dân, chứ không có chức năng thay thế khối kiến thức chuyên môn kỹ thuật.",
-      "Sai: Việc bổ nhiệm vị trí quản lý phụ thuộc năng lực thực tiễn và quy trình cán bộ, không phải sự đảm bảo tự động khi hoàn thành môn học.",
-      "Sai: Quy trình lập trình hay vận hành thiết bị thuộc học phần công nghệ chuyên ngành, nằm ngoài phạm vi tri thức của khoa học Lịch sử Đảng."
+      "Sai: Nghiệp vụ chuyên sâu về tổ chức và xây dựng chi bộ thuộc chương trình đào tạo cán bộ chuyên trách, vượt quá mục tiêu học phần đại cương cho khối kỹ thuật.",
+      "Sai: Mục tiêu môn học dành cho sinh viên không chuyên là trang bị nền tảng nhận thức và tư duy lịch sử, không nhằm đào tạo nhà biên soạn sử học chuyên nghiệp.",
+      "Sai: Kỹ thuật soạn thảo văn bản pháp quy và quản lý hành chính công thuộc khối học phần luật và quản lý nhà nước, không phải trọng tâm của môn Lịch sử Đảng."
     ],
     "misconceptionTags": [
       null,
@@ -2383,18 +2383,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Khi nghiên cứu một hội nghị bí mật của Đảng trước năm 1945 và phát hiện hai cuốn hồi ký ghi lệch nhau về ngày khai mạc, người nghiên cứu cần xử lý theo quy trình nào để bảo đảm tính khoa học?",
     "options": [
-      "Chọn ngay cuốn hồi ký nào được xuất bản sau cùng vì tin rằng luôn đúng hơn",
+      "Ưu tiên lựa chọn mốc ngày ghi trong cuốn hồi ký xuất bản gần đây hơn cả",
       "Đối chiếu chéo với văn kiện gốc, hồ sơ lưu trữ và tư liệu cùng thời để thẩm định",
-      "Lấy trung bình cộng giữa hai ngày ghi trong hồi ký để điền làm mốc chính thức",
-      "Loại bỏ hoàn toàn hội nghị đó khỏi tiến trình lịch sử vì có chi tiết khác nhau"
+      "Lấy mốc ngày xuất hiện phổ biến nhất trong các bài viết tổng hợp thứ cấp",
+      "Giữ song song cả hai mốc ngày khác nhau mà chưa cần nêu căn cứ thẩm định"
     ],
     "answer": 1,
-    "explanation": "Hồi ký là nguồn tư liệu quý giúp bổ sung chi tiết sinh động, nhưng do được viết lại sau sự kiện nhiều năm nên trí nhớ nhân chứng có thể sai lệch về ngày tháng. Để bảo đảm tính khoa học và tôn trọng chân lý khách quan, nhà nghiên cứu phải tiến hành giám định, đối chiếu chéo với văn kiện gốc của hội nghị, báo cáo nội bộ, mật thám lưu trữ hoặc báo chí cùng thời để xác minh mốc chính xác nhất. Cách làm tùy tiện như lấy trung bình cộng hay bỏ hẳn sự kiện đều trái nguyên tắc sử học.",
+    "explanation": "Hồi ký là nguồn tư liệu quý giúp bổ sung chi tiết sinh động, nhưng do được viết lại sau sự kiện nhiều năm nên trí nhớ nhân chứng có thể sai lệch về ngày tháng. Để bảo đảm tính khoa học và tôn trọng chân lý khách quan, nhà nghiên cứu phải tiến hành giám định, đối chiếu chéo với văn kiện gốc của hội nghị, báo cáo nội bộ, mật thám lưu trữ hoặc báo chí cùng thời để xác minh mốc chính xác nhất. Dựa vào thời điểm xuất bản muộn hơn, số lần lặp lại trên nguồn thứ cấp hay ghi nhận thiếu kiểm chứng đều không bảo đảm độ tin cậy sử học.",
     "optionRationales": [
       "Sai: Thời điểm xuất bản muộn hơn không tự động bảo đảm độ chính xác cao hơn nếu tác giả không tiếp cận thêm nguồn tài liệu gốc đáng tin.",
       "Đúng: Thẩm định chéo hồi ký với văn kiện gốc, hồ sơ lưu trữ và tư liệu cùng thời là quy trình chuẩn mực bảo đảm tính khách quan khoa học.",
-      "Sai: Mốc ngày lịch sử là sự kiện thực tế xác định, tuyệt đối không thể giải quyết sai lệch bằng phép toán lấy trung bình cộng tùy tiện.",
-      "Sai: Mâu thuẫn về một chi tiết ngày tháng không được phép xóa bỏ cả một hội nghị lịch sử có vai trò lãnh đạo quan trọng đã được xác nhận."
+      "Sai: Độ phổ biến trong các bài viết thứ cấp có thể chỉ là kết quả sao chép lại từ cùng một nguồn chưa kiểm chứng, không thay thế được giám định nguồn gốc.",
+      "Sai: Dù có thể ghi chú nghi vấn khi thiếu chứng cứ, người nghiên cứu cần chủ động thẩm định và nêu căn cứ đánh giá chứ không để mặc hai mốc mâu thuẫn."
     ],
     "misconceptionTags": [
       "timing-error",

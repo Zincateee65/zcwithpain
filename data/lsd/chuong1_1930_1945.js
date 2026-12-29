@@ -5039,17 +5039,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "giai-doan-1930-1945",
     "question": "Vì sao cuộc bãi công của công nhân xưởng đóng tàu Ba Son (Sài Gòn, tháng 8/1925) được đánh giá là mốc mở đầu bước chuyển từ tự phát sang tự giác của phong trào công nhân Việt Nam?",
     "options": [
-      "Vì thu hút đông đảo tư sản dân tộc và địa chủ tham gia đình công.",
-      "Vì trực tiếp dẫn tới sự ra đời của tổ chức Đông Dương Cộng sản Đảng.",
-      "Vì buộc chính quyền thuộc địa Pháp ký hiệp ước trao trả độc lập.",
+      "Vì được tổ chức bởi hệ thống công hội công khai do Quốc tế Cộng sản lập.",
+      "Vì diễn ra dưới sự chỉ đạo trực tiếp của tổ chức Đông Dương Cộng sản Đảng.",
+      "Vì bước đầu đặt ra yêu cầu thành lập chính quyền công – nông ở Sài Gòn.",
       "Vì kết hợp mục tiêu kinh tế với tinh thần đoàn kết vô sản quốc tế."
     ],
     "answer": 3,
     "explanation": "Cuộc bãi công tại xưởng Ba Son tháng 8/1925 do Tôn Đức Thắng lãnh đạo không chỉ dừng lại ở việc đòi tăng lương, giảm giờ làm mà còn chủ động giữ chân tàu chiến Pháp đang sang đàn áp cách mạng Trung Quốc. Hành động này thể hiện sự thức tỉnh về ý thức chính trị và tinh thần đoàn kết quốc tế của giai cấp công nhân Việt Nam. Do đó, sự kiện đánh dấu bước chuyển quan trọng từ đấu tranh tự phát sang đấu tranh tự giác.",
     "optionRationales": [
-      "Sai: Cuộc bãi công do công nhân Ba Son tiến hành dưới sự tổ chức của Công hội bí mật, không dựa vào tư sản hay địa chủ.",
-      "Sai: Đông Dương Cộng sản Đảng mãi đến tháng 6/1929 mới ra đời, sau cuộc bãi công Ba Son gần bốn năm.",
-      "Sai: Cuộc bãi công giành thắng lợi cụ thể về tiền lương và hoãn chuyến tàu chiến, chưa đặt mục tiêu ký hiệp ước độc lập.",
+      "Sai: Công hội bí mật ở xưởng Ba Son do Tôn Đức Thắng tổ chức trong nước, không phải công hội công khai của Quốc tế Cộng sản.",
+      "Sai: Đông Dương Cộng sản Đảng mãi đến tháng 6/1929 mới ra đời ở Bắc Kỳ, sau cuộc bãi công Ba Son gần bốn năm.",
+      "Sai: Mục tiêu thiết lập chính quyền công – nông sơ khai chỉ xuất hiện trong cao trào cách mạng 1930–1931 ở Nghệ – Tĩnh.",
       "Đúng: Công nhân vừa đòi quyền lợi thiết thân vừa kìm chân tàu chiến Pháp đi đàn áp cách mạng Trung Quốc."
     ],
     "misconceptionTags": [
@@ -5071,18 +5071,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "giai-doan-1930-1945",
     "question": "Trong xã hội Việt Nam thuộc địa nửa phong kiến, bộ phận trung địa chủ và tiểu địa chủ có thái độ chính trị khác biệt cơ bản như thế nào so với tầng lớp đại địa chủ?",
     "options": [
-      "Luôn liên minh chặt chẽ với công nhân để giành lấy chính quyền.",
+      "Có khả năng trở thành động lực chính thay thế liên minh công – nông.",
       "Có tinh thần yêu nước ở mức độ nhất định vì bị Pháp chèn ép.",
-      "Hoàn toàn đứng về phía đế quốc Pháp để duy trì đặc quyền lớn.",
-      "Kiên quyết từ bỏ ruộng đất để đi theo con đường cách mạng vô sản."
+      "Thường gắn chặt quyền lợi với đế quốc Pháp để bảo vệ đặc quyền lớn.",
+      "Thường chủ động liên kết với tư sản mại bản nhằm chống lại phong trào nông dân."
     ],
     "answer": 1,
     "explanation": "Dưới chính sách thống trị và cướp đoạt ruộng đất của thực dân Pháp, giai cấp địa chủ Việt Nam bị phân hóa rõ rệt thành đại, trung và tiểu địa chủ. Trong khi đại địa chủ cấu kết chặt chẽ với chính quyền thuộc địa làm tay sai đàn áp nhân dân, thì bộ phận trung và tiểu địa chủ cũng ít nhiều chịu sự chèn ép về kinh tế và chính trị. Vì vậy, họ vẫn giữ tinh thần yêu nước ở mức độ nhất định và có thể lôi kéo hoặc trung lập hóa.",
     "optionRationales": [
-      "Sai: Địa chủ vẫn bóc lột tô tức nông dân nên không có sự liên minh tự nhiên, thường xuyên với giai cấp công nhân.",
+      "Sai: Giai cấp địa chủ vẫn dựa vào bóc lột tô tức nông dân nên không thể trở thành động lực chính thay thế công – nông.",
       "Đúng: Do bị tư bản Pháp chèn ép và chia sẻ nỗi nhục mất nước, trung và tiểu địa chủ giữ tinh thần yêu nước nhất định.",
-      "Sai: Thái độ gắn chặt với thực dân Pháp để bảo vệ đặc quyền thuộc về bộ phận đại địa chủ, không phải trung và tiểu địa chủ.",
-      "Sai: Từ bỏ lợi ích giai cấp đi theo cách mạng vô sản chỉ là hành động cá biệt của một số ít cá nhân tiến bộ."
+      "Sai: Thái độ gắn chặt với thực dân Pháp để bảo vệ đặc quyền lớn thuộc về bộ phận đại địa chủ, không phải trung và tiểu địa chủ.",
+      "Sai: Thái độ cấu kết chặt chẽ với tư bản Pháp và phản động là đặc điểm của đại địa chủ, còn trung và tiểu địa chủ vẫn chịu chèn ép."
     ],
     "misconceptionTags": [
       "scope-confusion",
@@ -5106,7 +5106,7 @@ window.QUIZ_DATA.lsd.push(
       "Vì bộ phận này gắn chặt quyền lợi kinh tế với giới tư bản Pháp.",
       "Vì họ đại diện cho phương thức sản xuất phong kiến đã lỗi thời.",
       "Vì thế lực kinh tế nhỏ bé, bị chèn ép nên dễ thỏa hiệp cải lương.",
-      "Vì số lượng đông đảo nhưng không có bất kỳ tổ chức chính trị nào."
+      "Vì chịu ít sức ép kinh tế từ tư bản Pháp nên ít nhu cầu thay đổi hiện trạng."
     ],
     "answer": 2,
     "explanation": "Giai cấp tư sản Việt Nam ra đời muộn và phân hóa thành tư sản mại bản (gắn với đế quốc) và tư sản dân tộc (bị đế quốc chèn ép). Tuy tư sản dân tộc có tinh thần dân tộc và muốn phát triển kinh tế độc lập, song do thế lực nhỏ yếu và lệ thuộc nhiều mặt nên lập trường chính trị thiếu kiên định. Họ dễ ngả theo xu hướng cải lương, thỏa hiệp với thực dân Pháp và không đủ sức lãnh đạo cách mạng triệt để.",
@@ -5114,7 +5114,7 @@ window.QUIZ_DATA.lsd.push(
       "Sai: Gắn chặt quyền lợi với tư bản Pháp là đặc trưng của tư sản mại bản, không phải của bộ phận tư sản dân tộc.",
       "Sai: Giai cấp đại diện cho phương thức sản xuất phong kiến lạc hậu là địa chủ, không phải giai cấp tư sản.",
       "Đúng: Thế lực kinh tế yếu ớt và lệ thuộc làm tư sản dân tộc dễ dao động, ngả sang cải lương thay vì đấu tranh triệt để.",
-      "Sai: Tư sản dân tộc có số lượng rất nhỏ bé và từng lập ra một số tổ chức chính trị cải lương như Đảng Lập hiến."
+      "Sai: Thực tế tư sản dân tộc bị tư bản Pháp chèn ép gay gắt về vốn và thị trường nên họ có tinh thần chống đế quốc, chỉ thiếu kiên định."
     ],
     "misconceptionTags": [
       "classification-error",
@@ -5167,7 +5167,7 @@ window.QUIZ_DATA.lsd.push(
     "tag": "giai-doan-1930-1945",
     "question": "Chương trình khai thác thuộc địa lần thứ hai của thực dân Pháp (1919–1929) có đặc điểm đầu tư nổi bật nào khác biệt rõ rệt so với lần thứ nhất (1897–1914)?",
     "options": [
-      "Giảm mạnh đầu tư tư bản tư nhân để dựa vào thuế khóa nông nghiệp.",
+      "Chủ yếu dùng ngân sách công đầu tư hạ tầng giao thông đường sắt và cảng biển.",
       "Tập trung xây dựng ngành công nghiệp nặng nhằm phát triển thuộc địa.",
       "Đổ vốn tư nhân quy mô lớn vào nông nghiệp cao su và khai thác mỏ.",
       "Xóa bỏ độc quyền ngoại thương để khuyến khích công nghiệp bản xứ."
@@ -5175,7 +5175,7 @@ window.QUIZ_DATA.lsd.push(
     "answer": 2,
     "explanation": "Để bù đắp thiệt hại nặng nề sau Chiến tranh thế giới thứ nhất, thực dân Pháp tiến hành cuộc khai thác thuộc địa lần thứ hai với tốc độ và quy mô vượt xa lần thứ nhất. Trọng tâm đầu tư tư bản tư nhân được đổ vào nông nghiệp, nhất là các đồn điền cao su ở Nam Kỳ, và công nghiệp khai thác mỏ (chủ yếu là than). Chính sách này khiến giai cấp công nhân phát triển nhanh về số lượng và thúc đẩy xã hội Việt Nam phân hóa sâu sắc.",
     "optionRationales": [
-      "Sai: Ngược lại, nguồn vốn tư bản tư nhân của Pháp đổ vào Đông Dương tăng vọt trong thập niên 1920, nhất là giai đoạn 1924–1929.",
+      "Sai: Trọng tâm đầu tư ngân sách công vào hạ tầng giao thông đường sắt, cảng biển là đặc điểm của cuộc khai thác lần thứ nhất (1897–1914).",
       "Sai: Pháp hạn chế phát triển công nghiệp nặng ở thuộc địa để duy trì sự lệ thuộc kinh tế của Việt Nam vào chính quốc.",
       "Đúng: Đặc điểm nổi bật của lần khai thác thứ hai là tăng vốn lớn vào đồn điền cao su và khai thác mỏ than, thiếc, kẽm.",
       "Sai: Thực dân Pháp vẫn nắm giữ độc quyền ngoại thương và kiểm soát chặt kinh tế để ngăn tư sản bản xứ cạnh tranh."
@@ -5199,17 +5199,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "giai-doan-1930-1945",
     "question": "Tại sao bộ phận trí thức và học sinh trong tầng lớp tiểu tư sản Việt Nam thập niên 1920 lại đóng vai trò tiên phong trong việc tiếp thu các tư tưởng cách mạng mới?",
     "options": [
-      "Vì nắm giữ nhiều tư liệu sản xuất và nguồn vốn đầu tư trong xã hội.",
-      "Vì họ chịu chung điều kiện lao động dây chuyền như công nhân hầm mỏ.",
-      "Vì có lợi thế độc lập về tài chính nên không sợ chính quyền đàn áp.",
+      "Vì nắm giữ nhiều tư liệu sản xuất lớn nên có lợi thế tổ chức kinh tế độc lập.",
+      "Vì có địa vị kinh tế ổn định lâu dài nên giữ lập trường chính trị ít dao động.",
+      "Vì gắn trực tiếp với nền sản xuất công nghiệp đại cơ khí ở các đô thị lớn.",
       "Vì nhạy bén thời cuộc, có học vấn và trực tiếp bất bình trước mất nước."
     ],
     "answer": 3,
     "explanation": "Dưới tác động của hai cuộc khai thác thuộc địa, tầng lớp tiểu tư sản trí thức, học sinh, sinh viên phát triển mạnh ở các đô thị. Do có điều kiện tiếp cận báo chí, sách vở tiến bộ từ nước ngoài, họ rất nhạy cảm trước biến động thời cuộc và sớm thức tỉnh lòng yêu nước. Tuy nhiên, vì địa vị kinh tế bấp bênh nên tầng lớp này vẫn dễ dao động, cần được dẫn dắt bởi lý luận tiên phong.",
     "optionRationales": [
       "Sai: Tiểu tư sản không nắm tư liệu sản xuất lớn; điều đó thuộc về tầng lớp tư sản hoặc đại địa chủ.",
-      "Sai: Trí thức và học sinh lao động trí óc, không làm việc dây chuyền tập trung như công nhân công nghiệp.",
-      "Sai: Đa số tiểu tư sản có đời sống bấp bênh, phụ thuộc vào chế độ thực dân và thường xuyên chịu sức ép an ninh.",
+      "Sai: Đa số tiểu tư sản có đời sống kinh tế bấp bênh, dễ chao đảo khi khủng hoảng nên lập trường chính trị thường thiếu kiên định.",
+      "Sai: Gắn trực tiếp với nền sản xuất công nghiệp đại cơ khí là đặc trưng của giai cấp công nhân, không phải trí thức tiểu tư sản.",
       "Đúng: Học vấn giúp họ tiếp thu nhanh tư tưởng mới, kết hợp với nỗi nhục mất nước tạo nên tinh thần hăng hái yêu nước."
     ],
     "misconceptionTags": [
@@ -5231,18 +5231,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Sự thất bại nhanh chóng của cuộc khởi nghĩa Yên Bái (tháng 2/1930) do Việt Nam Quốc dân Đảng phát động đã chứng minh bài học lịch sử sâu sắc nào cho cách mạng Việt Nam?",
     "options": [
-      "Đấu tranh vũ trang hoàn toàn không phù hợp với điều kiện nước thuộc địa.",
+      "Phương pháp bạo lực vũ trang chưa phù hợp để lật đổ ách cai trị thuộc địa.",
       "Khuynh hướng dân chủ tư sản non yếu không đủ sức giải phóng dân tộc.",
       "Sự thiếu vắng viện trợ nước ngoài là nguyên nhân chính yếu gây thất bại.",
-      "Tầng lớp tiểu tư sản trí thức không có bất kỳ đóng góp nào cho cách mạng."
+      "Đường lối ôn hòa cải lương phù hợp hơn với hoàn cảnh thực tiễn nước ta lúc bấy giờ."
     ],
     "answer": 1,
     "explanation": "Tháng 2/1930, Việt Nam Quốc dân Đảng phát động khởi nghĩa Yên Bái với tinh thần anh dũng (“không thành công cũng thành nhân”) nhưng nhanh chóng bị thực dân Pháp dìm trong bể máu. Nguyên nhân sâu xa là đường lối manh động, tổ chức lỏng lẻo, xa rời quần chúng công nông và thiếu cơ sở lý luận vững chắc của giai cấp tư sản dân tộc non yếu. Thất bại này chấm dứt vai trò lãnh đạo của khuynh hướng dân chủ tư sản, khẳng định quyền lãnh đạo duy nhất phù hợp lịch sử thuộc về giai cấp vô sản.",
     "optionRationales": [
-      "Sai: Sau này Cách mạng Tháng Tám và hai cuộc kháng chiến chứng minh bạo lực cách mạng đúng đường lối sẽ thắng lợi.",
+      "Sai: Cách mạng Tháng Tám 1945 chứng minh bạo lực cách mạng đúng đường lối sẽ thắng lợi; thất bại năm 1930 do tổ chức manh động, thiếu quần chúng.",
       "Đúng: Thất bại của khởi nghĩa Yên Bái phơi bày giới hạn bất lực của khuynh hướng dân chủ tư sản trước nhiệm vụ giải phóng dân tộc.",
       "Sai: Nguyên nhân gốc rễ nằm ở đường lối, tổ chức nội tại non yếu và không huy động được lực lượng quần chúng đông đảo.",
-      "Sai: Tiểu tư sản trí thức vẫn là lực lượng yêu nước hăng hái quan trọng khi được tập hợp dưới đường lối đúng đắn."
+      "Sai: Con đường cải lương thỏa hiệp (như Đảng Lập hiến) cũng bế tắc và không thể đem lại độc lập thật sự trước ách thống trị thực dân."
     ],
     "misconceptionTags": [
       "contextual-misapplication",
@@ -5265,16 +5265,16 @@ window.QUIZ_DATA.lsd.push(
     "options": [
       "Gắn kết chặt chẽ giữa giác ngộ lý luận với đào tạo đội ngũ cán bộ nòng cốt.",
       "Tập trung xây dựng lực lượng vũ trang chính quy để chuẩn bị tổng khởi nghĩa.",
-      "Ưu tiên vận động giới đại địa chủ ủng hộ tài chính cho tổ chức ở nước ngoài.",
-      "Chủ trương công khai hóa hoạt động của đảng cộng sản ngay trong lòng nước Pháp."
+      "Kết hợp hoạt động bí mật với đấu tranh báo chí và nghị trường công khai.",
+      "Ưu tiên xây dựng các khu giải phóng và đội du kích ngay ở biên giới phía Bắc."
     ],
     "answer": 0,
     "explanation": "Tại Quảng Châu, Nguyễn Ái Quốc hiểu rõ muốn có một chính đảng cộng sản vững mạnh thì không thể chỉ tuyên truyền rời rạc bằng lý luận sách vở. Do đó, Người phối hợp đồng bộ ba khâu: xuất bản báo *Thanh niên* để khai sáng nhận thức đại chúng, mở các khóa huấn luyện ngắn ngày để rèn luyện thực tế cho thanh niên yêu nước, và đúc kết bài giảng thành *Đường Kách mệnh* làm cẩm nang hành động. Nhờ cách làm bài bản ấy, đội ngũ hạt nhân đầu tiên của Đảng đã nhanh chóng được hình thành và trở về nước gieo mầm cách mạng.",
     "optionRationales": [
       "Đúng: Ba hoạt động bổ trợ lẫn nhau nhằm biến lý luận Mác - Lênin thành năng lực thực tiễn của đội ngũ cán bộ nòng cốt.",
       "Sai: Giai đoạn 1925–1927 tập trung chuẩn bị tư tưởng, chính trị và tổ chức, chưa bước vào xây dựng quân đội chính quy.",
-      "Sai: Nguồn sức mạnh mà Nguyễn Ái Quốc hướng tới là quần chúng công nông và thanh niên trí thức yêu nước, không dựa vào đại địa chủ.",
-      "Sai: Các lớp huấn luyện và báo *Thanh niên* được triển khai bí mật tại Quảng Châu nhằm tránh sự truy lùng của thực dân Pháp."
+      "Sai: Kết hợp đấu tranh công khai trên báo chí, nghị trường với hoạt động bí mật là phương thức của cao trào dân chủ 1936–1939.",
+      "Sai: Việc xây dựng căn cứ địa, khu giải phóng và đội du kích vùng núi phía Bắc chỉ triển khai trong giai đoạn 1941–1945."
     ],
     "misconceptionTags": [
       null,
@@ -5295,18 +5295,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Sự xuất hiện ba tổ chức cộng sản trong nước năm 1929 tuy làm nảy sinh tình trạng chia rẽ, công kích lẫn nhau nhưng lại đóng vai trò tích cực thế nào đối với sự ra đời của Đảng đầu năm 1930?",
     "options": [
-      "Giúp thực dân Pháp sớm công nhận quyền tự do thành lập đảng phái tại Việt Nam.",
+      "Thúc đẩy sự ra đời của Mặt trận Dân chủ nhằm đấu tranh công khai ở ba kỳ.",
       "Tạo tiền đề thực tiễn chín muồi và đặt ra yêu cầu bức thiết phải hợp nhất.",
-      "Thay thế hoàn toàn vai trò định hướng lý luận của lãnh tụ Nguyễn Ái Quốc.",
-      "Chứng minh khuynh hướng cộng sản có thể duy trì nhiều đảng độc lập song song."
+      "Cho phép triển khai ngay phong trào khởi nghĩa vũ trang thống nhất trên cả nước.",
+      "Tạo cơ chế phối hợp song song giữa nhiều đảng cộng sản độc lập ở mỗi kỳ."
     ],
     "answer": 1,
     "explanation": "Cuối năm 1929, ba tổ chức cộng sản đều giương cao ngọn cờ cách mạng vô sản, đẩy mạnh phong trào công nhân và yêu nước phát triển mạnh mẽ trên khắp ba kỳ. Tuy nhiên, sự tồn tại phân tán gây nên tình trạng tranh giành ảnh hưởng, công kích nhau, đe dọa chia rẽ lực lượng cách mạng. Chính thực tiễn vừa chín muồi vừa bức bách đó đã thúc đẩy nhu cầu khách quan phải sớm thống nhất tất cả thành một chính đảng cộng sản duy nhất.",
     "optionRationales": [
-      "Sai: Thực dân Pháp luôn đàn áp khốc liệt các tổ chức cộng sản, tuyệt đối không công nhận quyền hoạt động hợp pháp.",
+      "Sai: Mặt trận Dân chủ Đông Dương được thành lập năm 1938 trong cuộc vận động dân chủ 1936–1939, không phải năm 1929.",
       "Đúng: Sự lớn mạnh của ba tổ chức vừa khẳng định thắng lợi của khuynh hướng vô sản vừa đặt ra yêu cầu cấp bách phải hợp nhất.",
-      "Sai: Chính sự chia rẽ giữa ba tổ chức càng đòi hỏi uy tín và tầm nhìn của Nguyễn Ái Quốc đứng ra chủ trì hợp nhất.",
-      "Sai: Nguyên tắc tổ chức của phong trào cộng sản ở một quốc gia đòi hỏi thống nhất dưới một đội tiền phong duy nhất."
+      "Sai: Cuối năm 1929 phong trào còn phân tán và chưa đủ điều kiện phát động khởi nghĩa vũ trang thống nhất trên cả nước.",
+      "Sai: Nguyên tắc tổ chức của phong trào cộng sản ở một quốc gia đòi hỏi thống nhất dưới một chính đảng tiền phong, không tồn tại phân tán."
     ],
     "misconceptionTags": [
       "contextual-misapplication",
@@ -5522,7 +5522,7 @@ window.QUIZ_DATA.lsd.push(
       "Chỉ tập trung thực hiện cách mạng dân tộc mà tạm gác nhiệm vụ giai cấp.",
       "Làm cách mạng tư sản dân quyền để tiến thẳng lên xã hội cộng sản.",
       "Chờ cách mạng ở chính quốc Pháp thành công mới khởi nghĩa thuộc địa.",
-      "Tiến hành cải cách dân chủ từng phần trong khuôn khổ hiến pháp Pháp."
+      "Phát triển cách mạng theo con đường dân chủ tư sản kiểu phương Tây."
     ],
     "answer": 1,
     "explanation": "Dù có những khác biệt quan trọng về xác định thứ tự nhiệm vụ và tập hợp lực lượng, cả hai văn kiện lịch sử năm 1930 đều kiên định mục tiêu chiến lược cơ bản. Cả *Cương lĩnh* lẫn *Luận cương* đều chủ trương tiến hành cuộc cách mạng tư sản dân quyền (có tính chất thổ địa và phản đế), bỏ qua giai đoạn phát triển tư bản chủ nghĩa để tiến thẳng lên chủ nghĩa xã hội và xã hội cộng sản. Điều đó cho thấy sự thống nhất về mục tiêu cuối cùng dưới ngọn cờ độc lập dân tộc gắn với chủ nghĩa xã hội.",
@@ -5530,7 +5530,7 @@ window.QUIZ_DATA.lsd.push(
       "Sai: Hai văn kiện đều đề cập cả nhiệm vụ phản đế và thổ địa chứ không tách rời hay gác hẳn nhiệm vụ giai cấp.",
       "Đúng: Cả *Cương lĩnh* và *Luận cương* đều vạch ra con đường tư sản dân quyền tiến lên chủ nghĩa xã hội, không qua tư bản chủ nghĩa.",
       "Sai: Cả hai văn kiện đều khẳng định tính chủ động của cách mạng thuộc địa, không thụ động chờ cách mạng ở chính quốc.",
-      "Sai: Đường lối của Đảng luôn là cách mạng triệt để lật đổ ách thống trị thực dân, không phải cải lương trong khuôn khổ Pháp."
+      "Sai: Cả hai văn kiện đều xác định cách mạng đi theo khuynh hướng vô sản để tiến thẳng lên chủ nghĩa xã hội, không dừng ở mô hình tư sản."
     ],
     "misconceptionTags": [
       "partial-truth",
@@ -5553,16 +5553,16 @@ window.QUIZ_DATA.lsd.push(
     "options": [
       "Cương lĩnh xác định phạm vi Việt Nam, còn Luận cương mở rộng toàn Đông Dương.",
       "Cương lĩnh xác định phạm vi Đông Dương, còn Luận cương thu hẹp ở Việt Nam.",
-      "Hai văn kiện đều xác định phạm vi cách mạng trong lãnh thổ riêng Bắc Kỳ.",
-      "Cương lĩnh giới hạn ở vùng nông thôn, còn Luận cương chỉ tính ở đô thị."
+      "Cả hai văn kiện đều đặt phạm vi chung trong khối liên bang Đông Dương.",
+      "Cương lĩnh gắn với ba nước Đông Dương, còn Luận cương tính theo từng nước."
     ],
     "answer": 0,
     "explanation": "Tại Hội nghị tháng 2/1930, Nguyễn Ái Quốc xác định tên Đảng là Đảng Cộng sản Việt Nam và vạch rõ *Cương lĩnh chính trị đầu tiên* giải quyết trực tiếp bài toán độc lập của dân tộc Việt Nam. Đến tháng 10/1930, theo chỉ thị của Quốc tế Cộng sản, Hội nghị Trung ương đổi tên Đảng thành Đảng Cộng sản Đông Dương và *Luận cương chính trị* hoạch định phạm vi cách mạng chung cho cả ba nước Việt Nam, Lào, Campuchia. Đến Hội nghị Trung ương 8 (5/1941), Đảng mới trở lại giải quyết vấn đề dân tộc trong khuôn khổ từng nước.",
     "optionRationales": [
       "Đúng: *Cương lĩnh* (2/1930) gắn với tên Đảng Cộng sản Việt Nam; *Luận cương* (10/1930) mở rộng phạm vi toàn cõi Đông Dương.",
       "Sai: Phương án này đảo ngược hoàn toàn phạm vi địa lý của hai văn kiện tháng 2 và tháng 10 năm 1930.",
-      "Sai: Cả hai văn kiện đều giải quyết vận mệnh của cả dân tộc hoặc ba nước Đông Dương, không thu hẹp trong riêng Bắc Kỳ.",
-      "Sai: Đây là cách hiểu sai khái niệm; không văn kiện nào giới hạn cách mạng chỉ ở nông thôn hay chỉ ở thành thị."
+      "Sai: *Cương lĩnh chính trị đầu tiên* (2/1930) chỉ xác định phạm vi Việt Nam; đến *Luận cương* (10/1930) mới mở rộng phạm vi toàn Đông Dương.",
+      "Sai: Chủ trương giải quyết vấn đề dân tộc theo khuôn khổ từng nước được xác lập tại Hội nghị Trung ương 8 (5/1941), không phải năm 1930."
     ],
     "misconceptionTags": [
       null,
@@ -5584,17 +5584,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Khi xác định mâu thuẫn chủ yếu chi phối đường lối cách mạng, *Luận cương chính trị* (10/1930) có điểm khác biệt gì so với *Cương lĩnh chính trị đầu tiên* (2/1930)?",
     "options": [
       "Cho rằng mâu thuẫn giữa các nước đế quốc với nhau là nhân tố quyết định.",
-      "Xem nhẹ mâu thuẫn giai cấp để đề cao liên minh với toàn thể đại địa chủ.",
+      "Xác định mâu thuẫn giữa nhân dân với phát xít Nhật là mâu thuẫn chủ yếu.",
       "Nhấn mạnh gay gắt mâu thuẫn giai cấp thay vì làm nổi bật mâu thuẫn dân tộc.",
-      "Phủ nhận sự tồn tại của mâu thuẫn giữa dân tộc thuộc địa và thực dân Pháp."
+      "Đề cao nhiệm vụ giải phóng dân tộc hơn nhiệm vụ cách mạng ruộng đất."
     ],
     "answer": 2,
     "explanation": "Trong xã hội Việt Nam thuộc địa nửa phong kiến, hai mâu thuẫn cơ bản cùng tồn tại nhưng mâu thuẫn giữa toàn thể dân tộc Việt Nam với thực dân Pháp giữ vị trí chủ yếu nhất. *Cương lĩnh chính trị đầu tiên* nắm bắt sát thực điều này nên đặt vấn đề giải phóng dân tộc lên vị trí hàng đầu. Ngược lại, *Luận cương chính trị* tháng 10/1930 do nhấn mạnh một chiều đấu tranh giai cấp nên chưa thấy rõ mâu thuẫn dân tộc là mâu thuẫn bao trùm và gay gắt nhất.",
     "optionRationales": [
       "Sai: Hai văn kiện không coi mâu thuẫn giữa các nước đế quốc là mâu thuẫn chủ yếu bên trong xã hội Đông Dương.",
-      "Sai: *Luận cương* đẩy mạnh đấu tranh giai cấp chống địa chủ chứ không hề liên minh với tầng lớp đại địa chủ.",
+      "Sai: Năm 1930 phát xít Nhật chưa xâm lược Đông Dương; kẻ thù trực tiếp giai đoạn này là thực dân Pháp và phong kiến tay sai.",
       "Đúng: *Luận cương* nặng về mâu thuẫn giai cấp (thợ thuyền, dân cày với tư bản, địa chủ), làm mờ mâu thuẫn dân tộc.",
-      "Sai: *Luận cương* vẫn thừa nhận có mâu thuẫn dân tộc và nêu nhiệm vụ phản đế, chỉ là chưa đặt lên vị trí hàng đầu."
+      "Sai: Đề cao nhiệm vụ giải phóng dân tộc lên hàng đầu là đặc trưng của *Cương lĩnh* (2/1930), không phải *Luận cương* (10/1930)."
     ],
     "misconceptionTags": [
       "scope-confusion",
@@ -5615,16 +5615,16 @@ window.QUIZ_DATA.lsd.push(
     "tag": "giai-doan-1930-1945",
     "question": "Về mối quan hệ giữa hai nhiệm vụ chống đế quốc và chống phong kiến, *Luận cương chính trị* (10/1930) đã xác định nội dung trọng tâm nào khác với *Cương lĩnh chính trị đầu tiên* (2/1930)?",
     "options": [
-      "Hoàn toàn tách rời hai nhiệm vụ thành hai cuộc cách mạng không liên hệ.",
-      "Xóa bỏ mục tiêu chống phong kiến để tập trung đánh đuổi phát xít Nhật.",
+      "Tạm gác khẩu hiệu tịch thu ruộng đất để tập trung nhiệm vụ phản đế.",
+      "Thực hiện giảm tô, giảm tức trước khi tiến tới cải cách ruộng đất sau.",
       "Đặt giải phóng dân tộc lên trước rồi mới thực hiện chia ruộng đất sau.",
       "Coi vấn đề thổ địa là cái cốt của cuộc cách mạng tư sản dân quyền."
     ],
     "answer": 3,
     "explanation": "Khác với *Cương lĩnh chính trị đầu tiên* đặt nhiệm vụ đánh đổ đế quốc, giành độc lập dân tộc lên hàng đầu, *Luận cương chính trị* (10/1930) chủ trương thực hiện đồng thời hai nhiệm vụ phản đế và phản phong nhưng nhấn mạnh “vấn đề thổ địa là cái cốt của cách mạng tư sản dân quyền”. Quan điểm này phản ánh ảnh hưởng từ tư tưởng đấu tranh giai cấp nặng nề của Quốc tế Cộng sản bấy giờ. Chính hạn chế đó đã phải được điều chỉnh qua thực tiễn giai đoạn 1939–1941.",
     "optionRationales": [
-      "Sai: *Luận cương* coi phản đế và thổ địa khăng khít với nhau trong cách mạng tư sản dân quyền, không tách rời hoàn toàn.",
-      "Sai: Thời điểm năm 1930 phát xít Nhật chưa xâm lược Đông Dương; kẻ thù trực tiếp là thực dân Pháp và phong kiến.",
+      "Sai: Tạm gác khẩu hiệu cách mạng ruộng đất để tập trung giải phóng dân tộc là chủ trương giai đoạn 1939–1941, không phải *Luận cương* 1930.",
+      "Sai: Khẩu hiệu giảm tô, giảm tức mang tính từng bước được nhấn mạnh rõ từ Hội nghị Trung ương 6 (1939) và Trung ương 8 (1941).",
       "Sai: Đặt giải phóng dân tộc lên hàng đầu là chủ trương sáng tạo của *Cương lĩnh* (2/1930), không phải *Luận cương* (10/1930).",
       "Đúng: *Luận cương* nhấn mạnh trực tiếp rằng vấn đề thổ địa (ruộng đất) là cái cốt của cách mạng tư sản dân quyền."
     ],
@@ -5647,16 +5647,16 @@ window.QUIZ_DATA.lsd.push(
     "tag": "giai-doan-1930-1945",
     "question": "Xét về vai trò lãnh đạo và phương pháp đấu tranh, điểm thống nhất căn bản giữa *Cương lĩnh chính trị đầu tiên* (2/1930) và *Luận cương chính trị* (10/1930) là gì?",
     "options": [
-      "Chấp nhận chia sẻ quyền lãnh đạo cách mạng với các đảng phái tư sản.",
-      "Ưu tiên thương lượng hòa bình và cải cách nghị viện ở chính quốc Pháp.",
+      "Mở rộng quyền lãnh đạo cho liên minh giữa công nhân, nông dân và tư sản.",
+      "Kết hợp đấu tranh nghị trường hợp pháp với cải cách dân sinh trước mắt.",
       "Khẳng định Đảng lãnh đạo cách mạng và sử dụng bạo lực quần chúng.",
       "Chờ đợi phong trào cách mạng ở Pháp nổ ra rồi mới tiến hành khởi nghĩa."
     ],
     "answer": 2,
     "explanation": "Dù có những khác biệt về thứ tự nhiệm vụ và thái độ với các tầng lớp trung gian, cả hai văn kiện nền tảng năm 1930 đều thống nhất trên nguyên lý Mác - Lênin về vai trò lãnh đạo và phương pháp cách mạng. Cả *Cương lĩnh* và *Luận cương* đều khẳng định sự lãnh đạo của Đảng Cộng sản (đội tiền phong của giai cấp vô sản) là nhân tố quyết định thắng lợi. Đồng thời, cả hai đều chủ trương dùng bạo lực cách mạng của quần chúng, chuẩn bị vũ trang khởi nghĩa giành chính quyền.",
     "optionRationales": [
-      "Sai: Cả hai văn kiện đều khẳng định quyền lãnh đạo duy nhất thuộc về giai cấp vô sản thông qua chính đảng cộng sản.",
-      "Sai: Đường lối của Đảng bác bỏ con đường thỏa hiệp cải lương, xác định phải lật đổ ách thống trị bằng bạo lực cách mạng.",
+      "Sai: Cả hai văn kiện đều khẳng định quyền lãnh đạo thuộc về giai cấp vô sản thông qua chính đảng cộng sản, không chia sẻ cho giai cấp tư sản.",
+      "Sai: Đấu tranh nghị trường hợp pháp đòi cải cách dân sinh là phương thức chủ yếu của cuộc vận động dân chủ giai đoạn 1936–1939.",
       "Đúng: Hai văn kiện thống nhất khẳng định vai trò lãnh đạo của Đảng và phương pháp bạo lực cách mạng của quần chúng.",
       "Sai: Cả hai đều đề cao tính chủ động, độc lập tương đối của cách mạng thuộc địa thay vì thụ động chờ chính quốc."
     ],
@@ -5679,18 +5679,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "giai-doan-1930-1945",
     "question": "Vì sao tại Hội nghị lần thứ nhất Ban Chấp hành Trung ương (10/1930), tên gọi Đảng Cộng sản Việt Nam lại được đổi thành Đảng Cộng sản Đông Dương?",
     "options": [
-      "Do Đảng đã giành được chính quyền thống nhất trên toàn bán đảo.",
+      "Do yêu cầu thực tiễn của cao trào Xô viết lan rộng ra cả Lào và Campuchia.",
       "Theo chỉ thị của Quốc tế Cộng sản nhằm thống nhất phong trào Đông Dương.",
-      "Do đại biểu Việt Nam muốn từ bỏ hoàn toàn nhiệm vụ giải phóng dân tộc.",
-      "Vì thực dân Pháp cấm sử dụng tên nước Việt Nam trong các văn kiện."
+      "Do mong muốn hợp nhất với các chính đảng dân chủ tư sản tại ba nước.",
+      "Do sáng kiến riêng của Ban Chấp hành Trung ương lâm thời ở trong nước."
     ],
     "answer": 1,
     "explanation": "Trước đó, tại Hội nghị tháng 2/1930, Nguyễn Ái Quốc đã đề xuất tên Đảng Cộng sản Việt Nam phù hợp với đặc điểm từng dân tộc. Tuy nhiên, Quốc tế Cộng sản khi phê duyệt đã cho rằng cần một chính đảng chung lãnh đạo cả ba nước thuộc địa dưới ách cai trị của Pháp ở Đông Dương (Việt Nam, Lào, Campuchia). Do đó, Hội nghị Trung ương tháng 10/1930 quyết định đổi tên Đảng thành Đảng Cộng sản Đông Dương để thực hiện chỉ thị thống nhất đó.",
     "optionRationales": [
-      "Sai: Năm 1930 cách mạng mới bước vào cao trào đầu tiên, chưa thể giành chính quyền trên toàn bán đảo Đông Dương.",
+      "Sai: Cao trào Xô viết Nghệ – Tĩnh năm 1930–1931 diễn ra chủ yếu ở một số tỉnh miền Trung Việt Nam, chưa lan rộng ra Lào và Campuchia.",
       "Đúng: Quyết định đổi tên xuất phát từ chỉ thị của Quốc tế Cộng sản nhằm lãnh đạo chung phong trào ba nước Đông Dương.",
-      "Sai: Đảng vẫn kiên trì mục tiêu chống đế quốc giành độc lập, hoàn toàn không từ bỏ nhiệm vụ giải phóng dân tộc.",
-      "Sai: Đảng hoạt động bí mật bất hợp pháp nên không thay đổi tên gọi vì lệnh cấm hay quy định hành chính của Pháp."
+      "Sai: Đảng giữ vững lập trường độc lập của giai cấp vô sản, không đổi tên để hợp nhất với các chính đảng dân chủ tư sản.",
+      "Sai: Quyết định đổi tên thực hiện theo chỉ thị phê duyệt của Quốc tế Cộng sản, không phải sáng kiến riêng từ Trung ương lâm thời."
     ],
     "misconceptionTags": [
       "timing-error",
@@ -5743,17 +5743,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "giai-doan-1930-1945",
     "question": "So với quy luật ra đời chung của các đảng cộng sản ở Tây Âu, sự ra đời của Đảng Cộng sản Việt Nam đầu năm 1930 mang nét đặc thù sáng tạo nào?",
     "options": [
-      "Hình thành thuần túy từ quá trình đấu tranh nghị viện của tư sản.",
-      "Không cần kết hợp với lý luận khoa học của chủ nghĩa Mác - Lênin.",
-      "Xuất phát từ việc hợp nhất các đảng dân tộc chủ nghĩa theo kiểu cũ.",
+      "Hình thành trực tiếp từ phong trào công nhân công nghiệp hiện đại.",
+      "Bắt nguồn từ việc dung hợp chủ nghĩa Tam dân với chủ nghĩa xã hội.",
+      "Hợp nhất trực tiếp các chính đảng theo khuynh hướng dân chủ tư sản.",
       "Kết hợp thêm phong trào yêu nước sâu rộng của dân tộc thuộc địa."
     ],
     "answer": 3,
     "explanation": "Theo quy luật phổ biến ở các nước tư bản phát triển châu Âu, đảng cộng sản ra đời là sản phẩm kết hợp của chủ nghĩa Mác - Lênin với phong trào công nhân. Tại Việt Nam — một nước thuộc địa nửa phong kiến có truyền thống yêu nước hàng nghìn năm và giai cấp công nhân còn non trẻ — sự ra đời của Đảng có thêm yếu tố thứ ba đặc thù là phong trào yêu nước. Đây là sự vận dụng sáng tạo của Nguyễn Ái Quốc, phản ánh đúng quy luật lịch sử dân tộc.",
     "optionRationales": [
-      "Sai: Việt Nam là nước thuộc địa, không có chế độ nghị viện dân chủ tư sản để hình thành đảng cộng sản từ đó.",
-      "Sai: Chủ nghĩa Mác - Lênin là nền tảng tư tưởng bắt buộc giữ vai trò kim chỉ nam cho sự ra đời của Đảng.",
-      "Sai: Đảng hình thành từ sự hợp nhất các tổ chức cộng sản đi theo khuynh hướng vô sản, không phải đảng dân tộc cũ.",
+      "Sai: Kết hợp chủ nghĩa Mác - Lênin với phong trào công nhân là quy luật phổ biến ở Tây Âu, chưa phản ánh đủ yếu tố đặc thù Việt Nam.",
+      "Sai: Nền tảng tư tưởng của Đảng Cộng sản Việt Nam là chủ nghĩa Mác - Lênin, không phải sự dung hợp với chủ nghĩa Tam dân.",
+      "Sai: Đảng hình thành từ sự hợp nhất các tổ chức cộng sản đi theo khuynh hướng vô sản, không phải các đảng dân chủ tư sản.",
       "Đúng: Đảng Cộng sản Việt Nam kết hợp ba yếu tố: chủ nghĩa Mác - Lênin, phong trào công nhân và phong trào yêu nước."
     ],
     "misconceptionTags": [
@@ -5776,17 +5776,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "So sánh cách ứng xử với giai cấp tư sản dân tộc và tiểu địa chủ giữa hai văn kiện năm 1930 làm nổi bật ưu thế chiến lược nào của *Cương lĩnh chính trị đầu tiên*?",
     "options": [
       "Biết phân hóa kẻ thù, tranh thủ lực lượng trung gian để cô lập đế quốc.",
-      "Nhượng quyền lãnh đạo cho tư sản nhằm tranh thủ nguồn vốn kháng chiến.",
-      "Đẩy nhanh cuộc cách mạng ruộng đất bằng cách tấn công mọi tầng lớp trên.",
-      "Xóa bỏ sự khác biệt giữa tư sản mại bản với bộ phận tư sản dân tộc."
+      "Tập trung đấu tranh giai cấp để ngăn ngừa nguy cơ thỏa hiệp cải lương.",
+      "Xác định động lực chính của cách mạng chỉ xoay quanh công nhân và nông dân.",
+      "Đánh đồng lập trường chính trị của tư sản dân tộc với tư sản mại bản."
     ],
     "answer": 0,
     "explanation": "Trong khi *Luận cương chính trị* tháng 10/1930 đánh giá chưa đúng khả năng cách mạng của tư sản dân tộc và tiểu địa chủ, coi họ chỉ muốn thỏa hiệp hoặc đối lập, thì *Cương lĩnh chính trị đầu tiên* lại rất mềm dẻo và thực tế. Văn kiện do Nguyễn Ái Quốc soạn thảo chủ trương lợi dụng hoặc trung lập hóa các giai tầng này, chỉ kiên quyết đánh đổ những bộ phận đã ra mặt phản cách mạng. Nhờ đó, Đảng mở rộng được mặt trận dân tộc, thu hẹp đối tượng kẻ thù và tập trung mũi nhọn vào thực dân Pháp.",
     "optionRationales": [
       "Đúng: Thái độ mềm dẻo, phân hóa rõ từng bộ phận giúp cô lập kẻ thù chính là thực dân Pháp và tay sai phản động.",
-      "Sai: *Cương lĩnh* kiên quyết giữ vững quyền lãnh đạo của giai cấp công nhân, không chia sẻ hay nhượng quyền cho tư sản.",
-      "Sai: Đánh đồng tấn công mọi tầng lớp trên là hạn chế tả khuynh, đi ngược lại chủ trương đoàn kết rộng rãi của *Cương lĩnh*.",
-      "Sai: *Cương lĩnh* phân biệt rõ đại địa chủ, tư sản phản cách mạng với trung, tiểu địa chủ và tư sản dân tộc."
+      "Sai: Nhấn mạnh đấu tranh giai cấp cứng nhắc là hạn chế của *Luận cương* (10/1930), dễ làm thu hẹp mặt trận dân tộc.",
+      "Sai: Quan niệm động lực cách mạng chỉ gồm công nhân và nông dân là hạn chế của *Luận cương* (10/1930), không phải ưu thế của *Cương lĩnh*.",
+      "Sai: *Cương lĩnh* phân biệt rõ tư sản mại bản phản cách mạng với tư sản dân tộc cần tranh thủ hoặc trung lập hóa."
     ],
     "misconceptionTags": [
       null,
@@ -5810,7 +5810,7 @@ window.QUIZ_DATA.lsd.push(
       "Làm mất đi vai trò nòng cốt của liên minh công nhân và nông dân.",
       "Mở rộng quá mức sang lực lượng đại địa chủ làm tay sai cho Pháp.",
       "Bỏ lỡ cơ hội quy tụ khối đại đoàn kết dân tộc và tự cô lập lực lượng.",
-      "Khiến phong trào yêu nước hoàn toàn ngả theo khuynh hướng cải lương."
+      "Khiến nhiệm vụ giải quyết ruộng đất bị gác lại trong thời gian dài."
     ],
     "answer": 2,
     "explanation": "*Luận cương chính trị* tháng 10/1930 xác định động lực chính của cách mạng chỉ gồm vô sản và nông dân, chưa đánh giá đúng tiềm năng yêu nước của tiểu tư sản, tư sản dân tộc và một bộ phận trung, tiểu địa chủ. Nếu áp dụng máy móc quan điểm hẹp hòi này trong một quốc gia đang bị xâm lược, Đảng sẽ không thể tập hợp đông đảo các giai tầng có lòng yêu nước đứng vào cùng một chiến tuyến. Điều đó dễ khiến lực lượng công – nông bị cô lập, gặp khó khăn lớn trước bộ máy đàn áp của thực dân Pháp.",
@@ -5818,7 +5818,7 @@ window.QUIZ_DATA.lsd.push(
       "Sai: *Luận cương* vốn đặt công nhân và nông dân ở vị trí trung tâm, nên không gây nguy cơ làm mất vai trò nòng cốt đó.",
       "Sai: Sai lầm của *Luận cương* là quá khắt khe và thu hẹp lực lượng, chứ không phải mở rộng sang tay sai đại địa chủ.",
       "Đúng: Quan niệm hẹp hòi về lực lượng sẽ làm hẹp mặt trận dân tộc, đẩy công – nông vào thế đơn độc trước kẻ thù.",
-      "Sai: Phong trào yêu nước vẫn sục sôi đấu tranh; nguy cơ nằm ở sự thiếu đoàn kết rộng rãi chứ không phải cải lương hóa toàn bộ."
+      "Sai: Ngược lại, *Luận cương* (10/1930) đặt nặng vấn đề thổ địa nên không gây nguy cơ gác lại ruộng đất; hạn chế là thu hẹp lực lượng dân tộc."
     ],
     "misconceptionTags": [
       "reversal",
@@ -5839,18 +5839,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Tại sao Hội nghị hợp nhất các tổ chức cộng sản đầu năm 1930 diễn ra trong bối cảnh từng có sự chia rẽ gay gắt nhưng lại đạt được sự đồng thuận nhanh chóng?",
     "options": [
-      "Vì các đại biểu bị cưỡng ép giải tán tổ chức bởi nhà chức trách Pháp.",
+      "Vì cả ba tổ chức đã thống nhất sáp nhập tại Hội nghị Trung ương tháng 10/1930.",
       "Vì uy tín lớn của Nguyễn Ái Quốc và tinh thần tự phê bình vì mục tiêu chung.",
-      "Vì ba tổ chức đều đồng ý giải thể để sáp nhập vào Việt Nam Quốc dân Đảng.",
-      "Vì Quốc tế Cộng sản đã trực tiếp điều động quân đội hỗ trợ tại Hương Cảng."
+      "Vì các đại biểu ưu tiên giữ nguyên cơ cấu tổ chức riêng lẻ ở từng miền.",
+      "Vì Quốc tế Cộng sản trực tiếp cử đại diện lãnh đạo Hội nghị tại Ma Cao."
     ],
     "answer": 1,
     "explanation": "Trước Hội nghị đầu năm 1930, Đông Dương Cộng sản Đảng và An Nam Cộng sản Đảng từng công kích lẫn nhau gây tổn hại đến uy tín phong trào vô sản. Thế nhưng, với tư cách phái viên Quốc tế Cộng sản có uy tín chính trị lớn và tầm nhìn sâu rộng, Nguyễn Ái Quốc đã kiên nhẫn phân tích những sai lầm chia rẽ của cả hai phía. Các đại biểu đã thẳng thắn tự phê bình, đặt lợi ích tối cao của dân tộc và giai cấp lên trên cục bộ để đi tới thống nhất.",
     "optionRationales": [
-      "Sai: Hội nghị diễn ra bí mật tại Cửu Long (Hương Cảng), hoàn toàn không chịu sự can thiệp hay ép buộc từ nhà chức trách Pháp.",
+      "Sai: Hội nghị hợp nhất diễn ra đầu năm 1930 (6/1–7/2/1930); Hội nghị tháng 10/1930 là nơi thông qua *Luận cương chính trị* và đổi tên Đảng.",
       "Đúng: Vai trò điều phối sáng suốt của Nguyễn Ái Quốc cùng tinh thần cầu thị của các đại biểu tạo nên sự đồng thuận.",
-      "Sai: Hai tổ chức cộng sản thống nhất thành Đảng Cộng sản Việt Nam, hoàn toàn độc lập với Việt Nam Quốc dân Đảng.",
-      "Sai: Quốc tế Cộng sản chỉ giao nhiệm vụ chính trị cho Nguyễn Ái Quốc, không hề đưa quân đội can thiệp tại Hương Cảng."
+      "Sai: Mục tiêu của Hội nghị là xóa bỏ chia rẽ, hợp nhất thành một chính đảng thống nhất chứ không duy trì cơ cấu riêng lẻ ở từng miền.",
+      "Sai: Hội nghị đầu năm 1930 họp tại Hương Cảng do Nguyễn Ái Quốc chủ trì; Ma Cao là nơi họp Đại hội đại biểu lần thứ nhất (3/1935)."
     ],
     "misconceptionTags": [
       "contextual-misapplication",
@@ -5871,17 +5871,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Quan điểm đặt cách mạng Việt Nam là “một bộ phận khăng khít của cách mạng thế giới” trong *Cương lĩnh chính trị đầu tiên* đem lại giá trị thực tiễn lâu dài nào cho sự nghiệp cách mạng?",
     "options": [
-      "Khuyến khích nhân dân trong nước chờ đợi lực lượng bên ngoài giải phóng hộ.",
-      "Cho phép rập khuôn máy móc mọi mô hình cách mạng của các nước châu Âu.",
-      "Tạo điều kiện thu hẹp mối liên hệ với các dân tộc cùng cảnh ngộ thuộc địa.",
+      "Ưu tiên tranh thủ thắng lợi ở chính quốc làm tiền đề giải phóng trong nước.",
+      "Chủ trương áp dụng thống nhất mô hình đấu tranh giai cấp của châu Âu.",
+      "Tập trung liên minh với các tổ chức quốc tế để thay thế lực lượng trong nước.",
       "Kết hợp sức mạnh nội lực dân tộc với sự ủng hộ tiến bộ của thời đại mới."
     ],
     "answer": 3,
     "explanation": "Trong *Sách lược vắn tắt*, Nguyễn Ái Quốc nhấn mạnh phải đồng thời tuyên truyền độc lập dân tộc và thực hành liên lạc với các dân tộc bị áp bức cùng giai cấp vô sản thế giới, nhất là giai cấp vô sản Pháp. Tư duy này giúp cách mạng Việt Nam thoát khỏi thế đơn độc, tranh thủ sự ủng hộ quý báu từ bạn bè quốc tế trong suốt quá trình đấu tranh. Về lâu dài, đây là nền tảng của bài học kết hợp sức mạnh dân tộc với sức mạnh thời đại.",
     "optionRationales": [
-      "Sai: Đặt trong quỹ đạo thế giới nhằm tăng thêm ngoại lực hỗ trợ chứ không thụ động trông chờ bên ngoài giải phóng hộ.",
-      "Sai: Kết hợp quốc tế đòi hỏi sáng tạo phù hợp hoàn cảnh trong nước, tuyệt đối không sao chép máy móc mô hình ngoại bang.",
-      "Sai: Ngược lại, quan điểm này chủ trương mở rộng liên minh chặt chẽ với các dân tộc thuộc địa cùng bị áp bức.",
+      "Sai: Nguyễn Ái Quốc khẳng định tính chủ động của cách mạng thuộc địa, không chờ thắng lợi ở chính quốc làm tiền đề mới hành động.",
+      "Sai: Gắn kết quốc tế đòi hỏi vận dụng sáng tạo phù hợp hoàn cảnh thuộc địa, không áp dụng máy móc mô hình châu Âu.",
+      "Sai: Sức mạnh nội lực dân tộc vẫn giữ vai trò quyết định; liên minh quốc tế là nhân tố hỗ trợ chứ không thay thế lực lượng trong nước.",
       "Đúng: Đường lối này đặt nền móng cho sự kết hợp giữa nội lực dân tộc với sự đồng tình ủng hộ của phong trào tiến bộ."
     ],
     "misconceptionTags": [
@@ -5904,17 +5904,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Sự ra đời của Đảng Cộng sản Việt Nam đầu năm 1930 đã giải quyết hài hòa mối quan hệ giữa lý luận tiên phong và thực tiễn đấu tranh dân tộc thông qua cơ chế nào?",
     "options": [
       "Hòa quyện chủ nghĩa Mác - Lênin với phong trào công nhân và yêu nước.",
-      "Dùng lý luận dân chủ tư sản để dẫn dắt phong trào công nhân nông thôn.",
-      "Tách biệt hoàn toàn phong trào yêu nước ra khỏi hoạt động công nhân.",
-      "Thay thế truyền thống yêu nước bằng khái niệm đấu tranh giai cấp thuần túy."
+      "Vận dụng học thuyết dân chủ tư sản kết hợp với phong trào yêu nước truyền thống.",
+      "Chỉ kết hợp chủ nghĩa Mác - Lênin với phong trào công nhân ở các đô thị lớn.",
+      "Ưu tiên phát triển các tổ chức yêu nước tự phát để thay thế lý luận tiên phong."
     ],
     "answer": 0,
     "explanation": "Trước năm 1930, phong trào yêu nước Việt Nam có khí phách quật cường nhưng bế tắc về đường lối, còn lý luận Mác - Lênin tuy tiến bộ nhưng cần mảnh đất thực tiễn để bén rễ. Đảng Cộng sản Việt Nam ra đời đã đưa lý luận khoa học vào dẫn dắt trực tiếp cả phong trào công nhân lẫn phong trào yêu nước rộng lớn. Sự gắn kết hữu cơ ấy biến sức mạnh tự phát của hàng triệu quần chúng thành sức mạnh tự giác, có tổ chức và có định hướng chiến lược rõ ràng.",
     "optionRationales": [
       "Đúng: Đảng kết tinh ba dòng chảy lịch sử, biến lý luận khoa học thành sức mạnh vật chất trong thực tiễn đấu tranh dân tộc.",
       "Sai: Lý luận dẫn đường của Đảng là chủ nghĩa Mác - Lênin, không phải học thuyết dân chủ tư sản.",
-      "Sai: Cách mạng thuộc địa đòi hỏi gắn bó mật thiết phong trào yêu nước với phong trào công nhân thay vì chia tách.",
-      "Sai: Đảng kế thừa và nâng tầm truyền thống yêu nước lên trình độ mới chứ không xóa bỏ hay thay thế thuần túy."
+      "Sai: Đó là quy luật phổ biến ở Tây Âu; ở Việt Nam còn có yếu tố đặc thù thứ ba là phong trào yêu nước sâu rộng.",
+      "Sai: Đảng đưa lý luận khoa học vào nâng tầm phong trào yêu nước tự phát thành tự giác, không thay thế vai trò của lý luận tiên phong."
     ],
     "misconceptionTags": [
       null,
@@ -5935,8 +5935,8 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Rút kinh nghiệm từ ưu điểm của *Cương lĩnh chính trị đầu tiên* (2/1930) và hạn chế của *Luận cương chính trị* (10/1930), bài học cốt lõi nào có giá trị cho công tác hoạch định đường lối cách mạng?",
     "options": [
-      "Phải ưu tiên áp dụng đầy đủ mọi mô hình đã thành công ở châu Âu.",
-      "Luôn đặt vấn đề giai cấp lên trên vận mệnh độc lập của cả dân tộc.",
+      "Cần áp dụng sát sao các khuôn mẫu cách mạng vô sản đã thành công ở châu Âu.",
+      "Ưu tiên giải quyết nhiệm vụ giai cấp trước khi đặt mục tiêu độc lập dân tộc.",
       "Phải xuất phát từ thực tiễn lịch sử dân tộc thay vì rập khuôn giáo điều.",
       "Nên thu hẹp mặt trận đoàn kết để giữ gìn sự đồng nhất trong tổ chức."
     ],
@@ -5944,7 +5944,7 @@ window.QUIZ_DATA.lsd.push(
     "explanation": "Lịch sử chứng minh rằng những điểm sáng tạo của *Cương lĩnh chính trị đầu tiên* có sức sống bền bỉ vì xuất phát trực tiếp từ đặc điểm xã hội thuộc địa nửa phong kiến Việt Nam. Ngược lại, những điểm hạn chế trong *Luận cương chính trị* tháng 10/1930 lại bắt nguồn từ việc tiếp thu thiếu linh hoạt, nặng giáo điều các chỉ đạo lý luận đương thời từ bên ngoài. Bởi vậy, bài học xuyên suốt đối với công tác hoạch định đường lối là phải độc lập, tự chủ và bám sát thực tiễn đất nước.",
     "optionRationales": [
       "Sai: Sao chép nguyên xi mô hình châu Âu dễ dẫn đến sai lầm tả khuynh giống như hạn chế của *Luận cương* năm 1930.",
-      "Sai: Đặt quyền lợi giai cấp lên trên độc lập dân tộc là sai lầm chiến lược đã phải khắc phục từ năm 1939 đến 1941.",
+      "Sai: Đặt quyền lợi giai cấp lên trên độc lập dân tộc là sai lầm chiến lược ở thuộc địa đã phải khắc phục trong giai đoạn 1939–1941.",
       "Đúng: Sức sống của đường lối phụ thuộc vào khả năng xuất phát từ thực tiễn Việt Nam và vận dụng sáng tạo lý luận.",
       "Sai: Thu hẹp mặt trận làm yếu lực lượng; bài học đúng là luôn mở rộng đại đoàn kết dựa trên liên minh công – nông."
     ],
@@ -5967,18 +5967,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Nhận định sự ra đời của Đảng Cộng sản Việt Nam đầu năm 1930 là “bước ngoặt vĩ đại của lịch sử cách mạng Việt Nam” phản ánh tác động quyết định nào đối với thời kỳ sau năm 1930?",
     "options": [
-      "Giúp Việt Nam giành lại độc lập ngay trong năm thành lập Đảng.",
+      "Trực tiếp lật đổ chế độ thực dân để thành lập chính quyền Xô viết cả nước.",
       "Mở ra thời kỳ đấu tranh có đường lối đúng đắn, dẫn tới thắng lợi lớn.",
-      "Kết thúc ngay mọi mâu thuẫn giai cấp trong xã hội thuộc địa cũ.",
-      "Đưa phong trào yêu nước hòa nhập vào hệ thống nghị viện thuộc địa."
+      "Chấm dứt cơ bản sự phân hóa giai cấp trong lòng xã hội thuộc địa Việt Nam.",
+      "Chuyển trọng tâm phong trào sang đấu tranh công khai trên nghị trường thuộc địa."
     ],
     "answer": 1,
     "explanation": "Sự kiện thành lập Đảng đầu năm 1930 chưa ngay lập tức đánh đổ thực dân Pháp, nhưng đã tạo ra bước ngoặt mang tính chất quyết định về chất đối với toàn bộ tiến trình cách mạng Việt Nam. Từ đây, dân tộc có một chính đảng cách mạng chân chính với hệ thống tổ chức thống nhất, đường lối khoa học và mối liên hệ quốc tế rộng rãi. Chính sự lãnh đạo kiên định đó đã đưa cách mạng vượt qua thử thách, giành thắng lợi ở Cách mạng Tháng Tám 1945 và các cuộc kháng chiến sau này.",
     "optionRationales": [
-      "Sai: Việt Nam giành độc lập dân tộc vào năm 1945 qua Cách mạng Tháng Tám, không phải ngay trong năm 1930.",
+      "Sai: Việt Nam chỉ giành độc lập cả nước vào tháng 8/1945; năm 1930 mới là mốc lập Đảng và mở đầu cao trào Xô viết Nghệ – Tĩnh cục bộ.",
       "Đúng: Đảng ra đời mở ra kỷ nguyên đấu tranh có đường lối khoa học, là nhân tố hàng đầu quyết định mọi thắng lợi về sau.",
-      "Sai: Mâu thuẫn giai cấp và mâu thuẫn dân tộc vẫn tồn tại sâu sắc sau năm 1930 và chỉ được giải quyết qua đấu tranh lâu dài.",
-      "Sai: Đảng lãnh đạo quần chúng đấu tranh cách mạng triệt để lật đổ thực dân Pháp, không hòa nhập nghị viện thuộc địa."
+      "Sai: Mâu thuẫn và phân hóa giai cấp vẫn tồn tại sâu sắc sau năm 1930 dưới chế độ thuộc địa nửa phong kiến.",
+      "Sai: Đấu tranh nghị trường công khai là sách lược tạm thời trong cuộc vận động dân chủ 1936–1939, không phải định hướng ngay từ năm 1930."
     ],
     "misconceptionTags": [
       "timing-error",
@@ -6064,7 +6064,7 @@ window.QUIZ_DATA.lsd.push(
     "question": "Tại Hội nghị Ban Chấp hành Trung ương tháng 3/1938 họp ở Bà Điểm (Gia Định), Đảng quyết định lập mặt trận có tên gọi là gì?",
     "options": [
       "Mặt trận thống nhất dân tộc phản đế",
-      "Mặt trận Dân tộc Giải phóng Việt Nam",
+      "Mặt trận Nhân dân phản đế Đông Dương",
       "Mặt trận thống nhất Dân chủ Đông Dương",
       "Mặt trận Việt Nam Độc lập Đồng minh"
     ],
@@ -6072,7 +6072,7 @@ window.QUIZ_DATA.lsd.push(
     "explanation": "Tháng 3/1938, Ban Chấp hành Trung ương Đảng họp tại Bà Điểm (Hóc Môn, Gia Định) bầu Nguyễn Văn Cừ làm Tổng Bí thư và quyết định thành lập Mặt trận thống nhất Dân chủ Đông Dương (gọi tắt là Mặt trận Dân chủ Đông Dương). Tên gọi này thay cho Mặt trận nhân dân phản đế Đông Dương do Hội nghị Trung ương tháng 7/1936 đề ra nhằm tập hợp lực lượng dân chủ rộng rãi hơn. Cần phân biệt rõ với Mặt trận thống nhất dân tộc phản đế Đông Dương (11/1939) và Việt Minh (5/1941).",
     "optionRationales": [
       "Sai: Mặt trận thống nhất dân tộc phản đế Đông Dương là chủ trương của Hội nghị Trung ương 6 tháng 11/1939 khi chiến tranh thế giới bùng nổ.",
-      "Sai: Mặt trận Dân tộc Giải phóng miền Nam Việt Nam ra đời ngày 20/12/1960 trong kháng chiến chống Mỹ, không phải năm 1938.",
+      "Sai: Mặt trận thống nhất nhân dân phản đế Đông Dương là tên gọi được Hội nghị Trung ương tháng 7/1936 đề ra tại Thượng Hải.",
       "Đúng: Hội nghị Trung ương tháng 3/1938 lập Mặt trận thống nhất Dân chủ Đông Dương để mở rộng khối liên minh đấu tranh đòi dân sinh, dân chủ.",
       "Sai: Việt Nam Độc lập Đồng minh (Việt Minh) được quyết định thành lập tại Hội nghị Trung ương 8 tháng 5/1941 ở Pác Bó."
     ],
@@ -6194,7 +6194,7 @@ window.QUIZ_DATA.lsd.push(
       "Thiết chế hành chính tự quản cổ truyền do các hội đồng kỳ mục địa phương điều hành",
       "Cơ quan đại diện nghị viện lâm thời theo mô hình cộng hòa tư sản kiểu phương Tây",
       "Hình thức sơ khai của chính quyền công – nông do Đảng lãnh đạo vì quyền lợi nhân dân",
-      "Bộ máy liên minh chính trị bao gồm cả đại địa chủ yêu nước và tư sản mại bản Việt"
+      "Bộ máy mặt trận rộng rãi tập hợp cả tầng lớp tư sản dân tộc và địa chủ yêu nước"
     ],
     "answer": 2,
     "explanation": "Trong cao trào 1930–1931, khi bộ máy thống trị thực dân phong kiến ở nhiều xã thuộc Nghệ An và Hà Tĩnh tan rã, các Ban Chấp hành nông hội do tổ chức Đảng lãnh đạo đã đứng ra quản lý mọi mặt đời sống xã hội. Chính quyền Xô viết Nghệ – Tĩnh mang bản chất là chính quyền cách mạng kiểu mới của giai cấp công nhân và nông dân, đặt quyền lợi nhân dân lao động lên hàng đầu. Tuy chỉ tồn tại khoảng 4–5 tháng trong phạm vi hẹp, đây là hình ảnh sơ khai đầu tiên của nhà nước mới ở Việt Nam.",
@@ -6202,7 +6202,7 @@ window.QUIZ_DATA.lsd.push(
       "Sai: Hội đồng kỳ mục và lý trưởng là thiết chế cũ của chính quyền thực dân phong kiến bị quần chúng cách mạng lật đổ trong cao trào.",
       "Sai: Xô viết Nghệ – Tĩnh vận hành theo mô hình chuyên chính công – nông dựa trên nông hội cách mạng, khác hẳn nghị viện cộng hòa tư sản.",
       "Đúng: Chính quyền Xô viết Nghệ – Tĩnh là hình thức sơ khai của chính quyền công – nông kiểu mới, đại diện lợi ích quần chúng dưới sự lãnh đạo của Đảng.",
-      "Sai: Lực lượng nòng cốt của Xô viết Nghệ – Tĩnh là công nhân và nông dân lao động, hoàn toàn không có sự tham gia của đại địa chủ hay tư sản mại bản."
+      "Sai: Tập hợp rộng rãi cả tư sản dân tộc và địa chủ yêu nước là chủ trương mặt trận giai đoạn 1939–1945; Xô viết Nghệ – Tĩnh có nòng cốt là công – nông."
     ],
     "misconceptionTags": [
       "concept-confusion",
@@ -6223,16 +6223,16 @@ window.QUIZ_DATA.lsd.push(
     "tag": "giai-doan-1930-1945",
     "question": "Hoạt động nào sau đây thể hiện rõ chính sách xây dựng đời sống văn hóa – xã hội tiến bộ của chính quyền Xô viết Nghệ – Tĩnh?",
     "options": [
-      "Khuyến khích mở trường tư thục giảng dạy bằng tiếng Pháp cho con em hào lý",
-      "Phân phát lại toàn bộ ruộng đất tư nhân của trung nông và tiểu địa chủ nghèo",
+      "Chủ trương truyền bá văn hóa mới theo ba nguyên tắc của Đề cương năm 1943",
+      "Bãi bỏ thuế thân, thuế chợ và hoãn nợ cho dân nghèo trong vùng Xô viết",
       "Thành lập các đội Tự vệ đỏ trang bị vũ khí để bảo vệ địa bàn làng xã",
       "Mở lớp dạy chữ Quốc ngữ và vận động nhân dân bài trừ các hủ tục lạc hậu"
     ],
     "answer": 3,
-    "explanation": "Trên lĩnh vực văn hóa – xã hội, chính quyền Xô viết Nghệ – Tĩnh đặc biệt chú trọng nâng cao dân trí và xây dựng nếp sống mới ở nông thôn bằng cách mở lớp dạy chữ Quốc ngữ, bài trừ mê tín dị đoan, cờ bạc, rượu chè và nạn trộm cắp. Những việc làm đó tạo nên diện mạo tinh thần hoàn toàn mới, chứng minh năng lực quản lý xã hội tích cực của chính quyền công – nông. Các đáp án khác hoặc sai lĩnh vực (lập Tự vệ đỏ thuộc chính trị – quân sự) hoặc sai nội dung thực tế.",
+    "explanation": "Trên lĩnh vực văn hóa – xã hội, chính quyền Xô viết Nghệ – Tĩnh đặc biệt chú trọng nâng cao dân trí và xây dựng nếp sống mới ở nông thôn bằng cách mở lớp dạy chữ Quốc ngữ, bài trừ mê tín dị đoan, cờ bạc, rượu chè và nạn trộm cắp. Những việc làm đó tạo nên diện mạo tinh thần hoàn toàn mới, chứng minh năng lực quản lý xã hội tích cực của chính quyền công – nông. Các đáp án khác hoặc sai lĩnh vực (bãi bỏ thuế thuộc kinh tế, lập Tự vệ đỏ thuộc chính trị – quân sự) hoặc sai thời kỳ (Đề cương 1943).",
     "optionRationales": [
-      "Sai: Chính quyền Xô viết chủ trương phổ cập chữ Quốc ngữ cho đông đảo dân nghèo chứ không mở trường tiếng Pháp ưu tiên con em hào lý.",
-      "Sai: Chia lại ruộng đất công và xóa nợ thuộc chính sách kinh tế, hơn nữa chính quyền không tịch thu tràn lan ruộng đất của trung nông.",
+      "Sai: *Đề cương về văn hóa Việt Nam* với ba nguyên tắc dân tộc hóa, khoa học hóa, đại chúng hóa mãi đến năm 1943 mới ra đời.",
+      "Sai: Bãi bỏ các thứ thuế vô lý và hoãn nợ thuộc lĩnh vực kinh tế, không phải chính sách văn hóa – xã hội.",
       "Sai: Thành lập Đội Tự vệ đỏ là biện pháp về chính trị – an ninh nhằm bảo vệ chính quyền cách mạng và trật tự làng xã, không phải văn hóa – xã hội.",
       "Đúng: Mở lớp học chữ Quốc ngữ và xóa bỏ các hủ tục lạc hậu, tệ nạn xã hội là điểm sáng nổi bật về văn hóa – xã hội của Xô viết Nghệ – Tĩnh."
     ],
@@ -6256,7 +6256,7 @@ window.QUIZ_DATA.lsd.push(
     "question": "Hội nghị Ban Chấp hành Trung ương Đảng tháng 7/1936 họp tại Thượng Hải xác định kẻ thù trực tiếp, trước mắt của nhân dân Đông Dương là ai?",
     "options": [
       "Bọn phản động thuộc địa và bè lũ tay sai ngoan cố cản trở cải cách",
-      "Phát xít Nhật và toàn bộ đội quân viễn chinh của thực dân Pháp",
+      "Quân phiệt phát xít Nhật cùng lực lượng thực dân Pháp tại Đông Dương",
       "Giai cấp địa chủ phong kiến lớn cùng bộ máy quan lại triều Nguyễn",
       "Chính phủ Mặt trận nhân dân Pháp đang nắm quyền tại chính quốc"
     ],
@@ -6289,15 +6289,15 @@ window.QUIZ_DATA.lsd.push(
     "options": [
       "Phát động cao trào khởi nghĩa vũ trang cục bộ trên phạm vi toàn quốc",
       "Mở rộng Mặt trận Dân chủ thống nhất và củng cố hệ thống tổ chức Đảng",
-      "Chuyển toàn bộ lực lượng cán bộ ra nước ngoài để lập căn cứ bí mật",
-      "Rút lại các hoạt động báo chí hợp pháp do lo ngại sự đàn áp của Pháp"
+      "Tập trung khôi phục Ban Chỉ huy ở ngoài của Đảng tại Ma Cao (Trung Quốc)",
+      "Tạm gác các hoạt động công khai để chuyển hẳn sang khởi nghĩa từng phần"
     ],
     "answer": 1,
     "explanation": "Tháng 9/1937, Hội nghị Ban Chấp hành Trung ương họp tại Bà Điểm (Hóc Môn, Gia Định) trong bối cảnh Chính phủ Mặt trận nhân dân Pháp suy yếu và bọn phản động tăng cường phản công. Hội nghị kiểm điểm phong trào, đề ra chủ trương mở rộng Mặt trận Dân chủ thống nhất, phát triển các hội ái hữu, nghiệp đoàn, đẩy mạnh vận động công nhân và củng cố tổ chức Đảng. Bước đi kịp thời này giữ vững đà phát triển của cuộc vận động dân chủ trong hai năm 1937–1938.",
     "optionRationales": [
       "Sai: Khởi nghĩa vũ trang cục bộ chỉ được đề ra từ giai đoạn 1939–1945 sau khi Chiến tranh thế giới thứ hai bùng nổ.",
       "Đúng: Hội nghị Trung ương tháng 9/1937 nhấn mạnh mở rộng Mặt trận Dân chủ thống nhất, củng cố Đảng và phát triển phong trào công nhân.",
-      "Sai: Từ năm 1937, Ban Chấp hành Trung ương đã chuyển về hoạt động trực tiếp trong nước chứ không rút lực lượng ra nước ngoài.",
+      "Sai: Ban Chỉ huy ở ngoài tại Ma Cao được lập từ đầu năm 1934; đến năm 1937 Trung ương đã chuyển về hoạt động trực tiếp trong nước.",
       "Sai: Hội nghị vẫn kiên trì kết hợp đấu tranh công khai hợp pháp trên báo chí, nghị trường với củng cố tổ chức bí mật của Đảng."
     ],
     "misconceptionTags": [
@@ -6319,18 +6319,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "giai-doan-1930-1945",
     "question": "Hạn chế nổi bật của Đại hội đại biểu lần thứ I của Đảng (3/1935) do chịu ảnh hưởng tư tưởng \"tả\" khuynh từ Quốc tế Cộng sản thể hiện ở điểm nào?",
     "options": [
-      "Quá nhấn mạnh vào đấu tranh nghị trường và bỏ qua công tác xây dựng Đảng bí mật",
-      "Chỉ tập trung vào khôi phục cơ sở ở Nam Kỳ mà quên mất phong trào Bắc – Trung Kỳ",
+      "Quá nhấn mạnh đấu tranh nghị trường công khai mà xem nhẹ xây dựng Đảng bí mật",
+      "Chỉ chú trọng đấu tranh dân sinh, dân chủ mà tạm gác mục tiêu chống đế quốc",
       "Chưa đặt giải phóng dân tộc lên hàng đầu và chưa chủ trương mở rộng mặt trận đoàn kết",
-      "Đề ra chủ trương liên minh quân sự trực tiếp với các tổ chức phát xít mới xuất hiện"
+      "Chủ trương giải quyết vấn đề dân tộc riêng biệt trong khuôn khổ từng nước Đông Dương"
     ],
     "answer": 2,
     "explanation": "Dù có ý nghĩa to lớn trong việc khôi phục hệ thống tổ chức Đảng, Đại hội lần thứ I (3/1935) vẫn chưa đề ra chủ trương chiến lược sát hợp với thực tiễn thuộc địa. Do còn chịu ảnh hưởng của đường lối \"tả\" khuynh từ Đại hội VI Quốc tế Cộng sản, Đại hội vẫn đặt nặng đấu tranh giai cấp, chưa đặt nhiệm vụ giải phóng dân tộc lên vị trí hàng đầu và chưa chủ trương đoàn kết rộng rãi các giai tầng yêu nước. Hạn chế này phải đến Đại hội VII Quốc tế Cộng sản (7/1935) và giai đoạn sau mới từng bước được khắc phục.",
     "optionRationales": [
       "Sai: Đấu tranh nghị trường chỉ bắt đầu từ cao trào dân chủ 1936–1939; Đại hội I năm 1935 vẫn nặng về tổ chức và đấu tranh bí mật.",
-      "Sai: Đại hội I chú trọng khôi phục tổ chức và phát triển đảng viên trên cả ba kỳ Bắc, Trung, Nam chứ không chỉ riêng Nam Kỳ.",
+      "Sai: Đấu tranh đòi quyền dân sinh, dân chủ trước mắt là chủ trương của giai đoạn 1936–1939, không phải hạn chế của Đại hội I (3/1935).",
       "Đúng: Đại hội I chưa đặt nhiệm vụ giải phóng dân tộc lên hàng đầu và chưa mở rộng khối đại đoàn kết toàn dân do ảnh hưởng \"tả\" khuynh.",
-      "Sai: Đảng Cộng sản Đông Dương kiên quyết đấu tranh chống chủ nghĩa phát xít và nguy cơ chiến tranh đế quốc, không bao giờ liên minh với phát xít."
+      "Sai: Chủ trương giải quyết vấn đề dân tộc trong khuôn khổ từng nước Đông Dương là bước đột phá của Hội nghị Trung ương 8 (5/1941)."
     ],
     "misconceptionTags": [
       "timing-error",
@@ -6351,17 +6351,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "giai-doan-1930-1945",
     "question": "Trong giai đoạn 1936–1939, Đảng đẩy mạnh phong trào báo chí công khai (Dân chúng, Tin tức, Tiền phong, Lao động) nhằm mục đích cốt lõi nào?",
     "options": [
-      "Thu lợi nhuận tài chính từ phát hành để trang trải toàn bộ chi phí vũ trang bí mật",
-      "Thỏa hiệp chính trị với nhà cầm quyền Pháp để đổi lấy ghế đại biểu trong Quốc hội",
-      "Thay thế hoàn toàn vai trò lãnh đạo của mạng lưới chi bộ bí mật trên toàn Đông Dương",
+      "Gây dựng quỹ tài chính công khai phục vụ công tác xây dựng căn cứ du kích ở vùng núi",
+      "Tranh thủ diễn đàn hợp pháp để vận động thành lập chính phủ liên hiệp tư sản ở Pháp",
+      "Chuyển trọng tâm lãnh đạo cách mạng từ hệ thống chi bộ bí mật sang cơ quan tòa soạn",
       "Tuyên truyền chủ trương cách mạng, giác ngộ quần chúng và đấu tranh vạch trần phản động"
     ],
     "answer": 3,
     "explanation": "Lợi dụng việc Chính phủ Mặt trận nhân dân Pháp nới lỏng kiểm duyệt, Đảng đã xuất bản hàng loạt tờ báo công khai bằng tiếng Việt và tiếng Pháp như Dân chúng, Tin tức, Tiền phong, Lao động, Nhành lúa. Mục đích cốt lõi là truyền bá chủ nghĩa Mác – Lênin, phổ biến đường lối của Mặt trận Dân chủ, hướng dẫn quần chúng đấu tranh và vạch trần bộ mặt bọn phản động thuộc địa. Báo chí trở thành vũ khí chính trị sắc bén kết nối Đảng với đông đảo nhân dân.",
     "optionRationales": [
-      "Sai: Báo chí cách mạng thời kỳ này thường xuyên bị chính quyền Pháp phạt tiền, tịch thu, mục tiêu chính trị là tuyên truyền chứ không vì lợi nhuận.",
-      "Sai: Đảng sử dụng báo chí làm công cụ đấu tranh đòi quyền lợi dân sinh, dân chủ chứ không thỏa hiệp chính trị đổi lấy ghế nghị sĩ.",
-      "Sai: Tổ chức Đảng bí mật vẫn giữ vai trò hạt nhân lãnh đạo tối cao; báo chí công khai là mặt trận hỗ trợ mở rộng ảnh hưởng hợp pháp.",
+      "Sai: Giai đoạn 1936–1939 chưa bước vào xây dựng căn cứ du kích vũ trang ở vùng núi; báo chí chủ yếu phục vụ giác ngộ và vận động quần chúng.",
+      "Sai: Đảng tận dụng không gian hợp pháp đòi cải cách dân sinh, dân chủ ở Đông Dương chứ không nhằm lập chính phủ liên hiệp tư sản ở Pháp.",
+      "Sai: Tổ chức Đảng bí mật vẫn giữ vai trò hạt nhân lãnh đạo; báo chí công khai là mặt trận hỗ trợ mở rộng ảnh hưởng hợp pháp.",
       "Đúng: Báo chí công khai giúp tuyên truyền đường lối, nâng cao giác ngộ chính trị của quần chúng và vạch trần âm mưu phản động thuộc địa."
     ],
     "misconceptionTags": [
@@ -6384,17 +6384,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Hoạt động đấu tranh nghị trường của Đảng trong cao trào 1936–1939 (đưa người vào Viện Dân biểu, Hội đồng Quản hạt) đã đạt hiệu quả thiết thực nào?",
     "options": [
       "Mở rộng diễn đàn công khai bênh vực dân nghèo và bác bỏ nhiều đạo luật tăng thuế",
-      "Giành được quyền chi phối toàn bộ bộ máy lập pháp của thực dân tại ba kỳ",
-      "Xóa bỏ hoàn toàn sự thống trị của toàn quyền Pháp tại phủ toàn quyền Đông Dương",
-      "Thiết lập chính quyền liên hiệp dân chủ có quân đội riêng do nhân dân trực tiếp bầu"
+      "Giành được đa số ghế trong bộ máy lập pháp của chính quyền thuộc địa ở ba kỳ",
+      "Buộc chính quyền thực dân Pháp trao quyền tự trị hành chính cho các hội đồng dân biểu",
+      "Đặt nền móng trực tiếp cho sự ra đời của Chính phủ Liên bang Cộng hòa Dân chủ"
     ],
     "answer": 0,
     "explanation": "Trong giai đoạn 1936–1939, Đảng vận động đưa người của Mặt trận Dân chủ Đông Dương hoặc người có xu hướng tiến bộ ra ứng cử vào Viện Dân biểu Bắc Kỳ, Trung Kỳ và Hội đồng Quản hạt Nam Kỳ. Dù không nắm quyền chi phối bộ máy thực dân, các đại biểu đã biến nghị trường thành diễn đàn công khai để bênh vực quyền lợi quần chúng, tố cáo tham nhũng và đấu tranh bác bỏ dự án tăng thuế vô lý (như dự án thuế thân năm 1938 ở Bắc Kỳ). Điều này góp phần nâng cao uy tín của Đảng.",
     "optionRationales": [
       "Đúng: Đấu tranh nghị trường giúp tạo diễn đàn công khai bảo vệ đời sống dân nghèo và góp phần đánh bại các dự án tăng thuế bất hợp lý.",
-      "Sai: Chính quyền thuộc địa luôn khống chế cơ chế bầu cử nên Mặt trận Dân chủ chỉ giành một số ghế đại biểu chứ không chi phối toàn bộ nghị trường.",
-      "Sai: Hoạt động nghị trường giai đoạn này chỉ đòi cải cách dân sinh, dân chủ trong khuôn khổ thuộc địa, chưa lật đổ được chế độ toàn quyền Pháp.",
-      "Sai: Việc thiết lập chính quyền cách mạng nhân dân mới chỉ diễn ra sau thắng lợi của cuộc Tổng khởi nghĩa Tháng Tám năm 1945."
+      "Sai: Chính quyền thuộc địa khống chế chặt cơ chế bầu cử nên Mặt trận Dân chủ chỉ giành được một số ghế đại biểu chứ không chiếm đa số ở ba kỳ.",
+      "Sai: Các viện dân biểu và hội đồng quản hạt chỉ mang tính tư vấn hạn chế, chưa giành được quyền tự trị hành chính từ chính quyền Pháp.",
+      "Sai: Khẩu hiệu Chính phủ Liên bang Cộng hòa Dân chủ Đông Dương do Hội nghị Trung ương 6 (11/1939) đề ra khi chuyển hướng sang giải phóng dân tộc."
     ],
     "misconceptionTags": [
       null,
@@ -6418,7 +6418,7 @@ window.QUIZ_DATA.lsd.push(
       "Khởi đầu trực tiếp cho phong trào đánh đuổi phát xít Nhật giành chính quyền ở Hà Nội",
       "Đỉnh cao của đấu tranh công khai hợp pháp đòi tự do, dân chủ, cơm áo ở Bắc Kỳ",
       "Mốc chuyển hướng từ đấu tranh chính trị hòa bình sang tổng khởi nghĩa vũ trang",
-      "Lần đầu tiên các tổ chức cộng sản bí mật chấp nhận giải tán để hoạt động hợp pháp"
+      "Bước đầu thành lập Mặt trận Việt Minh nhằm tập hợp lực lượng yêu nước tại Bắc Kỳ"
     ],
     "answer": 1,
     "explanation": "Ngày 1/5/1938, dưới sự lãnh đạo khéo léo của Đảng, khoảng 25.000 quần chúng gồm công nhân, nông dân, trí thức, tiểu thương, phụ nữ đã tập trung mít tinh công khai tại khu Đấu Xảo (Hà Nội). Đây là cuộc biểu dương lực lượng công khai, hợp pháp lớn nhất thời kỳ 1936–1939 ở Bắc Kỳ, khẳng định uy tín sâu rộng của Mặt trận Dân chủ Đông Dương. Sự kiện này hoàn toàn mang tính chất chính trị dân chủ hòa bình, chưa chuyển sang bạo lực vũ trang.",
@@ -6426,7 +6426,7 @@ window.QUIZ_DATA.lsd.push(
       "Sai: Cao trào kháng Nhật và cuộc khởi nghĩa giành chính quyền ở Hà Nội chỉ diễn ra vào năm 1945, không phải ngày 1/5/1938.",
       "Đúng: Cuộc mít tinh tại khu Đấu Xảo ngày 1/5/1938 là đỉnh cao biểu dương lực lượng công khai, hợp pháp đòi quyền dân sinh, dân chủ ở Bắc Kỳ.",
       "Sai: Chủ trương chuyển sang chuẩn bị khởi nghĩa vũ trang chỉ bắt đầu từ Hội nghị Trung ương 6 tháng 11/1939 khi chiến tranh bùng nổ.",
-      "Sai: Đảng luôn duy trì chặt chẽ hệ thống tổ chức bí mật làm nòng cốt lãnh đạo, chưa bao giờ giải tán tổ chức bí mật."
+      "Sai: Mặt trận Việt Nam Độc lập Đồng minh (Việt Minh) được quyết định thành lập tại Hội nghị Trung ương 8 tháng 5/1941 ở Pác Bó."
     ],
     "misconceptionTags": [
       "timing-error",
@@ -6448,7 +6448,7 @@ window.QUIZ_DATA.lsd.push(
     "question": "So sánh việc xác định kẻ thù trước mắt giữa cao trào 1930–1931 và cuộc vận động 1936–1939 phản ánh năng lực tư duy chiến lược nào của Đảng?",
     "options": [
       "Sự thay đổi mục tiêu chiến lược cơ bản từ chủ nghĩa xã hội sang cộng hòa tư sản",
-      "Sự phủ định hoàn toàn vai trò của công – nông để chuyển giao lãnh đạo cho tư sản",
+      "Xu hướng mở rộng vai trò lãnh đạo cách mạng sang cho giai cấp tư sản dân tộc",
       "Khả năng phân hóa kẻ thù sắc bén dựa trên tương quan lực lượng thực tế từng lúc",
       "Khuynh hướng nhượng bộ nguyên tắc độc lập dân tộc khi tình hình quốc tế biến động"
     ],
@@ -6479,17 +6479,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Nhận định \"cuộc dân tộc giải phóng không nhất thiết phải kết chặt với cuộc cách mạng điền địa\" trong văn kiện tháng 10/1936 tạo bước đột phá lý luận gì so với Luận cương 10/1930?",
     "options": [
-      "Khẳng định cách mạng ruộng đất hoàn toàn không còn vai trò trong cách mạng Việt Nam",
-      "Đưa nhiệm vụ giải quyết ruộng đất trở thành điều kiện tiên quyết của mọi cuộc khởi nghĩa",
-      "Từ bỏ hẳn nguyên tắc liên minh giữa công nhân và nông dân trong chiến lược cách mạng",
+      "Khẳng định nhiệm vụ cách mạng ruộng đất đã được giải quyết xong ở giai đoạn trước",
+      "Khẳng định giải quyết ruộng đất là điều kiện tiên quyết cho thắng lợi giải phóng dân tộc",
+      "Chuyển trọng tâm chiến lược từ liên minh công – nông sang liên minh tư sản – tiểu tư sản",
       "Khắc phục tư duy giáo điều máy móc, xác lập quan hệ linh hoạt giữa dân tộc và dân chủ"
     ],
     "answer": 3,
     "explanation": "Luận cương chính trị tháng 10/1930 từng xem hai vấn đề phản đế và điền địa phải \"khăng khít\" đồng thời, dễ dẫn tới cứng nhắc khi tập hợp lực lượng dân tộc. Văn kiện Chung quanh vấn đề chiến sách mới (10/1936) phá vỡ cách hiểu máy móc đó, chỉ ra tùy tình hình từng giai đoạn mà ưu tiên nhiệm vụ này hay khác nhằm phục vụ mục tiêu tối cao. Đây là tiền đề lý luận trực tiếp giúp Đảng chuyển hướng giải phóng dân tộc lên hàng đầu trong giai đoạn 1939–1945.",
     "optionRationales": [
-      "Sai: Văn kiện vẫn thừa nhận vai trò quan trọng của vấn đề ruộng đất, chỉ không buộc hai nhiệm vụ lúc nào cũng phải giải quyết song hành cứng nhắc.",
-      "Sai: Ngược lại, quan điểm coi điền địa là điều kiện bắt buộc song hành chính là hạn chế cũ mà văn kiện tháng 10/1936 đang phê phán và khắc phục.",
-      "Sai: Văn kiện nhằm mở rộng khối đoàn kết toàn dân xung quanh hạt nhân công – nông, không hề từ bỏ liên minh công – nông.",
+      "Sai: Nhiệm vụ cách mạng ruộng đất chưa được giải quyết xong năm 1936; văn kiện chỉ linh hoạt chưa đặt cứng nhắc song hành trong từng bước.",
+      "Sai: Quan điểm coi điền địa là điều kiện bắt buộc song hành chính là hạn chế cũ của *Luận cương* 10/1930 mà văn kiện 10/1936 đang khắc phục.",
+      "Sai: Văn kiện nhằm mở rộng khối đoàn kết toàn dân quanh nền tảng công – nông, không chuyển trọng tâm sang tư sản – tiểu tư sản.",
       "Đúng: Nhận định này phá vỡ tính giáo điều máy móc của Luận cương 1930, mở đường giải quyết linh hoạt mối quan hệ giữa dân tộc và dân chủ."
     ],
     "misconceptionTags": [
@@ -6512,17 +6512,17 @@ window.QUIZ_DATA.lsd.push(
     "question": "Tại sao trong cao trào dân chủ 1936–1939, việc kết hợp tổ chức bí mật với hoạt động công khai lại là nguyên tắc sống còn đối với Đảng?",
     "options": [
       "Tổ chức bí mật giữ vững hạt nhân lãnh đạo, còn công khai giúp mở rộng ảnh hưởng sâu rộng",
-      "Hoạt động bí mật dùng để thu hẹp phong trào, còn công khai thay thế hoàn toàn chức năng Đảng",
-      "Thực dân Pháp đã công nhận tính hợp pháp của Đảng nên chỉ cần duy trì nhóm bí mật hình thức",
-      "Tổ chức bí mật chủ yếu phục vụ ngoại giao, còn công khai trực tiếp lãnh đạo khởi nghĩa vũ trang"
+      "Hoạt động công khai giữ vai trò chỉ đạo trung tâm, còn bí mật chỉ mang tính hỗ trợ phụ",
+      "Pháp tạm thời công nhận tư cách hợp pháp của Đảng nên hoạt động bí mật được thu gọn lại",
+      "Tổ chức bí mật chuẩn bị khởi nghĩa vũ trang, còn công khai đấu tranh lật đổ bộ máy thuộc địa"
     ],
     "answer": 0,
     "explanation": "Dù Chính phủ Mặt trận nhân dân Pháp nới lỏng một số quyền tự do, Đảng Cộng sản Đông Dương vẫn chưa được công nhận hợp pháp và luôn đứng trước nguy cơ đàn áp bất ngờ. Do đó, giữ vững bộ máy tổ chức bí mật bảo đảm cho Đảng không bị tê liệt khi địch trở mặt (như thực tế tháng 9/1939). Đồng thời, tranh thủ hoạt động công khai, hợp pháp qua báo chí, hội ái hữu, nghị trường giúp Đảng thâm nhập sâu rộng và tổ chức hàng triệu quần chúng.",
     "optionRationales": [
       "Đúng: Sự kết hợp này vừa bảo toàn lực lượng nòng cốt bí mật trước đàn áp, vừa tận dụng không gian hợp pháp để tập hợp đông đảo quần chúng.",
-      "Sai: Hoạt động bí mật nhằm bảo vệ an toàn hạt nhân lãnh đạo để thúc đẩy phong trào, không nhằm thu hẹp hay để công khai thay thế Đảng.",
+      "Sai: Tổ chức bí mật mới là hạt nhân chỉ đạo trung tâm bảo đảm an toàn cho Đảng; hoạt động công khai hỗ trợ mở rộng ảnh hưởng quần chúng.",
       "Sai: Chính quyền thuộc địa Pháp chưa từng công nhận Đảng Cộng sản Đông Dương là chính đảng hợp pháp trong giai đoạn 1936–1939.",
-      "Sai: Giai đoạn 1936–1939 chưa phát động khởi nghĩa vũ trang; hoạt động công khai tập trung đấu tranh chính trị hòa bình đòi dân sinh, dân chủ."
+      "Sai: Giai đoạn 1936–1939 chưa phát động khởi nghĩa vũ trang; hoạt động công khai tập trung đấu tranh chính trị đòi dân sinh, dân chủ."
     ],
     "misconceptionTags": [
       null,
@@ -6543,18 +6543,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Bối cảnh ra đời tác phẩm \"Tự chỉ trích\" (7/1939) nhân kiểm điểm thất bại bầu cử Hội đồng Quản hạt Nam Kỳ (4/1939) gợi mở bài học xây dựng Đảng nào?",
     "options": [
-      "Giấu kín các hạn chế nội bộ để giữ nguyên uy tín của người lãnh đạo trước dư luận",
+      "Chỉ kiểm điểm nội bộ trong cấp lãnh đạo nhằm tránh làm xao động tinh thần quần chúng",
       "Dũng cảm nhìn thẳng khuyết điểm, phê bình thẳng thắn để uốn nắn cả lệch lạc \"tả\" lẫn \"hữu\"",
-      "Chấp nhận hợp nhất tư tưởng với mọi nhóm chính trị đối lập để giành thắng lợi trong bầu cử",
-      "Kỷ luật toàn bộ cán bộ địa phương mỗi khi phong trào quần chúng gặp khó khăn hay thất bại"
+      "Liên minh không điều kiện với các nhóm Tơrốtkít nhằm mở rộng phiếu bầu tại Nam Kỳ",
+      "Chủ yếu nhấn mạnh phê phán lệch lạc \"hữu\" khuynh mà chưa lưu tâm khắc phục tư tưởng \"tả\""
     ],
     "answer": 1,
     "explanation": "Sau khi ứng cử viên của Đảng không đạt kết quả mong muốn trong cuộc bầu cử Hội đồng Quản hạt Nam Kỳ (4/1939), Nguyễn Văn Cừ viết Tự chỉ trích chỉ rõ khuyết điểm cô độc hẹp hòi (\"tả\" khuynh) và xu hướng thỏa hiệp vô nguyên tắc với nhóm đối lập (\"hữu\" khuynh). Bài học còn nguyên giá trị ngày nay là tinh thần tự phê bình và phê bình công khai, thẳng thắn, có tính xây dựng. Nhờ kịp thời tự sửa chữa, Đảng tránh được chia rẽ và củng cố sức mạnh trước bước ngoặt mới.",
     "optionRationales": [
-      "Sai: Nguyễn Văn Cừ phê phán mạnh mẽ thái độ giấu giếm khuyết điểm, khẳng định công khai tự chỉ trích mới là quy luật giúp Đảng trưởng thành.",
+      "Sai: Nguyễn Văn Cừ khẳng định phải công khai tự phê bình rộng rãi trước Đảng và quần chúng thì mới kịp thời sửa chữa sai lầm.",
       "Đúng: Tác phẩm khẳng định phải thẳng thắn tự phê bình, chỉ rõ sai lầm để kịp thời uốn nắn đồng thời hai khuynh hướng \"tả\" và \"hữu\" trong Đảng.",
-      "Sai: Đảng chủ trương liên minh có nguyên tắc, kiên quyết vạch trần các nhóm phản cách mạng hay Tơrốtkít phá hoại chứ không hợp nhất tư tưởng.",
-      "Sai: Tự phê bình hướng tới giúp cán bộ nhận rõ sai lầm để sửa chữa và đoàn kết hơn, không phải áp đặt kỷ luật cực đoan làm mất tinh thần."
+      "Sai: Đảng chủ trương liên minh có nguyên tắc, kiên quyết đấu tranh vạch trần các nhóm Tơrốtkít phá hoại chứ không liên minh vô điều kiện.",
+      "Sai: Tác phẩm *Tự chỉ trích* phê phán đồng thời cả sai lầm cô độc hẹp hòi (\"tả\" khuynh) lẫn thỏa hiệp vô nguyên tắc (\"hữu\" khuynh)."
     ],
     "misconceptionTags": [
       "reversal",
@@ -6575,10 +6575,10 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Từ nguyên nhân tan rã nhanh chóng của chính quyền Xô viết Nghệ – Tĩnh (1930–1931), bài học thực tiễn nào có giá trị cho nghệ thuật giành và giữ chính quyền?",
     "options": [
-      "Nên phát động khởi nghĩa ngay khi một vài tỉnh nổi dậy mà không cần chờ chuẩn bị cả nước",
+      "Nên sớm phát động khởi nghĩa ở từng địa phương thuận lợi trước khi chuẩn bị cả nước",
       "Chỉ cần tổ chức nông dân nghèo là đủ sức chống lại bộ máy quân sự hiện đại của đế quốc",
       "Cần liên minh rộng rãi ngoài công – nông, chuẩn bị đồng bộ và chờ đúng thời cơ cả nước",
-      "Tránh sử dụng lực lượng vũ trang tự vệ mà chỉ dùng biểu tình hòa bình để giữ chính quyền"
+      "Nên tập trung đấu tranh trên nghị trường hợp pháp thay vì tổ chức chính quyền cơ sở"
     ],
     "answer": 2,
     "explanation": "Chính quyền Xô viết Nghệ – Tĩnh ra đời mạnh mẽ nhưng chỉ tồn tại cục bộ ở một số xã thuộc hai tỉnh, chưa có sự phối hợp đồng bộ cả nước và chưa tranh thủ rộng rãi các tầng lớp trung gian. Vì vậy, thực dân Pháp dễ dàng tập trung quân đội từ nơi khác đến dập tắt phong trào. Kinh nghiệm đau xót này giúp Đảng rút ra bài học phải xây dựng mặt trận dân tộc rộng lớn, chuẩn bị chu đáo lực lượng chính trị – vũ trang và chớp thời cơ trên phạm vi toàn quốc năm 1945.",
@@ -6586,7 +6586,7 @@ window.QUIZ_DATA.lsd.push(
       "Sai: Khởi nghĩa cục bộ khi nơi khác chưa sẵn sàng khiến địch dễ dồn lực đàn áp, đúng như hạn chế đã bộc lộ ở Nghệ – Tĩnh năm 1930–1931.",
       "Sai: Dù liên minh công – nông là gốc nhưng để đánh thắng đế quốc cần mở rộng sang tiểu tư sản, trí thức, tư sản dân tộc và địa chủ yêu nước.",
       "Đúng: Sự tan rã của Xô viết Nghệ – Tĩnh cho thấy muốn giữ chính quyền phải đoàn kết toàn dân, chuẩn bị lực lượng đồng bộ và chọn đúng thời cơ.",
-      "Sai: Trước sự đàn áp bằng vũ lực của thực dân, quần chúng bắt buộc phải xây dựng lực lượng vũ trang kết hợp với đấu tranh chính trị."
+      "Sai: Đấu tranh nghị trường chỉ phù hợp sách lược 1936–1939; khi thời cơ giành chính quyền đến cần kết hợp lực lượng chính trị và vũ trang."
     ],
     "misconceptionTags": [
       "reversal",
@@ -6607,7 +6607,7 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Vì sao dù chưa giành được độc lập, cuộc vận động dân chủ 1936–1939 vẫn được coi là \"cuộc tổng diễn tập lần thứ hai\" cho Cách mạng Tháng Tám 1945?",
     "options": [
-      "Vì đã tiêu diệt được toàn bộ bộ máy hành chính cấp cơ sở của thực dân Pháp ở nông thôn",
+      "Vì đã làm tan rã bộ máy hành chính cấp cơ sở của chính quyền Pháp tại nhiều tỉnh nông thôn",
       "Vì đã thử nghiệm thành công chiến lược chiến tranh du kích dài ngày ở vùng núi phía Bắc",
       "Vì đã thành lập xong quân đội chính quy thống nhất sẵn sàng giải giáp phát xít Nhật",
       "Vì đã xây dựng đội quân chính trị quần chúng đông đảo và rèn luyện nghệ thuật lãnh đạo"
@@ -6615,7 +6615,7 @@ window.QUIZ_DATA.lsd.push(
     "answer": 3,
     "explanation": "Nếu cao trào 1930–1931 (\"tổng diễn tập lần thứ nhất\") tôi luyện bản lĩnh đấu tranh cách mạng và liên minh công – nông, thì cuộc vận động 1936–1939 giúp Đảng giác ngộ và tập hợp một \"đội quân chính trị quần chúng\" lên đến hàng triệu người khắp Bắc, Trung, Nam. Cán bộ đảng viên trưởng thành vượt bậc về năng lực vận động công khai, kết hợp bí mật, đấu tranh báo chí và nghị trường. Chính lực lượng quần chúng hùng hậu này là nền tảng trực tiếp chuyển sang thời kỳ giải phóng dân tộc 1939–1945.",
     "optionRationales": [
-      "Sai: Việc làm tan rã bộ máy cai trị của Pháp ở nông thôn chỉ diễn ra ở Nghệ – Tĩnh năm 1930–1931 và cao trào kháng Nhật năm 1945.",
+      "Sai: Việc làm tan rã bộ máy cai trị của Pháp ở nông thôn diễn ra ở Nghệ – Tĩnh năm 1930–1931 và cao trào kháng Nhật năm 1945.",
       "Sai: Chiến tranh du kích vùng núi là đặc trưng của giai đoạn 1941–1945 (Bắc Sơn, Cao – Bắc – Lạng), không phải thời kỳ 1936–1939.",
       "Sai: Đội Việt Nam Tuyên truyền Giải phóng quân thành lập tháng 12/1944 và Việt Nam Giải phóng quân ra đời tháng 5/1945.",
       "Đúng: Giai đoạn 1936–1939 tôi luyện đội ngũ cán bộ và xây dựng được lực lượng chính trị quần chúng hùng hậu, tạo tiền đề cho Cách mạng Tháng Tám."
@@ -6641,7 +6641,7 @@ window.QUIZ_DATA.lsd.push(
     "options": [
       "Chính phủ Liên bang Cộng hòa Dân chủ Đông Dương",
       "Chính quyền quân chủ lập hiến của triều đình Huế",
-      "Chính phủ Việt Nam Cộng hòa độc lập hoàn toàn",
+      "Chính phủ Việt Nam Dân chủ Cộng hòa lâm thời",
       "Chính quyền Liên bang Cộng hòa Xô viết Đông Dương"
     ],
     "answer": 0,
@@ -6649,7 +6649,7 @@ window.QUIZ_DATA.lsd.push(
     "optionRationales": [
       "Đúng: Hội nghị Trung ương 6 (11/1939) đề ra mục tiêu lập Chính phủ Liên bang Cộng hòa Dân chủ Đông Dương thay cho chính quyền Xô viết.",
       "Sai: Đảng chủ trương đánh đổ chế độ phong kiến tay sai, hoàn toàn không chấp nhận duy trì mô hình quân chủ lập hiến của nhà Nguyễn.",
-      "Sai: Tên gọi Việt Nam Cộng hòa là của chính quyền miền Nam Việt Nam do Mỹ dựng lên năm 1955, hoàn toàn khác chủ trương năm 1939.",
+      "Sai: Mô hình nước Việt Nam Dân chủ Cộng hòa được xác lập từ Hội nghị Trung ương 8 (5/1941) và thành lập Chính phủ lâm thời tháng 8/1945.",
       "Sai: Chính khái niệm \"Xô viết\" bị Hội nghị Trung ương 6 tạm gác lại nhằm mở rộng tối đa khối đoàn kết các giai tầng yêu nước."
     ],
     "misconceptionTags": [
@@ -6799,7 +6799,7 @@ window.QUIZ_DATA.lsd.push(
     "tag": "giai-doan-1930-1945",
     "question": "So với Hội nghị Trung ương 6 (11/1939), điểm phát triển đột phá nhất của Hội nghị Trung ương 8 (5/1941) về vấn đề dân tộc là gì?",
     "options": [
-      "Chủ trương gộp chung ba nước Đông Dương thành một tỉnh tự trị thuộc liên bang mới",
+      "Tiếp tục giữ mô hình mặt trận chung thống nhất cho cả ba nước Đông Dương",
       "Giải quyết vấn đề dân tộc trong khuôn khổ từng nước theo nguyên tắc dân tộc tự quyết",
       "Chờ cách mạng ở nước Pháp thành công trước rồi mới phát động giải phóng ở Việt Nam",
       "Đặt lại khẩu hiệu cách mạng ruộng đất lên vị trí ngang bằng với giải phóng dân tộc"
@@ -6807,7 +6807,7 @@ window.QUIZ_DATA.lsd.push(
     "answer": 1,
     "explanation": "Nếu Hội nghị Trung ương 6 (11/1939) vẫn đặt vấn đề giải phóng dân tộc và thành lập mặt trận trong phạm vi chung toàn Đông Dương, thì Hội nghị Trung ương 8 (5/1941) dưới sự chủ trì của Nguyễn Ái Quốc đã có bước phát triển vượt bậc. Hội nghị quyết định giải quyết vấn đề dân tộc trong khuôn khổ từng nước Đông Dương, thực thi chính sách \"dân tộc tự quyết\" và lập riêng ở Việt Nam Mặt trận Việt Minh. Chủ trương sáng tạo này khơi dậy mạnh mẽ tinh thần tự hào dân tộc ở mỗi nước.",
     "optionRationales": [
-      "Sai: Hội nghị Trung ương 8 xóa bỏ cách tiếp cận rập khuôn gộp chung để tôn trọng độc lập, quyền tự quyết riêng của từng dân tộc Việt, Miên, Lào.",
+      "Sai: Mô hình mặt trận chung toàn Đông Dương là chủ trương của Hội nghị Trung ương 6 (11/1939) và Trung ương 7 (11/1940), đến Trung ương 8 đã đổi mới.",
       "Đúng: Hội nghị Trung ương 8 đột phá khi giải quyết vấn đề dân tộc trong phạm vi từng nước Đông Dương theo nguyên tắc dân tộc tự quyết.",
       "Sai: Nguyễn Ái Quốc nhấn mạnh tinh thần tự lực tự cường, chủ động đánh Pháp – Nhật giành độc lập chứ không ỷ lại chờ cách mạng Pháp.",
       "Sai: Hội nghị Trung ương 8 kiên quyết tạm gác khẩu hiệu cách mạng ruộng đất để tập trung tối đa cho nhiệm vụ giải phóng dân tộc."
@@ -6863,9 +6863,9 @@ window.QUIZ_DATA.lsd.push(
     "tag": "giai-doan-1930-1945",
     "question": "Trong \"Đề cương về văn hóa Việt Nam\" (2/1943) do Tổng Bí thư Trường Chinh soạn thảo, Đảng xác định mặt trận văn hóa giữ vị trí như thế nào?",
     "options": [
-      "Hoạt động nghệ thuật thuần túy đứng ngoài các xung đột chính trị và kinh tế thời chiến",
-      "Nhiệm vụ phụ trợ chỉ nên triển khai sau khi đất nước đã giành được độc lập hoàn toàn",
-      "Lĩnh vực đặc thù do giới trí thức tự do điều hành không cần sự lãnh đạo của tổ chức Đảng",
+      "Hoạt động sáng tạo nghệ thuật độc lập nhằm tránh đụng chạm tới lĩnh vực chính trị",
+      "Nhiệm vụ dự phòng chỉ cần triển khai sau khi hoàn thành khởi nghĩa giành chính quyền",
+      "Mặt trận riêng của giới văn nghệ sĩ vận hành độc lập ngoài sự lãnh đạo của Đảng",
       "Một trong ba mặt trận cách mạng quan trọng bên cạnh mặt trận kinh tế và chính trị"
     ],
     "answer": 3,
@@ -6873,7 +6873,7 @@ window.QUIZ_DATA.lsd.push(
     "optionRationales": [
       "Sai: Đề cương bác bỏ quan điểm \"nghệ thuật vị nghệ thuật\", khẳng định văn hóa gắn bó hữu cơ với cuộc đấu tranh chính trị giải phóng dân tộc.",
       "Sai: Đảng chủ trương triển khai đấu tranh trên mặt trận văn hóa ngay từ trong lòng chế độ cũ để mở đường cho cuộc khởi nghĩa giành độc lập.",
-      "Sai: Đề cương nêu rõ cách mạng văn hóa phải chịu sự lãnh đạo chặt chẽ của Đảng theo lập trường cách mạng của giai cấp công nhân.",
+      "Sai: Đề cương nêu rõ cách mạng văn hóa phải đặt dưới sự lãnh đạo chặt chẽ của Đảng theo lập trường cách mạng của giai cấp công nhân.",
       "Đúng: Đề cương 1943 xác định mặt trận văn hóa là một trong ba mặt trận cách mạng cốt yếu ngang với kinh tế và chính trị."
     ],
     "misconceptionTags": [
@@ -6959,18 +6959,18 @@ window.QUIZ_DATA.lsd.push(
     "tag": "giai-doan-1930-1945",
     "question": "Trong Tổng khởi nghĩa tháng 8/1945, thắng lợi nối tiếp tại Hà Nội (19/8), Huế (23/8) và Sài Gòn (25/8) có vai trò quyết định vì sao?",
     "options": [
-      "Cắt đứt tuyến đường biển khiến quân Đồng minh không thể đổ bộ vào Đông Dương",
-      "Được sự chi viện trực tiếp bằng không quân của quân đội Mỹ và Liên Xô ngay tại chỗ",
+      "Ngăn chặn kịp thời cuộc tiến công phản kích quy mô lớn của quân Pháp ở ba miền",
+      "Chuyển hóa nhanh chóng chiến tranh du kích vùng núi thành chiến tranh chính quy",
       "Đánh sụp đầu não chính quyền địch ở khắp ba miền, tạo đà quyết định thắng lợi chung",
-      "Buộc quân đội Pháp phải ngay lập tức ký hiệp định công nhận nền độc lập của Việt Nam"
+      "Buộc chính quyền Nhật và tay sai ký hiệp ước chính thức công nhận nền độc lập"
     ],
     "answer": 2,
     "explanation": "Hà Nội là trung tâm chính trị – hành chính lớn nhất Bắc Kỳ, Huế là kinh đô và sào huyệt triều đình nhà Nguyễn, còn Sài Gòn là trung tâm kinh tế – chính trị trọng yếu nhất Nam Kỳ. Thắng lợi nhanh chóng ở cả ba đô thị đầu não này chỉ trong một tuần đã làm tê liệt toàn bộ bộ máy thống trị của phát xít Nhật và tay sai. Sự kiện này tạo hiệu ứng lan tỏa quyết định giúp phần lớn các tỉnh còn lại nhanh chóng giành chính quyền trọn vẹn.",
     "optionRationales": [
-      "Sai: Quân đội Đồng minh vẫn chuẩn bị tiến vào Đông Dương giải giáp quân Nhật theo quyết định của Hội nghị Pốtxđam chứ không bị chặn đường biển.",
-      "Sai: Cách mạng Tháng Tám thắng lợi hoàn toàn bằng sức mạnh tự lực của toàn dân Việt Nam dưới sự lãnh đạo của Đảng, không có không quân nước ngoài chi viện.",
+      "Sai: Thực dân Pháp quay lại tiến công quy mô lớn ở Nam Bộ từ tháng 9/1945 và toàn quốc từ tháng 12/1946, sau Cách mạng Tháng Tám.",
+      "Sai: Chiến tranh chính quy quy mô lớn phát triển trong giai đoạn sau của kháng chiến chống Pháp (1950–1954), không phải tháng 8/1945.",
       "Đúng: Thắng lợi ở Hà Nội, Huế, Sài Gòn đánh gục ba trung tâm quyền lực của địch tại ba miền, quyết định thắng lợi chung trên cả nước.",
-      "Sai: Sau Cách mạng Tháng Tám, thực dân Pháp vẫn âm mưu quay lại xâm lược nước ta lần thứ hai chứ không ký hiệp định công nhận độc lập ngay."
+      "Sai: Trước sức ép của quần chúng cách mạng, bộ máy Nhật – tay sai sụp đổ và tê liệt chứ không ký hiệp ước công nhận độc lập Việt Nam."
     ],
     "misconceptionTags": [
       "concept-confusion",
@@ -7055,7 +7055,7 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Tại sao Hội nghị Trung ương 8 (5/1941) đặt tên các đoàn thể quần chúng là \"Hội Cứu quốc\" thay vì \"Công hội Đỏ\", \"Nông hội Đỏ\" như năm 1930?",
     "options": [
-      "Do muốn che giấu hoàn toàn mục tiêu chính trị trước cơ quan mật thám của phát xít Nhật",
+      "Nhằm giữ bí mật mục tiêu cách mạng trước sự truy lùng của mật thám Nhật – Pháp",
       "Nhằm đặt tiêu chí yêu nước cứu nước lên hàng đầu, mở rộng tối đa khối đoàn kết toàn dân",
       "Vì các tầng lớp công nhân và nông dân không còn đóng vai trò nòng cốt trong cách mạng",
       "Để đáp ứng yêu cầu pháp lý do chính quyền bảo hộ Pháp đặt ra cho các hội đoàn hợp pháp"
@@ -7063,7 +7063,7 @@ window.QUIZ_DATA.lsd.push(
     "answer": 1,
     "explanation": "Trước đó, các tên gọi \"Công hội Đỏ\", \"Nông hội Đỏ\" mang sắc thái đấu tranh giai cấp đậm nét, khiến một bộ phận tầng lớp trung gian, tiểu tư sản, địa chủ yêu nước e ngại khi tiếp cận cách mạng. Chuyển sang hệ thống \"Hội Cứu quốc\" (Thanh niên Cứu quốc, Phụ nữ Cứu quốc, Nông dân Cứu quốc...) giúp làm rõ mẫu số chung thiêng liêng nhất là cứu nước khỏi họa Pháp – Nhật. Nhờ đó, Mặt trận Việt Minh phát triển thần tốc thành lực lượng của cả dân tộc.",
     "optionRationales": [
-      "Sai: Chữ \"Cứu quốc\" nêu rõ công khai mục tiêu đánh đuổi ngoại xâm giành độc lập, không phải nhằm che giấu mục tiêu chính trị trước mật thám.",
+      "Sai: Chữ \"Cứu quốc\" nêu bật công khai mục tiêu đánh đuổi ngoại xâm giành độc lập, không phải nhằm che giấu mục tiêu trước mật thám.",
       "Đúng: Đổi thành \"Hội Cứu quốc\" nhằm nêu bật ngọn cờ yêu nước trên hết, xóa rào cản e ngại để quy tụ cả các tầng lớp trung gian tham gia.",
       "Sai: Liên minh công – nông vẫn là nền tảng cốt lõi của Mặt trận Việt Minh; việc đổi tên nhằm mở rộng vòng liên minh rộng hơn xung quanh hạt nhân đó.",
       "Sai: Từ tháng 9/1939 Đảng và các tổ chức cách mạng đã bị Pháp đặt ra ngoài vòng pháp luật, hoàn toàn không có chuyện đăng ký pháp lý với Pháp."
@@ -7088,9 +7088,9 @@ window.QUIZ_DATA.lsd.push(
     "question": "Việc Chỉ thị ngày 12/3/1945 chuyển khẩu hiệu từ \"Đánh đuổi Pháp – Nhật\" sang \"Đánh đuổi phát xít Nhật\" có giá trị chiến lược nào?",
     "options": [
       "Khẳng định thực dân Pháp đã trở thành đồng minh chiến lược lâu dài của Việt Nam",
-      "Giúp nhân dân Việt Nam chuyển hẳn sang đấu tranh hòa bình thay cho chuẩn bị vũ trang",
+      "Tạo điều kiện chuyển trọng tâm sang đấu tranh chính trị hòa bình thay cho vũ trang",
       "Tránh dàn trải mũi nhọn, cô lập kẻ thù nguy hiểm nhất và tranh thủ lực lượng chống Nhật",
-      "Xác nhận Nhật Bản sẽ sớm rút quân khỏi Đông Dương mà không cần tiến hành khởi nghĩa"
+      "Chuyển trọng tâm chiến lược sang chờ đợi quân Đồng minh đánh bại phát xít Nhật"
     ],
     "answer": 2,
     "explanation": "Đêm 9/3/1945, Nhật nổ súng đảo chính lật đổ Pháp để độc chiếm Đông Dương, làm kẻ thù trước mắt thay đổi nhanh chóng chỉ sau một đêm. Kịp thời chuyển khẩu hiệu sang \"Đánh đuổi phát xít Nhật\" giúp cách mạng không dàn trải mũi nhọn, tập trung mọi sức mạnh cô lập phát xít Nhật, đồng thời có thể tranh thủ hoặc trung lập hóa những người Pháp kháng chiến chống Nhật. Phản ứng nhạy bén này tạo nên bước ngoặt quan trọng đưa cao trào kháng Nhật bùng lên mạnh mẽ.",
@@ -7098,7 +7098,7 @@ window.QUIZ_DATA.lsd.push(
       "Sai: Chỉ thị vẫn cảnh giác trước âm mưu quay trở lại xâm lược của thực dân Pháp và tuyệt đối không coi Pháp là đồng minh lâu dài.",
       "Sai: Ngược lại, Chỉ thị phát động cao trào kháng Nhật cứu nước bằng chiến tranh du kích cục bộ và khởi nghĩa từng phần chuẩn bị Tổng khởi nghĩa.",
       "Đúng: Điều chỉnh khẩu hiệu kịp thời giúp tập trung mũi nhọn vào kẻ thù chính trước mắt là phát xít Nhật và tranh thủ thêm lực lượng chống Nhật.",
-      "Sai: Đảng khẳng định phải tự lực vùng dậy khởi nghĩa đánh đổ ách phát xít Nhật chứ không bao giờ chờ đợi Nhật tự nguyện rút quân."
+      "Sai: Đảng khẳng định phải tự lực vùng dậy khởi nghĩa đánh đổ ách phát xít Nhật chứ không thụ động chờ quân Đồng minh giải phóng hộ."
     ],
     "misconceptionTags": [
       "reversal",
@@ -7119,17 +7119,17 @@ window.QUIZ_DATA.lsd.push(
     "tag": "van-dung-cao",
     "question": "Trong Tổng khởi nghĩa tháng 8/1945, chỉ đạo \"đánh chiếm ngay những nơi chắc thắng, không kể thành phố hay nông thôn\" và phối hợp quân sự – chính trị giải quyết bài toán nào?",
     "options": [
-      "Ngăn chặn từ xa mọi cuộc đổ bộ của quân đội nước ngoài vào biên giới phía Bắc",
+      "Ngăn chặn từ xa các đợt tiến công quân sự của thực dân Pháp qua biên giới phía Bắc",
       "Duy trì ưu thế phòng ngự lâu dài tại các vùng rừng núi hiểm trở ở khu giải phóng",
-      "Thỏa mãn yêu cầu giữ nguyên quyền lực hành chính của tầng lớp quan lại cũ ở tỉnh lẻ",
+      "Duy trì ổn định bộ máy hành chính cấp tỉnh để bàn giao dần cho quân Đồng minh",
       "Tạo ưu thế áp đảo nhanh gọn, hạn chế đổ máu và thúc đẩy hiệu ứng dây chuyền cả nước"
     ],
     "answer": 3,
     "explanation": "Trước tình hình quân Nhật rệu rã hoang mang nhưng vẫn còn vũ khí trong tay, nếu phát động tấn công máy móc sẽ dễ dẫn tới thương vong lớn không cần thiết. Phương châm chọn nơi chắc thắng đánh trước, kết hợp áp lực biểu tình hàng chục vạn quần chúng với hành động vũ trang uy hiếp đã làm tan rã nhanh tinh thần quân địch. Nhờ đó, nhiều nơi quân Nhật án binh bất động, chính quyền tay sai tự sụp đổ, tạo hiệu ứng dây chuyền giành thắng lợi ít đổ máu.",
     "optionRationales": [
-      "Sai: Chỉ đạo này nhằm đánh bại nhanh bộ máy Nhật – tay sai ở trong nước trước khi quân Đồng minh vào chứ không dùng để ngăn quân đội biên giới.",
+      "Sai: Chỉ đạo này nhằm đánh bại nhanh bộ máy Nhật – tay sai ở trong nước trước khi quân Đồng minh vào chứ không ngăn quân Pháp ở biên giới phía Bắc.",
       "Sai: Tổng khởi nghĩa tháng 8/1945 mang tính chất tổng tiến công đồng loạt cả thành thị lẫn nông thôn, không phải phòng ngự cố thủ ở rừng núi.",
-      "Sai: Cách mạng kiên quyết xóa bỏ quyền lực của chính quyền tay sai bù nhìn để thiết lập chính quyền cách mạng mới của nhân dân.",
+      "Sai: Cách mạng kiên quyết xóa bỏ chính quyền tay sai bù nhìn để thiết lập chính quyền cách mạng mới của nhân dân trước khi Đồng minh kéo vào.",
       "Đúng: Sự kết hợp chính trị – quân sự và đánh nơi chắc thắng tạo thế áp đảo làm địch tan rã, giảm đổ máu và lan tỏa thắng lợi toàn quốc."
     ],
     "misconceptionTags": [
@@ -7154,7 +7154,7 @@ window.QUIZ_DATA.lsd.push(
       "Xác định đúng nhiệm vụ trọng tâm từng chặng, đặt lợi ích quốc gia – dân tộc lên hàng đầu",
       "Sao chép nguyên vẹn khẩu hiệu tạm gác dân sinh để tập trung toàn lực cho mặt trận quân sự",
       "Hạn chế tối đa mở rộng liên minh quốc tế vì sợ mất tính độc lập trong hoạch định sách lược",
-      "Chỉ dựa vào nguồn lực của khu vực nông thôn mà bỏ qua vai trò của đô thị và tri thức mới"
+      "Ưu tiên phát triển nguồn lực khu vực nông thôn thay cho vai trò của đô thị và trí thức"
     ],
     "answer": 0,
     "explanation": "Bài học hàng đầu về chỉ đạo chiến lược của Cách mạng Tháng Tám là giương cao ngọn cờ dân tộc, biết gác lại những mục tiêu chưa bức thiết để giải quyết dứt điểm mâu thuẫn chủ yếu của từng thời kỳ. Vận dụng sáng tạo vào hiện nay đòi hỏi luôn đặt lợi ích tối cao của quốc gia – dân tộc lên trên hết, giải quyết hài hòa mối quan hệ giữa lợi ích dân tộc, giai cấp và nhân dân. Mọi hành động rập khuôn máy móc đều đi ngược lại bản chất linh hoạt của bài học này.",
@@ -7162,7 +7162,7 @@ window.QUIZ_DATA.lsd.push(
       "Đúng: Vận dụng đúng bài học chiến lược là nhận diện trúng ưu tiên từng giai đoạn và đặt lợi ích tối cao của quốc gia – dân tộc lên trên hết.",
       "Sai: Thời bình đòi hỏi phát triển kinh tế – xã hội, nâng cao dân sinh gắn với bảo vệ Tổ quốc chứ không sao chép khẩu hiệu thời chiến.",
       "Sai: Tinh thần tự lực tự cường hiện nay gắn chặt với chủ động hội nhập quốc tế sâu rộng, không phải khép kín hay hạn chế hợp tác.",
-      "Sai: Ngay trong Cách mạng Tháng Tám Đảng cũng kết hợp chặt chẽ nông thôn – thành thị; thời nay càng cần phát huy trí thức và đô thị."
+      "Sai: Ngay trong Cách mạng Tháng Tám Đảng đã kết hợp chặt chẽ nông thôn – thành thị; thời nay càng cần phát huy đồng bộ đô thị và đội ngũ trí thức."
     ],
     "misconceptionTags": [
       null,
@@ -7184,15 +7184,15 @@ window.QUIZ_DATA.lsd.push(
     "question": "Đối chiếu thất bại của khởi nghĩa Nam Kỳ (11/1940) với thắng lợi nhanh gọn của Tổng khởi nghĩa tháng 8/1945 rút ra bài học cốt lõi nào cho lãnh đạo?",
     "options": [
       "Chỉ cần quần chúng ở một địa phương có tinh thần quả cảm là đủ đảm bảo thắng lợi chung",
-      "Không bao giờ nên dựa vào diễn biến quốc tế mà phải khởi nghĩa ngay khi nội bộ còn yếu",
-      "Phải chủ động giữ bí mật kế hoạch nhưng bỏ qua khâu tập dượt đấu tranh quần chúng rộng rãi",
+      "Nên phát động khởi nghĩa ngay khi khí thế lên cao mà ít phụ thuộc yếu tố quốc tế",
+      "Nên ưu tiên yếu tố bất ngờ bí mật hơn khâu tập dượt đấu tranh quần chúng rộng rãi",
       "Hành động quyết định đòi hỏi sự chín muồi đồng bộ giữa chuẩn bị chủ quan và thời cơ khách quan"
     ],
     "answer": 3,
     "explanation": "Tháng 11/1940, khởi nghĩa Nam Kỳ bùng nổ khi quần chúng hăng hái nhưng thời cơ khách quan chưa chín muồi (Pháp còn mạnh), kế hoạch bị lộ và thiếu sự chuẩn bị đồng bộ toàn quốc nên chịu tổn thất nặng nề. Ngược lại, tháng 8/1945, lực lượng cách mạng đã trải qua 15 năm chuẩn bị kỹ lưỡng và hành động chớp đúng khoảng trống quyền lực khi Nhật đầu hàng Đồng minh. Đối chiếu hai sự kiện cho thấy thắng lợi chỉ đến khi nhân tố chủ quan và thời cơ khách quan hội tụ đồng bộ.",
     "optionRationales": [
       "Sai: Khởi nghĩa Nam Kỳ dù có tinh thần rất quả cảm nhưng vẫn thất bại do thiếu lực lượng đồng bộ toàn quốc và gặp đúng lúc kẻ thù còn mạnh.",
-      "Sai: Việc nắm bắt chính xác chuyển biến quốc tế (như Nhật đầu hàng 15/8/1945) là điều kiện khách quan quyết định để giảm thiểu tổn thất.",
+      "Sai: Việc nắm bắt chính xác chuyển biến quốc tế (như Nhật đầu hàng 15/8/1945) là điều kiện khách quan quan trọng để chọn đúng thời cơ ít tổn thất.",
       "Sai: Tập dượt qua các cao trào quần chúng (1930–1931, 1936–1939, 1939–1945) chính là nền móng bảo đảm thắng lợi khi phát lệnh Tổng khởi nghĩa.",
       "Đúng: Thắng lợi năm 1945 chỉ đến nhờ sự kết hợp chín muồi giữa công tác chuẩn bị lực lượng chủ quan chu đáo và thời cơ khách quan thuận lợi."
     ],
