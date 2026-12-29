@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ngân hàng câu hỏi COMM005 — Chương II (100 MCQ • Đã chuẩn hóa theo giáo trình DGDG & tâm trắc học)
+   Ngân hàng câu hỏi COMM005 — Chương II (100 MCQ • Đã rà soát & chuẩn hóa theo giáo trình DGDG — Lô 1)
    Phân bố: 20 NB – 30 TH – 35 VD – 15 VDC | Đáp án cân bằng 25A – 25B – 25C – 25D
    ========================================================================== */
 window.QUIZ_DATA = window.QUIZ_DATA || {};
@@ -107,21 +107,21 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 3,
     "cognitiveLevel": "van-dung-cao",
     "tag": "ly-thuyet",
-    "context": "Suốt 8 tuần đầu học kì I môn Lịch sử lớp 9, một giáo viên không tổ chức hỏi – đáp, không nhận xét sản phẩm học tập mà chỉ đợi đến tuần 9 cho làm bài kiểm tra viết 45 phút thiên về tái hiện mốc sự kiện. Để tiết kiệm thời gian và đảm bảo sự thống nhất điểm số, giáo viên dùng chính điểm bài giữa kì này ghi thay cho cột điểm ĐGTX đầu tiên của cả lớp.",
-    "question": "Chẩn đoán nào chỉ ra đúng sai sót bản chất của cách làm trên và hướng điều chỉnh tối ưu theo quy định hiện hành?",
+    "context": "Trong 4 tuần dạy một chủ đề môn Khoa học tự nhiên lớp 7, giáo viên đều thu bài tập luyện tập cuối tuần để chấm điểm và công bố thứ hạng cho phụ huynh theo dõi, nhưng không ghi nhận xét lỗi sai cụ thể, không cho học sinh sửa bài và vẫn giữ nguyên tốc độ dạy bài mới ở tuần tiếp theo bất kể nhiều em làm sai cùng một dạng bài.",
+    "question": "Phân tích nào chỉ ra đúng sai sót bản chất trong hoạt động trên và hướng điều chỉnh phù hợp nhất theo lí luận đánh giá quá trình?",
     "options": [
-      "Sai vì bài kiểm tra 45 phút thiếu câu hỏi tự luận mở; nên bổ sung một câu phân tích và giữ cách lấy điểm chung",
-      "Sai vì vi phạm lịch kiểm tra giữa kì ở tuần 9; cần dời bài viết sang tuần 10 và tăng số lượng câu hỏi nhận biết",
-      "Sai vì chưa tổ chức chấm chéo trong tổ chuyên môn; cần thành lập hội đồng chấm bài 45 phút trước khi vào sổ điểm",
-      "Sai vì triệt tiêu chức năng phản hồi của ĐGTX và gộp sai điểm ĐGĐK; cần tách bạch ĐGTX đa dạng trước kì giữa kì"
+      "Sai vì bài tập cuối tuần thiếu câu hỏi tự luận mở; nên bổ sung một câu phân tích và giữ nguyên cách chấm điểm xếp hạng",
+      "Sai vì tần suất thu bài cuối tuần quá dày gây áp lực; nên gộp thành một bài kiểm tra cuối chủ đề rồi công bố thứ hạng",
+      "Sai vì chưa tổ chức chấm chéo trong tổ chuyên môn; nên thẩm định đáp án bài tập cuối tuần trước khi gửi phụ huynh",
+      "Sai vì biến ĐGTX thành chấm điểm xếp hạng thiếu điều chỉnh; cần phản hồi lỗi cụ thể, cho sửa bài và điều chỉnh kế hoạch dạy"
     ],
     "answer": 3,
-    "explanation": "Cách làm của giáo viên mắc đồng thời hai lỗi hệ thống: (1) bỏ trống ĐGTX suốt nửa kì khiến giáo viên và học sinh mất kênh phản hồi kịp thời để điều chỉnh trước ĐGĐK, vi phạm nguyên tắc đánh giá vì sự tiến bộ; (2) dùng điểm bài giữa kì thay cho điểm ĐGTX là sai quy định Thông tư 22/2021 và làm suy giảm tính giá trị của đánh giá quá trình. Hướng điều chỉnh tối ưu là tách bạch ĐGTX với ĐGĐK và đa dạng hóa phương pháp ĐGTX (hỏi – đáp, sản phẩm, bài tập ngắn) kèm phản hồi trước tuần 9 (đáp án D).",
+    "explanation": "Cốt lõi của đánh giá thường xuyên không phải là chấm điểm hay xếp hạng mà là cung cấp phản hồi hai chiều để học sinh kịp thời điều chỉnh cách học và giáo viên điều chỉnh hoạt động dạy. Việc chỉ thu bài chấm điểm, công bố thứ hạng mà không sửa lỗi hay điều chỉnh bài dạy đã triệt tiêu bản chất ĐGTX và biến nó thành đánh giá tổng kết thu nhỏ (đáp án D).",
     "optionRationales": [
-      "Sai: Chỉ bổ sung một câu tự luận mở nhưng vẫn giữ cách gộp điểm giữa kì thay cho ĐGTX không khắc phục được lỗi bỏ trống phản hồi quá trình và sai quy định sổ điểm.",
-      "Sai: Kiểm tra giữa kì ở tuần 9 không vi phạm lịch; tăng thêm câu hỏi nhận biết còn làm trầm trọng hơn tình trạng kiểm tra nặng ghi nhớ máy móc.",
-      "Sai: Vấn đề cốt lõi không nằm ở việc thiếu hội đồng chấm chéo mà ở việc đánh mất chức năng ĐGTX và vi phạm nguyên tắc tách bạch giữa ĐGTX với ĐGĐK.",
-      "Đúng: Chẩn đoán trúng cả lỗi sư phạm (triệt tiêu phản hồi quá trình) lẫn lỗi quy chế (gộp điểm ĐGĐK thay ĐGTX) và đề xuất giải pháp tách bạch, đa dạng hóa ĐGTX trước giữa kì."
+      "Sai: Bổ sung câu tự luận mở nhưng vẫn giữ cách chấm điểm xếp hạng thiếu phản hồi không khắc phục được lỗi làm mất bản chất điều chỉnh của ĐGTX.",
+      "Sai: Gộp thành một bài kiểm tra cuối chủ đề rồi công bố thứ hạng làm mất hẳn cơ hội theo dõi và hỗ trợ học sinh kịp thời suốt 4 tuần.",
+      "Sai: Vấn đề không nằm ở việc tổ chuyên môn chưa thẩm định đáp án mà ở chỗ giáo viên bỏ qua khâu phản hồi sửa lỗi và điều chỉnh bài dạy.",
+      "Đúng: Chẩn đoán trúng lỗi biến ĐGTX thành chấm điểm xếp hạng thiếu điều chỉnh, đồng thời đưa giải pháp phản hồi cụ thể, cho sửa bài và điều chỉnh kế hoạch dạy."
     ],
     "misconceptionTags": [
       "partial-truth",
@@ -129,7 +129,7 @@ window.QUIZ_DATA.dggd.push(
       "contextual-misapplication",
       null
     ],
-    "source": "Thông tư 22/2021/TT-BGDĐT; Giáo trình COMM005, ĐHSP Hà Nội — Chương 2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.1.2.d & 2.1.3.2"
   },
   {
     "id": "COMM005-C2-MCQ-005",
@@ -139,91 +139,91 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 1,
     "cognitiveLevel": "nhan-biet",
     "tag": "tt-27-22",
-    "question": "Theo Thông tư 27/2020/TT-BGDĐT, đánh giá định kì về sự hình thành và phát triển phẩm chất, năng lực học sinh tiểu học gồm ba mức nào?",
+    "question": "Điểm nổi bật thể hiện quan điểm \"đánh giá vì sự tiến bộ của học sinh\" trong quy định đánh giá học sinh tiểu học (Thông tư 27/2020/TT-BGDĐT) là gì?",
     "options": [
-      "Mức Tốt, mức Khá và mức Cần cố gắng",
-      "Mức Tốt, mức Đạt và mức Cần cố gắng",
-      "Hoàn thành tốt, Hoàn thành, Chưa hoàn thành",
-      "Mức Tốt, mức Đạt và mức Chưa đạt"
+      "Giao riêng cho giáo viên chủ nhiệm xếp loại cuối năm dựa chủ yếu trên điểm các bài kiểm tra định kì",
+      "Kết hợp ĐGTX với ĐGĐK, chú trọng biểu hiện cụ thể và phối hợp tự nhận xét, bạn học, cha mẹ",
+      "Tách riêng đánh giá phẩm chất khỏi hoạt động học tập trên lớp và giao cho gia đình tự theo dõi",
+      "Thay thế hoạt động quan sát và hỏi – đáp thường xuyên bằng đề trắc nghiệm chuẩn hoá hằng tháng"
     ],
     "answer": 1,
-    "explanation": "Thông tư 27/2020/TT-BGDĐT quy định đánh giá định kì về phẩm chất chủ yếu và năng lực cốt lõi của học sinh tiểu học vào giữa học kì I, cuối học kì I, giữa học kì II và cuối năm học theo ba mức: Tốt, Đạt và Cần cố gắng (đáp án B). C là thang đánh giá định kì về nội dung học tập các môn học ở tiểu học; A và D pha trộn với thang xếp loại rèn luyện của Thông tư 22/2021.",
+    "explanation": "Đánh giá học sinh tiểu học theo tinh thần Thông tư 27/2020/TT-BGDĐT nhấn mạnh sự kết hợp hài hòa giữa ĐGTX và ĐGĐK, chú trọng các biểu hiện cụ thể về nhận thức, hành vi, thái độ trong quá trình học tập – rèn luyện, tạo cơ hội cho học sinh tự nhận xét, nhận xét bạn và cha mẹ học sinh phối hợp động viên vì sự tiến bộ toàn diện (đáp án B).",
     "optionRationales": [
-      "Sai: Mức Khá thuộc thang đánh giá 4 mức ở cấp THCS và THPT theo Thông tư 22/2021, không có trong thang phẩm chất – năng lực tiểu học.",
-      "Đúng: Thông tư 27/2020/TT-BGDĐT quy định ba mức đánh giá định kì phẩm chất chủ yếu và năng lực cốt lõi của học sinh tiểu học là Tốt, Đạt và Cần cố gắng.",
-      "Sai: Hoàn thành tốt, Hoàn thành, Chưa hoàn thành là thang đánh giá định kì về nội dung học tập các môn học và hoạt động giáo dục ở tiểu học, không phải thang phẩm chất – năng lực.",
-      "Sai: Mức Chưa đạt thuộc thang đánh giá của Thông tư 22/2021 ở cấp trung học; ở tiểu học mức thứ ba mang tính khích lệ là Cần cố gắng."
+      "Sai: Giáo viên chủ nhiệm phải phối hợp với các giáo viên dạy cùng lớp và căn cứ cả biểu hiện trong ĐGTX chứ không chỉ dựa vào điểm kiểm tra định kì.",
+      "Đúng: Phản ánh đúng tinh thần đánh giá vì sự tiến bộ ở tiểu học với sự kết hợp ĐGTX – ĐGĐK, theo dõi biểu hiện cụ thể và đa dạng hóa chủ thể phối hợp.",
+      "Sai: Đánh giá phẩm chất gắn chặt với quá trình học tập và rèn luyện trên lớp cùng sự phối hợp giữa nhà trường và gia đình, không tách rời.",
+      "Sai: Thông tư 27/2020 khuyến khích sử dụng linh hoạt quan sát, vấn đáp, hồ sơ/sản phẩm và kiểm tra viết, không thay thế bằng trắc nghiệm chuẩn hóa hằng tháng."
     ],
     "misconceptionTags": [
-      "scope-confusion",
+      "subject-confusion",
       null,
-      "classification-error",
-      "scope-confusion"
+      "scope-confusion",
+      "contextual-misapplication"
     ],
-    "source": "Thông tư 27/2020/TT-BGDĐT; Giáo trình COMM005, ĐHSP Hà Nội — Chương 2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.4.1"
   },
   {
     "id": "COMM005-C2-MCQ-006",
     "type": "mcq",
     "topic": "chuong2",
-    "sub": "van-ban-phap-li",
+    "sub": "hinh-thuc-dgtx-dgdk",
     "difficulty": 1,
     "cognitiveLevel": "nhan-biet",
-    "tag": "tt-27-22",
-    "question": "Theo Thông tư 22/2021/TT-BGDĐT, nhóm môn học và hoạt động giáo dục nào ở cấp THCS, THPT được đánh giá bằng nhận xét (không kết hợp điểm số)?",
+    "tag": "ly-thuyet",
+    "question": "Trong sáu nguyên tắc của đánh giá thường xuyên, cặp nguyên tắc nào nhấn mạnh việc tạo động lực học tập thay vì gây áp lực tâm lí cho học sinh?",
     "options": [
-      "Giáo dục thể chất; Nghệ thuật; Nội dung giáo dục của địa phương; Hoạt động trải nghiệm, hướng nghiệp",
-      "Giáo dục thể chất; Nghệ thuật; Giáo dục công dân; Nội dung giáo dục của địa phương",
-      "Giáo dục thể chất; Giáo dục quốc phòng và an ninh; Nghệ thuật; Hoạt động trải nghiệm, hướng nghiệp",
-      "Giáo dục thể chất; Tin học; Nội dung giáo dục của địa phương; Hoạt động trải nghiệm, hướng nghiệp"
+      "Không so sánh học sinh với nhau; thúc đẩy học tập, hạn chế trừng phạt, đe doạ hay chê bai",
+      "Giữ kín tiêu chí đánh giá đến cuối học kì; ưu tiên xếp thứ hạng công khai để tạo thi đua",
+      "Tăng số lần kiểm tra viết ngắn hằng tuần; quy đổi mọi nhận xét quá trình sang điểm số",
+      "Tập trung kiểm tra kiến thức ghi nhớ; hạn chế sử dụng phản hồi bằng lời trong giờ học"
     ],
     "answer": 0,
-    "explanation": "Thông tư 22/2021/TT-BGDĐT quy định đánh giá bằng nhận xét (mức Đạt / Chưa đạt) đối với đúng bốn môn/hoạt động: Giáo dục thể chất; Nghệ thuật (Âm nhạc, Mĩ thuật); Nội dung giáo dục của địa phương; Hoạt động trải nghiệm, hướng nghiệp (đáp án A). Các môn Giáo dục công dân (B), Giáo dục quốc phòng và an ninh (C), Tin học (D) đều đánh giá bằng nhận xét kết hợp điểm số.",
+    "explanation": "Trong các nguyên tắc của ĐGTX, giáo viên cần tránh so sánh học sinh này với học sinh khác, hạn chế nhận xét tiêu cực và không dùng đánh giá làm công cụ xếp loại, trừng phạt, đe doạ hay chê bai mà nhằm động viên, thúc đẩy học tập và giúp học sinh học hỏi từ sai lầm (đáp án A).",
     "optionRationales": [
-      "Đúng: Thông tư 22/2021/TT-BGDĐT quy định chính xác bốn môn/hoạt động đánh giá bằng nhận xét là Giáo dục thể chất; Nghệ thuật; Nội dung giáo dục của địa phương; Hoạt động trải nghiệm, hướng nghiệp.",
-      "Sai: Giáo dục công dân là môn học đánh giá bằng nhận xét kết hợp đánh giá bằng điểm số theo thang điểm 10.",
-      "Sai: Giáo dục quốc phòng và an ninh thuộc nhóm môn đánh giá bằng nhận xét kết hợp đánh giá bằng điểm số.",
-      "Sai: Tin học thuộc nhóm môn đánh giá bằng nhận xét kết hợp đánh giá bằng điểm số, không thuộc nhóm chỉ đánh giá bằng nhận xét."
+      "Đúng: Nêu chuẩn xác hai nguyên tắc cốt lõi về môi trường tâm lí an toàn, tích cực và động viên học sinh tiến bộ trong đánh giá thường xuyên.",
+      "Sai: Giữ kín tiêu chí và xếp hạng công khai vi phạm tính minh bạch và đi ngược nguyên tắc không so sánh học sinh trong ĐGTX.",
+      "Sai: Tăng kiểm tra viết và quy đổi mọi nhận xét thành điểm số gây quá tải và làm lệch mục đích hỗ trợ tiến bộ của ĐGTX.",
+      "Sai: ĐGTX cần chú trọng cả năng lực, thái độ và coi trọng phản hồi bằng lời lẫn viết kịp thời thay vì chỉ kiểm tra ghi nhớ."
     ],
     "misconceptionTags": [
       null,
-      "classification-error",
-      "classification-error",
-      "classification-error"
+      "reversal",
+      "contextual-misapplication",
+      "scope-confusion"
     ],
-    "source": "Thông tư 22/2021/TT-BGDĐT; Giáo trình COMM005, ĐHSP Hà Nội — Chương 2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.1.7 (d, f)"
   },
   {
     "id": "COMM005-C2-MCQ-007",
     "type": "mcq",
     "topic": "chuong2",
-    "sub": "van-ban-phap-li",
+    "sub": "hinh-thuc-dgtx-dgdk",
     "difficulty": 2,
     "cognitiveLevel": "van-dung",
-    "tag": "tt-27-22",
-    "context": "Đầu năm học, một tổ chuyên môn ở trường THPT dự kiến đưa vào kế hoạch kiểm tra định kì gồm 01 bài giữa kì cho cụm chuyên đề học tập Vật lí và 02 bài kiểm tra giữa kì cho môn Vật lí chính khóa trong học kì I.",
-    "question": "Căn cứ quy định về đánh giá định kì trong Thông tư 22/2021/TT-BGDĐT, tổ chuyên môn cần điều chỉnh kế hoạch trên như thế nào để đúng quy định?",
+    "tag": "ly-thuyet",
+    "context": "Chuẩn bị đánh giá cuối học kì môn Công nghệ lớp 9, một tổ chuyên môn thống nhất mục tiêu đề kiểm tra hướng tới đánh giá khả năng thiết kế mạch điện đơn giản, nhưng lại dự định ra đề gồm toàn câu hỏi lí thuyết nhận biết linh kiện và khi chấm sẽ trừ điểm nặng với học sinh vẽ sơ đồ khác đáp án mẫu dù mạch vẫn hoạt động đúng nguyên lí.",
+    "question": "Phương án điều chỉnh nào bảo đảm tốt nhất nguyên tắc phù hợp mục tiêu và tính nhất quán trong đánh giá định kì?",
     "options": [
-      "Giữ nguyên bài kiểm tra giữa kì cụm chuyên đề nhưng giảm môn chính khóa xuống 01 lần giữa kì",
-      "Bỏ bài kiểm tra giữa kì cụm chuyên đề nhưng vẫn giữ 02 lần giữa kì cho môn Vật lí chính khóa",
-      "Không tổ chức ĐGĐK cho cụm chuyên đề và chỉ bố trí 01 lần giữa kì cho môn Vật lí chính khóa",
-      "Gộp điểm ĐGĐK của cụm chuyên đề vào bài cuối kì môn chính khóa theo hình thức bài kiểm tra viết"
+      "Giữ nguyên đề lí thuyết nhận biết nhưng tăng thời gian làm bài để học sinh vẽ lại thật đẹp",
+      "Chuyển sang chấm cảm tính theo ấn tượng chung để chấp nhận mọi cách vẽ khác đáp án mẫu",
+      "Thiết kế nhiệm vụ thực hành hoặc thiết kế kèm hướng dẫn chấm theo tiêu chí nguyên lí thống nhất",
+      "Cắt bỏ mục tiêu thiết kế mạch trong kế hoạch bài dạy để khớp với bộ đề lí thuyết có sẵn"
     ],
     "answer": 2,
-    "explanation": "Theo quy định về đánh giá định kì trong Thông tư 22/2021/TT-BGDĐT, đánh giá định kì không thực hiện đối với cụm chuyên đề học tập; đồng thời mỗi học kì, mỗi môn học chỉ có 01 lần (hoặc 01 điểm) đánh giá giữa kì và 01 lần đánh giá cuối kì qua bài kiểm tra, bài thực hành hoặc dự án học tập (đáp án C). A và B chỉ sửa mới đúng một phần; D tự ý gộp điểm trái quy định.",
+    "explanation": "Trong đánh giá định kì, phương pháp và công cụ phải tương thích với mục tiêu (kiểm tra khả năng thiết kế thì cần nhiệm vụ thực hành/thiết kế thay vì chỉ nhớ lí thuyết), đồng thời đáp án và hướng dẫn chấm phải nhất quán với yêu cầu của nhiệm vụ thay vì áp đặt rập khuôn một đáp án duy nhất khi có cách giải đúng khác (đáp án C).",
     "optionRationales": [
-      "Sai: Chỉ xử lí được một phần khi điều chỉnh môn chính khóa về 01 lần giữa kì, nhưng vẫn sai vì Thông tư 22/2021 quy định không thực hiện ĐGĐK với cụm chuyên đề học tập.",
-      "Sai: Chỉ xử lí được một phần khi bỏ ĐGĐK cụm chuyên đề, nhưng sai vì mỗi học kì mỗi môn học chỉ có 01 lần đánh giá giữa kì, không tổ chức 02 lần.",
-      "Đúng: Đáp ứng đồng thời cả hai quy định của Thông tư 22/2021: không thực hiện ĐGĐK với cụm chuyên đề học tập và chỉ tổ chức 01 lần giữa kì cho môn học.",
-      "Sai: Thông tư 22/2021 không quy định gộp điểm ĐGĐK của cụm chuyên đề vào bài cuối kì, hơn nữa kết quả cụm chuyên đề được tính vào điểm ĐGTX của môn học."
+      "Sai: Tăng thời gian cho đề lí thuyết nhận biết vẫn không đo được khả năng thiết kế mạch điện theo mục tiêu đã đề ra.",
+      "Sai: Chấm cảm tính theo ấn tượng chung làm suy giảm tính khách quan và độ tin cậy của kết quả đánh giá định kì.",
+      "Đúng: Bảo đảm cả tính phù hợp mục tiêu (giao nhiệm vụ thiết kế/thực hành) lẫn tính nhất quán và công bằng (hướng dẫn chấm theo tiêu chí nguyên lí đúng).",
+      "Sai: Cắt bỏ mục tiêu cốt lõi để chiều theo đề thi có sẵn là làm lệch chuẩn yêu cầu cần đạt của môn học."
     ],
     "misconceptionTags": [
       "partial-truth",
-      "threshold-error",
+      "contextual-misapplication",
       null,
-      "scope-confusion"
+      "reversal"
     ],
-    "source": "Thông tư 22/2021/TT-BGDĐT; Giáo trình COMM005, ĐHSP Hà Nội — Chương 2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.2.7 (a, f, g)"
   },
   {
     "id": "COMM005-C2-MCQ-008",
@@ -238,15 +238,15 @@ window.QUIZ_DATA.dggd.push(
       "Bãi bỏ hình thức cho điểm số ở phần lớn các môn học để giảm áp lực thi cử trên toàn phổ thông",
       "Lấy yêu cầu cần đạt làm căn cứ, kết hợp ĐGTX và ĐGĐK nhằm thúc đẩy sự tiến bộ của học sinh",
       "Thống nhất thang xếp loại bốn mức Tốt, Khá, Đạt, Chưa đạt cho phẩm chất từ tiểu học đến THPT",
-      "Dùng điểm trung bình chung các môn học làm căn cứ chính xét khen thưởng cuối năm ở mọi cấp"
+      "Lấy điểm bài kiểm tra cuối năm làm căn cứ chính yếu thay cho việc theo dõi quá trình học tập"
     ],
     "answer": 1,
-    "explanation": "Cả Thông tư 27/2020 (tiểu học) và Thông tư 22/2021 (THCS, THPT) đều cụ thể hóa triết lí Chương trình GDPT 2018: căn cứ vào yêu cầu cần đạt về phẩm chất, năng lực và kết hợp hài hòa ĐGTX với ĐGĐK vì sự tiến bộ của người học (đáp án B). A sai vì nhiều môn vẫn kết hợp nhận xét với điểm số; C nhầm thang 3 mức tiểu học với 4 mức trung học; D sai vì quy định mới bỏ điểm trung bình chung các môn.",
+    "explanation": "Cả Thông tư 27/2020 (tiểu học) và Thông tư 22/2021 (THCS, THPT) đều cụ thể hóa triết lí Chương trình GDPT 2018: căn cứ vào yêu cầu cần đạt về phẩm chất, năng lực và kết hợp hài hòa ĐGTX với ĐGĐK vì sự tiến bộ của người học (đáp án B). A sai vì nhiều môn vẫn kết hợp nhận xét với điểm số; C nhầm thang 3 mức tiểu học với 4 mức trung học; D sai vì cả hai thông tư đều yêu cầu kết hợp ĐGTX với ĐGĐK thay vì chỉ dựa vào bài kiểm tra cuối năm.",
     "optionRationales": [
       "Sai: Hai thông tư không bãi bỏ điểm số ở phần lớn môn học; ở tiểu học vẫn có điểm bài kiểm tra định kì và ở trung học đa số môn kết hợp nhận xét với điểm số.",
       "Đúng: Tinh thần xuyên suốt của cả hai thông tư là lấy yêu cầu cần đạt về phẩm chất, năng lực làm chuẩn và phối hợp ĐGTX với ĐGĐK vì sự tiến bộ của học sinh.",
       "Sai: Đánh đồng phạm vi hai thông tư; tiểu học dùng thang 3 mức (Tốt, Đạt, Cần cố gắng) cho phẩm chất, năng lực chứ không dùng thang 4 mức như cấp trung học.",
-      "Sai: Thông tư 22/2021 đã bỏ cách tính điểm trung bình chung tất cả các môn học, còn Thông tư 27/2020 không dùng điểm trung bình chung để xếp loại tiểu học."
+      "Sai: Cả hai thông tư đều nhấn mạnh phối hợp đánh giá thường xuyên xuyên suốt với đánh giá định kì thay vì chỉ dựa vào một bài kiểm tra cuối năm."
     ],
     "misconceptionTags": [
       "scope-confusion",
@@ -254,7 +254,7 @@ window.QUIZ_DATA.dggd.push(
       "scope-confusion",
       "concept-confusion"
     ],
-    "source": "Thông tư 27/2020 & 22/2021/TT-BGDĐT; Giáo trình COMM005 — Chương 2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.4"
   },
   {
     "id": "COMM005-C2-MCQ-009",
@@ -264,29 +264,29 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 3,
     "cognitiveLevel": "van-dung-cao",
     "tag": "tt-27-22",
-    "context": "Cuối học kì I lớp 8, khi tổng hợp kết quả theo Thông tư 22/2021/TT-BGDĐT, một nhóm giáo viên nêu hai đề xuất: (1) Với Hoạt động trải nghiệm, hướng nghiệp và Nội dung giáo dục của địa phương, nên chấm điểm theo thang điểm 10 để tạo sự công bằng giữa các môn học; (2) Việc đánh giá kết quả rèn luyện học kì I theo bốn mức chỉ nên căn cứ vào sổ theo dõi lỗi vi phạm nội quy của lớp, không cần tham khảo nhận xét về phẩm chất và năng lực đặc thù từ giáo viên các bộ môn.",
-    "question": "Thẩm định hai đề xuất trên theo Thông tư 22/2021/TT-BGDĐT, kết luận và hướng điều chỉnh nào sau đây chuẩn xác nhất?",
+    "context": "Cuối học kì I lớp 8, khi trao đổi về thực hiện đánh giá học sinh trung học theo định hướng phát triển phẩm chất và năng lực, một nhóm giáo viên nêu hai quan niệm: (1) Trong đánh giá thường xuyên, giáo viên chỉ cần chấm điểm bài tập đúng – sai, không nhất thiết dùng lời nói hoặc viết để nhận xét sự tiến bộ, ưu điểm nổi bật và hạn chế chủ yếu của học sinh; (2) Việc đánh giá kết quả rèn luyện theo bốn mức chỉ nên căn cứ vào biên bản lỗi vi phạm nội quy, không cần dựa vào yêu cầu cần đạt về phẩm chất và năng lực ở các môn học.",
+    "question": "Thẩm định hai quan niệm trên theo tinh thần Thông tư 22/2021/TT-BGDĐT, kết luận nào sau đây chính xác nhất?",
     "options": [
-      "Chấp thuận đề xuất (1) để tạo động lực học mọi môn ngang nhau; giữ đề xuất (2) vì sổ nội quy dễ kiểm chứng",
-      "Bác bỏ đề xuất (1) vì hai nội dung này chỉ đánh giá thường xuyên; chấp thuận đề xuất (2) để tránh cảm tính",
-      "Chấp thuận đề xuất (1) ở riêng kì cuối năm học; bác bỏ đề xuất (2) vì rèn luyện chỉ lấy ý kiến ban cán sự lớp",
-      "Bác bỏ cả hai đề xuất: giữ đánh giá bằng nhận xét hai mức và căn cứ yêu cầu cần đạt về phẩm chất, năng lực"
+      "Chấp thuận (1) để tiết kiệm thời gian phản hồi; giữ (2) vì biên bản nội quy dễ kiểm chứng nhất",
+      "Bác bỏ (1) vì ĐGTX cấm dùng điểm số; chấp thuận (2) để tránh cảm tính giữa các giáo viên",
+      "Chấp thuận (1) ở các môn khoa học tự nhiên; bác bỏ (2) vì rèn luyện chỉ do ban cán sự bình chọn",
+      "Bác bỏ cả hai: ĐGTX cần nhận xét tiến bộ, ưu – nhược; rèn luyện căn cứ yêu cầu phẩm chất, năng lực"
     ],
     "answer": 3,
-    "explanation": "Cả hai đề xuất đều trái với quy định và tinh thần của Thông tư 22/2021/TT-BGDĐT: (1) Hoạt động trải nghiệm, hướng nghiệp và Nội dung giáo dục của địa phương thuộc nhóm bốn môn/hoạt động đánh giá bằng nhận xét theo hai mức Đạt và Chưa đạt, không dùng thang điểm 10; (2) Kết quả rèn luyện trong từng học kì và cả năm (bốn mức: Tốt, Khá, Đạt, Chưa đạt) phải căn cứ vào yêu cầu cần đạt về phẩm chất chủ yếu và năng lực chung trong Chương trình tổng thể cùng yêu cầu cần đạt về năng lực đặc thù trong các chương trình môn học, không thu hẹp vào lỗi vi phạm nội quy (đáp án D).",
+    "explanation": "Trong đánh giá thường xuyên ở cấp trung học (theo tinh thần Thông tư 22/2021/TT-BGDĐT), giáo viên dùng hình thức nói hoặc viết để nhận xét về việc thực hiện nhiệm vụ, sự tiến bộ, ưu điểm nổi bật và hạn chế chủ yếu nhằm hỗ trợ học sinh; còn đánh giá kết quả rèn luyện theo bốn mức (Tốt, Khá, Đạt, Chưa đạt) phải căn cứ vào yêu cầu cần đạt về phẩm chất chủ yếu, năng lực chung (Chương trình tổng thể) và năng lực đặc thù (chương trình môn học), không thu hẹp vào biên bản lỗi vi phạm nội quy (đáp án D).",
     "optionRationales": [
-      "Sai: Chấm thang điểm 10 cho HĐTN-HN và NDGDĐP trái quy định nhóm môn nhận xét, còn chỉ dựa vào sổ nội quy làm phiến diện căn cứ đánh giá rèn luyện.",
-      "Sai: Hai nội dung trên vẫn có đánh giá định kì bằng nhận xét (Đạt/Chưa đạt), và đánh giá rèn luyện bắt buộc phối hợp minh chứng phẩm chất, năng lực từ các môn học.",
-      "Sai: Không được chuyển sang chấm điểm ở cuối năm cho môn đánh giá bằng nhận xét, và ban cán sự lớp không thể thay thế căn cứ yêu cầu cần đạt từ tập thể giáo viên.",
-      "Đúng: Giữ đúng hình thức đánh giá bằng nhận xét (Đạt/Chưa đạt) cho hai nội dung giáo dục và căn cứ toàn diện vào yêu cầu cần đạt về phẩm chất chủ yếu, năng lực chung và năng lực đặc thù khi đánh giá kết quả rèn luyện bốn mức."
+      "Sai: Chỉ chấm điểm đúng – sai làm mất vai trò phản hồi hỗ trợ của ĐGTX, và chỉ dùng biên bản nội quy làm phiến diện căn cứ đánh giá kết quả rèn luyện.",
+      "Sai: Quan niệm ĐGTX cấm dùng điểm số là sai với các môn kết hợp nhận xét và điểm số; đồng thời đánh giá rèn luyện phải dựa trên phẩm chất và năng lực chứ không chỉ lỗi nội quy.",
+      "Sai: Mọi môn học đều cần nhận xét sự tiến bộ trong ĐGTX, và ban cán sự lớp không thể thay thế căn cứ yêu cầu cần đạt cùng minh chứng từ tập thể giáo viên.",
+      "Đúng: Bảo đảm đúng cả hai yêu cầu cốt lõi của Thông tư 22/2021 về nhận xét sự tiến bộ, ưu – nhược trong ĐGTX và căn cứ phẩm chất, năng lực khi đánh giá kết quả rèn luyện."
     ],
     "misconceptionTags": [
-      "scope-confusion",
       "partial-truth",
-      "classification-error",
+      "scope-confusion",
+      "subject-confusion",
       null
     ],
-    "source": "Thông tư 22/2021/TT-BGDĐT; Tài liệu học phần COMM005 — Chương 2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.4.2"
   },
   {
     "id": "COMM005-C2-MCQ-010",
@@ -332,15 +332,15 @@ window.QUIZ_DATA.dggd.push(
       "Vì mỗi phương pháp chỉ đo hiệu quả một số biểu hiện nên cần phối hợp để phản ánh toàn diện",
       "Vì kiểm tra viết không thể đo lường được tư duy phân tích, lập luận và khả năng giải quyết vấn đề",
       "Vì sử dụng các phương pháp phi trắc nghiệm giúp giáo viên bỏ qua khâu xây dựng tiêu chí đánh giá",
-      "Vì quy định đánh giá hiện hành hạn chế tối đa việc dùng kiểm tra viết trong hoạt động ĐGTX ở lớp"
+      "Vì kiểm tra viết chỉ đo được ở quy mô cá nhân nên không phù hợp tổ chức đồng loạt ở lớp đông"
     ],
     "answer": 0,
-    "explanation": "Năng lực và phẩm chất bộc lộ đa chiều qua tri thức, thao tác thực hành, giao tiếp, hợp tác và thái độ; mỗi phương pháp chỉ thu thập hiệu quả một số loại minh chứng nên cần phối hợp đa dạng để bảo đảm tính toàn diện và tính giá trị (đáp án A). B phủ định sai khả năng đo tư duy bậc cao của kiểm tra viết; C sai vì mọi phương pháp đều cần tiêu chí; D sai quy định Điều 6 Thông tư 22/2021.",
+    "explanation": "Năng lực và phẩm chất bộc lộ đa chiều qua tri thức, thao tác thực hành, giao tiếp, hợp tác và thái độ; mỗi phương pháp chỉ thu thập hiệu quả một số loại minh chứng nên cần phối hợp đa dạng để bảo đảm tính toàn diện và tính giá trị (đáp án A). B phủ định sai khả năng đo tư duy bậc cao của kiểm tra viết; C sai vì mọi phương pháp đều cần tiêu chí; D sai vì kiểm tra viết có ưu thế nổi bật là thuận lợi đánh giá đồng thời số lượng lớn học sinh ở lớp đông.",
     "optionRationales": [
       "Đúng: Không có phương pháp đơn lẻ nào đo trọn vẹn mọi biểu hiện phẩm chất, năng lực; phối hợp viết, hỏi – đáp, quan sát, sản phẩm và hồ sơ giúp tam giác hóa minh chứng toàn diện.",
       "Sai: Nếu thiết kế tốt (tự luận mở, tình huống), kiểm tra viết vẫn đo lường hiệu quả tư duy phân tích, lập luận và giải quyết vấn đề.",
       "Sai: Quan sát, sản phẩm hay hồ sơ học tập đều đòi hỏi tiêu chí tường minh (bảng kiểm, thang đo, phiếu đánh giá theo tiêu chí) để tránh cảm tính.",
-      "Sai: Khoản 1 Điều 6 Thông tư 22/2021 vẫn quy định viết là một trong các hình thức thực hiện ĐGTX song song với hỏi – đáp, thuyết trình, thực hành, thí nghiệm, sản phẩm."
+      "Sai: Kiểm tra viết lại có ưu thế nổi bật là thuận lợi đánh giá đồng thời nhiều học sinh trong bối cảnh lớp học đông."
     ],
     "misconceptionTags": [
       null,
@@ -348,7 +348,7 @@ window.QUIZ_DATA.dggd.push(
       "concept-confusion",
       "scope-confusion"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.2.1.4"
   },
   {
     "id": "COMM005-C2-MCQ-012",
@@ -389,29 +389,29 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 3,
     "cognitiveLevel": "van-dung",
     "tag": "phuong-phap",
-    "context": "Trong tiết ôn tập cuối chương Hóa học lớp 10, giáo viên liên tục đặt câu hỏi và gọi ngay những học sinh ngồi bàn đầu giơ tay nhanh nhất chỉ sau khoảng 1 giây, không dừng chờ cả lớp suy nghĩ và không mở rộng sang nhóm học sinh ít phát biểu.",
-    "question": "Cách tổ chức hỏi – đáp trên mắc hạn chế điển hình nào và giáo viên cần điều chỉnh ra sao để nâng cao hiệu quả đánh giá?",
+    "context": "Trong tiết học môn Lịch sử lớp 10, mỗi khi học sinh mới trả lời được một nửa câu hỏi phân tích nguyên nhân sự kiện và hơi ngập ngừng, giáo viên lập tức ngắt lời, nói nốt phần giải thích đúng để kịp giáo án rồi chuyển ngay sang mục tiếp theo mà không nhận xét hay hỏi nối tiếp để kiểm tra mức độ hiểu của học sinh đó.",
+    "question": "Theo quy trình năm bước thực hiện phương pháp hỏi – đáp, giáo viên đã vi phạm trực tiếp yêu cầu của bước nào và cần điều chỉnh ra sao?",
     "options": [
-      "Dùng sai mục đích hỏi – đáp gợi mở; cần hủy vấn đáp để chuyển sang kiểm tra viết 15 phút",
-      "Thiếu tiêu chí chấm điểm định lượng; cần phát phiếu điểm cho cả lớp tự chấm sau từng câu hỏi",
-      "Thiếu thời gian chờ và thiên lệch đối tượng; cần chờ 3–5 giây và phân bổ câu hỏi đều hơn",
-      "Lạm dụng hỏi – đáp toàn lớp; cần chỉ định cố định một nhóm học sinh khá giỏi làm mẫu trả lời"
+      "Vi phạm Bước 1; nên hủy hoạt động hỏi – đáp miệng để chuyển sang cho học sinh chép bài mẫu",
+      "Vi phạm Bước 2; nên hạ câu hỏi phân tích xuống câu hỏi đóng Có/Không để trả lời nhanh hơn",
+      "Vi phạm Bước 3 và Bước 4; cần lắng nghe trọn ý, gợi mở và khai thác câu trả lời để điều chỉnh",
+      "Vi phạm Bước 5; nên tổ chức thêm bài kiểm tra viết 15 phút ngay giữa tiết hình thành kiến thức"
     ],
     "answer": 2,
-    "explanation": "Gọi trả lời sau 1 giây và chỉ gọi nhóm giơ tay nhanh nhất khiến đa số học sinh chưa kịp tư duy, tạo ảo giác cả lớp đã hiểu bài và bỏ sót học sinh cần hỗ trợ. Giải pháp chuẩn là giữ thời gian chờ hợp lí (khoảng 3–5 giây), gọi ngẫu nhiên/luân phiên để phân bổ cơ hội trả lời đồng đều và thu thập minh chứng đại diện cho cả lớp (đáp án C).",
+    "explanation": "Khi tổ chức hỏi – đáp (Bước 3), giáo viên cần lắng nghe đầy đủ khi học sinh trả lời, tránh ngắt lời khi không cần thiết; ở khâu khai thác thông tin đánh giá (Bước 4), sau mỗi câu trả lời cần nhận xét, gợi ý, bổ sung hoặc đặt câu hỏi tiếp để làm rõ mức độ hiểu bài và điều chỉnh ngay hoạt động dạy học (đáp án C).",
     "optionRationales": [
-      "Sai: Tiết ôn tập dùng hỏi – đáp củng cố/tổng kết là phù hợp; vấn đề nằm ở kĩ thuật chờ và phân bổ lượt gọi chứ không cần thay thế bằng kiểm tra viết.",
-      "Sai: Hỏi – đáp nhanh trong ĐGTX ưu tiên phản hồi kịp thời và huy động tư duy toàn lớp, không cần phiếu điểm định lượng phức tạp cho từng câu hỏi miệng.",
-      "Đúng: Chẩn đoán đúng hai lỗi kĩ thuật (thiếu thời gian chờ, thiên lệch đối tượng) và đưa ra điều chỉnh sư phạm trúng đích giúp tăng tính công bằng và tính đại diện minh chứng.",
-      "Sai: Chỉ định cố định nhóm khá giỏi làm mẫu càng khoét sâu sự thiên lệch mẫu quan sát và tước cơ hội luyện tập tư duy của học sinh trung bình, yếu."
+      "Sai: Bước 1 là xác định mục tiêu đánh giá; hủy hỏi – đáp và cho chép bài mẫu làm mất ưu thế tương tác phát triển tư duy phản biện.",
+      "Sai: Bước 2 là thiết kế câu hỏi; hạ xuống câu hỏi đóng Có/Không làm giảm chiều sâu đánh giá năng lực phân tích nguyên nhân lịch sử.",
+      "Đúng: Giáo viên ngắt lời khi học sinh đang trình bày (vi phạm Bước 3) và không gợi ý, nhận xét hay hỏi nối tiếp để làm rõ hiểu biết (vi phạm Bước 4).",
+      "Sai: Bước 5 là phối hợp với phương pháp khác khi cần thiết; chèn bài kiểm tra viết 15 phút không khắc phục được lỗi giao tiếp trong hỏi – đáp."
     ],
     "misconceptionTags": [
-      "contextual-misapplication",
+      "sequence-error",
       "contextual-misapplication",
       null,
-      "reversal"
+      "sequence-error"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1 & 2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.2.3.4"
   },
   {
     "id": "COMM005-C2-MCQ-014",
@@ -430,7 +430,7 @@ window.QUIZ_DATA.dggd.push(
       "Chia 90 phút thành hỏi – đáp miệng cá nhân kết hợp bài viết ngắn 10 phút cho toàn bộ lớp"
     ],
     "answer": 1,
-    "explanation": "Phối hợp trắc nghiệm khách quan (bao quát rộng kiến thức tiếng Việt – đọc hiểu, độ tin cậy cao) với tự luận mở kèm hướng dẫn chấm tường minh (đo sâu năng lực lập luận và trình bày quan điểm cá nhân) phát huy ưu thế của cả hai dạng và phù hợp định hướng Công văn 7991/BGDĐT-GDTrH (đáp án B). A hi sinh tính giá trị của mục tiêu viết nghị luận; C chỉ đo tái hiện; D không khả thi về thời gian lớp đông.",
+    "explanation": "Phối hợp trắc nghiệm khách quan (bao quát rộng kiến thức tiếng Việt – đọc hiểu, độ tin cậy cao) với tự luận mở kèm hướng dẫn chấm tường minh (đo sâu năng lực lập luận và trình bày quan điểm cá nhân) phát huy ưu thế của cả hai dạng thức kiểm tra viết (đáp án B). A hi sinh tính giá trị của mục tiêu viết nghị luận; C chỉ đo tái hiện; D không khả thi về thời gian lớp đông.",
     "optionRationales": [
       "Sai: Chỉ dùng trắc nghiệm nhiều lựa chọn tối ưu tốc độ chấm nhưng không đo được năng lực kiến tạo văn bản và lập luận độc lập ở mục tiêu nghị luận xã hội.",
       "Đúng: Kết hợp trắc nghiệm khách quan và tự luận mở kèm hướng dẫn chấm/tiêu chí rõ ràng đảm bảo đồng thời tính giá trị đo lường, độ tin cậy khi chấm và tính khả thi trong 90 phút.",
@@ -443,7 +443,7 @@ window.QUIZ_DATA.dggd.push(
       "contextual-misapplication",
       "contextual-misapplication"
     ],
-    "source": "Công văn 7991/BGDĐT-GDTrH; Giáo trình COMM005, ĐHSP Hà Nội — Chương 2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.2.1.3–2.2.1.4 & Bảng 2.3"
   },
   {
     "id": "COMM005-C2-MCQ-015",
@@ -744,7 +744,7 @@ window.QUIZ_DATA.dggd.push(
       "Bài thuyết trình nhóm, mô hình sản phẩm, nhật kí quan sát và hoạt động thảo luận lớp"
     ],
     "answer": 2,
-    "explanation": "Trong kế hoạch bài dạy theo Mô đun 3 và giáo trình COMM005, cần phân biệt rạch ròi phương pháp đánh giá (cách thức thu thập minh chứng: quan sát, hỏi – đáp, viết, sản phẩm, hồ sơ) với công cụ đánh giá (phương tiện cụ thể hóa tiêu chí/nhiệm vụ: thang đánh giá, bảng kiểm, phiếu đánh giá theo tiêu chí, câu hỏi, bài tập) (đáp án C). A là các phương pháp; B trộn hình thức với phương pháp; D trộn sản phẩm, hoạt động dạy học với công cụ.",
+    "explanation": "Trong lập kế hoạch kiểm tra, đánh giá, cần phân biệt rạch ròi phương pháp đánh giá (cách thức thu thập minh chứng: quan sát, hỏi – đáp, viết, sản phẩm, hồ sơ) với công cụ đánh giá (phương tiện cụ thể hóa tiêu chí/nhiệm vụ: thang đánh giá, bảng kiểm, phiếu đánh giá theo tiêu chí, câu hỏi, bài tập) (đáp án C). A là các phương pháp; B trộn hình thức với phương pháp; D trộn sản phẩm, hoạt động dạy học với công cụ.",
     "optionRationales": [
       "Sai: Quan sát, hỏi – đáp, kiểm tra viết và đánh giá qua sản phẩm là các phương pháp đánh giá, thuộc cột 'Phương pháp đánh giá'.",
       "Sai: Trộn lẫn giữa hình thức đánh giá (ĐGTX, ĐGĐK) với phương pháp/nhiệm vụ đánh giá (hồ sơ học tập, dự án học tập).",
@@ -757,7 +757,7 @@ window.QUIZ_DATA.dggd.push(
       null,
       "classification-error"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.1.6 & Hình 2.1"
   },
   {
     "id": "COMM005-C2-MCQ-025",
@@ -989,20 +989,20 @@ window.QUIZ_DATA.dggd.push(
     "cognitiveLevel": "van-dung",
     "tag": "cong-cu",
     "context": "Trong sinh hoạt tổ chuyên môn Tin học lớp 8, một giáo viên đề xuất đánh giá giữa kì bằng bài thực hành lập trình trên máy tính kết hợp phiếu đánh giá theo tiêu chí. Một đồng nghiệp phản đối vì cho rằng đánh giá định kì phải dùng bài kiểm tra viết trên giấy mới bảo đảm tính chuẩn mực.",
-    "question": "Nhận định sư phạm nào sau đây là chính xác khi đối chiếu đề xuất trên với lí thuyết đánh giá và Thông tư 22/2021/TT-BGDĐT?",
+    "question": "Nhận định sư phạm nào sau đây là chính xác khi đối chiếu đề xuất trên với nguyên tắc và phương pháp đánh giá định kì?",
     "options": [
       "Ý kiến phản đối có cơ sở vì đánh giá định kì chỉ cho phép thực hiện thông qua bài kiểm tra viết chuẩn hoá trên giấy",
       "Đề xuất hợp lí vì đánh giá định kì cho phép kiểm tra trên máy tính hoặc bài thực hành kèm tiêu chí đánh giá rõ ràng",
       "Đề xuất chỉ phù hợp với đánh giá thường xuyên vì phiếu đánh giá theo tiêu chí không dùng để quy đổi sang điểm định kì",
-      "Cả hai ý kiến đều chưa phù hợp vì môn Tin học ở cấp trung học thuộc nhóm môn chỉ đánh giá định kì bằng nhận xét"
+      "Cả hai ý kiến đều chưa phù hợp vì bài thực hành trên máy tính chỉ nên tổ chức ở cuối năm học thay vì kì giữa kì"
     ],
     "answer": 1,
-    "explanation": "Theo Thông tư 22/2021/TT-BGDĐT và nguyên tắc sử dụng đa dạng phương pháp phù hợp đặc thù môn học, đánh giá định kì được thực hiện qua bài kiểm tra (trên giấy hoặc trên máy tính), bài thực hành hoặc dự án học tập. Với môn Tin học, đánh giá giữa kì qua bài thực hành lập trình trên máy tính gắn với phiếu đánh giá theo tiêu chí minh bạch vừa đúng quy định pháp lí, vừa bảo đảm tính xác thực của minh chứng năng lực.",
+    "explanation": "Theo nguyên tắc đa dạng hóa phương pháp phù hợp đặc thù môn học, đánh giá định kì có thể thực hiện linh hoạt qua kiểm tra viết trên giấy hoặc máy tính, bài thực hành, dự án học tập hoặc sản phẩm học tập. Với môn Tin học, bài thực hành lập trình trên máy tính kèm phiếu đánh giá theo tiêu chí rõ ràng vừa bảo đảm tính xác thực của minh chứng vừa giữ được tính khách quan, minh bạch.",
     "optionRationales": [
-      "Sai: Quan điểm này thu hẹp sai quy định của Thông tư 22/2021/TT-BGDĐT, vốn cho phép kiểm tra trên máy tính, bài thực hành và dự án học tập trong đánh giá định kì.",
+      "Sai: Quan điểm này thu hẹp sai phạm vi phương pháp đánh giá định kì, vốn cho phép kiểm tra trên máy tính, bài thực hành và dự án học tập phù hợp đặc thù môn học.",
       "Đúng: Đề xuất đáp ứng đúng quy định về hình thức đánh giá định kì và phù hợp đặc thù môn Tin học, bảo đảm minh chứng xác thực và chấm điểm khách quan nhờ phiếu tiêu chí.",
       "Sai: Phiếu đánh giá theo tiêu chí hoàn toàn được dùng làm căn cứ lượng hóa, chấm điểm công khai trong các bài thực hành và dự án đánh giá định kì.",
-      "Sai: Tin học không thuộc nhóm 4 môn đánh giá bằng nhận xét; đây là môn đánh giá bằng nhận xét kết hợp đánh giá bằng điểm số theo thang điểm 10."
+      "Sai: Đánh giá định kì gồm cả giữa kì lẫn cuối kì và không cấm tổ chức bài thực hành trên máy tính vào thời điểm giữa kì."
     ],
     "misconceptionTags": [
       "scope-confusion",
@@ -1010,7 +1010,7 @@ window.QUIZ_DATA.dggd.push(
       "scope-confusion",
       "classification-error"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.2.6, 2.1.2.7.f & 2.1.4.2.b"
   },
   {
     "id": "COMM005-C2-MCQ-033",
@@ -1020,28 +1020,28 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 1,
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-thuyet",
-    "question": "Trong phân loại các hình thức đánh giá theo phạm vi triển khai, **đánh giá trên lớp học** có mục đích trọng tâm nào sau đây?",
+    "question": "Trong các nội dung trọng tâm của đánh giá thường xuyên, giáo viên **không** đặt trọng tâm vào phương diện nào sau đây?",
     "options": [
-      "Cung cấp số liệu đối sánh chất lượng giáo dục giữa các địa phương và hoạch định chính sách quốc gia",
-      "Xếp loại thi đua giữa các trường học trong cùng cụm chuyên môn để phân bổ nguồn lực ngân sách",
-      "Ban hành văn bằng tốt nghiệp và chứng chỉ công nhận trình độ đào tạo ở cuối cấp học phổ thông",
-      "Giúp giáo viên điều chỉnh cách dạy và học sinh điều chỉnh cách học để nâng cao hiệu quả"
+      "Đánh giá việc thực hiện nhiệm vụ học tập gắn với năng lực tự chủ và tự học",
+      "Theo dõi tinh thần, thái độ tích cực và chủ động của học sinh khi học tập",
+      "Ghi nhận sự hứng thú, tự tin, cam kết, trách nhiệm và năng lực hợp tác nhóm",
+      "Xác nhận mức độ thành thạo cuối cấp để xét tốt nghiệp hoặc cấp chứng chỉ"
     ],
     "answer": 3,
-    "explanation": "Đánh giá trên lớp học diễn ra trong phạm vi từng lớp do giáo viên trực tiếp thực hiện nhằm theo dõi cách học và mức độ đạt mục tiêu của mỗi học sinh, từ đó giúp giáo viên điều chỉnh hoạt động dạy và học sinh điều chỉnh hoạt động học.",
+    "explanation": "Đánh giá thường xuyên tập trung vào bốn nội dung chính: nhiệm vụ học tập gắn năng lực tự chủ và tự học; tinh thần, thái độ tích cực, chủ động; sự hứng thú, tự tin, cam kết, trách nhiệm; và năng lực giao tiếp, hợp tác. Xác nhận thành quả để xét tốt nghiệp hay cấp chứng chỉ thuộc mục đích của đánh giá định kì (đáp án D).",
     "optionRationales": [
-      "Sai: cung cấp thông tin đối sánh liên vùng và hoạch định chính sách là mục đích của đánh giá trên diện rộng.",
-      "Sai: xếp loại giữa các cơ sở giáo dục không phải mục đích của đánh giá diễn ra trong phạm vi lớp học.",
-      "Sai: cấp văn bằng, chứng chỉ thuộc chức năng xác nhận ở kì thi tốt nghiệp hoặc đánh giá tổng kết cấp quốc gia.",
-      "Đúng: điều chỉnh hoạt động dạy của giáo viên và hoạt động học của học sinh là mục đích cốt lõi của đánh giá trên lớp học."
+      "Sai: Đánh giá nhiệm vụ học tập gắn với năng lực tự chủ và tự học là nội dung cốt lõi thứ nhất của đánh giá thường xuyên.",
+      "Sai: Tinh thần, thái độ tích cực và chủ động khi tham gia hoạt động là nội dung trọng tâm cần theo dõi thường xuyên.",
+      "Sai: Hứng thú, tự tin, cam kết, trách nhiệm và hợp tác nhóm đều thuộc hệ thống nội dung của đánh giá thường xuyên.",
+      "Đúng: Xác nhận mức thành thạo cuối cấp để xét tốt nghiệp hay cấp chứng chỉ là mục đích của đánh giá định kì, KHÔNG phải trọng tâm ĐGTX."
     ],
     "misconceptionTags": [
-      "scope-confusion",
-      "scope-confusion",
-      "concept-confusion",
+      "partial-truth",
+      "partial-truth",
+      "partial-truth",
       null
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Mục 1.2.1.4 & Chương 2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.1.3 & 2.1.2.2"
   },
   {
     "id": "COMM005-C2-MCQ-034",
@@ -1051,28 +1051,28 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 1,
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-thuyet",
-    "question": "Chủ thể chủ trì và phạm vi triển khai của **đánh giá dựa vào nhà trường** được xác định như thế nào?",
+    "question": "Trong đánh giá định kì, nhóm chủ thể nào thường trực tiếp tham gia xác định tiêu chí, tổ chức và thực hiện đánh giá?",
     "options": [
-      "Do ban giám hiệu chủ trì cùng tổ chuyên môn triển khai trong phạm vi một trường học",
-      "Do cơ quan quản lí giáo dục cấp quốc gia hoặc quốc tế tổ chức trên mẫu học sinh toàn quốc",
-      "Do từng giáo viên bộ môn tự thực hiện ngẫu hứng trong một tiết học mà không cần kế hoạch chung",
-      "Do cơ quan kiểm định độc lập bên ngoài tổ chức nhằm xếp hạng thứ bậc các trường đại học"
+      "Giáo viên, tổ nhóm chuyên môn, quản lí nhà trường hoặc tổ chức kiểm định có thẩm quyền",
+      "Nhóm bạn cùng bàn tự chấm điểm xác nhận và quyết định việc xếp loại học kì cho nhau",
+      "Cha mẹ học sinh và các tổ chức cộng đồng trực tiếp ra đề, chấm thi giữa kì và cuối kì",
+      "Cá nhân từng học sinh tự xác lập chuẩn đầu ra và tự công nhận việc hoàn thành môn học"
     ],
     "answer": 0,
-    "explanation": "Đánh giá dựa vào nhà trường là hình thức đánh giá trong phạm vi một trường học, do ban giám hiệu chủ trì cùng các tổ nhóm chuyên môn thực hiện nhằm quản lí chất lượng dạy học, xếp loại học sinh và cải tiến chương trình nhà trường.",
+    "explanation": "Đánh giá định kì thường do giáo viên trực tiếp theo dõi quá trình học tập, tổ/nhóm chuyên môn, cán bộ quản lí nhà trường trong các kì giữa kì/cuối kì/cuối năm, hoặc các tổ chức kiểm định giáo dục có thẩm quyền thực hiện nhằm bảo đảm tính chính xác, công bằng và minh bạch (đáp án A).",
     "optionRationales": [
-      "Đúng: nêu chính xác chủ thể chủ trì (ban giám hiệu, tổ chuyên môn) và phạm vi một nhà trường.",
-      "Sai: đây là đặc trưng của đánh giá trên diện rộng do cấp quản lí quốc gia hoặc quốc tế tổ chức.",
-      "Sai: thực hiện riêng lẻ trong từng tiết học là đánh giá trên lớp học, không phải đánh giá dựa vào nhà trường.",
-      "Sai: kiểm định độc lập bên ngoài thuộc đánh giá cơ sở giáo dục diện rộng, không phải đánh giá nội bộ dựa vào nhà trường."
+      "Đúng: Nêu chính xác các chủ thể chủ đạo thực hiện đánh giá định kì theo giáo trình.",
+      "Sai: Đánh giá đồng đẳng chỉ mang tính hỗ trợ, phản hồi trong ĐGTX, không có thẩm quyền quyết định xếp loại định kì.",
+      "Sai: Cha mẹ học sinh và cộng đồng có thể tham gia hỗ trợ, theo dõi trong ĐGTX chứ không trực tiếp ra đề, chấm thi định kì.",
+      "Sai: Chuẩn đầu ra do chương trình quy định; tự đánh giá không thay thế chủ thể xác nhận kết quả định kì."
     ],
     "misconceptionTags": [
       null,
-      "scope-confusion",
-      "scope-confusion",
-      "concept-confusion"
+      "subject-confusion",
+      "subject-confusion",
+      "subject-confusion"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Mục 1.2.1.4 & Chương 2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.2.5"
   },
   {
     "id": "COMM005-C2-MCQ-035",
@@ -1082,28 +1082,28 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-thuyet",
-    "question": "Điểm khác biệt cốt lõi về công cụ và tính chất giữa **đánh giá trên diện rộng** với **đánh giá trên lớp học** là gì?",
+    "question": "Khi phân biệt đánh giá thường xuyên và đánh giá định kì, nhận định nào mô tả đúng sự khác nhau về **nội dung** và **công cụ** đánh giá?",
     "options": [
-      "Đánh giá trên diện rộng gắn với quan sát trực tiếp, còn đánh giá trên lớp gắn với bài thi viết định kì",
-      "Đánh giá trên diện rộng linh hoạt thay đổi câu hỏi theo từng lớp, còn đánh giá trên lớp dùng đề chuẩn hóa",
-      "Đánh giá trên diện rộng dùng công cụ chuẩn hóa công phu, còn đánh giá trên lớp linh hoạt theo tiến trình dạy",
-      "Đánh giá trên diện rộng phục vụ phản hồi sửa lỗi tức thời, còn đánh giá trên lớp phục vụ quản lí cấp quốc gia"
+      "ĐGTX đo mức thành thạo sau giai đoạn bằng đề chuẩn hoá; ĐGĐK theo dõi thái độ bằng câu hỏi ngắn",
+      "ĐGTX chỉ dùng bài kiểm tra viết trên giấy; ĐGĐK chỉ dùng bảng kiểm quan sát và hỏi – đáp miệng",
+      "ĐGTX tập trung nhiệm vụ, thái độ với công cụ linh hoạt; ĐGĐK đo mức thành thạo sau giai đoạn",
+      "Hai hình thức giống hệt nhau về công cụ đo, chỉ khác nhau ở người kí xác nhận học bạ cuối năm"
     ],
     "answer": 2,
-    "explanation": "Đánh giá trên diện rộng sử dụng đề kiểm tra, phiếu hỏi được các chuyên gia chuẩn bị công phu theo quy trình chuẩn hóa nhằm bảo đảm độ tin cậy so sánh ở quy mô lớn; ngược lại, đánh giá trên lớp học sử dụng công cụ đa dạng, linh hoạt gắn sát từng hoạt động dạy học.",
+    "explanation": "ĐGTX đánh giá nhiệm vụ học tập cụ thể, thái độ, hành vi và biểu hiện năng lực, phẩm chất bằng công cụ đa dạng, linh hoạt (câu hỏi, bài tập, bảng kiểm, thang đánh giá, phiếu tiêu chí); trong khi ĐGĐK đánh giá mức độ thành thạo theo các yêu cầu về năng lực, phẩm chất sau một giai đoạn học tập bằng bài kiểm tra, sản phẩm học tập hoặc hồ sơ học tập (đáp án C).",
     "optionRationales": [
-      "Sai: đánh giá trên diện rộng chủ yếu dùng đề thi chuẩn hóa và phiếu hỏi, không thể chỉ dựa vào quan sát trực tiếp.",
-      "Sai: đảo ngược hoàn toàn tính chuẩn hóa của đánh giá diện rộng với tính linh hoạt của đánh giá trên lớp học.",
-      "Đúng: phân biệt chính xác đặc trưng công cụ chuẩn hóa của diện rộng với công cụ linh hoạt của lớp học.",
-      "Sai: đảo ngược mục đích phản hồi tức thời (lớp học) và quản lí vĩ mô cấp quốc gia (diện rộng)."
+      "Sai: Đảo ngược hoàn toàn đặc trưng nội dung và công cụ giữa đánh giá thường xuyên với đánh giá định kì.",
+      "Sai: Thu hẹp và đảo ngược công cụ; ĐGTX dùng đa dạng phương pháp chứ không chỉ kiểm tra viết, còn ĐGĐK không chỉ dùng bảng kiểm và hỏi – đáp.",
+      "Đúng: Phân biệt chuẩn xác nội dung và tính chất công cụ của ĐGTX (nhiệm vụ, thái độ, linh hoạt) với ĐGĐK (mức thành thạo sau giai đoạn).",
+      "Sai: ĐGTX có hệ thống phương pháp và công cụ đa dạng hơn ĐGĐK, không phải giống hệt nhau về công cụ."
     ],
     "misconceptionTags": [
-      "concept-confusion",
+      "reversal",
       "reversal",
       null,
-      "reversal"
+      "concept-confusion"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Mục 1.2.1.4 & Chương 2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.3.1 & Bảng 2.1"
   },
   {
     "id": "COMM005-C2-MCQ-036",
@@ -1113,28 +1113,28 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 1,
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-thuyet",
-    "question": "Trong đánh giá trên diện rộng, công cụ đánh giá chủ yếu nào thường được các chuyên gia thiết kế để thu thập thông tin?",
+    "question": "Trong hệ thống phương pháp đánh giá giáo dục, ba phương pháp chủ yếu thường được sử dụng trong đánh giá định kì là gì?",
     "options": [
-      "Nhật kí phản ánh hằng ngày của học sinh và phiếu ghi chép sự kiện đột xuất trên lớp",
-      "Đề kiểm tra chuẩn hóa và phiếu hỏi được xây dựng công phu theo quy trình khoa học",
-      "Câu hỏi vấn đáp ngẫu hứng đầu giờ học và lời nhận xét miệng trực tiếp của giáo viên",
-      "Bảng kiểm thao tác thí nghiệm thực hành nhóm và sổ theo dõi hoạt động câu lạc bộ"
+      "Quan sát tự phát, hỏi – đáp đầu giờ và nhật kí học tập ngắn hằng ngày của học sinh",
+      "Kiểm tra viết trên giấy hoặc máy tính, đánh giá qua sản phẩm và qua hồ sơ học tập",
+      "Hỏi – đáp gợi mở, đánh giá đồng đẳng nhanh theo cặp và phiếu khảo sát ý kiến phụ huynh",
+      "Ghi chép sự kiện thường nhật, bảng kiểm hành vi lớp học và phiếu phản hồi tức thời"
     ],
     "answer": 1,
-    "explanation": "Do triển khai trên quy mô địa phương, quốc gia hoặc quốc tế (như kì thi tốt nghiệp, khảo sát PISA, TIMSS), đánh giá trên diện rộng sử dụng chủ yếu đề kiểm tra và phiếu hỏi do các chuyên gia biên soạn công phu, chuẩn hóa để bảo đảm tính khách quan và khả năng đối sánh.",
+    "explanation": "Phương pháp và công cụ của ĐGĐK tập trung và chuẩn hóa hơn ĐGTX, chủ yếu gồm ba phương pháp chính: kiểm tra viết trên giấy hoặc máy tính, đánh giá qua sản phẩm học tập (dự án, báo cáo, thực hành, thuyết trình) và đánh giá qua hồ sơ học tập (đáp án B).",
     "optionRationales": [
-      "Sai: nhật kí học tập và sổ ghi chép sự kiện thường nhật là công cụ đặc thù của đánh giá thường xuyên trên lớp.",
-      "Đúng: đề kiểm tra chuẩn hóa và phiếu hỏi là hai công cụ chủ yếu của đánh giá trên diện rộng.",
-      "Sai: hỏi – đáp ngẫu hứng và nhận xét miệng không thể triển khai đồng bộ, chuẩn hóa ở quy mô diện rộng.",
-      "Sai: bảng kiểm thí nghiệm nhóm phù hợp cho đánh giá quá trình trực tiếp tại lớp học."
+      "Sai: Quan sát tự phát, hỏi – đáp đầu giờ và nhật kí hằng ngày là phương pháp/công cụ điển hình của đánh giá thường xuyên.",
+      "Đúng: Kiểm tra viết trên giấy hoặc máy tính, đánh giá qua sản phẩm và qua hồ sơ học tập là ba phương pháp chủ yếu của ĐGĐK.",
+      "Sai: Hỏi – đáp gợi mở, đồng đẳng nhanh và phiếu khảo sát phụ huynh phục vụ thu thập thông tin quá trình trong ĐGTX.",
+      "Sai: Ghi chép sự kiện thường nhật, bảng kiểm hành vi và phiếu phản hồi tức thời là công cụ quan sát và hỗ trợ của ĐGTX."
     ],
     "misconceptionTags": [
-      "scope-confusion",
+      "classification-error",
       null,
-      "scope-confusion",
-      "scope-confusion"
+      "classification-error",
+      "classification-error"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Mục 1.2.1.4"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.2.6"
   },
   {
     "id": "COMM005-C2-MCQ-037",
@@ -1144,28 +1144,28 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 1,
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-thuyet",
-    "question": "Mối quan hệ giữa **đánh giá thường xuyên** và **đánh giá định kì** trong quá trình dạy học được xác định đúng nhất như thế nào?",
+    "question": "Tổ hợp nào sau đây phản ánh đầy đủ nhất bốn mục đích cốt lõi của **đánh giá thường xuyên** trong dạy học?",
     "options": [
-      "Hai hình thức tách biệt độc lập, trong đó đánh giá định kì thay thế vai trò của đánh giá thường xuyên",
-      "Đánh giá thường xuyên chỉ áp dụng ở bậc tiểu học, còn đánh giá định kì chỉ áp dụng ở bậc trung học",
-      "Đánh giá thường xuyên quyết định điểm tổng kết cuối kì, còn đánh giá định kì chỉ mang tính tham khảo",
-      "Hai hình thức bổ sung cho nhau trong chu trình liên tục: một bên hỗ trợ tiến bộ, một bên xác nhận kết quả"
+      "Xếp thứ hạng học sinh theo lớp, xét duyệt học lực và làm căn cứ cấp văn bằng, chứng chỉ",
+      "Tổng hợp điểm trung bình cuối năm học và quyết định chuyển cấp giữa các bậc phổ thông",
+      "Kiểm tra đồng loạt quy mô tỉnh nhằm đối sánh chất lượng dạy học giữa các cơ sở giáo dục",
+      "Tác động tích cực đến việc học, chẩn đoán, tạo phản hồi hai chiều và điều chỉnh dạy – học"
     ],
     "answer": 3,
-    "explanation": "Đánh giá thường xuyên và đánh giá định kì không tách biệt mà bổ trợ chặt chẽ cho nhau trong một chu trình giáo dục liên tục: đánh giá thường xuyên theo dõi, phản hồi kịp thời để hỗ trợ tiến bộ; đánh giá định kì xác nhận mức độ đạt mục tiêu sau một giai đoạn học tập.",
+    "explanation": "ĐGTX hướng tới bốn mục đích cốt lõi: tác động mạnh mẽ, tích cực đến kết quả học tập; chẩn đoán và điều chỉnh kế hoạch dạy học; cung cấp thông tin phản hồi hai chiều; và điều chỉnh kịp thời hoạt động dạy và học (đáp án D).",
     "optionRationales": [
-      "Sai: hai hình thức gắn bó hữu cơ và bổ sung cho nhau, không tách biệt hay thay thế lẫn nhau.",
-      "Sai: cả hai hình thức đều được phối hợp triển khai xuyên suốt từ tiểu học đến trung học phổ thông.",
-      "Sai: đánh giá định kì giữ vai trò xác nhận kết quả sau giai đoạn, không phải chỉ mang tính tham khảo.",
-      "Đúng: phản ánh chính xác tính bổ trợ liên tục giữa hỗ trợ quá trình (ĐGTX) và xác nhận kết quả (ĐGĐK)."
+      "Sai: Xếp hạng, xét học lực và cấp văn bằng, chứng chỉ thuộc mục đích của đánh giá định kì/tổng kết.",
+      "Sai: Tổng hợp điểm cuối năm và quyết định chuyển cấp là chức năng quản lí của đánh giá định kì.",
+      "Sai: Đối sánh chất lượng giữa các trường trên quy mô tỉnh thuộc đánh giá trên diện rộng.",
+      "Đúng: Bao quát đầy đủ cả bốn mục đích cốt lõi của đánh giá thường xuyên theo lí luận đánh giá quá trình."
     ],
     "misconceptionTags": [
-      "concept-confusion",
+      "classification-error",
+      "timing-error",
       "scope-confusion",
-      "reversal",
       null
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Mục 2.1.3.2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.1.2"
   },
   {
     "id": "COMM005-C2-MCQ-038",
@@ -1175,29 +1175,29 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 3,
     "cognitiveLevel": "van-dung",
     "tag": "ly-thuyet",
-    "context": "Ban giám hiệu một trường THCS chỉ đạo các tổ chuyên môn xây dựng khung đánh giá chung toàn trường cho học kì I, vừa quy định thống nhất đề kiểm tra giữa kì, cuối kì theo chuẩn đầu ra, vừa yêu cầu theo dõi sự phát triển phẩm chất và kĩ năng hợp tác của học sinh qua các hoạt động giáo dục.",
-    "question": "Hoạt động tổ chức đánh giá trong tình huống trên thể hiện rõ nhất đặc trưng của hình thức đánh giá nào?",
+    "context": "Trong một chủ đề Sinh học lớp 8, nhận thấy học sinh có thế mạnh diễn đạt khác nhau (có em viết tốt, có em giỏi vẽ sơ đồ tư duy hoặc thuyết trình minh hoạ), giáo viên thiết kế các nhiệm vụ ĐGTX linh hoạt cho phép học sinh chọn hình thức thể hiện cùng một yêu cầu cần đạt, đồng thời khích lệ sự tiến bộ về hợp tác và tự tin.",
+    "question": "Cách tổ chức của giáo viên vận dụng rõ nét nhất nguyên tắc nào của đánh giá thường xuyên?",
     "options": [
-      "Đánh giá trên diện rộng do cơ quan quản lí cấp quốc gia tổ chức để đối sánh mặt bằng chung",
-      "Đánh giá dựa vào nhà trường nhằm quản lí chất lượng toàn diện cả học tập lẫn phẩm chất",
-      "Đánh giá trên lớp học mang tính ngẫu hứng do từng giáo viên tự quyết định nội dung kiểm tra",
-      "Đánh giá chẩn đoán đầu vào nhằm phân loại năng lực học sinh trước khi xếp lớp đầu năm học"
+      "Xác định trọng số điểm số thống nhất và bảo mật đề bài giữa các nhóm học sinh trong lớp",
+      "Bảo đảm mọi học sinh đều có cơ hội thành công qua các con đường học tập và thể hiện đa dạng",
+      "Tăng cường đánh giá chuẩn hoá trên diện rộng nhằm đối sánh chính xác năng lực giữa các lớp",
+      "Sử dụng bài kiểm tra viết trên giấy làm hình thức chung để giảm khác biệt phong cách học"
     ],
     "answer": 1,
-    "explanation": "Đánh giá dựa vào nhà trường do ban giám hiệu chủ trì phối hợp với tổ chuyên môn trong phạm vi một trường học, không chỉ quan tâm kết quả bài kiểm tra định kì môn học mà còn theo dõi sự phát triển phẩm chất, năng lực toàn diện của học sinh.",
+    "explanation": "Xuất phát từ nguyên tắc \"mọi học sinh đều có thể thành công\" trên nền tảng học tập đa dạng và phát triển toàn diện, mỗi học sinh có con đường và phong cách học riêng; tạo điều kiện thể hiện linh hoạt theo cùng yêu cầu cần đạt giúp học sinh phát huy năng lực, phẩm chất, tự tin và hứng thú học tập (đáp án B).",
     "optionRationales": [
-      "Sai: hoạt động chỉ diễn ra trong phạm vi một trường học do ban giám hiệu chủ trì, không phải cấp quốc gia.",
-      "Đúng: nhận diện chính xác cả chủ thể (ban giám hiệu, tổ chuyên môn) lẫn phạm vi toàn diện của đánh giá dựa vào nhà trường.",
-      "Sai: đây là khung thống nhất cấp trường, không phải đánh giá đơn lẻ trong từng lớp học.",
-      "Sai: tình huống mô tả kế hoạch đánh giá xuyên suốt học kì, không phải khảo sát phân loại đầu vào."
+      "Sai: Trọng số điểm và bảo mật đề bài gắn với khâu tổ chức kiểm tra định kì hơn là tạo cơ hội thể hiện đa dạng trong ĐGTX.",
+      "Đúng: Vận dụng sát nguyên tắc \"Mọi học sinh đều có thể thành công\" thông qua đa dạng hóa hình thức thể hiện theo cùng yêu cầu cần đạt.",
+      "Sai: Hoạt động diễn ra trong phạm vi một chủ đề trên lớp học, không liên quan đến đánh giá chuẩn hóa diện rộng.",
+      "Sai: Ép mọi học sinh chỉ dùng bài viết trên giấy sẽ triệt tiêu cơ hội thể hiện của những em có thế mạnh trình bày trực quan hoặc nói."
     ],
     "misconceptionTags": [
       "scope-confusion",
       null,
       "scope-confusion",
-      "timing-error"
+      "reversal"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Mục 1.2.1.4"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.1.7.e"
   },
   {
     "id": "COMM005-C2-MCQ-039",
@@ -1207,61 +1207,61 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 2,
     "cognitiveLevel": "van-dung",
     "tag": "ly-thuyet",
-    "context": "Sở Giáo dục và Đào tạo tổ chức đợt khảo sát chất lượng môn Toán và Ngữ văn trên toàn bộ học sinh lớp 9 của tỉnh bằng bộ đề chuẩn hóa kèm phiếu hỏi bối cảnh học tập, nhằm đánh giá thực trạng triển khai chương trình mới và đề xuất chính sách bồi dưỡng giáo viên.",
-    "question": "Đợt khảo sát trên thuộc hình thức đánh giá nào và vì sao không nên dùng trực tiếp kết quả đó thay cho đánh giá thường xuyên trên lớp?",
+    "context": "Trong một tuần dạy môn Tiếng Anh lớp 6, giáo viên nhận thấy một học sinh tuy làm đúng bài tập ngữ pháp cá nhân nhưng thường né tránh hoạt động nói, thiếu tự tin khi giao tiếp và ít chủ động nhận việc trong nhóm.",
+    "question": "Theo nội dung của đánh giá thường xuyên, hành động sư phạm phù hợp nhất giáo viên cần thực hiện là gì?",
     "options": [
-      "Thuộc đánh giá dựa vào nhà trường; vì kết quả khảo sát chỉ phản ánh thành tích thi đua của ban giám hiệu",
-      "Thuộc đánh giá trên lớp học; vì đề khảo sát không có câu hỏi tự luận mở để đo năng lực sáng tạo của học sinh",
-      "Thuộc đánh giá trên diện rộng; vì dữ liệu vĩ mô không cung cấp phản hồi tức thời để điều chỉnh từng tiết học",
-      "Thuộc đánh giá chẩn đoán cá nhân; vì mục tiêu trọng tâm là phát hiện học sinh giỏi để tuyển chọn đội tuyển tỉnh"
+      "Chờ tới kì kiểm tra cuối học kì để hạ điểm trung bình môn nếu học sinh vẫn từ chối nói trước lớp",
+      "Miễn hoạt động giao tiếp nhóm cho học sinh vì kết quả bài tập ngữ pháp cá nhân đã đạt yêu cầu",
+      "Ghi nhận biểu hiện thiếu tự tin và chủ động để giao nhiệm vụ vừa sức, khích lệ dần sự tham gia",
+      "Nêu nhận xét học sinh thiếu trách nhiệm lên bảng tin lớp nhằm thúc đẩy cố gắng qua thi đua"
     ],
     "answer": 2,
-    "explanation": "Đợt khảo sát do Sở GD&ĐT tổ chức toàn tỉnh bằng đề chuẩn hóa và phiếu hỏi là hình thức đánh giá trên diện rộng phục vụ quản lí, hoạch định chính sách. Kết quả diện rộng có độ trễ và mang tính tổng quát vĩ mô nên không thể thay thế phản hồi kịp thời, cá nhân hóa của đánh giá thường xuyên trên lớp.",
+    "explanation": "ĐGTX không chỉ kiểm tra kết quả bài tập đúng/sai mà còn quan tâm đến sự tích cực, chủ động, tự tin, hứng thú và trách nhiệm để xác định kịp thời nhu cầu hỗ trợ của học sinh, từ đó giao nhiệm vụ vừa sức và khích lệ tiến bộ mà không gây áp lực hay chê bai công khai (đáp án C).",
     "optionRationales": [
-      "Sai: phạm vi toàn tỉnh do Sở GD&ĐT chủ trì là đánh giá trên diện rộng, không phải đánh giá dựa vào nhà trường.",
-      "Sai: đánh giá trên lớp học do từng giáo viên thực hiện hằng ngày, khác hoàn toàn khảo sát chuẩn hóa cấp tỉnh.",
-      "Đúng: xác định đúng hình thức đánh giá trên diện rộng và lí giải đúng giới hạn về độ trễ phản hồi sư phạm.",
-      "Sai: mục đích của khảo sát là nắm thực trạng triển khai chương trình và chính sách bồi dưỡng, không phải chọn đội tuyển."
+      "Sai: Trì hoãn đến cuối kì để hạ điểm làm mất cơ hội hỗ trợ sớm và biến ĐGTX thành biện pháp trừng phạt.",
+      "Sai: Miễn hẳn giao tiếp nhóm khiến học sinh không có cơ hội rèn luyện năng lực giao tiếp – hợp tác theo yêu cầu cần đạt.",
+      "Đúng: Phù hợp cả nội dung theo dõi thái độ – tự tin trong ĐGTX lẫn định hướng hỗ trợ vừa sức, động viên học sinh tiến bộ.",
+      "Sai: Công bố nhận xét tiêu cực lên bảng tin lớp vi phạm nguyên tắc hạn chế chê bai, gây tổn thương tâm lí và giảm tự tin."
     ],
     "misconceptionTags": [
-      "scope-confusion",
-      "scope-confusion",
+      "timing-error",
+      "contextual-misapplication",
       null,
-      "concept-confusion"
+      "reversal"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Mục 1.2.1.4 & 2.1.1"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.1.3 (b, c) & 2.1.1.7 (f)"
   },
   {
     "id": "COMM005-C2-MCQ-040",
     "type": "mcq",
     "topic": "chuong2",
-    "sub": "van-ban-phap-li",
+    "sub": "hinh-thuc-dgtx-dgdk",
     "difficulty": 3,
     "cognitiveLevel": "van-dung-cao",
-    "tag": "tt-27-22",
-    "context": "Trong học kì II lớp 11, một giáo viên lập kế hoạch đánh giá như sau: (1) Môn Giáo dục kinh tế và pháp luật thực hiện đánh giá thường xuyên qua hỏi – đáp, thuyết trình, sản phẩm học tập; đánh giá giữa kì bằng 01 dự án học tập có phiếu tiêu chí quy đổi điểm số; đánh giá cuối kì bằng 01 bài kiểm tra viết; (2) Cụm chuyên đề học tập của môn tổ chức thêm 01 bài kiểm tra định kì cuối kì lấy điểm riêng.",
-    "question": "Thẩm định kế hoạch trên theo Thông tư 22/2021/TT-BGDĐT, nhận định chẩn đoán và hướng điều chỉnh nào sau đây chính xác?",
+    "tag": "ly-thuyet",
+    "context": "Một giáo viên Địa lí lớp 10 dự định lấy kết quả bài dự án thiết kế bản đồ số tương tác bằng phần mềm trả phí trên máy tính cấu hình cao làm bài đánh giá cuối kì II. Trong lớp có nhiều học sinh không có máy tính cá nhân ở nhà và chưa từng được hướng dẫn sử dụng phần mềm đó trong giờ học chính khoá.",
+    "question": "Xét theo các nguyên tắc của đánh giá định kì, chẩn đoán nào đúng nhất và hướng điều chỉnh tối ưu là gì?",
     "options": [
-      "Phần (1) đúng quy định về hình thức và số lần; phần (2) sai nên cần bỏ bài kiểm tra định kì ở cụm chuyên đề",
-      "Phần (1) sai vì giữa kì bắt buộc kiểm tra viết trên giấy; phần (2) đúng vì cụm chuyên đề phải có điểm tổng kết riêng",
-      "Phần (1) sai vì môn này chỉ đánh giá bằng nhận xét; phần (2) sai nên phải gộp chung với điểm kiểm tra cuối kì",
-      "Cả phần (1) và phần (2) đều đúng quy định vì nhà trường được tự chủ bổ sung kì kiểm tra định kì cho chuyên đề"
+      "Tạo bất lợi ngoài mục tiêu và thiếu khả thi; nên cho phép định dạng linh hoạt bám cùng tiêu chí Địa lí",
+      "Vi phạm tính bảo mật của đề kiểm tra; nên yêu cầu mọi học sinh đến trường dùng chung một tài khoản",
+      "Vi phạm tính toàn diện do thiếu câu nhớ số liệu; nên bỏ dự án để thay bằng đề trắc nghiệm niên biểu",
+      "Đạt chuẩn công bằng vì cùng giao một đề; chỉ cần gia hạn thêm một tuần để học sinh tự xoay xở thiết bị"
     ],
     "answer": 0,
-    "explanation": "Thẩm định đồng thời hai nội dung theo Thông tư 22/2021/TT-BGDĐT cho thấy: phần (1) hoàn toàn tuân thủ quy định — Giáo dục kinh tế và pháp luật là môn đánh giá bằng nhận xét kết hợp điểm số, đánh giá thường xuyên đa dạng (hỏi – đáp, thuyết trình, sản phẩm) và đánh giá định kì gồm 01 dự án giữa kì + 01 bài kiểm tra viết cuối kì; tuy nhiên phần (2) mắc sai sót pháp lí vì Thông tư 22/2021 quy định rõ không thực hiện đánh giá định kì đối với cụm chuyên đề học tập (chỉ đánh giá thường xuyên). Do đó cần giữ nguyên phần (1) và bỏ bài kiểm tra định kì ở phần (2).",
+    "explanation": "Theo nguyên tắc tính công bằng, đánh giá không được tạo bất lợi không liên quan đến mục tiêu cần đo (năng lực Địa lí); đồng thời theo nguyên tắc tính khả thi và ứng dụng công nghệ thông tin phù hợp, công cụ và phần mềm phải tương thích với điều kiện thực tế của học sinh. Giải pháp tối ưu là cho phép sản phẩm đa dạng định dạng (giấy hoặc công cụ số miễn phí có sẵn ở trường) nhưng chấm theo cùng tiêu chí năng lực Địa lí cốt lõi (đáp án A).",
     "optionRationales": [
-      "Đúng: Phần (1) đáp ứng đầy đủ quy định về môn nhận xét kết hợp điểm số và hình thức ĐGTX/ĐGĐK; phần (2) vi phạm quy định không đánh giá định kì với cụm chuyên đề học tập nên phải loại bỏ.",
-      "Sai: Thông tư 22/2021 cho phép đánh giá giữa kì bằng dự án học tập có tiêu chí rõ ràng, và cấm tổ chức đánh giá định kì lấy điểm riêng cho cụm chuyên đề học tập.",
-      "Sai: Giáo dục kinh tế và pháp luật thuộc nhóm môn đánh giá bằng nhận xét kết hợp điểm số, không phải môn chỉ đánh giá bằng nhận xét.",
-      "Sai: Quyền tự chủ chuyên môn của nhà trường không được phép trái quy định của Thông tư 22/2021 về việc không thực hiện đánh giá định kì đối với cụm chuyên đề học tập."
+      "Đúng: Chẩn đoán đúng cả hai vi phạm (công bằng do điều kiện thiết bị ngoài mục tiêu và khả thi/CNTT phù hợp) và đưa giải pháp linh hoạt định dạng trên cùng chuẩn tiêu chí.",
+      "Sai: Vấn đề cốt lõi không phải bảo mật đề mà là rào cản phần mềm trả phí và máy tính cá nhân chưa được hướng dẫn.",
+      "Sai: Bỏ dự án thay bằng trắc nghiệm niên biểu làm thu hẹp đánh giá năng lực Địa lí xuống tái hiện trí nhớ.",
+      "Sai: Gia hạn thêm một tuần không giải quyết được bất bình đẳng về khả năng tiếp cận máy tính cấu hình cao và phần mềm trả phí."
     ],
     "misconceptionTags": [
       null,
+      "contextual-misapplication",
       "reversal",
-      "classification-error",
-      "scope-confusion"
+      "partial-truth"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.2.7 (c, h, i)"
   },
   {
     "id": "COMM005-C2-MCQ-041",
@@ -1303,29 +1303,29 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 3,
     "cognitiveLevel": "van-dung-cao",
     "tag": "ly-thuyet",
-    "context": "Sau kì khảo sát chất lượng chung toàn quận (đánh giá trên diện rộng), hiệu trưởng một trường THCS yêu cầu giáo viên lấy trực tiếp điểm khảo sát đó thay cho toàn bộ nhận xét đánh giá thường xuyên của học kì II và cắt bỏ các tiết chữa bài để tập trung luyện đề chuẩn hóa theo cấu trúc của quận.",
-    "question": "Đánh giá nào sau đây chỉ ra đúng sai lầm về bản chất các hình thức đánh giá và đề xuất phương án điều chỉnh phù hợp cho nhà trường?",
+    "context": "Sau bài kiểm tra định kì giữa học kì I có nhiều học sinh đạt điểm thấp, tổ chuyên môn bàn giải pháp cải thiện điểm cuối kì. Tổ trưởng đề xuất dùng ngay điểm giữa kì thay cho hoạt động ĐGTX trong nửa cuối học kì, đồng thời cắt bỏ các tiết phản hồi, sửa lỗi và luyện tập theo nhóm để dồn thời gian cho học sinh làm đề thi mẫu giống cấu trúc cuối kì.",
+    "question": "Phân tích nào chỉ ra đúng sai sót bản chất của đề xuất trên và hướng khai thác hợp lí nhất kết quả ĐGĐK?",
     "options": [
-      "Chỉ đạo đúng hướng vì dữ liệu diện rộng có độ tin cậy cao hơn mọi công cụ đánh giá trên lớp của giáo viên",
-      "Đánh đồng đánh giá diện rộng với đánh giá trên lớp; cần dùng dữ liệu quận để phân tích điểm yếu và tăng ĐGTX",
-      "Chỉ đạo nên bổ sung thêm bài kiểm tra viết 15 phút hằng tuần là đáp ứng đủ mục tiêu đánh giá dựa vào nhà trường",
-      "Nên hủy bỏ việc tham gia khảo sát cấp quận vì đánh giá trên diện rộng không có giá trị cải tiến chất lượng trường"
+      "Đề xuất đúng hướng vì luyện nhiều đề thi mẫu giúp tăng trực tiếp độ tin cậy của bài kiểm tra cuối kì",
+      "Đánh đồng ĐGĐK với ĐGTX; cần phân tích lỗ hổng từ giữa kì để tăng cường ĐGTX và hỗ trợ kịp thời",
+      "Đề xuất chỉ cần thêm một bài kiểm tra viết 15 phút chấm điểm mỗi tuần là đủ thay thế việc sửa lỗi",
+      "Nên bỏ qua kết quả giữa kì vì đánh giá định kì không có giá trị điều chỉnh kế hoạch dạy học tiếp theo"
     ],
     "answer": 1,
-    "explanation": "Đánh giá trên diện rộng có giá trị định vị mặt bằng chất lượng và phát hiện xu hướng thiếu hụt ở tầm vĩ mô, nhưng không thể thay thế đánh giá thường xuyên trên lớp vốn gắn với phản hồi cụ thể từng học sinh. Cách làm đúng là khai thác dữ liệu khảo sát cấp quận để tổ chuyên môn phân tích lỗ hổng chung, từ đó điều chỉnh kế hoạch dạy học và tăng cường đánh giá thường xuyên hỗ trợ học sinh.",
+    "explanation": "ĐGTX và ĐGĐK là hai khâu bổ trợ chặt chẽ trong một chu trình giáo dục liên tục. Cắt bỏ phản hồi quá trình để dồn luyện đề mẫu và lấy điểm giữa kì thay ĐGTX làm mất cơ hội hỗ trợ học sinh khắc phục nguyên nhân gốc rễ. Giải pháp đúng là phân tích dữ liệu giữa kì để phát hiện lỗ hổng kiến thức, kĩ năng, từ đó tăng cường ĐGTX và phản hồi sát nhu cầu học sinh trước khi bước vào cuối kì (đáp án B).",
     "optionRationales": [
-      "Sai: độ tin cậy cao ở quy mô lớn không đồng nghĩa với việc thay thế được chức năng phản hồi và hỗ trợ học tập hằng ngày trên lớp.",
-      "Đúng: chỉ rõ lỗi đánh đồng hai hình thức khác phạm vi – mục đích và nêu hướng kết nối hợp lí giữa diện rộng với nhà trường và lớp học.",
-      "Sai: tăng bài viết 15 phút chấm điểm không khắc phục được việc cắt bỏ chữa bài và phản hồi sửa lỗi.",
-      "Sai: đánh giá trên diện rộng vẫn cung cấp thông tin đối sánh hữu ích cho công tác quản lí và cải tiến nhà trường."
+      "Sai: Luyện đề mẫu lặp lại dễ dẫn tới học tủ và không xử lí được lỗ hổng kiến thức, kĩ năng gốc rễ của học sinh.",
+      "Đúng: Chỉ rõ lỗi đánh đồng/cắt rời ĐGĐK với ĐGTX và đề xuất khai thác dữ liệu giữa kì để tăng cường phản hồi, hỗ trợ kịp thời.",
+      "Sai: Tăng bài viết 15 phút chấm điểm không thay thế được chức năng chẩn đoán và chữa lỗi chi tiết của ĐGTX.",
+      "Sai: Dù trọng tâm của ĐGĐK là xác nhận kết quả giai đoạn, dữ liệu từ ĐGĐK vẫn cung cấp căn cứ quan trọng để cải tiến kế hoạch dạy học giai đoạn sau."
     ],
     "misconceptionTags": [
-      "concept-confusion",
+      "contextual-misapplication",
       null,
       "partial-truth",
       "reversal"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Mục 1.2.1.4 & 2.1.3"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.2.2 & 2.1.3.2"
   },
   {
     "id": "COMM005-C2-MCQ-043",
@@ -1652,7 +1652,7 @@ window.QUIZ_DATA.dggd.push(
     "cognitiveLevel": "van-dung",
     "tag": "phuong-phap",
     "context": "Ở môn Giáo dục công dân lớp 8, giáo viên dành 3 phút đầu tiết đặt hai câu hỏi ngắn kiểm tra kiến thức nền liên quan trực tiếp bài mới; đến hoạt động hình thành kiến thức, giáo viên giao tình huống pháp luật để từng nhóm bốn học sinh thảo luận và thống nhất câu trả lời trước khi đại diện trình bày.",
-    "question": "Cách tổ chức đánh giá của giáo viên đã kết hợp những dạng hỏi – đáp nào xét theo mục đích và hình thức tổ chức?",
+    "question": "Cách tổ chức đánh giá của giáo viên đã kết hợp những dạng hỏi – đáp nào xét theo thời điểm tiến hành và hình thức tổ chức?",
     "options": [
       "Hỏi – đáp đầu giờ theo thời điểm kết hợp hỏi – đáp nhóm trong bài theo hình thức tổ chức và thời điểm",
       "Hỏi – đáp gợi mở theo mục đích kết hợp thi vấn đáp kiểm tra theo hình thức tổ chức đánh giá định kì",
@@ -1673,7 +1673,7 @@ window.QUIZ_DATA.dggd.push(
       "timing-error",
       "classification-error"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.2.3.3"
   },
   {
     "id": "COMM005-C2-MCQ-054",
@@ -1860,7 +1860,7 @@ window.QUIZ_DATA.dggd.push(
       null,
       "contextual-misapplication"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2; Thông tư 22/2021/TT-BGDĐT"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.2.2.2 & 2.2.2.5.b"
   },
   {
     "id": "COMM005-C2-MCQ-060",
@@ -1888,11 +1888,11 @@ window.QUIZ_DATA.dggd.push(
     ],
     "misconceptionTags": [
       null,
-      "tradeoff-imbalance",
+      "partial-truth",
       "reversal",
-      "validity-bias"
+      "contextual-misapplication"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2; Thông tư 27/2020/TT-BGDĐT"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.2.2.5.b"
   },
   {
     "id": "COMM005-C2-MCQ-061",
@@ -1956,7 +1956,7 @@ window.QUIZ_DATA.dggd.push(
       "timing-error",
       null
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2; Thông tư 27/2020/TT-BGDĐT"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.2.2.2–2.2.2.3"
   },
   {
     "id": "COMM005-C2-MCQ-063",
@@ -2236,9 +2236,9 @@ window.QUIZ_DATA.dggd.push(
       "contextual-misapplication",
       "subject-confusion",
       null,
-      "validity-bias"
+      "contextual-misapplication"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2; Thông tư 22/2021/TT-BGDĐT"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.2.4.4 (Bước 3) & 2.2.4.5.b–c"
   },
   {
     "id": "COMM005-C2-MCQ-072",
@@ -2302,7 +2302,7 @@ window.QUIZ_DATA.dggd.push(
       "concept-confusion",
       "reversal"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2; Thông tư 22/2021/TT-BGDĐT"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.2.4 & 2.2.5"
   },
   {
     "id": "COMM005-C2-MCQ-074",
@@ -2325,7 +2325,7 @@ window.QUIZ_DATA.dggd.push(
     "optionRationales": [
       "Sai: Tự đánh giá và đánh giá đồng đẳng có giá trị phản hồi, hỗ trợ học tập và tham khảo, không thay thế trách nhiệm chuyên môn và thẩm quyền chốt điểm của giáo viên.",
       "Sai: Giữ kín tiêu chí khiến học sinh nhận xét cảm tính, thiếu định hướng, và nhận xét đồng đẳng không thể thay thế phản hồi chuyên môn của giáo viên.",
-      "Sai: Mọi học sinh (kể cả từ cấp tiểu học theo Thông tư 27/2020) đều cần được hướng dẫn tự nhận xét và nhận xét bạn ở mức độ phù hợp, không chỉ dành cho nhóm khá giỏi.",
+      "Sai: Theo quan điểm đánh giá đa chiều, mọi học sinh đều cần được rèn luyện kĩ năng tự nhận xét và góp ý xây dựng cho bạn ở mức độ phù hợp, không chỉ dành cho nhóm khá giỏi.",
       "Đúng: Cung cấp bảng kiểm tiêu chí tường minh và hướng dẫn cách góp ý xây dựng giúp học sinh tự điều chỉnh bài viết theo tinh thần đánh giá như là hoạt động học tập, trong khi giáo viên vẫn giữ thẩm quyền xác nhận điểm số."
     ],
     "misconceptionTags": [
@@ -2334,7 +2334,7 @@ window.QUIZ_DATA.dggd.push(
       "scope-confusion",
       null
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2; Thông tư 27/2020 & 22/2021/TT-BGDĐT"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 1 (mục 1.4.2.2) & Chương 2 (mục 2.1.1.5)"
   },
   {
     "id": "COMM005-C2-MCQ-075",
@@ -2343,29 +2343,29 @@ window.QUIZ_DATA.dggd.push(
     "sub": "hinh-thuc-dgtx-dgdk",
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
-    "tag": "tt-27-22",
-    "question": "Nhận định nào phản ánh đúng mối quan hệ giữa **đánh giá thường xuyên** và **đánh giá định kì** trong việc hỗ trợ sự tiến bộ của học sinh theo Chương trình GDPT 2018?",
+    "tag": "ly-thuyet",
+    "question": "Trong đánh giá thường xuyên, cách phản hồi nào dưới đây đáp ứng đúng nguyên tắc phản hồi rõ ràng, kịp thời và mang tính xây dựng?",
     "options": [
-      "Đánh giá thường xuyên đồng nhất cơ học với đánh giá vì sự tiến bộ của người học, còn đánh giá định kì chỉ phục vụ xếp loại và không có giá trị điều chỉnh dạy học",
-      "Đánh giá định kì giữ vai trò quyết định chủ yếu sự tiến bộ hằng ngày của học sinh, còn đánh giá thường xuyên chỉ là thủ tục ghi chép bổ trợ trước kì thi",
-      "Đánh giá thường xuyên phản hồi liên tục để điều chỉnh ngay khi học, còn đánh giá định kì xác nhận mức đạt yêu cầu cần đạt và cải tiến giai đoạn sau",
-      "Hai hình thức vận hành theo hai hệ yêu cầu cần đạt tách biệt: đánh giá thường xuyên chỉ đo thái độ học tập, còn đánh giá định kì chỉ đo kiến thức ghi nhớ"
+      "Ghi ngắn gọn \"bài làm còn sơ sài và yếu, em cần cố gắng nhiều hơn ở các bài sau\" rồi trả bài",
+      "Thông báo \"em đứng thứ 32 trong lớp, hãy xem bài các bạn nhóm đầu để tự rút kinh nghiệm học tập\"",
+      "Chỉ rõ \"lập luận đã đúng hướng nhưng thiếu dẫn chứng; em hãy bổ sung 1 ví dụ trước tiết tới\"",
+      "Chờ kết thúc học kì rồi tổng hợp chung nhận xét \"tiếp thu chậm\" vào học bạ để gửi cha mẹ"
     ],
     "answer": 2,
-    "explanation": "Theo Chương trình GDPT 2018 cùng Thông tư 27/2020 và Thông tư 22/2021/TT-BGDĐT, đánh giá thường xuyên và đánh giá định kì là hai mắt xích bổ trợ nhau trong cùng chu trình phát triển năng lực người học: đánh giá thường xuyên diễn ra liên tục nhằm phản hồi và điều chỉnh kịp thời ngay trong quá trình học, còn đánh giá định kì không chỉ xác nhận mức đạt yêu cầu cần đạt sau từng giai đoạn mà còn cung cấp dữ liệu để giáo viên và học sinh điều chỉnh kế hoạch dạy học ở giai đoạn tiếp theo (đáp án C). Phương án A đồng nhất cơ học hình thức với triết lí và phủ nhận giá trị điều chỉnh của đánh giá định kì; B đảo ngược vai trò thúc đẩy tiến bộ hằng ngày; D tách đôi sai hệ yêu cầu cần đạt về phẩm chất và năng lực.",
+    "explanation": "Phản hồi hiệu quả trong ĐGTX phải cụ thể, kịp thời và mang tính xây dựng: chỉ rõ điểm học sinh đã làm tốt, chỗ còn thiếu sót và gợi ý hành động tiếp theo để cải thiện. Phương án A mơ hồ, thiếu định hướng; phương án B vi phạm nguyên tắc không so sánh học sinh với nhau; phương án D phản hồi quá trễ nên mất giá trị điều chỉnh (đáp án C).",
     "optionRationales": [
-      "Sai: Không đồng nhất cơ học hình thức đánh giá với triết lí đánh giá, và dữ liệu từ đánh giá định kì vẫn có giá trị phản hồi để điều chỉnh kế hoạch dạy học giai đoạn sau.",
-      "Sai: Đảo ngược vai trò cốt lõi vì chính phản hồi liên tục, kịp thời trong đánh giá thường xuyên mới là động lực trực tiếp thúc đẩy sự tiến bộ hằng ngày của học sinh.",
-      "Đúng: Đánh giá thường xuyên phản hồi liên tục để điều chỉnh ngay trong quá trình học, còn đánh giá định kì vừa xác nhận mức đạt yêu cầu cần đạt vừa cung cấp căn cứ cải tiến dạy học giai đoạn tiếp theo.",
-      "Sai: Cả đánh giá thường xuyên và đánh giá định kì đều dựa trên cùng hệ thống yêu cầu cần đạt về phẩm chất và năng lực của Chương trình GDPT 2018, không tách rời thái độ và kiến thức."
+      "Sai: Nhận xét \"sơ sài và yếu, cần cố gắng\" quá chung chung, không chỉ ra điểm mạnh hay bước sửa lỗi cụ thể.",
+      "Sai: So sánh thứ hạng với nhóm đầu vi phạm nguyên tắc không so sánh học sinh này với học sinh khác và gây tổn thương tâm lí.",
+      "Đúng: Vừa ghi nhận phần làm tốt, vừa chỉ đúng thiếu sót và hướng dẫn hành động khắc phục cụ thể, kịp thời trước tiết học sau.",
+      "Sai: Chờ đến cuối học kì mới nhận xét \"tiếp thu chậm\" là quá muộn, làm mất cơ hội điều chỉnh trong quá trình học."
     ],
     "misconceptionTags": [
-      "concept-confusion",
+      "partial-truth",
       "reversal",
       null,
-      "scope-confusion"
+      "timing-error"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2; Thông tư 27/2020 & 22/2021/TT-BGDĐT"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.1.7 (c, d)"
   },
   {
     "id": "COMM005-C2-MCQ-076",
@@ -2384,7 +2384,7 @@ window.QUIZ_DATA.dggd.push(
       "Tổng hợp dữ liệu điểm số chính thức vào học bạ nhằm phục vụ kiểm định chất lượng của cơ quan quản lí"
     ],
     "answer": 2,
-    "explanation": "Theo Bảng 2.1 trong giáo trình COMM005, định hướng sử dụng kết quả của đánh giá thường xuyên là cung cấp thông tin phản hồi kịp thời nhằm giúp giáo viên điều chỉnh hoạt động dạy học và học sinh tự điều chỉnh phương pháp học tập ngay trong tiến trình học (đáp án C). Phương án A và D mô tả mục đích xác nhận, quản lí của đánh giá định kì, còn phương án B thuộc chức năng đánh giá chẩn đoán đầu vào.",
+    "explanation": "Định hướng sử dụng kết quả của đánh giá thường xuyên là cung cấp thông tin phản hồi kịp thời nhằm giúp giáo viên điều chỉnh hoạt động dạy học và học sinh tự điều chỉnh phương pháp học tập ngay trong tiến trình học (đáp án C). Phương án A và D mô tả mục đích xác nhận, quản lí của đánh giá định kì, còn phương án B thuộc chức năng đánh giá chẩn đoán đầu vào.",
     "optionRationales": [
       "Sai: xác nhận mức đạt chuẩn để xếp loại, xét lên lớp và cấp chứng nhận là định hướng sử dụng kết quả của đánh giá định kì.",
       "Sai: kiểm tra nền tảng đầu năm để phân nhóm theo trình độ là chức năng của đánh giá chẩn đoán, không phải định hướng cốt lõi của đánh giá thường xuyên.",
@@ -2448,12 +2448,12 @@ window.QUIZ_DATA.dggd.push(
       "Vi phạm tính minh bạch và xác thực minh chứng; cần công khai tiêu chí, trọng số từ đầu và lưu hồ sơ chấm"
     ],
     "answer": 3,
-    "explanation": "Trong chín nguyên tắc của đánh giá định kì, việc không thông báo tiêu chí và trọng số trước khi thực hiện vi phạm nguyên tắc minh bạch; việc chấm cảm tính theo hình thức trình bày mà không dựa trên và lưu giữ minh chứng đối chiếu vi phạm nguyên tắc bảo đảm tính xác thực của minh chứng. Giải pháp đồng bộ là công khai phiếu tiêu chí kèm trọng số ngay khi giao nhiệm vụ và lưu trữ sản phẩm cùng biên bản chấm để giải trình (đáp án D).",
+    "explanation": "Trong chín nguyên tắc của đánh giá định kì, việc không công bố tiêu chí, trọng số từ đầu và không lưu biên bản chấm hay sản phẩm đối chiếu để giải thích, đối chiếu, kiểm chứng vi phạm nguyên tắc tính minh bạch; còn việc cho điểm cao vì hình thức trình bày đẹp mắt trong khi số liệu phân tích sơ sài khiến kết quả không phản ánh đúng năng lực Địa lí cần đo, vi phạm nguyên tắc bảo đảm tính xác thực của minh chứng. Giải pháp đồng bộ là công khai phiếu tiêu chí kèm trọng số ngay khi giao nhiệm vụ và lưu sản phẩm cùng biên bản chấm đối chiếu để giải trình (đáp án D).",
     "optionRationales": [
       "Sai: chẩn đoán lệch nguyên tắc trọng tâm và giải pháp chuyển sang trắc nghiệm trực tuyến làm mất mục tiêu đánh giá năng lực qua dự án.",
-      "Sai: nhầm nguyên tắc của đánh giá thường xuyên (không so sánh, phản hồi tức thời) và bỏ điểm định kì là trái quy định đối với môn Địa lí.",
-      "Sai: giáo viên đã đa dạng hóa phương pháp bằng dự án; giữ nguyên điểm chấm cảm tính không khắc phục được lỗi minh bạch và thiếu minh chứng.",
-      "Đúng: nhận diện chính xác cặp nguyên tắc minh bạch – xác thực của minh chứng bị vi phạm và đề xuất giải pháp khắc phục trúng căn nguyên."
+      "Sai: nhầm sang nguyên tắc của đánh giá thường xuyên (không so sánh, phản hồi tức thời) và bỏ điểm định kì làm mất chức năng xác nhận kết quả môn học.",
+      "Sai: giáo viên đã đa dạng hóa phương pháp bằng dự án; giữ nguyên điểm chấm cảm tính không khắc phục được lỗi thiếu minh bạch và lệch minh chứng.",
+      "Đúng: tách rõ lỗi tính minh bạch (không công bố tiêu chí, không lưu biên bản giải trình) với lỗi tính xác thực của minh chứng (chấm theo hình thức đẹp thay vì chất lượng số liệu Địa lí) và đề xuất giải pháp đồng bộ."
     ],
     "misconceptionTags": [
       "contextual-misapplication",
@@ -2461,7 +2461,7 @@ window.QUIZ_DATA.dggd.push(
       "partial-truth",
       null
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2, mục 2.1.2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.2.7 (d, h)"
   },
   {
     "id": "COMM005-C2-MCQ-079",
@@ -2574,9 +2574,9 @@ window.QUIZ_DATA.dggd.push(
       "Dạng thức 1 là trắc nghiệm nhiều lựa chọn, còn Dạng thức 2 là trắc nghiệm điền vào chỗ trống"
     ],
     "answer": 2,
-    "explanation": "Theo Bảng 2.3 trong giáo trình COMM005, kiểm tra trắc nghiệm khách quan đòi hỏi nhiều công sức biên soạn và thử nghiệm nhưng bao quát được diện rộng kiến thức, dễ ứng dụng công nghệ để chấm nhanh – khách quan và hạn chế đo lường lập luận mở, sáng tạo (Dạng thức 1). Ngược lại, kiểm tra tự luận ra đề nhanh hơn, phạm vi nội dung hẹp hơn, khó tự động hóa chấm bài nhưng thuận lợi đánh giá tư duy tổng hợp và sáng tạo (Dạng thức 2) (đáp án C).",
+    "explanation": "Kiểm tra trắc nghiệm khách quan đòi hỏi nhiều công sức biên soạn và thử nghiệm nhưng bao quát được diện rộng kiến thức, dễ ứng dụng công nghệ để chấm nhanh – khách quan và hạn chế đo lường lập luận mở, sáng tạo (Dạng thức 1). Ngược lại, kiểm tra tự luận ra đề nhanh hơn, phạm vi nội dung hẹp hơn, khó tự động hóa chấm bài nhưng thuận lợi đánh giá tư duy tổng hợp và sáng tạo (Dạng thức 2) (đáp án C).",
     "optionRationales": [
-      "Sai: đảo ngược toàn bộ đặc trưng giữa trắc nghiệm khách quan và tự luận trong Bảng 2.3.",
+      "Sai: đảo ngược toàn bộ đặc trưng giữa kiểm tra trắc nghiệm khách quan và kiểm tra tự luận.",
       "Sai: bảng đang so sánh hai dạng của phương pháp kiểm tra viết, không phải phương pháp hỏi – đáp hay hồ sơ học tập.",
       "Đúng: nhận diện chính xác từng đặc trưng đối chiếu giữa kiểm tra trắc nghiệm khách quan (Dạng thức 1) và kiểm tra tự luận (Dạng thức 2).",
       "Sai: trắc nghiệm điền vào chỗ trống vẫn thuộc nhóm trắc nghiệm khách quan, không có ưu thế đánh giá lập luận mở và tư duy sáng tạo như Dạng thức 2."
@@ -2606,7 +2606,7 @@ window.QUIZ_DATA.dggd.push(
       "Phân loại theo mức độ phức tạp gồm nhiệm vụ đơn giản và nhiệm vụ phức tạp"
     ],
     "answer": 1,
-    "explanation": "Giáo trình COMM005 phân loại phương pháp hỏi – đáp theo ba tiêu chí: theo mục đích đánh giá (gợi mở, củng cố, tổng kết, kiểm tra), theo thời điểm thực hiện (đầu giờ, trong bài học, cuối bài học) và theo hình thức tổ chức (cá nhân, nhóm, cả lớp). Tình huống nhấn mạnh ba mốc thời gian liên tiếp trong tiết dạy (5 phút đầu, trong lúc phân tích thí nghiệm và 5 phút cuối) nên tương ứng với tiêu chí phân loại theo thời điểm thực hiện (đáp án B).",
+    "explanation": "Phương pháp hỏi – đáp được phân loại theo ba tiêu chí: theo mục đích đánh giá (gợi mở, củng cố, tổng kết, kiểm tra), theo thời điểm thực hiện (đầu giờ, trong bài học, cuối bài học) và theo hình thức tổ chức (cá nhân, nhóm, cả lớp). Tình huống nhấn mạnh ba mốc thời gian liên tiếp trong tiết dạy (5 phút đầu, trong lúc phân tích thí nghiệm và 5 phút cuối) nên tương ứng với tiêu chí phân loại theo thời điểm thực hiện (đáp án B).",
     "optionRationales": [
       "Sai: tuy có nhắc chức năng rà soát và hệ thống bài, cách chia ba chặng 5 phút đầu – trong giờ – 5 phút cuối là dấu hiệu trực tiếp của tiêu chí thời điểm thực hiện.",
       "Đúng: khớp chính xác với ba mốc đầu giờ, trong bài học và cuối bài học của tiêu chí phân loại hỏi – đáp theo thời điểm thực hiện.",
@@ -2789,29 +2789,29 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 3,
     "cognitiveLevel": "van-dung-cao",
     "tag": "phuong-phap",
-    "context": "Trong tiết thảo luận nhóm môn Giáo dục công dân, thấy một học sinh im lặng nhìn xuống vở trong ba phút đầu, giáo viên không trao đổi thêm mà lập tức ghi vào phiếu theo dõi: \"Học sinh lười suy nghĩ, thiếu tinh thần hợp tác\" rồi chốt mức Chưa đạt cho hoạt động nhóm của em ngay trong tiết học.",
-    "question": "Hạn chế cốt lõi về bản chất phương pháp quan sát trong tình huống trên và phương án điều chỉnh bảo đảm tính khách quan, vì sự tiến bộ là gì?",
+    "context": "Trong một buổi chấm thực hành đóng vai xử lí tình huống giao tiếp ở môn Hoạt động trải nghiệm, hai giáo viên cùng ngồi dự nhưng không trao đổi trước về các chỉ báo hành vi hay công cụ ghi nhận, mà chỉ dựa vào ấn tượng cá nhân. Sau buổi diễn, giáo viên thứ nhất đánh giá một nhóm \"rất chủ động và sáng tạo\", trong khi giáo viên thứ hai lại đánh giá nhóm đó \"chưa tập trung, nói chen lời bạn\".",
+    "question": "Chẩn đoán nào chỉ ra đúng nguyên nhân cốt lõi làm giảm độ tin cậy của kết quả quan sát trên và giải pháp khắc phục đồng bộ nhất?",
     "options": [
-      "Suy diễn chủ quan động cơ từ hành vi ngắn; cần mô tả trung lập, theo dõi tiếp và kết hợp hỏi – đáp kiểm chứng",
-      "Thiếu thang đo định lượng trong phiếu theo dõi; cần bổ sung cột chấm điểm số ngay tại phút thứ ba của tiết học",
-      "Chưa công khai bảng xếp hạng hợp tác; cần đọc tên học sinh im lặng trước lớp để tạo áp lực tham gia thảo luận",
-      "Dùng sai phương pháp với môn Giáo dục công dân; cần thay quan sát bằng bài kiểm tra viết cuối tiết để xếp loại"
+      "Thiếu chỉ báo hành vi rõ ràng và công cụ ghi nhận chung; cần thống nhất tiêu chí, bảng kiểm và tập huấn chấm thử",
+      "Dùng sai bối cảnh đóng vai có chủ đích; cần hủy thực hành nhóm và thay bằng kiểm tra viết tình huống trên giấy",
+      "Do hai giáo viên cùng quan sát một lúc gây nhiễu; nên chỉ cử một người dự theo cảm nhận chủ quan để dễ chốt điểm",
+      "Chưa quy đổi kết quả sang thang điểm 10; chỉ cần cộng trung bình nhận xét trái ngược của hai người để tăng công bằng"
     ],
     "answer": 0,
-    "explanation": "Hạn chế cố hữu của phương pháp quan sát là chỉ thu nhận biểu hiện bên ngoài, không trực tiếp nhìn thấy quá trình tư duy hay động cơ bên trong (học sinh im lặng có thể đang đọc lại yêu cầu, ghi nháp ý tưởng hoặc gặp khó khăn cần gợi mở). Vì vậy, giáo viên không được vội quy kết cảm tính mà phải ghi nhận hành vi trung lập, tiếp tục quan sát trong diễn biến nhóm và phối hợp hỏi – đáp để kiểm chứng nguyên nhân trước khi phản hồi hỗ trợ (đáp án A).",
+    "explanation": "Hạn chế lớn nhất của phương pháp quan sát là chịu ảnh hưởng mạnh bởi tính chủ quan, dẫn đến thiếu nhất quán khi thiếu tiêu chí rõ ràng và công cụ ghi chép chung. Giải pháp đồng bộ là cụ thể hóa chỉ báo nghe – nhìn được, thống nhất bảng kiểm/thang đo và tập huấn hiệu chuẩn cách ghi nhận giữa hai người quan sát trước khi thực hiện (đáp án A).",
     "optionRationales": [
-      "Đúng: chẩn đoán trúng lỗi suy diễn chủ quan của quan sát đơn lẻ và đề xuất giải pháp phối hợp ghi nhận trung lập – theo dõi tiếp – kiểm chứng bằng hỏi – đáp.",
-      "Sai: bổ sung cột điểm số ở phút thứ ba không khắc phục được lỗi suy diễn cảm tính mà còn làm nặng tính phán xét trong đánh giá thường xuyên.",
-      "Sai: đọc tên bêu gương và công khai bảng xếp hạng vi phạm nguyên tắc không so sánh và không chê bai của đánh giá thường xuyên.",
-      "Sai: quan sát là phương pháp rất phù hợp để đánh giá hành vi hợp tác trong Giáo dục công dân; vấn đề nằm ở kĩ thuật thực hiện chứ không phải chọn sai phương pháp."
+      "Đúng: Xác định đúng gốc rễ làm mất độ tin cậy liên giám khảo (thiếu chỉ báo và công cụ chung) và đề xuất biện pháp thống nhất tiêu chí, bảng kiểm, hiệu chuẩn trước khi chấm.",
+      "Sai: Đóng vai là bối cảnh thiết kế có chủ đích phù hợp để quan sát giao tiếp; thay bằng kiểm tra viết sẽ làm mất tính giá trị đo lường hành vi thực tế.",
+      "Sai: Cử một người chấm theo cảm nhận chủ quan vẫn không loại trừ cảm tính mà chỉ che giấu sự thiếu nhất quán.",
+      "Sai: Lấy trung bình hai nhận xét cảm tính trái ngược không khắc phục được nguyên nhân gốc rễ là thiếu tiêu chí và công cụ quan sát chung."
     ],
     "misconceptionTags": [
       null,
       "contextual-misapplication",
-      "reversal",
-      "subject-confusion"
+      "partial-truth",
+      "contextual-misapplication"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2, mục 2.2.2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.2.2.4 & 2.2.2.5.b"
   },
   {
     "id": "COMM005-C2-MCQ-090",
@@ -2829,7 +2829,7 @@ window.QUIZ_DATA.dggd.push(
       "Xác định mục tiêu quan sát → Lựa chọn hình thức quan sát → Xử lí và phản hồi kết quả → Xác định đối tượng, chỉ báo"
     ],
     "answer": 1,
-    "explanation": "Quy trình bốn bước thực hiện phương pháp quan sát trong giáo trình COMM005 gồm: (1) Xác định mục tiêu quan sát; (2) Xác định đối tượng, bối cảnh và các chỉ báo quan sát cụ thể; (3) Lựa chọn hình thức quan sát phù hợp (chính thức/không chính thức, quá trình/sản phẩm kèm công cụ); (4) Xử lí thông tin và phản hồi kết quả quan sát (đáp án B).",
+    "explanation": "Quy trình bốn bước thực hiện phương pháp quan sát gồm: (1) Xác định mục tiêu quan sát; (2) Xác định đối tượng, bối cảnh và các chỉ báo quan sát cụ thể; (3) Lựa chọn hình thức quan sát phù hợp (chính thức/không chính thức, quá trình/sản phẩm kèm công cụ); (4) Xử lí thông tin và phản hồi kết quả quan sát (đáp án B).",
     "optionRationales": [
       "Sai: lựa chọn hình thức quan sát trước khi xác định mục tiêu và chỉ báo làm mất căn cứ chọn công cụ phù hợp.",
       "Đúng: trình bày chính xác trình tự bốn bước của phương pháp quan sát từ xác định mục tiêu đến xử lí và phản hồi kết quả.",
@@ -2884,29 +2884,29 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
     "tag": "phuong-phap",
-    "context": "Bảng tổng hợp đặc trưng của bốn dạng hồ sơ học tập theo mục đích sử dụng:\n| Dạng hồ sơ | Trọng tâm minh chứng lưu giữ |\n|---|---|\n| (1) Hồ sơ tiến bộ | Tập hợp bài làm qua nhiều thời điểm cho thấy sự phát triển và tiến bộ của người học |\n| (2) Hồ sơ quá trình | Lưu giữ toàn bộ bản phác thảo, nhật kí làm việc, phản hồi và chỉnh sửa trong tiến trình thực hiện nhiệm vụ |\n| (3) Hồ sơ mục tiêu | Tập hợp các minh chứng gắn trực tiếp với từng mục tiêu học tập cụ thể mà người học cần đạt |\n| (4) Hồ sơ thành tích | (?) |",
-    "question": "Nội dung nào dưới đây điền chính xác vào ô (?) để hoàn thiện đặc trưng của Hồ sơ thành tích trong bảng trên?",
+    "context": "Bảng đối chiếu đặc trưng bốn dạng hồ sơ học tập theo mục đích sử dụng:\n| Dạng hồ sơ | Trọng tâm minh chứng và mục đích |\n|---|---|\n| (1) Hồ sơ tiến bộ | Bài tập, sản phẩm, nhận xét qua nhiều thời điểm nhằm đánh giá bước tiến đạt được |\n| (2) Hồ sơ quá trình | Ghi lại những điều đã học hoặc chưa học được để điều chỉnh cách học, tìm hỗ trợ |\n| (3) Hồ sơ thành tích | Tổng hợp các kết quả nổi trội để khám phá năng khiếu và định hướng tự bồi dưỡng |\n| (4) Hồ sơ mục tiêu | (?) |",
+    "question": "Nội dung nào dưới đây điền chính xác vào ô (?) để hoàn thiện đặc trưng của Hồ sơ mục tiêu trong bảng trên?",
     "options": [
-      "Lưu giữ toàn bộ các bản nháp và lỗi sai thường gặp để giáo viên tổng hợp báo cáo kỉ luật cuối kì",
-      "Tập hợp các bản kế hoạch học tập dự kiến đầu năm học mà chưa cần đính kèm sản phẩm thực tế",
-      "Tổng hợp bảng điểm kiểm tra định kì giữa kì và cuối kì của cả lớp để xếp hạng thi đua học tập",
-      "Tuyển chọn những sản phẩm và minh chứng tiêu biểu, xuất sắc nhất thể hiện năng lực nổi bật"
+      "Lưu giữ toàn bộ bản nháp thô và phiếu chấm điểm danh hằng ngày của cả lớp học",
+      "Chỉ tập hợp bằng khen, chứng chỉ giải thưởng nổi bật nhằm trưng bày vào cuối năm",
+      "Chứa riêng bảng điểm các bài kiểm tra định kì do giáo viên chủ nhiệm bảo quản kín",
+      "Đối chiếu kết quả nhiều môn học để tự đánh giá mạnh, yếu và lập kế hoạch cải thiện"
     ],
     "answer": 3,
-    "explanation": "Trong bốn dạng hồ sơ học tập theo mục đích sử dụng (tiến bộ, quá trình, mục tiêu, thành tích), hồ sơ thành tích tập trung tuyển chọn và trưng bày những sản phẩm, minh chứng tiêu biểu, hoàn thiện và xuất sắc nhất nhằm khẳng định năng lực nổi bật của người học ở một giai đoạn (đáp án D).",
+    "explanation": "Khác với hồ sơ tiến bộ theo dõi sự phát triển theo thời gian trong một môn hoặc lĩnh vực, hồ sơ mục tiêu hướng tới việc nhìn nhận, phân tích và đối chiếu kết quả học tập của nhiều môn học với nhau để người học tự nhận diện môn đạt tốt, môn còn hạn chế và xây dựng kế hoạch nâng cao năng lực học tập (đáp án D).",
     "optionRationales": [
-      "Sai: lưu bản nháp gắn với hồ sơ quá trình, còn dùng lỗi sai để báo cáo kỉ luật đi ngược tinh thần đánh giá phát triển năng lực.",
-      "Sai: một bộ hồ sơ thành tích đòi hỏi minh chứng sản phẩm thực tế đã hoàn thiện, không phải chỉ có bản kế hoạch dự kiến.",
-      "Sai: bảng điểm xếp hạng cả lớp là sổ quản lí kết quả kiểm tra, không phải hồ sơ thành tích cá nhân của người học.",
-      "Đúng: phản ánh chuẩn xác bản chất của hồ sơ thành tích là tuyển chọn các sản phẩm và minh chứng tiêu biểu, xuất sắc nhất."
+      "Sai: Lưu giữ mọi bản nháp thô và phiếu điểm danh biến hồ sơ thành kho lưu trữ cơ học, không đúng bản chất hồ sơ mục tiêu.",
+      "Sai: Tập hợp giải thưởng, thành tích nổi bật để trưng bày là đặc trưng của hồ sơ thành tích, không phải hồ sơ mục tiêu.",
+      "Sai: Bảng điểm kiểm tra do giáo viên bảo quản kín là sổ quản lí hành chính, thiếu vai trò tự chủ lập kế hoạch của học sinh.",
+      "Đúng: Phản ánh chính xác bản chất của hồ sơ mục tiêu là đối chiếu kết quả nhiều môn học để tự đánh giá điểm mạnh, hạn chế và xây dựng kế hoạch cải thiện."
     ],
     "misconceptionTags": [
       "concept-confusion",
-      "partial-truth",
+      "classification-error",
       "scope-confusion",
       null
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2, mục 2.2.5"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.2.5.3"
   },
   {
     "id": "COMM005-C2-MCQ-093",
@@ -2916,29 +2916,29 @@ window.QUIZ_DATA.dggd.push(
     "difficulty": 2,
     "cognitiveLevel": "van-dung",
     "tag": "phuong-phap",
-    "context": "Trong suốt học kì môn Tiếng Anh, giáo viên yêu cầu mỗi học sinh lưu vào cùng một tập hồ sơ bốn bài viết đoạn văn thực hiện vào tháng 9, tháng 10, tháng 11 và tháng 12, kèm phiếu tự nhận xét chỉ ra những lỗi ngữ pháp đã khắc phục và vốn từ vựng đã mở rộng qua từng tháng.",
-    "question": "Tập hồ sơ học tập mà giáo viên tổ chức trong tình huống trên thể hiện rõ nhất đặc trưng của dạng hồ sơ nào?",
+    "context": "Sau mỗi chủ đề học tập, giáo viên hướng dẫn học sinh ghi chép ngắn vào sổ theo dõi cá nhân những kiến thức, kĩ năng, thái độ đã nắm vững và những nội dung còn chưa học được; kèm theo đó, học sinh tự xác định biện pháp điều chỉnh như đổi cách ghi nhớ, phân bổ thêm thời gian ôn tập hay tìm sự hỗ trợ từ giáo viên và bạn học.",
+    "question": "Tập hồ sơ học tập trên thể hiện rõ nhất đặc trưng của dạng hồ sơ nào trong dạy học?",
     "options": [
-      "Hồ sơ tiến bộ, vì lưu giữ chuỗi minh chứng theo thời gian nhằm phản ánh sự phát triển kĩ năng viết",
-      "Hồ sơ thành tích, vì tuyển chọn riêng bài viết đạt điểm cao nhất vào cuối tháng 12 để trưng bày",
-      "Hồ sơ mục tiêu, vì mỗi bài viết chỉ đối chiếu một lần với chuẩn đầu ra mà không so sánh qua các tháng",
-      "Hồ sơ quá trình, vì lưu giữ các bản phác thảo nháp của một bài viết đơn lẻ thay vì chuỗi bốn bài"
+      "Hồ sơ quá trình, vì theo dõi điều đã học hoặc chưa học để kịp điều chỉnh cách học và tìm hỗ trợ",
+      "Hồ sơ thành tích, vì tuyển chọn riêng các sản phẩm xuất sắc nhất nhằm khám phá năng khiếu riêng",
+      "Hồ sơ mục tiêu, vì đối chiếu điểm tổng kết giữa nhiều môn học khác nhau để lập kế hoạch cải thiện",
+      "Hồ sơ tiến bộ, vì lưu giữ chuỗi bài làm sửa chữa liên tiếp của cùng một sản phẩm qua các tháng"
     ],
     "answer": 0,
-    "explanation": "Hồ sơ tiến bộ tập hợp chuỗi sản phẩm của học sinh qua nhiều mốc thời gian (tháng 9 → tháng 12) kèm phiếu tự nhận xét về những lỗi đã khắc phục và sự mở rộng vốn từ, qua đó minh chứng rõ nét sự trưởng thành và tiến bộ trong học tập (đáp án A). Ba phương án còn lại đều gán sai trọng tâm của hồ sơ thành tích, hồ sơ mục tiêu và hồ sơ quá trình.",
+    "explanation": "Hồ sơ quá trình được thực hiện để học sinh tự ghi nhận những gì đã học hoặc chưa học được về kiến thức, kĩ năng, thái độ, năng lực trong các môn học, hoạt động giáo dục và xác định cách điều chỉnh cụ thể như đổi cách học, dành thêm thời gian hoặc tìm sự hỗ trợ (đáp án A).",
     "optionRationales": [
-      "Đúng: chuỗi bốn bài viết theo dòng thời gian kèm tự nhận xét về điểm tiến bộ là đặc trưng cốt lõi của hồ sơ tiến bộ.",
-      "Sai: tập hồ sơ lưu đầy đủ cả bốn bài từ tháng 9 đến tháng 12 để thấy sự thay đổi, không chỉ giữ lại bài tốt nhất như hồ sơ thành tích.",
-      "Sai: hồ sơ trong tình huống nhấn mạnh đối chiếu sự tiến bộ liên tiếp qua bốn tháng chứ không tách rời từng mục tiêu độc lập.",
-      "Sai: hồ sơ quá trình tập trung vào bản nháp, nhật kí chỉnh sửa của một nhiệm vụ cụ thể; còn tình huống lưu chuỗi bốn bài hoàn chỉnh qua bốn tháng."
+      "Đúng: Phản ánh chính xác bản chất hồ sơ quá trình là theo dõi điều đã học/chưa học và xác định cách điều chỉnh, tìm hỗ trợ.",
+      "Sai: Hồ sơ thành tích tuyển chọn các kết quả, sản phẩm nổi trội nhất để khám phá và bồi dưỡng năng khiếu, không tập trung ghi nội dung chưa học được.",
+      "Sai: Hồ sơ mục tiêu đối chiếu kết quả giữa nhiều môn học khác nhau để lập kế hoạch nâng cao môn học còn hạn chế.",
+      "Sai: Hồ sơ tiến bộ tập trung vào chuỗi bài tập, sản phẩm qua các lần sửa để minh chứng sự tiến bộ theo thời gian."
     ],
     "misconceptionTags": [
       null,
       "classification-error",
-      "scope-confusion",
-      "concept-confusion"
+      "classification-error",
+      "classification-error"
     ],
-    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2, mục 2.2.5"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.2.5.3"
   },
   {
     "id": "COMM005-C2-MCQ-094",
@@ -2988,7 +2988,7 @@ window.QUIZ_DATA.dggd.push(
       "Xác định mục tiêu → Xác định cấu trúc → Lựa chọn minh chứng → Tự đánh giá, phản hồi → Phân tích, nhận định"
     ],
     "answer": 3,
-    "explanation": "Quy trình năm bước đánh giá qua hồ sơ học tập trong giáo trình COMM005 gồm: (1) Xác định mục tiêu đánh giá; (2) Xác định cấu trúc và thành phần hồ sơ; (3) Lựa chọn và lưu giữ minh chứng theo tiêu chí; (4) Tổ chức tự đánh giá và phản hồi; (5) Phân tích hồ sơ và đưa ra nhận định, đánh giá (đáp án D).",
+    "explanation": "Quy trình năm bước đánh giá qua hồ sơ học tập gồm: (1) Xác định mục tiêu đánh giá; (2) Xác định cấu trúc và thành phần hồ sơ; (3) Lựa chọn và lưu giữ minh chứng theo tiêu chí; (4) Tổ chức tự đánh giá và phản hồi; (5) Phân tích hồ sơ và đưa ra nhận định, đánh giá (đáp án D).",
     "optionRationales": [
       "Sai: không thể lựa chọn minh chứng trước khi xác định mục tiêu đánh giá và cấu trúc hồ sơ.",
       "Sai: phân tích hồ sơ và đưa ra nhận định là bước tổng hợp cuối cùng sau khi đã thu thập minh chứng và phản hồi.",
@@ -3039,136 +3039,136 @@ window.QUIZ_DATA.dggd.push(
     "id": "COMM005-C2-MCQ-097",
     "type": "mcq",
     "topic": "chuong2",
-    "sub": "van-ban-phap-li",
+    "sub": "pp-quan-sat",
     "difficulty": 2,
     "cognitiveLevel": "thong-hieu",
-    "tag": "tt-27-22",
+    "tag": "phuong-phap",
     "questionSetId": "COMM005-C2-SET-01",
-    "questionSetTitle": "Chùm câu hỏi: Rà soát kế hoạch và hồ sơ đánh giá học kì theo Thông tư 22/2021/TT-BGDĐT",
-    "context": "Bảng rà soát kế hoạch và hồ sơ đánh giá học kì I của lớp 10A2 theo Thông tư 22/2021/TT-BGDĐT do tổ chuyên môn và giáo viên chủ nhiệm tổng hợp:\n| Nhóm nội dung đánh giá | Môn học / Hoạt động | Phương án thực hiện dự kiến | Ghi chú, vướng mắc cần rà soát |\n|---|---|---|---|\n| Đánh giá bằng nhận xét | Giáo dục thể chất | Ghi 8,0 điểm (Đạt) vào sổ tổng hợp | Giáo viên đề nghị ghi thêm điểm số để tiện xếp hạng |\n| Đánh giá bằng nhận xét | Nghệ thuật (Âm nhạc); NDGDĐP; HĐTN-HN | Đều ghi nhận xét mức Đạt hoặc Chưa đạt | Đánh giá qua sản phẩm thực hành và hồ sơ hoạt động |\n| Đánh giá bằng nhận xét kết hợp điểm số | Toán, Ngữ văn, Tiếng Anh, Vật lí, Hóa học, Lịch sử, Tin học, Địa lí | ĐGTX đa dạng; mỗi học kì 01 lần giữa kì và 01 lần cuối kì | Giữa kì Tin học tổ chức bằng dự án lập trình nhỏ; môn Địa lí chỉ chấm điểm số, bỏ qua nhận xét quá trình |\n| Nội dung lựa chọn | Cụm chuyên đề học tập (Toán, Vật lí, Hóa học) | Chưa bố trí bài kiểm tra định kì | Tổ trưởng băn khoăn có bắt buộc tổ chức kiểm tra giữa kì và cuối kì riêng hay không |\n| Đánh giá kết quả rèn luyện | Rèn luyện học kì I (4 mức: Tốt, Khá, Đạt, Chưa đạt) | Dự kiến chỉ căn cứ biên bản kỉ luật lớp trưởng ghi | Một ý kiến đề xuất công khai bảng xếp hạng điểm các môn trước lớp để thúc đẩy thi đua |",
-    "question": "Đối chiếu bảng rà soát của lớp 10A2 với Thông tư 22/2021/TT-BGDĐT, sai sót nào cần chỉnh sửa ở nhóm môn đánh giá bằng nhận xét?",
+    "questionSetTitle": "Chùm câu hỏi: Phối hợp hình thức và phương pháp đánh giá trong chủ đề dạy học",
+    "context": "Bảng kế hoạch đánh giá dự kiến cho chủ đề 4 tiết \"Dinh dưỡng và tiêu hoá ở người\" (Khoa học tự nhiên 8, lớp 42 học sinh):\n| Giai đoạn | Mục tiêu đánh giá | Phương án dự kiến của giáo viên | Vướng mắc / ghi chú |\n|---|---|---|---|\n| Tiết 1 (Hình thành KT) | Kiểm tra kiến thức nền và dẫn dắt khái niệm chất dinh dưỡng | Giáo viên hỏi miệng cá nhân 3 học sinh bàn đầu rồi ghi điểm ngay vào sổ theo dõi | Chưa dừng chờ cả lớp suy nghĩ, không nhận xét gợi mở |\n| Tiết 2 (Thực hành nhóm) | Đánh giá hợp tác và quy trình lập thực đơn một ngày | Giáo viên đi quanh quan sát tự do bằng trí nhớ, cuối tiết mới ghi \"nhóm nào ổn\" | Không công bố chỉ báo hợp tác hay dùng bảng kiểm |\n| Tiết 3 (Sản phẩm nhóm) | Vận dụng kiến thức thuyết minh thực đơn khoa học | Giao các nhóm làm poster; chỉ thu poster nộp cuối tiết để chấm ấn tượng thẩm mĩ | Không theo dõi tiến trình và chưa có tiêu chí chấm |\n| Tiết 4 (Cuối chủ đề) | Xác nhận đạt YCCĐ toàn chủ đề và thúc đẩy tự phản tư | Dự kiến 100% câu trắc nghiệm nhớ thuật ngữ; đồng thời yêu cầu nộp toàn bộ nháp vào 1 cặp không chọn lọc | Giáo viên lo chấm không kịp với sĩ số 42 học sinh |",
+    "question": "Đối chiếu mục tiêu từng giai đoạn trong bảng với đặc trưng các phương pháp đánh giá, cặp ghép nào mô tả đúng phương pháp **chủ đạo** phù hợp nhất cho Tiết 2 và Tiết 3?",
     "options": [
-      "Bỏ điểm 8,0 ở môn Giáo dục thể chất và chỉ ghi mức Đạt vì môn này đánh giá bằng nhận xét, không dùng điểm số",
-      "Bổ sung điểm số thang 10 cho Nghệ thuật, NDGDĐP và HĐTN-HN để thống nhất cách ghi điểm với Giáo dục thể chất",
-      "Giữ nguyên điểm 8,0 ở Giáo dục thể chất để xếp hạng nhưng chuyển ba nội dung còn lại sang thang điểm hệ số một",
-      "Chuyển toàn bộ bốn nội dung trên sang thang đánh giá bốn mức Tốt, Khá, Đạt, Chưa đạt giống kết quả rèn luyện"
+      "Tiết 2 ưu tiên phương pháp quan sát quá trình; Tiết 3 ưu tiên đánh giá qua sản phẩm học tập",
+      "Tiết 2 ưu tiên kiểm tra viết trắc nghiệm; Tiết 3 ưu tiên phương pháp hỏi – đáp kiểm tra miệng",
+      "Tiết 2 ưu tiên đánh giá qua hồ sơ thành tích; Tiết 3 ưu tiên kiểm tra viết tự luận theo mẫu",
+      "Tiết 2 ưu tiên đánh giá sản phẩm cuối; Tiết 3 ưu tiên quan sát không chính thức tự phát"
     ],
     "answer": 0,
-    "explanation": "Theo Thông tư 22/2021/TT-BGDĐT, bốn môn học và hoạt động giáo dục đánh giá bằng nhận xét (chỉ gồm hai mức Đạt và Chưa đạt, không dùng điểm số) gồm: Giáo dục thể chất; Nghệ thuật (Âm nhạc, Mĩ thuật); Nội dung giáo dục của địa phương; Hoạt động trải nghiệm, hướng nghiệp. Vì vậy, việc ghi thêm điểm 8,0 cho Giáo dục thể chất là trái quy định và phải bỏ đi, chỉ ghi nhận xét mức Đạt (đáp án A).",
+    "explanation": "Hành vi hợp tác và thao tác khi làm việc nhóm (Tiết 2) bộc lộ trực tiếp trong tiến trình nên phù hợp nhất với phương pháp quan sát quá trình; còn poster thực đơn kèm thuyết minh (Tiết 3) là minh chứng hữu hình thể hiện vận dụng kiến thức nên phù hợp với phương pháp đánh giá qua sản phẩm học tập (đáp án A).",
     "optionRationales": [
-      "Đúng: Giáo dục thể chất thuộc nhóm môn đánh giá bằng nhận xét (mức Đạt hoặc Chưa đạt), không được ghi kèm điểm số thang 10.",
-      "Sai: bổ sung điểm số cho cả bốn môn/hoạt động đánh giá bằng nhận xét là làm sai lệch hoàn toàn quy định của Thông tư 22/2021.",
-      "Sai: Giáo dục thể chất không được phép ghi điểm số vào kết quả môn học và ba nội dung còn lại cũng không dùng thang điểm.",
-      "Sai: thang bốn mức Tốt, Khá, Đạt, Chưa đạt áp dụng cho kết quả rèn luyện và kết quả học tập chung, không áp dụng cho từng môn nhận xét."
+      "Đúng: Quan sát quá trình đo trực tiếp hành vi hợp tác/thao tác ở Tiết 2 và đánh giá qua sản phẩm đo chất lượng poster thực đơn vận dụng ở Tiết 3.",
+      "Sai: Trắc nghiệm viết không quan sát được hành vi hợp tác nhóm ở Tiết 2, còn hỏi – đáp miệng không đánh giá trọn vẹn sản phẩm poster thực đơn ở Tiết 3.",
+      "Sai: Hồ sơ thành tích dùng để tổng hợp kết quả nổi trội dài hạn, không phù hợp theo dõi một tiết thực hành nhóm cụ thể.",
+      "Sai: Đảo ngược trọng tâm vì Tiết 2 cần theo dõi quá trình hợp tác, còn Tiết 3 cần tiêu chí chính thức đánh giá sản phẩm poster."
     ],
     "misconceptionTags": [
       null,
-      "subject-confusion",
-      "partial-truth",
-      "classification-error"
+      "contextual-misapplication",
+      "classification-error",
+      "reversal"
     ],
-    "source": "Thông tư 22/2021/TT-BGDĐT; Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2, mục 2.1.4.2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.2.2 & 2.2.4"
   },
   {
     "id": "COMM005-C2-MCQ-098",
     "type": "mcq",
     "topic": "chuong2",
-    "sub": "van-ban-phap-li",
+    "sub": "hinh-thuc-dgtx-dgdk",
     "difficulty": 2,
     "cognitiveLevel": "van-dung",
-    "tag": "tt-27-22",
+    "tag": "phuong-phap",
     "questionSetId": "COMM005-C2-SET-01",
-    "questionSetTitle": "Chùm câu hỏi: Rà soát kế hoạch và hồ sơ đánh giá học kì theo Thông tư 22/2021/TT-BGDĐT",
-    "context": "Bảng rà soát kế hoạch và hồ sơ đánh giá học kì I của lớp 10A2 theo Thông tư 22/2021/TT-BGDĐT do tổ chuyên môn và giáo viên chủ nhiệm tổng hợp:\n| Nhóm nội dung đánh giá | Môn học / Hoạt động | Phương án thực hiện dự kiến | Ghi chú, vướng mắc cần rà soát |\n|---|---|---|---|\n| Đánh giá bằng nhận xét | Giáo dục thể chất | Ghi 8,0 điểm (Đạt) vào sổ tổng hợp | Giáo viên đề nghị ghi thêm điểm số để tiện xếp hạng |\n| Đánh giá bằng nhận xét | Nghệ thuật (Âm nhạc); NDGDĐP; HĐTN-HN | Đều ghi nhận xét mức Đạt hoặc Chưa đạt | Đánh giá qua sản phẩm thực hành và hồ sơ hoạt động |\n| Đánh giá bằng nhận xét kết hợp điểm số | Toán, Ngữ văn, Tiếng Anh, Vật lí, Hóa học, Lịch sử, Tin học, Địa lí | ĐGTX đa dạng; mỗi học kì 01 lần giữa kì và 01 lần cuối kì | Giữa kì Tin học tổ chức bằng dự án lập trình nhỏ; môn Địa lí chỉ chấm điểm số, bỏ qua nhận xét quá trình |\n| Nội dung lựa chọn | Cụm chuyên đề học tập (Toán, Vật lí, Hóa học) | Chưa bố trí bài kiểm tra định kì | Tổ trưởng băn khoăn có bắt buộc tổ chức kiểm tra giữa kì và cuối kì riêng hay không |\n| Đánh giá kết quả rèn luyện | Rèn luyện học kì I (4 mức: Tốt, Khá, Đạt, Chưa đạt) | Dự kiến chỉ căn cứ biên bản kỉ luật lớp trưởng ghi | Một ý kiến đề xuất công khai bảng xếp hạng điểm các môn trước lớp để thúc đẩy thi đua |",
-    "question": "Giải đáp băn khoăn của tổ trưởng chuyên môn trong bảng rà soát về \"Cụm chuyên đề học tập\", phương án xử lí nào đúng quy định của Thông tư 22/2021/TT-BGDĐT?",
+    "questionSetTitle": "Chùm câu hỏi: Phối hợp hình thức và phương pháp đánh giá trong chủ đề dạy học",
+    "context": "Bảng kế hoạch đánh giá dự kiến cho chủ đề 4 tiết \"Dinh dưỡng và tiêu hoá ở người\" (Khoa học tự nhiên 8, lớp 42 học sinh):\n| Giai đoạn | Mục tiêu đánh giá | Phương án dự kiến của giáo viên | Vướng mắc / ghi chú |\n|---|---|---|---|\n| Tiết 1 (Hình thành KT) | Kiểm tra kiến thức nền và dẫn dắt khái niệm chất dinh dưỡng | Giáo viên hỏi miệng cá nhân 3 học sinh bàn đầu rồi ghi điểm ngay vào sổ theo dõi | Chưa dừng chờ cả lớp suy nghĩ, không nhận xét gợi mở |\n| Tiết 2 (Thực hành nhóm) | Đánh giá hợp tác và quy trình lập thực đơn một ngày | Giáo viên đi quanh quan sát tự do bằng trí nhớ, cuối tiết mới ghi \"nhóm nào ổn\" | Không công bố chỉ báo hợp tác hay dùng bảng kiểm |\n| Tiết 3 (Sản phẩm nhóm) | Vận dụng kiến thức thuyết minh thực đơn khoa học | Giao các nhóm làm poster; chỉ thu poster nộp cuối tiết để chấm ấn tượng thẩm mĩ | Không theo dõi tiến trình và chưa có tiêu chí chấm |\n| Tiết 4 (Cuối chủ đề) | Xác nhận đạt YCCĐ toàn chủ đề và thúc đẩy tự phản tư | Dự kiến 100% câu trắc nghiệm nhớ thuật ngữ; đồng thời yêu cầu nộp toàn bộ nháp vào 1 cặp không chọn lọc | Giáo viên lo chấm không kịp với sĩ số 42 học sinh |",
+    "question": "Để khắc phục đúng sai sót của hoạt động đánh giá thường xuyên ở **Tiết 1** và **Tiết 2** trong bảng trên, giáo viên cần điều chỉnh theo phương án nào?",
     "options": [
-      "Tổ chức bổ sung một bài kiểm tra giữa kì và một bài kiểm tra cuối kì riêng cho từng chuyên đề trước khi chốt sổ",
-      "Tổ chức một bài kiểm tra cuối kì riêng cho Cụm chuyên đề học tập và miễn đánh giá thường xuyên trong học kì",
-      "Chuyển toàn bộ Cụm chuyên đề học tập sang đánh giá bằng nhận xét độc lập gồm hai mức Đạt, Chưa đạt tách rời môn chính",
-      "Không đánh giá định kì Cụm chuyên đề học tập; kết quả đánh giá thường xuyên được tính chung vào môn học tương ứng"
+      "Thay hỏi – đáp và quan sát bằng hai bài kiểm tra viết ngắn 15 phút chấm điểm để dễ tổng hợp",
+      "Chỉ định nhóm học sinh giỏi trả lời mẫu ở Tiết 1 và giữ kín tiêu chí quan sát nhóm ở Tiết 2",
+      "Dời việc nhận xét của Tiết 1 và Tiết 2 sang buổi cuối chủ đề để tổng hợp một lần cho gọn",
+      "Mở rộng lượt hỏi kèm phản hồi ở Tiết 1; công bố chỉ báo và dùng bảng kiểm ghi nhanh ở Tiết 2"
     ],
     "answer": 3,
-    "explanation": "Thông tư 22/2021/TT-BGDĐT quy định rõ: đánh giá định kì không thực hiện đối với cụm chuyên đề học tập; kết quả học tập cụm chuyên đề được đánh giá thường xuyên và tính chung vào môn học tương ứng (đáp án D).",
+    "explanation": "Ở Tiết 1, giáo viên cần phân bổ câu hỏi cho nhiều đối tượng và đưa phản hồi hai chiều gợi mở thay vì chấm điểm vội 3 học sinh bàn đầu; ở Tiết 2, cần chuyển sang quan sát chính thức có công bố chỉ báo hành vi và dùng bảng kiểm ghi nhận ngay để giảm cảm tính và sai lệch trí nhớ (đáp án D).",
     "optionRationales": [
-      "Sai: tổ chức kiểm tra giữa kì và cuối kì cho Cụm chuyên đề học tập trái trực tiếp với quy định miễn đánh giá định kì của Thông tư 22/2021.",
-      "Sai: đảo ngược quy định — Cụm chuyên đề học tập thực hiện đánh giá thường xuyên chứ không tổ chức kiểm tra cuối kì.",
-      "Sai: Cụm chuyên đề học tập không phải là môn đánh giá bằng nhận xét độc lập tách khỏi môn học chính.",
-      "Đúng: nêu chính xác quy định không đánh giá định kì đối với Cụm chuyên đề học tập và cách tích hợp kết quả đánh giá thường xuyên vào môn học tương ứng."
+      "Sai: Thay bằng hai bài kiểm tra viết 15 phút làm mất ưu thế tương tác tức thời của hỏi – đáp và không đo được hành vi hợp tác khi làm việc nhóm.",
+      "Sai: Gọi cố định học sinh giỏi tạo thiên lệch đối tượng ở Tiết 1, còn giữ kín tiêu chí quan sát ở Tiết 2 vi phạm tính minh bạch.",
+      "Sai: Trì hoãn nhận xét đến cuối chủ đề làm mất tính kịp thời và cơ hội điều chỉnh dạy – học ngay trong tiến trình.",
+      "Đúng: Khắc phục trúng cả lỗi thiên lệch, thiếu phản hồi ở Tiết 1 lẫn lỗi quan sát cảm tính dựa vào trí nhớ ở Tiết 2."
     ],
     "misconceptionTags": [
-      "scope-confusion",
+      "contextual-misapplication",
       "reversal",
-      "classification-error",
+      "timing-error",
       null
     ],
-    "source": "Thông tư 22/2021/TT-BGDĐT; Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2, mục 2.1.4.2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.1.2, 2.2.2 & 2.2.3"
   },
   {
     "id": "COMM005-C2-MCQ-099",
     "type": "mcq",
     "topic": "chuong2",
-    "sub": "van-ban-phap-li",
+    "sub": "hinh-thuc-dgtx-dgdk",
     "difficulty": 3,
     "cognitiveLevel": "van-dung",
-    "tag": "tt-27-22",
+    "tag": "ly-thuyet",
     "questionSetId": "COMM005-C2-SET-01",
-    "questionSetTitle": "Chùm câu hỏi: Rà soát kế hoạch và hồ sơ đánh giá học kì theo Thông tư 22/2021/TT-BGDĐT",
-    "context": "Bảng rà soát kế hoạch và hồ sơ đánh giá học kì I của lớp 10A2 theo Thông tư 22/2021/TT-BGDĐT do tổ chuyên môn và giáo viên chủ nhiệm tổng hợp:\n| Nhóm nội dung đánh giá | Môn học / Hoạt động | Phương án thực hiện dự kiến | Ghi chú, vướng mắc cần rà soát |\n|---|---|---|---|\n| Đánh giá bằng nhận xét | Giáo dục thể chất | Ghi 8,0 điểm (Đạt) vào sổ tổng hợp | Giáo viên đề nghị ghi thêm điểm số để tiện xếp hạng |\n| Đánh giá bằng nhận xét | Nghệ thuật (Âm nhạc); NDGDĐP; HĐTN-HN | Đều ghi nhận xét mức Đạt hoặc Chưa đạt | Đánh giá qua sản phẩm thực hành và hồ sơ hoạt động |\n| Đánh giá bằng nhận xét kết hợp điểm số | Toán, Ngữ văn, Tiếng Anh, Vật lí, Hóa học, Lịch sử, Tin học, Địa lí | ĐGTX đa dạng; mỗi học kì 01 lần giữa kì và 01 lần cuối kì | Giữa kì Tin học tổ chức bằng dự án lập trình nhỏ; môn Địa lí chỉ chấm điểm số, bỏ qua nhận xét quá trình |\n| Nội dung lựa chọn | Cụm chuyên đề học tập (Toán, Vật lí, Hóa học) | Chưa bố trí bài kiểm tra định kì | Tổ trưởng băn khoăn có bắt buộc tổ chức kiểm tra giữa kì và cuối kì riêng hay không |\n| Đánh giá kết quả rèn luyện | Rèn luyện học kì I (4 mức: Tốt, Khá, Đạt, Chưa đạt) | Dự kiến chỉ căn cứ biên bản kỉ luật lớp trưởng ghi | Một ý kiến đề xuất công khai bảng xếp hạng điểm các môn trước lớp để thúc đẩy thi đua |",
-    "question": "Đối chiếu nhóm môn đánh giá bằng nhận xét kết hợp điểm số trong bảng rà soát với Thông tư 22/2021/TT-BGDĐT, nhận định thẩm định nào sau đây là chính xác?",
+    "questionSetTitle": "Chùm câu hỏi: Phối hợp hình thức và phương pháp đánh giá trong chủ đề dạy học",
+    "context": "Bảng kế hoạch đánh giá dự kiến cho chủ đề 4 tiết \"Dinh dưỡng và tiêu hoá ở người\" (Khoa học tự nhiên 8, lớp 42 học sinh):\n| Giai đoạn | Mục tiêu đánh giá | Phương án dự kiến của giáo viên | Vướng mắc / ghi chú |\n|---|---|---|---|\n| Tiết 1 (Hình thành KT) | Kiểm tra kiến thức nền và dẫn dắt khái niệm chất dinh dưỡng | Giáo viên hỏi miệng cá nhân 3 học sinh bàn đầu rồi ghi điểm ngay vào sổ theo dõi | Chưa dừng chờ cả lớp suy nghĩ, không nhận xét gợi mở |\n| Tiết 2 (Thực hành nhóm) | Đánh giá hợp tác và quy trình lập thực đơn một ngày | Giáo viên đi quanh quan sát tự do bằng trí nhớ, cuối tiết mới ghi \"nhóm nào ổn\" | Không công bố chỉ báo hợp tác hay dùng bảng kiểm |\n| Tiết 3 (Sản phẩm nhóm) | Vận dụng kiến thức thuyết minh thực đơn khoa học | Giao các nhóm làm poster; chỉ thu poster nộp cuối tiết để chấm ấn tượng thẩm mĩ | Không theo dõi tiến trình và chưa có tiêu chí chấm |\n| Tiết 4 (Cuối chủ đề) | Xác nhận đạt YCCĐ toàn chủ đề và thúc đẩy tự phản tư | Dự kiến 100% câu trắc nghiệm nhớ thuật ngữ; đồng thời yêu cầu nộp toàn bộ nháp vào 1 cặp không chọn lọc | Giáo viên lo chấm không kịp với sĩ số 42 học sinh |",
+    "question": "Xét theo quy trình đánh giá sản phẩm và các nguyên tắc đánh giá định kì, hai chỉnh sửa thiết yếu nào cần áp dụng cho **Tiết 3** và **đề kiểm tra Tiết 4**?",
     "options": [
-      "Dự án giữa kì Tin học chưa hợp lệ vì phải kiểm tra viết trên giấy; môn Địa lí chỉ chấm điểm là đúng quy định chung",
-      "Dự án giữa kì Tin học hợp lệ theo quy định đánh giá định kì; môn Địa lí phải bổ sung nhận xét quá trình kèm điểm số",
-      "Cả dự án giữa kì Tin học và cách chấm điểm môn Địa lí đều đúng quy định nếu giáo viên công bố rõ cho phụ huynh biết",
-      "Cả hai môn đều cần điều chỉnh vì Tin học phải thi trên máy tính, còn Địa lí chuyển sang đánh giá nhận xét hai mức"
+      "Chấm poster theo mức độ sặc sỡ thẩm mĩ và giữ nguyên đề trắc nghiệm thuật ngữ để chấm nhanh",
+      "Công bố tiêu chí nội dung, theo dõi tiến trình ở Tiết 3; phối hợp câu vận dụng trong đề Tiết 4",
+      "Hủy nhiệm vụ làm poster nhóm và chuyển Tiết 4 sang thi vấn đáp cá nhân cho cả 42 học sinh",
+      "Cho học sinh tự bình chọn poster đẹp nhất lấy điểm và giữ kín đáp án đề Tiết 4 sau khi chấm"
     ],
     "answer": 1,
-    "explanation": "Theo Thông tư 22/2021/TT-BGDĐT, đánh giá định kì (giữa kì, cuối kì) được thực hiện linh hoạt thông qua bài kiểm tra (trên giấy hoặc trên máy tính), bài thực hành hoặc dự án học tập — do đó dự án lập trình nhỏ cho đánh giá giữa kì môn Tin học là hợp lệ. Ngược lại, Địa lí thuộc nhóm môn đánh giá bằng nhận xét kết hợp điểm số theo thang điểm 10, nên giáo viên không được bỏ qua việc dùng lời nói hoặc viết để nhận xét sự tiến bộ, ưu điểm nổi bật và hạn chế chủ yếu của học sinh trong quá trình học (đáp án B).",
+    "explanation": "Tiết 3 đang thiếu Bước 3 (xây dựng, công bố tiêu chí ưu tiên tính chính xác khoa học) và Bước 4 (theo dõi quá trình làm để tránh ỷ lại); đề Tiết 4 chỉ dùng trắc nghiệm nhớ thuật ngữ sẽ vi phạm nguyên tắc phù hợp mục tiêu và tính toàn diện, nên cần phối hợp thêm câu hỏi thông hiểu và vận dụng thực tiễn (đáp án B).",
     "optionRationales": [
-      "Sai: Đảo ngược cả hai kết luận vì đánh giá định kì được phép dùng dự án học tập, còn môn tính điểm bắt buộc kết hợp nhận xét quá trình.",
-      "Đúng: Dự án học tập là hình thức hợp lệ của đánh giá định kì theo Thông tư 22/2021, đồng thời môn Địa lí phải thực hiện đầy đủ nhận xét kết hợp điểm số.",
-      "Sai: Công bố cho phụ huynh không hợp thức hóa việc cắt bỏ nhận xét quá trình ở môn đánh giá bằng nhận xét kết hợp điểm số.",
-      "Sai: Tin học không bắt buộc thi máy tính ở mọi kì đánh giá định kì, và Địa lí không thuộc nhóm bốn môn đánh giá bằng nhận xét thuần túy."
+      "Sai: Chấm theo thẩm mĩ sặc sỡ làm hình thức lấn át nội dung khoa học, còn đề 100% nhớ thuật ngữ lệch mục tiêu đánh giá năng lực.",
+      "Đúng: Bổ sung đúng tiêu chí nội dung và theo dõi tiến trình cho Tiết 3, đồng thời nâng tính toàn diện và phù hợp mục tiêu cho đề Tiết 4.",
+      "Sai: Hủy sản phẩm poster làm mất cơ hội đánh giá năng lực vận dụng, còn thi vấn đáp cá nhân 42 học sinh trong 1 tiết là bất khả thi.",
+      "Sai: Bình chọn cảm tính theo vẻ đẹp và giữ kín đáp án sau khi chấm đều vi phạm tính khách quan và tính minh bạch trong đánh giá."
     ],
     "misconceptionTags": [
-      "reversal",
+      "contextual-misapplication",
       null,
       "contextual-misapplication",
-      "classification-error"
+      "reversal"
     ],
-    "source": "Thông tư 22/2021/TT-BGDĐT; Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2, mục 2.1.4.2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.1.2.7 (a, e) & 2.2.4.4"
   },
   {
     "id": "COMM005-C2-MCQ-100",
     "type": "mcq",
     "topic": "chuong2",
-    "sub": "van-ban-phap-li",
+    "sub": "pp-san-pham-ho-so",
     "difficulty": 3,
     "cognitiveLevel": "van-dung-cao",
-    "tag": "tt-27-22",
+    "tag": "phuong-phap",
     "questionSetId": "COMM005-C2-SET-01",
-    "questionSetTitle": "Chùm câu hỏi: Rà soát kế hoạch và hồ sơ đánh giá học kì theo Thông tư 22/2021/TT-BGDĐT",
-    "context": "Bảng rà soát kế hoạch và hồ sơ đánh giá học kì I của lớp 10A2 theo Thông tư 22/2021/TT-BGDĐT do tổ chuyên môn và giáo viên chủ nhiệm tổng hợp:\n| Nhóm nội dung đánh giá | Môn học / Hoạt động | Phương án thực hiện dự kiến | Ghi chú, vướng mắc cần rà soát |\n|---|---|---|---|\n| Đánh giá bằng nhận xét | Giáo dục thể chất | Ghi 8,0 điểm (Đạt) vào sổ tổng hợp | Giáo viên đề nghị ghi thêm điểm số để tiện xếp hạng |\n| Đánh giá bằng nhận xét | Nghệ thuật (Âm nhạc); NDGDĐP; HĐTN-HN | Đều ghi nhận xét mức Đạt hoặc Chưa đạt | Đánh giá qua sản phẩm thực hành và hồ sơ hoạt động |\n| Đánh giá bằng nhận xét kết hợp điểm số | Toán, Ngữ văn, Tiếng Anh, Vật lí, Hóa học, Lịch sử, Tin học, Địa lí | ĐGTX đa dạng; mỗi học kì 01 lần giữa kì và 01 lần cuối kì | Giữa kì Tin học tổ chức bằng dự án lập trình nhỏ; môn Địa lí chỉ chấm điểm số, bỏ qua nhận xét quá trình |\n| Nội dung lựa chọn | Cụm chuyên đề học tập (Toán, Vật lí, Hóa học) | Chưa bố trí bài kiểm tra định kì | Tổ trưởng băn khoăn có bắt buộc tổ chức kiểm tra giữa kì và cuối kì riêng hay không |\n| Đánh giá kết quả rèn luyện | Rèn luyện học kì I (4 mức: Tốt, Khá, Đạt, Chưa đạt) | Dự kiến chỉ căn cứ biên bản kỉ luật lớp trưởng ghi | Một ý kiến đề xuất công khai bảng xếp hạng điểm các môn trước lớp để thúc đẩy thi đua |",
-    "question": "Thẩm định mục Đánh giá kết quả rèn luyện và đề xuất công khai bảng xếp hạng trong bảng rà soát theo Thông tư 22/2021/TT-BGDĐT, hướng điều chỉnh toàn diện và đúng tinh thần sư phạm nhất là gì?",
+    "questionSetTitle": "Chùm câu hỏi: Phối hợp hình thức và phương pháp đánh giá trong chủ đề dạy học",
+    "context": "Bảng kế hoạch đánh giá dự kiến cho chủ đề 4 tiết \"Dinh dưỡng và tiêu hoá ở người\" (Khoa học tự nhiên 8, lớp 42 học sinh):\n| Giai đoạn | Mục tiêu đánh giá | Phương án dự kiến của giáo viên | Vướng mắc / ghi chú |\n|---|---|---|---|\n| Tiết 1 (Hình thành KT) | Kiểm tra kiến thức nền và dẫn dắt khái niệm chất dinh dưỡng | Giáo viên hỏi miệng cá nhân 3 học sinh bàn đầu rồi ghi điểm ngay vào sổ theo dõi | Chưa dừng chờ cả lớp suy nghĩ, không nhận xét gợi mở |\n| Tiết 2 (Thực hành nhóm) | Đánh giá hợp tác và quy trình lập thực đơn một ngày | Giáo viên đi quanh quan sát tự do bằng trí nhớ, cuối tiết mới ghi \"nhóm nào ổn\" | Không công bố chỉ báo hợp tác hay dùng bảng kiểm |\n| Tiết 3 (Sản phẩm nhóm) | Vận dụng kiến thức thuyết minh thực đơn khoa học | Giao các nhóm làm poster; chỉ thu poster nộp cuối tiết để chấm ấn tượng thẩm mĩ | Không theo dõi tiến trình và chưa có tiêu chí chấm |\n| Tiết 4 (Cuối chủ đề) | Xác nhận đạt YCCĐ toàn chủ đề và thúc đẩy tự phản tư | Dự kiến 100% câu trắc nghiệm nhớ thuật ngữ; đồng thời yêu cầu nộp toàn bộ nháp vào 1 cặp không chọn lọc | Giáo viên lo chấm không kịp với sĩ số 42 học sinh |",
+    "question": "Để biến việc \"nộp toàn bộ bản nháp vào 1 cặp\" ở Tiết 4 thành **hồ sơ học tập thực chất** và khả thi với lớp 42 học sinh, giải pháp tối ưu nhất là gì?",
     "options": [
-      "Dùng biên bản kỉ luật của lớp trưởng để bảo đảm thống nhất và công khai bảng xếp hạng điểm giúp học sinh cố gắng",
-      "Chuyển kết quả rèn luyện sang ba mức Tốt, Đạt, Cần cố gắng và chỉ lấy điểm trung bình các môn để phân loại học sinh",
-      "Căn cứ yêu cầu cần đạt về phẩm chất, năng lực chung và đặc thù cho bốn mức rèn luyện; bỏ xếp hạng để hỗ trợ tiến bộ",
-      "Giữ nguyên bảng xếp hạng điểm công khai ở các môn học tập, đồng thời giao riêng giáo viên chủ nhiệm tự xếp mức lớp"
+      "Yêu cầu đóng quyển đủ mọi phiếu bài tập cả kì và đếm số trang để cho điểm đồng loạt nhanh chóng",
+      "Chỉ giữ lại bài đạt điểm cao nhất của mỗi nhóm để trưng bày cuối năm mà bỏ qua phần tự nhận xét",
+      "Chọn 2–3 minh chứng tiêu biểu kèm tự phản tư ngắn theo tiêu chí gọn rõ để thấy bước tiến",
+      "Giao nhóm trưởng thu giữ toàn bộ nháp của nhóm mình rồi tự cho điểm kín thay cho giáo viên"
     ],
     "answer": 2,
-    "explanation": "Theo Thông tư 22/2021/TT-BGDĐT, đánh giá kết quả rèn luyện của học sinh trung học theo bốn mức (Tốt, Khá, Đạt, Chưa đạt) phải căn cứ vào yêu cầu cần đạt về phẩm chất chủ yếu và năng lực chung trong Chương trình tổng thể cùng yêu cầu cần đạt về năng lực đặc thù trong chương trình môn học — không thể thu hẹp vào riêng biên bản kỉ luật của lớp trưởng. Đồng thời, yêu cầu cốt lõi của Thông tư 22/2021 là đánh giá vì sự tiến bộ của học sinh, coi trọng động viên, khuyến khích sự cố gắng và không so sánh học sinh với nhau, do đó phải bỏ đề xuất công khai bảng xếp hạng điểm (đáp án C).",
+    "explanation": "Hồ sơ học tập không phải \"kho lưu trữ mọi thứ\" mà là tập hợp minh chứng có chọn lọc gắn với tiêu chí rõ ràng và hoạt động tự phản tư của học sinh. Giới hạn 2–3 minh chứng tiêu biểu kèm câu hỏi tự phản tư ngắn và tiêu chí gọn rõ giúp cân bằng giá trị phát triển với tính khả thi ở lớp đông 42 học sinh (đáp án C).",
     "optionRationales": [
-      "Sai: Vi phạm cả hai nguyên tắc vì đánh giá rèn luyện không chỉ dựa vào biên bản kỉ luật và công khai xếp hạng đi ngược yêu cầu không so sánh học sinh.",
-      "Sai: Nhầm thang ba mức (Tốt, Đạt, Cần cố gắng) của Thông tư 27/2020 bậc tiểu học với thang bốn mức của bậc trung học và quy đổi sai rèn luyện sang điểm số.",
-      "Đúng: Vừa bảo đảm căn cứ toàn diện theo yêu cầu cần đạt phẩm chất, năng lực cho bốn mức kết quả rèn luyện, vừa thực hiện đúng tinh thần đánh giá vì sự tiến bộ, không so sánh học sinh.",
-      "Sai: Giữ bảng xếp hạng vi phạm yêu cầu không so sánh học sinh với nhau, còn giao riêng giáo viên chủ nhiệm bỏ qua minh chứng năng lực đặc thù từ các giáo viên bộ môn."
+      "Sai: Đếm số trang của mọi phiếu bài tập là kiểm đếm cơ học, biến hồ sơ thành kho lưu trữ hình thức và gây quá tải ở lớp đông.",
+      "Sai: Bỏ qua tự phản tư làm mất đặc trưng cốt lõi của hồ sơ học tập và chỉ lưu bài điểm cao nhất của nhóm không thể hiện bước tiến cá nhân.",
+      "Đúng: Kết hợp chọn lọc ít minh chứng tiêu biểu, tự phản tư ngắn và tiêu chí gọn rõ giúp giữ trọn giá trị sư phạm lẫn tính khả thi cho lớp 42 học sinh.",
+      "Sai: Giao nhóm trưởng thu giữ và cho điểm kín vừa thiếu minh chứng kiểm chứng vừa dễ gây thiên vị cảm tính, mất tính công bằng."
     ],
     "misconceptionTags": [
       "contextual-misapplication",
-      "scope-confusion",
+      "partial-truth",
       null,
       "subject-confusion"
     ],
-    "source": "Thông tư 22/2021/TT-BGDĐT; Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2, mục 2.1.4.2"
+    "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.2.5.2 & 2.2.5.4"
   }
 );
