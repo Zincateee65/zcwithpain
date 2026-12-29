@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Ngân hàng câu hỏi COMM005 — Chương I (100 MCQ • Đã chuẩn hóa theo giáo trình DGDG & tâm trắc học)
-   Phân bố: 20 NB – 30 TH – 35 VD – 15 VDC | Đáp án cân bằng 25A – 25B – 25C – 25D
+   Ngân hàng câu hỏi COMM005 — Chương I (106 MCQ • Đã chuẩn hóa theo giáo trình DGDG & tâm trắc học)
+   Phân bố: 20 NB – 30 TH – 35 VD – 21 VDC | Đáp án: 26A – 27B – 26C – 27D
    ========================================================================== */
 window.QUIZ_DATA = window.QUIZ_DATA || {};
 window.QUIZ_DATA.dggd = window.QUIZ_DATA.dggd || [];
@@ -3164,5 +3164,197 @@ window.QUIZ_DATA.dggd.push(
       null
     ],
     "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1"
+  },
+  {
+    "id": "COMM005-C1-MCQ-101",
+    "type": "mcq",
+    "topic": "chuong1",
+    "sub": "nguyen-tac",
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung-cao",
+    "tag": "ly-thuyet",
+    "context": "Trong môn Khoa học tự nhiên lớp 9, mục tiêu đánh giá là *\"Lắp đặt đúng mạch điện đơn giản, mắc đúng ampe kế và đọc chính xác giá trị cường độ dòng điện\"*. Giáo viên thiết kế bài kiểm tra gồm 30 câu trắc nghiệm nhiều lựa chọn hỏi về sơ đồ lí thuyết và quy tắc mắc ampe kế. Khi hai giáo viên chấm độc lập cùng bộ bài, điểm số trùng khớp 100%; nhưng khi cho 20 học sinh đạt điểm cao nhất vào phòng thí nghiệm thao tác thật, hơn một nửa không lắp đúng mạch hoặc đọc sai vạch chia.",
+    "question": "Chẩn đoán đo lường chính xác nhất về công cụ kiểm tra trên là gì?",
+    "options": [
+      "Độ tin cậy và độ giá trị đều ở mức thấp do đề bài chưa bao quát đủ câu hỏi nâng cao về định luật Ohm.",
+      "Độ tin cậy chấm điểm cao nhưng độ giá trị thấp vì công cụ đo lí thuyết thay vì kĩ năng thao tác mạch.",
+      "Độ giá trị cao nhưng độ tin cậy thấp vì kết quả thực hành trong phòng thí nghiệm dễ chịu yếu tố ngẫu nhiên.",
+      "Cả độ tin cậy lẫn độ giá trị đều đạt mức cao, sự lệch kết quả phát sinh từ tâm lí lo lắng khi làm thí nghiệm."
+    ],
+    "answer": 1,
+    "explanation": "Theo mục 3.1.3.2, độ tin cậy phản ánh sự ổn định, nhất quán của kết quả (hai giáo viên chấm trùng khớp 100%), còn độ giá trị phản ánh việc đo đúng mục tiêu cần đánh giá. Đề trắc nghiệm về sơ đồ chỉ đo lí thuyết, bỏ lọt kĩ năng thao tác (1.3.3, 1.2.2.1), tạo nghịch lí độ tin cậy cao nhưng độ giá trị thấp.",
+    "optionRationales": [
+      "Sai: Tăng thêm câu hỏi lí thuyết vẫn không sửa được sai lệch đối tượng đo và bài vốn có độ tin cậy chấm rất cao.",
+      "Đúng: Hai lần chấm trùng khớp 100% cho thấy độ tin cậy chấm điểm cao, nhưng công cụ đo sai đối tượng mục tiêu (lí thuyết thay vì thao tác) nên độ giá trị thấp.",
+      "Sai: Đảo ngược bản chất hai khái niệm độ giá trị và độ tin cậy.",
+      "Sai: Hơn nửa nhóm điểm cao nhất sai thao tác thực tế là minh chứng rõ về độ lệch giữa công cụ viết và mục tiêu thực hành."
+    ],
+    "misconceptionTags": [
+      "partial-truth",
+      null,
+      "reversal",
+      "contextual-misapplication"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1, mục 1.2.2.1–1.2.2.2, 1.3.3 & Chương 3, mục 3.1.3.2"
+  },
+  {
+    "id": "COMM005-C1-MCQ-102",
+    "type": "mcq",
+    "topic": "chuong1",
+    "sub": "triet-li-xu-huong",
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung-cao",
+    "tag": "triet-li-xu-huong",
+    "context": "Cuối học kì I, bốn tổ chuyên môn tại một trường THPT báo cáo tỉ trọng thời lượng thực tế dành cho ba triết lí đánh giá trong kế hoạch của tổ:\n\n| Tổ chuyên môn | Đánh giá kết quả học tập | Đánh giá vì học tập | Đánh giá như là hoạt động học tập |\n| :--- | :---: | :---: | :---: |\n| Tổ 1 | 65% | 25% | 10% |\n| Tổ 2 | 30% | 60% | 10% |\n| Tổ 3 | 10% | 30% | 60% |\n| Tổ 4 | 0% | 20% | 80% |",
+    "question": "Đối chiếu với mô hình chuyển dịch kim tự tháp ba triết lí đánh giá theo định hướng mới (Hình 1.4), tổ chuyên môn nào phân bổ hợp lí nhất?",
+    "options": [
+      "Phương án của Tổ 1 phù hợp vì giữ trọng tâm xác nhận chuẩn đầu ra nhà trường cho công tác kiểm định chất lượng.",
+      "Cách chia của Tổ 2 phù hợp vì đặt đánh giá vì học tập làm đáy lớn nhất, nhấn mạnh vai trò phản hồi của giáo viên.",
+      "Tỉ trọng ở Tổ 4 phù hợp vì ưu tiên tối đa tự đánh giá học sinh và giảm áp lực từ các kì kiểm tra định kì cuối kì.",
+      "Cơ cấu của Tổ 3 phù hợp vì lấy đánh giá như là hoạt động học tập làm nền, thu gọn và vẫn giữ đánh giá kết quả ở đỉnh."
+    ],
+    "answer": 3,
+    "explanation": "Theo Hình 1.4 (mục 1.4.1), ở mô hình đánh giá mới (kim tự tháp đảo ngược so với truyền thống), tầng đáy rộng nhất là đánh giá như là hoạt động học tập (60%), tầng giữa là đánh giá vì học tập (30%) và tầng đỉnh thu gọn nhưng vẫn duy trì là đánh giá kết quả học tập (10%) phục vụ xác nhận, giải trình.",
+    "optionRationales": [
+      "Sai: Tổ 1 phản ánh mô hình truyền thống, đặt nặng đánh giá kết quả học tập ở đáy kim tự tháp.",
+      "Sai: Tổ 2 nhầm tầng giữa (đánh giá vì học tập) thành nền tảng lớn nhất thay vì đánh giá như là hoạt động học tập.",
+      "Sai: Tổ 4 cắt bỏ đánh giá kết quả học tập (0%), đi ngược yêu cầu duy trì chức năng xác nhận và giải trình.",
+      "Đúng: Tổ 3 khớp cấu trúc mô hình mới ở Hình 1.4 với nền tảng tự giám sát/tự điều chỉnh rộng nhất, tầng giữa vì học tập và đỉnh thu gọn đánh giá kết quả."
+    ],
+    "misconceptionTags": [
+      "reversal",
+      "classification-error",
+      "scope-confusion",
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1, mục 1.4.1 (Hình 1.4) & 1.4.2.6–1.4.2.7"
+  },
+  {
+    "id": "COMM005-C1-MCQ-103",
+    "type": "mcq",
+    "topic": "chuong1",
+    "sub": "loai-hinh",
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung-cao",
+    "tag": "ly-thuyet",
+    "context": "Trong đợt kiểm tra giữa kì, hai giáo viên áp dụng *đánh giá nhóm chính thức* (4 học sinh/nhóm) để tiết kiệm thời gian: giáo viên Tiếng Anh lớp 6 giao cả nhóm đọc đồng thanh một đoạn hội thoại để chấm *kĩ năng phát âm và ngữ điệu*; giáo viên KHTN lớp 6 giao cả nhóm dùng chung một kính hiển vi để chấm *kĩ năng thao tác điều chỉnh tiêu bản*.",
+    "question": "Chẩn đoán nào chính xác nhất về phạm vi phù hợp của đánh giá nhóm trong hai trường hợp trên?",
+    "options": [
+      "Cả hai mục tiêu đều đòi hỏi thao tác cá nhân nên đánh giá nhóm không phù hợp đo năng lực từng học sinh.",
+      "Đánh giá nhóm hợp lí cho Tiếng Anh nhưng kém phù hợp cho KHTN do giới hạn số lượng kính hiển vi dùng chung.",
+      "Cả hai trường hợp đều hợp lí khi dùng đánh giá nhóm nếu giáo viên bổ sung thêm biên bản họp và góp ý chéo.",
+      "Đánh giá nhóm hợp lí cho KHTN nhưng kém phù hợp cho Tiếng Anh vì phát âm đòi hỏi tương tác một kèm một."
+    ],
+    "answer": 0,
+    "explanation": "Mục 1.2.1.5.b nêu rõ: nếu nội dung đánh giá liên quan đến tập đọc, phát âm, cảm thụ, thuyết trình, hỏi – đáp hoặc thực hành với thiết bị, dụng cụ thì đánh giá nhóm không phù hợp. Cả hai mục tiêu đều bắt buộc đánh giá cá nhân (1.2.1.5.a, 1.2.2.1).",
+    "optionRationales": [
+      "Đúng: Cả phát âm lẫn thao tác thực hành thiết bị đều là nội dung mà mục 1.2.1.5.b xác định không phù hợp đánh giá nhóm.",
+      "Sai: Đọc đồng thanh che giấu lỗi phát âm cá nhân nên không phù hợp đánh giá nhóm.",
+      "Sai: Biên bản họp hay góp ý chéo không thay thế được minh chứng phát âm và thao tác kính hiển vi của từng em.",
+      "Sai: Thực hành trực tiếp với thiết bị, dụng cụ cũng nằm ngoài phạm vi phù hợp của đánh giá nhóm chung."
+    ],
+    "misconceptionTags": [
+      null,
+      "partial-truth",
+      "contextual-misapplication",
+      "partial-truth"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1, mục 1.2.1.5.a–b, 1.2.2.1 & 1.2.2.9"
+  },
+  {
+    "id": "COMM005-C1-MCQ-104",
+    "type": "mcq",
+    "topic": "chuong1",
+    "sub": "quy-trinh-8-buoc",
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung-cao",
+    "tag": "ly-thuyet",
+    "context": "Trong chủ đề *Văn minh Hy Lạp – La Mã cổ đại* (Lịch sử 10), giáo viên viết mục tiêu đánh giá: *\"Học sinh nắm vững và hiểu sâu thành tựu văn minh cổ đại\"*. Sau khi chấm bài luận, giáo viên ghi nhận xét vào bài của em T: *\"Bài viết sơ sài, em cần cố gắng tìm hiểu thêm ở nhà để tiến bộ hơn.\"*",
+    "question": "Cặp hạn chế cốt lõi cần khắc phục ở Bước 2 và Bước 7 của quy trình đánh giá 8 bước là gì?",
+    "options": [
+      "Cách viết mục tiêu quá dài gây quá tải, còn lời phản hồi thiếu điểm số để học sinh biết vị trí xếp hạng lớp.",
+      "Nội dung mục tiêu đặt sai thời điểm thực hiện, còn lời phản hồi dùng ngôn từ trực diện gây áp lực cho người học.",
+      "Mục tiêu thiếu tính đo lường theo khung SMART, còn lời phản hồi thiếu chỉ dẫn cụ thể hướng vào nhiệm vụ học tập.",
+      "Phạm vi mục tiêu nhầm sang đánh giá diện rộng, còn lời phản hồi chưa chuyển thẳng thông tin cho cha mẹ học sinh."
+    ],
+    "answer": 2,
+    "explanation": "Ở Bước 2 (1.3.2), các từ \"nắm vững, hiểu sâu\" quá trừu tượng, không quan sát/đo lường được theo tiêu chí SMART. Ở Bước 7 (1.3.7), lời nhận xét \"sơ sài, cần cố gắng thêm\" chung chung, không chỉ rõ điểm mạnh, lỗ hổng cụ thể hay cách sửa trực tiếp trên nhiệm vụ.",
+    "optionRationales": [
+      "Sai: Mục tiêu không hề dài và phản hồi hướng nhiệm vụ không cần gắn xếp hạng lớp học.",
+      "Sai: Lỗi chính là tính mơ hồ thiếu đo lường chứ không phải đặt sai thời điểm hay quá trực diện.",
+      "Đúng: \"Nắm vững, hiểu sâu\" vi phạm SMART (thiếu hành vi đo lường), còn \"cần cố gắng thêm\" thiếu chỉ dẫn cụ thể để học sinh tự sửa nhiệm vụ.",
+      "Sai: Đây là đánh giá trên lớp học và khuyết thiếu cốt lõi nằm ở nội dung hướng dẫn sửa bài."
+    ],
+    "misconceptionTags": [
+      "concept-confusion",
+      "timing-error",
+      null,
+      "scope-confusion"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1, mục 1.3.2 & 1.3.7"
+  },
+  {
+    "id": "COMM005-C1-MCQ-105",
+    "type": "mcq",
+    "topic": "chuong1",
+    "sub": "nang-luc-pham-chat",
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung-cao",
+    "tag": "ly-thuyet",
+    "context": "Trong môn Giáo dục kinh tế và pháp luật lớp 11, giáo viên giao nhiệm vụ theo mô hình **GRASPS**: *\"Em đóng vai tư vấn viên tài chính cá nhân, lập bảng kế hoạch chi tiêu 1 tháng trong bối cảnh giá sinh hoạt tăng 10% tại gia đình mình và nộp dưới dạng bản báo cáo 2 trang.\"* Học sinh sau khi làm bài phản ánh không rõ phải thuyết phục ai và dựa vào chuẩn nào để biết kế hoạch tốt.",
+    "question": "Đối chiếu cấu trúc mô hình GRASPS, hai thành tố nào đang bị bỏ sót khiến nhiệm vụ giảm tính xác thực và khả năng tự điều chỉnh?",
+    "options": [
+      "Vai trò (Role) và Sản phẩm (Product), khiến học sinh không xác định được tư cách làm việc và định dạng cần nộp.",
+      "Đối tượng khán giả (Audience) và Tiêu chuẩn đánh giá (Standards), khiến sản phẩm thiếu định hướng người đọc và mốc chuẩn.",
+      "Mục tiêu (Goal) và Bối cảnh (Situation), khiến nhiệm vụ trở nên thiếu ý nghĩa thực tế trong đời sống gia đình.",
+      "Vai trò (Role) và Bối cảnh (Situation), khiến học sinh nhầm nhiệm vụ dự án với bài tập tính toán thuần túy trên lớp."
+    ],
+    "answer": 1,
+    "explanation": "Trong đề đã có đủ Goal (lập kế hoạch chi tiêu), Role (tư vấn viên tài chính cá nhân), Situation (giá sinh hoạt tăng 10%), và Product (bản báo cáo 2 trang). Hai thành tố còn thiếu là Audience (đối tượng khán giả — ví dụ cha mẹ/thành viên gia đình) và Standards (tiêu chuẩn thành công/Rubric), đúng với phản ánh của học sinh (1.5.3.2).",
+    "optionRationales": [
+      "Sai: Đề đã ghi rõ vai trò (tư vấn viên) và sản phẩm (bản báo cáo 2 trang).",
+      "Đúng: Đề thiếu đối tượng khán giả để xác định giọng điệu/cách thuyết phục và thiếu tiêu chuẩn đánh giá để học sinh tự đối chiếu chất lượng.",
+      "Sai: Mục tiêu và bối cảnh giá sinh hoạt tăng 10% đã xuất hiện rõ trong đề.",
+      "Sai: Cả vai trò lẫn bối cảnh đều đã được nêu tường minh."
+    ],
+    "misconceptionTags": [
+      "classification-error",
+      null,
+      "classification-error",
+      "partial-truth"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1, mục 1.5.3.2"
+  },
+  {
+    "id": "COMM005-C1-MCQ-106",
+    "type": "mcq",
+    "topic": "chuong1",
+    "sub": "vai-tro-chuc-nang",
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung-cao",
+    "tag": "ly-thuyet",
+    "context": "Cùng thu được bảng điểm bài kiểm tra 30 phút về *Nguyên hàm – Tích phân* (Toán 12), giáo viên X phân loại các dạng sai để thiết kế lại ví dụ giảng ở tiết luyện tập cho nhóm đạt dưới 6 điểm; trong khi hội đồng xét cấp học bổng của trường dùng chính bảng điểm đó để chọn 5 học sinh điểm cao nhất lớp.",
+    "question": "Nhận định nào giải thích đúng nhất bản chất chức năng đánh giá trong hai cách sử dụng cùng một dữ liệu trên?",
+    "options": [
+      "Hai cách dùng đều thực hiện chức năng xác nhận kết quả vì cùng dựa trên dữ liệu định lượng của một bài kiểm tra viết.",
+      "Giáo viên X thực hiện chức năng giải trình nội bộ, còn hội đồng học bổng thực hiện chức năng chẩn đoán năng lực nổi trội.",
+      "Giáo viên X đã sử dụng sai công cụ vì dữ liệu dùng xét học bổng không phù hợp cho mục đích điều chỉnh dạy học trên lớp.",
+      "Chức năng đánh giá được định hình bởi mục đích sử dụng kết quả nên cùng bộ điểm có thể phục vụ điều chỉnh hoặc xác nhận."
+    ],
+    "answer": 3,
+    "explanation": "Theo mục 1.1.3.1–1.1.3.4, chức năng đánh giá (chẩn đoán, hỗ trợ, điều chỉnh hay xác nhận/phân loại) gắn liền với mục đích sử dụng thông tin thu được. Giáo viên X dùng để điều chỉnh dạy và hỗ trợ nhóm hổng kiến thức (1.1.3.2–1.1.3.3), còn hội đồng dùng để đối chiếu xếp hạng trao học bổng (nhánh hai chức năng xác nhận — 1.1.3.4).",
+    "optionRationales": [
+      "Sai: Đánh giá không được định nghĩa theo định dạng công cụ mà theo mục đích sử dụng kết quả.",
+      "Sai: Đảo ngược và gán sai chức năng giữa giải trình, chẩn đoán và điều chỉnh/xác nhận.",
+      "Sai: Dữ liệu kiểm tra vẫn có thể phân tích lỗi sai để điều chỉnh dạy học kịp thời.",
+      "Đúng: Cùng một bảng điểm nhưng mục đích khai thác khác nhau tạo ra các chức năng đánh giá khác nhau."
+    ],
+    "misconceptionTags": [
+      "concept-confusion",
+      "reversal",
+      "scope-confusion",
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1, mục 1.1.3.1–1.1.3.4"
   }
 );

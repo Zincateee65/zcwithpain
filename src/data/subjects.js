@@ -150,12 +150,12 @@ window.QUIZ_SUBJECTS = [
     heroTitle: 'Ôn luyện Đánh giá trong giáo dục bám sát Ma trận 35 MCQ + 3 Đ/S',
     heroLead: 'Cấu trúc đề gồm 35 câu Trắc nghiệm nhiều lựa chọn (0,20đ/câu = 7,00đ) và 3 câu Đúng/Sai tình huống sư phạm (tối đa 1,00đ/câu theo thang lũy tiến Bộ GD&ĐT: 0,10 / 0,25 / 0,50 / 1,00đ = 3,00đ).',
     dataScripts: [
-      'data/dggd/chuong1.js?v=4',
-      'data/dggd/chuong2.js?v=4',
-      'data/dggd/chuong3.js?v=4',
-      'data/dggd/phan2_dung_sai.js?v=4'
+      'data/dggd/chuong1.js?v=5',
+      'data/dggd/chuong2.js?v=5',
+      'data/dggd/chuong3.js?v=5',
+      'data/dggd/phan2_dung_sai.js?v=5'
     ],
-    bankSummary: { totalQuestions: 360 },
+    bankSummary: { totalQuestions: 420 },
     questionTypes: ['mcq', 'true_false_group'],
     examConfig: {
       durationMin: 60,

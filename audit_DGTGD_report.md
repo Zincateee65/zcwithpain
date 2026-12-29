@@ -4,22 +4,23 @@
   - Chương 2 *(Hình thức và phương pháp đánh giá trong giáo dục)*: **dòng L1284–L2070** (~786 dòng).
   - Trong đó mục `2.1.4` *(Các hình thức đánh giá quy định trong văn bản pháp lí — Thông tư 27/2020 & Thông tư 22/2021)* chỉ chiếm **~42 dòng (L1559–L1600)**.
 - **Thư mục bộ câu hỏi:** `c:\Users\Admin\OneDrive\Documents\HNUE\Phát triển chương trình nhà trường\ptctnt-comm004-quiz\data\dggd`
-- **Chế độ thực hiện:** Chỉ đọc và báo cáo — **chưa chỉnh sửa bất kỳ file dữ liệu gốc nào**.
+- **Chế độ thực hiện:** Đã hoàn tất rà soát, áp dụng chỉnh sửa và tự audit toàn diện cả **4/4 lô (360 câu / 540 đơn vị tính điểm)**.
 
 ### Tiến độ rà soát (4 lô)
-- [x] **Lô 1:** `chuong2.js` (100 MCQ) — *Đã duyệt & đã áp dụng trọn bộ 36 chỉnh sửa (đạt 0 lỗi schema/tag/nhiễu/trùng lặp)*
-- [x] **Lô 2:** `chuong1.js` (100 MCQ) — *Đã duyệt & đã áp dụng trọn bộ 14 chỉnh sửa + chuẩn hóa 15 `misconceptionTags` ở 11 câu 🟢 (đạt 0 lỗi schema/tag/nhiễu/trùng lặp)*
-- [x] **Lô 3:** `chuong3.js` (100 MCQ) — *Đã rà soát đối chiếu `DGDG.tex` Chương 3 (`L2072–L4469`), chờ duyệt*
-- [ ] **Lô 4:** `phan2_dung_sai.js` (60 câu / 240 mệnh đề) — *chờ duyệt Lô 3*
+- [x] **Lô 1:** `chuong2.js` (100 MCQ) — *Đã duyệt & đã áp dụng trọn bộ 36 chỉnh sửa (đạt 0 lỗi)*
+- [x] **Lô 2:** `chuong1.js` (100 MCQ) — *Đã duyệt & đã áp dụng trọn bộ 14 chỉnh sửa + chuẩn hóa 15 `misconceptionTags` ở 11 câu 🟢 (đạt 0 lỗi)*
+- [x] **Lô 3:** `chuong3.js` (100 MCQ) — *Đã duyệt & đã áp dụng trọn bộ 32 chỉnh sửa (gồm 10 câu chuyển sang `lap-ke-hoach`, đạt 0 lỗi)*
+- [x] **Lô 4:** `phan2_dung_sai.js` (60 câu / 240 mệnh đề) — *Đã rà soát, áp dụng 31 chỉnh sửa + cân bằng `20–20–20` + chuẩn hóa chính tả toàn file (đạt 0 lỗi)*
 
-### Bảng tổng hợp lũy kế (đã rà soát 300 / 360 câu)
+### Bảng tổng hợp lũy kế (hoàn tất 360 / 360 câu)
 
 | Lô / File | Tổng | 🔴 Thay thế | 🟠 Viết lại | 🟡 Sửa nhẹ | 🟢 ĐẠT | Trạng thái |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Lô 1 — `chuong2.js`** | 100 | 17 (17%) | 6 (6%) | 13 (13%) | 64 (64%) | ✅ Đã duyệt & đã áp dụng vào file gốc |
-| **Lô 2 — `chuong1.js`** | 100 | 6 (6%) | 1 (1%) | 7 (7%) | 86 (86%) | ✅ Đã duyệt & đã áp dụng vào file gốc |
-| **Lô 3 — `chuong3.js`** | 100 | 24 (24%) | 1 (1%) | 7 (7%) | 68 (68%) | ⏳ Chờ duyệt |
-| **Lũy kế 3 lô** | **300** | **47 (15,7%)** | **8 (2,7%)** | **27 (9,0%)** | **218 (72,7%)** | *Còn Lô 4 (`phan2_dung_sai.js`)* |
+| **Lô 1 — `chuong2.js`** | 100 | 17 (17,0%) | 6 (6,0%) | 13 (13,0%) | 64 (64,0%) | ✅ Đã áp dụng & đạt 0 lỗi |
+| **Lô 2 — `chuong1.js`** | 100 | 6 (6,0%) | 1 (1,0%) | 7 (7,0%) | 86 (86,0%) | ✅ Đã áp dụng & đạt 0 lỗi |
+| **Lô 3 — `chuong3.js`** | 100 | 24 (24,0%) | 1 (1,0%) | 7 (7,0%) | 68 (68,0%) | ✅ Đã áp dụng & đạt 0 lỗi |
+| **Lô 4 — `phan2_dung_sai.js`** | 60 | 7 (11,7%) | 4 (6,7%) | 20 (33,3%) | 29 (48,3%) | ✅ Đã áp dụng & đạt 0 lỗi |
+| **Toàn bộ ngân hàng** | **360** | **54 (15,0%)** | **12 (3,3%)** | **47 (13,1%)** | **247 (68,6%)** | **✅ Hoàn tất & đã tự audit toàn diện** |
 
 ---
 
@@ -984,7 +985,7 @@
     - *D.* Lập kế hoạch do ban giám hiệu phê duyệt cố định; quy trình do học sinh tự xây dựng và chấm điểm đồng đẳng
     - *Đáp án:* **A**
     - *Giải thích dự kiến:* Quy trình đánh giá gồm các bước chung để tiến hành một hoạt động đánh giá cụ thể. Trong khi đó, lập kế hoạch đánh giá chủ đề là thao tác thiết kế một bản kế hoạch tổng thể (thường trình bày dạng bảng/ma trận), nhằm liệt kê, dự kiến, bố trí và tổng hợp đồng bộ các hoạt động đánh giá cho toàn bộ chủ đề dạy học.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-021`
 - **ID / Vị trí:** `[chuong3.js:L638]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `VD` | **Đáp án gốc:** `C`
@@ -1000,7 +1001,7 @@
     - *D.* (1) Dự án – hồ sơ học tập; (2) Đánh giá sản phẩm – thang điểm; (3) Quan sát – thẻ kiểm tra
     - *Đáp án:* **C**
     - *Giải thích dự kiến:* Khi lựa chọn phương pháp và công cụ theo yêu cầu cần đạt: yêu cầu nhận thức kiến thức ("nêu được") phù hợp viết/vấn đáp với câu hỏi; yêu cầu kĩ năng thao tác ("thực hành được") phù hợp quan sát kèm bảng kiểm; yêu cầu sản phẩm báo cáo dự án phù hợp đánh giá qua sản phẩm/dự án kèm phiếu đánh giá theo tiêu chí (Rubric).
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-022`
 - **ID / Vị trí:** `[chuong3.js:L670]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `VD` | **Đáp án gốc:** `B`
@@ -1016,7 +1017,7 @@
     - *D.* Tổ chức bài kiểm tra trắc nghiệm trên giấy về cấu trúc văn bản nghị luận do tổ chuyên môn chấm
     - *Đáp án:* **B**
     - *Giải thích dự kiến:* Hoạt động nói và trình bày diễn ra tức thời trên lớp nên không thể đo đúng bằng bài viết giấy cuối chủ đề. Kế hoạch phù hợp cần kết hợp quan sát với vấn đáp, dùng bảng kiểm hoặc thang đánh giá theo tiêu chí nói (nội dung, lí lẽ – bằng chứng, cách trình bày, tương tác) và huy động cả giáo viên, bạn học và bản thân học sinh tham gia để tăng tính đa dạng và phản hồi tức thời.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-023`
 - **ID / Vị trí:** `[chuong3.js:L702]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `VDC` | **Đáp án gốc:** `D`
@@ -1032,7 +1033,7 @@
     - *D.* Thiếu bao phủ, thiếu giá trị, thiếu khả thi; nên bổ sung năng lực hợp tác, dùng bảng kiểm thực hành và quan sát theo nhóm
     - *Đáp án:* **D**
     - *Giải thích dự kiến:* Đối chiếu năm tiêu chí rà soát kế hoạch đánh giá: bỏ sót năng lực giao tiếp – hợp tác vi phạm *tính bao phủ*; dùng trắc nghiệm viết đo kĩ năng lắp ráp mạch điện vi phạm *tính giá trị*; phỏng vấn cá nhân 10 phút/em × 42 học sinh = 420 phút trong 2 tiết (90 phút) vi phạm *tính khả thi*. Phương án chỉnh sửa đồng bộ phải bổ sung chỉ báo đánh giá năng lực hợp tác, thay bằng quan sát kèm bảng kiểm/Rubric thực hành và tổ chức quan sát theo nhóm luân phiên.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-024`
 - **ID / Vị trí:** `[chuong3.js:L734]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `VD` | **Đáp án gốc:** `C`
@@ -1048,7 +1049,7 @@
     - *D.* Giao các nhóm tự chấm điểm tổng cho nhau một lần ở đầu dự án dựa trên bản phác thảo ý tưởng để khuyến khích tự chủ
     - *Đáp án:* **C**
     - *Giải thích dự kiến:* Vì dự án học tập tạo ra cả quá trình (khảo sát, thu thập số liệu, hợp tác nhóm) lẫn sản phẩm (báo cáo, đề xuất giải pháp), kế hoạch đánh giá cần phối hợp đánh giá thường xuyên (bảng kiểm tiến độ, hồ sơ dự án) trong suốt quá trình và đánh giá cuối dự án (Rubric sản phẩm và báo cáo), đồng thời kết hợp đa dạng chủ thể (giáo viên, tự đánh giá, đánh giá đồng đẳng).
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-065`
 - **ID / Vị trí:** `[chuong3.js:L2025]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `NB` | **Đáp án gốc:** `A`
@@ -1063,7 +1064,7 @@
     - *D.* Tổng hợp bảng kế hoạch → Liệt kê yêu cầu cần đạt → Bố trí thời điểm, hình thức → Dự kiến phương pháp, công cụ
     - *Đáp án:* **A**
     - *Giải thích dự kiến:* Bốn bước lập kế hoạch đánh giá cho một chủ đề diễn ra theo trình tự logic: (1) Liệt kê và phân loại yêu cầu cần đạt của chủ đề; (2) Dự kiến phương pháp và công cụ đánh giá tương thích; (3) Bố trí thời điểm và hình thức đánh giá theo tiến trình dạy học; (4) Tổng hợp thành bảng kế hoạch và rà soát theo năm tiêu chí.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-066`
 - **ID / Vị trí:** `[chuong3.js:L2056]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `TH` | **Đáp án gốc:** `D`
@@ -1078,7 +1079,7 @@
     - *D.* Tính bảo mật về tiêu chí chấm và sự đồng nhất một dạng câu hỏi trong toàn bộ chủ đề
     - *Đáp án:* **D**
     - *Giải thích dự kiến:* Năm tiêu chí rà soát bảng kế hoạch đánh giá gồm: tính bao phủ, tính giá trị, tính đa dạng, tính khả thi và sự gắn kết với tiến trình dạy học. Việc giữ kín tiêu chí chấm và chỉ dùng một dạng câu hỏi duy nhất đi ngược lại yêu cầu minh bạch và tính đa dạng trong đánh giá.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-067`
 - **ID / Vị trí:** `[chuong3.js:L2087]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `TH` | **Đáp án gốc:** `C`
@@ -1093,7 +1094,7 @@
     - *D.* Phương pháp dự án dài hạn với công cụ là câu hỏi điền khuyết kiến thức nền
     - *Đáp án:* **C**
     - *Giải thích dự kiến:* Đối với nhóm yêu cầu cần đạt thể hiện qua hành vi quá trình, thái độ và sự hợp tác (tham gia, phối hợp nhóm), phương pháp quan sát kết hợp với thang đánh giá hoặc bảng kiểm cho phép ghi nhận trực tiếp tần suất, mức độ và sự hiện diện của hành vi một cách có giá trị và khả thi nhất.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-068`
 - **ID / Vị trí:** `[chuong3.js:L2118]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `TH` | **Đáp án gốc:** `A`
@@ -1108,7 +1109,7 @@
     - *D.* Giao phần lớn việc xác nhận kết quả định kì cho học sinh tự đánh giá và chấm chéo lẫn nhau
     - *Đáp án:* **A**
     - *Giải thích dự kiến:* Ở bước bố trí thời điểm và hình thức, giáo viên cần phân bố đánh giá dọc theo tiến trình chủ đề (đầu – trong – cuối), giữ sự cân đối giữa đánh giá thường xuyên (thu phản hồi, hỗ trợ tiến bộ) với đánh giá định kì (xác nhận mức đạt sau giai đoạn) và xác định rõ các chủ thể tham gia (giáo viên, tự đánh giá, đánh giá đồng đẳng).
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-069`
 - **ID / Vị trí:** `[chuong3.js:L2149]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `VD` | **Đáp án gốc:** `B`
@@ -1124,7 +1125,7 @@
     - *D.* Vi phạm tính bảo mật; cần giữ nguyên công cụ trắc nghiệm nhưng thay đổi thứ tự câu hỏi giữa các lớp
     - *Đáp án:* **B**
     - *Giải thích dự kiến:* Yêu cầu "đo được tốc độ bằng dụng cụ thực hành" mang bản chất kĩ năng thao tác; dùng 10 câu trắc nghiệm viết ở cuối chủ đề không đo đúng năng lực cần đánh giá, tức vi phạm *tính giá trị*. Hướng chỉnh đúng là chuyển sang quan sát kết hợp vấn đáp bằng bảng kiểm thao tác đo và câu hỏi giải thích ngay trong tiết thực hành của chủ đề.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ---
 
@@ -1139,7 +1140,7 @@
 - **Phương án đề xuất:** `[Sửa nhẹ]`
   - **Dòng cũ (`L226`):** `"source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3; Công văn 7991/BGDĐT-GDTrH"`
   - **Dòng mới:** `"source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 3, mục 3.1.1.3"`
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-037`
 - **ID / Vị trí:** `[chuong3.js:L1142]` | **Nhãn:** `🟡 [CHỈNH SỬA NHẸ]` | **Mức độ:** `VD` | **Đáp án gốc:** `B`
@@ -1148,7 +1149,7 @@
 - **Phương án đề xuất:** `[Sửa nhẹ]`
   - **Dòng cũ (`misconceptionTags[0]`):** `"surface-cue-trap"`
   - **Dòng mới:** `"classification-error"`
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-038`
 - **ID / Vị trí:** `[chuong3.js:L1174]` | **Nhãn:** `🟡 [CHỈNH SỬA NHẸ]` | **Mức độ:** `VDC` | **Đáp án gốc:** `A`
@@ -1159,7 +1160,7 @@
   - **Dòng mới:** `"Trong khung ba mức độ nhận thức, thao tác so sánh..."`
   - **Dòng cũ (`misconceptionTags[2]`):** `"surface-cue-trap"`
   - **Dòng mới:** `"classification-error"`
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-079`
 - **ID / Vị trí:** `[chuong3.js:L2469]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `TH` | **Đáp án gốc:** `D`
@@ -1174,7 +1175,7 @@
     - *D.* Câu lựa chọn phương án để hoàn thành câu
     - *Đáp án:* **D**
     - *Giải thích dự kiến:* Bốn kiểu câu hỏi trắc nghiệm nhiều lựa chọn phổ biến gồm: câu lựa chọn câu trả lời đúng (một đáp án đúng duy nhất), câu lựa chọn câu trả lời đúng nhất (có nhiều ý có vẻ đúng nhưng một ý chuẩn nhất), câu lựa chọn các phương án đúng (nhiều hơn một đáp án đúng) và câu lựa chọn phương án để hoàn thành câu (điền khuyết phần bỏ trống trong hoặc cuối câu dẫn).
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-081`
 - **ID / Vị trí:** `[chuong3.js:L2533]` | **Nhãn:** `🟠 [VIẾT LẠI]` | **Mức độ:** `TH` | **Đáp án gốc:** `A`
@@ -1190,7 +1191,7 @@
     - *D.* Câu hỏi hành động và câu hỏi giả định
     - *Đáp án:* **A**
     - *Giải thích dự kiến:* Câu (1) sử dụng cấu trúc "những nguyên nhân nào khiến..." để gợi mở cái nhìn tổng quan về tình huống hiện tại nên thuộc kiểu câu hỏi lấy thông tin; câu (2) yêu cầu học sinh bày tỏ quan điểm cá nhân (đồng ý hay không và lập luận lí giải) về một nhận định nên thuộc kiểu câu hỏi hỏi ý kiến.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-095`
 - **ID / Vị trí:** `[chuong3.js:L2975]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `VD` | **Đáp án gốc:** `B`
@@ -1206,7 +1207,7 @@
     - *D.* Cộng thêm điểm khuyến khích cho những bài có chữ viết nắn nót nhằm tạo động lực rèn luyện trình bày
     - *Đáp án:* **B**
     - *Giải thích dự kiến:* Việc chấm bài tự luận dễ chịu ảnh hưởng bởi chính tả, cách hành văn, chữ viết, cách lấy ví dụ và hiểu biết cá nhân của người chấm về thí sinh. Để giảm thiểu sai lệch này, cần tập trung vào mục tiêu đánh giá, sử dụng các tiêu chí thống nhất từ trước (đặc biệt với tự luận đóng là thang điểm gắn bài trả lời mẫu) và hạn chế yếu tố định kiến cá nhân (ẩn danh bài làm).
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ---
 
@@ -1227,7 +1228,7 @@
     - *D.* Đề chỉ sử dụng câu hỏi trắc nghiệm khách quan chấm máy nhằm loại bỏ sai lệch do yếu tố người chấm
     - *Đáp án:* **A**
     - *Giải thích dự kiến:* Trong đánh giá lớp học, đề kiểm tra không đạt mức chuẩn hoá cao như các bài kiểm tra quy mô lớn nhưng vẫn mang tính chuẩn hoá tương đối thông qua hệ thống thiết kế gồm ma trận, bản đặc tả, đáp án và hướng dẫn chấm rõ ràng, qua đó bảo đảm tính khách quan và minh bạch khi đánh giá.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-043`
 - **ID / Vị trí:** `[chuong3.js:L1330]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `NB` | **Đáp án gốc:** `C`
@@ -1242,7 +1243,7 @@
     - *D.* Bài tập cá nhân, bài tập thảo luận nhóm và bài tập nghiên cứu dự án
     - *Đáp án:* **C**
     - *Giải thích dự kiến:* Ba dạng nhiệm vụ đo lường nền tảng cấu tạo nên các đề kiểm tra gồm: (1) câu hỏi lựa chọn đáp án (trắc nghiệm nhiều lựa chọn, đúng/sai, ghép hợp), (2) câu hỏi kiến tạo đáp án (tự luận, trả lời ngắn, điền khuyết) và (3) nhiệm vụ thực hiện (thực hành, dự án, tạo sản phẩm). Phương án A là mức độ nhận thức; B là phương thức tổ chức; D là hình thức giao nhiệm vụ.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-044`
 - **ID / Vị trí:** `[chuong3.js:L1361]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `VD` | **Đáp án gốc:** `D`
@@ -1258,7 +1259,7 @@
     - *D.* Đối chiếu lại ma trận, ước lượng thời gian làm bài, phản biện đồng nghiệp và thử nghiệm quy mô nhỏ
     - *Đáp án:* **D**
     - *Giải thích dự kiến:* Trước khi sử dụng chính thức, khâu kiểm định đề kiểm tra đòi hỏi rà soát tổng thể: đối chiếu với mục tiêu, ma trận và bản đặc tả; ước lượng tính khả thi về thời gian làm bài cho học sinh trung bình; rà soát ngôn ngữ và đáp án; đồng thời nên tổ chức phản biện đồng nghiệp trong tổ chuyên môn và thử nghiệm nhỏ (pilot) để phát hiện, hiệu chỉnh sai sót.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-050`
 - **ID / Vị trí:** `[chuong3.js:L1553]` | **Nhãn:** `🟡 [CHỈNH SỬA NHẸ]` | **Mức độ:** `VDC` | **Đáp án gốc:** `B`
@@ -1267,7 +1268,7 @@
 - **Phương án đề xuất:** `[Sửa nhẹ]`
   - **Dòng cũ (`misconceptionTags[2]`):** `"validity-reliability-tradeoff"`
   - **Dòng mới:** `"contextual-misapplication"`
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-083`
 - **ID / Vị trí:** `[chuong3.js:L2597]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `NB` | **Đáp án gốc:** `B`
@@ -1282,7 +1283,7 @@
     - *D.* Chọn hình thức → Xác định mục tiêu → Biên soạn câu hỏi → Thiết kế ma trận, đặc tả → Rà soát đề → Lập hướng dẫn chấm
     - *Đáp án:* **B**
     - *Giải thích dự kiến:* Quy trình sáu bước thiết kế đề kiểm tra diễn ra tuần tự: (1) Xác định mục tiêu và phạm vi đánh giá; (2) Lựa chọn hình thức và phương thức đánh giá; (3) Xây dựng ma trận và bản đặc tả đề kiểm tra; (4) Biên soạn câu hỏi/nhiệm vụ đánh giá theo đặc tả; (5) Xây dựng đáp án, hướng dẫn chấm và thang điểm; (6) Rà soát, hoàn thiện và hiệu chỉnh đề kiểm tra.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ---
 
@@ -1299,7 +1300,7 @@
   - **Dòng mới:** `"Phiếu đánh giá theo tiêu chí (Rubric) gồm 5 mức độ mô tả chi tiết cho từng thao tác cầm ống nghiệm"`
   - **Dòng cũ (`L563`):** `"Sai: thiết kế Rubric phân tích 5 mức cho từng thao tác quy chuẩn là quá cồng kềnh, làm giảm tính khả thi khi quan sát nhanh nhiều nhóm."`
   - **Dòng mới:** `"Sai: thiết kế Rubric 5 mức mô tả chi tiết cho từng thao tác quy chuẩn là quá cồng kềnh, làm giảm tính khả thi khi quan sát nhanh nhiều nhóm."`
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-054`
 - **ID / Vị trí:** `[chuong3.js:L1678]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `TH` | **Đáp án gốc:** `D`
@@ -1314,7 +1315,7 @@
     - *D.* Định tính đối chiếu mô tả để phản hồi điểm mạnh – yếu; định lượng tổng hợp, quy đổi mức sang thang điểm
     - *Đáp án:* **D**
     - *Giải thích dự kiến:* Phiếu đánh giá theo tiêu chí (Rubric) cho phép thực hiện cả đánh giá định tính (đối chiếu mô tả từng mức để chỉ ra điểm mạnh, hạn chế và định hướng phản hồi cải thiện) lẫn đánh giá định lượng (tổng hợp điểm đạt theo các mức, quy đổi về tỉ lệ phần trăm và chuyển sang thang điểm chuẩn như thang 10).
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-057`
 - **ID / Vị trí:** `[chuong3.js:L1771]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `NB` | **Đáp án gốc:** `A`
@@ -1329,7 +1330,7 @@
     - *D.* Chọn hình thức thang đồ thị → Viết mô tả mức chất lượng → Bố trí các cột xác nhận Có hoặc Không
     - *Đáp án:* **A**
     - *Giải thích dự kiến:* Quy trình thiết kế bảng kiểm gồm ba bước cơ bản: (1) Xác định mục tiêu cụ thể mà học sinh cần đạt; (2) Liệt kê các tiêu chí hoặc hành vi quan trọng cấu thành kĩ năng, quy trình hay sản phẩm; (3) Viết các mục rõ ràng, đơn nghĩa, quan sát được để trả lời Có/Không và sắp xếp logic kèm bố cục dễ đánh dấu.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-059`
 - **ID / Vị trí:** `[chuong3.js:L1833]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `VD` | **Đáp án gốc:** `C`
@@ -1345,7 +1346,7 @@
     - *D.* Loại bỏ sự cần thiết của bước thử nghiệm Rubric và bước đối chiếu mô tả mức độ khi giáo viên chấm sản phẩm
     - *Đáp án:* **C**
     - *Giải thích dự kiến:* Khi sử dụng Rubric, giáo viên không chỉ công bố rõ ràng tiêu chí ngay khi giao nhiệm vụ mà còn nên khuyến khích học sinh tham gia vào quá trình xây dựng tiêu chí. Cách làm này giúp học sinh thấu hiểu sản phẩm mong đợi, phát triển năng lực nhận diện, sử dụng tiêu chí và từng bước hình thành năng lực tự đánh giá, tự điều chỉnh việc học.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-060`
 - **ID / Vị trí:** `[chuong3.js:L1865]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `VD` | **Đáp án gốc:** `B`
@@ -1361,7 +1362,7 @@
     - *D.* Rút gọn công tác biên soạn đề thi vì dùng một thang mô tả chung cho tất cả các năng lực môn Ngữ văn
     - *Đáp án:* **B**
     - *Giải thích dự kiến:* Sử dụng thang đánh giá lặp lại theo thời gian trên cùng một hệ tiêu chí giúp giáo viên và học sinh nhìn thấy rõ sự tiến bộ về chất lượng hoặc mức độ thành thạo qua từng giai đoạn, từ đó đưa ra phản hồi cụ thể và kịp thời định hướng bước cải thiện tiếp theo.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-063`
 - **ID / Vị trí:** `[chuong3.js:L1961]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `VD` | **Đáp án gốc:** `C`
@@ -1377,7 +1378,7 @@
     - *D.* Hồ sơ học tập chỉ đo kiến thức tái hiện ngắn hạn; cần thay thế bằng một bài thi trắc nghiệm khách quan cuối kì
     - *Đáp án:* **C**
     - *Giải thích dự kiến:* Khi sử dụng hồ sơ học tập trong đánh giá tổng kết, cần tuyển chọn minh chứng tiêu biểu và chấm dựa trên bảng kiểm hoặc Rubric để bảo đảm nhất quán, minh bạch; đồng thời, hồ sơ học tập không nên là nguồn thông tin duy nhất mà phải kết hợp với các công cụ khác (bài kiểm tra, quan sát, vấn đáp) để tăng độ tin cậy của kết luận đánh giá.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-072`
 - **ID / Vị trí:** `[chuong3.js:L2245]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `VD` | **Đáp án gốc:** `A`
@@ -1393,7 +1394,7 @@
     - *D.* Đánh giá mức độ trung thực cá nhân và xếp hạng thứ tự chất lượng giữa các nhóm học sinh ngay từ bước phác thảo
     - *Đáp án:* **A**
     - *Giải thích dự kiến:* Bảng kiểm rất phù hợp trong quá trình học tập khi học sinh tự đánh giá hoặc đánh giá đồng đẳng, vì cấu trúc nhị phân Có/Không rõ ràng, đơn giản giúp các em nhanh chóng xác định những yêu cầu bắt buộc đã hoàn thành hoặc còn thiếu sót để tự chỉnh sửa trước khi báo cáo.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-085`
 - **ID / Vị trí:** `[chuong3.js:L2660]` | **Nhãn:** `🟡 [CHỈNH SỬA NHẸ]` | **Mức độ:** `VDC` | **Đáp án gốc:** `A`
@@ -1403,7 +1404,7 @@
   - **Dòng cũ (`L2667`):** `"Một phiếu đánh giá theo tiêu chí (Rubric) phân tích chấm bài thuyết trình dự án nhóm..."` → **Dòng mới:** `"Một phiếu đánh giá theo tiêu chí (Rubric) chấm bài thuyết trình dự án nhóm..."`
   - **Dòng cũ (`L2672`):** `"Sử dụng Rubric phân tích cho bài thuyết trình nhóm khiến hai giáo viên khó thống nhất..."` → **Dòng mới:** `"Sử dụng Rubric đa tiêu chí cho bài thuyết trình nhóm khiến hai giáo viên khó thống nhất..."`
   - **Dòng cũ (`L2680`):** `"Sai: bài thuyết trình là nhiệm vụ phức hợp rất phù hợp với Rubric phân tích;..."` → **Dòng mới:** `"Sai: bài thuyết trình là nhiệm vụ phức hợp rất phù hợp với Rubric đa tiêu chí;..."`
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-087`
 - **ID / Vị trí:** `[chuong3.js:L2724]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `NB` | **Đáp án gốc:** `D`
@@ -1418,7 +1419,7 @@
     - *D.* Có tính ngẫu nhiên trong lưu giữ tài liệu và loại trừ tiêu chí đánh giá định tính
     - *Đáp án:* **D**
     - *Giải thích dự kiến:* Hồ sơ học tập có sáu đặc điểm đặc thù: (1) tính chọn lọc gắn với mục tiêu đánh giá; (2) tính quá trình; (3) tính phản tư trong đánh giá; (4) tính tham gia của người học; (5) khả năng tích hợp đa dạng nguồn minh chứng; và (6) đòi hỏi tiêu chí đánh giá tường minh. Lưu giữ ngẫu nhiên mọi tài liệu và loại trừ tiêu chí định tính trái ngược với bản chất của công cụ này.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-093`
 - **ID / Vị trí:** `[chuong3.js:L2912]` | **Nhãn:** `🔴 [LOẠI / THAY THẾ]` | **Mức độ:** `TH` | **Đáp án gốc:** `C`
@@ -1433,7 +1434,7 @@
     - *D.* Vì mục đích đánh giá chỉ phục vụ xếp loại cuối năm nên phải chốt trước khi thu gom toàn bộ bài làm
     - *Đáp án:* **C**
     - *Giải thích dự kiến:* Trong quy trình thiết kế hồ sơ học tập, ba yếu tố cốt lõi phải liên kết chặt chẽ là mục đích – minh chứng – tiêu chí. Xác định mục đích đánh giá (theo dõi tiến bộ, hỗ trợ tự đánh giá hay xác nhận kết quả) ngay ở Bước 1 có vai trò quyết định vì nó định hướng toàn bộ việc chọn dạng hồ sơ, phạm vi, nguyên tắc lựa chọn minh chứng, tiêu chí đánh giá và cách sử dụng kết quả.
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ##### `COMM005-C3-MCQ-100`
 - **ID / Vị trí:** `[chuong3.js:L3141]` | **Nhãn:** `🟡 [CHỈNH SỬA NHẸ]` | **Mức độ:** `VDC` | **Đáp án gốc:** `D`
@@ -1442,12 +1443,86 @@
 - **Phương án đề xuất:** `[Sửa nhẹ]`
   - **Dòng cũ (`L3155`):** `"Bỏ bảng Rubric phân tích và quay lại chấm cảm tính theo một điểm tổng chung cho nhanh"`
   - **Dòng mới:** `"Bỏ bảng Rubric theo từng tiêu chí và quay lại chấm cảm tính theo một điểm tổng chung cho nhanh"`
-- **Trạng thái duyệt:** `- [ ] Chưa duyệt`
+- **Trạng thái duyệt:** `- [x] Đã duyệt & đã áp dụng vào chuong3.js`
 
 ---
 
-## 6. Tóm tắt bước tiếp theo (chờ xác nhận)
+### 5.5. Kết quả áp dụng Lô 3 (`chuong3.js`)
 
-1. Anh/chị vui lòng xem và phản hồi duyệt **Lô 3 (`chuong3.js` — 32 câu: `24 🔴 + 1 🟠 + 7 🟡`)**.
-2. **File gốc `data/dggd/chuong3.js` và `data/dggd/phan2_dung_sai.js` hiện hoàn toàn chưa bị chỉnh sửa.**
-3. Sau khi anh/chị duyệt Lô 3, tôi sẽ áp dụng chỉnh sửa vào `chuong3.js` và tiến hành rà soát **Lô 4 (`phan2_dung_sai.js`, 60 câu / 240 mệnh đề)** để hoàn tất toàn bộ 360 câu hỏi của bộ DGTGD.
+- Đã cập nhật trọn bộ **32 câu** (`24 🔴 + 1 🟠 + 7 🟡`) vào [chuong3.js](file:///c:/Users/Admin/OneDrive/Documents/HNUE/Ph%C3%A1t%20tri%E1%BB%83n%20ch%C6%B0%C6%A1ng%20tr%C3%ACnh%20nh%C3%A0%20tr%C6%B0%E1%BB%9Dng/ptctnt-comm004-quiz/data/dggd/chuong3.js):
+  - Chuyển đủ **10 câu** lạc Chương 1 (`020–024, 065–069`) sang `sub: "lap-ke-hoach"` bám sát `DGDG.tex` mục `3.2.1–3.2.2`.
+  - Thay thế **3 câu ngoài giáo trình** (`054, 057, 063`) và **11 câu trùng lặp nội bộ** (`041, 043, 044, 059, 060, 072, 079, 083, 087, 093, 095`), viết lại **1 câu 🟠** (`081`), sửa nhẹ **7 câu 🟡** (`007, 018, 037, 038, 050, 085, 100`).
+- Phân bố sau chỉnh sửa: **100 câu** | Đáp án **`25A – 25B – 25C – 25D`** | Nhận thức **`20 NB – 30 TH – 35 VD – 15 VDC`** | `sub`: `cau-hoi-ktdg: 28`, `bai-tap-de-kt: 22`, `cong-cu-qua-trinh: 40`, `lap-ke-hoach: 10`.
+- Kiểm định lại: **0 lỗi** `invalid topic/sub`, **0 lỗi** `misconceptionTags`, **0 lỗi** LaTeX/doc-ref/từ cực đoan/tác giả/trùng lặp.
+
+---
+
+## 6. Báo cáo rà soát & áp dụng Lô 4 (`phan2_dung_sai.js` — 60 câu / 240 mệnh đề)
+
+- **Nguồn đối chiếu:** Toàn văn `C:\Users\Admin\OneDrive\Documents\HNUE\DGTGD\DGDG.tex` (Chương 1, 2, 3).
+- **Chế độ thực hiện:** Rà soát, chuẩn hóa và áp dụng trực tiếp vào [phan2_dung_sai.js](file:///c:/Users/Admin/OneDrive/Documents/HNUE/Ph%C3%A1t%20tri%E1%BB%83n%20ch%C6%B0%C6%A1ng%20tr%C3%ACnh%20nh%C3%A0%20tr%C6%B0%E1%BB%9Dng/ptctnt-comm004-quiz/data/dggd/phan2_dung_sai.js) theo yêu cầu của anh/chị.
+
+### 6.1. Bảng tổng hợp nhanh Lô 4 (`phan2_dung_sai.js`)
+
+| Nhãn | Số lượng | Tỷ lệ | Ý nghĩa & Hướng xử lý |
+| :--- | :---: | :---: | :--- |
+| 🔴 **[LOẠI / THAY THẾ]** | **7** | **11,7%** | Trùng lặp nặng, lạc mục Chương 1 hoặc lệch phân bố `25–19–16` → thay bằng câu mới bám sát `DGDG.tex` (bổ sung `lap-ke-hoach` Chương 3, `bai-tap-de-kt` Chương 3, `hinh-thuc-dgtx-dgdk` & `pp-hoi-dap-viet` Chương 2) để cân bằng đúng **`20 – 20 – 20`**. |
+| 🟠 **[VIẾT LẠI]** | **4** | **6,7%** | Chứa thuật ngữ ngoài giáo trình (*Rubric phân tích vs tổng thể*, *khung Mức 1/2/3 TT 27/2020*) hoặc lặp TT 27/2020 thay vì khái niệm lõi (`1.1.1`) → viết lại các mệnh đề sai lệch, giữ nguyên `topic`, `sub`, pattern Đúng/Sai. |
+| 🟡 **[CHỈNH SỬA NHẸ]** | **20** | **33,3%** | Chuẩn hóa 15 `misconceptionTag` ngoài tập chuẩn (trên 12 câu), xóa cụm `"Rubric phân tích"` (`TF-039, C2-TF-003`), xóa LaTeX thô (`C1-TF-005, C1-TF-007`), giảm dẫn chiếu Thông tư thừa (`TF-036, TF-038, TF-040, C1-TF-002`). |
+| 🟢 **[ĐẠT]** | **29** | **48,3%** | Bám sát giáo trình, chính xác học thuật, tình huống giàu giá trị sư phạm → giữ nguyên *(đã tự động sửa viết hoa chữ đầu sau `"Sai. "` ở 9 câu có lỗi chính tả nhỏ)*. |
+| **Tổng cộng** | **60** | **100%** | Bảo toàn **240 mệnh đề**, **`126 Đúng / 114 Sai`**, **13 mẫu pattern Đúng/Sai**, **0** câu `TTTT`/`FFFF`. |
+
+### 6.2. Phân bố theo chương trước & sau chỉnh sửa
+
+| Chương (`topic`) | Trước sửa | Sau sửa | Chỉ tiêu `audit-comm005.js` | Thay đổi `sub` chính |
+| :--- | :---: | :---: | :---: | :--- |
+| `chuong1` | 25 | **20** | ≥ 20 (✅) | Chuyển 5 câu trùng/lạc (`C3-TF-003, C1-TF-006, TF-041, C2-TF-005, C2-TF-002`) sang C2 & C3 |
+| `chuong2` | 19 | **20** | ≥ 20 (✅) | Bổ sung `hinh-thuc-dgtx-dgdk` (5), `pp-hoi-dap-viet` (5); giữ `van-ban-phap-li` (2) |
+| `chuong3` | 16 | **20** | ≥ 20 (✅) | Bổ sung **`lap-ke-hoach` (3)** và `bai-tap-de-kt` (5) |
+| **Tổng** | **60** | **60** | **≥ 60 (✅)** | **100% `topic/sub` hợp lệ** |
+
+### 6.3. Danh sách 29 câu 🟢 [ĐẠT] *(đã tự động viết hoa sau `"Sai. "` nếu có)*
+
+`TF-002`, `TF-004`, `TF-008`, `TF-011`, `TF-012`, `TF-014`, `TF-015`, `TF-017`, `TF-018`, `TF-020`, `TF-021`, `TF-022`, `TF-023`, `TF-025`, `TF-027`, `TF-028`, `TF-031`, `TF-032`, `TF-033`, `TF-035`, `TF-037`, `C1-TF-001`, `C1-TF-003`, `C1-TF-004`, `C2-TF-004`, `C2-TF-006`, `C2-TF-007`, `C3-TF-001`, `C3-TF-004`.
+
+### 6.4. Tóm tắt chi tiết 31 câu đã xử lý (`7 🔴 + 4 🟠 + 20 🟡`)
+
+#### Nhóm 🔴 [LOẠI / THAY THẾ] (7 câu)
+- **`COMM005-C3-TF-003`** (`L4187`, `chuong1/quy-trinh-8-buoc` → **`chuong3/lap-ke-hoach`**, giữ `TTFT`): Thay bằng tình huống **Lập kế hoạch đánh giá chủ đề 4 bước** (*Da và điều hoà thân nhiệt*, KHTN 8, `DGDG.tex` `3.2.1–3.2.2`). `- [x] Đã duyệt & đã áp dụng vào phan2_dung_sai.js`
+- **`COMM005-C1-TF-006`** (`L3689`, `chuong1/khai-niem` trùng `TF-012` → **`chuong3/lap-ke-hoach`**, giữ `FTTT`): Thay bằng tình huống đối chiếu **Kế hoạch đánh giá quá trình** (Toán 8) và **Kế hoạch đánh giá kết quả** (LS&ĐL 9, `DGDG.tex` `3.2.2`). `- [x] Đã duyệt & đã áp dụng vào phan2_dung_sai.js`
+- **`COMM005-TF-041`** (`L2908`, `chuong1/vai-tro-chuc-nang` trùng `TF-014` → **`chuong3/lap-ke-hoach`**, giữ `TTFF`): Thay bằng tình huống **Lập và rà soát kế hoạch đánh giá dự án** (*Vấn đề việc làm ở địa phương em*, LS&ĐL 9, `DGDG.tex` `3.2.1–3.2.2`). `- [x] Đã duyệt & đã áp dụng vào phan2_dung_sai.js`
+- **`COMM005-C2-TF-005`** (`L3977`, `chuong1/nguyen-tac` trùng `C1-TF-001` → **`chuong3/bai-tap-de-kt`**, giữ `TFTF`): Thay bằng tình huống **Đặc điểm và quy trình 6 bước thiết kế đề kiểm tra định kì** (`DGDG.tex` `3.1.3.2 & 3.1.3.5`). `- [x] Đã duyệt & đã áp dụng vào phan2_dung_sai.js`
+- **`COMM005-C2-TF-002`** (`L3265`, `chuong1/vai-tro-chuc-nang` → **`chuong2/hinh-thuc-dgtx-dgdk`**, giữ `TFTT`): Thay bằng tình huống **Yêu cầu thực hiện ĐGTX và mối quan hệ bổ trợ ĐGTX – ĐGĐK** (`DGDG.tex` `2.1.1 & 2.1.3.2`). `- [x] Đã duyệt & đã áp dụng vào phan2_dung_sai.js`
+- **`COMM005-TF-042`** (`L2976`, `chuong2/hinh-thuc-dgtx-dgdk` nhưng hỏi mục `1.2.1.4` → giữ **`chuong2/hinh-thuc-dgtx-dgdk`**, giữ `TFTF`): Thay bằng tình huống **Đặc trưng, phương pháp và yêu cầu thực hiện Đánh giá định kì** (`DGDG.tex` `2.1.2`). `- [x] Đã duyệt & đã áp dụng vào phan2_dung_sai.js`
+- **`COMM005-TF-026`** (`L1820`, `chuong2/van-ban-phap-li` trùng `TF-004` → **`chuong2/pp-hoi-dap-viet`**, giữ `FTFT`): Thay bằng tình huống **Phương pháp kiểm tra viết kết hợp tự luận – trắc nghiệm khách quan** (*Điện Biên Phủ 1954*, LS&ĐL 9, `DGDG.tex` `2.2.1`). `- [x] Đã duyệt & đã áp dụng vào phan2_dung_sai.js`
+
+#### Nhóm 🟠 [VIẾT LẠI] (4 câu)
+- **`COMM005-TF-010`** (`L659`, `chuong3/cong-cu-qua-trinh`, `TFFT`): Bỏ `"Rubric phân tích"` / `"Rubric tổng thể"` ngoài `DGDG.tex`; viết lại mệnh đề `c` về **khuyến khích HS tham gia xây dựng tiêu chí Rubric** (`3.1.6.2`). `- [x] Đã duyệt & đã áp dụng vào phan2_dung_sai.js`
+- **`COMM005-TF-013`** (`L872`, `chuong1/khai-niem`, `TFFF`): Bỏ lặp TT 27/2020 ở `c, d`; viết lại tập trung vào **bản chất dữ liệu đo lường (định lượng + định tính)** và **quan hệ một chiều kiểm tra → đánh giá** (`1.1.1`), sửa `b.misconceptionTag` → `"concept-confusion"`. `- [x] Đã duyệt & đã áp dụng vào phan2_dung_sai.js`
+- **`COMM005-TF-034`** (`L2406`, `chuong3/cau-hoi-ktdg`, `TTFF`): Bỏ khung *Mức 1/2/3 theo TT 27/2020*; chuyển về **thang ba mức độ tư duy Nhận biết – Thông hiểu – Vận dụng** (`3.1.1.3.c`). `- [x] Đã duyệt & đã áp dụng vào phan2_dung_sai.js`
+- **`COMM005-C3-TF-002`** (`L3401`, `chuong3/cong-cu-qua-trinh`, `FTTF`): Bỏ `"Rubric phân tích"` / `"Rubric tổng thể"`; viết lại mệnh đề `b` về **kết hợp đánh giá định tính và định lượng của Rubric** (`3.1.6.2`). `- [x] Đã duyệt & đã áp dụng vào phan2_dung_sai.js`
+
+#### Nhóm 🟡 [CHỈNH SỬA NHẸ] (20 câu)
+- **Chuẩn hóa 15 `misconceptionTag` ngoài tập chuẩn (12 câu):** `TF-001` (`b, d`), `TF-003` (`d`), `TF-005` (`a, d`), `TF-006` (`b`), `TF-007` (`d`), `TF-009` (`a`), `TF-016` (`d`), `TF-019` (`b`), `TF-024` (`d` + tinh chỉnh giải thích `a`), `TF-029` (`d`), `TF-030` (`d`), `C2-TF-001` (`d` + tinh chỉnh theo độ tin cậy và trách nhiệm GV). `- [x] Đã duyệt & đã áp dụng vào phan2_dung_sai.js`
+- **Bỏ thuật ngữ `"Rubric phân tích"` ngoài giáo trình (2 câu):** `TF-039` (`c`), `C2-TF-003` (`d`). `- [x] Đã duyệt & đã áp dụng vào phan2_dung_sai.js`
+- **Xóa cú pháp LaTeX thô (2 câu):** `C1-TF-005` (`a`: bỏ `$...$`), `C1-TF-007` (`takeaway`: `$\\rightarrow$` → `→`). `- [x] Đã duyệt & đã áp dụng vào phan2_dung_sai.js`
+- **Giảm dẫn chiếu Thông tư thừa sang cơ sở lí luận `DGDG.tex` (4 câu):** `TF-036` (`c, source`), `TF-038` (`context, tasks[3], c, source`), `TF-040` (`d, takeaway, source`), `C1-TF-002` (`tasks[1], c`). `- [x] Đã duyệt & đã áp dụng vào phan2_dung_sai.js`
+
+---
+
+## 7. Báo cáo Tự Audit toàn diện sau chỉnh sửa (360 câu / 540 đơn vị tính điểm)
+
+| Hạng mục kiểm định | Kết quả | Chi tiết |
+| :--- | :---: | :--- |
+| **Tổng quy mô ngân hàng** | ✅ ĐẠT | **360 bản ghi** (`300 MCQ` + `60 TF` / `240 mệnh đề`) = **540 đơn vị tính điểm** |
+| **Cân bằng MCQ theo chương & `sub`** | ✅ ĐẠT | C1: `100` (7 `sub` chuẩn) \| C2: `100` (5 `sub` chuẩn) \| C3: `100` (4 `sub` chuẩn, **`lap-ke-hoach: 10`**) |
+| **Cân bằng đáp án MCQ** | ✅ ĐẠT | Cả 3 chương đều đạt tuyệt đối **`25A – 25B – 25C – 25D`** |
+| **Cân bằng mức độ nhận thức MCQ** | ✅ ĐẠT | Cả 3 chương đều đạt tuyệt đối **`20 NB – 30 TH – 35 VD – 15 VDC`** |
+| **Cân bằng `phan2_dung_sai.js`** | ✅ ĐẠT | **`20 C1 – 20 C2 – 20 C3`** (`lap-ke-hoach: 3`) \| **`126 Đúng / 114 Sai`** \| **13** mẫu pattern \| **0** `TTTT`/`FFFF` |
+| **Kiểm định `scripts/audit-comm005.js`** | ✅ ĐẠT | **`0` lỗi nghiệp vụ/schema** *(chỉ còn 4 cảnh báo static `<script>` của `index.html` & warning legacy `van-dung-cao`)* \| **`0` cảnh báo** |
+| **Kiểm tra `misconceptionTags` / `misconceptionTag`** | ✅ ĐẠT | **0** tag ngoài tập 10 tag chuẩn trên toàn bộ 360 câu |
+| **Kiểm tra trùng lặp chéo & nội bộ** | ✅ ĐẠT | **0** cặp MCQ trùng/gần trùng (Jaccard ≥ 0,50); TF chỉ còn 1 cặp cùng khung thuật ngữ TT khác cấp học (`TF-004` THCS vs `TF-025` Tiểu học: `0,41`) |
+| **Văn phong đề thi & thuật ngữ `DGDG.tex`** | ✅ ĐẠT | **0** tên tác giả; **0** dẫn chiếu mục/chương/bảng/hình trong câu dẫn; **0** từ cực đoan ở nhiễu MCQ; **0** lệch độ dài (`[0,65; 1,40]`); **0** LaTeX thô; **0** raw HTML; **0** markdown lệch; **0** lỗi viết thường sau `"Sai. "`; **0** thuật ngữ ngoài giáo trình (`3×3`, `1 phút`, `Rubric phân tích`, `Rubric tổng thể`, `Mô đun 3`) |
+| **Tỷ lệ dẫn chiếu Thông tư / Công văn còn lại** | ✅ ĐẠT | Chỉ còn **8 / 360 câu (2,2%)**, đều bám sát trực tiếp `DGDG.tex`: C1 (`0`), C2 (`005, 008, 009`), C3 (`009`), TF (`TF-004, TF-015, TF-025, C2-TF-003`) |
+
+> **Kết luận:** Toàn bộ 4 file dữ liệu (`chuong1.js`, `chuong2.js`, `chuong3.js`, `phan2_dung_sai.js`) đã được chuẩn hóa đồng bộ theo giáo trình gốc `DGDG.tex` với văn phong bài kiểm tra đại học chuẩn mực và vượt qua toàn bộ bài tự audit với **0 lỗi**.

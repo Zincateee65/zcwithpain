@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Ngân hàng câu hỏi COMM005 — Chương II (100 MCQ • Đã rà soát & chuẩn hóa theo giáo trình DGDG — Lô 1)
-   Phân bố: 20 NB – 30 TH – 35 VD – 15 VDC | Đáp án cân bằng 25A – 25B – 25C – 25D
+   Ngân hàng câu hỏi COMM005 — Chương II (106 MCQ • Đã rà soát & chuẩn hóa theo giáo trình DGDG — Lô 1)
+   Phân bố: 20 NB – 30 TH – 35 VD – 21 VDC | Đáp án: 27A – 26B – 27C – 26D
    ========================================================================== */
 window.QUIZ_DATA = window.QUIZ_DATA || {};
 window.QUIZ_DATA.dggd = window.QUIZ_DATA.dggd || [];
@@ -3170,5 +3170,197 @@ window.QUIZ_DATA.dggd.push(
       "subject-confusion"
     ],
     "source": "Giáo trình Đánh giá trong giáo dục (DGDG), ĐHSP Hà Nội — Chương 2, mục 2.2.5.2 & 2.2.5.4"
+  },
+  {
+    "id": "COMM005-C2-MCQ-101",
+    "type": "mcq",
+    "topic": "chuong2",
+    "sub": "pp-san-pham-ho-so",
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung-cao",
+    "tag": "phuong-phap",
+    "context": "Trong chủ đề *Dân cư và nguồn lao động* (Địa lí 10), tổ chuyên môn tổ chức: *(1)* kiểm tra viết 15 phút bằng trắc nghiệm và tự luận; *(2)* quan sát thảo luận nhóm bằng bảng kiểm; *(3)* dùng thang đánh giá ghi nhận mức tham gia ở cả hai hoạt động trên; *(4)* kiểm tra cuối kì bằng tự luận mở. Bốn sinh viên rút ra bốn nhận định:\n- SV 1: Trắc nghiệm và tự luận là hai phương pháp ngang hàng với quan sát.\n- SV 2: Kiểm tra viết, quan sát, hỏi – đáp, sản phẩm và hồ sơ thuộc nhóm phương pháp thu thập minh chứng.\n- SV 3: Thang đánh giá và bảng kiểm là các công cụ bổ trợ linh hoạt cho nhiều phương pháp khác nhau.\n- SV 4: Đánh giá thường xuyên và định kì phân biệt bởi việc dùng trắc nghiệm hay tự luận mở.",
+    "question": "Cặp nhận định nào chính xác nhất theo hệ thống thuật ngữ của giáo trình?",
+    "options": [
+      "Cặp 2 và 3 phân loại đúng bản chất giữa nhóm phương pháp thu thập minh chứng và các công cụ hỗ trợ.",
+      "Hai ý 1 và 2 đều liệt kê đầy đủ các cách thức tổ chức kiểm tra ngang hàng nhau trong dạy học trên lớp.",
+      "Ý 2 và 4 phù hợp vì đánh giá định kì gắn với tự luận dài còn thường xuyên gắn với câu trắc nghiệm.",
+      "Tổ hợp 3 và 4 đúng vì mỗi hình thức đánh giá quy định cố định một nhóm công cụ tương ứng riêng biệt."
+    ],
+    "answer": 0,
+    "explanation": "Theo mục 2.1.1.6, 2.1.2.6 và Chương 2 (2.2), kiểm tra viết, quan sát, hỏi – đáp, sản phẩm và hồ sơ là 5 phương pháp đánh giá (SV 2 đúng); thang đánh giá, bảng kiểm và phiếu tiêu chí là công cụ phục vụ nhiều phương pháp (SV 3 đúng).",
+    "optionRationales": [
+      "Đúng: SV 2 gọi đúng 5 phương pháp thu thập minh chứng; SV 3 hiểu đúng tính linh hoạt nhiều – nhiều của công cụ.",
+      "Sai: SV 1 sai vì trắc nghiệm khách quan và tự luận là dạng câu hỏi/đề nằm bên trong phương pháp kiểm tra viết.",
+      "Sai: SV 4 sai vì đánh giá thường xuyên và định kì phân biệt theo mục đích, thời điểm và định hướng dùng kết quả (Bảng 2.1).",
+      "Sai: Đánh giá định kì vẫn dùng linh hoạt trắc nghiệm, sản phẩm hoặc hồ sơ học tập (2.1.2.6)."
+    ],
+    "misconceptionTags": [
+      null,
+      "classification-error",
+      "concept-confusion",
+      "scope-confusion"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2, mục 2.1.1.6, 2.1.2.6, 2.2.5.1 & Chương 3, mục 3.1.1.2.b"
+  },
+  {
+    "id": "COMM005-C2-MCQ-102",
+    "type": "mcq",
+    "topic": "chuong2",
+    "sub": "hinh-thuc-dgtx-dgdk",
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung-cao",
+    "tag": "phuong-phap",
+    "context": "Trong môn Toán lớp 8, giáo viên P mỗi tuần cho làm một bài kiểm tra viết 15 phút, chấm điểm ghi vào sổ rồi chuyển bài mới mà không chữa lỗi hay điều chỉnh bài giảng. Ngược lại, sau bài kiểm tra định kì giữa kì I, giáo viên Q thống kê từng dạng lỗi sai, gặp riêng nhóm học sinh hổng kiến thức để hướng dẫn tự sửa và điều chỉnh tiến độ các tuần sau.",
+    "question": "Nhận định nào phản ánh đúng nhất bản chất của hai cách làm trên?",
+    "options": [
+      "Giáo viên P làm đúng đánh giá quá trình nhờ tần suất hàng tuần, còn giáo viên Q dùng sai chức năng đánh giá định kì.",
+      "Cả hai cách làm đều đúng chức năng xác nhận kết quả nhưng cùng thiếu phản hồi hai chiều ở khâu tổ chức lớp học.",
+      "Cả hai giáo viên đều bảo đảm đầy đủ đánh giá vì học tập nhờ dùng dữ liệu bài kiểm tra viết có điểm số để quản lí.",
+      "Giáo viên P đang tạo các bài tổng kết nhỏ lặp lại, còn giáo viên Q khai thác đề định kì theo tinh thần vì sự tiến bộ."
+    ],
+    "answer": 3,
+    "explanation": "Bản chất đánh giá thường xuyên/quá trình (2.1.1.1–2.1.1.2) nằm ở việc dùng phản hồi để điều chỉnh dạy và học chứ không nằm ở tần suất 15 phút/tuần. Giáo viên P chấm ghi sổ nhưng không chữa lỗi nên tạo chuỗi bài tổng kết nhỏ; giáo viên Q khai thác bài định kì để phân tích lỗi và hỗ trợ học sinh đúng tinh thần 2.1.3.2, 3.1.3.6 và 1.4.1.2.",
+    "optionRationales": [
+      "Sai: Hiểu hình thức rằng cứ kiểm tra hàng tuần là đánh giá quá trình và tách cứng định kì khỏi điều chỉnh dạy học.",
+      "Sai: Giáo viên Q có thống kê lỗi, gặp riêng hướng dẫn tự sửa và điều chỉnh tiến độ nên phản hồi hai chiều rõ nét.",
+      "Sai: Điểm số kiểm tra viết không tự tạo nên đánh giá vì học tập nếu thiếu phản hồi và điều chỉnh dạy học.",
+      "Đúng: Phân biệt trúng bản chất dựa trên cách sử dụng kết quả phản hồi thay vì tên gọi hay tần suất bài kiểm tra."
+    ],
+    "misconceptionTags": [
+      "timing-error",
+      "partial-truth",
+      "concept-confusion",
+      null
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1, mục 1.4.1.2; Chương 2, mục 2.1.1.1–2.1.1.2, 2.1.3.2 & Chương 3, mục 3.1.3.6"
+  },
+  {
+    "id": "COMM005-C2-MCQ-103",
+    "type": "mcq",
+    "topic": "chuong2",
+    "sub": "pp-quan-sat",
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung-cao",
+    "tag": "phuong-phap",
+    "context": "Trong giờ giải lao sau buổi sinh hoạt Hoạt động trải nghiệm lớp 9, giáo viên tình cờ chứng kiến một học sinh vốn ít phát biểu đã chủ động đứng ra hòa giải mâu thuẫn giữa hai nhóm bạn cùng lớp bằng cách lắng nghe cả hai phía và đề xuất phân công lại lịch trực nhật công bằng.",
+    "question": "Phương án ghi nhận và khai thác minh chứng nào đúng nhất bản chất phương pháp quan sát để đánh giá năng lực giải quyết mâu thuẫn của em?",
+    "options": [
+      "Cộng thêm trực tiếp 1 điểm vào bài kiểm tra viết gần nhất để khích lệ hành vi tích cực ngoài giờ sinh hoạt.",
+      "Xếp vào hồ sơ quan sát định trước và kết luận em đã đạt mức cao nhất ở năng lực giao tiếp suốt cả học kì.",
+      "Ghi lại sự kiện khách quan kèm bối cảnh vào sổ theo dõi để làm một minh chứng phối hợp theo dõi dài hạn.",
+      "Yêu cầu học sinh viết lại lời tường thuật cảm nhận cá nhân và thay thế dữ kiện giáo viên quan sát trực tiếp."
+    ],
+    "answer": 2,
+    "explanation": "Hành vi xảy ra tự nhiên ngoài kịch bản là minh chứng giá trị của quan sát không định trước (2.2.2.3). Giáo viên cần ghi chép sự kiện khách quan kèm bối cảnh (tránh suy diễn cảm tính), sau đó phối hợp nhiều thời điểm và nguồn khác trước khi kết luận khái quát về năng lực/phẩm chất (2.2.2.4–2.2.2.5, 1.5.5.2.a).",
+    "optionRationales": [
+      "Sai: Cộng thẳng vào điểm bài kiểm tra viết làm sai lệch tính giá trị mục tiêu đo của bài viết.",
+      "Sai: Hành vi phát sinh tự nhiên thuộc quan sát không định trước và một lần đơn lẻ chưa đủ kết luận cả học kì.",
+      "Đúng: Ghi chép sự kiện khách quan kèm bối cảnh để tích lũy minh chứng dài hạn đúng chuẩn quan sát không định trước.",
+      "Sai: Lời tự tường thuật mang tính bổ trợ, không thay thế minh chứng hành vi quan sát trực tiếp."
+    ],
+    "misconceptionTags": [
+      "contextual-misapplication",
+      "classification-error",
+      null,
+      "reversal"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2, mục 2.2.2.3–2.2.2.5"
+  },
+  {
+    "id": "COMM005-C2-MCQ-104",
+    "type": "mcq",
+    "topic": "chuong2",
+    "sub": "pp-hoi-dap-viet",
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung-cao",
+    "tag": "phuong-phap",
+    "context": "Trong tiết học Sinh học lớp 10 sĩ số 44 học sinh, giáo viên chỉ có 8 phút đầu giờ để kiểm tra xem cả lớp đã hiểu đúng cơ chế vận chuyển thụ động qua màng tế bào hay chưa trước khi sang phần vận chuyển chủ động.",
+    "question": "Cách tổ chức hỏi – đáp nào khắc phục tối ưu nhất hạn chế kinh điển của phương pháp này trong giới hạn 8 phút?",
+    "options": [
+      "Gọi lần lượt 3 học sinh đứng dậy trả lời câu hỏi dài rồi tổng kết dựa trên tỉ lệ câu trả lời đúng của 3 em.",
+      "Kết hợp câu hỏi tình huống ngắn với thẻ lựa chọn đồng loạt cả lớp rồi hỏi gợi mở nhanh một vài trường hợp sai.",
+      "Bỏ qua khâu kiểm tra đầu giờ và chuyển toàn bộ 8 phút sang đọc lại định nghĩa trong sách giáo khoa cho nhớ.",
+      "Thu mỗi học sinh một bài tự luận dài nửa trang rồi hẹn sang tuần sau trả nhận xét sau khi học xong bài mới."
+    ],
+    "answer": 1,
+    "explanation": "Hạn chế lớn của hỏi – đáp truyền thống trên lớp đông là mất thời gian, chỉ thu thông tin từ vài học sinh được gọi (2.2.3.5). Kết hợp hỏi tình huống ngắn với phản hồi đồng loạt (thẻ đáp án/bảng con) giúp nắm bức tranh cả 44 em trong vài phút, sau đó hỏi gợi mở để chẩn đoán ngộ nhận kịp thời trước khi dạy phần mới (2.2.3.3–2.2.3.4).",
+    "optionRationales": [
+      "Sai: Mẫu 3 học sinh trên lớp 44 em không đại diện cho mức hiểu của toàn lớp (thiên lệch mẫu).",
+      "Đúng: Vừa bao phủ nhanh 100% lớp trong 8 phút vừa giữ chiều sâu chẩn đoán nhờ hỏi gợi mở trường hợp sai.",
+      "Sai: Bỏ kiểm tra kiến thức nền khiến giáo viên mù thông tin, không điều chỉnh kịp bài mới.",
+      "Sai: Phản hồi trễ sang tuần sau không kịp tháo gỡ ngộ nhận trước khi dạy vận chuyển chủ động."
+    ],
+    "misconceptionTags": [
+      "partial-truth",
+      null,
+      "timing-error",
+      "timing-error"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2, mục 2.2.3.3–2.2.3.5"
+  },
+  {
+    "id": "COMM005-C2-MCQ-105",
+    "type": "mcq",
+    "topic": "chuong2",
+    "sub": "pp-san-pham-ho-so",
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung-cao",
+    "tag": "phuong-phap",
+    "context": "Hai giáo viên lớp 9 có hai nhu cầu đánh giá khác nhau: Giáo viên A muốn giúp học sinh thấy rõ sự thay đổi kĩ năng viết thư tiếng Anh qua các bản nháp sửa dần trong 2 tháng; Giáo viên B (giáo viên chủ nhiệm) muốn học sinh tổng hợp kết quả nhiều môn học để tự nhận diện môn mạnh, môn yếu và đặt kế hoạch cải thiện.",
+    "question": "Cặp dạng hồ sơ học tập nào tương ứng chính xác nhất với nhu cầu của Giáo viên A và Giáo viên B?",
+    "options": [
+      "Hồ sơ thành tích cho Giáo viên A và hồ sơ quá trình cho Giáo viên B.",
+      "Cặp hồ sơ quá trình cho Giáo viên A và hồ sơ tiến bộ cho Giáo viên B.",
+      "Với Giáo viên A là hồ sơ tiến bộ, còn Giáo viên B dùng hồ sơ mục tiêu.",
+      "Dùng hồ sơ mục tiêu cho Giáo viên A và hồ sơ thành tích cho Giáo viên B."
+    ],
+    "answer": 2,
+    "explanation": "Theo mục 2.2.5.3 và 3.1.7.4: hồ sơ tiến bộ tập trung vào chuỗi sản phẩm/bản nháp cho thấy sự cải thiện của cùng một kĩ năng qua thời gian (Giáo viên A); hồ sơ mục tiêu phân tích, đối chiếu kết quả giữa nhiều môn học để tự nhận diện điểm mạnh, điểm yếu và lập kế hoạch nâng cao môn cần cải thiện (Giáo viên B).",
+    "optionRationales": [
+      "Sai: Hồ sơ thành tích lưu các sản phẩm xuất sắc nhất chứ không chuyên chuỗi bản nháp sửa dần của một kĩ năng.",
+      "Sai: Hoán đổi bản chất và mục đích trọng tâm giữa hồ sơ quá trình và hồ sơ tiến bộ.",
+      "Đúng: Khớp chính xác định nghĩa của hồ sơ tiến bộ (theo dõi sự cải thiện một kĩ năng qua thời gian) và hồ sơ mục tiêu (đối chiếu nhiều môn học lập kế hoạch).",
+      "Sai: Đảo ngược hồ sơ mục tiêu và không đúng mục tiêu của hồ sơ thành tích."
+    ],
+    "misconceptionTags": [
+      "classification-error",
+      "reversal",
+      null,
+      "classification-error"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 2, mục 2.2.5.3 & Chương 3, mục 3.1.7.4"
+  },
+  {
+    "id": "COMM005-C2-MCQ-106",
+    "type": "mcq",
+    "topic": "chuong2",
+    "sub": "hinh-thuc-dgtx-dgdk",
+    "difficulty": 3,
+    "cognitiveLevel": "van-dung-cao",
+    "tag": "phuong-phap",
+    "context": "Trong dự án *Mô hình cầu chịu lực* (Công nghệ 11), nhóm X nộp sản phẩm rất vững chắc và đạt điểm cao ở tiêu chí kĩ thuật. Tuy nhiên, qua sổ quan sát và vấn đáp nhanh khi báo cáo, giáo viên phát hiện 2 thành viên gần như không nắm được nguyên lí phân bố lực và không tham gia khâu lắp ráp.",
+    "question": "Cách xử lí đánh giá nào bảo đảm tốt nhất tính công bằng, độ giá trị và rèn luyện năng lực hợp tác?",
+    "options": [
+      "Tách điểm sản phẩm chung khỏi điểm đóng góp, vấn đáp cá nhân để ghi nhận đúng năng lực thực của từng em.",
+      "Giữ nguyên điểm cao cho cả bốn em để tránh gây mất đoàn kết nội bộ và tôn trọng kết quả chung của nhóm.",
+      "Hạ đồng loạt điểm sản phẩm của cả nhóm xuống mức trung bình nhằm nhắc nhở về trách nhiệm quản lí thành viên.",
+      "Hủy kết quả mô hình cầu của cả nhóm và buộc hai em làm chính phải chế tạo lại sản phẩm khác để kiểm chứng."
+    ],
+    "answer": 0,
+    "explanation": "Theo mục 1.2.1.5.b và 2.2.4.4–2.2.4.5, đánh giá sản phẩm nhóm cần kết hợp quan sát quá trình, nhật kí phân công và hỏi – đáp cá nhân để tránh hiện tượng \"kẻ ăn theo\". Tách điểm sản phẩm chung và thành phần cá nhân vừa công bằng với 2 em làm thật vừa phản ánh trung thực năng lực của 2 em chưa tham gia.",
+    "optionRationales": [
+      "Đúng: Phân tách điểm sản phẩm chung và minh chứng cá nhân (đóng góp, hiểu nguyên lí) bảo vệ công bằng và độ giá trị.",
+      "Sai: Cào bằng điểm cao cho cả nhóm nuôi dưỡng tình trạng dựa dẫm và làm sai lệch hồ sơ năng lực cá nhân.",
+      "Sai: Hạ điểm oan hai thành viên tích cực vi phạm nghiêm trọng nguyên tắc công bằng (1.2.2.3).",
+      "Sai: Trừng phạt cả nhóm và buộc em làm tốt làm lại làm mất động lực học tập."
+    ],
+    "misconceptionTags": [
+      null,
+      "contextual-misapplication",
+      "contextual-misapplication",
+      "reversal"
+    ],
+    "source": "Giáo trình Đánh giá trong giáo dục (COMM005), ĐHSP Hà Nội — Chương 1, mục 1.2.1.5.b & Chương 2, mục 2.2.4.4–2.2.4.5"
   }
 );
