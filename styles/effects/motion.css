@@ -109,9 +109,7 @@ body.motion-focus-mode.atmo-active.atmo-mode-full.atmo-study-ambient #atmoAmbien
   transform: translateY(0.5px) scale(0.985);
 }
 
-.btn-sm:active:not(:disabled),
-.lobby-schedule-toggle:active:not(:disabled),
-.xmas-schedule-toggle:active:not(:disabled) {
+.btn-sm:active:not(:disabled) {
   transform: translateY(0.5px) scale(0.98);
 }
 
@@ -131,16 +129,6 @@ body.motion-focus-mode.atmo-active.atmo-mode-full.atmo-study-ambient #atmoAmbien
 
 .brand {
   transition: transform var(--dur-instant) var(--ease-out);
-}
-
-.lobby-schedule-toggle,
-.xmas-schedule-toggle {
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out),
-    transform var(--dur-instant) var(--ease-out);
 }
 
 .atmo-mode-option {
@@ -238,29 +226,20 @@ html.theme-switching #btnThemeToggle #iconSun {
 }
 
 /* --------------------------------------------------------------------------
-   6. DROPDOWNS & SCHEDULE DRAWER (no max-height, pure transform + opacity)
+   6. DROPDOWNS (no max-height, pure transform + opacity)
    -------------------------------------------------------------------------- */
-.atmo-mode-menu,
-.lobby-schedule-drawer {
+.atmo-mode-menu {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transform: translateY(-8px) scale(0.97);
+  transform-origin: top right;
   transition:
     opacity 180ms var(--ease-out),
     transform 180ms var(--ease-out);
 }
 
-.atmo-mode-menu {
-  transform-origin: top right;
-}
-
-.lobby-schedule-drawer {
-  transform-origin: top center;
-}
-
-.atmo-mode-menu.is-open,
-.lobby-schedule-drawer.is-open {
+.atmo-mode-menu.is-open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -270,24 +249,11 @@ html.theme-switching #btnThemeToggle #iconSun {
     transform 220ms var(--ease-out);
 }
 
-.atmo-mode-menu.is-closing,
-.lobby-schedule-drawer.is-closing {
+.atmo-mode-menu.is-closing {
   opacity: 0;
   visibility: visible;
   transform: translateY(-8px) scale(0.97);
   pointer-events: none;
-}
-
-.lobby-schedule-chevron {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: transform 220ms var(--ease-out);
-}
-
-.lobby-schedule-toggle[aria-expanded="true"] .lobby-schedule-chevron {
-  transform: rotate(180deg);
 }
 
 /* --------------------------------------------------------------------------
@@ -727,15 +693,12 @@ html.motion-reduced .option-btn:hover:not(:disabled),
 html.motion-reduced .tf-choice-btn:hover:not(:disabled),
 html.motion-reduced .nav-btn:active:not(:disabled),
 html.motion-reduced .brand:active,
-html.motion-reduced .lobby-schedule-toggle:active:not(:disabled),
-html.motion-reduced .xmas-schedule-toggle:active:not(:disabled),
 html.motion-reduced .atmo-mode-option:active,
 html.motion-reduced .option-btn:active:not(:disabled),
 html.motion-reduced .tf-choice-btn:active:not(:disabled),
 html.motion-reduced .subject-card:hover,
 html.motion-reduced #atmoToggleBtn:hover svg,
-html.motion-reduced #atmoToggleBtn[aria-expanded="true"] svg,
-html.motion-reduced .lobby-schedule-toggle[aria-expanded="true"] .lobby-schedule-chevron {
+html.motion-reduced #atmoToggleBtn[aria-expanded="true"] svg {
   transform: none;
 }
 
@@ -744,11 +707,8 @@ html.motion-reduced .btn-primary::after {
 }
 
 html.motion-reduced .atmo-mode-menu,
-html.motion-reduced .lobby-schedule-drawer,
 html.motion-reduced .atmo-mode-menu.is-open,
-html.motion-reduced .lobby-schedule-drawer.is-open,
 html.motion-reduced .atmo-mode-menu.is-closing,
-html.motion-reduced .lobby-schedule-drawer.is-closing,
 html.motion-reduced .modal-backdrop .modal-card,
 html.motion-reduced .modal-backdrop.is-open .modal-card,
 html.motion-reduced .modal-backdrop.is-closing .modal-card,

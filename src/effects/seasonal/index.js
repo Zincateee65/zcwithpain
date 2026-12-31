@@ -310,7 +310,6 @@
         NS.confetti.stopConfetti();
         NS.avalanche.cancelAvalanche({ commitPending: true });
       } else {
-        NS.widgets.renderExamCountdown();
         NS.snowfall.syncSnowLoop();
       }
       if (NS.scenes && typeof NS.scenes.syncBackdropState === 'function') {
@@ -361,12 +360,6 @@
         window.setTimeout(NS.confetti.launchConfetti, 120);
       }
     }, true);
-
-    S.countdownTimer = window.setInterval(function () {
-      if (!S.suspended && document.visibilityState !== 'hidden' && S.mode !== 'off') {
-        NS.widgets.renderExamCountdown();
-      }
-    }, 60000);
   }
 
   function init() {

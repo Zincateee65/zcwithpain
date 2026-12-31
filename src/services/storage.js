@@ -25,11 +25,208 @@
   }
 
   function stateStorageKey(subjectId) {
-    return `zincate_quiz_${subjectId}_state_v1`;
+    return `zincate_quiz_state_v2_${subjectId}`;
   }
 
   function sessionStorageKey(subjectId) {
+    return `zincate_quiz_session_v2_${subjectId}`;
+  }
+
+  function legacyV1StateKey(subjectId) {
+    return `zincate_quiz_${subjectId}_state_v1`;
+  }
+
+  function legacyV1SessionKey(subjectId) {
     return `zincate_quiz_${subjectId}_session_v1`;
+  }
+
+  function getAllStateKeys(subjectId) {
+    const subj = dataSvc().SUBJECT_MAP.get(subjectId);
+    const keys = [
+      stateStorageKey(subjectId),
+      legacyV1StateKey(subjectId),
+      subj && subj.legacyStorageKey ? subj.legacyStorageKey : null
+    ].filter(Boolean);
+    return Array.from(new Set(keys));
+  }
+
+  function getAllSessionKeys(subjectId) {
+    const subj = dataSvc().SUBJECT_MAP.get(subjectId);
+    const keys = [
+      sessionStorageKey(subjectId),
+      legacyV1SessionKey(subjectId),
+      subj && subj.legacySessionKey ? subj.legacySessionKey : null
+    ].filter(Boolean);
+    return Array.from(new Set(keys));
+  }
+
+  function safeParseJson(raw) {
+    if (!raw || typeof raw !== 'string') return null;
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function hasMeaningfulState(subject, parsed) {
+    if (!parsed || typeof parsed !== 'object') return false;
+    const hasKeys = (obj) => Boolean(obj && typeof obj === 'object' && Object.keys(obj).length > 0);
+    const hasItems = (arr) => Boolean(Array.isArray(arr) && arr.length > 0);
+    if (isEssaySubject(subject)) {
+      return hasKeys(parsed.mastery) ||
+        hasKeys(parsed.status) ||
+        hasItems(parsed.starred) ||
+        hasKeys(parsed.starred) ||
+        hasKeys(parsed.notes) ||
+        hasKeys(parsed.practicalDone) ||
+        hasKeys(parsed.practicalNotes) ||
+        hasItems(parsed.examHistory);
+    }
+    if (isMathProofSubject(subject)) {
+      return hasKeys(parsed.conceptStatus) ||
+        hasKeys(parsed.algoStatus) ||
+        hasKeys(parsed.exampleStatus) ||
+        hasKeys(parsed.exStatus) ||
+        hasItems(parsed.starred) ||
+        hasKeys(parsed.notes) ||
+        hasItems(parsed.examHistory);
+    }
+    return hasKeys(parsed.progress) ||
+      hasItems(parsed.starred) ||
+      hasItems(parsed.wrongPool) ||
+      hasItems(parsed.examHistory);
+  }
+
+  function normalizeBySubject(subjectId, rawObj) {
+    const subject = dataSvc().SUBJECT_MAP.get(subjectId);
+    if (isEssaySubject(subject) && window.ZINCATE_ESSAY) {
+      return window.ZINCATE_ESSAY.normalizeEssayState(rawObj);
+    }
+    if (isMathProofSubject(subject) && window.ZINCATE_MATH_PROOF) {
+      return window.ZINCATE_MATH_PROOF.normalizeState(rawObj);
+    }
+    return normalizeSubjectStateObj(rawObj);
+  }
+
+  function readSubjectStateRaw(subjectId) {
+    if (!subjectId) return null;
+    const subject = dataSvc().SUBJECT_MAP.get(subjectId);
+    const canonicalKey = stateStorageKey(subjectId);
+    let canonicalParsed = null;
+    try {
+      canonicalParsed = safeParseJson(localStorage.getItem(canonicalKey));
+    } catch {
+      canonicalParsed = null;
+    }
+
+    if (canonicalParsed && hasMeaningfulState(subject, canonicalParsed)) {
+      return canonicalParsed;
+    }
+
+    const legacyKeys = getAllStateKeys(subjectId).filter((k) => k !== canonicalKey);
+    for (let i = 0; i < legacyKeys.length; i++) {
+      try {
+        const legacyParsed = safeParseJson(localStorage.getItem(legacyKeys[i]));
+        if (legacyParsed && hasMeaningfulState(subject, legacyParsed)) {
+          const migrated = normalizeBySubject(subjectId, legacyParsed);
+          try {
+            localStorage.setItem(canonicalKey, JSON.stringify(migrated));
+          } catch { /* ignore quota errors */ }
+          return migrated;
+        }
+      } catch { /* ignore storage errors */ }
+    }
+
+    if (canonicalParsed) return canonicalParsed;
+
+    for (let i = 0; i < legacyKeys.length; i++) {
+      try {
+        const legacyParsed = safeParseJson(localStorage.getItem(legacyKeys[i]));
+        if (legacyParsed) {
+          const migrated = normalizeBySubject(subjectId, legacyParsed);
+          try {
+            localStorage.setItem(canonicalKey, JSON.stringify(migrated));
+          } catch { /* ignore quota errors */ }
+          return migrated;
+        }
+      } catch { /* ignore storage errors */ }
+    }
+
+    return null;
+  }
+
+  function writeSubjectStateRaw(subjectId, stateObj, opts) {
+    if (!subjectId) return false;
+    if (!(opts && opts.allowPreview) && S.isPreviewMode) return false;
+    try {
+      localStorage.setItem(stateStorageKey(subjectId), JSON.stringify(stateObj));
+      return true;
+    } catch (e) {
+      console.warn('Could not save subject state', e);
+      return false;
+    }
+  }
+
+  function readSubjectSessionRaw(subjectId) {
+    if (!subjectId) return null;
+    const canonicalKey = sessionStorageKey(subjectId);
+    try {
+      const canonicalRaw = localStorage.getItem(canonicalKey);
+      const canonicalParsed = safeParseJson(canonicalRaw);
+      if (canonicalParsed) return canonicalParsed;
+    } catch { /* ignore */ }
+
+    const legacyKeys = getAllSessionKeys(subjectId).filter((k) => k !== canonicalKey);
+    for (let i = 0; i < legacyKeys.length; i++) {
+      try {
+        const legacyRaw = localStorage.getItem(legacyKeys[i]);
+        const legacyParsed = safeParseJson(legacyRaw);
+        if (legacyParsed) {
+          try {
+            localStorage.setItem(canonicalKey, JSON.stringify(legacyParsed));
+          } catch { /* ignore quota errors */ }
+          return legacyParsed;
+        }
+      } catch { /* ignore */ }
+    }
+    return null;
+  }
+
+  function writeSubjectSessionRaw(subjectId, sessionObj, opts) {
+    if (!subjectId) return false;
+    if (!(opts && opts.allowPreview) && S.isPreviewMode) return false;
+    if (!sessionObj) {
+      clearSubjectSession(subjectId);
+      return true;
+    }
+    try {
+      localStorage.setItem(sessionStorageKey(subjectId), JSON.stringify(sessionObj));
+      return true;
+    } catch (e) {
+      console.warn('Could not save active session draft', e);
+      return false;
+    }
+  }
+
+  function clearSubjectSession(subjectId) {
+    if (!subjectId) return;
+    getAllSessionKeys(subjectId).forEach((key) => {
+      try {
+        localStorage.removeItem(key);
+      } catch { /* ignore */ }
+    });
+  }
+
+  function clearSubjectData(subjectId) {
+    if (!subjectId) return;
+    const keys = Array.from(new Set([...getAllStateKeys(subjectId), ...getAllSessionKeys(subjectId)]));
+    keys.forEach((key) => {
+      try {
+        localStorage.removeItem(key);
+      } catch { /* ignore */ }
+    });
   }
 
 
@@ -86,74 +283,76 @@
 
   function migrateLegacyData() {
     SUBJECTS.forEach((subject) => {
-      if (subject.legacyStorageKey) {
-        const targetKey = stateStorageKey(subject.id);
-        try {
-          if (!localStorage.getItem(targetKey)) {
-            const legacyRaw = localStorage.getItem(subject.legacyStorageKey);
-            if (legacyRaw) {
-              const legacyParsed = JSON.parse(legacyRaw);
-              if (legacyParsed && typeof legacyParsed === 'object') {
-                const migrated = normalizeSubjectStateObj(legacyParsed);
-                localStorage.setItem(targetKey, JSON.stringify(migrated));
+      const targetKey = stateStorageKey(subject.id);
+      const legacyStateKeys = getAllStateKeys(subject.id).filter((k) => k !== targetKey);
+      let canonicalParsed = null;
+      try {
+        canonicalParsed = safeParseJson(localStorage.getItem(targetKey));
+      } catch {
+        canonicalParsed = null;
+      }
 
-                if (!localStorage.getItem(GLOBAL_STORAGE_KEY) && legacyParsed.settings) {
-                  const seededGlobal = {
-                    theme: legacyParsed.settings.theme === 'dark' ? 'dark' : 'light',
-                    fontScale: typeof legacyParsed.settings.fontScale === 'number' ? legacyParsed.settings.fontScale : 1
-                  };
-                  localStorage.setItem(GLOBAL_STORAGE_KEY, JSON.stringify(seededGlobal));
-                }
-              }
+      if (!canonicalParsed || !hasMeaningfulState(subject, canonicalParsed)) {
+        for (let i = 0; i < legacyStateKeys.length; i++) {
+          const legacyKey = legacyStateKeys[i];
+          try {
+            const legacyParsed = safeParseJson(localStorage.getItem(legacyKey));
+            if (!legacyParsed) continue;
+            if (canonicalParsed && !hasMeaningfulState(subject, legacyParsed)) continue;
+            const migrated = normalizeBySubject(subject.id, legacyParsed);
+            localStorage.setItem(targetKey, JSON.stringify(migrated));
+            canonicalParsed = migrated;
+
+            if (legacyKey === subject.legacyStorageKey && !localStorage.getItem(GLOBAL_STORAGE_KEY) && legacyParsed.settings) {
+              const seededGlobal = {
+                theme: legacyParsed.settings.theme === 'dark' ? 'dark' : 'light',
+                fontScale: typeof legacyParsed.settings.fontScale === 'number' ? legacyParsed.settings.fontScale : 1
+              };
+              localStorage.setItem(GLOBAL_STORAGE_KEY, JSON.stringify(seededGlobal));
             }
+            if (hasMeaningfulState(subject, legacyParsed)) break;
+          } catch (e) {
+            console.warn('Legacy state migration skipped', e);
           }
-        } catch (e) {
-          console.warn('Legacy state migration skipped', e);
         }
       }
 
-      if (subject.legacySessionKey) {
-        const targetSession = sessionStorageKey(subject.id);
-        try {
-          if (!localStorage.getItem(targetSession)) {
-            const legacySess = localStorage.getItem(subject.legacySessionKey);
+      const targetSession = sessionStorageKey(subject.id);
+      let hasCanonicalSession = false;
+      try {
+        hasCanonicalSession = Boolean(localStorage.getItem(targetSession));
+      } catch {
+        hasCanonicalSession = false;
+      }
+      if (!hasCanonicalSession) {
+        const legacySessionKeys = getAllSessionKeys(subject.id).filter((k) => k !== targetSession);
+        for (let i = 0; i < legacySessionKeys.length; i++) {
+          try {
+            const legacySess = localStorage.getItem(legacySessionKeys[i]);
             if (legacySess) {
               localStorage.setItem(targetSession, legacySess);
+              break;
             }
+          } catch (e) {
+            console.warn('Legacy session migration skipped', e);
           }
-        } catch (e) {
-          console.warn('Legacy session migration skipped', e);
         }
       }
     });
   }
 
   function loadSubjectState(subjectId) {
-    try {
-      const saved = localStorage.getItem(stateStorageKey(subjectId));
-      if (!saved) return defaultSubjectState();
-      return normalizeSubjectStateObj(JSON.parse(saved));
-    } catch {
-      return defaultSubjectState();
-    }
+    const parsed = readSubjectStateRaw(subjectId);
+    if (!parsed) return normalizeBySubject(subjectId, null);
+    return normalizeBySubject(subjectId, parsed);
   }
 
   function saveSubjectState(subjectId, subjectState) {
-    if (!subjectId || S.isPreviewMode) return;
-    try {
-      localStorage.setItem(stateStorageKey(subjectId), JSON.stringify(subjectState));
-    } catch (e) {
-      console.warn('Could not save subject state', e);
-    }
+    return writeSubjectStateRaw(subjectId, subjectState);
   }
 
   function loadSubjectSessionRaw(subjectId) {
-    try {
-      const raw = localStorage.getItem(sessionStorageKey(subjectId));
-      return raw ? JSON.parse(raw) : null;
-    } catch {
-      return null;
-    }
+    return readSubjectSessionRaw(subjectId);
   }
 
 
@@ -220,7 +419,7 @@
           lastResult: S.exam.lastResult
         } : null
       };
-      localStorage.setItem(sessionStorageKey(S.activeSubjectId), JSON.stringify(payload));
+      writeSubjectSessionRaw(S.activeSubjectId, payload);
     } catch (e) {
       console.warn('Could not save active session draft', e);
     }
@@ -364,13 +563,7 @@
     }
     const subjectsData = {};
     SUBJECTS.forEach((subj) => {
-      if (isEssaySubject(subj) && window.ZINCATE_ESSAY) {
-        subjectsData[subj.id] = window.ZINCATE_ESSAY.loadEssayState(subj.id);
-      } else if (isMathProofSubject(subj) && window.ZINCATE_MATH_PROOF) {
-        subjectsData[subj.id] = window.ZINCATE_MATH_PROOF.loadState(subj.id);
-      } else {
-        subjectsData[subj.id] = loadSubjectState(subj.id);
-      }
+      subjectsData[subj.id] = loadSubjectState(subj.id);
     });
     const themeMgr = window.ZINCATE_THEME || null;
     let themePack = null;
@@ -452,25 +645,35 @@
           }
           SUBJECTS.forEach((subj) => {
             if (parsed.subjects[subj.id]) {
-              if (isEssaySubject(subj) && window.ZINCATE_ESSAY) {
-                const norm = window.ZINCATE_ESSAY.normalizeEssayState(parsed.subjects[subj.id]);
-                localStorage.setItem(stateStorageKey(subj.id), JSON.stringify(norm));
-              } else if (isMathProofSubject(subj) && window.ZINCATE_MATH_PROOF) {
-                const norm = window.ZINCATE_MATH_PROOF.normalizeState(parsed.subjects[subj.id]);
-                localStorage.setItem(stateStorageKey(subj.id), JSON.stringify(norm));
-              } else {
-                const norm = normalizeSubjectStateObj(parsed.subjects[subj.id]);
-                localStorage.setItem(stateStorageKey(subj.id), JSON.stringify(norm));
-              }
+              const canonicalKey = stateStorageKey(subj.id);
+              getAllStateKeys(subj.id).filter((k) => k !== canonicalKey).forEach((legacyKey) => {
+                try {
+                  localStorage.removeItem(legacyKey);
+                } catch { /* ignore */ }
+              });
+              const norm = normalizeBySubject(subj.id, parsed.subjects[subj.id]);
+              writeSubjectStateRaw(subj.id, norm, { allowPreview: true });
             }
           });
         } else if (window.ZINCATE_ESSAY && (parsed.format === 'zincate-ppdh-toan1' || (parsed.status && typeof parsed.status === 'object' && !parsed.progress))) {
-          const norm = window.ZINCATE_ESSAY.normalizeEssayState(parsed);
-          localStorage.setItem(stateStorageKey('ppdh1'), JSON.stringify(norm));
+          const canonicalKey = stateStorageKey('ppdh1');
+          getAllStateKeys('ppdh1').filter((k) => k !== canonicalKey).forEach((legacyKey) => {
+            try {
+              localStorage.removeItem(legacyKey);
+            } catch { /* ignore */ }
+          });
+          const norm = normalizeBySubject('ppdh1', parsed);
+          writeSubjectStateRaw('ppdh1', norm, { allowPreview: true });
         } else if (typeof parsed.progress === 'object') {
           // Legacy single-subject COMM004 backup
-          const norm = normalizeSubjectStateObj(parsed);
-          localStorage.setItem(stateStorageKey('ptctnt'), JSON.stringify(norm));
+          const canonicalKey = stateStorageKey('ptctnt');
+          getAllStateKeys('ptctnt').filter((k) => k !== canonicalKey).forEach((legacyKey) => {
+            try {
+              localStorage.removeItem(legacyKey);
+            } catch { /* ignore */ }
+          });
+          const norm = normalizeBySubject('ptctnt', parsed);
+          writeSubjectStateRaw('ptctnt', norm, { allowPreview: true });
           if (parsed.settings) {
             app().applyTheme(parsed.settings.theme || 'light');
             if (typeof parsed.settings.fontScale === 'number') app().applyFontScale(parsed.settings.fontScale);
@@ -506,6 +709,17 @@
     initStorage,
     stateStorageKey,
     sessionStorageKey,
+    legacyV1StateKey,
+    legacyV1SessionKey,
+    getAllStateKeys,
+    getAllSessionKeys,
+    readSubjectStateRaw,
+    writeSubjectStateRaw,
+    readSubjectSessionRaw,
+    writeSubjectSessionRaw,
+    clearSubjectSession,
+    clearSubjectData,
+    normalizeBySubject,
     loadGlobalSettings,
     saveGlobalSettings,
     normalizeSubjectStateObj,

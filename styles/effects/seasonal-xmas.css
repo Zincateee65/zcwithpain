@@ -820,7 +820,7 @@ body.theme-xmas .nav-btn.active .ui-icon {
 }
 
 /* --------------------------------------------------------------------------
-   4. LOBBY HERO PANORAMA & EXAM COUNTDOWN
+   4. LOBBY HERO PANORAMA
    -------------------------------------------------------------------------- */
 body.theme-xmas .lobby-masthead {
   position: relative;
@@ -847,11 +847,11 @@ body.theme-xmas .lobby-masthead-top {
 .xmas-hero-panorama {
   position: relative;
   aspect-ratio: 3.5 / 1;
-  min-height: 310px;
-  max-height: 400px;
+  min-height: 280px;
+  max-height: 368px;
   display: flex;
   align-items: center;
-  padding: 28px 44px;
+  padding: 36px 48px;
   overflow: hidden;
   background: #EBF5FC;
 }
@@ -881,10 +881,10 @@ html[data-theme="dark"] .xmas-hero-svg.is-light-scene {
 .xmas-hero-copy {
   position: relative;
   z-index: 3;
-  max-width: 47%;
+  max-width: 48%;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 14px;
 }
 
 .xmas-hero-eyebrow {
@@ -904,7 +904,7 @@ html[data-theme="dark"] .xmas-hero-svg.is-light-scene {
   margin: 0;
   font-size: clamp(2.05rem, 3.6vw, 3.05rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.12;
   letter-spacing: -0.02em;
   color: #12273C;
   text-shadow: none;
@@ -917,203 +917,15 @@ html[data-theme="dark"] .xmas-hero-svg.is-light-scene {
 
 .xmas-hero-sub {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   font-weight: 500;
-  line-height: 1.48;
+  line-height: 1.58;
   color: #203A52;
   max-width: 460px;
 }
 
 [data-theme="dark"] body.theme-xmas .xmas-hero-sub {
   color: #EFE1C2;
-}
-
-/* Personal Exam Countdown Box */
-.xmas-exam-countdown {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  margin-top: 2px;
-}
-
-.xmas-countdown-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 9px;
-}
-
-.xmas-countdown-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: #14563B;
-  border: 1.5px solid #D9A441;
-  color: #FFFFFF;
-  font-size: 0.87rem;
-  font-weight: 700;
-  line-height: 1.3;
-  box-shadow: 0 6px 16px rgba(18, 39, 60, 0.16);
-  max-width: 100%;
-}
-
-[data-theme="dark"] body.theme-xmas .xmas-countdown-pill {
-  background: #9E1B24;
-  border-color: #FFD27A;
-  color: #FFFDF8;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
-}
-
-.xmas-countdown-pill svg {
-  flex-shrink: 0;
-  color: #F4CE74;
-}
-
-.xmas-schedule-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1.5px solid rgba(20, 86, 59, 0.45);
-  color: #12273C;
-  font-family: inherit;
-  font-size: 0.84rem;
-  font-weight: 600;
-  cursor: pointer;
-  backdrop-filter: blur(4px);
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.xmas-schedule-toggle:hover {
-  background: #FFFFFF;
-  border-color: #14563B;
-}
-
-[data-theme="dark"] body.theme-xmas .xmas-schedule-toggle {
-  background: rgba(15, 20, 30, 0.65);
-  border-color: rgba(255, 210, 122, 0.62);
-  color: #FFF9EC;
-}
-
-[data-theme="dark"] body.theme-xmas .xmas-schedule-toggle:hover {
-  background: rgba(15, 20, 30, 0.84);
-  border-color: #FFE7AC;
-}
-
-.xmas-schedule-toggle:focus-visible {
-  outline: 3px solid var(--xmas-accent);
-  outline-offset: 2px;
-}
-
-.xmas-schedule-drawer {
-  position: relative;
-  z-index: 4;
-  background: var(--xmas-surface);
-  border-top: 1.5px solid var(--xmas-gold-border);
-  padding: 16px 24px 18px;
-}
-
-.xmas-schedule-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
-}
-
-.xmas-schedule-head strong {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  color: var(--xmas-text);
-}
-
-.xmas-schedule-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 8px;
-}
-
-.xmas-schedule-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--xmas-surface-2);
-  border: 1px solid var(--xmas-border);
-  font-size: 0.84rem;
-  min-width: 0;
-}
-
-.xmas-schedule-item.is-next {
-  border-color: var(--xmas-accent);
-  box-shadow: 0 0 0 2px var(--xmas-gold-glow);
-}
-
-.xmas-schedule-item.is-done {
-  opacity: 0.62;
-}
-
-.xmas-schedule-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.xmas-schedule-name {
-  font-weight: 700;
-  color: var(--xmas-text);
-  line-height: 1.3;
-}
-
-.xmas-schedule-name a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.xmas-schedule-name a:hover {
-  text-decoration: underline;
-  color: var(--xmas-hero-bg);
-}
-
-[data-theme="dark"] body.theme-xmas .xmas-schedule-name a:hover {
-  color: var(--xmas-accent);
-}
-
-.xmas-schedule-time {
-  font-size: 0.77rem;
-  color: var(--xmas-muted);
-  font-family: var(--font-mono);
-}
-
-.xmas-schedule-badge {
-  flex-shrink: 0;
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  white-space: nowrap;
-  background: var(--xmas-surface-3);
-  color: var(--xmas-text-2);
-  border: 1px solid var(--xmas-border-strong);
-}
-
-.xmas-schedule-item.is-next .xmas-schedule-badge {
-  background: var(--xmas-btn-bg);
-  color: #FFFFFF;
-  border-color: transparent;
 }
 
 /* KPI Strip harmonized with Hero */
@@ -1310,8 +1122,7 @@ body.theme-xmas .btn-primary:disabled::before {
 
 /* Frosted-Ice Tactile Secondary / Outline / Icon Controls / Pill Group */
 body.theme-xmas .btn-secondary,
-body.theme-xmas .icon-btn,
-body.theme-xmas .xmas-schedule-toggle {
+body.theme-xmas .icon-btn {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(232, 242, 250, 0.88) 100%);
   border-color: rgba(132, 168, 198, 0.52);
   color: #162f46;
@@ -1322,8 +1133,7 @@ body.theme-xmas .xmas-schedule-toggle {
 }
 
 body.theme-xmas .btn-secondary:hover:not(:disabled),
-body.theme-xmas .icon-btn:hover,
-body.theme-xmas .xmas-schedule-toggle:hover {
+body.theme-xmas .icon-btn:hover {
   background: linear-gradient(180deg, #ffffff 0%, #e6f1fa 100%);
   border-color: var(--xmas-hero-bg);
   color: var(--xmas-hero-bg);
@@ -1352,8 +1162,7 @@ body.theme-xmas .font-controls .icon-btn:hover {
 }
 
 [data-theme="dark"] body.theme-xmas .btn-secondary,
-[data-theme="dark"] body.theme-xmas .icon-btn,
-[data-theme="dark"] body.theme-xmas .xmas-schedule-toggle {
+[data-theme="dark"] body.theme-xmas .icon-btn {
   background: linear-gradient(180deg, rgba(24, 52, 78, 0.88) 0%, rgba(14, 32, 52, 0.92) 100%);
   border-color: rgba(182, 220, 250, 0.30);
   color: #e6f2fc;
@@ -1364,8 +1173,7 @@ body.theme-xmas .font-controls .icon-btn:hover {
 }
 
 [data-theme="dark"] body.theme-xmas .btn-secondary:hover:not(:disabled),
-[data-theme="dark"] body.theme-xmas .icon-btn:hover,
-[data-theme="dark"] body.theme-xmas .xmas-schedule-toggle:hover {
+[data-theme="dark"] body.theme-xmas .icon-btn:hover {
   background: linear-gradient(180deg, rgba(34, 68, 98, 0.94) 0%, rgba(19, 44, 68, 0.96) 100%);
   border-color: rgba(255, 210, 122, 0.72);
   color: #ffd27a;
@@ -1871,8 +1679,8 @@ body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-win-snow-fall.w2 {
   }
   .xmas-hero-copy {
     max-width: 100%;
-    padding: 16px 18px 20px;
-    gap: 10px;
+    padding: 20px 18px;
+    gap: 11px;
     background: #F5FAFD;
   }
   [data-theme="dark"] body.theme-xmas .xmas-hero-copy {
@@ -1883,17 +1691,6 @@ body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-win-snow-fall.w2 {
   }
   .xmas-hero-sub {
     font-size: 0.9rem;
-  }
-  .xmas-countdown-pill {
-    font-size: 0.82rem;
-    padding: 8px 13px;
-    border-radius: 14px;
-  }
-  .xmas-schedule-drawer {
-    padding: 14px 14px 16px;
-  }
-  .xmas-schedule-list {
-    grid-template-columns: 1fr;
   }
 
   body.theme-xmas .subject-card-head {

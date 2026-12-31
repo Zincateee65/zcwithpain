@@ -118,12 +118,24 @@
     return document.getElementById(id);
   }
 
+  function getStorageFacade() {
+    return window.Zincate && window.Zincate.Services && window.Zincate.Services.storage
+      ? window.Zincate.Services.storage
+      : null;
+  }
+
   function stateKey(subjectId) {
-    return STATE_KEY_PREFIX + subjectId;
+    const facade = getStorageFacade();
+    return facade && typeof facade.stateStorageKey === 'function'
+      ? facade.stateStorageKey(subjectId)
+      : (STATE_KEY_PREFIX + subjectId);
   }
 
   function sessionKey(subjectId) {
-    return SESSION_KEY_PREFIX + subjectId;
+    const facade = getStorageFacade();
+    return facade && typeof facade.sessionStorageKey === 'function'
+      ? facade.sessionStorageKey(subjectId)
+      : (SESSION_KEY_PREFIX + subjectId);
   }
 
   function getBank(subjectId) {
@@ -167,6 +179,11 @@
 
   function loadState(subjectId) {
     try {
+      const facade = getStorageFacade();
+      if (facade && typeof facade.readSubjectStateRaw === 'function') {
+        const parsed = facade.readSubjectStateRaw(subjectId);
+        return parsed ? normalizeState(parsed) : defaultState();
+      }
       const raw = localStorage.getItem(stateKey(subjectId));
       if (!raw) return defaultState();
       return normalizeState(JSON.parse(raw));
@@ -177,7 +194,13 @@
 
   function saveState(subjectId, st) {
     try {
-      localStorage.setItem(stateKey(subjectId), JSON.stringify(normalizeState(st)));
+      const norm = normalizeState(st);
+      const facade = getStorageFacade();
+      if (facade && typeof facade.writeSubjectStateRaw === 'function') {
+        facade.writeSubjectStateRaw(subjectId, norm);
+        return;
+      }
+      localStorage.setItem(stateKey(subjectId), JSON.stringify(norm));
     } catch (e) {
       // ignore storage quota errors
     }
@@ -185,6 +208,10 @@
 
   function loadSession(subjectId) {
     try {
+      const facade = getStorageFacade();
+      if (facade && typeof facade.readSubjectSessionRaw === 'function') {
+        return facade.readSubjectSessionRaw(subjectId);
+      }
       const raw = localStorage.getItem(sessionKey(subjectId));
       return raw ? JSON.parse(raw) : null;
     } catch (e) {
@@ -194,8 +221,20 @@
 
   function saveSession(subjectId, sess) {
     try {
-      if (!sess) localStorage.removeItem(sessionKey(subjectId));
-      else localStorage.setItem(sessionKey(subjectId), JSON.stringify(sess));
+      const facade = getStorageFacade();
+      if (!sess) {
+        if (facade && typeof facade.clearSubjectSession === 'function') {
+          facade.clearSubjectSession(subjectId);
+        } else {
+          localStorage.removeItem(sessionKey(subjectId));
+        }
+      } else {
+        if (facade && typeof facade.writeSubjectSessionRaw === 'function') {
+          facade.writeSubjectSessionRaw(subjectId, sess);
+        } else {
+          localStorage.setItem(sessionKey(subjectId), JSON.stringify(sess));
+        }
+      }
     } catch (e) {
       // ignore
     }
@@ -584,6 +623,17 @@
     stopTimer();
     if (activeSubjectId && state) saveState(activeSubjectId, state);
     if (activeSubjectId && examSession) saveSession(activeSubjectId, examSession);
+    activeSubject = null;
+    activeSubjectId = null;
+    examSession = null;
+  }
+
+  function resetRuntime() {
+    stopTimer();
+    examSession = null;
+    state = defaultState();
+    activeSubject = null;
+    activeSubjectId = null;
   }
 
   function stopTimer() {
@@ -2244,6 +2294,7 @@
     normalizeState,
     defaultState,
     stopTimer,
+    resetRuntime,
     handleKeydown,
     generateClcExam
   };

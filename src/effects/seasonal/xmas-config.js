@@ -15,15 +15,6 @@
   var AVALANCHE_BUSY_CLASS = 'xmas-avalanche-busy';
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
-  /* Personal Exam Schedule (single source of truth from Features.subjects.schedule) */
-  var EXAM_SCHEDULE = (
-    window.Zincate &&
-    window.Zincate.Features &&
-    window.Zincate.Features.subjects &&
-    window.Zincate.Features.subjects.schedule &&
-    Array.isArray(window.Zincate.Features.subjects.schedule.EXAM_SCHEDULE)
-  ) ? window.Zincate.Features.subjects.schedule.EXAM_SCHEDULE : [];
-
   var MODE_META = {
     full: { label: 'Đầy đủ', sub: 'Trang trí & hiệu ứng' },
     static: { label: 'Tĩnh', sub: 'Giữ trang trí, không chuyển động' },
@@ -57,7 +48,6 @@
       ? window.matchMedia('(prefers-reduced-motion: reduce)')
       : null,
     resizeTimer: null,
-    countdownTimer: null,
     giftAutoTimer: null,
     // Shared DOM refs
     toggleWrapEl: null,
@@ -243,7 +233,6 @@
       STUDY_SNOW_OFF_CLASS: STUDY_SNOW_OFF_CLASS,
       AVALANCHE_BUSY_CLASS: AVALANCHE_BUSY_CLASS,
       SVG_NS: SVG_NS,
-      EXAM_SCHEDULE: EXAM_SCHEDULE,
       MODE_META: MODE_META,
       ORNAMENT_BY_CODE: ORNAMENT_BY_CODE,
       FINISH_BTN_IDS: FINISH_BTN_IDS,

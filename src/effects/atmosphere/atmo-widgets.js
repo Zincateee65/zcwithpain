@@ -719,42 +719,6 @@
     }
   }
 
-  function syncSchedulePlacement() {
-    var sched = global.Zincate && global.Zincate.Features &&
-                global.Zincate.Features.subjects && global.Zincate.Features.subjects.schedule;
-    if (!sched) return;
-
-    var tm = getThemeMgr();
-    var xmasActive = Boolean(tm && typeof tm.isPackActive === 'function' && tm.isPackActive('xmas'));
-    var cdWrap = document.querySelector('.lobby-exam-countdown');
-    var drawerEl = document.getElementById('lobbyScheduleDrawer');
-
-    if (xmasActive) {
-      if (cdWrap) cdWrap.hidden = true;
-      if (drawerEl) drawerEl.hidden = true;
-      return;
-    }
-
-    if (cdWrap) cdWrap.hidden = false;
-
-    var masthead = document.querySelector('#view-subjects .lobby-masthead');
-    var mastheadTop = masthead ? masthead.querySelector('.lobby-masthead-top') : null;
-    var kpiStrip = document.getElementById('lobbyStats');
-
-    if (S.suspended || S.mode === 'off') {
-      if (mastheadTop) {
-        var copyHost = mastheadTop.querySelector('.lobby-masthead-copy') || mastheadTop;
-        sched.mountScheduleWidget(copyHost, masthead);
-        drawerEl = document.getElementById('lobbyScheduleDrawer');
-        if (drawerEl && kpiStrip && kpiStrip.parentNode === masthead && drawerEl.nextSibling !== kpiStrip) {
-          masthead.insertBefore(drawerEl, kpiStrip);
-        }
-      }
-    } else if (S.heroCopyEl && S.heroContainerEl) {
-      sched.mountScheduleWidget(S.heroCopyEl, S.heroContainerEl);
-    }
-  }
-
   function injectHeroPanorama() {
     var masthead = document.querySelector('#view-subjects .lobby-masthead');
     if (!masthead) return;
@@ -769,7 +733,6 @@
       S.heroTitleEl = existing.querySelector('.atmo-hero-title');
       S.heroSubEl = existing.querySelector('.atmo-hero-sub');
       syncHeroCopy();
-      syncSchedulePlacement();
       if (NS.scenes) {
         NS.scenes.syncHeroViewBox({
           lightSvg: S.heroLightSvgEl,
@@ -834,7 +797,6 @@
     }
 
     syncHeroCopy();
-    syncSchedulePlacement();
   }
 
 
@@ -1922,12 +1884,18 @@
       }
     }
 
+    var storageSvc = global.Zincate && global.Zincate.Services && global.Zincate.Services.storage;
+    var dataSvc = global.Zincate && global.Zincate.Services && global.Zincate.Services.data;
     try {
-      var raw = global.localStorage.getItem('zincate_quiz_' + subjId + '_state_v1');
-      if (raw) {
-        var st = JSON.parse(raw);
-        var ans = st && st.progress ? Object.keys(st.progress).length : 0;
-        var bankTotal = (global.QUIZ_DATA && global.QUIZ_DATA[subjId]) ? global.QUIZ_DATA[subjId].length : 0;
+      var st = storageSvc && typeof storageSvc.loadSubjectState === 'function'
+        ? storageSvc.loadSubjectState(subjId)
+        : null;
+      if (st) {
+        var ans = st.progress ? Object.keys(st.progress).length : 0;
+        var bank = dataSvc && typeof dataSvc.getSubjectBank === 'function' ? dataSvc.getSubjectBank(subjId) : null;
+        var bankTotal = bank
+          ? bank.allQuestions.length
+          : ((global.QUIZ_DATA && Array.isArray(global.QUIZ_DATA[subjId])) ? global.QUIZ_DATA[subjId].length : 0);
         if (bankTotal > 0) {
           return {
             done: Math.min(ans, bankTotal),
@@ -2921,7 +2889,6 @@
     injectModeControl: injectModeControl,
     injectHeroPanorama: injectHeroPanorama,
     syncHeroCopy: syncHeroCopy,
-    syncSchedulePlacement: syncSchedulePlacement,
     injectLogoOrnament: injectLogoOrnament,
     injectTopbarDecor: injectTopbarDecor,
     decorateSubjectCards: decorateSubjectCards,

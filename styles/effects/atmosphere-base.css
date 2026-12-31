@@ -42,12 +42,6 @@ body.atmo-active {
 
   --atmo-hero-bg: #d9e5e5;
   --atmo-eyebrow: #265452;
-  --atmo-pill-bg: #204c4a;
-  --atmo-pill-border: #3d7270;
-  --atmo-pill-text: #f5fbfb;
-  --atmo-sched-bg: rgba(244, 248, 248, 0.95);
-  --atmo-sched-border: #8ba5a5;
-  --atmo-sched-text: #132a2c;
   --atmo-copy-stack-bg: #eef4f4;
   --atmo-shadow-hero: 0 14px 36px rgba(19, 42, 44, 0.13);
   --atmo-page-glow:
@@ -331,12 +325,6 @@ body.atmo-active .subject-card:hover {
 
   --atmo-hero-bg: #05080d;
   --atmo-eyebrow: #8eb2c6;
-  --atmo-pill-bg: #1a242d;
-  --atmo-pill-border: rgba(142, 178, 198, 0.32);
-  --atmo-pill-text: #e4e9ed;
-  --atmo-sched-bg: rgba(23, 30, 37, 0.94);
-  --atmo-sched-border: rgba(147, 163, 175, 0.28);
-  --atmo-sched-text: #e4e9ed;
   --atmo-copy-stack-bg: #131a21;
   --atmo-shadow-hero: 0 14px 36px rgba(4, 8, 12, 0.56);
   --atmo-page-glow:
@@ -360,16 +348,6 @@ body.atmo-active .subject-card:hover {
 [data-theme="dark"] body.atmo-active .topbar {
   border-bottom-color: rgba(127, 161, 179, 0.24);
   box-shadow: 0 2px 14px rgba(4, 8, 12, 0.46);
-}
-
-/* Neutral masthead styling when Atmosphere is off (preserves schedule widget!) */
-body:not(.atmo-active) {
-  --atmo-pill-bg: var(--primary);
-  --atmo-pill-border: var(--primary);
-  --atmo-pill-text: var(--on-primary);
-  --atmo-sched-bg: var(--surface);
-  --atmo-sched-border: var(--border-strong);
-  --atmo-sched-text: var(--text);
 }
 
 /* --------------------------------------------------------------------------
@@ -421,11 +399,11 @@ body.atmo-active #view-subjects .lobby-masthead-top {
 .atmo-hero-panorama {
   position: relative;
   aspect-ratio: 3.5 / 1;
-  min-height: 320px;
-  max-height: 404px;
+  min-height: 280px;
+  max-height: 368px;
   display: flex;
   align-items: center;
-  padding: 28px 44px;
+  padding: 36px 48px;
   overflow: hidden;
   contain: layout paint style;
   background: var(--atmo-hero-bg);
@@ -498,10 +476,10 @@ body.atmo-active.atmo-theme-morphing .atmo-hero-svg.atmo-hero-fg {
 .atmo-hero-copy {
   position: relative;
   z-index: 4;
-  max-width: 46%;
+  max-width: 48%;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 14px;
 }
 
 .atmo-hero-eyebrow {
@@ -517,192 +495,18 @@ body.atmo-active.atmo-theme-morphing .atmo-hero-svg.atmo-hero-fg {
   margin: 0;
   font-size: clamp(1.95rem, 3.3vw, 2.85rem);
   font-weight: 700;
-  line-height: 1.14;
+  line-height: 1.12;
   letter-spacing: -0.02em;
   color: var(--text);
 }
 
 .atmo-hero-sub {
   margin: 0;
-  font-size: 0.94rem;
+  font-size: 0.98rem;
   font-weight: 450;
-  line-height: 1.5;
+  line-height: 1.58;
   color: var(--text-2);
-  max-width: 455px;
-}
-
-/* --------------------------------------------------------------------------
-   4. NEUTRAL EXAM COUNTDOWN & 7-SUBJECT SCHEDULE DRAWER
-   -------------------------------------------------------------------------- */
-.lobby-exam-countdown {
-  margin-top: 2px;
-}
-
-body:not(.atmo-active) .lobby-exam-countdown {
-  margin-top: 12px;
-}
-
-.lobby-countdown-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.lobby-countdown-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: var(--atmo-pill-bg);
-  border: 1px solid var(--atmo-pill-border);
-  color: var(--atmo-pill-text);
-  font-size: 0.83rem;
-  font-weight: 600;
-  line-height: 1.3;
-  max-width: 100%;
-}
-
-.lobby-countdown-pill svg {
-  flex-shrink: 0;
-}
-
-.lobby-schedule-toggle {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  padding: 0 13px;
-  border-radius: 999px;
-  background: var(--atmo-sched-bg);
-  border: 1px solid var(--atmo-sched-border);
-  color: var(--atmo-sched-text);
-  font-family: inherit;
-  font-size: 0.81rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 180ms ease, border-color 180ms ease, transform 100ms ease;
-}
-
-.lobby-schedule-toggle:hover {
-  border-color: var(--primary);
-}
-
-.lobby-schedule-toggle:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-.lobby-schedule-chevron {
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.lobby-schedule-toggle[aria-expanded="true"] .lobby-schedule-chevron {
-  transform: rotate(180deg);
-}
-
-.lobby-schedule-drawer {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  padding: 16px 22px 18px;
-}
-
-.lobby-schedule-drawer[hidden] {
-  display: none;
-}
-
-.lobby-schedule-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.lobby-schedule-head strong {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  color: var(--text);
-}
-
-.lobby-schedule-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.lobby-schedule-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-}
-
-.lobby-schedule-item.is-next {
-  border-color: var(--primary);
-  background: var(--primary-soft);
-}
-
-.lobby-schedule-item.is-done {
-  opacity: 0.65;
-}
-
-.lobby-schedule-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.lobby-schedule-name {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text);
-  line-height: 1.3;
-}
-
-.lobby-schedule-name a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.lobby-schedule-name a:hover {
-  text-decoration: underline;
-  color: var(--primary-text);
-}
-
-.lobby-schedule-time {
-  font-size: 0.76rem;
-  color: var(--muted);
-}
-
-.lobby-schedule-badge {
-  flex-shrink: 0;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--text-2);
-  white-space: nowrap;
-}
-
-.lobby-schedule-item.is-next .lobby-schedule-badge {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--on-primary);
+  max-width: 460px;
 }
 
 /* --------------------------------------------------------------------------
@@ -1260,17 +1064,13 @@ body:not(.atmo-active) .lobby-exam-countdown {
 
   .atmo-hero-copy {
     max-width: 100%;
-    padding: 20px 26px 22px;
-    gap: 10px;
+    padding: 24px 26px;
+    gap: 12px;
     background: var(--atmo-copy-stack-bg);
   }
 
   .atmo-hero-title {
     font-size: 2.15rem;
-  }
-
-  .lobby-schedule-list {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -1324,8 +1124,8 @@ body:not(.atmo-active) .lobby-exam-countdown {
 
   .atmo-hero-copy {
     max-width: 100%;
-    padding: 16px 16px 18px;
-    gap: 9px;
+    padding: 20px 18px;
+    gap: 10px;
     background: var(--atmo-copy-stack-bg);
   }
 
@@ -1340,25 +1140,6 @@ body:not(.atmo-active) .lobby-exam-countdown {
   .atmo-hero-sub {
     font-size: 0.87rem;
     line-height: 1.46;
-  }
-
-  .lobby-countdown-pill {
-    font-size: 0.78rem;
-    padding: 7px 12px;
-    border-radius: 12px;
-  }
-
-  .lobby-schedule-toggle {
-    font-size: 0.78rem;
-    min-height: 36px;
-  }
-
-  .lobby-schedule-drawer {
-    padding: 14px 14px 16px;
-  }
-
-  .lobby-schedule-list {
-    grid-template-columns: 1fr;
   }
 
   .atmo-mode-menu.atmo-theme-gallery {
@@ -1390,8 +1171,7 @@ body:not(.atmo-active) .lobby-exam-countdown {
   #atmoTopbarDecor,
   #atmoFooterScene,
   #atmoLogoOrnament,
-  #atmoProgressWidget,
-  .lobby-schedule-drawer {
+  #atmoProgressWidget {
     display: none !important;
   }
 
@@ -1832,10 +1612,9 @@ body.atmo-active .btn-primary:disabled::before {
   opacity: 0.42;
 }
 
-/* Flat Conservatory Glass Secondary / Outline / Ghost / Icon / Schedule */
+/* Flat Conservatory Glass Secondary / Outline / Ghost / Icon */
 body.atmo-active .btn-secondary,
-body.atmo-active .icon-btn,
-body.atmo-active .lobby-schedule-toggle {
+body.atmo-active .icon-btn {
   background: #f5f9f9;
   border: 1px solid rgba(56, 112, 104, 0.40);
   color: #163835;
@@ -1843,8 +1622,7 @@ body.atmo-active .lobby-schedule-toggle {
 }
 
 body.atmo-active .btn-secondary:hover:not(:disabled),
-body.atmo-active .icon-btn:hover,
-body.atmo-active .lobby-schedule-toggle:hover {
+body.atmo-active .icon-btn:hover {
   border-color: #235a50;
   background: #e8f2f0;
   color: #133d38;
@@ -1853,8 +1631,7 @@ body.atmo-active .lobby-schedule-toggle:hover {
 }
 
 body.atmo-active .btn-secondary:active:not(:disabled),
-body.atmo-active .icon-btn:active:not(:disabled),
-body.atmo-active .lobby-schedule-toggle:active:not(:disabled) {
+body.atmo-active .icon-btn:active:not(:disabled) {
   background: #dceae7;
   transform: scale(0.985);
   box-shadow: none;
@@ -1893,13 +1670,6 @@ body.atmo-active .btn-ghost[aria-pressed="true"] {
   background: var(--warning-bg);
   color: var(--warning);
   border: 1px solid var(--warning-border);
-  box-shadow: none;
-}
-
-body.atmo-active .lobby-countdown-pill {
-  background: #21544b;
-  border: 1px solid #357066;
-  color: #f6fcfb;
   box-shadow: none;
 }
 
@@ -2032,8 +1802,7 @@ body.atmo-active .option-btn.selected .option-letter {
 
 /* Flat Slate-Teal Instrument Keys */
 [data-theme="dark"] body.atmo-active .btn-secondary,
-[data-theme="dark"] body.atmo-active .icon-btn,
-[data-theme="dark"] body.atmo-active .lobby-schedule-toggle {
+[data-theme="dark"] body.atmo-active .icon-btn {
   background: var(--surface-2);
   border: 1px solid var(--border-strong);
   color: var(--text);
@@ -2041,8 +1810,7 @@ body.atmo-active .option-btn.selected .option-letter {
 }
 
 [data-theme="dark"] body.atmo-active .btn-secondary:hover:not(:disabled),
-[data-theme="dark"] body.atmo-active .icon-btn:hover,
-[data-theme="dark"] body.atmo-active .lobby-schedule-toggle:hover {
+[data-theme="dark"] body.atmo-active .icon-btn:hover {
   border-color: var(--focus-ring);
   background: var(--surface-3);
   color: var(--text);
@@ -2051,8 +1819,7 @@ body.atmo-active .option-btn.selected .option-letter {
 }
 
 [data-theme="dark"] body.atmo-active .btn-secondary:active:not(:disabled),
-[data-theme="dark"] body.atmo-active .icon-btn:active:not(:disabled),
-[data-theme="dark"] body.atmo-active .lobby-schedule-toggle:active:not(:disabled) {
+[data-theme="dark"] body.atmo-active .icon-btn:active:not(:disabled) {
   background: #303e4b;
   transform: scale(0.985);
   box-shadow: none;
@@ -2092,17 +1859,6 @@ body.atmo-active .option-btn.selected .option-letter {
   color: var(--warning);
   border: 1px solid var(--warning-border);
   box-shadow: none;
-}
-
-[data-theme="dark"] body.atmo-active .lobby-countdown-pill {
-  background: var(--atmo-pill-bg);
-  border: 1px solid var(--atmo-pill-border);
-  color: var(--atmo-pill-text);
-  box-shadow: none;
-}
-
-[data-theme="dark"] body.atmo-active .lobby-countdown-pill svg {
-  color: var(--primary-text);
 }
 
 [data-theme="dark"] body.atmo-active .font-controls {
@@ -2254,12 +2010,10 @@ html.motion-reduced [data-theme="dark"] body.atmo-active .btn-primary:hover:not(
 html.motion-reduced [data-theme="dark"] body.atmo-active .btn-secondary:hover:not(:disabled),
 html.motion-reduced [data-theme="dark"] body.atmo-active .btn-outline:hover:not(:disabled),
 html.motion-reduced [data-theme="dark"] body.atmo-active .icon-btn:hover,
-html.motion-reduced [data-theme="dark"] body.atmo-active .lobby-schedule-toggle:hover,
 html.motion-reduced body.atmo-active .btn-primary:hover:not(:disabled),
 html.motion-reduced body.atmo-active .btn-secondary:hover:not(:disabled),
 html.motion-reduced body.atmo-active .btn-outline:hover:not(:disabled),
-html.motion-reduced body.atmo-active .icon-btn:hover,
-html.motion-reduced body.atmo-active .lobby-schedule-toggle:hover {
+html.motion-reduced body.atmo-active .icon-btn:hover {
   transform: none !important;
 }
 
@@ -2271,7 +2025,7 @@ body.atmo-active .nav-btn.active {
   border-bottom-color: var(--focus-ring);
 }
 
-/* 9.6 KPI Strip & Schedule Drawer Harmonization */
+/* 9.6 KPI Strip Harmonization */
 body.atmo-active #lobbyStats {
   background: rgba(244, 248, 248, 0.88);
   backdrop-filter: blur(8px);
@@ -2301,11 +2055,6 @@ body.atmo-active #lobbyStats {
 
 [data-theme="dark"] body.atmo-active #lobbyStats .kpi-cell:first-child .kpi-value {
   color: var(--primary-text) !important;
-}
-
-[data-theme="dark"] body.atmo-active .lobby-schedule-drawer {
-  border-color: var(--border-strong);
-  box-shadow: 0 12px 28px rgba(4, 8, 12, 0.46);
 }
 
 /* 9.7 Dashboard Progress Widget (Terrarium Light / Constellation Orrery Dark) */

@@ -146,12 +146,24 @@
   }
 
   /* -------------------- STORAGE & NORMALIZATION -------------------- */
+  function getStorageFacade() {
+    return window.Zincate && window.Zincate.Services && window.Zincate.Services.storage
+      ? window.Zincate.Services.storage
+      : null;
+  }
+
   function stateKey(subjectId) {
-    return `zincate_quiz_state_v2_${subjectId}`;
+    const facade = getStorageFacade();
+    return facade && typeof facade.stateStorageKey === 'function'
+      ? facade.stateStorageKey(subjectId)
+      : `zincate_quiz_state_v2_${subjectId}`;
   }
 
   function sessionKey(subjectId) {
-    return `zincate_quiz_session_v2_${subjectId}`;
+    const facade = getStorageFacade();
+    return facade && typeof facade.sessionStorageKey === 'function'
+      ? facade.sessionStorageKey(subjectId)
+      : `zincate_quiz_session_v2_${subjectId}`;
   }
 
   function defaultEssayState() {
@@ -224,6 +236,11 @@
 
   function loadEssayState(subjectId) {
     try {
+      const facade = getStorageFacade();
+      if (facade && typeof facade.readSubjectStateRaw === 'function') {
+        const parsed = facade.readSubjectStateRaw(subjectId);
+        return parsed ? normalizeEssayState(parsed) : defaultEssayState();
+      }
       const raw = localStorage.getItem(stateKey(subjectId));
       if (!raw) return defaultEssayState();
       return normalizeEssayState(JSON.parse(raw));
@@ -234,6 +251,11 @@
 
   function saveEssayState(subjectId, st) {
     try {
+      const facade = getStorageFacade();
+      if (facade && typeof facade.writeSubjectStateRaw === 'function') {
+        facade.writeSubjectStateRaw(subjectId, st);
+        return;
+      }
       localStorage.setItem(stateKey(subjectId), JSON.stringify(st));
     } catch {
       // Ignore quota error
@@ -243,13 +265,23 @@
   function saveEssaySessionDraft(subjectId) {
     if (!subjectId) return;
     try {
+      const facade = getStorageFacade();
       if (examSession && (examSession.status === 'active' || examSession.status === 'grading')) {
-        localStorage.setItem(sessionKey(subjectId), JSON.stringify({
+        const payload = {
           format: 'essay',
           exam: examSession
-        }));
+        };
+        if (facade && typeof facade.writeSubjectSessionRaw === 'function') {
+          facade.writeSubjectSessionRaw(subjectId, payload);
+        } else {
+          localStorage.setItem(sessionKey(subjectId), JSON.stringify(payload));
+        }
       } else {
-        localStorage.removeItem(sessionKey(subjectId));
+        if (facade && typeof facade.clearSubjectSession === 'function') {
+          facade.clearSubjectSession(subjectId);
+        } else {
+          localStorage.removeItem(sessionKey(subjectId));
+        }
       }
     } catch {
       // Ignore storage error
@@ -258,9 +290,13 @@
 
   function loadEssaySessionDraft(subjectId) {
     try {
-      const raw = localStorage.getItem(sessionKey(subjectId));
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
+      const facade = getStorageFacade();
+      const parsed = facade && typeof facade.readSubjectSessionRaw === 'function'
+        ? facade.readSubjectSessionRaw(subjectId)
+        : (() => {
+          const raw = localStorage.getItem(sessionKey(subjectId));
+          return raw ? JSON.parse(raw) : null;
+        })();
       if (parsed && parsed.format === 'essay' && parsed.exam) return parsed.exam;
       return null;
     } catch {
@@ -517,6 +553,14 @@
       saveEssayState(activeSubject.id, essayState);
       saveEssaySessionDraft(activeSubject.id);
     }
+    activeSubject = null;
+    examSession = null;
+  }
+
+  function resetRuntime() {
+    stopTimer();
+    examSession = null;
+    essayState = defaultEssayState();
     activeSubject = null;
   }
 
@@ -2268,7 +2312,8 @@
     generateClcMatrixExam,
     renderCurrentView,
     handleKeydown,
-    stopTimer
+    stopTimer,
+    resetRuntime
   };
   window.ZINCATE_ESSAY = essayApi;
   if (window.Zincate && window.Zincate.register) {

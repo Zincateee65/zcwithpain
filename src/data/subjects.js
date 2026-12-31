@@ -23,9 +23,9 @@ window.QUIZ_SUBJECTS = [
     legacyStorageKey: 'ptctnt_comm004_quiz_state_v1',
     legacySessionKey: 'ptctnt_comm004_quiz_sessions_v1',
     dataScripts: [
-      'data/chuong1_co_ban.js?v=4',
-      'data/chuong2_quy_trinh.js?v=4',
-      'data/chuong3_ke_hoach.js?v=4'
+      'data/chuong1_co_ban.js',
+      'data/chuong2_quy_trinh.js',
+      'data/chuong3_ke_hoach.js'
     ],
     bankSummary: { totalQuestions: 300 },
     questionTypes: ['mcq'],
@@ -150,10 +150,10 @@ window.QUIZ_SUBJECTS = [
     heroTitle: 'Ôn luyện Đánh giá trong giáo dục bám sát Ma trận 35 MCQ + 3 Đ/S',
     heroLead: 'Cấu trúc đề gồm 35 câu Trắc nghiệm nhiều lựa chọn (0,20đ/câu = 7,00đ) và 3 câu Đúng/Sai tình huống sư phạm (tối đa 1,00đ/câu theo thang lũy tiến Bộ GD&ĐT: 0,10 / 0,25 / 0,50 / 1,00đ = 3,00đ).',
     dataScripts: [
-      'data/dggd/chuong1.js?v=5',
-      'data/dggd/chuong2.js?v=5',
-      'data/dggd/chuong3.js?v=5',
-      'data/dggd/phan2_dung_sai.js?v=5'
+      'data/dggd/chuong1.js',
+      'data/dggd/chuong2.js',
+      'data/dggd/chuong3.js',
+      'data/dggd/phan2_dung_sai.js'
     ],
     bankSummary: { totalQuestions: 420 },
     questionTypes: ['mcq', 'true_false_group'],
@@ -283,19 +283,19 @@ window.QUIZ_SUBJECTS = [
     heroTitle: 'Ôn luyện Tư tưởng Hồ Chí Minh bám sát 6 Chương & Chùm ngữ liệu',
     heroLead: 'Ngân hàng 850 câu hỏi gồm 638 câu trắc nghiệm độc lập và 53 chùm ngữ liệu nguyên văn trọng tâm (212 câu).',
     dataScripts: [
-      'data/tthcm/chuong1.js?v=4',
-      'data/tthcm/chuong2.js?v=4',
-      'data/tthcm/chuong3.js?v=4',
-      'data/tthcm/chuong4.js?v=4',
-      'data/tthcm/chuong5.js?v=4',
-      'data/tthcm/chuong6.js?v=4',
-      'data/tthcm/chum_ngu_lieu.js?v=5',
-      'data/tthcm/chum_ngu_lieu_mo_rong_1.js?v=4',
-      'data/tthcm/chum_ngu_lieu_mo_rong_2.js?v=4',
-      'data/tthcm/chum_ngu_lieu_mo_rong_3.js?v=4',
-      'data/tthcm/chum_ngu_lieu_mo_rong_4.js?v=4',
-      'data/tthcm/chum_ngu_lieu_mo_rong_5.js?v=4',
-      'data/tthcm/chum_ngu_lieu_mo_rong_6.js?v=4'
+      'data/tthcm/chuong1.js',
+      'data/tthcm/chuong2.js',
+      'data/tthcm/chuong3.js',
+      'data/tthcm/chuong4.js',
+      'data/tthcm/chuong5.js',
+      'data/tthcm/chuong6.js',
+      'data/tthcm/chum_ngu_lieu.js',
+      'data/tthcm/chum_ngu_lieu_mo_rong_1.js',
+      'data/tthcm/chum_ngu_lieu_mo_rong_2.js',
+      'data/tthcm/chum_ngu_lieu_mo_rong_3.js',
+      'data/tthcm/chum_ngu_lieu_mo_rong_4.js',
+      'data/tthcm/chum_ngu_lieu_mo_rong_5.js',
+      'data/tthcm/chum_ngu_lieu_mo_rong_6.js'
     ],
     bankSummary: { totalQuestions: 850 },
     questionTypes: ['mcq', 'passage_cluster'],
@@ -551,11 +551,11 @@ window.QUIZ_SUBJECTS = [
     heroLead: 'Ngân hàng 485 câu trắc nghiệm 4 phương án A–D (410 câu chuẩn đề cương + 75 câu Vận dụng cao) phủ trọn 5 chương và 15 bài học từ năm 1930 đến nay.',
     subUnitLabel: 'bài',
     dataScripts: [
-      'data/lsd/chuong0_nhap_mon.js?v=3',
-      'data/lsd/chuong1_1930_1945.js?v=3',
-      'data/lsd/chuong2_1945_1975.js?v=3',
-      'data/lsd/chuong3_1975_nay.js?v=3',
-      'data/lsd/chuong4_tong_ket.js?v=3'
+      'data/lsd/chuong0_nhap_mon.js',
+      'data/lsd/chuong1_1930_1945.js',
+      'data/lsd/chuong2_1945_1975.js',
+      'data/lsd/chuong3_1975_nay.js',
+      'data/lsd/chuong4_tong_ket.js'
     ],
     bankSummary: { totalQuestions: 750 },
     questionTypes: ['mcq'],
@@ -708,9 +708,9 @@ window.QUIZ_SUBJECTS = [
     subjectFormat: 'essay',
     status: 'ready',
     dataScripts: [
-      'data/ppdh1/theory_41.js?v=2',
-      'data/ppdh1/practical_q4.js?v=2',
-      'data/ppdh1/past_exams.js?v=1'
+      'data/ppdh1/theory_41.js',
+      'data/ppdh1/practical_q4.js',
+      'data/ppdh1/past_exams.js'
     ],
     bankSummary: { theoryTotal: 41, q4Total: 22 },
     accent: '#1b365d',
@@ -822,13 +822,13 @@ window.QUIZ_SUBJECTS = [
     accentVar: 'var(--accent)',
     dataKeys: ['math211a'],
     dataScripts: [
-      'data/math211a/concepts.js?v=4',
-      'data/math211a/algorithms.js?v=3',
-      'data/math211a/examples.js?v=2',
-      'data/math211a/calc_exercises.js?v=1',
-      'data/math211a/proof_exercises.js?v=1',
-      'data/math211a/past_exams.js?v=1',
-      'data/math211a/exam_bank.js?v=1'
+      'data/math211a/concepts.js',
+      'data/math211a/algorithms.js',
+      'data/math211a/examples.js',
+      'data/math211a/calc_exercises.js',
+      'data/math211a/proof_exercises.js',
+      'data/math211a/past_exams.js',
+      'data/math211a/exam_bank.js'
     ],
     bankSummary: { conceptTotal: 35, exTotal: 63, totalItems: 142 },
     examConfig: {

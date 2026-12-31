@@ -18,11 +18,6 @@
   var H = C.helpers;
   var pendingPostRouteSync = false;
 
-  function getSchedule() {
-    return global.Zincate && global.Zincate.Features &&
-           global.Zincate.Features.subjects && global.Zincate.Features.subjects.schedule;
-  }
-
   function syncCanvasState() {
     if (!NS.canvas || typeof NS.canvas.syncState !== 'function') return;
     var rtBusy = Boolean(NS.routeTransition && NS.routeTransition.isRouteTransitionBusy());
@@ -132,7 +127,6 @@
       }
       syncCanvasState();
       if (NS.widgets) {
-        NS.widgets.syncSchedulePlacement();
         NS.widgets.syncMenuState();
         if (typeof NS.widgets.syncDecorVisibility === 'function') NS.widgets.syncDecorVisibility();
       }
@@ -171,7 +165,6 @@
     }
 
     if (NS.widgets) {
-      NS.widgets.syncSchedulePlacement();
       NS.widgets.syncMenuState();
     }
     syncViewState();
@@ -343,9 +336,6 @@
       if (document.hidden) {
         if (NS.routeTransition) NS.routeTransition.cancelRouteTransition({ commitPending: true });
         if (NS.themeTransition) NS.themeTransition.cancelThemeTransition();
-      } else {
-        var sched = getSchedule();
-        if (sched) sched.renderExamCountdown();
       }
       syncCanvasState();
     });
@@ -383,13 +373,6 @@
       S.browserPrinting = false;
       syncCanvasState();
     });
-
-    S.countdownTimer = global.setInterval(function () {
-      if (!document.hidden) {
-        var sched = getSchedule();
-        if (sched) sched.renderExamCountdown();
-      }
-    }, 60000);
   }
 
   function init() {

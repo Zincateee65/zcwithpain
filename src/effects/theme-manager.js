@@ -128,7 +128,6 @@
       }
 
       if (widgets) {
-        if (typeof widgets.syncSchedulePlacement === 'function') widgets.syncSchedulePlacement();
         if (typeof widgets.syncMenuState === 'function') widgets.syncMenuState();
       }
 

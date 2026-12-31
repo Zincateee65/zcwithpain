@@ -14,127 +14,14 @@
   var getActiveViewId = H.getActiveViewId;
   var isReducedMotionActive = H.isReducedMotionActive;
   var isInAppReducedMotion = H.isInAppReducedMotion;
-  var EXAM_SCHEDULE = C.EXAM_SCHEDULE;
   var MODE_META = C.MODE_META;
   var ORNAMENT_BY_CODE = C.ORNAMENT_BY_CODE;
-
-  function computeExamCountdown() {
-    var now = Date.now();
-    var nextIdx = -1;
-    var activeIdx = -1;
-    for (var i = 0; i < EXAM_SCHEDULE.length; i++) {
-      var sMs = Date.parse(EXAM_SCHEDULE[i].start);
-      var eMs = Date.parse(EXAM_SCHEDULE[i].end);
-      if (now >= sMs && now <= eMs) {
-        activeIdx = i;
-        break;
-      }
-      if (now < sMs && nextIdx === -1) {
-        nextIdx = i;
-      }
-    }
-
-    var pillText = '';
-    if (activeIdx !== -1) {
-      var ae = EXAM_SCHEDULE[activeIdx];
-      pillText = 'Đang thi: ' + ae.name + ' (' + ae.displayTime + ')';
-    } else if (nextIdx !== -1) {
-      var ne = EXAM_SCHEDULE[nextIdx];
-      var diffMs = Date.parse(ne.start) - now;
-      var totalMin = Math.max(0, Math.floor(diffMs / 60000));
-      var days = Math.floor(totalMin / 1440);
-      var hours = Math.floor((totalMin % 1440) / 60);
-      var mins = totalMin % 60;
-      var prefix = days > 0
-        ? ('Còn ' + days + ' ngày ' + hours + ' giờ')
-        : ('Còn ' + hours + ' giờ ' + mins + ' phút');
-      pillText = prefix + ' • ' + ne.name + ' (' + ne.displayTime + ')';
-    } else {
-      pillText = 'Đã hoàn thành 7 môn thi! Chúc mừng năm mới 2027!';
-    }
-
-    return { pillText: pillText, activeIdx: activeIdx, nextIdx: nextIdx, now: now };
-  }
-
-  function renderExamCountdown() {
-    var textEl = document.getElementById('xmasExamCountdownText');
-    var listEl = document.getElementById('xmasScheduleList');
-    if (!textEl && !listEl) return;
-
-    var info = computeExamCountdown();
-    if (textEl) textEl.textContent = info.pillText;
-
-    if (listEl) {
-      var doneFlags = [];
-      for (var d = 0; d < EXAM_SCHEDULE.length; d++) {
-        doneFlags.push(info.now > Date.parse(EXAM_SCHEDULE[d].end) ? '1' : '0');
-      }
-      var sig = info.activeIdx + '|' + info.nextIdx + '|' + doneFlags.join('');
-      if (listEl.dataset.scheduleSig !== sig || listEl.children.length === 0) {
-        listEl.dataset.scheduleSig = sig;
-        listEl.textContent = '';
-        for (var i = 0; i < EXAM_SCHEDULE.length; i++) {
-          var ex = EXAM_SCHEDULE[i];
-          var eMs = Date.parse(ex.end);
-          var isDone = info.now > eMs;
-          var isActive = i === info.activeIdx;
-          var isNext = i === info.nextIdx;
-
-          var li = document.createElement('li');
-          li.className = 'xmas-schedule-item' + (isNext || isActive ? ' is-next' : '') + (isDone ? ' is-done' : '');
-
-          var infoDiv = document.createElement('div');
-          infoDiv.className = 'xmas-schedule-info';
-
-          var nameSpan = document.createElement('span');
-          nameSpan.className = 'xmas-schedule-name';
-          if (ex.subjectId) {
-            var a = document.createElement('a');
-            a.href = '#/' + ex.subjectId;
-            a.textContent = ex.name;
-            (function (subjRoute) {
-              a.addEventListener('click', function (ev) {
-                if (window.ZINCATE_ROUTER && typeof window.ZINCATE_ROUTER.navigateHash === 'function') {
-                  ev.preventDefault();
-                  window.ZINCATE_ROUTER.navigateHash(subjRoute);
-                }
-              });
-            })('#/' + ex.subjectId);
-            nameSpan.appendChild(a);
-          } else {
-            nameSpan.textContent = ex.name;
-          }
-          var timeSpan = document.createElement('span');
-          timeSpan.className = 'xmas-schedule-time';
-          timeSpan.textContent = ex.displayTime;
-
-          infoDiv.appendChild(nameSpan);
-          infoDiv.appendChild(timeSpan);
-
-          var badge = document.createElement('span');
-          badge.className = 'xmas-schedule-badge';
-          if (isDone) badge.textContent = 'Đã thi';
-          else if (isActive) badge.textContent = 'Đang thi';
-          else if (isNext) badge.textContent = 'Môn tiếp theo';
-          else {
-            var dLeft = Math.max(0, Math.ceil((Date.parse(ex.start) - info.now) / 86400000));
-            badge.textContent = 'Còn ' + dLeft + ' ngày';
-          }
-
-          li.appendChild(infoDiv);
-          li.appendChild(badge);
-          listEl.appendChild(li);
-        }
-      }
-    }
-  }
 
   function injectHeroPanorama() {
     if (document.getElementById('xmasHeroPanorama')) {
       S.heroPanoramaEl = document.getElementById('xmasHeroPanorama');
       S.heroLightSvgEl = document.getElementById('xmasHeroSvgLight');
       S.heroDarkSvgEl = document.getElementById('xmasHeroSvgDark');
-      renderExamCountdown();
       NS.scenes.syncHeroViewBox();
       return;
     }
@@ -168,127 +55,12 @@
     sub.className = 'xmas-hero-sub';
     sub.textContent = 'Chọn học phần để luyện tập & thi thử chuẩn ma trận — chúc mùa thi kết thúc học phần thật vững vàng.';
 
-    var cdWrap = document.createElement('div');
-    cdWrap.className = 'xmas-exam-countdown';
-
-    var cdRow = document.createElement('div');
-    cdRow.className = 'xmas-countdown-row';
-
-    var pill = document.createElement('div');
-    pill.className = 'xmas-countdown-pill';
-    pill.setAttribute('role', 'status');
-    pill.setAttribute('aria-live', 'polite');
-
-    var calSvg = svgEl('svg', {
-      viewBox: '0 0 24 24', width: '18', height: '18', fill: 'none',
-      stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round',
-      'stroke-linejoin': 'round', 'aria-hidden': 'true'
-    });
-    calSvg.appendChild(svgEl('rect', { x: '3', y: '4', width: '18', height: '18', rx: '2' }));
-    calSvg.appendChild(svgEl('line', { x1: '16', y1: '2', x2: '16', y2: '6' }));
-    calSvg.appendChild(svgEl('line', { x1: '8', y1: '2', x2: '8', y2: '6' }));
-    calSvg.appendChild(svgEl('line', { x1: '3', y1: '10', x2: '21', y2: '10' }));
-
-    var cdText = document.createElement('span');
-    cdText.id = 'xmasExamCountdownText';
-    pill.appendChild(calSvg);
-    pill.appendChild(cdText);
-
-    var toggleSched = document.createElement('button');
-    toggleSched.type = 'button';
-    toggleSched.id = 'xmasScheduleToggle';
-    toggleSched.className = 'xmas-schedule-toggle';
-    toggleSched.setAttribute('aria-expanded', 'false');
-    toggleSched.setAttribute('aria-controls', 'xmasScheduleDrawer');
-
-    var toggleSchedLabel = document.createElement('span');
-    toggleSchedLabel.className = 'xmas-schedule-toggle-label';
-    toggleSchedLabel.textContent = 'Lịch thi (7 môn)';
-
-    var toggleSchedChevron = svgEl('svg', {
-      'class': 'xmas-schedule-chevron',
-      viewBox: '0 0 16 16',
-      width: '14',
-      height: '14',
-      fill: 'none',
-      stroke: 'currentColor',
-      'stroke-width': '2',
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round',
-      'aria-hidden': 'true'
-    });
-    toggleSchedChevron.appendChild(svgEl('path', { d: 'M4 6l4 4 4-4' }));
-
-    toggleSched.appendChild(toggleSchedLabel);
-    toggleSched.appendChild(toggleSchedChevron);
-
-    cdRow.appendChild(pill);
-    cdRow.appendChild(toggleSched);
-    cdWrap.appendChild(cdRow);
-
     copy.appendChild(eyebrow);
     copy.appendChild(h1);
     copy.appendChild(sub);
-    copy.appendChild(cdWrap);
     panorama.appendChild(copy);
 
-    var drawer = document.createElement('div');
-    drawer.id = 'xmasScheduleDrawer';
-    drawer.className = 'xmas-schedule-drawer';
-    drawer.hidden = true;
-
-    var dHead = document.createElement('div');
-    dHead.className = 'xmas-schedule-head';
-    var dTitle = document.createElement('strong');
-    dTitle.textContent = 'Lịch thi kết thúc học phần';
-    var dClose = document.createElement('button');
-    dClose.type = 'button';
-    dClose.className = 'btn btn-ghost btn-sm';
-    dClose.textContent = 'Thu gọn';
-    function setScheduleDrawerOpen(nextOpen, returnFocus) {
-      toggleSched.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-      toggleSchedLabel.textContent = nextOpen ? 'Ẩn lịch thi' : 'Lịch thi (7 môn)';
-      var motion = window.ZINCATE_MOTION;
-      if (nextOpen) {
-        if (motion && typeof motion.openDropdown === 'function') motion.openDropdown(drawer);
-        else {
-          drawer.classList.remove('is-closing');
-          drawer.hidden = false;
-          drawer.classList.add('is-open');
-        }
-      } else {
-        if (motion && typeof motion.closeDropdown === 'function') {
-          motion.closeDropdown(drawer, function () {
-            if (returnFocus) toggleSched.focus();
-          });
-        } else {
-          drawer.classList.remove('is-open', 'is-closing');
-          drawer.hidden = true;
-          if (returnFocus) toggleSched.focus();
-        }
-      }
-    }
-
-    dClose.addEventListener('click', function () {
-      setScheduleDrawerOpen(false, true);
-    });
-    dHead.appendChild(dTitle);
-    dHead.appendChild(dClose);
-
-    var list = document.createElement('ul');
-    list.id = 'xmasScheduleList';
-    list.className = 'xmas-schedule-list';
-
-    drawer.appendChild(dHead);
-    drawer.appendChild(list);
-
-    toggleSched.addEventListener('click', function () {
-      var isOpen = toggleSched.getAttribute('aria-expanded') === 'true';
-      setScheduleDrawerOpen(!isOpen, false);
-    });
-
     container.appendChild(panorama);
-    container.appendChild(drawer);
 
     if (kpiStrip && kpiStrip.parentNode === masthead) {
       masthead.insertBefore(container, kpiStrip);
@@ -297,7 +69,6 @@
     }
     S.heroPanoramaEl = container;
     NS.scenes.syncHeroViewBox();
-    renderExamCountdown();
     if (window.ZINCATE_MOTION && typeof window.ZINCATE_MOTION.initHeroAmbient === 'function') {
       window.ZINCATE_MOTION.initHeroAmbient();
     }
@@ -476,13 +247,19 @@
       }
     }
 
-    // Fallback to localStorage state directly
+    // Fallback to Storage Facade
+    var storageSvc = window.Zincate && window.Zincate.Services && window.Zincate.Services.storage;
+    var dataSvc = window.Zincate && window.Zincate.Services && window.Zincate.Services.data;
     try {
-      var raw = window.localStorage.getItem('zincate_quiz_' + subjId + '_state_v1');
-      if (raw) {
-        var st = JSON.parse(raw);
-        var ans = st && st.progress ? Object.keys(st.progress).length : 0;
-        var bankTotal = (window.QUIZ_DATA && window.QUIZ_DATA[subjId]) ? window.QUIZ_DATA[subjId].length : 0;
+      var st = storageSvc && typeof storageSvc.loadSubjectState === 'function'
+        ? storageSvc.loadSubjectState(subjId)
+        : null;
+      if (st) {
+        var ans = st.progress ? Object.keys(st.progress).length : 0;
+        var bank = dataSvc && typeof dataSvc.getSubjectBank === 'function' ? dataSvc.getSubjectBank(subjId) : null;
+        var bankTotal = bank
+          ? bank.allQuestions.length
+          : ((window.QUIZ_DATA && Array.isArray(window.QUIZ_DATA[subjId])) ? window.QUIZ_DATA[subjId].length : 0);
         if (bankTotal > 0) {
           return {
             done: Math.min(ans, bankTotal),
@@ -906,8 +683,6 @@
 
 
   window.Zincate.register('Effects.seasonal.widgets', {
-    computeExamCountdown,
-    renderExamCountdown,
     injectHeroPanorama,
     decorateSubjectCards,
     readRealDashboardProgress,

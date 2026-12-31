@@ -33,7 +33,6 @@
       ? global.matchMedia('(prefers-reduced-motion: reduce)')
       : null,
     resizeTimer: null,
-    countdownTimer: null,
     // Shared DOM refs
     toggleWrapEl: null,
     toggleBtnEl: null,
@@ -47,7 +46,6 @@
     heroSubEl: null,
     heroLightSvgEl: null,
     heroDarkSvgEl: null,
-    offScheduleHostEl: null,
     logoOrnamentEl: null,
     topbarDecorEl: null,
     footerSceneEl: null

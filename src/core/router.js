@@ -6,7 +6,7 @@
   'use strict';
 
   const S = window.Zincate.State;
-  const { $ } = window.Zincate.Utils.dom;
+  const { $, el } = window.Zincate.Utils.dom;
   const { SUBJECT_MAP, getSubjectBank, isEssaySubject, isMathProofSubject, isCustomEngineSubject, isSubjectReady, isSubjectDataLoaded, ensureSubjectDataLoaded } = window.Zincate.Services.data;
   let routeLoadSeq = 0;
   const storage = () => window.Zincate.Services.storage;
@@ -267,9 +267,7 @@
     if (mainEl) mainEl.classList.toggle('has-split-view', Boolean(hasSplit));
   }
 
-  function activateSubjectContext(subjectId) {
-    if (S.activeSubjectId === subjectId && S.activeSubject && (S.activeBank || isCustomEngineSubject(S.activeSubject))) return;
-
+  function deactivateCurrentSubject() {
     if (S.activeSubjectId && !S.isPreviewMode) {
       if (isEssaySubject(S.activeSubject) && window.ZINCATE_ESSAY) {
         window.ZINCATE_ESSAY.deactivate();
@@ -281,6 +279,74 @@
         storage().saveSessionDrafts();
       }
     }
+    S.activeSubjectId = null;
+    S.activeSubject = null;
+    S.activeBank = null;
+    S.resetRuntimeSessions();
+  }
+
+  function renderSubjectLoadingView(subj) {
+    const viewEl = $('view-loading');
+    if (!viewEl) return;
+    viewEl.textContent = '';
+
+    const shell = el('div', 'subject-loading-shell');
+    const statusCard = el('div', 'loading-status-card');
+    statusCard.setAttribute('role', 'status');
+    statusCard.setAttribute('aria-live', 'polite');
+
+    const spinner = el('span', 'loading-spinner');
+    spinner.setAttribute('aria-hidden', 'true');
+    statusCard.appendChild(spinner);
+
+    const copy = el('div', 'loading-status-copy');
+    const topRow = el('div', 'loading-status-meta');
+    topRow.appendChild(el('span', 'pill pill-neutral', subj.code));
+    topRow.appendChild(el('span', 'loading-status-eyebrow', 'Đang tải dữ liệu học phần'));
+    copy.appendChild(topRow);
+    copy.appendChild(el('h1', 'loading-status-title', `Đang mở ${subj.title}...`));
+    copy.appendChild(el('p', 'muted loading-status-sub', 'Đang nạp ngân hàng câu hỏi, ma trận đề thi và tài nguyên học liệu. Vui lòng chờ giây lát.'));
+    statusCard.appendChild(copy);
+    shell.appendChild(statusCard);
+
+    const heroSkel = el('div', 'skeleton-hero-card');
+    heroSkel.setAttribute('aria-hidden', 'true');
+    const heroLeft = el('div', 'skeleton-hero-left');
+    heroLeft.appendChild(el('div', 'skeleton-line is-eyebrow'));
+    heroLeft.appendChild(el('div', 'skeleton-line is-title'));
+    heroLeft.appendChild(el('div', 'skeleton-line is-title-short'));
+    const btnRow = el('div', 'skeleton-btn-row');
+    btnRow.appendChild(el('div', 'skeleton-pill is-lg'));
+    btnRow.appendChild(el('div', 'skeleton-pill is-md'));
+    heroLeft.appendChild(btnRow);
+    heroSkel.appendChild(heroLeft);
+
+    const heroRight = el('div', 'skeleton-hero-stats');
+    for (let i = 0; i < 4; i++) {
+      heroRight.appendChild(el('div', 'skeleton-stat'));
+    }
+    heroSkel.appendChild(heroRight);
+    shell.appendChild(heroSkel);
+
+    const gridSkel = el('div', 'skeleton-topics-grid');
+    gridSkel.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 3; i++) {
+      const card = el('div', 'skeleton-topic-card');
+      card.appendChild(el('div', 'skeleton-line is-chip'));
+      card.appendChild(el('div', 'skeleton-line is-card-title'));
+      card.appendChild(el('div', 'skeleton-line is-body'));
+      card.appendChild(el('div', 'skeleton-line is-body-short'));
+      gridSkel.appendChild(card);
+    }
+    shell.appendChild(gridSkel);
+
+    viewEl.appendChild(shell);
+  }
+
+  function activateSubjectContext(subjectId) {
+    if (S.activeSubjectId === subjectId && S.activeSubject && (S.activeBank || isCustomEngineSubject(S.activeSubject))) return;
+
+    deactivateCurrentSubject();
 
     const subj = SUBJECT_MAP.get(subjectId);
     S.activeSubjectId = subjectId;
@@ -307,22 +373,8 @@
   }
 
   function deactivateToLobby() {
-    if (S.activeSubjectId && !S.isPreviewMode) {
-      if (isEssaySubject(S.activeSubject) && window.ZINCATE_ESSAY) {
-        window.ZINCATE_ESSAY.deactivate();
-      } else if (isMathProofSubject(S.activeSubject) && window.ZINCATE_MATH_PROOF) {
-        window.ZINCATE_MATH_PROOF.deactivate();
-      } else {
-        examEngine().pauseExamTimer();
-        storage().saveSubjectState(S.activeSubjectId, S.subjectState);
-        storage().saveSessionDrafts();
-      }
-    }
+    deactivateCurrentSubject();
     S.isPreviewMode = false;
-    S.activeSubjectId = null;
-    S.activeSubject = null;
-    S.activeBank = null;
-    S.resetRuntimeSessions();
     updateNavBadge();
   }
 
@@ -430,15 +482,11 @@
         navigateHash('#/', { immediate: true });
         return;
       }
-      if (S.activeSubjectId) {
-        examEngine().pauseExamTimer();
-        storage().saveSubjectState(S.activeSubjectId, S.subjectState);
-        storage().saveSessionDrafts();
-      }
-      S.activeSubjectId = null;
-      S.activeSubject = null;
-      S.activeBank = null;
+      deactivateCurrentSubject();
       S.isPreviewMode = true;
+      toggleEssayDomMode(false);
+      updateMainSplitContainer(false);
+      updateNavBadge();
       updateShellChrome('preview', subj);
       activateViewSection('preview');
       previewUi().initPreviewSession(subj, samples);
@@ -465,6 +513,14 @@
       return;
     }
 
+    deactivateCurrentSubject();
+    S.isPreviewMode = false;
+    updateShellChrome('subject', subj);
+    updateMainSplitContainer(false);
+    renderSubjectLoadingView(subj);
+    activateViewSection('loading');
+    window.scrollTo({ top: 0 });
+
     ensureSubjectDataLoaded(subj.id)
       .then(() => {
         if (seq !== routeLoadSeq) return;
@@ -488,7 +544,9 @@
     updateShellChrome,
     updateMainSplitContainer,
     activateSubjectContext,
+    deactivateCurrentSubject,
     deactivateToLobby,
+    renderSubjectLoadingView,
     activateViewSection,
     handleHashChange
   });
