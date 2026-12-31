@@ -1,6 +1,6 @@
 /* ==========================================================================
    POLI202 — Tư tưởng Hồ Chí Minh | Chương II: Cơ sở, quá trình hình thành và phát triển TTHCM [TRỌNG TÂM]
-   Tổng số: 99 câu (pdf-500: 69 | generated: 30)
+   Tổng số: 133 câu (Sách trắc nghiệm tư tưởng hồ chí minh: 50 | legacy: 83)
    Classic Script — Zero bundler / Zero ES modules / Zero fetch
    ========================================================================== */
 
@@ -8,48 +8,6 @@ window.QUIZ_DATA = window.QUIZ_DATA || {};
 window.QUIZ_DATA.tthcm = window.QUIZ_DATA.tthcm || [];
 
 window.QUIZ_DATA.tthcm.push(
-  {
-    "id": "TTHCM-C2-001",
-    "topic": "chuong2",
-    "sub": "co-so-li-luan",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "Truyền thống quý báu nhất của dân tộc Việt Nam được Hồ Chí Minh kế thừa và phát triển là gì?",
-    "options": [
-      "Tinh thần hiếu học",
-      "Cần cù lao động",
-      "Chủ nghĩa yêu nước",
-      "Lòng nhân ái"
-    ],
-    "answer": 2,
-    "explanation": "Chủ nghĩa yêu nước là sợi chỉ đỏ xuyên suốt lịch sử dựng nước và giữ nước của dân tộc Việt Nam, trở thành giá trị truyền thống quý báu nhất và là động lực đầu tiên thúc đẩy Nguyễn Tất Thành ra đi tìm đường cứu nước. Các truyền thống như lòng nhân ái, cần cù lao động hay tinh thần hiếu học đều quan trọng nhưng không mang tính chi phối mạnh mẽ bằng chủ nghĩa yêu nước trong bước ngoặt giải phóng dân tộc."
-  },
-  {
-    "id": "TTHCM-C2-002",
-    "topic": "chuong2",
-    "sub": "co-so-thuc-tien",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "moc-lich-su",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "Hồ Chí Minh thành lập Hội Việt Nam cách mạng thanh niên vào năm nào?",
-    "options": [
-      "Năm 1924",
-      "Năm 1925",
-      "Năm 1930",
-      "Năm 1927"
-    ],
-    "answer": 1,
-    "explanation": "Tháng 6/1925, tại Quảng Châu (Trung Quốc), Nguyễn Ái Quốc thành lập Hội Việt Nam Cách mạng Thanh niên nhằm truyền bá lý luận Mác – Lênin và đào tạo cán bộ chuẩn bị cho sự ra đời của Đảng. Không nên nhầm với năm 1924 (Người từ Liên Xô về Quảng Châu), năm 1927 (xuất bản tác phẩm Đường Kách mệnh) hay năm 1930 (thành lập Đảng Cộng sản Việt Nam)."
-  },
   {
     "id": "TTHCM-C2-003",
     "topic": "chuong2",
@@ -59,7 +17,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Tìm phương án SAI. Trong 10 năm đầu (1911-1920) của quá trình bôn ba tìm đường cứu nước. Nguyễn Ái Quốc đã:",
     "options": [
@@ -80,7 +38,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Điều nào sau đây KHÔNG thuộc về nguồn gốc của Tư tưởng Hồ Chí Minh?",
     "options": [
@@ -101,7 +59,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Tìm phương án SAI. Một trong những nguồn gốc của Tư tưởng Hồ Chí Minh là tiếp thu văn hóa phương Đông. Cụ thể là:",
     "options": [
@@ -122,7 +80,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Điều nào sau đây KHÔNG thuộc về nguồn gốc của Tư tưởng Hồ Chí Minh?",
     "options": [
@@ -143,7 +101,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Hồ Chí Minh tiếp xúc với lý tưởng tự do, bình đẳng, bác ái vào khoảng thời gian nào? ở đâu?",
     "options": [
@@ -156,27 +114,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Năm 1905, khi theo học tại Trường Tiểu học Pháp – Việt ở thành phố Vinh, Nguyễn Tất Thành lần đầu tiếp xúc với khẩu hiệu “Tự do – Bình đẳng – Bác ái” của cách mạng Pháp, từ đó nảy sinh khát vọng tìm hiểu bản chất thật sự của văn minh phương Tây. Các mốc còn lại không đúng thời điểm tiếp xúc đầu tiên: Người học Quốc học Huế giai đoạn 1907–1908 và dạy học tại trường Dục Thanh (Phan Thiết) năm 1910."
   },
   {
-    "id": "TTHCM-C2-008",
-    "topic": "chuong2",
-    "sub": "co-so-thuc-tien",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "Hồ Chí Minh đã từng dạy học ở ngôi trường nào?",
-    "options": [
-      "Trường Quốc học tại kinh đô Huế",
-      "Trường Dục Thanh tại Phan Thiết",
-      "Trường Tiểu học Đông Ba tại Huế",
-      "Trường Tiểu học Pháp – Việt ở Vinh"
-    ],
-    "answer": 1,
-    "explanation": "Trước khi vào Sài Gòn chuẩn bị ra đi tìm đường cứu nước, từ tháng 9/1910 đến đầu năm 1911, Nguyễn Tất Thành đã dạy học tại Trường Dục Thanh (Phan Thiết, Bình Thuận) do các sĩ phu yêu nước sáng lập. Ba ngôi trường còn lại (Pháp – Việt ở Vinh, Đông Ba ở Huế và Quốc học Huế) đều là nơi Người từng theo học, không phải nơi dạy học."
-  },
-  {
     "id": "TTHCM-C2-009",
     "topic": "chuong2",
     "sub": "co-so-li-luan",
@@ -185,7 +122,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Nguồn gốc hình thành Tư tưởng Hồ Chí Minh:",
     "options": [
@@ -206,7 +143,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Hồ Chí Minh ra đi tìm đường cứu nước vào năm nào?",
     "options": [
@@ -227,7 +164,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Tư tưởng Hồ Chí Minh về con đường cách mạng Việt Nam được hình thành cơ bản vào năm nào?",
     "options": [
@@ -248,7 +185,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Trong quá trình hoạt động cách mạng từ năm 1920 đến năm 1945, Hồ Chí Minh bị bắt vào tù mấy lần?",
     "options": [
@@ -269,7 +206,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Hồ Chí Minh bắt đầu viết bản Di chúc lịch sử vào thời gian nào?",
     "options": [
@@ -290,7 +227,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Nguyễn Tất Thành (Hồ Chí Minh) từ Anh trở lại Pháp vào năm nào?",
     "options": [
@@ -303,48 +240,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Cuối năm 1917, giữa lúc Chiến tranh thế giới thứ nhất đi vào giai đoạn quyết định và Cách mạng Tháng Mười Nga vừa bùng nổ, Nguyễn Tất Thành rời nước Anh trở lại Pháp để trực tiếp hoạt động trong phong trào công nhân và Việt kiều tại Paris. Các mốc 1913–1914 là giai đoạn Người còn làm việc, tự học ở Anh, còn cuối năm 1918 chiến tranh mới kết thúc."
   },
   {
-    "id": "TTHCM-C2-015",
-    "topic": "chuong2",
-    "sub": "co-so-thuc-tien",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "moc-lich-su",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "Lăng Chủ tịch Hồ Chí Minh được khởi công xây dựng và khánh thành vào thời gian nào, ở đâu?",
-    "options": [
-      "29/8/1973 và 19/5/1975 ở Ba Đình, Hà Nội",
-      "19/5/1973 và 29/8/1975 ở Ba Đình, Hà Nội",
-      "02/9/1973 và 29/8/1975 ở Ba Đình, Hà Nội",
-      "29/8/1973 và 29/8/1975 ở Ba Đình, Hà Nội"
-    ],
-    "answer": 2,
-    "explanation": "Lăng Chủ tịch Hồ Chí Minh tại Quảng trường Ba Đình (Hà Nội) được khởi công xây dựng ngày 02/9/1973 và khánh thành vào ngày 29/8/1975, ngay trước dịp kỷ niệm 30 năm Quốc khánh nước Việt Nam Dân chủ Cộng hòa. Các phương án khác cố tình hoán đổi ngày sinh nhật Bác (19/5) với ngày khởi công hoặc ngày khánh thành để gây nhiễu."
-  },
-  {
-    "id": "TTHCM-C2-016",
-    "topic": "chuong2",
-    "sub": "co-so-li-luan",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "Theo Hồ Chí Minh, ưu điểm lớn nhất của học thuyết Khổng Tử là gì?",
-    "options": [
-      "Sự tu dưỡng đạo đức cá nhân",
-      "Tư tưởng đề cao chính danh",
-      "Quản lý xã hội bằng đạo đức",
-      "Khuyến khích tinh thần hiếu học"
-    ],
-    "answer": 0,
-    "explanation": "Khi trao đổi với báo chí quốc tế về các học thuyết lớn, Hồ Chí Minh nhận xét: “Học thuyết Khổng Tử có ưu điểm là sự tu dưỡng đạo đức cá nhân”. Dù Người cũng trân trọng tinh thần hiếu học hay đạo đức trong cai trị của Nho giáo, “sự tu dưỡng đạo đức cá nhân” mới là điểm ưu việt lớn nhất được Người đích thân khẳng định."
-  },
-  {
     "id": "TTHCM-C2-017",
     "topic": "chuong2",
     "sub": "co-so-li-luan",
@@ -353,7 +248,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Theo Hồ Chí Minh, ưu điểm lớn nhất của Tôn giáo Giêsu là gì?",
     "options": [
@@ -374,7 +269,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Theo Hồ Chí Minh, ưu điểm lớn nhất của chủ nghĩa Tam dân của Tôn Trung Sơn là gì?",
     "options": [
@@ -395,7 +290,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Theo Hồ Chí Minh, ưu điểm lớn nhất của chủ nghĩa Mác – Lênin là gì?",
     "options": [
@@ -416,7 +311,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Hồ Chí Minh đến Liên Xô lần đầu vào năm nào?",
     "options": [
@@ -437,7 +332,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Hồ Chí Minh tiếp thu những yếu tố nào của Phật giáo?",
     "options": [
@@ -458,7 +353,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Chọn câu trả lời ĐÚNG về các giai đoạn hình thành Tư tưởng Hồ Chí Minh?",
     "options": [
@@ -479,7 +374,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Hồ Chí Minh lần đầu tiên đặt chân lên đất Pháp ở bến cảng nào?",
     "options": [
@@ -500,7 +395,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Tìm phương án SAI. Một trong những nguồn gốc hình thành Tư tưởng Hồ Chí Minh là sự tiếp thu tinh hoa văn hóa phương Tây. Cụ thể là:",
     "options": [
@@ -521,7 +416,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Địa danh đầu tiên ở Việt Nam được Hồ Chí Minh đặt chân đến sau 30 năm bôn ba tìm đường cứu nước là tại Cột mốc 108 trên biên giới Việt – Trung, thuộc huyện nào của tỉnh Cao Bằng?",
     "options": [
@@ -542,7 +437,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Ai chủ trì Hội nghị lần thứ tám Ban Chấp hành Trung ương Đảng, được khai mạc ngày 10-5-1941?",
     "options": [
@@ -563,7 +458,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Tư tưởng “Thân dân, yêu thương dân” của Hồ Chí Minh chịu ảnh hưởng sâu sắc từ ai?",
     "options": [
@@ -584,7 +479,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Nguyễn Tất Thành gia nhập Đảng xã hội Pháp thời gian nào?",
     "options": [
@@ -597,48 +492,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Đầu năm 1919, Nguyễn Tất Thành gia nhập Đảng Xã hội Pháp (SFIO) — tổ chức chính trị tiến bộ nhất ở Pháp thời bấy giờ có quan tâm tới vấn đề thuộc địa — để tìm sự ủng hộ cho nhân dân Việt Nam. Không nên nhầm với cuối năm 1917 (khi Người từ Anh quay lại Pháp) hay tháng 12/1920 (khi Người bỏ phiếu gia nhập Quốc tế III và tham gia sáng lập Đảng Cộng sản Pháp)."
   },
   {
-    "id": "TTHCM-C2-029",
-    "topic": "chuong2",
-    "sub": "co-so-thuc-tien",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "moc-lich-su",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "Bác Hồ kính yêu đã vĩnh biệt chúng ta vào giờ và ngày tháng năm nào?",
-    "options": [
-      "9 giờ 45 phút ngày 02/9/1969",
-      "9 giờ 47 phút ngày 02/9/1969",
-      "9 giờ 45 phút ngày 03/9/1969",
-      "9 giờ 47 phút ngày 03/9/1969"
-    ],
-    "answer": 1,
-    "explanation": "Chủ tịch Hồ Chí Minh từ trần lúc 9 giờ 47 phút sáng ngày 02/9/1969 (đúng dịp Quốc khánh nước Việt Nam Dân chủ Cộng hòa). Lý do nhiều tài liệu cũ từng ghi ngày 3/9/1969 là vì Bộ Chính trị quyết định công bố tin buồn vào sáng 3/9/1969 để tránh gây chấn động đúng ngày lễ lớn của dân tộc; cần ghi nhớ chính xác mốc 9 giờ 47 phút ngày 02/9/1969."
-  },
-  {
-    "id": "TTHCM-C2-030",
-    "topic": "chuong2",
-    "sub": "co-so-li-luan",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "Ai là người đã định hướng tư tưởng yêu nước và chí hướng cứu nước ngay từ nhỏ cho Hồ Chí Minh?",
-    "options": [
-      "Thầy: Vương Thúc Mậu",
-      "Cha: Nguyễn Sinh Sắc",
-      "Mẹ: Hoàng Thị Loan",
-      "Thầy: Vương Thúc Quý"
-    ],
-    "answer": 1,
-    "explanation": "Cha của Người là cụ Nguyễn Sinh Sắc chính là người sớm hun đúc và định hướng tư tưởng yêu nước, thương dân cùng khát vọng tìm con đường mới cho Nguyễn Tất Thành ngay từ thuở nhỏ. Mẹ Hoàng Thị Loan nuôi dưỡng lòng nhân hậu, đảm đang, còn hai thầy Vương Thúc Mậu và Vương Thúc Quý đóng vai trò dạy chữ Hán và khơi gợi tinh thần khí tiết xứ Nghệ ở giai đoạn học tập ban đầu."
-  },
-  {
     "id": "TTHCM-C2-031",
     "topic": "chuong2",
     "sub": "co-so-li-luan",
@@ -647,7 +500,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Hồ Chí Minh đã nhận xét như thế nào về con đường cứu nước của cụ Phan Bội Châu?",
     "options": [
@@ -668,7 +521,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Hồ Chí Minh tiếp xúc với bản Luận cương của Lênin về vấn đề dân tộc và thuộc địa vào thời gian nào, ở đâu?",
     "options": [
@@ -689,7 +542,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Hồ Chí Minh tham gia sáng lập Đảng Cộng sản Pháp và trở thành người cộng sản Việt Nam đầu tiên vào thời gian nào?",
     "options": [
@@ -710,7 +563,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Những phẩm chất cá nhân cao đẹp nào sau đây quyết định tới việc tiếp nhận, chọn lọc, chuyển hóa những tinh hoa văn hóa dân tộc và trí tuệ của thời đại thành những tư tưởng đặc sắc của Hồ Chí Minh?",
     "options": [
@@ -731,7 +584,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Hồ Chí Minh đã rời xa Tổ quốc bao nhiêu năm trong hành trình bôn ba tìm đường cứu nước và hoạt động cách mạng ở nước ngoài?",
     "options": [
@@ -744,27 +597,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Tính từ ngày ra đi tại bến cảng Nhà Rồng (5/6/1911) đến ngày trở về Pác Bó, Cao Bằng (28/1/1941), hành trình hoạt động ở nước ngoài của Hồ Chí Minh kéo dài gần 30 năm. Các mốc 10 năm (1911–1920) hay 20 năm (1911–1930) chỉ là những giai đoạn bộ phận trong quá trình hình thành tư tưởng của Người, không phải toàn bộ thời gian xa Tổ quốc."
   },
   {
-    "id": "TTHCM-C2-036",
-    "topic": "chuong2",
-    "sub": "qua-trinh-phan-ki",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "moc-lich-su",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "Thời kỳ nào của Hồ Chí Minh có ý nghĩa vạch ra con đường cách mạng Việt Nam?",
-    "options": [
-      "Thời kỳ: 1941-1969",
-      "Thời kỳ: 1921-1930",
-      "Thời kỳ: 1911-1920",
-      "Thời kỳ: 1930-1941"
-    ],
-    "answer": 1,
-    "explanation": "Thời kỳ 1921–1930 (hay 1920–1930) có ý nghĩa hình thành về cơ bản tư tưởng Hồ Chí Minh về con đường cách mạng Việt Nam, đánh dấu qua các tác phẩm Bản án chế độ thực dân Pháp (1925), Đường Kách mệnh (1927) và Cương lĩnh chính trị đầu tiên (2/1930). Trước đó, thời kỳ 1911–1920 là quá trình tìm kiếm, xác lập hướng đi vô sản, còn 1930–1941 là giai đoạn giữ vững đường lối qua thử thách."
-  },
-  {
     "id": "TTHCM-C2-037",
     "topic": "chuong2",
     "sub": "co-so-li-luan",
@@ -773,7 +605,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Nguyên nhân cơ bản mang tính quyết định đưa người thanh niên yêu nước Nguyễn Tất Thành đến Pháp trên hành trình tìm đường cứu nước là gì?",
     "options": [
@@ -794,7 +626,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Tác phẩm Bản án chế độ thực dân Pháp của Hồ Chí Minh xuất bản lần đầu ở đâu?",
     "options": [
@@ -815,7 +647,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Hồ Chí Minh bị thực dân Anh bắt ở Hồng Kông vào ngày, tháng, năm nào?",
     "options": [
@@ -836,7 +668,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Khi bị thực dân Anh bắt ở Hồng Kông, Hồ Chí Minh mang thẻ căn cước có tên:",
     "options": [
@@ -857,7 +689,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Ai là người đã có công lớn trong việc cứu Hồ Chí Minh ra khỏi nhà tù của thực dân Anh ở Hồng Kông?",
     "options": [
@@ -867,7 +699,7 @@ window.QUIZ_DATA.tthcm.push(
       "Luật sư người Anh Lôdơbai"
     ],
     "answer": 3,
-    "explanation": "Luật sư người Anh Francis Henry Loseby (Lôdơbai) là người đã dũng cảm, tận tâm bào chữa và giúp Nguyễn Ái Quốc thoát khỏi lệnh dẫn độ của thực dân Pháp, rời khỏi Hồng Kông an toàn đầu năm 1933. Không nên nhầm với Phó Thống đốc Hồng Kông hay các tên luật sư nhiễu như Nôoen Pri, Pennis."
+    "explanation": "Luật sư người Anh Francis Henry Loseby (Lôdơbai / Lôdobi) là người đã dũng cảm, tận tâm bào chữa và giúp Nguyễn Ái Quốc thoát khỏi lệnh dẫn độ của thực dân Pháp, rời khỏi Hồng Kông an toàn đầu năm 1933. Không nên nhầm với Phó Thống đốc Hồng Kông hay các tên luật sư nhiễu như Nôoen Pri, Pennis."
   },
   {
     "id": "TTHCM-C2-042",
@@ -878,7 +710,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Hồ Chí Minh về nước trực tiếp lãnh đạo phong trào cách mạng từ ngày, tháng, năm nào?",
     "options": [
@@ -899,7 +731,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Núi Các Mác, suối Lênin là những ngọn núi, con suối được Hồ Chí Minh đặt tên, hiện nay thuộc tỉnh nào?",
     "options": [
@@ -920,7 +752,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Dưới sự chỉ đạo của Hồ Chí Minh, Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập vào:",
     "options": [
@@ -941,7 +773,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Ai là người được Hồ Chí Minh truyền đạt chỉ thị: “Lúc này thời cơ thuận lợi đã tới, dù hy sinh tới đâu, dù phải đốt cháy cả dãy Trường Sơn cũng phải cương quyết giành cho được độc lập”?",
     "options": [
@@ -962,7 +794,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Ngày 14-8-1945, một Hội nghị được triệu tập theo đề nghị của Hồ Chí Minh đã nhận định: “Cơ hội rất tốt cho ta giành quyền độc lập đã tới”. Hãy cho biết đó là Hội nghị nào?",
     "options": [
@@ -983,7 +815,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Một trong những nội dung cơ bản của bản Yêu sách của nhân dân An Nam do Nguyễn Ái Quốc gửi đến Hội nghị Vécxây (Pháp) là đòi:",
     "options": [
@@ -1004,7 +836,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Một trong những nội dung cơ bản của bản Yêu sách của nhân dân An Nam do Nguyễn Ái Quốc gửi đến Hội nghị Vécxây (Pháp) là đòi:",
     "options": [
@@ -1025,7 +857,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Hồ Chí Minh nhận định: “Dân ta có một lòng nồng nàn yêu nước. Đó là một truyền thống quý báu của dân tộc ta. Từ xưa đến nay, mỗi khi Tổ quốc bị xâm lăng thì tinh thần ấy lại sôi nổi, nó kết thành một làn sóng vô cùng mạnh mẽ, to lớn, nó lướt qua mọi sự nguy hiểm, khó khăn, nó nhấn chìm tất cả lũ bán nước và lũ cướp nước” được trích từ tác phẩm:",
     "options": [
@@ -1038,27 +870,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Câu nói bất hủ “Dân ta có một lòng nồng nàn yêu nước...” được trích trong Báo cáo chính trị do Chủ tịch Hồ Chí Minh trình bày tại Đại hội đại biểu toàn quốc lần thứ II của Đảng (tháng 2/1951 tại Chiêm Hóa, Tuyên Quang). Không nên nhầm với Tuyên ngôn Độc lập (2/9/1945) hay Lời kêu gọi toàn quốc kháng chiến (19/12/1946) vốn mang nội dung tuyên bố độc lập và hiệu triệu cầm vũ khí."
   },
   {
-    "id": "TTHCM-C2-050",
-    "topic": "chuong2",
-    "sub": "co-so-li-luan",
-    "difficulty": 3,
-    "level": "VD",
-    "cognitiveLevel": "van-dung",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "Chọn phương án đúng điền vào dấu ba chấm. Hồ Chí Minh khẳng định: “bây giờ học thuyết nhiều, chủ nghĩa nhiều, nhưng chủ nghĩa chân chính nhất, cách mạng nhất là….”",
-    "options": [
-      "Chủ nghĩa duy vật lịch sử",
-      "Chủ nghĩa Mác – Lênin",
-      "Chủ nghĩa yêu nước dân tộc",
-      "Chủ nghĩa cộng sản quốc tế"
-    ],
-    "answer": 1,
-    "explanation": "Trong tác phẩm Đường Kách mệnh (1927), Hồ Chí Minh khẳng định chân lý thời đại: giữa nhiều học thuyết, chủ nghĩa chân chính nhất, chắc chắn nhất và cách mạng nhất chính là chủ nghĩa Lênin (giáo trình khái quát là chủ nghĩa Mác – Lênin). Các phương án như chủ nghĩa duy vật lịch sử chỉ là một bộ phận cấu thành, còn chủ nghĩa yêu nước chưa tự nó giải quyết triệt để nhiệm vụ thời đại nếu thiếu ánh sáng lý luận khoa học."
-  },
-  {
     "id": "TTHCM-C2-051",
     "topic": "chuong2",
     "sub": "co-so-li-luan",
@@ -1067,7 +878,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Chọn phương án SAI. Giá trị truyền thống của dân tộc Việt Nam được Hồ Chí Minh kế thừa và phát triển là:",
     "options": [
@@ -1088,7 +899,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Nguyễn Tất Thành lên con tàu Amiral Latouche-Tréville để tìm đường cứu nước vào thời gian nào và tại đâu?",
     "options": [
@@ -1109,7 +920,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Nguyễn Tất Thành ra đi tìm đường cứu nước lúc bao nhiêu tuổi?",
     "options": [
@@ -1122,27 +933,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Nguyễn Tất Thành sinh ngày 19/5/1890 và rời bến Nhà Rồng tìm đường cứu nước ngày 5/6/1911, tức tròn 21 tuổi. Các con số 19, 20 hay 24 tuổi là kết quả tính nhầm năm sinh hoặc nhầm sang thời điểm Người học ở Huế, dạy ở Dục Thanh (1910) hay đang sống ở nước Anh (1914)."
   },
   {
-    "id": "TTHCM-C2-054",
-    "topic": "chuong2",
-    "sub": "co-so-li-luan",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "Người thầy giáo đầu tiên của Nguyễn Tất Thành là ai?",
-    "options": [
-      "Cụ Nguyễn Sinh Sắc",
-      "Thầy Vương Thúc Quý",
-      "Cụ Phan Bội Châu",
-      "Sĩ phu Trần Tấn"
-    ],
-    "answer": 0,
-    "explanation": "Người thầy giáo đầu tiên dạy chữ Hán và bồi đắp nhân cách cho Nguyễn Sinh Cung (Nguyễn Tất Thành) từ thuở bé chính là thân phụ của Người — cụ Phó bảng Nguyễn Sinh Sắc. Sau đó, cậu bé Cung mới theo học thêm thầy Vương Thúc Quý tại làng Sen; còn cụ Phan Bội Châu là bậc tiền bối yêu nước chứ không phải thầy học trực tiếp."
-  },
-  {
     "id": "TTHCM-C2-055",
     "topic": "chuong2",
     "sub": "qua-trinh-phan-ki",
@@ -1151,7 +941,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Nguyễn Tất Thành vào học trường Pháp – Việt Đông Ba vào thời gian nào?",
     "options": [
@@ -1172,7 +962,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Nguyễn Tất Thành vào học trường Quốc học Huế vào năm học nào?",
     "options": [
@@ -1193,7 +983,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Nguyễn Tất Thành nói: “Tôi muốn đi ra nước ngoài xem nước Pháp và các nước khác làm như thế nào, tôi sẽ trở về giúp đồng bào chúng ta”. Câu nói trên vào thời gian nào?",
     "options": [
@@ -1214,7 +1004,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Nguyễn Ái Quốc sáng lập Hội Việt Nam Cách mạng Thanh niên vào thời gian nào?",
     "options": [
@@ -1235,7 +1025,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Nguyễn Tất Thành đã tham dự cuộc biểu tình chống thuế của nông dân tỉnh Thừa Thiên Huế vào thời gian nào?",
     "options": [
@@ -1256,7 +1046,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Những tri thức của Nguyễn Tất Thành về tư tưởng Khai sáng Pháp gắn liền với bộ ba nhà tư tưởng nào sau đây?",
     "options": [
@@ -1277,9 +1067,9 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "“Luận cương của V.I. Lênin làm cho tôi rất cảm động, phấn khởi, sáng tỏ, tin tưởng biết bao. Tôi vui mừng đến phát khóc lên. Ngồi một mình trong buồng tối mà tôi nói to lên như đang nói trước quần chúng đông đảo: hỡi đồng bào bị đọa đày đau khổ? Đây là cái cần thiết cho chúng ta, đây là con đường giải phóng của chúng ta”. Câu nói này của Nguyễn Ái Quốc được trích từ tác phẩm nào?",
+    "question": "“Luận cương của V.I. Lênin làm cho tôi rất cảm động, phấn khởi, sáng tỏ, tin tưởng biết bao. Tôi vui mừng đến phát khóc lên. Ngồi một mình trong buồng tối mà tôi nói to lên như đang nói trước quần chúng đông đảo: hỡi đồng bào bị đọa đày đau khổ! Đây là cái cần thiết cho chúng ta, đây là con đường giải phóng của chúng ta”. Câu nói này của Nguyễn Ái Quốc được trích từ tác phẩm nào?",
     "options": [
       "Bài viết “Đời hoạt động của Hồ Chủ tịch” (1950)",
       "Bài viết “Lênin vĩ đại và dân tộc Việt Nam” (1960)",
@@ -1298,7 +1088,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Trong những năm lao động ở Pháp và Anh (1911–1920), Nguyễn Tất Thành KHÔNG làm công việc mưu sinh nào sau đây?",
     "options": [
@@ -1319,7 +1109,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Bác Hồ lấy tên Nguyễn Ái Quốc vào thời gian nào?",
     "options": [
@@ -1340,7 +1130,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Tổ hợp nào nêu ĐẦY ĐỦ ba nhóm cơ sở hình thành Tư tưởng Hồ Chí Minh theo Giáo trình Bộ GD&ĐT?",
     "options": [
@@ -1353,27 +1143,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Chương II Giáo trình Tư tưởng Hồ Chí Minh khái quát ba nhóm cơ sở hình thành đầy đủ gồm: cơ sở thực tiễn (Việt Nam và thế giới), cơ sở lý luận (truyền thống dân tộc, tinh hoa văn hóa nhân loại, chủ nghĩa Mác – Lênin) và nhân tố chủ quan Hồ Chí Minh. Ba phương án còn lại đều liệt kê phiến diện, bỏ sót ít nhất một trụ cột quan trọng."
   },
   {
-    "id": "TTHCM-C2-065",
-    "topic": "chuong2",
-    "sub": "co-so-li-luan",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "Trong những tiền đề tư tưởng – lý luận, tiền đề nào quyết định bản chất cách mạng và khoa học của tư tưởng Hồ Chí Minh?",
-    "options": [
-      "Tinh hoa văn hóa của nhân loại",
-      "Truyền thống văn hóa của dân tộc",
-      "Lý luận chủ nghĩa Mác – Lênin",
-      "Chủ nghĩa Tam dân Tôn Trung Sơn"
-    ],
-    "answer": 2,
-    "explanation": "Chủ nghĩa Mác – Lênin là tiền đề lý luận giữ vai trò quyết định bản chất khoa học, cách mạng và bước nhảy vọt về chất trong Tư tưởng Hồ Chí Minh, cung cấp thế giới quan duy vật và phương pháp biện chứng. Truyền thống dân tộc, tinh hoa văn hóa nhân loại và chủ nghĩa Tam dân là những tiền đề tư tưởng quan trọng nhưng không tự tạo nên bước ngoặt lập trường vô sản."
-  },
-  {
     "id": "TTHCM-C2-066",
     "topic": "chuong2",
     "sub": "co-so-thuc-tien",
@@ -1382,7 +1151,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Đặc điểm nào sau đây KHÔNG phải là điểm chung của các phong trào yêu nước Việt Nam cuối thế kỷ XIX, đầu thế kỷ XX?",
     "options": [
@@ -1403,7 +1172,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Nhờ tiếp thu yếu tố nào mà Nguyễn Ái Quốc đã từ một nhà yêu nước trở thành một người cộng sản?",
     "options": [
@@ -1416,27 +1185,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Chính việc tiếp thu chủ nghĩa Mác – Lênin (bắt đầu từ đọc Luận cương Lênin tháng 7/1920 và bỏ phiếu gia nhập Quốc tế III tháng 12/1920) đã đưa Nguyễn Ái Quốc từ một người yêu nước chân chính trở thành người cộng sản đầu tiên của Việt Nam. Chủ nghĩa yêu nước là động lực khởi đầu, còn chủ nghĩa Tam dân chỉ dừng ở khuôn khổ dân chủ tư sản nên không thể tạo ra bước chuyển về chất sang lập trường vô sản."
   },
   {
-    "id": "TTHCM-C2-068",
-    "topic": "chuong2",
-    "sub": "qua-trinh-phan-ki",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "moc-lich-su",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "Sau hành trình tìm đường cứu nước, Bác Hồ về nước trực tiếp lãnh đạo cách mạng Việt Nam vào ngày tháng năm nào?",
-    "options": [
-      "28/01/1941",
-      "28/01/1942",
-      "12/8/1942",
-      "19/12/1941"
-    ],
-    "answer": 0,
-    "explanation": "Ngày 28/01/1941, Nguyễn Ái Quốc qua Cột mốc 108 biên giới Việt – Trung về nước (Pác Bó, Cao Bằng) trực tiếp lãnh đạo cách mạng Việt Nam, mở đầu giai đoạn phát triển, thắng lợi 1941–1969. Các ngày còn lại bị làm sai lệch năm sang 1942 (năm Người bị chính quyền Tưởng Giới Thạch bắt ở Quảng Tây) hoặc nhầm sang tháng 12/1941."
-  },
-  {
     "id": "TTHCM-C2-069",
     "topic": "chuong2",
     "sub": "co-so-thuc-tien",
@@ -1445,7 +1193,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Khi nghiên cứu về cách mạng tư sản Mỹ (1776) và cách mạng tư sản Pháp (1789), Hồ Chí Minh xác định đó là những cuộc cách mạng như thế nào?",
     "options": [
@@ -1455,7 +1203,7 @@ window.QUIZ_DATA.tthcm.push(
       "Cách mạng không đến nơi"
     ],
     "answer": 3,
-    "explanation": "Trong tác phẩm Đường Kách mệnh (1927), Hồ Chí Minh nhận xét Cách mạng Mỹ (1776) và Cách mạng Pháp (1789) là những cuộc “cách mệnh không đến nơi” vì tiếng là cộng hòa, dân chủ nhưng trong vẫn tước lục công nông, ngoài vẫn áp bức thuộc địa. Cụm từ “chưa thật trọn vẹn” nghe gần nghĩa nhưng không đúng nguyên văn cách đánh giá kinh điển của Người."
+    "explanation": "Trong tác phẩm Đường Kách mệnh (1927), Hồ Chí Minh nhận xét Cách mạng Mỹ (1776) và Cách mạng Pháp (1789) là những cuộc “cách mệnh không đến nơi” vì tiếng là cộng hòa, dân chủ nhưng trong vẫn tước lột công nông, ngoài vẫn áp bức thuộc địa. Cụm từ “chưa thật trọn vẹn” nghe gần nghĩa nhưng không đúng nguyên văn cách đánh giá kinh điển của Người."
   },
   {
     "id": "TTHCM-C2-070",
@@ -1466,7 +1214,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Khi tiếp thu Nho giáo, Hồ Chí Minh đã giữ lại những yếu tố tích cực nào và đồng thời phê phán hạn chế nào?",
     "options": [
@@ -1487,7 +1235,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Hồ Chí Minh sử dụng lại các khái niệm cũ của Nho giáo như “trung”, “hiếu”, “cần, kiệm, liêm, chính” nhưng truyền vào đó nội dung mới. Cách làm này phản ánh điều gì?",
     "options": [
@@ -1508,7 +1256,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Trong quan hệ xã hội, nét tương đồng giữa tư tưởng “dân là gốc” của Hồ Chí Minh với tinh thần “dân vi quý” trong Nho giáo tích cực là gì?",
     "options": [
@@ -1529,7 +1277,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Một sinh viên viết: “Hồ Chí Minh kế thừa Nho giáo ở tư tưởng cứu khổ cứu nạn, vị tha và nếp sống thoát tục”. Điểm nhầm lẫn trong câu này là gì?",
     "options": [
@@ -1550,7 +1298,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Điểm hạn chế lịch sử nào của Nho giáo khiến nó KHÔNG thể giải quyết triệt để nhiệm vụ giải phóng dân tộc Việt Nam đầu thế kỷ XX?",
     "options": [
@@ -1571,7 +1319,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Hồ Chí Minh phê phán và khắc phục mặt hạn chế nào của Phật giáo khi tiếp thu giá trị nhân văn của tôn giáo này?",
     "options": [
@@ -1592,7 +1340,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "So sánh điểm Hồ Chí Minh kế thừa từ **Phật giáo** với điểm kế thừa từ **Nho giáo**, cặp phân biệt nào CHUẨN XÁC nhất?",
     "options": [
@@ -1613,7 +1361,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Tinh thần nào trong câu nói của Hồ Chí Minh “hy sinh vì độc lập dân tộc, vì tự do hạnh phúc của đồng bào” có điểm gặp gỡ nhân văn với Phật giáo nhưng khác về bản chất?",
     "options": [
@@ -1634,7 +1382,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Vì sao trong kho tàng giá trị phương Đông, Hồ Chí Minh coi trọng nếp sống “giản dị, ít lòng ham muốn vật chất” của Phật giáo?",
     "options": [
@@ -1655,7 +1403,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Đâu là điểm khác biệt về chất giữa vai trò của **chủ nghĩa Mác – Lênin** so với **truyền thống dân tộc và tinh hoa văn hóa nhân loại** trong sự hình thành Tư tưởng Hồ Chí Minh?",
     "options": [
@@ -1676,7 +1424,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Khi nói Hồ Chí Minh tiếp thu chủ nghĩa Mác – Lênin theo tinh thần nắm vững phương pháp biện chứng chứ không thuộc lòng câu chữ, nhận định nào phản ánh đúng nhất?",
     "options": [
@@ -1697,7 +1445,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Trong các nhận định về **cơ sở lý luận**, nếu có câu khẳng định: “Không có nhân tố chủ quan của Hồ Chí Minh thì các tiền đề khách quan vẫn tự động kết tinh thành Tư tưởng Hồ Chí Minh”, nhận định này sai ở đâu?",
     "options": [
@@ -1718,7 +1466,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Hồ Chí Minh tiếp cận tư tưởng “tự do, bình đẳng, bác ái” và quyền con người từ Tuyên ngôn Pháp (1789), Mỹ (1776) với thái độ như thế nào?",
     "options": [
@@ -1739,7 +1487,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Vì sao chủ nghĩa Tam dân của Tôn Trung Sơn lại được Hồ Chí Minh đánh giá có điểm ưu việt và tiếp thu có chọn lọc?",
     "options": [
@@ -1760,7 +1508,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Vai trò đặc biệt của **chủ nghĩa yêu nước** Việt Nam trong quá trình Hồ Chí Minh tiếp nhận chủ nghĩa Mác – Lênin là gì?",
     "options": [
@@ -1773,48 +1521,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Chính **chủ nghĩa yêu nước chân chính** là điểm xuất phát, động lực thúc đẩy Nguyễn Tất Thành ra đi tìm đường cứu nước và là cầu nối đưa Người từ **người yêu nước trở thành người cộng sản**."
   },
   {
-    "id": "TTHCM-C2-085",
-    "topic": "chuong2",
-    "sub": "qua-trinh-phan-ki",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "trong-tam-kho",
-    "type": "mcq",
-    "source": "generated",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "Giai đoạn nào đánh dấu bước ngoặt Nguyễn Ái Quốc chuyển từ **chủ nghĩa yêu nước sang chủ nghĩa Mác – Lênin**, từ chiến sĩ yêu nước thành người cộng sản?",
-    "options": [
-      "Giai đoạn trước năm 1911 (khi theo học tại Trường Quốc học Huế và dạy ở Dục Thanh)",
-      "Giai đoạn 1930–1941 (từ khi rời Hồng Kông đến lúc về Pác Bó chủ trì Hội nghị TW 8)",
-      "Giai đoạn 1920–1930 (từ khi viết Đường Kách mệnh đến khi thành lập Đảng năm 1930)",
-      "Giai đoạn 1911–1920 (đỉnh cao là đọc Luận cương Lênin 7/1920 và Đại hội Tours 12/1920)"
-    ],
-    "answer": 3,
-    "explanation": "Mốc **1911–1920** khép lại hành trình tìm đường cứu nước với bước ngoặt **tháng 7/1920** (đọc *Luận cương Lênin*) và **tháng 12/1920** (Đại hội Tours, sáng lập ĐCS Pháp)."
-  },
-  {
-    "id": "TTHCM-C2-086",
-    "topic": "chuong2",
-    "sub": "qua-trinh-phan-ki",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "trong-tam-kho",
-    "type": "mcq",
-    "source": "generated",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "Giai đoạn **1920–1930** trong quá trình hình thành Tư tưởng Hồ Chí Minh có vị trí đặc biệt là gì?",
-    "options": [
-      "Hình thành những nội dung cơ bản tư tưởng về con đường cách mạng Việt Nam",
-      "Hình thành lòng yêu nước và chí hướng ra đi tìm con đường cứu nước mới",
-      "Phát triển, hoàn thiện toàn diện trong kháng chiến và xây dựng chủ nghĩa xã hội",
-      "Vượt qua thử thách khuynh hướng tả khuynh, giữ vững đường lối cách mạng"
-    ],
-    "answer": 0,
-    "explanation": "Năm giai đoạn chuẩn: **trước 1911** (chí hướng) → **1911–1920** (tìm đường) → **1920–1930** (hình thành cơ bản tư tưởng về CMVN) → **1930–1941** (vượt thử thách, giữ vững đường lối) → **1941–1969** (phát triển, hoàn thiện)."
-  },
-  {
     "id": "TTHCM-C2-087",
     "topic": "chuong2",
     "sub": "qua-trinh-phan-ki",
@@ -1823,7 +1529,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Nhận định nào GẮN SAI tác phẩm hoặc sự kiện lịch sử với giai đoạn phát triển Tư tưởng Hồ Chí Minh tương ứng?",
     "options": [
@@ -1836,48 +1542,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "**Yêu sách của nhân dân An Nam (18/6/1919)** gửi tới Hội nghị Vécxây thuộc giai đoạn **1911–1920** (tìm đường cứu nước), KHÔNG phải giai đoạn 1920–1930."
   },
   {
-    "id": "TTHCM-C2-088",
-    "topic": "chuong2",
-    "sub": "qua-trinh-phan-ki",
-    "difficulty": 3,
-    "level": "VD",
-    "cognitiveLevel": "van-dung",
-    "tag": "trong-tam-kho",
-    "type": "mcq",
-    "source": "generated",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "Đặc trưng nổi bật nhất của giai đoạn **1930–1941** trong quá trình phát triển Tư tưởng Hồ Chí Minh là gì?",
-    "options": [
-      "Viết tác phẩm Bản án chế độ thực dân Pháp và sáng lập báo Le Paria tại Pháp",
-      "Khởi thảo bản Di chúc lịch sử tổng kết bài học xây dựng Đảng cầm quyền thời bình",
-      "Bắt đầu tiếp xúc với khẩu hiệu Tự do – Bình đẳng – Bác ái ở trường Tiểu học Vinh",
-      "Vượt qua thử thách, kiên trì giữ vững đường lối, phương pháp cách mạng đúng đắn"
-    ],
-    "answer": 3,
-    "explanation": "Giai đoạn **1930–1941** là giai đoạn **vượt qua thử thách, giữ vững đường lối, phương pháp cách mạng Việt Nam đúng đắn** (khắc phục ảnh hưởng tả khuynh và hoàn thiện chuyển hướng tại Hội nghị TW 8 năm 1941)."
-  },
-  {
-    "id": "TTHCM-C2-089",
-    "topic": "chuong2",
-    "sub": "qua-trinh-phan-ki",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "moc-lich-su",
-    "type": "mcq",
-    "source": "generated",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
-    "question": "Giai đoạn **trước năm 1911** của Nguyễn Tất Thành có ý nghĩa quyết định đối với việc gì?",
-    "options": [
-      "Hình thành tư tưởng yêu nước sâu sắc và chí hướng ra đi tìm con đường cứu nước mới",
-      "Soạn thảo Cương lĩnh chính trị đầu tiên khẳng định con đường cách mạng vô sản",
-      "Xây dựng hoàn chỉnh lý luận về thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam",
-      "Thiết lập liên minh chiến đấu trực tiếp giữa ba nước Đông Dương chống xâm lược"
-    ],
-    "answer": 0,
-    "explanation": "Trước năm 1911, gia đình, quê hương Nghệ An và thực tiễn đất nước mất độc lập đã hun đúc **lòng yêu nước và chí hướng tìm đường cứu nước mới** nơi người thanh niên Nguyễn Tất Thành."
-  },
-  {
     "id": "TTHCM-C2-090",
     "topic": "chuong2",
     "sub": "qua-trinh-phan-ki",
@@ -1886,7 +1550,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Bộ ba văn kiện/tác phẩm nào đánh dấu sự **hình thành cơ bản** con đường cách mạng Việt Nam ở giai đoạn **1920–1930**?",
     "options": [
@@ -1907,7 +1571,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Sự kiện **tháng 5/1941** (Hội nghị Trung ương 8 do Nguyễn Ái Quốc chủ trì) có ý nghĩa bản lề như thế nào giữa hai giai đoạn 1930–1941 và 1941–1969?",
     "options": [
@@ -1928,7 +1592,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Nếu một đề cương sắp xếp sự kiện “Hồ Chí Minh viết *Tuyên ngôn Độc lập* (1945)” và “*Sửa đổi lối làm việc* (1947)” vào giai đoạn **1930–1941**, người học cần chỉnh lại sang giai đoạn nào?",
     "options": [
@@ -1949,7 +1613,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Việc Nguyễn Ái Quốc gửi *Yêu sách của nhân dân An Nam* (1919) dù không được Hội nghị Vécxây chấp nhận vẫn mang lại bài học lớn nào?",
     "options": [
@@ -1970,7 +1634,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Tại sao sự kiện **tháng 12/1920** tại Đại hội Tours (Pháp) được xem là dấu mốc song hành cùng sự kiện tháng 7/1920?",
     "options": [
@@ -1991,7 +1655,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Trong giai đoạn **1941–1969**, những tác phẩm như *Đời sống mới* (1947), *Cần Kiệm Liêm Chính* (1949), *Đạo đức cách mạng* (1958) phản ánh chiều sâu nào của Tư tưởng Hồ Chí Minh?",
     "options": [
@@ -2012,7 +1676,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Đâu là điểm nối liền chặt chẽ giữa **bài học cách mạng giai đoạn 1920–1930** với **Cương lĩnh đầu tiên (2/1930)**?",
     "options": [
@@ -2033,7 +1697,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Giá trị bền vững của Tư tưởng Hồ Chí Minh đối với nhân loại tiến bộ thể hiện rõ nhất ở nội dung nào?",
     "options": [
@@ -2054,7 +1718,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Sự thất bại liên tiếp của các phong trào yêu nước theo khuynh hướng phong kiến (Cần Vương) và dân chủ tư sản (Phan Bội Châu, Phan Châu Trinh) đặt ra yêu cầu bức thiết nào?",
     "options": [
@@ -2075,7 +1739,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương II",
     "question": "Vì sao Cách mạng Tháng Mười Nga (1917) lại tác động sâu sắc tới bước chuyển tư tưởng của Nguyễn Ái Quốc so với các cuộc cách mạng tư sản trước đó?",
     "options": [
@@ -2086,5 +1750,1055 @@ window.QUIZ_DATA.tthcm.push(
     ],
     "answer": 0,
     "explanation": "**Cách mạng Tháng Mười Nga (1917)** chứng minh khả năng thành công của **cách mạng vô sản** và sự nghiệp giải phóng triệt để các dân tộc bị áp bức, chỉ rõ con đường thoát khỏi bế tắc thuộc địa."
+  },
+  {
+    "id": "TTHCM-C2-100",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 1)",
+    "question": "Quá trình hình thành tư tưởng yêu nước và chí hướng cứu nước ở Hồ Chí Minh diễn ra ở thời kỳ nào?",
+    "options": [
+      "Thời kỳ trước ngày 5/6/1911",
+      "Thời kỳ từ năm 1911 đến năm 1920",
+      "Thời kỳ từ năm 1921 đến năm 1930",
+      "Thời kỳ từ năm 1930 đến năm 1945"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Theo phân kỳ 5 giai đoạn trong Giáo trình Chương II, thời kỳ trước ngày 5/6/1911 là giai đoạn hình thành tư tưởng yêu nước và chí hướng tìm con đường cứu nước mới ở Nguyễn Tất Thành."
+  },
+  {
+    "id": "TTHCM-C2-101",
+    "topic": "chuong2",
+    "sub": "co-so-li-luan",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 2)",
+    "question": "Người thầy giáo đầu tiên của Nguyễn Ái Quốc - Hồ Chí Minh là ai?",
+    "options": [
+      "Trần Tấn",
+      "Nguyễn Sinh Sắc",
+      "Vương Thúc Quý",
+      "Phan Bội Châu"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Người thầy giáo đầu tiên dạy chữ Hán và truyền nhân cách yêu nước, thương dân cho Nguyễn Tất Thành chính là thân phụ của Người — cụ Phó bảng Nguyễn Sinh Sắc."
+  },
+  {
+    "id": "TTHCM-C2-102",
+    "topic": "chuong2",
+    "sub": "co-so-li-luan",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 3)",
+    "question": "Đâu là những ảnh hưởng cơ bản của cụ Nguyễn Sinh Sắc tới Nguyễn Tất Thành khi còn nhỏ?",
+    "options": [
+      "Tinh thần đấu tranh phản kháng thực dân Pháp",
+      "Tinh thần nhân văn cao cả, luôn đồng cảm với những con người lao khổ",
+      "Một nền học vấn sâu rộng và một nhân cách yêu nước, thương nòi mang đậm tính nhân văn",
+      "Tinh thần hiếu học, ham học và chịu thương, chịu khó."
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Cụ Nguyễn Sinh Sắc không chỉ là nhà nho đỗ Phó bảng có nền học vấn sâu rộng mà còn có nhân cách thanh cao, tư tưởng thân dân, yêu nước thương nòi đậm tính nhân văn — ảnh hưởng sâu sắc đến Nguyễn Tất Thành từ thuở nhỏ."
+  },
+  {
+    "id": "TTHCM-C2-103",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 4)",
+    "question": "Hồ Chí Minh đã từng dạy học ở đâu trong thời gian từ tháng 9/1910 đến tháng 2/1911?",
+    "options": [
+      "Trường Pháp - Việt Đông Ba",
+      "Trường Quốc học Huế",
+      "Trường Thăng Long",
+      "Trường Dục Thanh"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Từ tháng 9/1910 đến tháng 2/1911, Nguyễn Tất Thành dừng chân và dạy học tại Trường Dục Thanh (Phan Thiết, Bình Thuận) do các sĩ phu yêu nước sáng lập trước khi vào Sài Gòn ra đi tìm đường cứu nước."
+  },
+  {
+    "id": "TTHCM-C2-104",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 5)",
+    "question": "Thời niên thiếu, Nguyễn Tất Thành đã đến Huế hai lần vào những năm nào?",
+    "options": [
+      "Năm 1895 và 1906",
+      "Năm 1895 và 1905",
+      "Năm 1895 và 1907",
+      "Năm 1895 và 1908"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Thời niên thiếu, Nguyễn Tất Thành theo cha vào sống và học tập tại Huế hai lần: lần đầu năm 1895 (khi còn nhỏ) và lần thứ hai năm 1906 (học tại Trường Pháp - Việt Đông Ba rồi Quốc học Huế)."
+  },
+  {
+    "id": "TTHCM-C2-105",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 6)",
+    "question": "Năm 1909, Nguyễn Tất Thành đến Quy Nhơn nhằm mục đích gì?",
+    "options": [
+      "Học bậc thành chung",
+      "Học thêm tiếng Pháp",
+      "Tham gia phong trào yêu nước",
+      "Vận động duy tân ở Trung Kỳ"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Năm 1909, Nguyễn Tất Thành theo cha vào Bình Định và tới Quy Nhơn chủ yếu để học thêm tiếng Pháp, chuẩn bị hành trang tri thức cần thiết cho hành trình xuất dương sau đó."
+  },
+  {
+    "id": "TTHCM-C2-106",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 7)",
+    "question": "Con đường cứu nước, giải phóng dân tộc - con đường cách mạng vô sản được Nguyễn Ái Quốc - Hồ Chí Minh xác định trong thời kỳ hoạt động nào?",
+    "options": [
+      "Thời kỳ trước năm 1911",
+      "Thời kỳ 1921-1930",
+      "Thời kỳ 1911-1920",
+      "Thời kỳ 1945-1969"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Giai đoạn 1911-1920 đánh dấu bước ngoặt tìm thấy con đường cứu nước giải phóng dân tộc theo con đường cách mạng vô sản (đỉnh cao là đọc Luận cương Lênin tháng 7/1920 và dự Đại hội Tours tháng 12/1920)."
+  },
+  {
+    "id": "TTHCM-C2-107",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "trong-tam-kho",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 8)",
+    "question": "Nhận thức mới đầu tiên của Nguyễn Tất Thành trong hành trình hoạt động thời kỳ 1911-1920?",
+    "options": [
+      "Nhận thức về vấn đề bạn - thù",
+      "Nhận thức về con đường cách mạng vô sản",
+      "Nhận thức về Chủ nghĩa Mác - Lênin",
+      "Nhận thức về lý luận cách mạng thuộc địa"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Qua thực tiễn khảo sát ở nhiều nước thuộc địa và tư bản thời kỳ 1911-1920, nhận thức mới đầu tiên mang tính bản lề của Nguyễn Tất Thành là phân biệt rõ vấn đề bạn - thù: ở đâu cũng có người bị áp bức là bạn, bọn thực dân đế quốc ở đâu cũng là kẻ thù."
+  },
+  {
+    "id": "TTHCM-C2-108",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 9)",
+    "question": "Nhận định “lần đầu tiên những quyền lợi cơ bản, chính đáng, thiết thực của nhân dân Việt Nam được nêu trên diễn đàn quốc tế” là nhận xét về tác phẩm nào?",
+    "options": [
+      "Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc thuộc địa (1920)",
+      "Bản án chế độ thực dân Pháp (1925)",
+      "Đường cách mệnh (1927)",
+      "Yêu sách của nhân dân An Nam (1919)"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Bản Yêu sách của nhân dân An Nam gồm 8 điểm gửi tới Hội nghị Vécxây (tháng 6/1919) đánh dấu lần đầu tiên quyền lợi cơ bản, chính đáng, thiết thực của nhân dân Việt Nam được cất lên công khai trên diễn đàn quốc tế."
+  },
+  {
+    "id": "TTHCM-C2-109",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 10)",
+    "question": "Hồ Chí Minh đã phát hiện ra phương hướng đấu tranh giải phóng dân tộc theo con đường cách mạng vô sản nhân sự kiện nào?",
+    "options": [
+      "Gửi Yêu sách của nhân dân An Nam đến Hội nghị Vécxây",
+      "Đọc Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc thuộc địa",
+      "Đọc Tuyên ngôn Đảng Cộng sản",
+      "Tìm hiểu về Cách mạng Tháng Mười Nga"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Tháng 7/1920, khi đọc bản Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và thuộc địa của V.I. Lênin trên báo L'Humanité, Nguyễn Ái Quốc đã tìm thấy con đường cứu nước giải phóng dân tộc — con đường cách mạng vô sản."
+  },
+  {
+    "id": "TTHCM-C2-110",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 11)",
+    "question": "Nguyễn Tất Thành lần đầu tiên đặt chân lên đất nước Pháp vào thời gian nào?",
+    "options": [
+      "7/6/1911",
+      "6/7/1911",
+      "6/7/1912",
+      "7/6/1913"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Rời bến cảng Nhà Rồng ngày 5/6/1911, sau hơn một tháng lênh đênh trên tàu Amiral Latouche-Tréville, Nguyễn Tất Thành lần đầu đặt chân lên đất Pháp (cảng Marseille) vào ngày 6/7/1911."
+  },
+  {
+    "id": "TTHCM-C2-111",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 12)",
+    "question": "Nguyễn Tất Thành đã viết đơn gửi Tổng thống Pháp và Bộ trưởng Bộ Thuộc địa vào thời gian nào? Nhằm mục đích gì?",
+    "options": [
+      "Tháng 6/1911, nhằm mục đích xin làm việc tại Trường Thuộc địa.",
+      "Tháng 7/1911, nhằm mục đích xin viết báo tại Trường Thuộc địa.",
+      "Tháng 8/1911, nhằm mục đích xin học tại Trường Thuộc địa.",
+      "Tháng 9/1911, nhằm mục đích xin học tại Trường Thuộc địa."
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Tháng 9/1911, từ Marseille, Nguyễn Tất Thành viết đơn gửi Tổng thống Pháp và Bộ trưởng Bộ Thuộc địa xin vào học tại Trường Thuộc địa nhằm tìm hiểu sâu hơn cách nước Pháp cai trị, dù đơn không được chấp thuận."
+  },
+  {
+    "id": "TTHCM-C2-112",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 13)",
+    "question": "Đâu là những công việc Nguyễn Tất Thành đã làm trong thời gian hoạt động ở nước ngoài thời kỳ 1911-1920?",
+    "options": [
+      "Phụ bếp, cào tuyết, đốt lò, làm bánh, thợ ảnh, bán báo",
+      "Phụ bếp, cào tuyết, đốt lò, làm bánh, thợ ảnh, thợ may",
+      "Phụ bếp, cào tuyết, đốt lò, làm bánh, thợ ảnh, công nhân",
+      "Phụ bếp, cào tuyết, đốt lò, làm bánh, thợ ảnh, dịch sách"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Trong những năm bôn ba 1911-1920 tại Pháp, Anh, Mỹ..., Nguyễn Tất Thành đã lao động nhiều nghề cực nhọc để tự nuôi sống và hòa mình vào giai cấp công nhân: phụ bếp, cào tuyết, đốt lò, làm bánh, thợ ảnh, bán báo."
+  },
+  {
+    "id": "TTHCM-C2-113",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 14)",
+    "question": "Sự hình thành những nội dung cơ bản tư tưởng Hồ Chí Minh về cách mạng Việt Nam diễn ra ở thời kỳ nào?",
+    "options": [
+      "Thời kỳ trước năm 1911",
+      "Thời kỳ 1921-1930",
+      "Thời kỳ 1911-1920",
+      "Thời kỳ 1945-1969"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Thời kỳ 1921-1930 là giai đoạn hình thành những nội dung cơ bản tư tưởng Hồ Chí Minh về cách mạng Việt Nam, kết tinh qua Bản án chế độ thực dân Pháp (1925), Đường cách mệnh (1927) và Cương lĩnh chính trị đầu tiên (2/1930)."
+  },
+  {
+    "id": "TTHCM-C2-114",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 15)",
+    "question": "Mục đích chủ yếu của việc phát hành báo Người cùng khổ ở Pháp và các thuộc địa Pháp?",
+    "options": [
+      "Khơi dậy tinh thần giải phóng dân tộc của nhân dân các thuộc địa",
+      "Khơi dậy chủ nghĩa dân tộc và chủ nghĩa yêu nước chân chính",
+      "Khơi dậy chủ nghĩa quốc tế vô sản",
+      "Kêu gọi vô sản quốc tế và các thuộc địa đoàn kết, thống nhất"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Báo Le Paria (Người cùng khổ) do Nguyễn Ái Quốc cùng các chiến sĩ thuộc địa sáng lập năm 1922 nhằm mục đích chủ yếu là khơi dậy tinh thần đấu tranh giải phóng dân tộc của nhân dân các nước thuộc địa bị áp bức."
+  },
+  {
+    "id": "TTHCM-C2-115",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 16)",
+    "question": "Tổng kết kinh nghiệm của các cuộc cách mạng tư sản Pháp, Mỹ và kinh nghiệm Cách mạng Tháng Mười Nga được Nguyễn Ái Quốc thể hiện rõ nét trong tác phẩm?",
+    "options": [
+      "Bản án chế độ thực dân Pháp",
+      "Đường cách mệnh",
+      "Cương lĩnh chính trị đầu tiên",
+      "Tuyên ngôn độc lập"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Trong tác phẩm Đường cách mệnh (1927), Nguyễn Ái Quốc tổng kết kinh nghiệm cách mạng tư sản Mỹ (1776), Pháp (1789) là “cách mệnh không đến nơi” và khẳng định chỉ Cách mạng Tháng Mười Nga (1917) mới là cách mạng đến nơi."
+  },
+  {
+    "id": "TTHCM-C2-116",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 17)",
+    "question": "Trong tác phẩm Bản án chế độ thực dân Pháp (1925), phần phụ lục có tiêu đề?",
+    "options": [
+      "Gửi nhân dân Việt Nam",
+      "Gửi công nhân Việt Nam",
+      "Gửi nông dân Việt Nam",
+      "Gửi thanh niên Việt Nam"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Phần phụ lục của tác phẩm Bản án chế độ thực dân Pháp (xuất bản tại Paris năm 1925) có tiêu đề “Gửi thanh niên Việt Nam”, kêu gọi thế hệ trẻ giác ngộ và dấn thân vào sự nghiệp giải phóng dân tộc."
+  },
+  {
+    "id": "TTHCM-C2-117",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 18)",
+    "question": "Dựa vào tác phẩm Đường cách mệnh, điền vào chỗ trống: “Cách mệnh là phá cái... đổi ra cái..., phá cái.... đổi ra cái ...”",
+    "options": [
+      "cũ, mới, xấu, tốt",
+      "xấu, tốt, cũ, mới",
+      "cũ, mới, nghèo, giàu",
+      "nghèo, giàu, xấu, tốt"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Trong Đường cách mệnh (1927), Nguyễn Ái Quốc giải thích dễ hiểu bản chất của cách mạng: “Cách mệnh là phá cái cũ đổi ra cái mới, phá cái xấu đổi ra cái tốt”, gắn với sự nghiệp của đông đảo quần chúng nhân dân."
+  },
+  {
+    "id": "TTHCM-C2-118",
+    "topic": "chuong2",
+    "sub": "co-so-li-luan",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 19)",
+    "question": "Nhận định “Không có lý luận cách mệnh thì không có cách mệnh vận động... Chỉ có theo lý luận cách mệnh tiền phong, đảng cách mệnh mới làm nổi trách nhiệm cách mệnh tiền phong” là của ai?",
+    "options": [
+      "Hồ Chí Minh",
+      "V.I. Lênin",
+      "C. Mác",
+      "Ph. Ăngghen"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Nguyễn Ái Quốc trích dẫn câu nói nổi tiếng của V.I. Lênin (trong tác phẩm Làm gì?, 1902) ở đầu tác phẩm Đường cách mệnh (1927) để nhấn mạnh vai trò sống còn của lý luận cách mạng tiền phong đối với Đảng."
+  },
+  {
+    "id": "TTHCM-C2-119",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 20)",
+    "question": "Trong Cương lĩnh chính trị đầu tiên, quan điểm “chủ trương làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản” nhằm nêu rõ?",
+    "options": [
+      "Nhiệm vụ chủ yếu của cách mạng Việt Nam",
+      "Mục tiêu, con đường, phương hướng của cách mạng Việt Nam",
+      "Mục tiêu và nhiệm vụ của cách mạng Việt Nam",
+      "Đối tượng, nhiệm vụ và mục tiêu của cách mạng Việt Nam"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Luận điểm trong Chánh cương vắn tắt (2/1930) “chủ trương làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản” phác thảo trọn vẹn mục tiêu, con đường và phương hướng phát triển của cách mạng Việt Nam."
+  },
+  {
+    "id": "TTHCM-C2-120",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 21)",
+    "question": "Mùa hè năm 1922, Nguyễn Ái Quốc gặp và làm quen những thanh niên Trung Quốc đang học ở Pari nào sau đây?",
+    "options": [
+      "Chu Ân Lai",
+      "Triệu Thế Viêm",
+      "Đặng Tiểu Bình",
+      "Tất cả các phương án còn lại"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Mùa hè năm 1922 tại Paris, Nguyễn Ái Quốc đã gặp gỡ, làm quen với các nhà cách mạng trẻ Trung Quốc sang Pháp vừa học vừa làm như Chu Ân Lai, Triệu Thế Viêm, Đặng Tiểu Bình — do đó bao gồm tất cả các phương án còn lại."
+  },
+  {
+    "id": "TTHCM-C2-121",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 22)",
+    "question": "Nguyễn Ái Quốc viết bài “Lênin và các dân tộc thuộc địa” đăng trên báo nào? Ở đâu?",
+    "options": [
+      "Pravda/Liên Xô",
+      "Nhân đạo/Pháp",
+      "Người cùng khổ/Pháp",
+      "Le Paria/Liên Xô"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Bài báo “Lênin và các dân tộc thuộc địa” được Nguyễn Ái Quốc viết ngay sau khi V.I. Lênin qua đời (tháng 1/1924) và đăng trên báo Pravda (Sự thật) tại Liên Xô."
+  },
+  {
+    "id": "TTHCM-C2-122",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 23)",
+    "question": "Vào năm 1925, đồng chí nào dưới đây đã được tiếp xúc với Hồ Chí Minh?",
+    "options": [
+      "Trần Phú",
+      "Tôn Đức Thắng",
+      "Hồ Tùng Mậu",
+      "Võ Nguyên Giáp"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Năm 1925 tại Quảng Châu (Trung Quốc), Nguyễn Ái Quốc trực tiếp gặp gỡ và bồi dưỡng hạt nhân của nhóm Tâm Tâm Xã, trong đó có đồng chí Hồ Tùng Mậu, để sáng lập Hội Việt Nam Cách mạng Thanh niên."
+  },
+  {
+    "id": "TTHCM-C2-123",
+    "topic": "chuong2",
+    "sub": "co-so-thuc-tien",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 24)",
+    "question": "Hãy điền vào chỗ trống thích hợp: “Chủ nghĩa tư bản là một con đỉa có một cái vòi bám vào... ở chính quốc và một cái vòi khác bám vào giai cấp vô sản ở thuộc địa...”",
+    "options": [
+      "giai cấp vô sản",
+      "nhân dân",
+      "giai cấp nông dân",
+      "giai cấp tư sản"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Trong Bản án chế độ thực dân Pháp (1925), Nguyễn Ái Quốc ví chủ nghĩa tư bản như con đỉa hai vòi: một vòi bám vào giai cấp vô sản ở chính quốc và một vòi khác bám vào giai cấp vô sản ở thuộc địa."
+  },
+  {
+    "id": "TTHCM-C2-124",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 25)",
+    "question": "Luận điểm “công nông là gốc cách mệnh, còn học trò, nhà buôn nhỏ, địa chủ nhỏ... là bầu bạn của cách mệnh của công nông” đề cập tới?",
+    "options": [
+      "Lực lượng cách mạng",
+      "Đối tượng cách mạng",
+      "Xây dựng mặt trận dân tộc thống nhất",
+      "Lãnh đạo cách mạng"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Câu trích trong Đường cách mệnh (1927) xác định rõ cơ cấu lực lượng cách mạng: công nhân và nông dân là gốc, là lực lượng nòng cốt; học trò, nhà buôn nhỏ, địa chủ nhỏ là bầu bạn đồng minh của công nông."
+  },
+  {
+    "id": "TTHCM-C2-125",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 26)",
+    "question": "Quá trình vượt qua khó khăn thử thách, kiên trì giữ vững lập trường, quan điểm cách mạng của Nguyễn Ái Quốc gắn với thời kỳ nào?",
+    "options": [
+      "Thời kỳ 1911-1920",
+      "Thời kỳ 1921-1930",
+      "Thời kỳ 1930-1941",
+      "Thời kỳ 1941-1969"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Thời kỳ 1930-1941 là giai đoạn Nguyễn Ái Quốc vượt qua nhiều khó khăn, thử thách (tù đày ở Hồng Kông, bất đồng do ảnh hưởng tả khuynh) và kiên trì giữ vững lập trường, quan điểm cách mạng đúng đắn."
+  },
+  {
+    "id": "TTHCM-C2-126",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 27)",
+    "question": "Nguyễn Ái Quốc đã thoát khỏi nhà tù thực dân Anh ở Hồng Kông (1931-1933) nhờ những yếu tố nào?",
+    "options": [
+      "Tài năng, trí tuệ và sự khôn khéo của Nguyễn Ái Quốc",
+      "Sự giúp đỡ của Quốc tế Cứu tế đỏ",
+      "Sự giúp đỡ của vợ chồng luật sư Lôdobi",
+      "Tất cả các phương án còn lại"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Việc Nguyễn Ái Quốc (Tống Văn Sơ) thoát khỏi nhà tù thực dân Anh ở Hồng Kông (1931-1933) là kết quả tổng hợp của trí tuệ, bản lĩnh khôn khéo của Người, sự hỗ trợ từ Quốc tế Cứu tế đỏ và sự bào chữa tận tâm của vợ chồng luật sư Lôdobi (Francis Henry Loseby)."
+  },
+  {
+    "id": "TTHCM-C2-127",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 28)",
+    "question": "Khi trở lại Liên Xô (1934), Nguyễn Ái Quốc đã tham gia học tập nghiên cứu sinh ở đâu?",
+    "options": [
+      "Ban Sử của Viện Nghiên cứu các vấn đề dân tộc và thuộc địa",
+      "Ban Sử của Viện Nghiên cứu các vấn đề dân tộc phương Đông",
+      "Ban Sử của Viện Nghiên cứu các vấn đề thuộc địa phương Đông",
+      "Ban Sử của Viện Nghiên cứu các vấn đề thuộc địa Đông Nam châu Á"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Khi trở lại Liên Xô năm 1934, Nguyễn Ái Quốc học tập và làm nghiên cứu sinh tại Ban Sử của Viện Nghiên cứu các vấn đề dân tộc và thuộc địa (Mátxcơva) trước khi về nước năm 1941."
+  },
+  {
+    "id": "TTHCM-C2-128",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 29)",
+    "question": "Tư tưởng Hồ Chí Minh được Đảng Cộng sản Đông Dương khẳng định, trở thành yếu tố chỉ đạo cách mạng Việt Nam ở sự kiện?",
+    "options": [
+      "Hội nghị Ban Chấp hành Trung ương Đảng tháng 11/1939",
+      "Hội nghị Ban Chấp hành Trung ương Đảng tháng 11/1940",
+      "Hội nghị Ban Chấp hành Trung ương Đảng tháng 5/1941",
+      "Tất cả các phương án còn lại"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Hội nghị Ban Chấp hành Trung ương Đảng lần thứ tám (tháng 5/1941) do Nguyễn Ái Quốc trực tiếp chủ trì đã hoàn chỉnh sự chuyển hướng chỉ đạo chiến lược, đưa tư tưởng Hồ Chí Minh trở thành yếu tố chỉ đạo trực tiếp cách mạng Việt Nam."
+  },
+  {
+    "id": "TTHCM-C2-129",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 30)",
+    "question": "Luận điểm “trong lúc này, quyền lợi của bộ phận, của giai cấp đặt dưới sự sinh tử, tồn vong của quốc gia, của dân tộc...” khẳng định vấn đề gì?",
+    "options": [
+      "Đặt vấn đề giai cấp lên hàng đầu",
+      "Đặt vấn đề dân tộc lên trên hết, trước hết",
+      "Đặt vấn đề dân tộc và giai cấp song song với nhau",
+      "Đặt cách mạng Việt Nam vào quỹ đạo cách mạng vô sản thế giới"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Luận điểm của Hội nghị Trung ương 8 (5/1941) khẳng định dứt khoát việc đặt lợi ích dân tộc, nhiệm vụ giải phóng dân tộc lên trên hết, trước hết — quyền lợi bộ phận, giai cấp phải phục vụ sự sinh tử tồn vong của quốc gia."
+  },
+  {
+    "id": "TTHCM-C2-130",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 31)",
+    "question": "Tác phẩm nào của Hồ Chí Minh vừa khái quát đường lối kháng chiến chống thực dân Pháp, vừa là lời thề thiêng liêng bảo vệ Tổ quốc của dân tộc Việt Nam?",
+    "options": [
+      "Lời kêu gọi Tổng khởi nghĩa (1945)",
+      "Tuyên ngôn độc lập (1945)",
+      "Lời kêu gọi toàn quốc kháng chiến (1946)",
+      "Lời kêu gọi đồng bào và chiến sĩ cả nước (1966)"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Tác phẩm Lời kêu gọi toàn quốc kháng chiến (19/12/1946) vừa khái quát đường lối kháng chiến toàn dân, toàn diện, tự lực cánh sinh, vừa là lời thề thiêng liêng “thà hy sinh tất cả, chứ nhất định không chịu mất nước”."
+  },
+  {
+    "id": "TTHCM-C2-131",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 32)",
+    "question": "Trong Di chúc, Hồ Chí Minh viết: “Suốt đời tôi hết lòng hết sức phục vụ Tổ quốc, phục vụ cách mạng, phục vụ nhân dân. Nay dù phải từ biệt thế giới này, tôi không có điều gì phải hối hận, chỉ tiếc là tiếc rằng không được phục vụ lâu hơn nữa, nhiều hơn nữa”. Đoạn trích trên được Người viết nhằm gửi gắm?",
+    "options": [
+      "Tâm sự cuối cùng gửi lại cho toàn Đảng, toàn quân và toàn thể nhân dân.",
+      "Cống hiến của mình với toàn Đảng, toàn thể đồng bào trong cả nước.",
+      "Sự thanh thản đối với những công việc cả cuộc đời đã làm vì dân vì nước.",
+      "Tâm nguyện đối với Tổ quốc, nhân dân và sự nghiệp cách mạng."
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Đoạn trích thể hiện trọn vẹn tâm nguyện sắt son suốt đời của Chủ tịch Hồ Chí Minh đối với Tổ quốc, nhân dân và sự nghiệp cách mạng: không hối hận điều gì, chỉ tiếc không được phục vụ lâu hơn nữa."
+  },
+  {
+    "id": "TTHCM-C2-132",
+    "topic": "chuong2",
+    "sub": "qua-trinh-phan-ki",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 33)",
+    "question": "Mong muốn cuối cùng của Hồ Chí Minh thể hiện trong Di chúc là mong muốn về điều gì?",
+    "options": [
+      "Toàn Đảng, toàn dân ra sức hàn gắn vết thương chiến tranh, phát triển đất nước.",
+      "Nước Việt Nam hòa bình, thống nhất, độc lập, dân chủ và giàu mạnh.",
+      "Phong trào cách mạng thế giới đoàn kết và phát triển.",
+      "Đảng và Nhà nước quan tâm và đem lại cuộc sống ấm no, hạnh phúc cho dân."
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Trong bản Di chúc lịch sử (1969), điều mong muốn cuối cùng của Hồ Chí Minh là toàn Đảng, toàn dân đoàn kết phấn đấu xây dựng một nước Việt Nam hòa bình, thống nhất, độc lập, dân chủ và giàu mạnh."
+  },
+  {
+    "id": "TTHCM-C2-133",
+    "topic": "chuong2",
+    "sub": "co-so-li-luan",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 34)",
+    "question": "Tư tưởng Hồ Chí Minh được hình thành dựa trên các nguồn gốc nào?",
+    "options": [
+      "Cơ sở thực tiễn, cơ sở lý luận và các nhân tố chủ quan của Hồ Chí Minh",
+      "Giá trị truyền thống dân tộc, tinh hoa văn hóa nhân loại, chủ nghĩa Mác - Lênin",
+      "Sự xuất hiện của chủ nghĩa đế quốc và ảnh hưởng Cách mạng Tháng Mười Nga",
+      "Những nhân tố chủ quan thuộc về Hồ Chí Minh"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Giáo trình Chương II khái quát 3 nhóm nguồn gốc hình thành Tư tưởng Hồ Chí Minh: cơ sở thực tiễn (Việt Nam và thế giới), cơ sở lý luận (truyền thống dân tộc, tinh hoa văn hóa nhân loại, CN Mác - Lênin) và các nhân tố chủ quan của Hồ Chí Minh."
+  },
+  {
+    "id": "TTHCM-C2-134",
+    "topic": "chuong2",
+    "sub": "co-so-thuc-tien",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 35)",
+    "question": "Tính chất xã hội Việt Nam dưới thời Pháp thuộc là?",
+    "options": [
+      "Nửa thuộc địa nửa phong kiến",
+      "Phong kiến nửa thuộc địa",
+      "Thuộc địa nửa phong kiến",
+      "Thuộc địa hoàn toàn"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Dưới ách thống trị của thực dân Pháp từ sau năm 1858, xã hội Việt Nam từ một nước phong kiến độc lập chuyển biến thành xã hội thuộc địa nửa phong kiến."
+  },
+  {
+    "id": "TTHCM-C2-135",
+    "topic": "chuong2",
+    "sub": "co-so-thuc-tien",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 36)",
+    "question": "Các mâu thuẫn mới nào xuất hiện trong xã hội Việt Nam thời thuộc địa?",
+    "options": [
+      "Mâu thuẫn giai cấp giữa công nhân, nông dân với tư bản Pháp",
+      "Mâu thuẫn giữa toàn thể nhân dân Việt Nam với chủ nghĩa đế quốc Pháp",
+      "Mâu thuẫn giữa giai cấp công nhân Việt Nam với giai cấp tư sản, giữa địa chủ với nông dân.",
+      "Mâu thuẫn giữa giai cấp công nhân Việt Nam với giai cấp tư sản, giữa toàn thể nhân dân Việt Nam với chủ nghĩa đế quốc Pháp"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Bên cạnh mâu thuẫn cũ (nông dân – địa chủ phong kiến), thời thuộc địa xuất hiện hai mâu thuẫn mới: mâu thuẫn giữa giai cấp công nhân với giai cấp tư sản và mâu thuẫn cơ bản, chủ yếu giữa toàn thể nhân dân Việt Nam với chủ nghĩa đế quốc Pháp."
+  },
+  {
+    "id": "TTHCM-C2-136",
+    "topic": "chuong2",
+    "sub": "co-so-thuc-tien",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 37)",
+    "question": "Sự kiện nào chi phối toàn bộ tình hình thế giới những năm cuối thế kỷ 19 đầu thế kỷ 20?",
+    "options": [
+      "Chủ nghĩa tư bản phát triển từ giai đoạn tự do cạnh tranh sang giai đoạn đế quốc chủ nghĩa",
+      "Thắng lợi của Cách mạng Tháng Mười Nga",
+      "Sự thành lập Quốc tế Cộng sản và các Đảng Cộng sản",
+      "Sự phát triển của phong trào cộng sản và công nhân quốc tế"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Cuối thế kỷ XIX - đầu thế kỷ XX, việc chủ nghĩa tư bản chuyển từ giai đoạn tự do cạnh tranh sang giai đoạn đế quốc chủ nghĩa đã chi phối sâu sắc tình hình thế giới và đẩy mạnh quá trình xâm lược thuộc địa."
+  },
+  {
+    "id": "TTHCM-C2-137",
+    "topic": "chuong2",
+    "sub": "co-so-thuc-tien",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 38)",
+    "question": "Cuộc cách mạng nào có ý nghĩa “mở ra một thời đại mới trong lịch sử, thời đại quá độ từ chủ nghĩa tư bản lên chủ nghĩa xã hội trên toàn thế giới”?",
+    "options": [
+      "Cách mạng Nga (1905)",
+      "Cách mạng tháng Hai (1917)",
+      "Cách mạng Tháng Mười Nga (1917)",
+      "Cách mạng Tháng Tám (1945)"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Thắng lợi của Cách mạng Tháng Mười Nga (1917) đã mở ra một thời đại mới trong lịch sử loài người — thời đại quá độ từ chủ nghĩa tư bản lên chủ nghĩa xã hội trên phạm vi toàn thế giới."
+  },
+  {
+    "id": "TTHCM-C2-138",
+    "topic": "chuong2",
+    "sub": "co-so-li-luan",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 39)",
+    "question": "Trong các giá trị truyền thống dân tộc Việt Nam tác động tới sự hình thành tư tưởng Hồ Chí Minh, truyền thống nào là quan trọng nhất?",
+    "options": [
+      "Đấu tranh anh dũng, bất khuất",
+      "Đoàn kết, dân chủ, nhân ái, khoan dung",
+      "Cần cù, dũng cảm, sáng tạo, lạc quan",
+      "Chủ nghĩa yêu nước"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Trong các giá trị truyền thống tốt đẹp của dân tộc Việt Nam, chủ nghĩa yêu nước là giá trị cốt lõi, quan trọng nhất và là động lực tinh thần đầu tiên đưa Nguyễn Tất Thành ra đi tìm đường cứu nước."
+  },
+  {
+    "id": "TTHCM-C2-139",
+    "topic": "chuong2",
+    "sub": "co-so-li-luan",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 40)",
+    "question": "Xây dựng một xã hội lý tưởng trong đó công bằng, bác ái, nhân, nghĩa, trí, dũng, tín, liêm được coi trọng để có thể đi đến một thế giới đại đồng với hòa bình, không có chiến tranh là quan điểm của?",
+    "options": [
+      "Phật giáo",
+      "Nho giáo",
+      "Đạo giáo",
+      "Chủ nghĩa Tam dân"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Ước vọng xây dựng một xã hội lý tưởng “thế giới đại đồng” trong đó công bằng, bác ái, nhân, nghĩa, trí, dũng, tín, liêm được coi trọng là điểm tích cực mà Hồ Chí Minh chắt lọc từ học thuyết Nho giáo."
+  },
+  {
+    "id": "TTHCM-C2-140",
+    "topic": "chuong2",
+    "sub": "co-so-li-luan",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 41)",
+    "question": "Quan điểm “Đức Phật là đại từ đại bi, cứu khổ cứu nạn, muốn cứu chúng sinh ra khỏi khổ nạn... Nay đồng bào ta đại đoàn kết, hy sinh của cải xương máu, kháng chiến đến cùng, để đánh tan thực dân phản động” được nêu trong?",
+    "options": [
+      "Thư gửi Hội Phật tử năm 1947",
+      "Thư gửi Hội Phật tử năm 1948",
+      "Thư gửi Hội Phật tử năm 1949",
+      "Thư gửi Hội Phật tử năm 1950"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Đoạn trích thể hiện tinh thần kết hợp tư tưởng từ bi, cứu khổ cứu nạn của Phật giáo với hành động kháng chiến cứu nước được Chủ tịch Hồ Chí Minh viết trong Thư gửi Hội Phật tử năm 1947."
+  },
+  {
+    "id": "TTHCM-C2-141",
+    "topic": "chuong2",
+    "sub": "co-so-li-luan",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 42)",
+    "question": "Tự do - Bình đẳng - Bác ái là khẩu hiệu của cuộc cách mạng nào được Hồ Chí Minh đặc biệt quan tâm, khi tìm hiểu?",
+    "options": [
+      "Cách mạng Anh",
+      "Đại cách mạng Pháp",
+      "Cách mạng Tháng Mười Nga",
+      "Duy Tân Minh Trị"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Khẩu hiệu nổi tiếng “Tự do - Bình đẳng - Bác ái” bắt nguồn từ Đại cách mạng tư sản Pháp (1789), đã sớm khơi gợi sự tìm hiểu và tư duy phê phán của Nguyễn Tất Thành khi sang phương Tây."
+  },
+  {
+    "id": "TTHCM-C2-142",
+    "topic": "chuong2",
+    "sub": "co-so-li-luan",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 43)",
+    "question": "Cơ sở lý luận nào quyết định bước phát triển mới về chất trong tư tưởng Hồ Chí Minh?",
+    "options": [
+      "Giá trị truyền thống dân tộc",
+      "Tinh hoa văn hóa phương Đông",
+      "Tinh hoa văn hóa phương Tây",
+      "Chủ nghĩa Mác - Lênin"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Trong các tiền đề lý luận, chủ nghĩa Mác - Lênin là cơ sở quyết định bản chất khoa học, cách mạng và tạo nên bước phát triển mới về chất trong Tư tưởng Hồ Chí Minh."
+  },
+  {
+    "id": "TTHCM-C2-143",
+    "topic": "chuong2",
+    "sub": "co-so-li-luan",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 44)",
+    "question": "“Người ta chỉ có thể trở thành người cộng sản khi biết làm giàu trí óc của mình bằng sự hiểu biết tất cả những kho tàng tri thức mà nhân loại đã tạo ra” là nhận định của ai?",
+    "options": [
+      "Nguyễn Ái Quốc",
+      "C. Mác",
+      "V.I. Lênin",
+      "Ph. Ăngghen"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Câu nói khẳng định tinh thần tiếp thu chọn lọc toàn bộ kho tàng tri thức nhân loại để trở thành người cộng sản là luận điểm nổi tiếng của V.I. Lênin."
+  },
+  {
+    "id": "TTHCM-C2-144",
+    "topic": "chuong2",
+    "sub": "co-so-li-luan",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "trong-tam-kho",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 45)",
+    "question": "Cơ sở nào quyết định sự hình thành tư tưởng Hồ Chí Minh?",
+    "options": [
+      "Phẩm chất và tài năng hoạt động thực tiễn của Hồ Chí Minh",
+      "Thực tiễn cách mạng của thế giới và Việt Nam cuối thế kỷ 19 đầu thế kỷ 20",
+      "Chủ nghĩa Mác - Lênin",
+      "Giá trị truyền thống văn hóa dân tộc Việt Nam"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Dù cơ sở thực tiễn và tiền đề lý luận là điều kiện khách quan cần thiết, song phẩm chất đạo đức, tư duy độc lập sáng tạo và năng lực hoạt động thực tiễn của chính Hồ Chí Minh mới là nhân tố chủ quan quyết định biến các tiền đề đó thành hệ thống Tư tưởng Hồ Chí Minh."
+  },
+  {
+    "id": "TTHCM-C2-145",
+    "topic": "chuong2",
+    "sub": "co-so-li-luan",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 46)",
+    "question": "Điền vào chỗ trống sau đây: “Đảng lấy chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh làm... cho hành động”.",
+    "options": [
+      "nền tảng tư tưởng",
+      "nền tảng tư tưởng và kim chỉ nam",
+      "sợi chỉ đỏ",
+      "la bàn vạch đường hướng"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Cương lĩnh và Điều lệ Đảng khẳng định nguyên văn: “Đảng lấy chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng và kim chỉ nam cho hành động”."
+  },
+  {
+    "id": "TTHCM-C2-146",
+    "topic": "chuong2",
+    "sub": "co-so-li-luan",
+    "difficulty": 3,
+    "level": "VD",
+    "cognitiveLevel": "van-dung",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 47)",
+    "question": "Điền vào chỗ trống nhận xét về Hồ Chí Minh của nhà báo J. Roux - người Pháp sau đây: “Kết hợp chất anh hùng với đạo lý, Cụ là đại diện cho...”",
+    "options": [
+      "đạo lý Á Đông",
+      "dân tộc Việt Nam",
+      "triết lý Á Đông",
+      "đạo đức Nho giáo"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Nhà báo Pháp J. Roux nhận xét về Hồ Chí Minh: “Kết hợp chất anh hùng với đạo lý, Cụ là đại diện cho triết lý Á Đông”, ca ngợi vẻ đẹp hài hòa giữa khí phách cách mạng và chiều sâu văn hóa phương Đông."
+  },
+  {
+    "id": "TTHCM-C2-147",
+    "topic": "chuong2",
+    "sub": "co-so-li-luan",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 48)",
+    "question": "Ưu điểm lớn nhất của học thuyết Khổng Tử theo quan niệm của Hồ Chí Minh là?",
+    "options": [
+      "Tinh thần hiếu học.",
+      "Quản lý xã hội bằng đạo đức",
+      "Đề cao lễ giáo, chuẩn mực đạo đức",
+      "Sự tu dưỡng đạo đức cá nhân"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Theo đánh giá trực tiếp của Hồ Chí Minh, ưu điểm lớn nhất của học thuyết Khổng Tử là chú trọng sự tu dưỡng đạo đức cá nhân — điều Người kế thừa có chọn lọc để xây dựng đạo đức cách mạng."
+  },
+  {
+    "id": "TTHCM-C2-148",
+    "topic": "chuong2",
+    "sub": "co-so-li-luan",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 49)",
+    "question": "“Chủ tịch Hồ Chí Minh, một biểu tượng xuất sắc về sự tự khẳng định dân tộc, đã cống hiến trọn đời mình cho sự nghiệp giải phóng dân tộc của nhân dân Việt Nam, góp phần vào cuộc đấu tranh chung của các dân tộc” là nhận định trích trong?",
+    "options": [
+      "Nghị quyết 24C/18.65 của Tổ chức Giáo dục, Khoa học và Văn hóa Liên hợp quốc",
+      "Nghị quyết 24A/18.65 của Tổ chức Giáo dục, Khoa học và Văn hóa Liên hợp quốc",
+      "Nghị quyết 24B/18.65 của Tổ chức Giáo dục, Khoa học và Văn hóa Liên hợp quốc",
+      "Nghị quyết 24D/18.65 của Tổ chức Giáo dục, Khoa học và Văn hóa Liên hợp quốc"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Nhận định ca ngợi Hồ Chí Minh là “biểu tượng xuất sắc về sự tự khẳng định dân tộc” được trích nguyên văn từ Nghị quyết 24C/18.65 năm 1987 của UNESCO (Tổ chức Giáo dục, Khoa học và Văn hóa Liên hợp quốc)."
+  },
+  {
+    "id": "TTHCM-C2-149",
+    "topic": "chuong2",
+    "sub": "co-so-li-luan",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương II (Câu 50)",
+    "question": "Điền vào chỗ trống cho nhận định sau đây: “Dân tộc ta, nhân dân ta, non sông đất nước ta đã sinh ra Hồ Chủ tịch,...., và chính Người đã làm rạng rỡ dân tộc ta, nhân dân ta và non sông đất nước ta”?",
+    "options": [
+      "anh hùng dân tộc vĩ đại",
+      "anh hùng giải phóng dân tộc",
+      "anh hùng dân tộc và vị lãnh tụ vĩ đại",
+      "anh hùng dân tộc và danh nhân văn hóa kiệt xuất"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Trích Điếu văn của Ban Chấp hành Trung ương Đảng Lao động Việt Nam ngày 9/9/1969: “Dân tộc ta, nhân dân ta, non sông đất nước ta đã sinh ra Hồ Chủ tịch, anh hùng dân tộc vĩ đại, và chính Người đã làm rạng rỡ dân tộc ta, nhân dân ta và non sông đất nước ta”."
   }
 );

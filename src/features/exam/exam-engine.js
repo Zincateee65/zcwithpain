@@ -184,6 +184,138 @@
     return chosen;
   }
 
+  function randomIntInclusive(min, max, rng) {
+    const lo = Math.ceil(min);
+    const hi = Math.floor(max);
+    if (hi <= lo) return lo;
+    const r = typeof rng === 'function' ? rng() : Math.random();
+    return lo + Math.floor(r * (hi - lo + 1));
+  }
+
+  function allocateDifficultyCounts(count, ratios, rng) {
+    const result = { 1: 0, 2: 0, 3: 0 };
+    if (count <= 0) return result;
+    const safeRatios = [
+      Math.max(0, ratios[0] || 0),
+      Math.max(0, ratios[1] || 0),
+      Math.max(0, ratios[2] || 0)
+    ];
+    const sumR = safeRatios[0] + safeRatios[1] + safeRatios[2];
+    const norm = sumR > 0 ? safeRatios.map((x) => x / sumR) : [1 / 3, 1 / 3, 1 / 3];
+    const exact = norm.map((x) => x * count);
+    const floors = exact.map((x) => Math.floor(x));
+    result[1] = floors[0];
+    result[2] = floors[1];
+    result[3] = floors[2];
+    let rem = count - (floors[0] + floors[1] + floors[2]);
+    if (rem > 0) {
+      const rfn = typeof rng === 'function' ? rng : Math.random;
+      const fracEntries = [1, 2, 3]
+        .filter((d) => norm[d - 1] > 0)
+        .map((d) => ({ d, score: (exact[d - 1] - floors[d - 1]) + rfn() * 0.35 }))
+        .sort((a, b) => b.score - a.score);
+      for (let i = 0; i < rem && fracEntries.length > 0; i++) {
+        result[fracEntries[i % fracEntries.length].d]++;
+      }
+    }
+    return result;
+  }
+
+  function pickMcqsForDynamicSub(pool, count, mixMode, isFocus, disallowVd, usedIds, examCtx, rng) {
+    if (count <= 0 || !pool.length) return [];
+    const avail = pool.filter((q) => !usedIds.has(q.id) && (!disallowVd || q.difficulty !== 3));
+    if (!avail.length) return [];
+
+    let picked = [];
+    if (mixMode === 'random') {
+      picked = weightedSampleWithoutReplacement(avail, count, examCtx.getQuestionWeight, rng);
+    } else {
+      let ratios;
+      if (disallowVd) {
+        ratios = mixMode === 'hard' ? [0.25, 0.75, 0] : [0.55, 0.45, 0];
+      } else if (!isFocus) {
+        ratios = mixMode === 'hard' ? [0.15, 0.55, 0.30] : [0.45, 0.45, 0.10];
+      } else {
+        ratios = mixMode === 'hard' ? [0.0, 0.35, 0.65] : [0.15, 0.50, 0.35];
+      }
+      const quotas = allocateDifficultyCounts(count, ratios, rng);
+      const localUsed = new Set();
+      [1, 2, 3].forEach((d) => {
+        if (quotas[d] <= 0) return;
+        const bucket = avail.filter((q) => q.difficulty === d && !localUsed.has(q.id));
+        weightedSampleWithoutReplacement(bucket, quotas[d], examCtx.getQuestionWeight, rng).forEach((q) => {
+          localUsed.add(q.id);
+          picked.push(q);
+        });
+      });
+      if (picked.length < count) {
+        const rest = avail.filter((q) => !localUsed.has(q.id));
+        const orderedRest = mixMode === 'hard'
+          ? [3, 2, 1].flatMap((d) => weightedSampleWithoutReplacement(rest.filter((q) => q.difficulty === d), rest.length, examCtx.getQuestionWeight, rng))
+          : weightedSampleWithoutReplacement(rest, count - picked.length, examCtx.getQuestionWeight, rng);
+        orderedRest.slice(0, count - picked.length).forEach((q) => {
+          localUsed.add(q.id);
+          picked.push(q);
+        });
+      }
+    }
+
+    picked.forEach((q) => usedIds.add(q.id));
+    return picked;
+  }
+
+  function computeDynamicSubQuotas(dm, totalTarget, rng) {
+    const rfn = typeof rng === 'function' ? rng : Math.random;
+    const nonFocus = (dm.nonFocusSubs || []).map((entry) => ({
+      topic: entry.topic,
+      sub: entry.sub,
+      min: entry.min || 0,
+      max: typeof entry.max === 'number' ? entry.max : 2,
+      count: randomIntInclusive(entry.min || 0, typeof entry.max === 'number' ? entry.max : 2, rfn),
+      isFocus: false
+    }));
+
+    let nonFocusTotal = nonFocus.reduce((sum, item) => sum + item.count, 0);
+    const maxNonFocus = typeof dm.maxNonFocusTotal === 'number' ? dm.maxNonFocusTotal : Infinity;
+    while (nonFocusTotal > maxNonFocus) {
+      const reducible = nonFocus.filter((item) => item.count > item.min);
+      if (!reducible.length) break;
+      const idx = Math.floor(rfn() * reducible.length);
+      reducible[idx].count--;
+      nonFocusTotal--;
+    }
+
+    const focus = (dm.focusSubs || []).map((entry) => ({
+      topic: entry.topic,
+      sub: entry.sub,
+      min: entry.min || 0,
+      max: typeof entry.max === 'number' ? entry.max : totalTarget,
+      weight: typeof entry.weight === 'number' && entry.weight > 0 ? entry.weight : 1.0,
+      count: entry.min || 0,
+      isFocus: true
+    }));
+
+    let rem = totalTarget - nonFocusTotal - focus.reduce((sum, item) => sum + item.count, 0);
+    while (rem > 0) {
+      const eligible = focus.filter((item) => item.count < item.max);
+      if (!eligible.length) break;
+      const weightSum = eligible.reduce((sum, item) => sum + item.weight, 0);
+      let pickVal = rfn() * weightSum;
+      let chosen = eligible[eligible.length - 1];
+      for (let i = 0; i < eligible.length; i++) {
+        pickVal -= eligible[i].weight;
+        if (pickVal <= 0) {
+          chosen = eligible[i];
+          break;
+        }
+      }
+      chosen.count++;
+      rem--;
+    }
+
+    return [...focus, ...nonFocus];
+  }
+
   function assembleExamQuestions(mixMode, seed) {
     const cfg = S.activeSubject.examConfig;
     const parts = cfg.parts || [];
@@ -191,6 +323,8 @@
     const usedSeed = typeof seed === 'number' ? (seed >>> 0) : createFreshSeed(true);
     const rng = mulberry32(usedSeed);
     const examCtx = buildExamSelectionContext(rng);
+    const dm = cfg.dynamicMatrix || null;
+    const noVdSet = new Set(dm && Array.isArray(dm.noVdTopics) ? dm.noVdTopics : []);
 
     // Multi-part exam (e.g. COMM005: 35 MCQ + 3 TF; POLI202: 32 MCQ + 2 Passage Clusters)
     if (parts.length > 1) {
@@ -198,14 +332,38 @@
       parts.forEach((part) => {
         if (part.type === 'mcq') {
           let partPicked = [];
-          S.activeBank.topics.forEach((t) => {
-            const targetMcq = typeof t.examMcqCount === 'number'
-              ? t.examMcqCount
-              : Math.round((t.examCount / cfg.totalCommands) * part.count);
-            partPicked.push(...pickMcqsForTopic(t, targetMcq, mixMode, usedIds, examCtx));
-          });
+          if (dm) {
+            const quotas = computeDynamicSubQuotas(dm, part.count, rng);
+            quotas.forEach((entry) => {
+              const topicObj = S.activeBank.topicMap.get(entry.topic);
+              const pool = topicObj
+                ? topicObj.questions.filter((q) => q.type === 'mcq' && q.sub === entry.sub)
+                : [];
+              partPicked.push(
+                ...pickMcqsForDynamicSub(
+                  pool,
+                  entry.count,
+                  mixMode,
+                  entry.isFocus,
+                  noVdSet.has(entry.topic),
+                  usedIds,
+                  examCtx,
+                  rng
+                )
+              );
+            });
+          } else {
+            S.activeBank.topics.forEach((t) => {
+              const targetMcq = typeof t.examMcqCount === 'number'
+                ? t.examMcqCount
+                : Math.round((t.examCount / cfg.totalCommands) * part.count);
+              partPicked.push(...pickMcqsForTopic(t, targetMcq, mixMode, usedIds, examCtx));
+            });
+          }
           if (partPicked.length < part.count) {
-            const allMcqPool = S.activeBank.allQuestions.filter((q) => q.type === 'mcq' && !usedIds.has(q.id));
+            const allMcqPool = S.activeBank.allQuestions.filter(
+              (q) => q.type === 'mcq' && !usedIds.has(q.id) && !(noVdSet.has(q.topic) && q.difficulty === 3)
+            );
             partPicked.push(...weightedSampleWithoutReplacement(
               allMcqPool,
               part.count - partPicked.length,
@@ -240,7 +398,12 @@
           }
           assembled.push(...shuffle(tfPicked.slice(0, part.count), rng));
         } else if (part.type === 'passage_cluster') {
-          const clusters = Array.from(S.activeBank.clusterMap.values()).filter((cl) => !usedIds.has(cl.id));
+          const allowedTopics = dm && Array.isArray(dm.allowedClusterTopics)
+            ? new Set(dm.allowedClusterTopics)
+            : null;
+          const clusters = Array.from(S.activeBank.clusterMap.values()).filter(
+            (cl) => !usedIds.has(cl.id) && (!allowedTopics || allowedTopics.has(cl.topic))
+          );
           const chosenCl = weightedSampleWithoutReplacement(
             clusters,
             part.clusterCount || 1,

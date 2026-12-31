@@ -92,7 +92,10 @@
       const card = el('div', 'matrix-mini-card');
       card.style.setProperty('--topic-bar', t.colorVar || t.color);
       card.appendChild(el('strong', '', `${t.code} • ${t.shortTitle}`));
-      card.appendChild(el('span', '', `${t.examCount} ${cfg.unitLabel} (${formatScore(t.examPoints)}đ) • Kho: ${t.questions.length} câu`));
+      const rangeText = t.examRangeLabel
+        ? `${t.examRangeLabel} • Kho: ${t.questions.length} câu`
+        : `${t.examCount} ${cfg.unitLabel} (${formatScore(t.examPoints)}đ) • Kho: ${t.questions.length} câu`;
+      card.appendChild(el('span', '', rangeText));
       wrap.appendChild(card);
     });
   }

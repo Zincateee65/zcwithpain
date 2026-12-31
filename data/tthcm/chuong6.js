@@ -1,6 +1,6 @@
 /* ==========================================================================
-   POLI202 — Tư tưởng Hồ Chí Minh | Chương VI: Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người [TRỌNG TÂM: Đạo đức]
-   Tổng số: 111 câu (pdf-500: 91 | generated: 20)
+   POLI202 — Tư tưởng Hồ Chí Minh | Chương VI: Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người [TRỌNG TÂM]
+   Tổng số: 152 câu (Sách trắc nghiệm tư tưởng hồ chí minh: 54 | legacy: 98)
    Classic Script — Zero bundler / Zero ES modules / Zero fetch
    ========================================================================== */
 
@@ -8,7 +8,7 @@ window.QUIZ_DATA = window.QUIZ_DATA || {};
 window.QUIZ_DATA.tthcm = window.QUIZ_DATA.tthcm || [];
 
 window.QUIZ_DATA.tthcm.push(
-{
+  {
     "id": "TTHCM-C6-001",
     "topic": "chuong6",
     "sub": "van-hoa",
@@ -17,7 +17,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Tư tưởng Hồ Chí Minh, văn hóa có vai trò gì đối với chính trị và kinh tế?",
     "options": [
@@ -27,28 +27,7 @@ window.QUIZ_DATA.tthcm.push(
       "Thúc đẩy sự phát triển nhanh chóng của khoa học và công nghệ"
     ],
     "answer": 1,
-    "explanation": "Theo Giáo trình Tư tưởng Hồ Chí Minh (Chương VI), văn hóa nằm trong kinh tế và chính trị, nên có vai trò vừa phục vụ nhiệm vụ chính trị vừa thúc đẩy xây dựng và phát triển kinh tế. Phương án A và D chỉ đề cập một khía cạnh đơn lẻ, còn phương án C tách rời tính chủ động “thúc đẩy xây dựng” và tự ý thêm yếu tố “trọng điểm” không có trong luận điểm gốc."
-  },
-  {
-    "id": "TTHCM-C6-002",
-    "topic": "chuong6",
-    "sub": "van-hoa",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
-    "question": "Theo Hồ Chí Minh, tính chất của nền văn hóa mà chúng ta xây dựng là:",
-    "options": [
-      "Dân tộc, khoa học, hiện đại",
-      "Khoa học, đại chúng, nhân văn",
-      "Đại chúng mang bản sắc dân tộc",
-      "Dân tộc, khoa học, đại chúng"
-    ],
-    "answer": 3,
-    "explanation": "Trong Tư tưởng Hồ Chí Minh (kế thừa Đề cương văn hóa Việt Nam 1943), nền văn hóa mới có ba tính chất cơ bản là dân tộc, khoa học và đại chúng. Phương án A thay “đại chúng” bằng “hiện đại”, còn phương án B thay “dân tộc” bằng “nhân văn”; phương án C lại thiếu hẳn tính “khoa học”."
+    "explanation": "Theo Giáo trình Tư tưởng Hồ Chí Minh (Chương VI), văn hóa nằm trong kinh tế và chính trị, nên có vai trò vừa phục vụ nhiệm vụ chính trị vừa thúc đẩy xây dựng và phát triển kinh tế. Các phương án chỉ nêu thúc đẩy kinh tế hoặc khoa học công nghệ đều phiến diện, còn phương án “ưu tiên phát triển kinh tế trọng điểm” tách rời tính chủ động thúc đẩy xây dựng và tự thêm ý không có trong luận điểm gốc."
   },
   {
     "id": "TTHCM-C6-003",
@@ -59,7 +38,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, mục tiêu của văn hóa giáo dục là:",
     "options": [
@@ -69,7 +48,7 @@ window.QUIZ_DATA.tthcm.push(
       "Đào tạo con người tốt, công dân hữu ích, phát triển toàn diện và phát huy năng lực sẵn có của người học"
     ],
     "answer": 3,
-    "explanation": "Hồ Chí Minh xác định mục tiêu cao nhất của văn hóa giáo dục là đào tạo những con người tốt, công dân hữu ích cho xã hội, phát triển toàn diện và phát huy đầy đủ năng lực sẵn có của người học. Các phương án A, B, C chỉ nêu một bộ phận mục tiêu cụ thể (nâng cao dân trí, bồi dưỡng phẩm chất hay tình cảm) nên chưa bao quát trọn vẹn mục tiêu đào tạo con người toàn diện."
+    "explanation": "Hồ Chí Minh xác định mục tiêu cao nhất của văn hóa giáo dục là đào tạo những con người tốt, công dân hữu ích cho xã hội, phát triển toàn diện và phát huy đầy đủ năng lực sẵn có của người học. Ba phương án còn lại chỉ nêu một bộ phận mục tiêu cụ thể (nâng cao dân trí, bồi dưỡng phẩm chất hoặc bồi dưỡng tư tưởng, tình cảm) nên chưa bao quát trọn vẹn mục tiêu đào tạo con người toàn diện."
   },
   {
     "id": "TTHCM-C6-004",
@@ -80,7 +59,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh nội dung giáo dục phải bao gồm:",
     "options": [
@@ -101,7 +80,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, phải học:",
     "options": [
@@ -111,7 +90,7 @@ window.QUIZ_DATA.tthcm.push(
       "ở mọi lúc, mọi nơi, ở mọi người"
     ],
     "answer": 3,
-    "explanation": "Trong quan niệm học tập suốt đời, Hồ Chí Minh căn dặn phải học “ở mọi lúc, mọi nơi, ở mọi người” — nhấn mạnh tinh thần khiêm tốn học hỏi trong thực tiễn đời sống và từ nhân dân. Các phương án A, B, C thu hẹp hoặc bổ sung cứng nhắc đối tượng “ở những người thầy”, chưa phản ánh đúng tính mở rộng toàn diện trong lời dạy nguyên gốc của Người."
+    "explanation": "Trong quan niệm học tập suốt đời, Hồ Chí Minh căn dặn phải học “ở mọi lúc, mọi nơi, ở mọi người” — nhấn mạnh tinh thần khiêm tốn học hỏi trong thực tiễn đời sống và từ nhân dân. Ba phương án còn lại đều thu hẹp hoặc bổ sung cứng nhắc cụm “ở những người thầy”, chưa phản ánh đúng tính mở rộng toàn diện trong lời dạy nguyên gốc của Người."
   },
   {
     "id": "TTHCM-C6-006",
@@ -122,7 +101,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Vận dụng Tư tưởng Hồ Chí Minh về văn hóa cần:",
     "options": [
@@ -143,7 +122,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Định nghĩa về văn hóa theo Tư tưởng Hồ Chí Minh đã chỉ ra:",
     "options": [
@@ -153,7 +132,7 @@ window.QUIZ_DATA.tthcm.push(
       "Nguồn gốc đa dạng, phong phú và tính bản địa sâu sắc của nền văn hóa"
     ],
     "answer": 1,
-    "explanation": "Định nghĩa văn hóa của Hồ Chí Minh (trong *Nhật ký trong tù*, 1943) nêu khái quát đủ bốn phương diện: nguồn gốc (vì lẽ sinh tồn), mục tiêu (mục đích cuộc sống), các bộ phận hợp thành (ngôn ngữ, chữ viết, đạo đức, pháp luật, khoa học, tôn giáo, văn học, nghệ thuật…) và chức năng (thích ứng nhu cầu đời sống và sinh tồn). Các phương án A, C, D chỉ đề cập từng khía cạnh hẹp hoặc gán nhầm yêu cầu giáo dục “hồng - chuyên” vào định nghĩa."
+    "explanation": "Định nghĩa văn hóa của Hồ Chí Minh (trong *Nhật ký trong tù*, 1943) nêu khái quát đủ bốn phương diện: nguồn gốc (vì lẽ sinh tồn), mục tiêu (mục đích cuộc sống), các bộ phận hợp thành (ngôn ngữ, chữ viết, đạo đức, pháp luật, khoa học, tôn giáo, văn học, nghệ thuật…) và chức năng (thích ứng nhu cầu đời sống và sinh tồn). Ba phương án còn lại chỉ đề cập từng khía cạnh hẹp hoặc gán nhầm yêu cầu giáo dục “hồng - chuyên” vào định nghĩa."
   },
   {
     "id": "TTHCM-C6-008",
@@ -164,7 +143,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Điền vào chỗ trống để hoàn thiện định nghĩa văn hóa của Hồ Chí Minh: “Vì lẽ sinh tồn cũng như mục đích của cuộc sống, loài người mới sáng tạo và phát minh ra ngôn ngữ, chữ viết, đạo đức, pháp luật, khoa học, tôn giáo, văn học, nghệ thuật, những công cụ sinh hoạt hằng ngày về mặc, ăn, ở và … Toàn bộ những sáng tạo và phát minh đó tức là văn hóa. Văn hóa là sự tổng hợp của mọi phương thức sinh hoạt cùng với biểu hiện của nó mà loài người đã sản sinh ra nhằm thích ứng những nhu cầu đời sống và đòi hỏi của sự sinh tồn”.",
     "options": [
@@ -185,7 +164,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Điền vào chỗ trống sao cho phù hợp với quan điểm của Hồ Chí Minh: “Muốn tiến lên chủ nghĩa xã hội thì phải phát triển kinh tế và văn hóa. Vì sao không nói phát triển văn hóa và kinh tế? Tục ngữ ta có câu: Có thực mới vực được đạo, vì thế …”",
     "options": [
@@ -195,7 +174,7 @@ window.QUIZ_DATA.tthcm.push(
       "Phải ưu tiên kinh tế"
     ],
     "answer": 2,
-    "explanation": "Vận dụng tục ngữ “có thực mới vực được đạo”, Hồ Chí Minh diễn đạt ngắn gọn mối quan hệ giữa cơ sở vật chất và đời sống tinh thần: “vì thế kinh tế phải đi trước”. Các phương án A, B, D tuy gần nghĩa nhưng sai từ ngữ nguyên văn (“phải đi trước” khẳng định tính tất yếu, khác với dạng bị động “được đi trước” hay lối diễn đạt khái quát khác)."
+    "explanation": "Vận dụng tục ngữ “có thực mới vực được đạo”, Hồ Chí Minh diễn đạt ngắn gọn mối quan hệ giữa cơ sở vật chất và đời sống tinh thần: “vì thế kinh tế phải đi trước”. Ba phương án còn lại tuy gần nghĩa nhưng sai từ ngữ nguyên văn (“phải đi trước” khẳng định tính tất yếu, khác với dạng bị động “được đi trước” hay lối diễn đạt khái quát khác)."
   },
   {
     "id": "TTHCM-C6-010",
@@ -206,7 +185,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Điền vào chỗ trống sao cho phù hợp với quan điểm của Hồ Chí Minh: “Trong công cuộc kiến thiết nước nhà có bốn vấn đề cùng phải chú ý đến, cùng phải coi là quan trọng ngang nhau: chính trị, kinh tế, xã hội, văn hóa. Nhưng văn hóa là …; những cơ sở hạ tầng của xã hội có được kiến thiết rồi, văn hóa mới kiến thiết được và đủ điều kiện phát triển được”.",
     "options": [
@@ -227,7 +206,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Điền vào chỗ trống sao cho phù hợp với quan điểm của Hồ Chí Minh: “Văn hóa, nghệ thuật cũng như mọi hoạt động khác, không thể đứng ngoài mà phải ở trong …”",
     "options": [
@@ -248,7 +227,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Điền vào chỗ trống để hoàn thiện câu nói của Hồ Chí Minh: “Văn hóa nghệ thuật … một mặt trận”.",
     "options": [
@@ -261,27 +240,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Trong *Thư gửi các họa sĩ* (1951), Hồ Chí Minh viết nguyên văn: “Văn hóa nghệ thuật cũng là một mặt trận. Anh chị em là chiến sĩ trên mặt trận ấy”. Cụm “cũng là” khẳng định văn hóa nghệ thuật mang tính chất một mặt trận thực sự, khác với cách ví von nhẹ hơn (“cũng như”, “phải như”) hay mệnh lệnh chủ quan (“phải là”)."
   },
   {
-    "id": "TTHCM-C6-013",
-    "topic": "chuong6",
-    "sub": "van-hoa",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
-    "question": "Điền vào chỗ trống để hoàn thiện câu nói của Hồ Chí Minh: “Văn hóa … cho quốc dân đi”.",
-    "options": [
-      "phải mở đường",
-      "phải soi đường",
-      "phải dẫn đường",
-      "phải chỉ đường"
-    ],
-    "answer": 1,
-    "explanation": "Tại Hội nghị Văn hóa toàn quốc lần thứ nhất (24/11/1946), Hồ Chí Minh nêu luận điểm nổi tiếng: “Văn hóa phải soi đường cho quốc dân đi”. Động từ “soi đường” nhấn mạnh vai trò định hướng tư tưởng, nâng cao dân trí và bồi dưỡng đạo đức; các động từ “mở đường”, “dẫn đường”, “chỉ đường” đều không đúng nguyên văn câu trích."
-  },
-  {
     "id": "TTHCM-C6-014",
     "topic": "chuong6",
     "sub": "van-hoa",
@@ -290,7 +248,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Luận điểm nào Hồ Chí Minh đề cập đến vị trí, vai trò của văn hóa?",
     "options": [
@@ -303,27 +261,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Luận điểm “Văn hóa không thể đứng ngoài mà phải ở trong kinh tế và chính trị” xác định trực tiếp vị trí, vai trò của văn hóa trong chỉnh thể đời sống xã hội. Phương án A trái với nguyên lý “kinh tế phải đi trước” (cơ sở hạ tầng quyết định kiến trúc thượng tầng), còn B đề cập chính trị và C đề cập chức năng thẩm mỹ của văn nghệ."
   },
   {
-    "id": "TTHCM-C6-015",
-    "topic": "chuong6",
-    "sub": "van-hoa",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
-    "question": "Luận điểm nào Hồ Chí Minh đề cập đến vị trí, vai trò của văn hóa?",
-    "options": [
-      "Văn hóa phải tạo động lực cho con người phát triển",
-      "Văn hóa phải phản ánh được cái hay, cái đẹp",
-      "Văn hóa nghệ thuật cũng là một mặt trận",
-      "Văn hóa phải phê phán những thói hư tật xấu"
-    ],
-    "answer": 2,
-    "explanation": "Câu nói “Văn hóa nghệ thuật cũng là một mặt trận” (1951) xác định vị trí và vai trò của văn hóa ngang hàng với các mặt trận chính trị, quân sự, kinh tế. Ba phương án còn lại thiên về mục tiêu thẩm mỹ, động lực phát triển hoặc chức năng giáo dục – sửa đổi thói hư tật xấu chứ không định vị văn hóa như một mặt trận."
-  },
-  {
     "id": "TTHCM-C6-016",
     "topic": "chuong6",
     "sub": "van-hoa",
@@ -332,7 +269,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Luận điểm nào Hồ Chí Minh đề cập đến chức năng của văn hóa?",
     "options": [
@@ -342,7 +279,7 @@ window.QUIZ_DATA.tthcm.push(
       "Nghệ thuật chân chính cốt phục vụ nhân dân và tinh thần quốc tế"
     ],
     "answer": 3,
-    "explanation": "Luận điểm “Nghệ thuật chân chính cốt phục vụ nhân dân, đồng thời phục vụ tinh thần quốc tế” trả lời câu hỏi văn hóa làm gì, phục vụ ai — tức nói về chức năng xã hội của văn hóa. Ngược lại, “văn hóa cũng là một mặt trận” thuộc nhóm vị trí – vai trò, còn phương án A là phương châm hoạt động trong kháng chiến và B thuộc lĩnh vực chính trị."
+    "explanation": "Luận điểm “Nghệ thuật chân chính cốt phục vụ nhân dân, đồng thời phục vụ tinh thần quốc tế” trả lời câu hỏi văn hóa làm gì, phục vụ ai — tức nói về chức năng xã hội của văn hóa. Ngược lại, “văn hóa cũng là một mặt trận” thuộc nhóm vị trí – vai trò, “kháng chiến hóa văn hóa” là phương châm hoạt động thời chiến, còn “xây dựng chính trị dân quyền” thuộc lĩnh vực chính trị."
   },
   {
     "id": "TTHCM-C6-017",
@@ -353,7 +290,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Luận điểm nào Hồ Chí Minh đề cập đến chức năng của văn hóa?",
     "options": [
@@ -374,7 +311,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Luận điểm nào Hồ Chí Minh đề cập đến chức năng của văn hóa?",
     "options": [
@@ -384,7 +321,7 @@ window.QUIZ_DATA.tthcm.push(
       "Xây dựng chính trị dân quyền nhằm phát huy năng lực cá nhân của mỗi công dân"
     ],
     "answer": 2,
-    "explanation": "Tại Hội nghị Văn hóa toàn quốc 1946, Hồ Chí Minh nêu rõ chức năng cải tạo xã hội, giáo dục đạo đức và nếp sống của văn hóa qua yêu cầu đưa văn hóa vào sâu tâm lý quốc dân để “sửa đổi được tham nhũng, lười biếng, phù hoa, xa xỉ”. Các phương án A và B nói về vị trí hoặc phương châm thời chiến, còn D thiên về nhiệm vụ xây dựng chính trị."
+    "explanation": "Tại Hội nghị Văn hóa toàn quốc 1946, Hồ Chí Minh nêu rõ chức năng cải tạo xã hội, giáo dục đạo đức và nếp sống của văn hóa qua yêu cầu đưa văn hóa vào sâu tâm lý quốc dân để “sửa đổi được tham nhũng, lười biếng, phù hoa, xa xỉ”. Các phương án nhắc đến “một mặt trận” hay “kháng chiến hóa văn hóa” nói về vị trí hoặc phương châm thời chiến, còn “xây dựng chính trị dân quyền” thiên về nhiệm vụ chính trị."
   },
   {
     "id": "TTHCM-C6-019",
@@ -395,7 +332,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Trong bài báo Đáng khen, Hồ Chí Minh viết bốn câu thơ: “Cán bộ xung trước / Làng nước theo sau / Việc khó đến đâu / Cũng làm được hết”. Bốn câu thơ trên của Hồ Chí Minh đã đề cập tới lĩnh vực:",
     "options": [
@@ -416,7 +353,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Trong tác phẩm Đời sống mới (năm 1947), Hồ Chí Minh nói: “… cốt nhất là phải dạy cho học trò biết yêu nước, thương nòi. Phải dạy cho họ có chí tự lập, tự cường, quyết không chịu thua kém ai, quyết không chịu làm nô lệ” là đề cập tới:",
     "options": [
@@ -437,7 +374,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh xác định “Văn hóa là một kiến trúc thượng tầng” nhằm đề cập đến vấn đề gì sau đây của văn hóa:",
     "options": [
@@ -458,7 +395,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh chỉ rõ “Văn hóa nghệ thuật cũng là một mặt trận” nhằm đề cập đến vấn đề gì sau đây của văn hóa:",
     "options": [
@@ -479,7 +416,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh chỉ rõ: “Văn hóa phải gắn liền với lao động sản xuất” nhằm đề cập đến vấn đề gì sau đây của văn hóa:",
     "options": [
@@ -500,17 +437,17 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Trong bài thơ Cảm tưởng đọc “Thiên gia thi”(năm 1942) của Hồ Chí Minh có 2 câu: “Nay ở trong thơ nên có thép Nhà thơ cũng phải biết xung phong” nhằm đề cập đến vấn đề gì sau đây của văn hóa:",
     "options": [
       "Chức năng, vị trí của văn hóa",
-      "Vị trí và vai trò của văn hóa",
-      "Tính chất, vai trò của văn hóa",
+      "Nguồn gốc, bản chất của văn hóa",
+      "Tính chất, đặc trưng của văn hóa",
       "Xây dựng nền văn hóa mới"
     ],
     "answer": 0,
-    "explanation": "Hai câu thơ “Nay ở trong thơ nên có thép / Nhà thơ cũng phải biết xung phong” (*Nhật ký trong tù*, 1942) vừa nêu chức năng chiến đấu, cổ vũ cách mạng của thơ ca (“nên có thép”), vừa khẳng định vị trí của người nghệ sĩ như một chiến sĩ trên mặt trận văn hóa (“biết xung phong”). Vì vậy phương án A bao quát hơn B và C vốn chỉ nêu một nửa vấn đề."
+    "explanation": "Hai câu thơ “Nay ở trong thơ nên có thép / Nhà thơ cũng phải biết xung phong” (*Nhật ký trong tù*, 1942) vừa nêu chức năng chiến đấu, cổ vũ cách mạng của thơ ca (“nên có thép”), vừa khẳng định vị trí của người nghệ sĩ như một chiến sĩ trên mặt trận văn hóa (“biết xung phong”). Ba phương án còn lại đều lệch nhóm nội dung (nguồn gốc, tính chất hoặc nhiệm vụ xây dựng văn hóa mới)."
   },
   {
     "id": "TTHCM-C6-025",
@@ -521,17 +458,17 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
-    "question": "Hồ Chí Minh chỉ rõ “Tiếng nói là thứ của cải vô cùng lâu đời và vô cùng quý báu của dân tộc. Chúng ta phải giữ gìn nó, quý trọng nó, làm cho nó phổ biến ngày càng rộng khắp” nhằm đề cập đến vấn đề gì sau đây của văn hóa:",
+    "question": "Hồ Chí Minh chỉ rõ “Tiếng nói là thứ của cải vô cùng lâu đời và vô cùng quý báu của dân tộc. Chúng ta phải giữ gìn nó, quý trọng nó, làm cho nó phổ biến ngày càng rộng khắp” nhằm trực tiếp làm rõ nội dung nào sau đây của văn hóa:",
     "options": [
-      "Xây dựng nền văn hóa mới",
+      "Quan niệm chung về văn hóa",
       "Vai trò và vị trí của văn hóa",
       "Tính chất của nền văn hóa",
       "Chức năng của văn hóa"
     ],
     "answer": 2,
-    "explanation": "Lời căn dặn phải giữ gìn, quý trọng tiếng nói dân tộc trực tiếp làm rõ tính **dân tộc** — một trong ba tính chất cơ bản (dân tộc, khoa học, đại chúng) của nền văn hóa mới. Các phương án “xây dựng nền văn hóa mới” hay “chức năng của văn hóa” quá rộng hoặc lệch trọng tâm so với luận điểm bảo tồn bản sắc ngôn ngữ dân tộc."
+    "explanation": "Lời căn dặn phải giữ gìn, quý trọng tiếng nói dân tộc trực tiếp làm rõ tính **dân tộc** — một trong ba tính chất cơ bản (dân tộc, khoa học, đại chúng) của nền văn hóa mới. Các phương án “quan niệm chung”, “vai trò và vị trí” hay “chức năng của văn hóa” đều lệch trọng tâm so với yêu cầu bảo tồn bản sắc ngôn ngữ dân tộc."
   },
   {
     "id": "TTHCM-C6-026",
@@ -542,7 +479,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Tư tưởng Hồ Chí Minh, tài năng và đạo đức của người cách mạng có mối quan hệ với nhau như thế nào?",
     "options": [
@@ -552,7 +489,7 @@ window.QUIZ_DATA.tthcm.push(
       "Tài năng và đạo đức có vai trò ngang nhau đối với sự phát triển của người cách mạng"
     ],
     "answer": 2,
-    "explanation": "Hồ Chí Minh khẳng định đạo đức là “cái gốc” của người cách mạng (“cũng như sông thì có nguồn mới có nước… cây phải có gốc”), đồng thời kết hợp chặt chẽ giữa đức và tài. Phương án A và B đảo ngược vai trò khi đặt tài năng lên trên đạo đức, còn phương án D tuy nhấn mạnh cả hai mặt nhưng không phản ánh đúng vị trí “cái gốc” của chữ Đức."
+    "explanation": "Hồ Chí Minh khẳng định đạo đức là “cái gốc” của người cách mạng (“cũng như sông thì có nguồn mới có nước… cây phải có gốc”), đồng thời kết hợp chặt chẽ giữa đức và tài. Hai phương án đặt tài năng làm gốc hoặc quyết định đều đảo ngược vai trò, còn phương án coi tài năng và đạo đức ngang nhau tuy nhấn mạnh cả hai mặt nhưng không phản ánh đúng vị trí “cái gốc” của chữ Đức."
   },
   {
     "id": "TTHCM-C6-027",
@@ -563,7 +500,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, những phẩm chất đạo đức cơ bản của con người Việt Nam trong thời đại mới bao gồm:",
     "options": [
@@ -584,7 +521,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, “Cần” là:",
     "options": [
@@ -594,7 +531,7 @@ window.QUIZ_DATA.tthcm.push(
       "Lao động có kế hoạch cụ thể, không lười biếng nhưng chưa đặt yêu cầu sáng tạo"
     ],
     "answer": 1,
-    "explanation": "Trong *Cần, Kiệm, Liêm, Chính* (1949), Hồ Chí Minh giải thích “Cần” không chỉ là siêng năng, dẻo dai mà còn phải lao động có kế hoạch, sáng tạo, năng suất cao, với tinh thần tự lực cánh sinh và không lười biếng. Các phương án A, C, D đều thiếu hoặc phủ nhận một yếu tố cốt lõi (kế hoạch, sáng tạo hoặc cần cù, siêng năng)."
+    "explanation": "Trong *Cần, Kiệm, Liêm, Chính* (1949), Hồ Chí Minh giải thích “Cần” không chỉ là siêng năng, dẻo dai mà còn phải lao động có kế hoạch, sáng tạo, năng suất cao, với tinh thần tự lực cánh sinh và không lười biếng. Ba phương án còn lại đều thiếu hoặc phủ nhận một yếu tố cốt lõi (kế hoạch, sáng tạo hoặc cần cù, siêng năng)."
   },
   {
     "id": "TTHCM-C6-029",
@@ -605,7 +542,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, “Kiệm” là:",
     "options": [
@@ -618,27 +555,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Hồ Chí Minh quan niệm “Kiệm” là tiết kiệm sức lao động, thì giờ, tiền của — của dân, của nước và của bản thân; đồng thời không xa xỉ, không hoang phí, không bừa bãi, không phô trương hình thức (nhưng cũng không phải bủn xỉn). Phương án A, C và D đều bóp méo phạm vi đối tượng hoặc chấp nhận lối phô trương trái với tư tưởng của Người."
   },
   {
-    "id": "TTHCM-C6-030",
-    "topic": "chuong6",
-    "sub": "dao-duc",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "so-sanh-khai-niem",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
-    "question": "Theo Hồ Chí Minh “Chính” được biểu hiện trong mối quan hệ:",
-    "options": [
-      "Đối với mọi người, đối với xã hội và đối với công việc",
-      "Đối với bản thân, đối với mọi người và đối với công việc",
-      "Đối với bản thân, đối với xã hội và đối với mọi người",
-      "Đối với bản thân, đối với xã hội, đối với công việc"
-    ],
-    "answer": 1,
-    "explanation": "Trong tác phẩm *Cần, Kiệm, Liêm, Chính* (1949), Hồ Chí Minh phân tích phẩm chất “Chính” (không tà, thẳng thắn, đứng đắn) qua ba mối quan hệ cụ thể: đối với mình (bản thân), đối với người (mọi người) và đối với việc (công việc). Ba phương án còn lại đều thay thế một trong ba đối tượng gốc bằng “đối với xã hội”."
-  },
-  {
     "id": "TTHCM-C6-031",
     "topic": "chuong6",
     "sub": "dao-duc",
@@ -647,7 +563,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, “Chính” nghĩa là:",
     "options": [
@@ -657,7 +573,7 @@ window.QUIZ_DATA.tthcm.push(
       "Không tà, ngay thẳng; thể hiện đồng bộ đối với mình (không tự kiêu), với người (chân thành) và với việc (chí công)"
     ],
     "answer": 3,
-    "explanation": "Chữ “Chính” trong *Cần, Kiệm, Liêm, Chính* (1949) bao hàm đầy đủ cả ba mối quan hệ: đối với mình (không tự kiêu, tự đại), đối với người (không nịnh người trên, không khinh kẻ dưới, khiêm tốn, chân thành) và đối với việc (đặt việc nước lên trước việc nhà, việc thiện nhỏ cũng làm, việc ác nhỏ cũng tránh). Các phương án A, B, C chỉ nêu đúng một trong ba mối quan hệ đó."
+    "explanation": "Chữ “Chính” trong *Cần, Kiệm, Liêm, Chính* (1949) bao hàm đầy đủ cả ba mối quan hệ: đối với mình (không tự kiêu, tự đại), đối với người (không nịnh người trên, không khinh kẻ dưới, khiêm tốn, chân thành) và đối với việc (đặt việc nước lên trước việc nhà, việc thiện nhỏ cũng làm, việc ác nhỏ cũng tránh). Ba phương án còn lại chỉ nêu đúng một trong ba mối quan hệ đó."
   },
   {
     "id": "TTHCM-C6-032",
@@ -668,7 +584,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, việc tu dưỡng đạo đức phải:",
     "options": [
@@ -678,7 +594,7 @@ window.QUIZ_DATA.tthcm.push(
       "Tập trung rèn luyện lúc trẻ"
     ],
     "answer": 0,
-    "explanation": "Trong nguyên tắc thứ ba về xây dựng đạo đức mới, Hồ Chí Minh đòi hỏi việc tu dưỡng đạo đức phải được tiến hành kiên trì, bền bỉ và suốt đời — “phải kiên trì, rèn luyện suốt đời” giống như rửa mặt hằng ngày. Các phương án B, C, D giới hạn thời gian hoặc tính liên tục, trái với yêu cầu bền bỉ suốt đời."
+    "explanation": "Trong nguyên tắc thứ ba về xây dựng đạo đức mới, Hồ Chí Minh đòi hỏi việc tu dưỡng đạo đức phải được tiến hành kiên trì, bền bỉ và suốt đời — giống như việc rửa mặt hằng ngày. Ba phương án còn lại đều giới hạn thời gian (“ngắn hạn”, “lúc trẻ”) hoặc tính liên tục (“từng lúc”), trái với yêu cầu bền bỉ suốt đời."
   },
   {
     "id": "TTHCM-C6-033",
@@ -689,7 +605,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, việc tu dưỡng đạo đức ở mỗi người phải được thực hiện trong:",
     "options": [
@@ -710,7 +626,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Nguyên tắc xây dựng đạo đức mới theo quan điểm của Tư tưởng Hồ Chí Minh bao gồm:",
     "options": [
@@ -720,28 +636,7 @@ window.QUIZ_DATA.tthcm.push(
       "Nói đi đôi với làm, nêu gương; xây đi đôi với chống; tu dưỡng suốt đời"
     ],
     "answer": 3,
-    "explanation": "Giáo trình Tư tưởng Hồ Chí Minh (Chương VI) xác định đầy đủ ba nguyên tắc xây dựng đạo đức mới: (1) Nói đi đôi với làm, phải nêu gương về đạo đức; (2) Xây đi đôi với chống; (3) Phải tu dưỡng đạo đức suốt đời. Ba phương án A, B, C đều lược bỏ mất một trong ba nguyên tắc thiết yếu này."
-  },
-  {
-    "id": "TTHCM-C6-035",
-    "topic": "chuong6",
-    "sub": "dao-duc",
-    "difficulty": 3,
-    "level": "VD",
-    "cognitiveLevel": "van-dung",
-    "tag": "trong-tam-kho",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
-    "question": "Luận điểm: “Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố. Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong” là của ai?",
-    "options": [
-      "Lê Duẩn",
-      "C.Mác",
-      "V.I.Lênin",
-      "Hồ Chí Minh"
-    ],
-    "answer": 3,
-    "explanation": "Câu nói nổi tiếng “Đạo đức cách mạng không phải trên trời sa xuống… Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong” là của Chủ tịch Hồ Chí Minh, trích trong tác phẩm *Đạo đức cách mạng* (tháng 12/1958, bút danh Trần Lực). Cần tránh nhầm với các nhà kinh điển C. Mác, V.I. Lênin hay Tổng Bí thư Lê Duẩn."
+    "explanation": "Giáo trình Tư tưởng Hồ Chí Minh (Chương VI) xác định đầy đủ ba nguyên tắc xây dựng đạo đức mới: (1) Nói đi đôi với làm, phải nêu gương về đạo đức; (2) Xây đi đôi với chống; (3) Phải tu dưỡng đạo đức suốt đời. Ba phương án còn lại đều lược bỏ mất một trong ba nguyên tắc thiết yếu này."
   },
   {
     "id": "TTHCM-C6-036",
@@ -752,7 +647,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, ở đời và làm người thì phải:",
     "options": [
@@ -762,7 +657,7 @@ window.QUIZ_DATA.tthcm.push(
       "Yêu nước trong phạm vi biên giới lãnh thổ dân tộc"
     ],
     "answer": 0,
-    "explanation": "Trong Tư tưởng Hồ Chí Minh, tình yêu thương và lý tưởng sống cao đẹp mang tính thống nhất biện chứng giữa lòng yêu nước, thương dân với thương nhân loại bị áp bức — đó là cơ sở kết hợp chủ nghĩa yêu nước chân chính và tinh thần quốc tế trong sáng. Các phương án B, C, D đều cắt rời một bộ phận trong chỉnh thể đạo lý đó."
+    "explanation": "Trong Tư tưởng Hồ Chí Minh, tình yêu thương và lý tưởng sống cao đẹp mang tính thống nhất biện chứng giữa lòng yêu nước, thương dân với thương nhân loại bị áp bức — đó là cơ sở kết hợp chủ nghĩa yêu nước chân chính và tinh thần quốc tế trong sáng. Ba phương án còn lại đều cắt rời hoặc thu hẹp một bộ phận trong chỉnh thể đạo lý đó."
   },
   {
     "id": "TTHCM-C6-037",
@@ -773,7 +668,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Câu nói của Hồ Chí Minh: “Đảng viên đi trước, làng nước theo sau” được trích từ tác phẩm nào của Người?",
     "options": [
@@ -794,7 +689,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Câu nói: “Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong” được Hồ Chí Minh viết trong tác phẩm nào?",
     "options": [
@@ -815,7 +710,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Luận điểm về đạo đức nào sau đây được Hồ Chí Minh thể hiện trong tác phẩm “Sửa đổi lối làm việc”?",
     "options": [
@@ -836,7 +731,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Trong những luận điểm sau đây về đạo đức, luận điểm nào được Hồ Chí Minh viết trong tác phẩm “Cần, Kiệm, Liêm, Chính”?",
     "options": [
@@ -846,7 +741,7 @@ window.QUIZ_DATA.tthcm.push(
       "Chớ nịnh hót người trên, chớ xem khinh người dưới; thái độ phải chân thành, khiêm tốn, thật thà đoàn kết và học hỏi"
     ],
     "answer": 3,
-    "explanation": "Lời dạy “Chớ nịnh hót người trên. Chớ xem khinh người dưới…” thuộc phần giải thích chữ *Chính* (đối với người) trong tác phẩm *Cần, Kiệm, Liêm, Chính* (1949). Phương án A trích từ *Di chúc* (1969), phương án B nói về vai trò đạo đức cách mạng, còn C trích từ tác phẩm *Đạo đức cách mạng* (1958)."
+    "explanation": "Lời dạy “Chớ nịnh hót người trên. Chớ xem khinh người dưới…” thuộc phần giải thích chữ *Chính* (đối với người) trong tác phẩm *Cần, Kiệm, Liêm, Chính* (1949). Luận điểm nhắc tới “Đảng cầm quyền” trích từ *Di chúc* (1969), câu về tài giỏi không có đạo đức nói về vai trò đạo đức cách mạng, còn câu “ngọc càng mài càng sáng” trích từ tác phẩm *Đạo đức cách mạng* (1958)."
   },
   {
     "id": "TTHCM-C6-041",
@@ -857,7 +752,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Luận điểm về đạo đức nào sau đây được Hồ Chí Minh thể hiện trong tác phẩm “Cần, Kiệm, Liêm, Chính”?",
     "options": [
@@ -867,7 +762,7 @@ window.QUIZ_DATA.tthcm.push(
       "Đảng ta là Đảng cầm quyền, mỗi cán bộ đảng viên phải thật sự thấm nhuần đạo đức cách mạng, cần kiệm liêm chính"
     ],
     "answer": 0,
-    "explanation": "Lời răn “Việc thiện thì dù nhỏ mấy cũng làm. Việc ác thì dù nhỏ mấy cũng tránh…” thuộc phần giải thích chữ *Chính* (đối với việc) trong tác phẩm *Cần, Kiệm, Liêm, Chính* (1949). Trong khi đó, phương án B trích từ *Đạo đức cách mạng* (1958) và phương án D trích từ *Di chúc* (1969)."
+    "explanation": "Lời răn “Việc thiện thì dù nhỏ mấy cũng làm. Việc ác thì dù nhỏ mấy cũng tránh…” thuộc phần giải thích chữ *Chính* (đối với việc) trong tác phẩm *Cần, Kiệm, Liêm, Chính* (1949). Trong khi đó, câu “ngọc càng mài càng sáng” trích từ *Đạo đức cách mạng* (1958), câu về “Đảng cầm quyền” trích từ *Di chúc* (1969)."
   },
   {
     "id": "TTHCM-C6-042",
@@ -878,7 +773,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Câu nói: “Nói chung thì các dân tộc phương Đông đều giàu tình cảm, và đối với họ một tấm gương sống còn có giá trị hơn một trăm bài diễn văn tuyên truyền” được Hồ Chí Minh viết trong tác phẩm nào?",
     "options": [
@@ -899,7 +794,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh viết: “Trời có bốn mùa: Xuân, Hạ, Thu, Đông Đất có bốn phương: Đông, Tây, Nam, Bắc Người có bốn đức: Cần, Kiệm, Liêm, Chính Thiếu một mùa, thì không thành trời Thiếu một phương, thì không thành đất Thiếu một đức thì không thành người” Sáu câu thơ trên được Người viết trong tác phẩm nào sau đây:",
     "options": [
@@ -920,7 +815,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Phương án nào sau đây diễn đạt SAI nội dung Tư tưởng Hồ Chí Minh về Cần, Kiệm, Liêm, Chính?",
     "options": [
@@ -941,7 +836,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Phương án nào sau đây diễn đạt SAI nội dung Tư tưởng Hồ Chí Minh về Cần, Kiệm, Liêm, Chính?",
     "options": [
@@ -962,7 +857,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Phương án nào sau đây diễn đạt SAI nội dung Tư tưởng Hồ Chí Minh về Cần, Kiệm, Liêm, Chính?",
     "options": [
@@ -983,7 +878,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Phương án nào sau đây diễn đạt SAI nội dung Tư tưởng Hồ Chí Minh về Cần, Kiệm, Liêm, Chính?",
     "options": [
@@ -1004,7 +899,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Bài thơ Khuyên thanh niên của Hồ Chí Minh: “Không có việc gì khó Chỉ sợ lòng không bền, Đào núi và lấp biển Quyết chí ắt làm nên”? Ra đời trong hoàn cảnh nào?",
     "options": [
@@ -1025,7 +920,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Trong bài “Mừng Tết Nguyên đán thế nào?” (năm 1960), Hồ Chí Minh đưa ra lời khuyên: “Trăm năm trong cõi người ta / Cần kiệm xây dựng nước nhà mới ngoan / Mừng Xuân, Xuân cả thế gian / Phải đâu lãng phí cỗ bàn mới Xuân”. Trong bốn câu thơ trên, Hồ Chí Minh đã đề cập tới nội dung nào sau đây?",
     "options": [
@@ -1046,7 +941,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Tác phẩm “Đạo đức Cách mạng” Hồ Chí Minh lấy bút danh là:",
     "options": [
@@ -1067,7 +962,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh chỉ rõ: “Cũng như sông thì có nguồn mới có nước, không có nguồn thì sông cạn. Cây phải có gốc, không có gốc thì cây héo. Người cách mạng phải có đạo đức, không có đạo đức thì có tài giỏi mấy cũng không lãnh đạo được nhân dân” là đề cập đến:",
     "options": [
@@ -1080,27 +975,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Hai hình ảnh ẩn dụ “sông có nguồn mới có nước” và “cây phải có gốc” khẳng định vị trí nền tảng, tức **vai trò và sức mạnh của đạo đức** đối với người cách mạng. Câu trích không liệt kê chuẩn mực cụ thể (*trung – hiếu, cần – kiệm…*) và cũng không nêu phương thức rèn luyện (*nguyên tắc xây dựng đạo đức mới*)."
   },
   {
-    "id": "TTHCM-C6-052",
-    "topic": "chuong6",
-    "sub": "dao-duc",
-    "difficulty": 3,
-    "level": "VD",
-    "cognitiveLevel": "van-dung",
-    "tag": "trong-tam-kho",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
-    "question": "Hồ Chí Minh chỉ rõ: “Làm cách mạng để cải tạo xã hội cũ thành xã hội mới là một sự nghiệp rất vẻ vang, nhưng nó cũng là một nhiệm vụ rất nặng nề, một cuộc đấu tranh rất phức tạp, lâu dài, gian khổ. Sức có mạnh mới gánh được nặng và đi được xa. Người cách mạng phải có đạo đức cách mạng làm nền tảng, mới hoàn thành được nhiệm vụ cách mạng vẻ vang” là đề cập đến:",
-    "options": [
-      "Các chuẩn mực đạo đức cách mạng",
-      "Chuẩn mực và nguyên tắc xây dựng đạo đức",
-      "Nguyên tắc xây dựng đạo đức mới",
-      "Vai trò và sức mạnh của đạo đức"
-    ],
-    "answer": 3,
-    "explanation": "Luận điểm ví nhiệm vụ cách mạng nặng nề với câu “sức có mạnh mới gánh được nặng và đi được xa” nhấn mạnh đạo đức là nền tảng tạo nên sức mạnh vượt gian khổ — thuộc nhóm **vai trò và sức mạnh của đạo đức**. Người học cần phân biệt rõ với các “chuẩn mực” (yêu cầu cụ thể phải có) và “nguyên tắc” (phương pháp tu dưỡng)."
-  },
-  {
     "id": "TTHCM-C6-053",
     "topic": "chuong6",
     "sub": "dao-duc",
@@ -1109,7 +983,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh chỉ rõ: “Trước mặt quần chúng, không phải ta cứ viết lên trán chữ “cộng sản” mà ta được họ yêu mến, quần chúng chỉ quý mến những người có tư cách đạo đức” là đề cập đến:",
     "options": [
@@ -1130,7 +1004,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh chỉ rõ: “Vì muốn giải phóng cho dân tộc, giải phóng cho loài người là một công việc to tát, mà tự mình không có đạo đức, không có căn bản, tự mình đã hủ hóa, xấu xa thì làm nổi việc gì?” là đề cập đến:",
     "options": [
@@ -1151,7 +1025,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh chỉ rõ: “Có đạo đức cách mạng thì khi gặp thuận lợi và thành công vẫn giữ vững tinh thần gian khổ, chất phác, khiêm tốn, “lo trước thiên hạ, vui sau thiên hạ”, lo hoàn thành nhiệm vụ cho tốt chứ không kèn cựa về mặt hưởng thụ, không công thần, không quan liêu, không kiêu ngạo, không hủ hóa” là đề cập đến:",
     "options": [
@@ -1172,7 +1046,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh chỉ rõ: “Nói chung thì các dân tộc phương Đông đều giàu tình cảm, và đối với họ một tấm gương sống còn có giá trị hơn một trăm bài diễn văn tuyên truyền” là đề cập đến:",
     "options": [
@@ -1193,7 +1067,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh khuyên: “Không tham địa vị, không tham tiền tài, không tham sung sướng, không ham người tâng bốc mình… chỉ có một thứ ham là ham học, ham làm, ham tiến bộ” là đề cập đến:",
     "options": [
@@ -1214,7 +1088,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh dạy: “Làm việc phải đến đúng giờ, chớ đến trễ, về sớm. Làm cho chóng, cho chu đáo. Việc ngày nào nên làm xong ngày ấy, chớ để ngày mai. Phải nhớ rằng: dân đã lấy tiền mồ hôi nước mắt để trả lương cho ta trong những thì giờ đó. Ai lười biếng tức là lừa gạt dân” là đề cập đến:",
     "options": [
@@ -1235,7 +1109,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh nói: “…làm việc công phải có công tâm, công đức. Chớ đem của công dùng vào việc tư. Chớ đem người tư làm việc công. Việc nào cũng phải công bình, chính trực, không nên vì tư ân, tư huệ, hoặc tư thù, tư oán. Mình có quyền dùng người thì phải dùng những người có tài năng, làm được việc. Chớ vì bà con bầu bạn, mà kéo vào chức nọ chức kia. Chớ vì sợ mất địa vị mà dìm những kẻ có tài năng hơn mình” là đề cập đến:",
     "options": [
@@ -1248,27 +1122,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Đoạn trích yêu cầu “công tâm, công đức, chớ đem của công dùng vào việc tư, chớ vì bà con bầu bạn mà kéo vào chức nọ chức kia” quy định trực tiếp chuẩn mực *Chính* (đối với việc) và *Chí công vô tư* — thuộc nhóm **các chuẩn mực đạo đức cách mạng**. Không thuộc nhóm “nguyên tắc xây dựng” hay bàn chung về “vai trò, sức mạnh”."
   },
   {
-    "id": "TTHCM-C6-060",
-    "topic": "chuong6",
-    "sub": "dao-duc",
-    "difficulty": 3,
-    "level": "VD",
-    "cognitiveLevel": "van-dung",
-    "tag": "trong-tam-kho",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
-    "question": "Hồ Chí Minh nói: “Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố. Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong” là đề cập đến",
-    "options": [
-      "Các chuẩn mực đạo đức cách mạng",
-      "Nguyên tắc xây dựng đạo đức mới",
-      "Vai trò và sức mạnh của đạo đức",
-      "Chuẩn mực và nguyên tắc xây dựng đạo đức"
-    ],
-    "answer": 1,
-    "explanation": "Luận điểm “đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày…” (*Đạo đức cách mạng*, 1958) là căn cứ cốt lõi của **nguyên tắc xây dựng đạo đức mới** thứ ba: *phải tu dưỡng đạo đức suốt đời*. Đừng nhầm với “vai trò của đạo đức” vì câu trích nhấn mạnh *cách hình thành* chứ không chỉ *tầm quan trọng*."
-  },
-  {
     "id": "TTHCM-C6-061",
     "topic": "chuong6",
     "sub": "dao-duc",
@@ -1277,7 +1130,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Trong tác phẩm Nhật ký trong tù, Hồ Chí Minh có bài thơ Nghe tiếng giã gạo: “Gạo đem vào giã bao đau đớn Gạo giã xong rồi trắng tựa bông Sống ở trên đời người cũng vậy Gian nan rèn luyện mới thành công” bài thơ trên của Người đề cập tới vấn đề gì thuộc lĩnh vực đạo đức sau đây:",
     "options": [
@@ -1298,7 +1151,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh nói: “Điều gì phải, thì cố làm cho kỳ được, dù là việc nhỏ, Điều gì trái, thì hết sức tránh, dù là một điều trái nhỏ” là đề cập đến:",
     "options": [
@@ -1319,7 +1172,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Trong bài báo Đáng khen, Hồ Chí Minh viết bốn câu thơ: “Cán bộ xung trước Làng nước theo sau Việc khó đến đâu Cũng làm được hết” là đề cập đến:",
     "options": [
@@ -1340,7 +1193,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh nói: “Lấy gương người tốt, việc tốt để hàng ngày giáo dục lẫn nhau là một trong những cách tốt nhất để xây dựng Đảng, xây dựng các tổ chức cách mạng, xây dựng con người mới, cuộc sống mới” là đề cập đến:",
     "options": [
@@ -1361,7 +1214,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh nói: “Mỗi con người đều có thiện và ác ở trong lòng. Ta phải biết làm cho phần tốt ở trong mỗi con người nảy nở như hoa mùa xuân và phần xấu bị mất dần đi, đó là thái độ của người cách mạng. Đối với những người có thói hư tật xấu, trừ hạng người phản bội lại Tổ quốc và nhân dân, ta cũng phải giúp họ tiến bộ bằng cách làm cho cái phần thiện trong con người nảy nở để đẩy lùi phần ác, chứ không phải đập cho tơi bời” là đề cập đến:",
     "options": [
@@ -1382,7 +1235,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Trong bài Tự phê bình, Hồ Chí Minh viết bốn câu thơ: “Dao có mài, mới sắc Vàng có thui mới trong Nước có lọc, mới sạch Người có tự phê bình, mới tiến bộ” là đề cập đến:",
     "options": [
@@ -1403,7 +1256,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Trong tác phẩm Đời sống mới (năm 1947), Hồ Chí Minh đưa ra lời khuyên bằng bốn câu thơ: “… mình hơn người thì chớ kiêu căng / Người hơn mình thì chớ nịnh hót / Thấy của người thì chớ tham lam / Đối của mình thì chớ bủn xỉn” là đề cập đến:",
     "options": [
@@ -1424,7 +1277,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Trong tác phẩm Đường Kách mệnh (năm 1927), Hồ Chí Minh dạy: “Tự mình phải Cần kiệm Hòa mà không tư Cả quyết sửa lỗi mình Cẩn thận mà không nhút nhát Hay hỏi” là đề cập đến:",
     "options": [
@@ -1445,7 +1298,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Trong tác phẩm Cần Kiệm Liêm Chính (năm 1949), Hồ Chí Minh đưa ra sáu câu thơ: “Trời có bốn mùa: Xuân, Hạ, Thu, Đông Đất có bốn phương: Đông, Tây, Nam, Bắc Người có bốn đức: Cần, Kiệm, Liêm, Chính Thiếu một mùa, thì không thành trời Thiếu một phương, thì không thành đất Thiếu một đức thì không thành người” là đề cập đến:",
     "options": [
@@ -1466,7 +1319,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Trong Thư gửi phụ nữ Việt Nam nhân dịp Xuân Bính Tuất (Báo Tiếng gọi phụ nữ, 1946), Hồ Chí Minh viết: “Năm mới Bính Tuất / Phụ nữ đồng bào / Phải gắng làm sao / Gây Đời sống mới… Thấy của bất nghĩa / Ta chớ tham lam…” là đề cập đến phẩm chất đạo đức nào sau đây:",
     "options": [
@@ -1487,7 +1340,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh nói: “Học để làm việc, làm người, làm cán bộ; Học để phụng sự Đoàn thể, giai cấp và nhân dân, Tổ quốc và nhân loại; Muốn đạt mục đích, thì phải cần, kiệm, liêm, chính, chí công vô tư.” là đề cập đến:",
     "options": [
@@ -1500,27 +1353,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Câu nói gắn mục đích học tập phụng sự Tổ quốc, nhân dân với việc thực hành “cần, kiệm, liêm, chính, chí công vô tư” — tức cụ thể hóa **các chuẩn mực đạo đức cách mạng**. Dễ nhầm sang phương án “vai trò, sức mạnh” nhưng trọng tâm câu trích nằm ở hệ chuẩn mực mà người học phải đạt tới."
   },
   {
-    "id": "TTHCM-C6-072",
-    "topic": "chuong6",
-    "sub": "con-nguoi",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
-    "question": "Theo Hồ Chí Minh thì CON NGƯỜI:",
-    "options": [
-      "Là động lực trực tiếp thúc đẩy sự nghiệp cách mạng",
-      "Vừa là mục tiêu vừa là động lực của sự nghiệp cách mạng",
-      "Là chiến lược lâu dài riêng của cách mạng Việt Nam",
-      "Là mục tiêu giải phóng sau cùng của sự nghiệp cách mạng"
-    ],
-    "answer": 1,
-    "explanation": "Trong Tư tưởng Hồ Chí Minh, **con người vừa là mục tiêu, vừa là động lực của cách mạng**: mục tiêu cuối cùng là giải phóng con người, mang lại tự do – hạnh phúc cho nhân dân; đồng thời chính con người là lực lượng quyết định thực hiện thành công mục tiêu đó. Phương án A và D chỉ nêu một vế phiến diện."
-  },
-  {
     "id": "TTHCM-C6-073",
     "topic": "chuong6",
     "sub": "con-nguoi",
@@ -1529,7 +1361,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, Để xây dựng con người mới, biện pháp nào là quan trọng bậc nhất?",
     "options": [
@@ -1550,7 +1382,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, giáo dục đào tạo phải:",
     "options": [
@@ -1560,7 +1392,7 @@ window.QUIZ_DATA.tthcm.push(
       "Coi trọng việc học kinh nghiệm từ thực tế xã hội"
     ],
     "answer": 0,
-    "explanation": "Theo Hồ Chí Minh, giáo dục đào tạo không dừng lại ở nhà trường mà phải gắn liền với ý thức **tự học, tự đào tạo và đào tạo lại** thường xuyên để đáp ứng yêu cầu phát triển của cách mạng. Các phương án B, C, D đều chỉ nêu một phần của quá trình học tập suốt đời đó."
+    "explanation": "Theo Hồ Chí Minh, giáo dục đào tạo không dừng lại ở nhà trường mà phải gắn liền với ý thức **tự học, tự đào tạo và đào tạo lại** thường xuyên để đáp ứng yêu cầu phát triển của cách mạng. Ba phương án còn lại đều chỉ nêu một phần của quá trình học tập suốt đời đó."
   },
   {
     "id": "TTHCM-C6-075",
@@ -1571,7 +1403,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, đức tính cần thiết nhất của một con người là:",
     "options": [
@@ -1581,28 +1413,7 @@ window.QUIZ_DATA.tthcm.push(
       "Liêm khiết, chính trực và không tham lam"
     ],
     "answer": 2,
-    "explanation": "Hồ Chí Minh ví “Thiếu một đức thì không thành người” để nhấn mạnh bốn đức **Cần, Kiệm, Liêm, Chính** là những đức tính nền tảng, cần thiết nhất của mỗi con người. Các phương án A, B, D chỉ tách riêng từng đức tính đơn lẻ (*Kiệm*, *Cần* hoặc *Liêm*), chưa đầy đủ như chỉnh thể bốn đức."
-  },
-  {
-    "id": "TTHCM-C6-076",
-    "topic": "chuong6",
-    "sub": "con-nguoi",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
-    "question": "Theo Hồ Chí Minh, chữ “người” nghĩa là:",
-    "options": [
-      "Toàn thể nhân loại trên thế giới rộng lớn",
-      "Gia đình, anh em, họ hàng gần xa của mình",
-      "Đồng bào cả nước, loài người, gia đình, anh em, họ hàng, bầu bạn",
-      "Đồng bào các dân tộc anh em trên khắp cả nước"
-    ],
-    "answer": 2,
-    "explanation": "Hồ Chí Minh giải thích nghĩa chữ “người” rất rộng lớn và nhân văn: không bó hẹp trong gia đình hay một dân tộc mà là “đồng bào cả nước, rộng ra là cả loài người; hẹp lại là gia đình, anh em, họ hàng, bầu bạn”. Các phương án A, B, D đều thu hẹp phạm vi quan hệ xã hội so với định nghĩa trọn vẹn của Người."
+    "explanation": "Hồ Chí Minh ví “Thiếu một đức thì không thành người” để nhấn mạnh bốn đức **Cần, Kiệm, Liêm, Chính** là những đức tính nền tảng, cần thiết nhất của mỗi con người. Ba phương án còn lại chỉ tách riêng từng đức tính đơn lẻ (*Kiệm*, *Cần* hoặc *Liêm*), chưa đầy đủ như chỉnh thể bốn đức."
   },
   {
     "id": "TTHCM-C6-077",
@@ -1613,7 +1424,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Điền vào dấu ba chấm. Trong Di chúc, Hồ Chí Minh đã xác định: “đầu tiên là...”",
     "options": [
@@ -1634,7 +1445,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Luận điểm nào sau đây là của Hồ Chí Minh?",
     "options": [
@@ -1647,27 +1458,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Luận điểm “Việc học là không cùng… còn sống thì còn phải học” và hình ảnh “đường đời là một chiếc thang không có nấc chót, học tập là một quyển vở không có trang cuối cùng” là của Hồ Chí Minh. Cần tránh nhầm với câu “Học không biết chán, dạy không biết mỏi” của Khổng Tử hay “Học, học nữa, học mãi” của V.I. Lênin."
   },
   {
-    "id": "TTHCM-C6-079",
-    "topic": "chuong6",
-    "sub": "con-nguoi",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
-    "question": "Theo Hồ Chí Minh thì HỌC để làm gì?",
-    "options": [
-      "Để làm việc, làm người, làm cán bộ",
-      "Để làm việc có năng suất hơn",
-      "Để làm người sống tốt đẹp hơn",
-      "Để làm cán bộ quản lý giỏi hơn"
-    ],
-    "answer": 0,
-    "explanation": "Trong lời đề tặng tại lớp học của Trung ương (năm 1949), Hồ Chí Minh xác định đầy đủ ba mục đích của việc học: “Học để làm việc, làm người, làm cán bộ” — kết hợp giữa năng lực chuyên môn, phẩm chất nhân cách và trách nhiệm công vụ. Các phương án B, C, D đều chỉ nêu một vế rời rạc."
-  },
-  {
     "id": "TTHCM-C6-080",
     "topic": "chuong6",
     "sub": "con-nguoi",
@@ -1676,7 +1466,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, mục tiêu của giáo dục là gì?",
     "options": [
@@ -1697,7 +1487,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, nội dung của nền giáo dục mới là:",
     "options": [
@@ -1707,7 +1497,7 @@ window.QUIZ_DATA.tthcm.push(
       "Giáo dục thái độ lao động"
     ],
     "answer": 2,
-    "explanation": "Hồ Chí Minh chủ trương nền giáo dục mới phải giáo dục toàn diện cả bốn mặt **đức, trí, thể, mỹ** (đạo đức, tri thức, sức khỏe thể chất và thẩm mỹ), nhằm phát triển hài hòa nhân cách con người Việt Nam mới. Các phương án A, B, D đều phiến diện vì chỉ tách lấy một mặt riêng lẻ."
+    "explanation": "Hồ Chí Minh chủ trương nền giáo dục mới phải giáo dục toàn diện cả bốn mặt **đức, trí, thể, mỹ** (đạo đức, tri thức, sức khỏe thể chất và thẩm mỹ), nhằm phát triển hài hòa nhân cách con người Việt Nam mới. Ba phương án còn lại đều phiến diện vì chỉ tách lấy một mặt riêng lẻ."
   },
   {
     "id": "TTHCM-C6-082",
@@ -1718,7 +1508,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, trong mỗi con người bao giờ cũng có:",
     "options": [
@@ -1728,7 +1518,7 @@ window.QUIZ_DATA.tthcm.push(
       "Mặt tốt - trung thực – tích cực"
     ],
     "answer": 2,
-    "explanation": "Trong bài nói chuyện về người tốt, việc tốt (năm 1968), Hồ Chí Minh nhận định biện chứng: “Mỗi con người đều có thiện và ác ở trong lòng” — tức tồn tại cả mặt tốt – xấu, thiện – ác. Nhận thức đúng điều này giúp tránh cái nhìn cực đoan ở các phương án A, B, D và biết khơi dậy phần thiện để đẩy lùi phần ác."
+    "explanation": "Trong bài nói chuyện về người tốt, việc tốt (năm 1968), Hồ Chí Minh nhận định biện chứng: “Mỗi con người đều có thiện và ác ở trong lòng” — tức tồn tại cả mặt tốt – xấu, thiện – ác. Nhận thức đúng điều này giúp tránh cái nhìn cực đoan ở ba phương án còn lại và biết khơi dậy phần thiện để đẩy lùi phần ác."
   },
   {
     "id": "TTHCM-C6-083",
@@ -1739,7 +1529,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, hạn chế của nền giáo dục phong kiến là:",
     "options": [
@@ -1749,7 +1539,7 @@ window.QUIZ_DATA.tthcm.push(
       "Từ chương, kinh viện, xa rời thực tế, bất bình đẳng, trọng nam khinh nữ"
     ],
     "answer": 3,
-    "explanation": "Khi phê phán nền giáo dục phong kiến cũ, Hồ Chí Minh chỉ ra đầy đủ các hạn chế: lối học từ chương, kinh viện, xa rời thực tiễn sản xuất – đời sống và mang tính bất bình đẳng, trọng nam khinh nữ. Ba phương án A, B, C đều đúng một phần nhưng chưa bao quát hết cả tính chất học thuật lẫn xã hội của hạn chế đó."
+    "explanation": "Khi phê phán nền giáo dục phong kiến cũ, Hồ Chí Minh chỉ ra đầy đủ các hạn chế: lối học từ chương, kinh viện, xa rời thực tiễn sản xuất – đời sống và mang tính bất bình đẳng, trọng nam khinh nữ. Ba phương án còn lại đều đúng một phần nhưng chưa bao quát hết cả tính chất học thuật lẫn xã hội của hạn chế đó."
   },
   {
     "id": "TTHCM-C6-084",
@@ -1760,7 +1550,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Câu nói: “Một dân tộc dốt là một dân tộc yếu” được trích từ bài viết nào của Hồ Chí Minh?",
     "options": [
@@ -1781,7 +1571,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Bài viết đầu tiên của Hồ Chí Minh về “Tết trồng cây” xuất hiện vào thời gian nào?",
     "options": [
@@ -1802,7 +1592,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Ai là tác giả của hai câu thơ: “Hiền dữ phải đâu là tính sẵn / Phần nhiều do giáo dục mà nên”?",
     "options": [
@@ -1823,7 +1613,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, “căn bệnh” nào là “căn bệnh mẹ đẻ ra hàng trăm thứ căn bệnh con nguy hiểm khác”?",
     "options": [
@@ -1836,48 +1626,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Hồ Chí Minh ví **chủ nghĩa cá nhân** là “giặc nội xâm”, là “căn bệnh mẹ đẻ ra hàng trăm thứ căn bệnh con nguy hiểm khác” như tham ô, lãng phí, quan liêu, kiêu ngạo, kèn cựa địa vị. Chính vì vậy, ba phương án quan liêu, tham ô, lãng phí chỉ là những “căn bệnh con” phát sinh từ gốc rễ chủ nghĩa cá nhân."
   },
   {
-    "id": "TTHCM-C6-088",
-    "topic": "chuong6",
-    "sub": "con-nguoi",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
-    "question": "Con người theo quan điểm Hồ Chí Minh là:",
-    "options": [
-      "Vốn quý nhất, nhân tố quyết định thắng lợi của cách mạng",
-      "Vốn quý nhất, nhân tố quan trọng hàng đầu của cách mạng",
-      "Vốn quý bậc nhất của sự nghiệp xây dựng đất nước mới",
-      "Động lực trực tiếp thúc đẩy sự nghiệp cách mạng tiến lên"
-    ],
-    "answer": 0,
-    "explanation": "Giáo trình Tư tưởng Hồ Chí Minh khẳng định chuẩn xác: con người là “vốn quý nhất, nhân tố quyết định thành công của cách mạng” (cấp độ **quyết định**, cao hơn mức “quan trọng”). Phương án C và D đều lược bỏ yếu tố nhân tố quyết định thắng lợi cách mạng."
-  },
-  {
-    "id": "TTHCM-C6-089",
-    "topic": "chuong6",
-    "sub": "dao-duc",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
-    "question": "Theo Hồ Chí Minh, yếu tố nào sau đây “là gốc của người cách mạng”?",
-    "options": [
-      "Đạo đức cách mạng",
-      "Tài năng chuyên môn",
-      "Bản lĩnh chính trị",
-      "Phẩm chất chính trị"
-    ],
-    "answer": 0,
-    "explanation": "Hồ Chí Minh khẳng định dứt khoát: **đạo đức là gốc của người cách mạng** (“cũng như sông thì có nguồn mới có nước… cây phải có gốc”). Tài năng chuyên môn tuy rất cần thiết (tài gắn với đức) nhưng không giữ vai trò cái gốc; còn bản lĩnh hay phẩm chất chính trị không thay thế được khái niệm nền tảng “đạo đức” trong câu trích gốc."
-  },
-  {
     "id": "TTHCM-C6-090",
     "topic": "chuong6",
     "sub": "dao-duc",
@@ -1886,7 +1634,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh đề cập đến đạo đức trong những quan hệ nào sau đây?",
     "options": [
@@ -1907,7 +1655,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Tác phẩm đầu tiên Hồ Chí Minh đề cập đến đạo đức là:",
     "options": [
@@ -1928,7 +1676,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Trong mối quan hệ giữa **đức** và **tài** (“hồng” và “chuyên”), nhận định nào diễn đạt đúng nhất Tư tưởng Hồ Chí Minh?",
     "options": [
@@ -1949,7 +1697,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Một sinh viên trích câu “Sông thì phải có nguồn mới có nước… Người cách mạng phải có đạo đức” nhưng lại xếp vào nhóm **nguyên tắc xây dựng đạo đức**. Cách xếp này sai ở đâu?",
     "options": [
@@ -1970,7 +1718,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Hồ Chí Minh khẳng định sức hấp dẫn của chủ nghĩa xã hội trước hết bắt nguồn từ yếu tố cụ thể nào?",
     "options": [
@@ -1991,7 +1739,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Điểm vượt bỏ quan trọng nhất của Hồ Chí Minh khi chuyển chuẩn mực truyền thống “trung với vua, hiếu với cha mẹ” sang “trung với nước, hiếu với dân” là gì?",
     "options": [
@@ -2004,27 +1752,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Chuẩn mực **“Trung với nước, hiếu với dân”** giữ hạt nhân tích cực nhưng **mở rộng đối tượng và cách mạng hóa nội hàm**: đặt lợi ích Tổ quốc, nhân dân lên trên hết."
   },
   {
-    "id": "TTHCM-C6-096",
-    "topic": "chuong6",
-    "sub": "dao-duc",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "trong-tam-kho",
-    "type": "mcq",
-    "source": "generated",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
-    "question": "Trong bốn chuẩn mực đạo đức cách mạng của Hồ Chí Minh, chuẩn mực nào giữ vị trí **quan trọng nhất, bao trùm và chi phối các phẩm chất khác**?",
-    "options": [
-      "Trung với nước, hiếu với dân",
-      "Cần, kiệm, liêm, chính, chí công vô tư",
-      "Thương yêu con người, sống có tình có nghĩa",
-      "Có tinh thần quốc tế trong sáng"
-    ],
-    "answer": 0,
-    "explanation": "**Trung với nước, hiếu với dân** là phẩm chất đạo đức **quan trọng nhất, bao trùm nhất**; *cần, kiệm, liêm, chính, chí công vô tư* là nội dung **cốt lõi, được đề cập nhiều nhất** trong sinh hoạt hằng ngày."
-  },
-  {
     "id": "TTHCM-C6-097",
     "topic": "chuong6",
     "sub": "dao-duc",
@@ -2033,7 +1760,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Câu nói “Cần mà không kiệm thì như thùng không đáy, làm chừng nào xài chừng ấy” nhằm nhấn mạnh điều gì?",
     "options": [
@@ -2054,7 +1781,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Phân biệt chữ **Kiệm** với thói **bủn xỉn**, quan điểm đúng của Hồ Chí Minh là gì?",
     "options": [
@@ -2075,7 +1802,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, phẩm chất **“Chính”** phải được thể hiện đồng bộ trong ba mối quan hệ nào?",
     "options": [
@@ -2096,7 +1823,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Phẩm chất nào đối lập trực tiếp với thói **“dĩ công vi tư”** (đem của công dùng vào việc tư) theo Tư tưởng Hồ Chí Minh?",
     "options": [
@@ -2117,7 +1844,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Một cán bộ được giao tuyển dụng nhân sự nhưng lại ưu tiên người thân thiếu năng lực thay vì ứng viên giỏi. Hành vi đó vi phạm trực tiếp những chuẩn mực đạo đức nào?",
     "options": [
@@ -2138,7 +1865,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Chuẩn mực **“Thương yêu con người, sống có tình có nghĩa”** của Hồ Chí Minh mang điểm khác biệt sâu sắc nào so với tình thương chung chung, siêu giai cấp?",
     "options": [
@@ -2159,7 +1886,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Nội dung **“có tinh thần quốc tế trong sáng”** trong chuẩn mực đạo đức Hồ Chí Minh đòi hỏi thái độ đúng đắn nào?",
     "options": [
@@ -2180,7 +1907,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Vì sao trong **3 nguyên tắc xây dựng đạo đức mới**, Hồ Chí Minh coi **“Nói đi đôi với làm, nêu gương về đạo đức”** là nguyên tắc quan trọng bậc nhất?",
     "options": [
@@ -2201,7 +1928,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Trong nguyên tắc **“Xây đi đôi với chống”**, mối quan hệ giữa “xây” và “chống” được thực hiện như thế nào?",
     "options": [
@@ -2222,7 +1949,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Câu nói “Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố” khẳng định nguyên tắc nào?",
     "options": [
@@ -2243,7 +1970,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Một cán bộ nghĩ rằng mình đã đạt nhiều thành tích trong quá khứ nên không cần tiếp tục rèn luyện lối sống nữa. Suy nghĩ đó đi ngược trực tiếp nguyên tắc nào?",
     "options": [
@@ -2264,7 +1991,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Ghép đúng ba nhóm câu nói của Hồ Chí Minh với đúng cấu trúc Chương VI (phần Đạo đức):",
     "options": [
@@ -2285,7 +2012,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Tư tưởng Hồ Chí Minh, để thực hành tốt nguyên tắc **tự phê bình và phê bình** trong rèn luyện đạo đức, thái độ đúng đắn là:",
     "options": [
@@ -2306,7 +2033,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Trong bối cảnh mạng xã hội hiện nay, biểu hiện nào của sinh viên thể hiện đúng nhất tinh thần **cần, kiệm, liêm, chính** và **nói đi đôi với làm**?",
     "options": [
@@ -2327,7 +2054,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương VI",
     "question": "Theo Hồ Chí Minh, vì sao công cuộc chống **chủ nghĩa cá nhân** không đồng nghĩa với việc chà đạp hay phủ nhận lợi ích cá nhân chính đáng?",
     "options": [
@@ -2338,5 +2065,1139 @@ window.QUIZ_DATA.tthcm.push(
     ],
     "answer": 2,
     "explanation": "Giáo trình nhấn mạnh ranh giới rõ: **chống chủ nghĩa cá nhân** (ích kỷ, vụ lợi, hại cho tập thể) chứ **không phủ nhận lợi ích cá nhân chính đáng** gắn hài hòa với lợi ích chung."
+  },
+  {
+    "id": "TTHCM-C6-112",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 1)",
+    "question": "Quan niệm văn hóa là “Sự tổng hợp của mọi phương thức sinh hoạt cùng với những biểu hiện của nó mà loài người sản sinh ra nhằm thích ứng với nhu cầu của đời sống và đòi hỏi của sự sinh tồn” được Hồ Chí Minh đề cập trong tác phẩm nào?",
+    "options": [
+      "Đề cương văn hóa Việt Nam",
+      "Nhật ký trong tù",
+      "Văn hóa là một mặt trận",
+      "Văn hóa hóa kháng chiến, kháng chiến hóa văn hóa"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Định nghĩa rộng về văn hóa (“sự tổng hợp của mọi phương thức sinh hoạt cùng với những biểu hiện của nó…”) được Chủ tịch Hồ Chí Minh viết ở phần cuối tập thơ Nhật ký trong tù (tháng 8/1943)."
+  },
+  {
+    "id": "TTHCM-C6-113",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 2)",
+    "question": "Khi đề cập đến định hướng cho việc xây dựng nền văn hóa dân tộc, điểm lớn đầu tiên Hồ Chí Minh nhắc đến là?",
+    "options": [
+      "Xây dựng tâm lý: tinh thần độc lập tự cường",
+      "Xây dựng luận lý: biết hy sinh mình, làm lợi cho quần chúng",
+      "Xây dựng xã hội: mọi sự nghiệp có liên quan đến phúc lợi của nhân dân trong xã hội",
+      "Xây dựng chính trị: dân quyền"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Trong 5 điểm lớn định hướng xây dựng nền văn hóa dân tộc (tháng 8/1943), điểm lớn đầu tiên Hồ Chí Minh nêu ra là: “Xây dựng tâm lý: tinh thần độc lập tự cường”."
+  },
+  {
+    "id": "TTHCM-C6-114",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 3)",
+    "question": "Phát biểu nào sau đây là không đúng với quan điểm Hồ Chí Minh về mối quan hệ giữa văn hóa với chính trị?",
+    "options": [
+      "Sự giải phóng về chính trị để mở đường cho văn hóa phát triển",
+      "Văn hóa không đứng ngoài mà phải ở trong chính trị, phục vụ chính trị.",
+      "Sự giải phóng về văn hóa mở đường cho giải phóng chính trị",
+      "Mọi hoạt động của tổ chức và nhà chính trị phải có hàm lượng văn hóa"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Quan điểm đúng của Hồ Chí Minh là sự giải phóng về chính trị mở đường cho văn hóa phát triển (chứ không phải văn hóa giải phóng trước rồi mới mở đường cho giải phóng chính trị)."
+  },
+  {
+    "id": "TTHCM-C6-115",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 4)",
+    "question": "Đâu là quan niệm của Hồ Chí Minh về vai trò của văn hóa?",
+    "options": [
+      "Văn hóa là mục tiêu, động lực của sự nghiệp cách mạng",
+      "Văn hóa là một mặt trận",
+      "Văn hóa phục vụ quần chúng nhân dân",
+      "Tất cả các phương án còn lại"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Giáo trình Chương VI tổng kết 3 vai trò lớn của văn hóa theo Hồ Chí Minh: là mục tiêu, động lực của sự nghiệp cách mạng; là một mặt trận; và phục vụ quần chúng nhân dân — tức bao gồm tất cả các phương án còn lại."
+  },
+  {
+    "id": "TTHCM-C6-116",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 5)",
+    "question": "Tính chất của nền văn hóa Việt Nam trong kháng chiến chống thực dân Pháp theo quan điểm Hồ Chí Minh là?",
+    "options": [
+      "Dân tộc, dân chủ, nhân dân",
+      "Dân tộc về hình thức, dân chủ về nội dung",
+      "Tính đảng, tính dân tộc, tính nhân dân",
+      "Dân tộc, khoa học, đại chúng"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Trong kháng chiến chống thực dân Pháp, Hồ Chí Minh chủ trương xây dựng nền văn hóa mới mang ba tính chất cơ bản: dân tộc, khoa học và đại chúng."
+  },
+  {
+    "id": "TTHCM-C6-117",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 6)",
+    "question": "Theo Hồ Chí Minh, tính dân tộc của văn hóa là?",
+    "options": [
+      "Phản ánh “chiều sâu giá trị” văn hóa truyền thống dân tộc Việt Nam",
+      "Mang đặc tính dân tộc, cốt cách dân tộc “trau dồi cho văn hóa, văn nghệ có tinh thần thuần túy Việt Nam”, phải “lột tả cho hết tinh thần dân tộc”",
+      "Kết hợp được giá trị văn hóa dân tộc và thuận với trào lưu văn hóa nhân loại",
+      "Tất cả các phương án còn lại"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Theo Hồ Chí Minh, tính dân tộc của văn hóa là mang đặc tính, cốt cách dân tộc — “trau dồi cho văn hóa, văn nghệ có tinh thần thuần túy Việt Nam”, “lột tả cho hết tinh thần dân tộc” để phân biệt với văn hóa ngoại lai."
+  },
+  {
+    "id": "TTHCM-C6-118",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 7)",
+    "question": "Hồ Chí Minh nhấn mạnh “Một dân tộc dốt là một dân tộc yếu” nhân sự kiện nào?",
+    "options": [
+      "Ngày 9/9/1945 trong buổi họp đầu tiên của Chính phủ lâm thời",
+      "Ngày 10/9/1945 trong buổi họp đầu tiên của Chính phủ lâm thời",
+      "Ngày 3/9/1945 trong buổi họp đầu tiên của Chính phủ lâm thời",
+      "Ngày 4/9/1945 trong buổi họp đầu tiên của Chính phủ lâm thời"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Câu nói nổi tiếng “Một dân tộc dốt là một dân tộc yếu” được Hồ Chí Minh nhấn mạnh ngay ngày 3/9/1945 trong phiên họp đầu tiên của Chính phủ lâm thời khi bàn về nhiệm vụ diệt giặc dốt."
+  },
+  {
+    "id": "TTHCM-C6-119",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 8)",
+    "question": "Trong thời kỳ xây dựng chủ nghĩa xã hội ở miền Bắc, Hồ Chí Minh chủ trương xây dựng nền văn hóa có?",
+    "options": [
+      "Nội dung xã hội chủ nghĩa và tính chất dân tộc",
+      "Nội dung dân tộc, dân chủ và khoa học",
+      "Dân tộc hóa, khoa học hóa, đại chúng hóa",
+      "Nền văn hóa tiên tiến, đậm đà bản sắc dân tộc"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Khi miền Bắc bước vào thời kỳ xây dựng chủ nghĩa xã hội, Hồ Chí Minh xác định nền văn hóa mới phải có nội dung xã hội chủ nghĩa và tính chất dân tộc."
+  },
+  {
+    "id": "TTHCM-C6-120",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 9)",
+    "question": "Nhận định “từ Nguyễn Ái Quốc đã tỏa ra một thứ văn hóa, không phải văn hóa châu Âu, mà có lẽ là nền văn hóa tương lai” là của ai? Trong bài viết nào?",
+    "options": [
+      "Ôxíp Manđenxtam/Thăm một chiến sĩ quốc tế cộng sản - Nguyễn Ái Quốc.",
+      "Ca-bê-lép/Thăm một chiến sĩ quốc tế cộng sản - Nguyễn Ái Quốc.",
+      "Võ Nguyên Giáp/Tư tưởng Hồ Chí Minh và con đường cách mạng Việt Nam",
+      "Nghị quyết của UNESCO/Hồ Chí Minh - Anh hùng giải phóng dân tộc, danh nhân văn hóa kiệt xuất"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Nhà thơ Liên Xô Ôxíp Manđenxtam sau cuộc phỏng vấn năm 1923 đã viết bài “Thăm một chiến sĩ quốc tế cộng sản - Nguyễn Ái Quốc” và dự cảm sâu sắc rằng từ Người tỏa ra “nền văn hóa tương lai”."
+  },
+  {
+    "id": "TTHCM-C6-121",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 3,
+    "level": "VD",
+    "cognitiveLevel": "van-dung",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 10)",
+    "question": "Nhận định “Sự nghiệp văn hóa lớn lao nhất, quan trọng nhất của Hồ Chí Minh là đã huy động sức mạnh của truyền thống 4000 năm văn hiến của dân tộc, kết hợp với tinh hoa văn hóa thời đại...” là của ai?",
+    "options": [
+      "Võ Nguyên Giáp",
+      "Trường Chinh",
+      "Phạm Văn Đồng",
+      "Lê Duẩn"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Nhận định ca ngợi Hồ Chí Minh đã huy động sức mạnh truyền thống 4000 năm văn hiến kết hợp với tinh hoa văn hóa thời đại là đánh giá của cố Thủ tướng Phạm Văn Đồng."
+  },
+  {
+    "id": "TTHCM-C6-122",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 11)",
+    "question": "Nhận định “Học để làm việc, học để làm người, học để làm cán bộ” của Hồ Chí Minh là để khẳng định điều gì?",
+    "options": [
+      "Mục đích chân chính của việc học",
+      "Nhiệm vụ của việc học",
+      "Học để làm quan",
+      "Học để phụng sự Tổ quốc"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Lời dạy “Học để làm việc, học để làm người, học để làm cán bộ” khẳng định mục đích chân chính của việc học — học đi đôi với hành để phụng sự nhân dân và Tổ quốc."
+  },
+  {
+    "id": "TTHCM-C6-123",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 12)",
+    "question": "Theo quan niệm của Hồ Chí Minh, văn hóa đời sống bao gồm?",
+    "options": [
+      "Đạo đức mới, nếp sống mới, con người mới",
+      "Đạo đức mới, lối sống mới, con người mới",
+      "Đạo đức mới, lối sống mới, nếp sống mới",
+      "Đạo đức mới, con người mới, nhân cách mới"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Trong tư tưởng xây dựng văn hóa mới (tác phẩm Đời sống mới, 1947), Hồ Chí Minh xác định văn hóa đời sống gồm ba nội dung gắn bó chặt chẽ: đạo đức mới, lối sống mới và nếp sống mới."
+  },
+  {
+    "id": "TTHCM-C6-124",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 13)",
+    "question": "Điền vào chỗ trống nhận định của Hồ Chí Minh: “Văn hóa... cho quốc dân đi”?",
+    "options": [
+      "dẫn đường",
+      "soi đường",
+      "vạch đường",
+      "chỉ đường"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Tại Hội nghị Văn hóa toàn quốc lần thứ nhất (tháng 11/1946), Chủ tịch Hồ Chí Minh khẳng định luận điểm kinh điển: “Văn hóa soi đường cho quốc dân đi”."
+  },
+  {
+    "id": "TTHCM-C6-125",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 14)",
+    "question": "Điền vào chỗ trống nhận định của Hồ Chí Minh: “Óc của những người tuổi trẻ trong sạch như một tấm lụa trắng. Nhuộm xanh thì nó xanh. Nhuộm đỏ thì nó đỏ. Vì vậy... ở trong trường có ảnh hưởng rất lớn cho tương lai của thanh niên”?",
+    "options": [
+      "sự rèn luyện đạo đức, phẩm chất",
+      "sự học tập",
+      "vai trò của thầy cô giáo",
+      "giáo dục nhà trường"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Nguyên văn lời nhắc nhở về vai trò của giáo dục đối với thế hệ trẻ của Hồ Chí Minh: “Vì vậy sự học tập ở trong trường có ảnh hưởng rất lớn cho tương lai của thanh niên”."
+  },
+  {
+    "id": "TTHCM-C6-126",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 15)",
+    "question": "Nghị quyết 24C/18.65 của tổ chức UNESCO đã tôn vinh Hồ Chí Minh là?",
+    "options": [
+      "Anh hùng giải phóng dân tộc, danh nhân văn hóa thế giới",
+      "Anh hùng giải phóng dân tộc, danh nhân văn hóa kiệt xuất",
+      "Anh hùng giải phóng dân tộc, danh nhân văn hóa nhân loại",
+      "Anh hùng giải phóng dân tộc, danh nhân văn hóa Đông Tây"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Nghị quyết 24C/18.65 của UNESCO (năm 1987) chính thức tôn vinh Chủ tịch Hồ Chí Minh là “Anh hùng giải phóng dân tộc, danh nhân văn hóa kiệt xuất”."
+  },
+  {
+    "id": "TTHCM-C6-127",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 3,
+    "level": "VD",
+    "cognitiveLevel": "van-dung",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 16)",
+    "question": "Quan niệm: Văn hóa là giáo hóa, dùng văn để giáo hóa, răn dạy con người là của ai? Ở triều đại nào?",
+    "options": [
+      "Lưu Hướng/Thời nhà Tùy (Trung Quốc)",
+      "Lưu Hướng/Thời nhà Hán (Trung Quốc)",
+      "Lưu Hướng/Thời nhà Đường (Trung Quốc)",
+      "Lưu Hướng/Thời nhà Minh (Trung Quốc)"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Quan niệm cổ điển phương Đông hiểu văn hóa là dùng văn để giáo hóa, răn dạy con người xuất phát từ học giả Lưu Hướng thời nhà Hán (Trung Quốc)."
+  },
+  {
+    "id": "TTHCM-C6-128",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 17)",
+    "question": "Theo Hồ Chí Minh, văn hóa có mối quan hệ biện chứng với?",
+    "options": [
+      "Chính trị, kinh tế, xã hội",
+      "Chính trị, ngoại giao, kinh tế",
+      "Chính trị, tôn giáo, dân tộc",
+      "Chính trị, kinh tế, đối ngoại"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Trong kiến thiết đất nước, Hồ Chí Minh đặt văn hóa trong mối quan hệ biện chứng, ngang hàng và tác động qua lại với ba lĩnh vực cốt lõi: chính trị, kinh tế và xã hội."
+  },
+  {
+    "id": "TTHCM-C6-129",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 18)",
+    "question": "Trong tác phẩm Đường cách mệnh, Hồ Chí Minh đã nhắc đến bao nhiêu tiêu chuẩn khi đề cập đến tư cách của một người cách mệnh?",
+    "options": [
+      "21",
+      "22",
+      "23",
+      "24"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Mở đầu tác phẩm Đường cách mệnh (1927), Hồ Chí Minh nêu lên 23 tiêu chuẩn/điều về “Tư cách một người cách mệnh” chia thành ba nhóm: tự mình phải, đối người phải và làm việc phải."
+  },
+  {
+    "id": "TTHCM-C6-130",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 19)",
+    "question": "Quan niệm của Hồ Chí Minh “Con người xã hội chủ nghĩa là con người có đạo đức cần, kiệm, liêm, chính, chí công vô tư, một lòng một dạ phục vụ nhân dân, phục vụ cách mạng” được đề cập trong tác phẩm nào?",
+    "options": [
+      "Đường cách mệnh",
+      "Sửa đổi lối làm việc",
+      "Đạo đức cách mạng",
+      "Nâng cao đạo đức cách mạng, quét sạch chủ nghĩa cá nhân"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Theo sách trắc nghiệm Tư tưởng Hồ Chí Minh (SSOT), định nghĩa con người XHCN có đạo đức cần, kiệm, liêm, chính, chí công vô tư gắn liền với tác phẩm “Nâng cao đạo đức cách mạng, quét sạch chủ nghĩa cá nhân” (1969)."
+  },
+  {
+    "id": "TTHCM-C6-131",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 20)",
+    "question": "Đâu là quan niệm của Hồ Chí Minh về đạo đức cách mạng?",
+    "options": [
+      "Là một hình thái ý thức xã hội, tập hợp những nguyên tắc, chuẩn mực, giá trị",
+      "Là luân lý, những quy định, những phẩm chất, chuẩn mực ứng xử giữa người với người",
+      "Là tuyệt đối trung thành với Đảng, với nhân dân",
+      "Quy tắc, chuẩn mực xã hội, định hướng giá trị xã hội, điều chỉnh hành vi con người"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Về bản chất chính trị của đạo đức cách mạng, Hồ Chí Minh nhấn mạnh người cách mạng phải tuyệt đối trung thành với Đảng, với nhân dân — khác hẳn đạo đức phong kiến hay lối ứng xử xã hội chung chung."
+  },
+  {
+    "id": "TTHCM-C6-132",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 21)",
+    "question": "Quan niệm “Đạo đức cũ như người đầu ngược xuống đất chân chổng lên trời. Đạo đức mới như người hai chân đứng vững được dưới đất, đầu ngửng lên trời” của Hồ Chí Minh nhằm mục đích gì?",
+    "options": [
+      "Mô tả đặc trưng của đạo đức cũ và đạo đức mới",
+      "So sánh sự khác nhau giữa đạo đức cũ và đạo đức mới",
+      "Trình bày đặc điểm của đạo đức cũ và đạo đức mới",
+      "Phân tích nội dung, giá trị của đạo đức cũ và đạo đức mới"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Hình ảnh đối lập giữa người đứng ngược (đạo đức cũ) và người hai chân đứng vững dưới đất, đầu ngửng lên trời (đạo đức mới) được Hồ Chí Minh sử dụng nhằm so sánh sự khác nhau về bản chất giữa đạo đức cũ và đạo đức mới."
+  },
+  {
+    "id": "TTHCM-C6-133",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 22)",
+    "question": "Theo Hồ Chí Minh, đạo đức công dân là?",
+    "options": [
+      "Tuân theo pháp luật nhà nước, tuân theo kỷ luật lao động, giữ gìn trật tự chung",
+      "Đóng góp (nộp thuế) đúng kỳ, đúng số để xây dựng lợi ích chung, hăng hái tham gia công việc chung, bảo vệ tài sản công cộng, bảo vệ Tổ quốc",
+      "Yêu Tổ quốc, yêu nhân dân, yêu lao động, yêu khoa học.",
+      "Tất cả các phương án còn lại"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Theo bài viết “Đạo đức công dân” (1955), đạo đức công dân bao gồm tuân theo pháp luật, kỷ luật lao động, giữ trật tự chung; đóng góp thuế, bảo vệ tài sản công, Tổ quốc; yêu Tổ quốc, yêu nhân dân, lao động, khoa học — tức tất cả các phương án còn lại."
+  },
+  {
+    "id": "TTHCM-C6-134",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 23)",
+    "question": "Hồ Chí Minh viết “Đạo đức cách mạng có thể nói tóm tắt là: Nhận rõ phải trái. Giữ vững lập trường. Tận trung với nước. Tận hiếu với dân” là để nhắc nhở ai?",
+    "options": [
+      "Chiến sĩ bộ đội",
+      "Cán bộ cách mạng",
+      "Lãnh đạo Đảng, Nhà nước",
+      "Cán bộ cốt cán"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Lời tóm tắt đạo đức cách mạng “Nhận rõ phải trái. Giữ vững lập trường. Tận trung với nước. Tận hiếu với dân” được Hồ Chí Minh viết nhằm nhắc nhở trực tiếp đội ngũ cán bộ cách mạng."
+  },
+  {
+    "id": "TTHCM-C6-135",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 24)",
+    "question": "Nhận định “Bất kỳ hoàn cảnh khó khăn đến mức nào cũng phải kiên quyết làm đúng chính sách và nghị quyết của Đảng, làm gương mẫu cho quần chúng” là nhằm mục đích giáo dục ai?",
+    "options": [
+      "Đạo đức cách mạng của người đảng viên",
+      "Đạo đức cách mạng của người cán bộ",
+      "Đạo đức cách mạng của người công an",
+      "Đạo đức cách mạng của chiến sĩ"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Yêu cầu trong bất kỳ hoàn cảnh khó khăn nào cũng phải kiên quyết làm đúng chính sách, nghị quyết của Đảng và làm gương mẫu cho quần chúng trực tiếp giáo dục đạo đức cách mạng của người đảng viên."
+  },
+  {
+    "id": "TTHCM-C6-136",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 25)",
+    "question": "Nhận định “thanh niên ta cần phải thấm nhuần tinh thần làm chủ nước nhà và phải trau dồi đạo đức của người cách mạng” được Hồ Chí Minh nói vào năm nào?",
+    "options": [
+      "Năm 1962 tại Đại hội thi đua ái quốc",
+      "Năm 1964 tại Đại hội thanh niên ái quốc",
+      "Năm 1961 tại Đại hội III của Đoàn Thanh niên Lao động Việt Nam",
+      "Năm 1963 tại Đại hội III của Đoàn Thanh niên Lao động Việt Nam"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Lời căn dặn thanh niên thấm nhuần tinh thần làm chủ nước nhà và trau dồi đạo đức cách mạng được Bác Hồ phát biểu tại Đại hội III của Đoàn Thanh niên Lao động Việt Nam năm 1961."
+  },
+  {
+    "id": "TTHCM-C6-137",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 26)",
+    "question": "Nhận định “Sức có mạnh mới gánh được nặng và đi được xa. Người cách mạng phải có đạo đức cách mạng làm nền tảng, mới hoàn thành được nhiệm vụ cách mạng vẻ vang” của Hồ Chí Minh nhằm khẳng định vai trò gì của đạo đức cách mạng?",
+    "options": [
+      "Đạo đức là nền tảng tinh thần của xã hội, của người cách mạng",
+      "Đạo đức là gốc của người cách mạng",
+      "Đạo đức nền tảng tinh thần của xã hội, của người cách mạng",
+      "Đạo đức là gốc, là nền tảng tinh thần của xã hội, của người cách mạng"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Câu nói “Sức có mạnh mới gánh được nặng và đi được xa. Người cách mạng phải có đạo đức cách mạng làm nền tảng…” khẳng định đầy đủ vai trò của đạo đức là gốc, là nền tảng tinh thần của xã hội và của người cách mạng."
+  },
+  {
+    "id": "TTHCM-C6-138",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 27)",
+    "question": "Đâu là quan niệm đúng của Hồ Chí Minh về vai trò của đạo đức cách mạng?",
+    "options": [
+      "Đạo đức là nguyên tắc, quy tắc, chuẩn mực xã hội, định hướng giá trị xã hội thừa nhận, điều chỉnh hành vi con người.",
+      "Đạo đức là nhân tố tạo nên sức hấp dẫn của chủ nghĩa xã hội",
+      "Đạo đức là hệ thống các giá trị, chuẩn mực điều chỉnh hành vi người cách mạng",
+      "Đạo đức là hệ thống các quy tắc ứng xử giữa người với người"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Trong Giáo trình Chương VI, bên cạnh vị trí cái gốc và nền tảng tinh thần, Hồ Chí Minh còn xác định đạo đức cách mạng là nhân tố tạo nên sức hấp dẫn của chủ nghĩa xã hội qua tấm gương sống của người cộng sản."
+  },
+  {
+    "id": "TTHCM-C6-139",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 28)",
+    "question": "Nhận định “vì muốn giải phóng cho dân tộc, giải phóng cho loài người là một công việc to tát, mà tự mình không có đạo đức, không có căn bản, tự mình đã hủ hóa, xấu xa thì còn làm nổi việc gì” của Hồ Chí Minh được nêu trong tác phẩm nào?",
+    "options": [
+      "Đường cách mệnh (1927)",
+      "Đạo đức cách mạng (1955)",
+      "Nâng cao đạo đức cách mạng, quét sạch chủ nghĩa cá nhân (1969)",
+      "Sửa đổi lối làm việc (1947)"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Luận điểm cảnh tỉnh “tự mình không có đạo đức, không có căn bản, tự mình đã hủ hóa, xấu xa thì còn làm nổi việc gì” được Hồ Chí Minh viết trong tác phẩm Sửa đổi lối làm việc (10/1947)."
+  },
+  {
+    "id": "TTHCM-C6-140",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 29)",
+    "question": "Điền vào chỗ trống nhận định sau của Hồ Chí Minh: “Tuy năng lực và công việc của mỗi người khác nhau, người làm việc to, người làm việc nhỏ, nhưng ai giữ được đạo đức đều là...”",
+    "options": [
+      "Người cách mạng chân chính",
+      "Người cao thượng",
+      "Người đảng viên gương mẫu",
+      "Người có tư cách đạo đức"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Trong bài viết về đạo đức cách mạng, Hồ Chí Minh khẳng định: “Tuy năng lực và công việc của mỗi người khác nhau, người làm việc to, người làm việc nhỏ, nhưng ai giữ được đạo đức đều là người cao thượng”."
+  },
+  {
+    "id": "TTHCM-C6-141",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 30)",
+    "question": "Theo Hồ Chí Minh, chuẩn mực đạo đức cách mạng giữ vị trí hàng đầu?",
+    "options": [
+      "Cần, kiệm, liêm, chính, chí công vô tư",
+      "Nhân, nghĩa, trí, dũng, liêm",
+      "Trung với nước, hiếu với dân",
+      "Có tinh thần quốc tế trong sáng"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Trong 4 chuẩn mực đạo đức cách mạng theo Tư tưởng Hồ Chí Minh, “Trung với nước, hiếu với dân” là phẩm chất quan trọng nhất, bao trùm nhất và giữ vị trí hàng đầu."
+  },
+  {
+    "id": "TTHCM-C6-142",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 31)",
+    "question": "Trong Di chúc, Hồ Chí Minh có nói tới một truyền thống cực kỳ quý báu của Đảng và của dân ta. Đó là truyền thống nào?",
+    "options": [
+      "Yêu nước",
+      "Đoàn kết",
+      "Hiếu học",
+      "Nhân nghĩa"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Trong bản Di chúc (1969), Hồ Chí Minh khẳng định: “Đoàn kết là một truyền thống cực kỳ quý báu của Đảng và của dân ta” và căn dặn phải giữ gìn sự đoàn kết thống nhất trong Đảng."
+  },
+  {
+    "id": "TTHCM-C6-143",
+    "topic": "chuong6",
+    "sub": "con-nguoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 32)",
+    "question": "Theo Hồ Chí Minh, muốn thức tỉnh một dân tộc, trước hết cần thức tỉnh lực lượng nào?",
+    "options": [
+      "Công nhân",
+      "Nông dân",
+      "Trí thức",
+      "Thanh niên"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Với niềm tin sâu sắc vào vai trò xung kích của tuổi trẻ đối với tương lai đất nước, Hồ Chí Minh khẳng định muốn thức tỉnh một dân tộc trước hết cần thức tỉnh lực lượng thanh niên."
+  },
+  {
+    "id": "TTHCM-C6-144",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 3,
+    "level": "VD",
+    "cognitiveLevel": "van-dung",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 33)",
+    "question": "Câu nói “Người mà không liêm không bằng súc vật” là quan điểm của ai?",
+    "options": [
+      "Mạnh Tử",
+      "Khổng Tử",
+      "Hàn Phi Tử",
+      "Hồ Chí Minh"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Câu nói sắc bén “Người mà không liêm không bằng súc vật” là quan điểm của Mạnh Tử (thời Chiến Quốc) được Hồ Chí Minh trích dẫn để nhấn mạnh tầm quan trọng của chữ Liêm."
+  },
+  {
+    "id": "TTHCM-C6-145",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 34)",
+    "question": "“Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hàng ngày mà phát triển, củng cố. Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong” là của ai?",
+    "options": [
+      "Khổng Tử",
+      "V.I. Lênin",
+      "Hồ Chí Minh",
+      "Võ Nguyên Giáp"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Câu nói nổi tiếng “Đạo đức cách mạng không phải trên trời sa xuống… Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong” là của Chủ tịch Hồ Chí Minh trong tác phẩm Đạo đức cách mạng (1958)."
+  },
+  {
+    "id": "TTHCM-C6-146",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 35)",
+    "question": "Luận điểm “quét sạch chủ nghĩa cá nhân, nâng cao đạo đức cách mạng” thể hiện nội dung nguyên tắc nào trong xây dựng đạo đức cách mạng?",
+    "options": [
+      "Nói đi đôi với làm.",
+      "Xây đi đôi với chống.",
+      "Phải nêu gương về đạo đức.",
+      "Phải tu dưỡng đạo đức suốt đời."
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Luận điểm “nâng cao đạo đức cách mạng, quét sạch chủ nghĩa cá nhân” thể hiện rõ nguyên tắc xây đi đôi với chống — xây dựng phẩm chất tốt đẹp đi liền với kiên quyết đấu tranh loại trừ chủ nghĩa cá nhân."
+  },
+  {
+    "id": "TTHCM-C6-147",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 36)",
+    "question": "Tác phẩm “Nâng cao đạo đức cách mạng, quét sạch chủ nghĩa cá nhân” của Hồ Chí Minh được công bố lần đầu tiên trên tờ báo nào trong các tờ báo dưới đây?",
+    "options": [
+      "Báo Quân đội nhân dân.",
+      "Báo Nhân dân.",
+      "Báo Thanh niên.",
+      "Báo Cứu quốc."
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Bài báo “Nâng cao đạo đức cách mạng, quét sạch chủ nghĩa cá nhân” (bút danh T.L.) được đăng lần đầu tiên trên Báo Nhân Dân số ra ngày 3/2/1969 nhân kỷ niệm 39 năm Ngày thành lập Đảng."
+  },
+  {
+    "id": "TTHCM-C6-148",
+    "topic": "chuong6",
+    "sub": "con-nguoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 37)",
+    "question": "Lời căn dặn: “Bồi dưỡng thế hệ cách mạng cho đời sau là một việc rất quan trọng và rất cần thiết” thuộc phần nào trong Di chúc của Hồ Chí Minh?",
+    "options": [
+      "Phần nói về “Đảng”.",
+      "Phần nói về “Đoàn viên và thanh niên”.",
+      "Phần về “Phong trào cộng sản thế giới”.",
+      "Phần nói về “Việc riêng”."
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Lời căn dặn “Bồi dưỡng thế hệ cách mạng cho đời sau là một việc rất quan trọng và rất cần thiết” nằm trong phần nói về “Đoàn viên và thanh niên” trong bản Di chúc của Chủ tịch Hồ Chí Minh."
+  },
+  {
+    "id": "TTHCM-C6-149",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 38)",
+    "question": "“Không tà, nghĩa là thẳng thắn, đứng đắn. Điều gì không đứng đắn, thẳng thắn, tức là tà” là quan niệm của Hồ Chí Minh về phẩm chất nào sau đây?",
+    "options": [
+      "Cần",
+      "Kiệm",
+      "Liêm",
+      "Chính"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Trong tác phẩm Cần, Kiệm, Liêm, Chính (1949), Hồ Chí Minh định nghĩa rất rõ chữ “Chính”: “nghĩa là không tà, nghĩa là thẳng thắn, đứng đắn. Điều gì không đứng đắn, thẳng thắn, tức là tà”."
+  },
+  {
+    "id": "TTHCM-C6-150",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 39)",
+    "question": "Trong tư tưởng Hồ Chí Minh, chuẩn mực đạo đức cách mạng nào được xem là nội dung cốt lõi của đạo đức cách mạng, gắn liền với hoạt động hằng ngày của mỗi người?",
+    "options": [
+      "Trung với nước, hiếu với dân",
+      "Cần, kiệm, liêm, chính, chí công vô tư",
+      "Yêu thương con người, sống có tình nghĩa",
+      "Có tinh thần quốc tế trong sáng"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Trong bốn chuẩn mực đạo đức cách mạng, “Cần, kiệm, liêm, chính, chí công vô tư” được xem là nội dung cốt lõi, thiết thực và gắn liền trực tiếp với hoạt động hằng ngày của mỗi người."
+  },
+  {
+    "id": "TTHCM-C6-151",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 40)",
+    "question": "Theo Hồ Chí Minh, yếu tố nào sau đây là trở ngại lớn cho việc xây dựng chủ nghĩa xã hội?",
+    "options": [
+      "Xa rời quần chúng",
+      "Tham nhũng, quan liêu",
+      "Chủ nghĩa cá nhân",
+      "Tham ô, hủ hóa"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Hồ Chí Minh coi chủ nghĩa cá nhân là “giặc nội xâm”, là căn bệnh mẹ đẻ ra nhiều thói hư tật xấu và là trở ngại lớn nhất đối với sự nghiệp xây dựng chủ nghĩa xã hội."
+  },
+  {
+    "id": "TTHCM-C6-152",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 41)",
+    "question": "Theo Hồ Chí Minh, nguyên tắc xây dựng đạo đức mới giữ vị trí hàng đầu là?",
+    "options": [
+      "Nói đi đôi với làm, nêu gương về đạo đức",
+      "Xây đi đôi với chống",
+      "Phải tu dưỡng đạo đức suốt đời",
+      "Tất cả các phương án còn lại"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Trong ba nguyên tắc xây dựng đạo đức mới, nguyên tắc giữ vị trí hàng đầu và quan trọng nhất là “Nói đi đôi với làm, nêu gương về đạo đức” vì hành động gương mẫu có sức thuyết phục mạnh mẽ nhất."
+  },
+  {
+    "id": "TTHCM-C6-153",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 3,
+    "level": "VD",
+    "cognitiveLevel": "van-dung",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 42)",
+    "question": "“Bác Hồ thường nhắc đến một phương pháp giáo dục quan trọng là sức mạnh của sự nêu gương. Bác luôn luôn nêu gương trước cho mọi người noi theo” là của ai?",
+    "options": [
+      "Phạm Văn Đồng",
+      "Trường Chinh",
+      "Tố Hữu",
+      "Võ Nguyên Giáp"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Nhận xét sâu sắc về phương pháp giáo dục bằng sức mạnh của sự nêu gương ở Chủ tịch Hồ Chí Minh là lời hồi tưởng của Đại tướng Võ Nguyên Giáp."
+  },
+  {
+    "id": "TTHCM-C6-154",
+    "topic": "chuong6",
+    "sub": "dao-duc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 43)",
+    "question": "Tháng 4/1947, trong thư khen bộ đội pháo binh, Chủ tịch Hồ Chí Minh nhắc đến tám chữ vàng nào sau đây?",
+    "options": [
+      "Chân đồng, vai sắt, đánh giỏi, bắn trúng",
+      "Vai sắt, chân đồng, bắn giỏi, đánh nhanh",
+      "Chân đồng, tay nhanh, bắn giỏi, lập công",
+      "Đánh giỏi, bắn trúng, vai đồng, tay sắt"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Tháng 4/1947, trong thư khen bộ đội pháo binh, Chủ tịch Hồ Chí Minh tặng tám chữ vàng truyền thống: “Chân đồng, vai sắt, đánh giỏi, bắn trúng”."
+  },
+  {
+    "id": "TTHCM-C6-155",
+    "topic": "chuong6",
+    "sub": "con-nguoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 44)",
+    "question": "Con người theo quan niệm của Hồ Chí Minh là?",
+    "options": [
+      "Một chỉnh thể, thống nhất giữa hiền và dữ, thiện và ác",
+      "Một chỉnh thể, thống nhất về trí lực, tâm lực, thể lực, đa dạng bởi mối quan hệ giữa cá nhân và xã hội và các mối quan hệ xã hội",
+      "Một chỉnh thể, thống nhất về trí lực, tâm lực, thể lực",
+      "Con người là tổng hòa các mối quan hệ xã hội"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Giáo trình Chương VI khái quát quan niệm của Hồ Chí Minh về con người là một chỉnh thể thống nhất về trí lực, tâm lực, thể lực, đa dạng bởi mối quan hệ giữa cá nhân và xã hội cùng các mối quan hệ xã hội."
+  },
+  {
+    "id": "TTHCM-C6-156",
+    "topic": "chuong6",
+    "sub": "con-nguoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 45)",
+    "question": "Theo tư tưởng Hồ Chí Minh, chữ người, nghĩa hẹp là gia đình, anh em, họ hàng, bè bạn; nghĩa rộng là đồng bào cả nước; rộng hơn nữa là cả loài người nhằm nêu lên?",
+    "options": [
+      "Quan niệm về con người",
+      "Quan niệm về vai trò của con người",
+      "Mối quan hệ cá nhân với cộng đồng",
+      "Mối quan hệ giữa cá nhân với làng xã, đất nước"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Cách giải thích chữ “người” theo ba tầng nghĩa (hẹp: gia đình họ hàng; rộng: đồng bào cả nước; rộng hơn: cả loài người) thể hiện trực tiếp quan niệm nhân văn toàn diện của Hồ Chí Minh về con người."
+  },
+  {
+    "id": "TTHCM-C6-157",
+    "topic": "chuong6",
+    "sub": "con-nguoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 46)",
+    "question": "Hãy điền vào chỗ trống thích hợp: Theo Hồ Chí Minh: “Nhân dân là (...) nắm chính quyền. Nhân dân bầu ra đại biểu thay mặt mình thi hành chính quyền ấy. Thế là (...)”.",
+    "options": [
+      "người/dân chủ",
+      "ông chủ/dân chủ",
+      "lực lượng/nhà nước",
+      "chủ thể/nhà nước"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Nguyên văn lời giải thích mộc mạc của Hồ Chí Minh: “Nhân dân là ông chủ nắm chính quyền. Nhân dân bầu ra đại biểu thay mặt mình thi hành chính quyền ấy. Thế là dân chủ”."
+  },
+  {
+    "id": "TTHCM-C6-158",
+    "topic": "chuong6",
+    "sub": "con-nguoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 47)",
+    "question": "Theo Hồ Chí Minh, vai trò của con người là?",
+    "options": [
+      "Con người là vốn quý nhất, là nhân tố quyết định thành công của sự nghiệp cách mạng.",
+      "Con người vừa là mục tiêu, vừa là động lực của cách mạng",
+      "Con người là vốn quý nhất, là mục tiêu, động lực, nhân tố quyết định thành công của cách mạng.",
+      "Con người là chiến lược, là mục tiêu, là nhân tố tạo nên sự tiến bộ của xã hội, của sự nghiệp cách mạng."
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Về vai trò của con người, Hồ Chí Minh khẳng định đầy đủ: con người là vốn quý nhất, vừa là mục tiêu, vừa là động lực và là nhân tố quyết định thành công của sự nghiệp cách mạng."
+  },
+  {
+    "id": "TTHCM-C6-159",
+    "topic": "chuong6",
+    "sub": "con-nguoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 48)",
+    "question": "Luận điểm “muốn xây dựng chủ nghĩa xã hội, trước hết cần phải có những con người xã hội chủ nghĩa” được Hồ Chí Minh đề cập nhằm mục đích khẳng định?",
+    "options": [
+      "Con người là động lực của cách mạng",
+      "Cách mạng là sự nghiệp của quần chúng nhân dân",
+      "Con người là lực lượng quan trọng của cách mạng xã hội chủ nghĩa",
+      "Con người là động lực quan trọng nhất trong sự nghiệp xây dựng chủ nghĩa xã hội"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Câu nói “muốn xây dựng chủ nghĩa xã hội, trước hết cần phải có những con người xã hội chủ nghĩa” khẳng định con người chính là động lực quan trọng nhất quyết định thành công của sự nghiệp xây dựng CNXH."
+  },
+  {
+    "id": "TTHCM-C6-160",
+    "topic": "chuong6",
+    "sub": "con-nguoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 49)",
+    "question": "Trong tác phẩm Sửa đổi lối làm việc, Hồ Chí Minh đã chỉ ra “Muốn việc thành công hay thất bại là do...”",
+    "options": [
+      "đường lối chính sách đúng",
+      "tư cách và đạo đức người lãnh đạo",
+      "chống được các căn bệnh của cán bộ, đảng viên",
+      "cán bộ tốt hay kém"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Trong tác phẩm Sửa đổi lối làm việc (1947), Hồ Chí Minh chỉ rõ: “Muôn việc thành công hoặc thất bại, đều do cán bộ tốt hoặc kém” — khẳng định vai trò then chốt của yếu tố con người/cán bộ."
+  },
+  {
+    "id": "TTHCM-C6-161",
+    "topic": "chuong6",
+    "sub": "con-nguoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "trong-tam-kho",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 50)",
+    "question": "Dân vận trong tư tưởng của Chủ tịch Hồ Chí Minh bao gồm những bước nào?",
+    "options": [
+      "Tuyên truyền, giúp đỡ, bàn bạc, kiểm thảo",
+      "Làm gương, giải thích, bàn bạc, giúp đỡ",
+      "Giải thích, bàn bạc, giúp đỡ, kiểm thảo",
+      "Mít tinh, làm gương, bàn bạc, kiểm thảo."
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Quy trình thực hiện công tác dân vận theo Tư tưởng Hồ Chí Minh bao gồm bốn bước thiết thực: giải thích (cho dân hiểu), bàn bạc (với dân), giúp đỡ (dân làm) và kiểm thảo (rút kinh nghiệm)."
+  },
+  {
+    "id": "TTHCM-C6-162",
+    "topic": "chuong6",
+    "sub": "con-nguoi",
+    "difficulty": 3,
+    "level": "VD",
+    "cognitiveLevel": "van-dung",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 51)",
+    "question": "Hồ Chí Minh viết đoạn thư “Chú thím thêm một con - Các cháu thêm một em - Bác Hồ thêm một cháu - Nước nhà thêm một công dân - Tương lai thêm một chiến sĩ” để chúc mừng gia đình ai? Vào thời gian nào?",
+    "options": [
+      "Gia đình đồng chí Đặng Xuân Kỳ/Năm 1949",
+      "Gia đình đồng chí Võ Nguyên Giáp/Năm 1949",
+      "Gia đình đồng chí Lê Duẩn/Năm 1949",
+      "Gia đình đồng chí luật sư Phan Anh/Năm 1949"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Bức thư ấm áp tình người mừng thêm một công dân và chiến sĩ tương lai được Bác Hồ viết năm 1949 gửi chúc mừng gia đình đồng chí luật sư Phan Anh."
+  },
+  {
+    "id": "TTHCM-C6-163",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 52)",
+    "question": "Quan điểm “Văn hóa là nền tảng tinh thần của xã hội, vừa là mục tiêu vừa là động lực thúc đẩy sự phát triển kinh tế - xã hội” được nêu trong?",
+    "options": [
+      "Nghị quyết Trung ương 5 khóa VIII (1998)",
+      "Nghị quyết Trung ương 6 khóa VIII (1998)",
+      "Nghị quyết Trung ương 7 khóa VIII (1998)",
+      "Nghị quyết Trung ương 8 khóa VIII (1998)"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Quan điểm “Văn hóa là nền tảng tinh thần của xã hội, vừa là mục tiêu vừa là động lực thúc đẩy sự phát triển kinh tế - xã hội” được Đảng khẳng định tại Nghị quyết Trung ương 5 khóa VIII (tháng 7/1998)."
+  },
+  {
+    "id": "TTHCM-C6-164",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 53)",
+    "question": "Quan điểm: xây dựng nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc, phát triển toàn diện, thống nhất trong đa dạng, thấm nhuần sâu sắc tinh thần nhân văn, dân chủ, tiến bộ được nêu trong?",
+    "options": [
+      "Chính cương Đảng Lao động Việt Nam (1951)",
+      "Nghị quyết Trung ương 5 khóa VIII (1998)",
+      "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội (1991)",
+      "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội (bổ sung, phát triển năm 2011)"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Định hướng xây dựng nền văn hóa tiên tiến, đậm đà bản sắc dân tộc, phát triển toàn diện, thống nhất trong đa dạng, thấm nhuần tinh thần nhân văn, dân chủ, tiến bộ được ghi rõ trong Cương lĩnh năm 2011 (bổ sung, phát triển)."
+  },
+  {
+    "id": "TTHCM-C6-165",
+    "topic": "chuong6",
+    "sub": "van-hoa",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương VI (Câu 54)",
+    "question": "Chủ đề về xây dựng và phát triển văn hóa, con người Việt Nam đáp ứng yêu cầu phát triển bền vững đất nước được Đảng nêu trong?",
+    "options": [
+      "Nghị quyết số 32-NQ/TW Hội nghị Trung ương 9 khóa XI (6/2014)",
+      "Nghị quyết số 33-NQ/TW Hội nghị Trung ương 9 khóa XI (6/2014)",
+      "Nghị quyết số 34-NQ/TW Hội nghị Trung ương 9 khóa XI (6/2014)",
+      "Nghị quyết số 35-NQ/TW Hội nghị Trung ương 9 khóa XI (6/2014)"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Nghị quyết số 33-NQ/TW tại Hội nghị Trung ương 9 khóa XI (tháng 6/2014) mang chủ đề chuyên sâu về “Xây dựng và phát triển văn hóa, con người Việt Nam đáp ứng yêu cầu phát triển bền vững đất nước”."
   }
 );

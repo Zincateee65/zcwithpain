@@ -358,8 +358,15 @@
       }
 
       if (q.source || q.reference) {
+        let sourceSuffix = '';
+        if (q.source === 'pdf-500') sourceSuffix = ' (Nguồn: Ngân hàng 500 câu)';
+        else if (q.source === 'generated') sourceSuffix = ' (Biên soạn trọng tâm)';
+        else if (q.source === 'legacy') sourceSuffix = ' (Nguồn: Ngân hàng bổ sung)';
+        else if (q.source === 'Sách trắc nghiệm tư tưởng hồ chí minh' && !/Sách Hệ thống câu hỏi trắc nghiệm/i.test(q.reference || '')) {
+          sourceSuffix = ' (Nguồn: Sách trắc nghiệm Tư tưởng Hồ Chí Minh)';
+        }
         const sourceDisplay = q.reference
-          ? `${q.reference}${q.source === 'pdf-500' ? ' (Nguồn: Ngân hàng 500 câu)' : (q.source === 'generated' ? ' (Biên soạn trọng tâm)' : '')}`
+          ? `${q.reference}${sourceSuffix}`
           : q.source;
         const srcWrap = el('div', 'explanation-source');
         srcWrap.appendChild(createSvgIcon([

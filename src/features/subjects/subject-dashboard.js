@@ -141,7 +141,7 @@
       left.appendChild(codeRow);
       left.appendChild(el('h3', '', t.title));
       top.appendChild(left);
-      top.appendChild(el('span', 'topic-weight', `${t.examCount} ${cfg.unitLabel} • ${formatScore(t.examPoints)}đ`));
+      top.appendChild(el('span', 'topic-weight', t.examRangeLabel || `${t.examCount} ${cfg.unitLabel} • ${formatScore(t.examPoints)}đ`));
       card.appendChild(top);
 
       const progBox = el('div', 'topic-progress-box');
@@ -206,7 +206,10 @@
         const dot = el('span', 'matrix-dot');
         dot.style.background = t.colorVar || t.color;
         legItem.appendChild(dot);
-        legItem.appendChild(document.createTextNode(`${t.code}: ${t.examCount} ${cfg.unitLabel} (${pct}%)`));
+        const legText = t.examRangeShort
+          ? `${t.code}: ${t.examRangeShort}`
+          : `${t.code}: ${t.examCount} ${cfg.unitLabel} (${pct}%)`;
+        legItem.appendChild(document.createTextNode(legText));
         legend.appendChild(legItem);
       });
       barVis.append(strip, legend);
@@ -225,8 +228,8 @@
       td1.textContent = t.code;
       const td2 = document.createElement('td');
       td2.textContent = t.focusArea;
-      const td3 = el('td', 'num', String(t.examCount));
-      const td4 = el('td', 'num', formatScore(t.examPoints));
+      const td3 = el('td', 'num', t.examRangeShort || String(t.examCount));
+      const td4 = el('td', 'num', t.examPointsRangeLabel || formatScore(t.examPoints));
       tr.append(td1, td2, td3, td4);
       tbody.appendChild(tr);
     });

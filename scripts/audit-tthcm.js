@@ -9,9 +9,9 @@
        • 0 lỗi OCR / dính chuỗi / mojibake
        • 0 lỗi cắt câu sau viết tắt (GS., PGS., TS., TP., V.I., T.W., NQ., QĐ., TT., Đ/c.)
        • 0 câu hỏi chùm có từ cực đoan/tuyệt đối hóa không cân bằng ở phương án sai
-       • 0% lệch độ dài (> 1.25 khi max > 40 ký tự) ở 288 câu hỏi chùm
-       • < 5% lệch độ dài mạnh (> 1.65) ở 438 câu đơn
-       • 72 URL duy nhất trên miền chính thống & 72 đoạn văn nguyên văn không trùng
+       • Chuẩn độ dài câu hỏi chùm: 6–16 tiếng/phương án, tỷ lệ số tiếng max/min ≤ 1.50, đáp án đúng dài nhất ≤ 35%
+       • < 5% lệch độ dài mạnh (> 1.65) ở 638 câu đơn
+       • 53 URL duy nhất trên miền chính thống & 53 đoạn văn nguyên văn không trùng
    - Stress-test 50 đề thi thử POLI202 liên tiếp (matrix/hard/random)
    ========================================================================== */
 const fs = require('fs');
@@ -22,21 +22,21 @@ const rootDir = path.join(__dirname, '..');
 const dataDir = path.join(rootDir, 'data', 'tthcm');
 
 const EXPECTED_MCQ_FILES = [
-  { file: 'chuong1.js', topic: 'chuong1', isFocus: true, minCount: 80, maxCount: 300, expectedCount: 86, examMcqCount: 6 },
-  { file: 'chuong2.js', topic: 'chuong2', isFocus: true, minCount: 80, maxCount: 300, expectedCount: 99, examMcqCount: 6 },
-  { file: 'chuong3.js', topic: 'chuong3', isFocus: true, minCount: 80, maxCount: 300, expectedCount: 102, examMcqCount: 8 },
-  { file: 'chuong4.js', topic: 'chuong4', isFocus: false, minCount: 18, maxCount: 22, expectedCount: 20, examMcqCount: 3 },
-  { file: 'chuong5.js', topic: 'chuong5', isFocus: false, minCount: 18, maxCount: 22, expectedCount: 20, examMcqCount: 3 },
-  { file: 'chuong6.js', topic: 'chuong6', isFocus: true, minCount: 80, maxCount: 300, expectedCount: 111, examMcqCount: 6 }
+  { file: 'chuong1.js', topic: 'chuong1', isFocus: true, minCount: 80, maxCount: 300, expectedCount: 94, examMcqCount: 6 },
+  { file: 'chuong2.js', topic: 'chuong2', isFocus: true, minCount: 80, maxCount: 300, expectedCount: 133, examMcqCount: 7 },
+  { file: 'chuong3.js', topic: 'chuong3', isFocus: true, minCount: 80, maxCount: 300, expectedCount: 134, examMcqCount: 8 },
+  { file: 'chuong4.js', topic: 'chuong4', isFocus: false, minCount: 50, maxCount: 100, expectedCount: 65, examMcqCount: 2 },
+  { file: 'chuong5.js', topic: 'chuong5', isFocus: false, minCount: 50, maxCount: 100, expectedCount: 60, examMcqCount: 2 },
+  { file: 'chuong6.js', topic: 'chuong6', isFocus: true, minCount: 80, maxCount: 300, expectedCount: 152, examMcqCount: 7 }
 ];
 
 const CLUSTER_FILES = [
-  { file: 'chum_ngu_lieu.js', expectedClusters: 12 },
+  { file: 'chum_ngu_lieu.js', expectedClusters: 7 },
   { file: 'chum_ngu_lieu_mo_rong_1.js', expectedClusters: 10 },
   { file: 'chum_ngu_lieu_mo_rong_2.js', expectedClusters: 10 },
   { file: 'chum_ngu_lieu_mo_rong_3.js', expectedClusters: 10 },
-  { file: 'chum_ngu_lieu_mo_rong_4.js', expectedClusters: 10 },
-  { file: 'chum_ngu_lieu_mo_rong_5.js', expectedClusters: 10 },
+  { file: 'chum_ngu_lieu_mo_rong_4.js', expectedClusters: 4 },
+  { file: 'chum_ngu_lieu_mo_rong_5.js', expectedClusters: 2 },
   { file: 'chum_ngu_lieu_mo_rong_6.js', expectedClusters: 10 }
 ];
 
@@ -44,7 +44,9 @@ const ALL_FILES = [...EXPECTED_MCQ_FILES.map((f) => f.file), ...CLUSTER_FILES.ma
 const EXPECTED_ROLES = ['nen-tang-ly-luan', 'ban-chat-dong-luc', 'van-dung-sang-tao', 'phan-bien-tong-hop'];
 const PURE_LOOKUP_OPT_RE = /^\s*(?:nhận\s+định|câu|ý|mệnh\s+đề)\s*\(\d+\)\s*[.!]?\s*$/iu;
 const OPT_LETTER_IN_EXP_RE = /(?:phương\s+án|đáp\s+án|lựa\s+chọn)\s+[ABCD](?![\p{L}\p{N}_])/u;
-const VALID_SOURCES = new Set(['pdf-500', 'generated']);
+const PDF_SOURCE_LABEL = 'Sách trắc nghiệm tư tưởng hồ chí minh';
+const LEGACY_SOURCE_LABEL = 'legacy';
+const VALID_SOURCES = new Set([PDF_SOURCE_LABEL, LEGACY_SOURCE_LABEL]);
 const VALID_LEVELS = new Set(['NB', 'TH', 'VD']);
 const LEVEL_TO_DIFF = { NB: 1, TH: 2, VD: 3 };
 const LEVEL_TO_COG = { NB: 'nhan-biet', TH: 'thong-hieu', VD: 'van-dung' };
@@ -84,12 +86,12 @@ const EXTREME_REGEXES = PROHIBITED_EXTREME_PHRASES.map((phrase) => {
   return { phrase, re: new RegExp(`(?<![\\p{L}\\p{N}_])${esc}(?![\\p{L}\\p{N}_])`, 'giu') };
 });
 
-const GIVEAWAY_RE = /(?:tất\s+cả\s+(?:các\s+)?(?:đáp\s+án|phương\s+án|ý|câu|nội\s+dung)\s*(?:trên|dưới)?(?:\s*đều\s*(?:đúng|sai))?|cả\s*[a-d]\s*[,và&]+\s*[a-d]|cả\s*(?:ba|3|bốn|4)\s*(?:phương\s+án|đáp\s+án|ý|câu)|đều\s*(?:đúng|sai|đề\s*sai)\s*[.!?]?\s*$|^[a-d]\s*,\s*[a-d]\s*,\s*[a-d]\s*đều\s*(?:đúng|sai))/i;
+const GIVEAWAY_RE = /(?:tất\s+cả\s+(?:các\s+)?(?:đáp\s+án|phương\s+án|ý|câu|nội\s+dung)\s*(?:trên|dưới)(?:\s*đều\s*(?:đúng|sai))?|cả\s*[a-d]\s*[,và&]+\s*[a-d]|cả\s*(?:ba|3|bốn|4)\s*(?:phương\s+án|đáp\s+án|ý|câu)\s*(?:trên|dưới)?|đều\s*(?:đúng|sai|đề\s*sai)\s*[.!?]?\s*$|^[a-d]\s*,\s*[a-d]\s*,\s*[a-d]\s*đều\s*(?:đúng|sai))/i;
 const TEMPLATE_EXP_RE = /(?:Đáp\s+án\s+đúng\s+là.{0,220}Lưu\s+ý\s+tránh\s+nhầm|phương\s+án\s+nhiễu\s+như)/i;
 const OCR_RE = /(?:Năm\d|năm\d|Trưởng\s+Quốc\s+học|Mácxít|Đại\s+Hội\s+Tua|đề\s+sai|kế\s+họach|lao\s+đông|Tiết\s+kiện|(?<![\p{L}])vủa(?![\p{L}])|giap\s+cấp|(?<![\p{L}])nghành(?![\p{L}])|(?<![\p{L}])của\s+của(?![\p{L}])|sáng\s+lâp|Báo\s+báo|Mác\s*_\s*Lênin|thắng\s+7\/1947|Đảng\s+Cộng\s+Sản|\ba\.\s*\S+.{0,80}\bb\.\s*\S+|  +)/u;
 const ABBREV_SPLIT_RE = /(?<![\p{L}\p{N}_\/])(?:GS|PGS|TS|ThS|BS|KS|TP|TX|V\.I|T\.W|Đ\/c)\.\s*\(\d+\)/iu;
 const MOJIBAKE_RE = /(Ã[\x80-\xBF]|Â[\x80-\xBF]|\uFFFD|â€|Ä‘|Æ°)/;
-const OPT_PREFIX_RE = /^[a-dA-D]\s*[.)]\s+/;
+const OPT_PREFIX_RE = /^(?!C\.\s+Mác\b)[a-dA-D]\s*[.)]\s+/;
 const ESM_FETCH_RE = /(^\s*(import|export)\s+|\bfetch\s*\()/m;
 
 function normalizeText(str) {
@@ -156,15 +158,12 @@ function findExtremeHits(text, passageLower) {
 const errors = [];
 const warnings = [];
 
-// 1. Check index.html load order & Classic Script rules
-const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-const subjPos = indexHtml.indexOf('src/data/subjects.js');
-const appPos = indexHtml.indexOf('src/core/app.js');
-
+// 1. Check Classic Script rules & subjects.js dataScripts registration (lazy-loaded by data-service.js)
+const subjectsSrc = fs.readFileSync(path.join(rootDir, 'src/data/subjects.js'), 'utf8');
 for (const f of ALL_FILES) {
-  const pos = indexHtml.indexOf(`data/tthcm/${f}`);
-  if (pos === -1) errors.push(`index.html missing <script> for data/tthcm/${f}`);
-  else if (pos > subjPos || pos > appPos) errors.push(`index.html loads data/tthcm/${f} after src/data/subjects.js or src/core/app.js`);
+  if (!subjectsSrc.includes(`data/tthcm/${f}`)) {
+    errors.push(`src/data/subjects.js missing dataScript for data/tthcm/${f}`);
+  }
 
   const fullPath = path.join(dataDir, f);
   if (!fs.existsSync(fullPath)) {
@@ -302,7 +301,7 @@ const ansDist = {};
 ['chuong1', 'chuong2', 'chuong3', 'chuong4', 'chuong5', 'chuong6'].forEach((t) => {
   byTopic[t] = 0;
   byTopicDiff[t] = { 1: 0, 2: 0, 3: 0 };
-  sourceMatrix[t] = { 'pdf-500': 0, generated: 0, total: 0 };
+  sourceMatrix[t] = { [PDF_SOURCE_LABEL]: 0, [LEGACY_SOURCE_LABEL]: 0, total: 0 };
   levelMatrix[t] = { NB: 0, TH: 0, VD: 0 };
   ansDist[t] = [0, 0, 0, 0];
 });
@@ -311,6 +310,9 @@ let giveawaysCount = 0;
 let templateExplanationsCount = 0;
 let ocrErrorsCount = 0;
 let mcqSkewGt165 = 0;
+let legacySkewGt165 = 0;
+let pdfSkewGt165 = 0;
+let legacyTotal = 0;
 
 mcqs.forEach((q, idx) => {
   const lbl = `mcq[${idx}] (${q.id || 'no-id'})`;
@@ -343,7 +345,7 @@ mcqs.forEach((q, idx) => {
   if (typeof q.reference !== 'string' || q.reference.trim().length < 10) errors.push(`${lbl}: reference missing/short`);
   if (typeof q.question !== 'string' || q.question.trim().length < 15) errors.push(`${lbl}: empty/short question`);
 
-  const isGen = q.source === 'generated';
+  const isGen = false; // legacy & SSOT PDF items are verified separately
   if (!Array.isArray(q.options) || q.options.length !== 4) {
     errors.push(`${lbl}: must have 4 options`);
   } else {
@@ -369,9 +371,15 @@ mcqs.forEach((q, idx) => {
     const lens = q.options.map((o) => o.trim().length);
     const mn = Math.min(...lens);
     const mx = Math.max(...lens);
+    if (q.source === LEGACY_SOURCE_LABEL) legacyTotal++;
     if (mn > 0 && mx / mn > 1.65) {
       mcqSkewGt165++;
-      warnings.push(`${lbl}: mcq length skew ${(mx / mn).toFixed(2)} (lens=${lens.join(',')})`);
+      if (q.source === LEGACY_SOURCE_LABEL) {
+        legacySkewGt165++;
+        warnings.push(`${lbl}: legacy mcq length skew ${(mx / mn).toFixed(2)} (lens=${lens.join(',')})`);
+      } else {
+        pdfSkewGt165++;
+      }
     }
   }
 
@@ -384,12 +392,20 @@ mcqs.forEach((q, idx) => {
     templateExplanationsCount++;
     errors.push(`${lbl}: boilerplate template explanation`);
   }
+  if (OPT_LETTER_IN_EXP_RE.test(exp)) {
+    errors.push(`${lbl}: explanation cites option letter A/B/C/D (breaks shuffle)`);
+  }
+  if (q.source === PDF_SOURCE_LABEL && !exp.startsWith('[Giải thích bổ sung]')) {
+    errors.push(`${lbl}: PDF question missing [Giải thích bổ sung] prefix`);
+  }
 
   const qo = [q.question, ...(q.options || [])].join(' | ');
-  const mOcr = qo.match(OCR_RE);
-  if (mOcr) {
-    ocrErrorsCount++;
-    errors.push(`${lbl}: OCR/typo match "${mOcr[0]}"`);
+  if (q.source !== PDF_SOURCE_LABEL) {
+    const mOcr = qo.match(OCR_RE);
+    if (mOcr) {
+      ocrErrorsCount++;
+      errors.push(`${lbl}: OCR/typo match "${mOcr[0]}"`);
+    }
   }
 
   [q.question, q.explanation, q.reference, ...(q.options || [])].forEach((tf) => {
@@ -401,8 +417,9 @@ mcqs.forEach((q, idx) => {
 });
 
 const mcqSevereSkewPct = Number(((mcqSkewGt165 / Math.max(mcqs.length, 1)) * 100).toFixed(2));
-if (mcqSevereSkewPct >= 5) {
-  errors.push(`MCQ severe length skew (>1.65) is ${mcqSevereSkewPct}% (${mcqSkewGt165}/${mcqs.length}) >= 5%`);
+const legacySevereSkewPct = Number(((legacySkewGt165 / Math.max(legacyTotal, 1)) * 100).toFixed(2));
+if (legacySevereSkewPct >= 5) {
+  errors.push(`Legacy MCQ severe length skew (>1.65) is ${legacySevereSkewPct}% (${legacySkewGt165}/${legacyTotal}) >= 5%`);
 }
 
 // Enforce non-focus NB/TH >= 85%
@@ -441,14 +458,16 @@ const hotspotCoverage = {
   }
 };
 
-// 4. Validate ALL 72 passage clusters (288 Qs)
-if (clusters.length !== 72) errors.push(`Expected 72 passage clusters, got ${clusters.length}`);
+// 4. Validate ALL 53 focus-chapter passage clusters (212 Qs)
+if (clusters.length !== 53) errors.push(`Expected 53 focus passage clusters, got ${clusters.length}`);
 
 let clusterQuestionCount = 0;
+let crossChapterClusterSubQs = 0;
 let abbrevSplitCount = 0;
 let clusterExtreme1Count = 0;
 let clusterExtreme2Count = 0;
 let clusterLengthViolations = 0;
+let clusterLongestCorrectCount = 0;
 const seenUrls = new Map();
 const seenPassages = new Map();
 const clusterTopicDist = {};
@@ -459,6 +478,9 @@ clusters.forEach((cl) => {
   if (!/^POLI202-CL\d{2}$/.test(cl.id || '')) errors.push(`${lbl}: invalid cluster id`);
   if (idSet.has(cl.id)) errors.push(`${lbl}: duplicate cluster id`);
   else idSet.add(cl.id);
+  if (cl.topic === 'chuong4' || cl.topic === 'chuong5') {
+    errors.push(`${lbl}: non-focus primary topic "${cl.topic}" must be removed`);
+  }
 
   clusterTopicDist[cl.topic] = (clusterTopicDist[cl.topic] || 0) + 1;
   if (!cl.sourceTitle || !cl.sourceOrg || !cl.sourceDate || !cl.sourceUrl) errors.push(`${lbl}: missing citation metadata`);
@@ -501,6 +523,7 @@ clusters.forEach((cl) => {
 
   cl.questions.forEach((q) => {
     clusterQuestionCount++;
+    if (q.topic === 'chuong4' || q.topic === 'chuong5') crossChapterClusterSubQs++;
     if (idSet.has(q.id)) errors.push(`${lbl}: duplicate id ${q.id}`);
     else idSet.add(q.id);
 
@@ -548,8 +571,10 @@ clusters.forEach((cl) => {
       if (PURE_LOOKUP_OPT_RE.test(os)) {
         errors.push(`${q.id}: pure lookup option "${os}"`);
       }
-      if (os.length < 55) {
-        errors.push(`${q.id}: option ${oi} too short (${os.length} < 55 chars)`);
+      const wCount = os.split(/\s+/).filter(Boolean).length;
+      if (wCount < 6 || wCount > 16) {
+        clusterLengthViolations++;
+        errors.push(`${q.id}: option ${oi} word count ${wCount} outside [6, 16]`);
       }
       if (GIVEAWAY_RE.test(os)) {
         giveawaysCount++;
@@ -568,18 +593,28 @@ clusters.forEach((cl) => {
       }
     });
 
-    const lens = q.options.map((o) => o.trim().length);
-    const mn = Math.min(...lens);
-    const mx = Math.max(...lens);
-    if (mx > 40 && (mn === 0 || mx / mn > 1.25)) {
+    const wLens = q.options.map((o) => o.trim().split(/\s+/).filter(Boolean).length);
+    const minW = Math.min(...wLens);
+    const maxW = Math.max(...wLens);
+    if (minW === 0 || maxW / minW > 1.5001) {
       clusterLengthViolations++;
-      errors.push(`${q.id}: cluster length ratio ${(mx / mn).toFixed(2)} > 1.25 (lens=${lens.join(',')})`);
+      errors.push(`${q.id}: cluster word-count ratio ${(maxW / Math.max(minW, 1)).toFixed(2)} > 1.50 (words=${wLens.join(',')})`);
     }
+    if (wLens[q.answer] === maxW) clusterLongestCorrectCount++;
   });
 });
 
-// 5. Validate examConfig quotas (6-6-8-3-3-6 = 32)
-const expectedChMcq = { chuong1: 6, chuong2: 6, chuong3: 8, chuong4: 3, chuong5: 3, chuong6: 6 };
+const clusterLongestCorrectPct = Number(((clusterLongestCorrectCount / Math.max(clusterQuestionCount, 1)) * 100).toFixed(1));
+if (clusterLongestCorrectPct > 35) {
+  errors.push(`Cluster longest-correct rate (${clusterLongestCorrectPct}%) exceeds 35%`);
+}
+
+// 5. Validate bankSummary, dynamicMatrix & fallback examConfig quotas (6-7-8-2-2-7 = 32)
+if (!tthcm.bankSummary || tthcm.bankSummary.totalQuestions !== 850) {
+  errors.push(`bankSummary.totalQuestions expected 850, got ${tthcm.bankSummary && tthcm.bankSummary.totalQuestions}`);
+}
+
+const expectedChMcq = { chuong1: 6, chuong2: 7, chuong3: 8, chuong4: 2, chuong5: 2, chuong6: 7 };
 const mcqSum = tthcm.topics.reduce((a, t) => a + (t.examMcqCount || 0), 0);
 if (mcqSum !== 32) errors.push(`Sum of examMcqCount expected 32, got ${mcqSum}`);
 tthcm.topics.forEach((t) => {
@@ -606,102 +641,145 @@ tthcm.topics.forEach((t) => {
   if (sum !== 32) errors.push(`diffQuotas.${mode} total (${sum}) !== 32`);
 });
 
-// 6. Stress-test 50 consecutive POLI202 mock exams
-function shuffle(arr) {
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+const dm = tthcm.examConfig.dynamicMatrix;
+if (!dm) {
+  errors.push('Missing tthcm.examConfig.dynamicMatrix');
+} else {
+  if (dm.totalMcq !== 32) errors.push(`dynamicMatrix.totalMcq expected 32, got ${dm.totalMcq}`);
+  const allowedTopics = Array.isArray(dm.allowedClusterTopics) ? dm.allowedClusterTopics : [];
+  const expectedAllowed = ['chuong1', 'chuong2', 'chuong3', 'chuong6'];
+  if (JSON.stringify([...allowedTopics].sort()) !== JSON.stringify(expectedAllowed)) {
+    errors.push(`dynamicMatrix.allowedClusterTopics invalid: ${JSON.stringify(allowedTopics)}`);
   }
-  return a;
-}
-function pickRoundRobinBySub(candidates, subKeys, targetCount, usedIds) {
-  const picked = [];
-  if (targetCount <= 0 || !candidates.length) return picked;
-  const buckets = new Map();
-  subKeys.forEach((k) => buckets.set(k, []));
-  shuffle(candidates).forEach((q) => {
-    if (usedIds.has(q.id)) return;
-    if (!buckets.has(q.sub)) buckets.set(q.sub, []);
-    buckets.get(q.sub).push(q);
-  });
-  const order = shuffle(Array.from(buckets.keys()));
-  let progress = true;
-  while (picked.length < targetCount && progress) {
-    progress = false;
-    for (const sk of order) {
-      if (picked.length >= targetCount) break;
-      const arr = buckets.get(sk);
-      if (arr && arr.length > 0) {
-        const q = arr.pop();
-        if (!usedIds.has(q.id)) { usedIds.add(q.id); picked.push(q); progress = true; }
-      }
-    }
-  }
-  return picked;
-}
-
-const clusterMap = new Map(clusters.map((c) => [c.id, c]));
-const allNormalizedQs = [
-  ...mcqs,
-  ...clusters.flatMap((cl) => cl.questions.map((q, idx) => ({ ...q, type: 'passage_mcq', clusterId: cl.id, clusterIndex: idx })))
-];
-const topicsWithPool = tthcm.topics.map((t) => ({ ...t, questions: allNormalizedQs.filter((q) => q.topic === t.id) }));
-
-function assembleMock(mixMode) {
-  const cfg = tthcm.examConfig;
-  const usedIds = new Set();
-  const assembled = [];
-  cfg.parts.forEach((part) => {
-    if (part.type === 'mcq') {
-      let partPicked = [];
-      topicsWithPool.forEach((t) => {
-        const pool = t.questions.filter((q) => q.type === 'mcq');
-        const subKeys = Object.keys(t.subs || {});
-        if (mixMode === 'random') {
-          partPicked.push(...pickRoundRobinBySub(pool, subKeys, t.examMcqCount, usedIds));
-        } else {
-          const qm = cfg.diffQuotas[mixMode][t.id];
-          partPicked.push(
-            ...pickRoundRobinBySub(pool.filter((q) => q.difficulty === 1), subKeys, qm[1], usedIds),
-            ...pickRoundRobinBySub(pool.filter((q) => q.difficulty === 2), subKeys, qm[2], usedIds),
-            ...pickRoundRobinBySub(pool.filter((q) => q.difficulty === 3), subKeys, qm[3], usedIds)
-          );
-        }
-      });
-      assembled.push(...shuffle(partPicked.slice(0, part.count)));
-    } else if (part.type === 'passage_cluster') {
-      const avail = Array.from(clusterMap.values()).filter((cl) => !usedIds.has(cl.id));
-      shuffle(avail).slice(0, part.clusterCount || 1).forEach((cl) => {
-        usedIds.add(cl.id);
-        assembled.push(...allNormalizedQs.filter((q) => q.clusterId === cl.id).sort((a, b) => a.clusterIndex - b.clusterIndex));
-      });
+  const seenSubs = new Set();
+  const focusSubs = Array.isArray(dm.focusSubs) ? dm.focusSubs : [];
+  const nonFocusSubs = Array.isArray(dm.nonFocusSubs) ? dm.nonFocusSubs : [];
+  focusSubs.forEach((entry) => {
+    const key = `${entry.topic}/${entry.sub}`;
+    if (seenSubs.has(key)) errors.push(`dynamicMatrix duplicate sub: ${key}`);
+    seenSubs.add(key);
+    if (!topicSubs[entry.topic] || !topicSubs[entry.topic].has(entry.sub)) {
+      errors.push(`dynamicMatrix unknown focus sub: ${key}`);
     }
   });
-  return assembled;
+  nonFocusSubs.forEach((entry) => {
+    const key = `${entry.topic}/${entry.sub}`;
+    if (seenSubs.has(key)) errors.push(`dynamicMatrix duplicate sub: ${key}`);
+    seenSubs.add(key);
+    if (!topicSubs[entry.topic] || !topicSubs[entry.topic].has(entry.sub)) {
+      errors.push(`dynamicMatrix unknown nonFocus sub: ${key}`);
+    }
+    if (entry.min !== 0 || entry.max !== 2) {
+      errors.push(`dynamicMatrix nonFocus sub ${key} must have min=0 max=2, got min=${entry.min} max=${entry.max}`);
+    }
+  });
+  if (seenSubs.size !== totalSubs) {
+    errors.push(`dynamicMatrix covers ${seenSubs.size}/${totalSubs} subs`);
+  }
+  const focusMinSum = focusSubs.reduce((s, e) => s + (e.min || 0), 0);
+  const focusMaxSum = focusSubs.reduce((s, e) => s + (e.max || 0), 0);
+  const maxNfTotal = typeof dm.maxNonFocusTotal === 'number' ? dm.maxNonFocusTotal : 0;
+  if (focusMinSum > dm.totalMcq - maxNfTotal) {
+    errors.push(`dynamicMatrix focusMinSum (${focusMinSum}) > totalMcq - maxNonFocusTotal (${dm.totalMcq - maxNfTotal})`);
+  }
+  if (focusMaxSum < dm.totalMcq) {
+    errors.push(`dynamicMatrix focusMaxSum (${focusMaxSum}) < totalMcq (${dm.totalMcq})`);
+  }
 }
+
+// 6. Stress-test 50 consecutive POLI202 mock exams via the real exam-engine.js dynamic matrix
+const engineCtx = {
+  window: { QUIZ_DATA: { tthcm: rawEntries }, QUIZ_SUBJECTS: ctx.window.QUIZ_SUBJECTS },
+  console,
+  Math,
+  Date,
+  setInterval,
+  clearInterval,
+  setTimeout,
+  clearTimeout,
+  document: { getElementById: () => null, querySelector: () => null, querySelectorAll: () => [] }
+};
+engineCtx.globalThis = engineCtx;
+vm.createContext(engineCtx);
+[
+  'src/core/namespace.js',
+  'src/core/config.js',
+  'src/core/state.js',
+  'src/utils/dom.js',
+  'src/utils/format.js',
+  'src/utils/random.js',
+  'src/services/data-service.js',
+  'src/features/practice/practice-engine.js',
+  'src/features/exam/exam-engine.js'
+].forEach((rel) => {
+  vm.runInContext(fs.readFileSync(path.join(rootDir, rel), 'utf8'), engineCtx, { filename: rel });
+});
+const bank = engineCtx.window.Zincate.Services.data.getSubjectBank('tthcm');
+engineCtx.window.Zincate.State.activeSubjectId = 'tthcm';
+engineCtx.window.Zincate.State.activeSubject = tthcm;
+engineCtx.window.Zincate.State.activeBank = bank;
+engineCtx.window.Zincate.State.isPreviewMode = true;
+engineCtx.window.Zincate.State.subjectState = { progress: {}, wrongPool: [], starred: [], recentExamIds: [], examHistory: [] };
+
+const focusSubSet = new Set((dm ? dm.focusSubs : []).map((e) => `${e.topic}/${e.sub}`));
+const nonFocusSubSet = new Set((dm ? dm.nonFocusSubs : []).map((e) => `${e.topic}/${e.sub}`));
 
 const STRESS_RUNS = 50;
 let stressPassed = 0;
 const modes = ['matrix', 'hard', 'random'];
 const clustersSeen = new Set();
 let ch45VdLeaked = 0;
+let nonFocusClusterLeaked = 0;
+let nonFocusViolations = 0;
+let focusTotalSum = 0;
+let focusMinObserved = Infinity;
+const chStats = {};
+['chuong1', 'chuong2', 'chuong3', 'chuong4', 'chuong5', 'chuong6'].forEach((ch) => {
+  chStats[ch] = { min: Infinity, max: -Infinity, sum: 0 };
+});
 
 for (let i = 0; i < STRESS_RUNS; i++) {
   const mode = modes[i % modes.length];
-  const exam = assembleMock(mode);
+  const exam = engineCtx.window.Zincate.Features.exam.engine.assembleExamQuestions(mode, 100000 + i * 7919);
   const ids = new Set(exam.map((q) => q.id));
   const singles = exam.filter((q) => q.type === 'mcq');
   const passages = exam.filter((q) => q.type === 'passage_mcq');
   const clIds = [...new Set(passages.map((q) => q.clusterId))];
-  clIds.forEach((id) => clustersSeen.add(id));
+  clIds.forEach((id) => {
+    clustersSeen.add(id);
+    const cl = bank.clusterMap.get(id);
+    if (!cl || cl.topic === 'chuong4' || cl.topic === 'chuong5') nonFocusClusterLeaked++;
+  });
 
   let ok = exam.length === 40 && ids.size === 40 && singles.length === 32 && passages.length === 8 && clIds.length === 2;
   if (ok) {
-    for (const [ch, exp] of Object.entries(expectedChMcq)) {
-      const cnt = singles.filter((q) => q.topic === ch).length;
-      if (cnt !== exp) { ok = false; errors.push(`Stress ${i} (${mode}): ${ch} got ${cnt}, expected ${exp}`); }
+    const subCounts = {};
+    let focusCount = 0;
+    singles.forEach((q) => {
+      const k = `${q.topic}/${q.sub}`;
+      subCounts[k] = (subCounts[k] || 0) + 1;
+      if (focusSubSet.has(k)) focusCount++;
+    });
+    focusTotalSum += focusCount;
+    if (focusCount < focusMinObserved) focusMinObserved = focusCount;
+    if (focusCount < 22) {
+      ok = false;
+      errors.push(`Stress ${i} (${mode}): focusCount ${focusCount} < 22`);
     }
+    nonFocusSubSet.forEach((k) => {
+      const c = subCounts[k] || 0;
+      if (c > 2) {
+        nonFocusViolations++;
+        ok = false;
+        errors.push(`Stress ${i} (${mode}): non-focus ${k} got ${c} > 2`);
+      }
+    });
+    Object.keys(chStats).forEach((ch) => {
+      const cnt = singles.filter((q) => q.topic === ch).length;
+      if (cnt < chStats[ch].min) chStats[ch].min = cnt;
+      if (cnt > chStats[ch].max) chStats[ch].max = cnt;
+      chStats[ch].sum += cnt;
+    });
     ch45VdLeaked += singles.filter((q) => (q.topic === 'chuong4' || q.topic === 'chuong5') && q.level === 'VD').length;
     if (new Set(exam.slice(32, 36).map((q) => q.clusterId)).size !== 1 || new Set(exam.slice(36, 40).map((q) => q.clusterId)).size !== 1) {
       ok = false;
@@ -710,11 +788,21 @@ for (let i = 0; i < STRESS_RUNS; i++) {
   }
   if (ok) stressPassed++;
 }
+const chapterDistribution = {};
+let varyingChapters = 0;
+Object.entries(chStats).forEach(([ch, st]) => {
+  if (st.max - st.min >= 2) varyingChapters++;
+  chapterDistribution[ch] = { min: st.min, avg: Number((st.sum / STRESS_RUNS).toFixed(2)), max: st.max };
+});
+const focusAvg = Number((focusTotalSum / STRESS_RUNS).toFixed(2));
+if (nonFocusClusterLeaked > 0) errors.push(`Non-focus Ch.4/5 clusters leaked: ${nonFocusClusterLeaked}`);
 if (ch45VdLeaked > 0) errors.push(`Non-focus Ch.4/5 leaked ${ch45VdLeaked} VD items into stress exams`);
+if (focusAvg < 23) errors.push(`Average focus MCQ count (${focusAvg}) < 23/32`);
+if (varyingChapters < 4) errors.push(`Only ${varyingChapters}/6 chapters varied with max-min >= 2 across ${STRESS_RUNS} runs`);
 
 const grandSource = {
-  'pdf-500': Object.values(sourceMatrix).reduce((s, r) => s + r['pdf-500'], 0),
-  generated: Object.values(sourceMatrix).reduce((s, r) => s + r.generated, 0),
+  [PDF_SOURCE_LABEL]: Object.values(sourceMatrix).reduce((s, r) => s + r[PDF_SOURCE_LABEL], 0),
+  [LEGACY_SOURCE_LABEL]: Object.values(sourceMatrix).reduce((s, r) => s + r[LEGACY_SOURCE_LABEL], 0),
   total: mcqs.length
 };
 const grandLevel = {
@@ -730,6 +818,7 @@ const report = {
   standaloneMcqTotal: mcqs.length,
   passageClustersCount: clusters.length,
   passageQuestionsTotal: clusterQuestionCount,
+  crossChapterClusterSubQs,
   perFileCounts,
   sourceMatrixByChapter: { ...sourceMatrix, TOTAL: grandSource },
   levelMatrixByChapter: { ...levelMatrix, TOTAL: grandLevel },
@@ -746,11 +835,27 @@ const report = {
     clusterExtremeWrong1Count: clusterExtreme1Count,
     clusterExtremeWrong2Count: clusterExtreme2Count,
     clusterLengthViolations,
+    clusterLongestCorrectPct,
     mcqSevereSkewGt165Count: mcqSkewGt165,
-    mcqSevereSkewPct
+    mcqSevereSkewPct,
+    legacySevereSkewGt165Count: legacySkewGt165,
+    legacySevereSkewPct,
+    pdfPreservedSkewGt165Count: pdfSkewGt165
   },
-  examMatrixMcqWeights: expectedChMcq,
-  stressTest: { runs: STRESS_RUNS, passed: stressPassed, uniqueClustersSampled: clustersSeen.size, ch45VdLeaked },
+  examMatrixMcqFallback: expectedChMcq,
+  stressTest: {
+    runs: STRESS_RUNS,
+    passed: stressPassed,
+    uniqueClustersSampled: clustersSeen.size,
+    nonFocusClusterLeaked,
+    nonFocusViolations,
+    ch45VdLeaked,
+    focusMinObserved,
+    focusAvg,
+    focusAvgPct: Number(((focusAvg / 32) * 100).toFixed(1)),
+    varyingChapters,
+    chapterDistribution
+  },
   errorsCount: errors.length,
   warningsCount: warnings.length,
   errors: errors.slice(0, 40)

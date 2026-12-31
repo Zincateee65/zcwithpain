@@ -1,6 +1,6 @@
 /* ==========================================================================
    POLI202 — Tư tưởng Hồ Chí Minh | Chương I: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập TTHCM [TRỌNG TÂM]
-   Tổng số: 86 câu (pdf-500: 26 | generated: 60)
+   Tổng số: 94 câu (Sách trắc nghiệm tư tưởng hồ chí minh: 25 | legacy: 69)
    Classic Script — Zero bundler / Zero ES modules / Zero fetch
    ========================================================================== */
 
@@ -8,48 +8,6 @@ window.QUIZ_DATA = window.QUIZ_DATA || {};
 window.QUIZ_DATA.tthcm = window.QUIZ_DATA.tthcm || [];
 
 window.QUIZ_DATA.tthcm.push(
-{
-    "id": "TTHCM-C1-001",
-    "topic": "chuong1",
-    "sub": "nhan-thuc-dai-hoi",
-    "difficulty": 3,
-    "level": "VD",
-    "cognitiveLevel": "van-dung",
-    "tag": "trong-tam-kho",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Đại hội Đại biểu toàn quốc lần thứ mấy của Đảng Cộng sản Việt Nam xác định: “Chủ nghĩa Mác – Lênin, Tư tưởng Hồ Chí Minh là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng”?",
-    "options": [
-      "Đại hội lần thứ IX",
-      "Đại hội lần thứ VII",
-      "Đại hội lần thứ VIII",
-      "Đại hội lần thứ VI"
-    ],
-    "answer": 1,
-    "explanation": "Đại hội VII (6/1991) là cột mốc lần đầu tiên Đảng chính thức ghi nhận chủ nghĩa Mác – Lênin và tư tưởng Hồ Chí Minh là nền tảng tư tưởng, kim chỉ nam cho hành động. Cần tránh nhầm với Đại hội VI (1986) — mới nhấn mạnh kế thừa “di sản quý báu” về tư tưởng và lý luận, còn Đại hội IX (2001) là mốc bổ sung khái niệm đầy đủ hơn về nguồn gốc và mục tiêu."
-  },
-  {
-    "id": "TTHCM-C1-002",
-    "topic": "chuong1",
-    "sub": "khai-niem-dh11",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Thuật ngữ “Tư tưởng” trong Tư tưởng Hồ Chí Minh được dùng theo nghĩa nào?",
-    "options": [
-      "Là tư tưởng của một cá nhân yêu nước, thương dân",
-      "Là tư tưởng của lãnh tụ lãnh đạo phong trào cách mạng Việt Nam",
-      "Là tư tưởng đại diện cho ý chí, nguyện vọng của một giai cấp, một dân tộc",
-      "Là tư tưởng đại diện cho ý chí, nguyện vọng của giai cấp công nhân - nông dân"
-    ],
-    "answer": 2,
-    "explanation": "Theo Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT 2021, Chương I), thuật ngữ “tư tưởng” ở đây mang nghĩa hệ thống quan điểm lý luận đại diện cho ý chí, nguyện vọng và lợi ích của một giai cấp, một dân tộc, có giá trị chỉ đạo thực tiễn cách mạng. Phương án coi đó chỉ là tư tưởng của một cá nhân hay lãnh tụ thu hẹp sai tầm vóc xã hội, còn phương án chỉ giới hạn ở công nhân – nông dân bỏ sót khối đại đoàn kết toàn dân tộc."
-  },
   {
     "id": "TTHCM-C1-003",
     "topic": "chuong1",
@@ -59,7 +17,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Chọn phương án đúng điền vào dấu ba chấm “Tư tưởng Hồ Chí Minh là một … về những vấn đề cơ bản của cách mạng Việt Nam”.",
     "options": [
@@ -80,7 +38,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Chọn phương án đúng điền vào dấu ba chấm. Đại hội VI của Đảng đã khẳng định: “Đảng ta phải nắm vững bản chất cách mạng và khoa học của chủ nghĩa Mác – Lênin, kế thừa … về tư tưởng và lý luận cách mạng của Chủ tịch Hồ Chí Minh”.",
     "options": [
@@ -93,48 +51,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Văn kiện Đại hội VI (12/1986) dùng nguyên văn cụm từ **“di sản quý báu”** khi yêu cầu toàn Đảng kế thừa tư tưởng và lý luận cách mạng của Chủ tịch Hồ Chí Minh. Cụm “tài sản tinh thần” vô cùng to lớn xuất hiện muộn hơn ở Văn kiện Đại hội XI (2011), còn “di sản vô giá” hay “tài sản vật chất” đều sai nguyên văn."
   },
   {
-    "id": "TTHCM-C1-005",
-    "topic": "chuong1",
-    "sub": "doi-tuong-pp-y-nghia",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Đối tượng nghiên cứu của môn học Tư tưởng Hồ Chí Minh là gì?",
-    "options": [
-      "Quá trình “hiện thực hóa” những quan điểm của Chủ tịch Hồ Chí Minh",
-      "Hệ thống quan điểm và quá trình “hiện thực hóa” những quan điểm của Chủ tịch Hồ Chí Minh",
-      "Hệ thống những tác phẩm lý luận và bài viết của Chủ tịch Hồ Chí Minh",
-      "Hệ thống những quan điểm lý luận cách mạng của Chủ tịch Hồ Chí Minh"
-    ],
-    "answer": 1,
-    "explanation": "Đối tượng nghiên cứu môn học bao gồm trọn vẹn hai mặt gắn bó chặt chẽ: hệ thống quan điểm, quan niệm lý luận của Hồ Chí Minh và quá trình Đảng cùng nhân dân “hiện thực hóa” hệ thống đó trong thực tiễn. Hai phương án chỉ nêu riêng “hệ thống quan điểm” hoặc riêng “quá trình hiện thực hóa” đều phiến diện; còn “tác phẩm lý luận và bài viết” chỉ là nguồn tư liệu nghiên cứu."
-  },
-  {
-    "id": "TTHCM-C1-006",
-    "topic": "chuong1",
-    "sub": "doi-tuong-pp-y-nghia",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Phương pháp nào nghiên cứu sự vật và hiện tượng theo trình tự thời gian, quá trình diễn biến đi từ phát sinh, phát triển trong Tư tưởng Hồ Chí Minh?",
-    "options": [
-      "Phương pháp lịch sử",
-      "Phương pháp liên ngành",
-      "Phương pháp xã hội học",
-      "Phương pháp logic"
-    ],
-    "answer": 0,
-    "explanation": "**Phương pháp lịch sử** tái hiện sự vật, hiện tượng theo đúng trình tự thời gian từ lúc phát sinh, hình thành đến phát triển và biến đổi qua từng giai đoạn. Ngược lại, **phương pháp logic** đi sâu khái quát bản chất, quy luật bên trong; còn phương pháp liên ngành hay xã hội học là cách tiếp cận phối hợp nhiều lĩnh vực và khảo sát thực trạng."
-  },
-  {
     "id": "TTHCM-C1-007",
     "topic": "chuong1",
     "sub": "doi-tuong-pp-y-nghia",
@@ -143,7 +59,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Phải xem xét các sự vật, hiện tượng đã xuất hiện trong lịch sử như thế nào, trải qua những giai đoạn phát triển chủ yếu nào. Đây là nội dung của nguyên tắc và quan điểm phương pháp luận nào?",
     "options": [
@@ -164,7 +80,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "“Thực tiễn không có lý luận hướng dẫn là thực tiễn mù quáng, dễ mắc bệnh chủ quan; lý luận mà không liên hệ với thực tiễn là lý luận suông”. Câu nói này của Chủ tịch Hồ Chí Minh muốn nói đến nội dung của nguyên tắc và quan điểm phương pháp luận nào?",
     "options": [
@@ -177,48 +93,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Câu nói cảnh báo hai lệch lạc đối lập — thực tiễn mù quáng và lý luận suông — thể hiện trực tiếp nguyên tắc **thống nhất lý luận và thực tiễn** trong Tư tưởng Hồ Chí Minh. Khác với “thống nhất tính đảng và tính khoa học” (lập trường giai cấp gắn với tính khách quan) hay “lịch sử – cụ thể” (gắn với hoàn cảnh thời gian), câu nói nhấn mạnh quan hệ hai chiều giữa học và hành."
   },
   {
-    "id": "TTHCM-C1-009",
-    "topic": "chuong1",
-    "sub": "doi-tuong-pp-y-nghia",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "so-sanh-khai-niem",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Phải đứng trên lập trường của giai cấp công nhân, quan điểm của chủ nghĩa Mác – Lênin, Đảng Cộng sản Việt Nam, đồng thời bảo đảm tính khách quan, khoa học để nhận thức những quan điểm của Chủ tịch Hồ Chí Minh. Đây là nội dung của nguyên tắc và quan điểm phương pháp luận nào?",
-    "options": [
-      "Quan điểm toàn diện hệ thống",
-      "Quan điểm kế thừa và phát triển",
-      "Thống nhất tính đảng và tính khoa học",
-      "Thống nhất lý luận và thực tiễn"
-    ],
-    "answer": 2,
-    "explanation": "Kết hợp lập trường giai cấp công nhân, chủ nghĩa Mác – Lênin (tính đảng) với thái độ tôn trọng sự thật khách quan, không tô hồng hay bóp méo (tính khoa học) là nội dung cốt lõi của nguyên tắc **thống nhất tính đảng và tính khoa học**. Phương án “toàn diện hệ thống” nói về cấu trúc chỉnh thể, còn “kế thừa và phát triển” hướng tới đổi mới lý luận trong bối cảnh mới."
-  },
-  {
-    "id": "TTHCM-C1-010",
-    "topic": "chuong1",
-    "sub": "doi-tuong-pp-y-nghia",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Phương pháp nào nghiên cứu một cách tổng quát nhằm tìm ra được bản chất của sự vật, hiện tượng?",
-    "options": [
-      "Phương pháp logic",
-      "Phương pháp lịch sử",
-      "Phương pháp xã hội học",
-      "Phương pháp liên ngành"
-    ],
-    "answer": 0,
-    "explanation": "**Phương pháp logic** nghiên cứu sự vật ở dạng khái quát, gạt bỏ chi tiết ngẫu nhiên nhằm phát hiện bản chất và quy luật vận động xuyên suốt. Trái lại, **phương pháp lịch sử** bám sát diễn biến cụ thể theo trình tự thời gian; hai phương pháp này phải bổ trợ nhau chứ không thể thay thế cho nhau."
-  },
-  {
     "id": "TTHCM-C1-011",
     "topic": "chuong1",
     "sub": "doi-tuong-pp-y-nghia",
@@ -227,7 +101,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Nghiên cứu, học tập Tư tưởng Hồ Chí Minh đòi hỏi không chỉ biết kế thừa, vận dụng mà còn phải biết phát triển sáng tạo tư tưởng của Người trong điều kiện lịch sử mới, trong bối cảnh cụ thể của đất nước và quốc tế. Đây là nội dung của nguyên tắc và quan điểm phương pháp luận nào?",
     "options": [
@@ -248,7 +122,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Khái niệm Tư tưởng Hồ Chí Minh được Đảng ta chính thức sử dụng từ năm nào?",
     "options": [
@@ -269,7 +143,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "“Dân tộc ta, nhân dân ta, non sông đất nước ta đã sinh ra Hồ Chủ tịch, người anh hùng dân tộc vĩ đại và chính Người đã làm rạng rỡ dân tộc ta, nhân dân ta và non sông đất nước ta”. Câu nói trên ở trong Văn kiện nào?",
     "options": [
@@ -282,48 +156,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Câu đánh giá kinh điển này được đọc trong **Điếu văn của Ban Chấp hành Trung ương Đảng Lao động Việt Nam ngày 9/9/1969** tại lễ truy điệu Chủ tịch Hồ Chí Minh ở Quảng trường Ba Đình. Cần phân biệt với Lời kêu gọi ngày 3/9/1969 (động viên toàn dân biến đau thương thành hành động) và Nghị quyết UNESCO năm 1987 (tôn vinh Anh hùng giải phóng dân tộc và Nhà văn hóa kiệt xuất)."
   },
   {
-    "id": "TTHCM-C1-014",
-    "topic": "chuong1",
-    "sub": "nhan-thuc-dai-hoi",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "moc-lich-su",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Chọn câu trả lời đúng nhất theo Nghị quyết của UNESCO",
-    "options": [
-      "Hồ Chí Minh là Anh hùng giải phóng của dân tộc Việt Nam và là danh nhân văn hóa kiệt xuất của thế giới",
-      "Hồ Chí Minh là Anh hùng giải phóng dân tộc, là một nhà văn hóa kiệt xuất của Việt Nam",
-      "Hồ Chí Minh là nhà tư tưởng lớn giải phóng dân tộc, là một nhà văn hóa kiệt xuất của Việt Nam",
-      "Hồ Chí Minh là Anh hùng giải phóng dân tộc và là nhà văn hóa kiệt xuất"
-    ],
-    "answer": 1,
-    "explanation": "Nguyên văn Nghị quyết 24C/18.65 (1987) của UNESCO tôn vinh Chủ tịch Hồ Chí Minh là **“Anh hùng giải phóng dân tộc và Nhà văn hóa kiệt xuất của Việt Nam”** — chú ý chính xác cụm “nhà văn hóa kiệt xuất của Việt Nam”. Phương án ghi “danh nhân văn hóa thế giới” hay “nhà tư tưởng lớn” là cách diễn đạt suy diễn, không khớp nguyên bản văn kiện UNESCO."
-  },
-  {
-    "id": "TTHCM-C1-015",
-    "topic": "chuong1",
-    "sub": "nhan-thuc-dai-hoi",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Chọn câu trả lời ĐÚNG NHẤT.",
-    "options": [
-      "Tư tưởng Hồ Chí Minh là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng ta",
-      "Tư tưởng Hồ Chí Minh là chiếc cẩm nang thần kỳ soi sáng cho chúng ta đi đến thắng lợi cuối cùng",
-      "Chủ nghĩa Mác – Lênin là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng ta",
-      "Cùng với chủ nghĩa Mác – Lênin, Tư tưởng Hồ Chí Minh là nền tảng tư tưởng và là kim chỉ nam cho hành động của Đảng ta"
-    ],
-    "answer": 3,
-    "explanation": "Từ Đại hội VII (1991) đến nay, Cương lĩnh và Điều lệ Đảng luôn khẳng định **cả hai** — chủ nghĩa Mác – Lênin và tư tưởng Hồ Chí Minh — cùng là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng. Hai phương án chỉ nêu riêng một vế đều phiến diện; còn cách gọi “cẩm nang thần kỳ” mang tính ví von cảm tính, không phải chuẩn mực văn kiện Đảng."
-  },
-  {
     "id": "TTHCM-C1-016",
     "topic": "chuong1",
     "sub": "nhan-thuc-dai-hoi",
@@ -332,7 +164,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Tổ chức UNESCO ra Nghị quyết công nhận Hồ Chí Minh là anh hùng giải phóng dân tộc Việt Nam và nhà văn hóa kiệt xuất vào năm nào?",
     "options": [
@@ -353,7 +185,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Chọn câu trả lời ĐÚNG NHẤT. Tư tưởng Hồ Chí Minh là:",
     "options": [
@@ -366,27 +198,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Theo định nghĩa chuẩn tại Đại hội IX (2001) và Đại hội XI (2011), Tư tưởng Hồ Chí Minh là kết quả của cả **“sự vận dụng và phát triển sáng tạo”** chủ nghĩa Mác – Lênin vào điều kiện cụ thể của Việt Nam. Phương án dùng từ “áp dụng” mang nghĩa rập khuôn máy móc; hai phương án còn lại cắt bỏ một vế (hoặc chỉ “vận dụng”, hoặc chỉ “phát triển”) nên chưa đầy đủ."
   },
   {
-    "id": "TTHCM-C1-018",
-    "topic": "chuong1",
-    "sub": "khai-niem-dh11",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Thuật ngữ “Tư tưởng Hồ Chí Minh” được dùng theo nghĩa nào?",
-    "options": [
-      "Là tư tưởng của một lãnh tụ",
-      "Là tư tưởng của một cá nhân",
-      "Là hệ thống kinh nghiệm quân sự",
-      "Là tư tưởng của một giai cấp, một dân tộc"
-    ],
-    "answer": 3,
-    "explanation": "Trong khoa học chính trị và Giáo trình Tư tưởng Hồ Chí Minh, thuật ngữ “tư tưởng” dùng để chỉ **tư tưởng đại diện cho một giai cấp, một dân tộc** mang tính hệ thống và sức mạnh dẫn đường cách mạng. Vì vậy nó không thể đồng nhất với suy nghĩ riêng của một cá nhân, một lãnh tụ đơn lẻ hay chỉ là tập hợp kinh nghiệm quân sự cục bộ."
-  },
-  {
     "id": "TTHCM-C1-019",
     "topic": "chuong1",
     "sub": "khai-niem-dh11",
@@ -395,7 +206,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Điền vào chỗ trống để hoàn thiện định nghĩa Tư tưởng Hồ Chí Minh: “Tư tưởng Hồ Chí Minh là một hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của […], là kết quả của sự vận dụng và phát triển sáng tạo […] vào điều kiện cụ thể của nước ta, đồng thời là kết tinh tinh hoa dân tộc và trí tuệ thời đại, giải phóng dân tộc, giải phóng giai cấp, giải phóng con người”.",
     "options": [
@@ -408,27 +219,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Đúng theo trật tự logic của định nghĩa chuẩn (Đại hội IX – 2001 và Giáo trình Chương I), đối tượng phản ánh ở vế đầu là **cách mạng Việt Nam**, còn nền tảng lý luận được vận dụng sáng tạo ở vế sau là **chủ nghĩa Mác – Lênin**. Phương án đảo ngược hai vế làm sai quan hệ giữa đối tượng và cơ sở lý luận; hai phương án thay bằng “cách mạng vô sản” hoặc “xã hội chủ nghĩa” đều thu hẹp phạm vi lịch sử của cách mạng Việt Nam."
   },
   {
-    "id": "TTHCM-C1-020",
-    "topic": "chuong1",
-    "sub": "nhan-thuc-dai-hoi",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "moc-lich-su",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Khái niệm tư tưởng Hồ Chí Minh được Đảng ta chính thức sử dụng vào thời gian nào?",
-    "options": [
-      "Năm 1991",
-      "Năm 1969",
-      "Năm 1930",
-      "Năm 1945"
-    ],
-    "answer": 0,
-    "explanation": "Năm **1991**, tại Đại hội đại biểu toàn quốc lần thứ VII, Đảng ta lần đầu tiên chính thức sử dụng khái niệm “Tư tưởng Hồ Chí Minh” trong Cương lĩnh và Điều lệ Đảng. Các mốc 1930 (thành lập Đảng), 1945 (Cách mạng Tháng Tám) và 1969 (Bác qua đời) đều đi trước thời điểm định danh chính thức khái niệm này trong văn kiện Đại hội."
-  },
-  {
     "id": "TTHCM-C1-021",
     "topic": "chuong1",
     "sub": "khai-niem-dh11",
@@ -437,9 +227,9 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Mục đích tư tưởng Hồ Chí Minh là gì?",
+    "question": "Mục tiêu bao trùm, xuyên suốt của Tư tưởng Hồ Chí Minh là gì?",
     "options": [
       "Giải phóng các dân tộc thuộc địa và các nước phụ thuộc",
       "Giải phóng dân tộc thoát khỏi ách thống trị ngoại bang",
@@ -450,27 +240,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Mục tiêu cao cả và xuyên suốt của Tư tưởng Hồ Chí Minh gồm trọn vẹn ba cấp độ thống nhất: **giải phóng dân tộc, giải phóng giai cấp và giải phóng con người**. Các phương án khác chỉ đề cập từng bộ phận riêng lẻ (chỉ giải phóng dân tộc hoặc chỉ giai cấp – con người) nên không phản ánh đầy đủ tính toàn diện nhân văn của Người."
   },
   {
-    "id": "TTHCM-C1-022",
-    "topic": "chuong1",
-    "sub": "doi-tuong-pp-y-nghia",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Đối tượng của môn tư tưởng Hồ Chí Minh là gì?",
-    "options": [
-      "Quá trình hiện thực hóa tư tưởng Hồ Chí Minh trong thực tiễn xây dựng và bảo vệ Tổ quốc",
-      "Quá trình hình thành và phát triển các quan điểm lý luận của Hồ Chí Minh qua từng thời kỳ",
-      "Quá trình Đảng Cộng sản Việt Nam vận dụng tư tưởng Hồ Chí Minh vào hoạch định đường lối",
-      "Hệ thống quan điểm về cách mạng Việt Nam và quá trình Đảng hiện thực hóa trong thực tiễn"
-    ],
-    "answer": 3,
-    "explanation": "Giáo trình Chương I xác định đối tượng nghiên cứu gồm **cả hai bộ phận**: hệ thống quan điểm, lý luận về cách mạng Việt Nam **và** quá trình Đảng ta hiện thực hóa những quan điểm đó vào đời sống cách mạng. Ba phương án còn lại đều chỉ nêu một vế (chỉ hiện thực hóa, chỉ hình thành lý luận hoặc chỉ hoạch định đường lối), do đó thiếu trọn vẹn."
-  },
-  {
     "id": "TTHCM-C1-023",
     "topic": "chuong1",
     "sub": "nhan-thuc-dai-hoi",
@@ -479,7 +248,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Tư tưởng Hồ Chí Minh có vị trí như thế nào trong hệ thống tư tưởng của Đảng Cộng sản Việt Nam?",
     "options": [
@@ -500,7 +269,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Theo Hồ Chí Minh, học chủ nghĩa Mác – Lênin để làm gì?",
     "options": [
@@ -513,27 +282,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Chủ tịch Hồ Chí Minh căn dặn cán bộ: học tập chủ nghĩa Mác – Lênin trước hết là để phân tích, giải quyết thực tiễn cách mạng và **“để sống với nhau có nghĩa, có tình”** (thấm nhuần nhân cách, đạo đức cộng sản). Người kiên quyết phê phán lối học thuộc lòng kinh viện, khoe chữ nghĩa hay sao chép giáo điều mô hình bên ngoài xa rời đời sống nhân dân."
   },
   {
-    "id": "TTHCM-C1-025",
-    "topic": "chuong1",
-    "sub": "nhan-thuc-dai-hoi",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Nền tảng tư tưởng và kim chỉ nam cho hành động của Đảng và cách mạng Việt Nam là?",
-    "options": [
-      "Chủ nghĩa Mác – Lênin và truyền thống yêu nước",
-      "Tư tưởng Hồ Chí Minh và kinh nghiệm cách mạng",
-      "Chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh",
-      "Chủ nghĩa yêu nước và tinh hoa văn hóa nhân loại"
-    ],
-    "answer": 2,
-    "explanation": "Điều lệ Đảng Cộng sản Việt Nam khẳng định rõ nền tảng tư tưởng và kim chỉ nam cho hành động là **chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh**. Truyền thống yêu nước hay tinh hoa văn hóa nhân loại là *cơ sở hình thành* tư tưởng Hồ Chí Minh, không thể thay thế hoặc tách rời cặp nền tảng lý luận này."
-  },
-  {
     "id": "TTHCM-C1-026",
     "topic": "chuong1",
     "sub": "nhan-thuc-dai-hoi",
@@ -542,7 +290,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Chọn từ điền vào chỗ trống để hoàn thiện câu: Văn kiện Đại hội XI của Đảng chỉ rõ: Tư tưởng Hồ Chí Minh … cho cuộc đấu tranh của nhân dân ta giành thắng lợi, là … to lớn của Đảng và của dân tộc ta.",
     "options": [
@@ -563,7 +311,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Trong định nghĩa Tư tưởng Hồ Chí Minh của Đại hội XI (2011), cụm từ nào phản ánh trực tiếp bản chất khoa học, cách mạng và phạm vi vấn đề?",
     "options": [
@@ -584,7 +332,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Định nghĩa Tư tưởng Hồ Chí Minh tại Đại hội XI (2011) cấu trúc gồm mấy lớp nội hàm cơ bản?",
     "options": [
@@ -605,7 +353,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Khi phân tích câu “Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta”, nhận định nào SAI?",
     "options": [
@@ -626,7 +374,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Điểm khác nhau cốt lõi giữa “tư tưởng” trong thuật ngữ Tư tưởng Hồ Chí Minh với “suy nghĩ cá nhân” thông thường là gì?",
     "options": [
@@ -647,7 +395,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Trong ba cơ sở hình thành được nêu trong định nghĩa Đại hội XI (2011), yếu tố nào giữ vai trò quyết định bản chất khoa học và cách mạng?",
     "options": [
@@ -668,7 +416,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Một sinh viên tóm tắt: “Tư tưởng Hồ Chí Minh là hệ thống quan điểm do Người sáng lập dựa trên truyền thống yêu nước và văn hóa phương Đông”. Thiếu sót lớn nhất của cách tóm tắt này là gì?",
     "options": [
@@ -689,7 +437,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Vế “mãi mãi soi đường cho sự nghiệp cách mạng của nhân dân ta giành thắng lợi” trong định nghĩa Đại hội XI (2011) khẳng định điều gì?",
     "options": [
@@ -710,7 +458,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Tại sao định nghĩa Đại hội XI dùng cụm từ “tiếp thu tinh hoa văn hóa nhân loại” thay vì chỉ nêu “tư tưởng văn hóa phương Tây”?",
     "options": [
@@ -731,7 +479,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Trong hệ thống Tư tưởng Hồ Chí Minh, nội dung nào được xem là sợi chỉ đỏ xuyên suốt, kết nối các bộ phận khác?",
     "options": [
@@ -752,7 +500,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Một tài liệu cho rằng: “Tư tưởng Hồ Chí Minh thực chất chỉ là sự ghép cơ học giữa học thuyết Mác – Lênin và đạo đức Nho giáo”. Lập luận này sai ở điểm căn bản nào?",
     "options": [
@@ -773,7 +521,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Khái niệm “hệ thống quan điểm toàn diện và sâu sắc” đòi hỏi người nghiên cứu phải nhìn nhận di sản Hồ Chí Minh như thế nào?",
     "options": [
@@ -794,7 +542,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Vì sao trong định nghĩa Đại hội XI (2011), động từ “kế thừa và phát triển” được dùng cho truyền thống dân tộc, còn “tiếp thu” được dùng cho tinh hoa văn hóa nhân loại?",
     "options": [
@@ -815,7 +563,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Theo định nghĩa Đại hội XI (2011), Tư tưởng Hồ Chí Minh là tài sản tinh thần của chủ thể nào?",
     "options": [
@@ -836,7 +584,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Trong các nhận định sau về trật tự nội hàm khái niệm Tư tưởng Hồ Chí Minh (Đại hội XI), nhận định nào DIỄN ĐẠT CHUẨN XÁC nhất?",
     "options": [
@@ -857,7 +605,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Hạt nhân cốt lõi của “những vấn đề cơ bản của cách mạng Việt Nam” trong Tư tưởng Hồ Chí Minh bao gồm những trụ cột nào?",
     "options": [
@@ -878,7 +626,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Quan điểm “bảo vệ nền tảng tư tưởng của Đảng” ngày nay đòi hỏi phải đấu tranh phản bác dạng xuyên tạc nào về khái niệm Tư tưởng Hồ Chí Minh?",
     "options": [
@@ -899,12 +647,12 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Điểm thống nhất giữa tính khoa học và tính cách mạng trong khái niệm Tư tưởng Hồ Chí Minh thể hiện ở chỗ nào?",
     "options": [
-      "Thay thế hoàn toàn việc khảo sát thực tiễn bằng suy luận trừu tượng thuần túy",
-      "Giữ nguyên các khẩu hiệu thời kỳ chiến tranh trong mọi bối cảnh phát triển mới",
+      "Ưu tiên suy luận trừu tượng thuần túy hơn việc khảo sát thực tiễn cách mạng",
+      "Giữ nguyên các khẩu hiệu thời kỳ chiến tranh trong bối cảnh phát triển mới",
       "Đề cao mục tiêu lợi nhuận ngắn hạn trước yêu cầu công bằng và tiến bộ xã hội",
       "Phản ánh đúng quy luật khách quan của lịch sử nhằm mục tiêu giải phóng con người"
     ],
@@ -920,7 +668,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Nếu một bài viết chỉ nhắc tới khái niệm “mãi mãi soi đường” mà tách rời vế “vận dụng và phát triển sáng tạo”, người viết dễ rơi vào khuynh hướng nào?",
     "options": [
@@ -941,7 +689,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Cụm từ “điều kiện cụ thể của nước ta” trong định nghĩa Đại hội XI nhắc tới đặc trưng lịch sử nền tảng nào của Việt Nam đầu thế kỷ XX?",
     "options": [
@@ -962,13 +710,13 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Vì sao có thể khẳng định định nghĩa Tư tưởng Hồ Chí Minh tại Đại hội XI (2011) mang tính mở và có giá trị định hướng phương pháp?",
     "options": [
       "Vì nó chỉ ra bản chất cốt lõi, nguồn gốc và yêu cầu phát triển sáng tạo trước thực tiễn mới",
-      "Vì nó cho phép tùy ý thay đổi mục tiêu độc lập dân tộc gắn liền với chủ nghĩa xã hội",
-      "Vì nó tách rời hoàn toàn lịch sử đấu tranh cách mạng khỏi nhiệm vụ xây dựng đất nước",
+      "Vì nó cho phép điều chỉnh tùy ý mục tiêu độc lập dân tộc gắn liền với chủ nghĩa xã hội",
+      "Vì nó đặt lịch sử đấu tranh cách mạng tách biệt khỏi nhiệm vụ xây dựng đất nước",
       "Vì nó không đưa ra tiêu chí nào để phân biệt tư tưởng đúng với quan điểm sai trái"
     ],
     "answer": 0,
@@ -983,7 +731,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "So với Đại hội VII (1991), bước phát triển nhận thức nổi bật nhất của Đảng tại Đại hội IX (2001) về Tư tưởng Hồ Chí Minh là gì?",
     "options": [
@@ -1004,7 +752,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "So với Đại hội IX (2001), điểm bổ sung quan trọng về mặt ý nghĩa trong khái niệm Tư tưởng Hồ Chí Minh ở Đại hội XI (2011) là gì?",
     "options": [
@@ -1025,7 +773,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Một báo cáo viết: “Tại Đại hội VII (1991), Đảng ta đã đưa ra định nghĩa đầy đủ về tài sản tinh thần vô cùng to lớn, mãi mãi soi đường”. Nhận xét nào chính xác nhất?",
     "options": [
@@ -1046,7 +794,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Tại Đại hội II của Đảng (tháng 2/1951), nhận thức về Tư tưởng Hồ Chí Minh được thể hiện trực tiếp qua nội dung nào?",
     "options": [
@@ -1067,7 +815,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Cột mốc nào gắn với lời khẳng định: “Đảng ta phải nắm vững bản chất cách mạng và khoa học của chủ nghĩa Mác – Lênin, kế thừa di sản quý báu về tư tưởng và lý luận cách mạng của Chủ tịch Hồ Chí Minh”?",
     "options": [
@@ -1088,7 +836,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Đại hội V của Đảng (3/1982) đánh dấu bước tiến nhận thức nào trước thềm Đại hội VI (1986)?",
     "options": [
@@ -1109,7 +857,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Ghép đúng cột mốc Đại hội với bước phát triển nhận thức cốt lõi về Tư tưởng Hồ Chí Minh:",
     "options": [
@@ -1130,7 +878,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Trong tiến trình nhận thức của Đảng, Đại hội nào khẳng định “kiên định và vận dụng, phát triển sáng tạo chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh” là vấn đề mang tính nguyên tắc?",
     "options": [
@@ -1151,14 +899,14 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Vì sao nói Cương lĩnh chính trị đầu tiên (2/1930) đã thể hiện tư tưởng cơ bản của Hồ Chí Minh dù sau đó từng có lúc bị hiểu chưa đúng?",
     "options": [
       "Do ảnh hưởng của quan điểm tả khuynh từ Đại hội VI Quốc tế Cộng sản (1928) dẫn tới một thời gian đánh giá sai lệch",
-      "Do Hội nghị Trung ương 8 (5/1941) đã bác bỏ toàn bộ phương hướng chiến lược của Cương lĩnh đầu tiên",
-      "Do Cương lĩnh 2/1930 hoàn toàn không đề cập tới nhiệm vụ giành độc lập dân tộc và vai trò giai cấp công nhân",
-      "Do văn kiện này chỉ được phổ biến ở nước ngoài và chưa từng xuất hiện tại Hội nghị thành lập Đảng"
+      "Do Hội nghị Trung ương 8 (5/1941) điều chỉnh một số phương hướng chiến lược của Cương lĩnh đầu tiên",
+      "Do Cương lĩnh 2/1930 thiên về nhiệm vụ giành độc lập dân tộc mà chưa nhấn mạnh vai trò giai cấp công nhân",
+      "Do văn kiện này chủ yếu lưu hành hẹp ở nước ngoài nên ít được phổ biến rộng rãi trong phong trào trong nước"
     ],
     "answer": 0,
     "explanation": "Trong lịch sử, do ảnh hưởng quan điểm **tả khuynh từ Đại hội VI Quốc tế Cộng sản (1928)**, từng có lúc một số người hiểu chưa đúng quan điểm của Nguyễn Ái Quốc. Thực tiễn cách mạng đã kiểm chứng sự đúng đắn của Cương lĩnh 2/1930."
@@ -1172,7 +920,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Nghị quyết 24C/18.65 của UNESCO (năm 1987) quyết định kỷ niệm 100 năm Ngày sinh Chủ tịch Hồ Chí Minh vào năm nào và với danh hiệu chính xác là gì?",
     "options": [
@@ -1193,7 +941,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Khi so sánh khái niệm Tư tưởng Hồ Chí Minh tại Đại hội IX (2001) với Đại hội XI (2011), yếu tố nào KHÔNG thay đổi về bản chất?",
     "options": [
@@ -1206,27 +954,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Giữa Đại hội IX và Đại hội XI, **bản chất và các cơ sở hình thành** (vận dụng sáng tạo Mác – Lênin, kế thừa truyền thống dân tộc, tiếp thu tinh hoa nhân loại) được giữ nhất quán; Đại hội XI cô đọng và nâng tầm ý nghĩa soi đường."
   },
   {
-    "id": "TTHCM-C1-058",
-    "topic": "chuong1",
-    "sub": "nhan-thuc-dai-hoi",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "trong-tam-kho",
-    "type": "mcq",
-    "source": "generated",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Trong nhận thức của Đại hội VII (1991), Tư tưởng Hồ Chí Minh được xác định ra sao trong mối quan hệ với chủ nghĩa Mác – Lênin?",
-    "options": [
-      "Cùng với chủ nghĩa Mác – Lênin là nền tảng tư tưởng và kim chỉ nam cho hành động của Đảng",
-      "Chỉ là phần phụ lục lịch sử minh họa cho quá trình thành lập Đảng năm 1930",
-      "Đóng vai trò thay thế hoàn toàn chủ nghĩa Mác – Lênin trong các văn kiện lý luận của Đảng",
-      "Là hệ tư tưởng tách biệt khỏi mục tiêu độc lập dân tộc và chủ nghĩa xã hội"
-    ],
-    "answer": 0,
-    "explanation": "Mốc son lớn của **Đại hội VII (1991)** là lần đầu tiên khẳng định **chủ nghĩa Mác – Lênin và tư tưởng Hồ Chí Minh cùng là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng**."
-  },
-  {
     "id": "TTHCM-C1-059",
     "topic": "chuong1",
     "sub": "nhan-thuc-dai-hoi",
@@ -1235,7 +962,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Trình tự thời gian chính xác của các kỳ Đại hội đánh dấu bước trưởng thành nhận thức của Đảng về Tư tưởng Hồ Chí Minh là:",
     "options": [
@@ -1256,7 +983,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Đại hội IV của Đảng (12/1976) sau khi đất nước thống nhất đã đánh giá vai trò của Chủ tịch Hồ Chí Minh theo hướng nào?",
     "options": [
@@ -1277,7 +1004,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Đâu là điểm mới cụ thể của **Đại hội IX (2001)** so với cách diễn đạt của **Đại hội VII (1991)** khi bàn về Tư tưởng Hồ Chí Minh?",
     "options": [
@@ -1298,7 +1025,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Nhận định “Quá trình nhận thức của Đảng về Tư tưởng Hồ Chí Minh là một đường thẳng hoàn chỉnh ngay từ năm 1930” sai vì lý do nào?",
     "options": [
@@ -1319,38 +1046,17 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Vì sao Đại hội VII (1991) được coi là bước ngoặt lịch sử trong nhận thức của Đảng về Tư tưởng Hồ Chí Minh?",
     "options": [
       "Lần đầu tiên tổ chức lễ kỷ niệm 100 năm Ngày sinh Chủ tịch Hồ Chí Minh theo Nghị quyết UNESCO",
       "Lần đầu tiên phát động phong trào kháng chiến toàn quốc bảo vệ chính quyền cách mạng non trẻ",
       "Lần đầu tiên đưa Tư tưởng Hồ Chí Minh cùng chủ nghĩa Mác – Lênin thành nền tảng tư tưởng và kim chỉ nam trong văn kiện Đảng",
-      "Lần đầu tiên thống nhất ba tổ chức cộng sản thành một chính đảng duy nhất tại Hương Cảng"
+      "Lần đầu tiên thống nhất ba tổ chức cộng sản thành một chính đảng tại Hương Cảng"
     ],
     "answer": 2,
     "explanation": "Ý nghĩa đột phá của **Đại hội VII (1991)** là chính thức hiến định hóa vị trí **nền tảng tư tưởng, kim chỉ nam** của Tư tưởng Hồ Chí Minh ngang hàng cùng chủ nghĩa Mác – Lênin."
-  },
-  {
-    "id": "TTHCM-C1-064",
-    "topic": "chuong1",
-    "sub": "nhan-thuc-dai-hoi",
-    "difficulty": 3,
-    "level": "VD",
-    "cognitiveLevel": "van-dung",
-    "tag": "trong-tam-kho",
-    "type": "mcq",
-    "source": "generated",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Trong một bài trắc nghiệm, câu hỏi ghi: “Hệ thống quan điểm toàn diện và sâu sắc… là tài sản tinh thần vô cùng to lớn và quý giá, mãi mãi soi đường”. Nếu chọn đáp án là “Đại hội VII (1991)” thì mắc lỗi gì?",
-    "options": [
-      "Lỗi đánh đồng Nghị quyết Đại hội XI với Điếu văn Ban Chấp hành Trung ương năm 1969",
-      "Lỗi gán ngược định nghĩa đã hoàn chỉnh của Đại hội XI (2011) vào mốc Đại hội VII (1991)",
-      "Lỗi nhầm năm tổ chức Đại hội VI (1986) thành năm tổ chức Đại hội VII (1991)",
-      "Lỗi nhầm giữa Đại hội VII (1991) với Hội nghị Trung ương 8 tháng 5 năm 1941"
-    ],
-    "answer": 1,
-    "explanation": "Đây là lỗi tráo mốc phổ biến nhất ở Chương I: nguyên văn hoàn chỉnh gắn với cụm **“tài sản tinh thần vô cùng to lớn và quý giá… mãi mãi soi đường”** thuộc **Đại hội XI (2011)**."
   },
   {
     "id": "TTHCM-C1-065",
@@ -1361,7 +1067,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Trong Đại hội X (2006), Đảng tiếp tục khẳng định điểm nhấn nào về Tư tưởng Hồ Chí Minh trong công cuộc đổi mới?",
     "options": [
@@ -1382,7 +1088,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Vì sao Đại hội XI (2011) vẫn giữ nguyên cách diễn đạt về chủ nghĩa Mác – Lênin và hai cơ sở văn hóa từ Đại hội IX (2001) thay vì thay thế?",
     "options": [
@@ -1403,7 +1109,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Bản chất của quá trình nhận thức của Đảng về Tư tưởng Hồ Chí Minh từ năm 1951 đến năm 2011 là:",
     "options": [
@@ -1424,7 +1130,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Văn kiện nào dưới đây đánh dấu việc Đảng ta **chính thức** mở đầu công cuộc đổi mới và gắn liền yêu cầu kế thừa di sản tư tưởng, lý luận của Chủ tịch Hồ Chí Minh?",
     "options": [
@@ -1445,7 +1151,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Cụm từ nào dưới đây xuất hiện lần đầu ở **Đại hội IX (2001)** và được kế thừa trực tiếp trong định nghĩa của **Đại hội XI (2011)**?",
     "options": [
@@ -1466,7 +1172,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Khi một giảng viên hỏi về ý nghĩa quốc tế của Nghị quyết UNESCO 24C/18.65 (1987), nhận định nào phản ánh đúng nhất?",
     "options": [
@@ -1487,7 +1193,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Đâu là cách hiểu ĐÚNG về mối quan hệ giữa sự phát triển nhận thức qua các kỳ Đại hội với đối tượng nghiên cứu môn học?",
     "options": [
@@ -1508,7 +1214,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Sự khác nhau giữa “nguyên tắc phương pháp luận” và “phương pháp nghiên cứu cụ thể” trong môn Tư tưởng Hồ Chí Minh là gì?",
     "options": [
@@ -1529,7 +1235,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Một người lấy một câu nói của Bác năm 1946 trong hoàn cảnh ngoại giao đặc biệt để phán xét máy móc chính sách đối ngoại hiện nay. Người đó đã vi phạm trực tiếp nguyên tắc nào?",
     "options": [
@@ -1550,7 +1256,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Khi nghiên cứu luận điểm “Văn hóa soi đường cho quốc dân đi”, nếu một nhóm tách rời văn hóa khỏi chính trị, kinh tế và đạo đức thì đã vi phạm nguyên tắc phương pháp luận nào?",
     "options": [
@@ -1571,7 +1277,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Trong nghiên cứu Tư tưởng Hồ Chí Minh, việc vừa đứng vững trên lập trường giai cấp công nhân, vừa tôn trọng sự thật khách quan và không tô hồng hay bóp méo lịch sử là thực hiện nguyên tắc nào?",
     "options": [
@@ -1592,7 +1298,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Vì sao trong nghiên cứu Tư tưởng Hồ Chí Minh phải kết hợp chặt chẽ giữa **phương pháp lịch sử** và **phương pháp logic**?",
     "options": [
@@ -1613,7 +1319,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Một sinh viên học thuộc lòng 5 nguyên tắc phương pháp luận nhưng khi làm bài tập tình huống lại giải thích hoàn toàn theo cảm tính cá nhân. Điều này trái với nguyên tắc nào?",
     "options": [
@@ -1634,7 +1340,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Ba nội dung ý nghĩa học tập môn Tư tưởng Hồ Chí Minh đối với sinh viên bao gồm:",
     "options": [
@@ -1655,7 +1361,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Trong hai tài liệu khác thời kỳ, Hồ Chí Minh sử dụng hai cách diễn đạt khác nhau về một nhiệm vụ cách mạng. Cách xử lý khoa học nhất của người học là gì?",
     "options": [
@@ -1668,27 +1374,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Vận dụng **quan điểm lịch sử – cụ thể** kết hợp **toàn diện – hệ thống**, người học phải đặt từng văn bản vào hoàn cảnh lịch sử của nó để thấy rõ sự **phát triển biện chứng** của tư tưởng."
   },
   {
-    "id": "TTHCM-C1-080",
-    "topic": "chuong1",
-    "sub": "doi-tuong-pp-y-nghia",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "generated",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Đối tượng nghiên cứu môn Tư tưởng Hồ Chí Minh gồm hai bộ phận gắn bó chặt chẽ nào?",
-    "options": [
-      "Hệ thống quan điểm trong di sản của Người và quá trình “hiện thực hóa” hệ thống quan điểm đó",
-      "Toàn bộ nghị quyết kinh tế của khu vực ASEAN và quá trình hình thành tổ chức Liên hợp quốc",
-      "Danh mục tác phẩm văn học hiện đại và tiểu sử các nhà lãnh đạo cách mạng trên thế giới",
-      "Lịch sử phong trào nông dân thế kỷ XIX và các cuộc cải cách hành chính thời phong kiến"
-    ],
-    "answer": 0,
-    "explanation": "Đối tượng nghiên cứu bao gồm cả (1) **hệ thống quan điểm** của Hồ Chí Minh phản ánh trong di sản, và (2) **quá trình hiện thực hóa** các quan điểm đó trong thực tiễn cách mạng."
-  },
-  {
     "id": "TTHCM-C1-081",
     "topic": "chuong1",
     "sub": "doi-tuong-pp-y-nghia",
@@ -1697,7 +1382,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Tại sao khi nghiên cứu môn học cần dùng “phương pháp phân tích văn bản kết hợp với nghiên cứu hoạt động thực tiễn của Hồ Chí Minh”?",
     "options": [
@@ -1710,27 +1395,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Di sản Hồ Chí Minh tồn tại ở cả **bài nói, bài viết** lẫn **hoạt động cách mạng và đời sống hằng ngày** (“nói đi đôi với làm”); kết hợp cả hai bảo đảm hiểu sâu và chuẩn xác."
   },
   {
-    "id": "TTHCM-C1-082",
-    "topic": "chuong1",
-    "sub": "doi-tuong-pp-y-nghia",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "generated",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Cơ sở phương pháp luận chung nhất (tầng triết học) của việc nghiên cứu Tư tưởng Hồ Chí Minh là gì?",
-    "options": [
-      "Chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử",
-      "Phương pháp suy luận kinh viện tách rời khỏi thực tiễn xã hội",
-      "Tư tưởng bảo thủ tĩnh tại xem lịch sử như vòng lặp không đổi",
-      "Chủ nghĩa duy tâm chủ quan và phương pháp trực giác cá nhân"
-    ],
-    "answer": 0,
-    "explanation": "Môn học đặt trên nền tảng thế giới quan, phương pháp luận của **chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử** Mác – Lênin."
-  },
-  {
     "id": "TTHCM-C1-083",
     "topic": "chuong1",
     "sub": "doi-tuong-pp-y-nghia",
@@ -1739,7 +1403,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Tình huống nào minh họa rõ nhất ý nghĩa “xây dựng, rèn luyện phương pháp và phong cách công tác” từ việc học tập môn Tư tưởng Hồ Chí Minh?",
     "options": [
@@ -1760,7 +1424,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Ý nghĩa của “quan điểm kế thừa và phát triển” trong nghiên cứu Tư tưởng Hồ Chí Minh khi đối mặt với những vấn đề mới của chuyển đổi số là gì?",
     "options": [
@@ -1781,7 +1445,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
     "question": "Sử dụng phương pháp “liên ngành” trong nghiên cứu Tư tưởng Hồ Chí Minh đem lại ưu thế nổi bật nào?",
     "options": [
@@ -1794,7 +1458,511 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Vì Tư tưởng Hồ Chí Minh có tính **toàn diện, liên thông nhiều lĩnh vực**, việc phối hợp **phương pháp chuyên ngành và liên ngành** giúp phân tích sâu sắc, đa chiều hơn."
   },
   {
-    "id": "TTHCM-C1-086",
+    "id": "TTHCM-C1-087",
+    "topic": "chuong1",
+    "sub": "nhan-thuc-dai-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 1)",
+    "question": "Hồ Chí Minh đã chủ trì và đưa quan điểm của mình vào chương trình hành động của Đảng lần đầu tiên tại sự kiện nào?",
+    "options": [
+      "Đại hội Đảng toàn quốc lần thứ I (tháng 3/1935)",
+      "Hội nghị Trung ương lần thứ tám (tháng 5/1941)",
+      "Đại hội Đảng toàn quốc lần thứ II (tháng 2/1951)",
+      "Đại hội Đảng toàn quốc lần thứ VII (tháng 6/1991)"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Theo sách trắc nghiệm Tư tưởng Hồ Chí Minh, Hội nghị Trung ương 8 (tháng 5/1941) là sự kiện lần đầu tiên Hồ Chí Minh trực tiếp chủ trì ở trong nước và đưa quan điểm chuyển hướng chiến lược (đặt nhiệm vụ giải phóng dân tộc lên hàng đầu) vào chương trình hành động của Đảng. Các Đại hội I (1935), II (1951) và VII (1991) diễn ra sau mốc này."
+  },
+  {
+    "id": "TTHCM-C1-088",
+    "topic": "chuong1",
+    "sub": "nhan-thuc-dai-hoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 2)",
+    "question": "Điền vào chỗ trống nhận định sau: “Dân tộc ta, nhân dân ta, non sông đất nước ta đã sinh ra Hồ Chủ tịch, người ...”",
+    "options": [
+      "Anh hùng giải phóng dân tộc",
+      "Anh hùng giải phóng dân tộc kiệt xuất",
+      "Anh hùng dân tộc vĩ đại",
+      "Anh hùng dân tộc lỗi lạc"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Điếu văn của Ban Chấp hành Trung ương Đảng Lao động Việt Nam ngày 9/9/1969 ghi nguyên văn: “Dân tộc ta, nhân dân ta, non sông đất nước ta đã sinh ra Hồ Chủ tịch, người Anh hùng dân tộc vĩ đại…”. Các cụm từ khác không đúng nguyên văn câu chữ trong văn kiện lịch sử này."
+  },
+  {
+    "id": "TTHCM-C1-089",
+    "topic": "chuong1",
+    "sub": "nhan-thuc-dai-hoi",
+    "difficulty": 3,
+    "level": "VD",
+    "cognitiveLevel": "van-dung",
+    "tag": "trong-tam-kho",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 3)",
+    "question": "Chọn phương án đúng nhận định của Đại hội Đảng lần thứ IV (1976) khi đánh giá về Chủ tịch Hồ Chí Minh?",
+    "options": [
+      "Người khai sinh nền Cộng hòa Dân chủ Việt Nam, người sáng lập và rèn luyện Đảng ta,... người Anh hùng dân tộc vĩ đại, người chiến sĩ lỗi lạc của phong trào cộng sản và công nhân quốc tế.",
+      "Người Anh hùng dân tộc vĩ đại, người chiến sĩ lỗi lạc của phong trào cộng sản và công nhân quốc tế, người sáng lập và rèn luyện Đảng ta, người khai sinh nền Cộng hòa Dân chủ Việt Nam...",
+      "Người Anh hùng dân tộc vĩ đại, người sáng lập và rèn luyện Đảng ta, người khai sinh nền Cộng hòa Dân chủ Việt Nam,... người chiến sĩ lỗi lạc của phong trào cộng sản và công nhân quốc tế.",
+      "Người sáng lập và rèn luyện Đảng ta, người khai sinh nền Cộng hòa Dân chủ Việt Nam,... người Anh hùng dân tộc vĩ đại, người chiến sĩ lỗi lạc của phong trào cộng sản và công nhân quốc tế."
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Văn kiện Đại hội đại biểu toàn quốc lần thứ IV (12/1976) đánh giá Chủ tịch Hồ Chí Minh theo đúng trật tự: người sáng lập và rèn luyện Đảng ta, người khai sinh nền Cộng hòa Dân chủ Việt Nam, người Anh hùng dân tộc vĩ đại, người chiến sĩ lỗi lạc của phong trào cộng sản và công nhân quốc tế."
+  },
+  {
+    "id": "TTHCM-C1-090",
+    "topic": "chuong1",
+    "sub": "nhan-thuc-dai-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 4)",
+    "question": "“Chúng ta nguyện tiếp tục học tập tư tưởng cách mạng của Người... đồng thời chăm lo ‘bồi dưỡng thế hệ cách mạng cho đời sau’ để kế tục xứng đáng sự nghiệp vẻ vang của Bác và của Đảng” là câu nói của ai?",
+    "options": [
+      "Phạm Văn Đồng",
+      "Trường Chinh",
+      "Lê Duẩn",
+      "Nguyễn Văn Linh"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Lời thề tiếp tục học tập tư tưởng cách mạng của Người và chăm lo “bồi dưỡng thế hệ cách mạng cho đời sau” là phát biểu của Tổng Bí thư Lê Duẩn thay mặt toàn Đảng, toàn dân khi tiễn biệt Chủ tịch Hồ Chí Minh."
+  },
+  {
+    "id": "TTHCM-C1-091",
+    "topic": "chuong1",
+    "sub": "nhan-thuc-dai-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 5)",
+    "question": "Điền vào chỗ trống nhằm hoàn chỉnh nhận định sau đây của đồng chí Trường Chinh: “Tư tưởng của Chủ tịch Hồ Chí Minh đã đóng một vai trò... thắng lợi của cách mạng Việt Nam và tích cực góp phần vào cách mạng thế giới”",
+    "options": [
+      "quan trọng",
+      "quyết định",
+      "đặc biệt",
+      "dẫn đến"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Trong đánh giá về di sản Hồ Chí Minh, đồng chí Trường Chinh khẳng định tư tưởng của Chủ tịch Hồ Chí Minh đóng một vai trò “quyết định” đối với thắng lợi của cách mạng Việt Nam và tích cực góp phần vào cách mạng thế giới."
+  },
+  {
+    "id": "TTHCM-C1-092",
+    "topic": "chuong1",
+    "sub": "nhan-thuc-dai-hoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 6)",
+    "question": "Quan điểm “Đảng lấy chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng, kim chỉ nam cho hành động” được khẳng định tại?",
+    "options": [
+      "Đại hội đại biểu toàn quốc của Đảng lần thứ II (1951)",
+      "Đại hội đại biểu toàn quốc của Đảng lần thứ VII (1991)",
+      "Đại hội đại biểu toàn quốc của Đảng lần thứ IX (2001)",
+      "Đại hội đại biểu toàn quốc của Đảng lần thứ XI (2011)"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Đại hội đại biểu toàn quốc lần thứ VII của Đảng (tháng 6/1991) là cột mốc lịch sử lần đầu tiên chính thức khẳng định Đảng lấy chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng, kim chỉ nam cho hành động. Đại hội IX (2001) và XI (2011) tiếp tục hoàn thiện khái niệm."
+  },
+  {
+    "id": "TTHCM-C1-093",
+    "topic": "chuong1",
+    "sub": "nhan-thuc-dai-hoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 7)",
+    "question": "Nghị quyết của UNESCO (1987) đã vinh danh Chủ tịch Hồ Chí Minh là:",
+    "options": [
+      "Anh hùng giải phóng dân tộc và nhà văn hóa kiệt xuất của Việt Nam",
+      "Anh hùng giải phóng dân tộc và nhà văn hóa kiệt xuất của thế giới",
+      "Anh hùng giải phóng dân tộc và nhà văn hóa kiệt xuất của nhân loại",
+      "Anh hùng giải phóng dân tộc và nhà văn hóa xuất sắc của Việt Nam"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Nghị quyết 24C/18.65 của UNESCO (năm 1987) chính thức tôn vinh Chủ tịch Hồ Chí Minh là “Anh hùng giải phóng dân tộc và nhà văn hóa kiệt xuất của Việt Nam”, quyết định kỷ niệm 100 năm Ngày sinh của Người vào năm 1990."
+  },
+  {
+    "id": "TTHCM-C1-094",
+    "topic": "chuong1",
+    "sub": "khai-niem-dh11",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 8)",
+    "question": "Quan niệm “Tư tưởng Hồ Chí Minh là một hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của cách mạng Việt Nam,... mãi mãi soi đường cho sự nghiệp cách mạng của nhân dân ta giành thắng lợi” được nêu tại Đại hội nào?",
+    "options": [
+      "Đại hội đại biểu toàn quốc của Đảng lần thứ II (1951)",
+      "Đại hội đại biểu toàn quốc của Đảng lần thứ VII (1991)",
+      "Đại hội đại biểu toàn quốc của Đảng lần thứ IX (2001)",
+      "Đại hội đại biểu toàn quốc của Đảng lần thứ XI (2011)"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội (bổ sung, phát triển năm 2011) tại Đại hội XI nêu trọn vẹn định nghĩa Tư tưởng Hồ Chí Minh với vế kết “mãi mãi soi đường cho sự nghiệp cách mạng của nhân dân ta giành thắng lợi”."
+  },
+  {
+    "id": "TTHCM-C1-095",
+    "topic": "chuong1",
+    "sub": "khai-niem-dh11",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 9)",
+    "question": "Nhận định “Tư tưởng Hồ Chí Minh là một hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của cách mạng Việt Nam,... mãi mãi soi đường cho sự nghiệp cách mạng của nhân dân ta giành thắng lợi” nhằm mục đích khẳng định?",
+    "options": [
+      "Nội hàm, cơ sở và ý nghĩa tư tưởng Hồ Chí Minh",
+      "Nội dung bản chất, cơ sở hình thành và ý nghĩa tư tưởng Hồ Chí Minh",
+      "Nội dung, tiền đề cơ bản hình thành và ý nghĩa tư tưởng Hồ Chí Minh",
+      "Bản chất cách mạng và khoa học, cơ sở hình thành và ý nghĩa tư tưởng Hồ Chí Minh"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Định nghĩa của Đại hội XI (2011) cấu trúc gồm ba lớp nội hàm thống nhất: nội dung bản chất (“hệ thống quan điểm toàn diện và sâu sắc…”), cơ sở hình thành (vận dụng sáng tạo CN Mác - Lênin, truyền thống dân tộc, tinh hoa nhân loại) và ý nghĩa (“tài sản tinh thần… mãi mãi soi đường”)."
+  },
+  {
+    "id": "TTHCM-C1-096",
+    "topic": "chuong1",
+    "sub": "nhan-thuc-dai-hoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 10)",
+    "question": "Điền vào chỗ trống nhận định sau đây: “Đảng lấy... và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng, kim chỉ nam cho hành động”?",
+    "options": [
+      "chủ nghĩa Mác - Lênin",
+      "giá trị truyền thống tốt đẹp của dân tộc",
+      "tinh hoa văn hóa nhân loại",
+      "tất cả các phương án còn lại"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Cương lĩnh và Điều lệ Đảng từ Đại hội VII (1991) đến nay khẳng định nguyên văn: “Đảng lấy chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng, kim chỉ nam cho hành động”. Truyền thống dân tộc và tinh hoa văn hóa nhân loại là tiền đề tư tưởng hình thành, không đặt ngang hàng vào câu trích này."
+  },
+  {
+    "id": "TTHCM-C1-097",
+    "topic": "chuong1",
+    "sub": "khai-niem-dh11",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 11)",
+    "question": "Lựa chọn phương án đúng nhất về ý nghĩa tư tưởng Hồ Chí Minh?",
+    "options": [
+      "Là tài sản tinh thần vô cùng to lớn và quý giá của Đảng và nhân dân ta",
+      "Là tài sản tinh thần vô giá của nhân dân ta và cách mạng Việt Nam",
+      "Là nền tảng tư tưởng và kim chỉ nam cho hành động của Đảng, của nhân dân và cách mạng Việt Nam.",
+      "Là tài sản tinh thần vô giá của nhân dân ta, nền tảng tư tưởng của Đảng và cách mạng Việt Nam."
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Ý nghĩa toàn diện của Tư tưởng Hồ Chí Minh bao hàm cả hai phương diện: là tài sản tinh thần vô giá của Đảng và nhân dân ta, đồng thời là nền tảng tư tưởng của Đảng và cách mạng Việt Nam."
+  },
+  {
+    "id": "TTHCM-C1-098",
+    "topic": "chuong1",
+    "sub": "khai-niem-dh11",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 12)",
+    "question": "Điền vào chỗ trống để hoàn chỉnh nhận định sau: Chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh có quan hệ .... với nhau trong lý luận chính trị soi đường phát triển của dân tộc Việt Nam.",
+    "options": [
+      "chặt chẽ",
+      "biện chứng",
+      "qua lại",
+      "tăng tiến"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Trong lý luận chính trị soi đường cho sự phát triển của dân tộc Việt Nam, chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh có mối quan hệ “chặt chẽ”, thống nhất hữu cơ với nhau; không thể tách rời hay đối lập hai bộ phận này."
+  },
+  {
+    "id": "TTHCM-C1-099",
+    "topic": "chuong1",
+    "sub": "khai-niem-dh11",
+    "difficulty": 3,
+    "level": "VD",
+    "cognitiveLevel": "van-dung",
+    "tag": "trong-tam-kho",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 13)",
+    "question": "Trong môn học Tư tưởng Hồ Chí Minh, thuật ngữ “tư tưởng” được tiếp cận nghiên cứu theo nghĩa nào?",
+    "options": [
+      "Ý thức, ý niệm của cá nhân về các hiện tượng tự nhiên, xã hội",
+      "Nhận thức về hiện thực, ý thức của con người về thế giới xung quanh",
+      "Tư tưởng của một lãnh tụ lãnh đạo phong trào cách mạng",
+      "Tư tưởng của một nhà tư tưởng phản ánh và vạch đường đi cho thế giới."
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Đáp án theo sách trắc nghiệm Tư tưởng Hồ Chí Minh (SSOT) nhấn mạnh cách tiếp cận thuật ngữ “tư tưởng” gắn với tầm vóc của một nhà tư tưởng phản ánh thực tiễn và vạch đường đi cho cách mạng (trong Giáo trình Bộ GD&ĐT 2021 Chương I còn nêu rõ đây là tư tưởng đại diện cho ý chí, nguyện vọng của một giai cấp, một dân tộc)."
+  },
+  {
+    "id": "TTHCM-C1-100",
+    "topic": "chuong1",
+    "sub": "khai-niem-dh11",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 14)",
+    "question": "Lý do nào sau đây cho thấy Hồ Chí Minh là nhà tư tưởng?",
+    "options": [
+      "Người có hệ thống quan điểm toàn diện và sâu sắc về những vấn đề chính trị - xã hội đối với dân tộc Việt Nam, có ý nghĩa dân tộc và cộng đồng quốc tế.",
+      "Người có hệ thống quan điểm khoa học và cách mạng, có ý nghĩa dẫn cho xã hội phát triển theo hướng văn minh, tiến bộ được cộng đồng quốc tế ghi nhận.",
+      "Người có hệ thống quan điểm toàn diện, sâu sắc về các vấn đề chính trị - xã hội, được cộng đồng thừa nhận và Người đã hiện thực hóa nó trong thực tiễn cách mạng.",
+      "Hồ Chí Minh đã dấn thân vào cuộc sống thực tế, trở thành một nhân vật cốt yếu nhất thực thi một cách tích cực nhất, có hiệu quả nhất hệ thống quan điểm của mình đã nêu ra."
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Một nhân vật được xác nhận là nhà tư tưởng theo nghĩa khoa học khi vừa xây dựng được hệ thống quan điểm toàn diện, sâu sắc về các vấn đề chính trị - xã hội, vừa được cộng đồng thừa nhận và hiện thực hóa thành công trong thực tiễn cách mạng."
+  },
+  {
+    "id": "TTHCM-C1-101",
+    "topic": "chuong1",
+    "sub": "doi-tuong-pp-y-nghia",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 15)",
+    "question": "Đối tượng nghiên cứu của môn học Tư tưởng Hồ Chí Minh là?",
+    "options": [
+      "Toàn bộ những quan điểm của Hồ Chí Minh về cách mạng Việt Nam được thể hiện trong di sản mà Người đã để lại cho hậu thế.",
+      "Hệ thống quan điểm toàn diện và sâu sắc về sự phát triển của dân tộc Việt Nam và đối với sự phát triển văn minh, tiến bộ của nhân loại.",
+      "Quá trình vận động hệ thống quan điểm của Người về sự phát triển của dân tộc Việt Nam và đối với sự phát triển văn minh, tiến bộ của nhân loại.",
+      "Hệ thống quan điểm của Hồ Chí Minh và sự vận dụng vào thực tiễn về sự phát triển của dân tộc và đối với sự phát triển tiến bộ của nhân loại."
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Theo Giáo trình Chương I, đối tượng nghiên cứu môn Tư tưởng Hồ Chí Minh gồm hai mặt gắn bó chặt chẽ: hệ thống quan điểm của Hồ Chí Minh và quá trình vận dụng (hiện thực hóa) hệ thống quan điểm đó vào thực tiễn phát triển dân tộc và tiến bộ nhân loại."
+  },
+  {
+    "id": "TTHCM-C1-102",
+    "topic": "chuong1",
+    "sub": "doi-tuong-pp-y-nghia",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 16)",
+    "question": "Lý do nào sau đây cho thấy môn học Tư tưởng Hồ Chí Minh có mối quan hệ chặt chẽ với môn Lịch sử Đảng Cộng sản Việt Nam?",
+    "options": [
+      "Hồ Chí Minh là lãnh tụ của Đảng Cộng sản Việt Nam.",
+      "Hồ Chí Minh không những là người sáng lập, mà còn là người rèn luyện Đảng Cộng sản Việt Nam.",
+      "Toàn bộ lịch sử ra đời và phát triển của Đảng Cộng sản Việt Nam gắn liền với quá trình hoạt động cách mạng của Hồ Chí Minh.",
+      "Hồ Chí Minh sáng lập, rèn luyện, lãnh đạo Đảng Cộng sản Việt Nam."
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Tư tưởng Hồ Chí Minh gắn bó mật thiết với môn Lịch sử Đảng Cộng sản Việt Nam vì chính Hồ Chí Minh là người trực tiếp sáng lập, rèn luyện và lãnh đạo Đảng Cộng sản Việt Nam qua các chặng đường cách mạng."
+  },
+  {
+    "id": "TTHCM-C1-103",
+    "topic": "chuong1",
+    "sub": "doi-tuong-pp-y-nghia",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 17)",
+    "question": "Phương pháp luận Hồ Chí Minh dựa trên quan điểm nào sau đây?",
+    "options": [
+      "Chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử Mác - Lênin.",
+      "Phương pháp luận chủ nghĩa duy vật vào nghiên cứu lịch sử của Mác - Lênin",
+      "Phương pháp luận Mác - Lênin",
+      "Duy vật biện chứng và lịch sử của chủ nghĩa Mác - Lênin"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Cơ sở phương pháp luận chung nhất (tầng triết học) của việc nghiên cứu Tư tưởng Hồ Chí Minh là chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử Mác - Lênin, bảo đảm tính khoa học và khách quan."
+  },
+  {
+    "id": "TTHCM-C1-104",
+    "topic": "chuong1",
+    "sub": "doi-tuong-pp-y-nghia",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "trong-tam-kho",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 18)",
+    "question": "Đâu là nguyên tắc quan trọng nhất khi nghiên cứu môn học Tư tưởng Hồ Chí Minh?",
+    "options": [
+      "Thống nhất lý luận và thực tiễn",
+      "Thống nhất tính đảng và tính khoa học",
+      "Quan điểm toàn diện và hệ thống",
+      "Quan điểm kế thừa và phát triển"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Trong 5 nguyên tắc phương pháp luận nghiên cứu môn Tư tưởng Hồ Chí Minh, nguyên tắc thống nhất tính đảng và tính khoa học giữ vị trí nền tảng, quan trọng nhất vì giúp nhận thức đúng lập trường cách mạng mà vẫn tôn trọng sự thật khách quan."
+  },
+  {
+    "id": "TTHCM-C1-105",
+    "topic": "chuong1",
+    "sub": "doi-tuong-pp-y-nghia",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 19)",
+    "question": "Phải đứng trên lập trường giai cấp công nhân,... Đồng thời, phải bảo đảm tính khách quan, khoa học của các luận đề nêu ra là nguyên tắc nào trong nghiên cứu môn học Tư tưởng Hồ Chí Minh?",
+    "options": [
+      "Thống nhất lý luận và thực tiễn",
+      "Quan điểm lịch sử cụ thể",
+      "Thống nhất tính đảng và tính khoa học",
+      "Quan điểm toàn diện và hệ thống"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Nội dung vừa đứng vững trên lập trường giai cấp công nhân, vừa bảo đảm tính khách quan, khoa học của các luận đề chính là biểu hiện trực tiếp của nguyên tắc thống nhất tính đảng và tính khoa học."
+  },
+  {
+    "id": "TTHCM-C1-106",
+    "topic": "chuong1",
+    "sub": "doi-tuong-pp-y-nghia",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 20)",
+    "question": "Khi xem xét sự vật và hiện tượng trong mối liên... đứng trên quan điểm của sự phát triển để xem xét hiện nay nó đã trở thành như thế nào, là nguyên tắc nào trong nghiên cứu môn học Tư tưởng Hồ Chí Minh?",
+    "options": [
+      "thống nhất lý luận và thực tiễn",
+      "quan điểm lịch sử cụ thể",
+      "quan điểm kế thừa và phát triển",
+      "quan điểm toàn diện và hệ thống"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Quan điểm lịch sử - cụ thể yêu cầu xem xét sự vật, hiện tượng trong mối liên hệ lịch sử đã phát sinh, trải qua những giai đoạn phát triển nào và hiện nay đã trở thành như thế nào, tránh tách rời luận điểm khỏi bối cảnh ra đời."
+  },
+  {
+    "id": "TTHCM-C1-107",
+    "topic": "chuong1",
+    "sub": "doi-tuong-pp-y-nghia",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 21)",
+    "question": "Phương pháp nào sau đây được xem là cơ bản nhất trong nghiên cứu và học tập môn Tư tưởng Hồ Chí Minh?",
+    "options": [
+      "Phương pháp lịch sử và phương pháp logic",
+      "Phương pháp phân tích văn bản học kết hợp với nghiên cứu thực tiễn",
+      "Phương pháp liên ngành.",
+      "Phương pháp phân tích, so sánh, tổng hợp..."
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Trong hệ thống phương pháp nghiên cứu cụ thể môn Tư tưởng Hồ Chí Minh, phương pháp lịch sử và phương pháp logic là cặp phương pháp cơ bản nhất, bổ trợ chặt chẽ cho nhau để vừa tái hiện tiến trình vừa rút ra quy luật."
+  },
+  {
+    "id": "TTHCM-C1-108",
+    "topic": "chuong1",
+    "sub": "doi-tuong-pp-y-nghia",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 22)",
+    "question": "Trong nghiên cứu tư tưởng Hồ Chí Minh, phương pháp nào đóng vai trò nghiên cứu một cách tổng quát nhằm tìm ra được bản chất vốn có của sự vật, hiện tượng và khái quát thành lý luận?",
+    "options": [
+      "Phương pháp lịch sử",
+      "Phương pháp logic",
+      "Phương pháp liên ngành",
+      "Phương pháp phân tích"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Phương pháp logic nghiên cứu đối tượng một cách tổng quát nhằm tìm ra bản chất, quy luật vận động nội tại của sự vật, hiện tượng và khái quát thành lý luận (khác với phương pháp lịch sử bám theo trình tự thời gian)."
+  },
+  {
+    "id": "TTHCM-C1-109",
+    "topic": "chuong1",
+    "sub": "doi-tuong-pp-y-nghia",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 23)",
+    "question": "Phương pháp nghiên cứu sự vật và hiện tượng theo trình tự thời gian, quá trình diễn biến đi từ phát sinh, phát triển đến hệ quả của nó là phương pháp nào?",
+    "options": [
+      "Phương pháp lịch sử",
+      "Phương pháp logic",
+      "Phương pháp liên ngành",
+      "Phương pháp phân tích"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Phương pháp lịch sử nghiên cứu sự vật, hiện tượng theo đúng trình tự thời gian, quá trình phát sinh, phát triển đến hệ quả thực tế của nó, gắn mỗi luận điểm với bối cảnh lịch sử cụ thể."
+  },
+  {
+    "id": "TTHCM-C1-110",
+    "topic": "chuong1",
+    "sub": "doi-tuong-pp-y-nghia",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 24)",
+    "question": "Ý nghĩa quan trọng hàng đầu trong học tập và nghiên cứu tư tưởng Hồ Chí Minh là?",
+    "options": [
+      "Góp phần nâng cao năng lực tư duy lý luận",
+      "Giáo dục và thực hành đạo đức cách mạng, củng cố niềm tin khoa học",
+      "Trau dồi tình cảm cách mạng, bồi dưỡng lòng yêu nước",
+      "Xây dựng, rèn luyện phương pháp và phong cách công tác"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Trong các ý nghĩa học tập môn Tư tưởng Hồ Chí Minh đối với sinh viên, mục tiêu quan trọng hàng đầu là góp phần nâng cao năng lực tư duy lý luận, tạo nền tảng để củng cố niềm tin, đạo đức và phong cách công tác."
+  },
+  {
+    "id": "TTHCM-C1-111",
     "topic": "chuong1",
     "sub": "doi-tuong-pp-y-nghia",
     "difficulty": 2,
@@ -1802,16 +1970,16 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương I",
-    "question": "Nhận định “Học tập Tư tưởng Hồ Chí Minh giúp sinh viên nâng cao năng lực tư duy lý luận” được hiểu đúng nhất là:",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương I (Câu 25)",
+    "question": "Lựa chọn phương án đúng thể hiện ý nghĩa góp phần nâng cao năng lực tư duy lý luận khi học tập môn Tư tưởng Hồ Chí Minh?",
     "options": [
-      "Giúp tăng số lượng thuật ngữ khó nhớ để đưa vào bài thi mà không cần giải thích rõ ràng",
-      "Giúp hình thành khả năng phân tích, nhận diện đúng – sai và vận dụng lý luận giải quyết vấn đề thực tiễn",
-      "Giúp thay thế hoàn toàn các kỹ năng chuyên môn nghiệp vụ của ngành đào tạo hiện tại",
-      "Giúp học thuộc từng dòng chú thích trang in trong giáo trình mà không cần suy ngẫm bản chất"
+      "Trang bị cho sinh viên tri thức khoa học về hệ thống quan điểm toàn diện và sâu sắc về cách mạng Việt Nam.",
+      "Nâng cao bản lĩnh chính trị, kiên định ý thức và trách nhiệm công dân của nước Cộng hòa xã hội chủ nghĩa Việt Nam.",
+      "Hình thành và hoàn thiện nhân cách để ngày càng cao đẹp hơn, trở thành những chiến sĩ tiên phong trong sự nghiệp xây dựng và bảo vệ Tổ quốc Việt Nam.",
+      "Củng cố niềm tin khoa học gắn với trau dồi tình cảm cách mạng, bồi dưỡng lòng yêu nước."
     ],
-    "answer": 1,
-    "explanation": "Nâng cao **năng lực tư duy lý luận** nghĩa là có thế giới quan, phương pháp luận khoa học để **phân tích độc lập, phản bác quan điểm sai trái và giải quyết vấn đề thực tiễn**."
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Ý nghĩa nâng cao năng lực tư duy lý luận thể hiện trực tiếp ở việc trang bị cho sinh viên tri thức khoa học về hệ thống quan điểm toàn diện và sâu sắc về cách mạng Việt Nam, giúp nhận diện đúng - sai trong thực tiễn."
   }
 );

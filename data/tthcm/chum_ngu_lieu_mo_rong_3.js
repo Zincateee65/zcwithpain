@@ -28,18 +28,18 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Quan điểm phát triển nhanh và bền vững “dựa chủ yếu vào khoa học công nghệ, đổi mới sáng tạo và chuyển đổi số” gắn cơ cấu lại nền kinh tế ở câu `(5)` vận dụng trực tiếp luận điểm nào trong tư tưởng Hồ Chí Minh về chủ nghĩa xã hội?",
+        "question": "Định hướng nền tảng tăng trưởng được Đảng và Nhà nước nêu ở câu `(5)` phản ánh trực tiếp nội dung nào trong tư tưởng Hồ Chí Minh về chủ nghĩa xã hội?",
         "options": [
-          "Xây dựng chủ nghĩa xã hội lấy việc nâng cao đời sống vật chất và tinh thần của Nhân dân làm mục tiêu cao nhất của chế độ mới",
-          "Xây dựng chủ nghĩa xã hội phải bảo đảm địa vị làm chủ chính trị và quyền kiểm soát bộ máy nhà nước của Nhân dân lao động",
-          "Xây dựng chủ nghĩa xã hội phải phát triển khoa học – kỹ thuật, nâng cao năng suất lao động làm nền tảng kinh tế – kỹ thuật",
-          "Xây dựng chủ nghĩa xã hội phải thực hiện phân phối theo lao động kết hợp mở rộng công bằng phúc lợi cho các tầng lớp dân cư"
+          "Phát triển khoa học kỹ thuật để nâng cao năng suất lao động",
+          "Phân phối công bằng theo lao động gắn mở rộng phúc lợi xã hội",
+          "Bảo đảm quyền làm chủ chính trị của Nhân dân trong nhà nước",
+          "Nâng cao đời sống vật chất tinh thần là mục tiêu cao nhất"
         ],
-        "answer": 2,
+        "answer": 0,
         "evidenceClauses": [
           5
         ],
-        "explanation": "Cả bốn phương án đều là luận điểm chân chính trong Chương III (TTHCM về CNXH). Câu `(5)` nhấn mạnh trục **động lực kinh tế – kỹ thuật** (“dựa chủ yếu vào khoa học công nghệ, đổi mới sáng tạo và chuyển đổi số” để cơ cấu lại nền kinh tế) nên khớp trực tiếp với quan điểm phát triển khoa học – kỹ thuật, nâng cao năng suất lao động làm nền tảng vật chất – kỹ thuật của CNXH. Ba phương án nhiễu lệch trục chức năng: phương án nâng cao đời sống thuộc trục *mục tiêu – thụ hưởng*; phương án quyền kiểm soát nhà nước thuộc trục *bản chất chính trị – làm chủ*; phương án phân phối theo lao động thuộc trục *nguyên tắc phân phối – công bằng xã hội*."
+        "explanation": "1. Từ bài báo: Câu `(5)` nhấn mạnh phát triển nhanh và bền vững dựa chủ yếu vào KHCN, ĐMST và CĐS gắn với cơ cấu lại nền kinh tế. 2. Áp dụng TTHCM: Khớp trực tiếp trục động lực vật chất – kỹ thuật trong Chương III, coi khoa học kỹ thuật và năng suất lao động là nền tảng xây dựng CNXH. 3. Loại nhiễu: Ba phương án còn lại đều chuẩn xác theo giáo trình nhưng lệch sang trục phân phối, chính trị làm chủ và mục tiêu thụ hưởng."
       },
       {
         "id": "POLI202-CL33-Q2",
@@ -48,19 +48,19 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "doan-ket-quoc-te",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Việc câu `(1)` kêu gọi “nắm bắt và tận dụng thành quả phát triển của nhân loại” kết hợp với “đổi mới tư duy và hành động” và “cơ cấu lại nền kinh tế” ở câu `(5)` phản ánh trục quan hệ biện chứng nào trong tư tưởng Hồ Chí Minh?",
+        "question": "Kết hợp cơ hội công nghệ ở câu `(1)` với yêu cầu đổi mới tư duy trong nước ở câu `(5)` thể hiện cặp quan hệ biện chứng nào?",
         "options": [
-          "Thống nhất giữa phát huy nội lực tự chủ trong nước với tranh thủ có chọn lọc sức mạnh và thành quả khoa học của thời đại",
-          "Thống nhất giữa củng cố khối liên minh công – nông – trí thức với mở rộng tập hợp các tầng lớp yêu nước trong Mặt trận dân tộc",
-          "Thống nhất giữa giữ vững định hướng công hữu chủ đạo với bảo đảm quyền cạnh tranh bình đẳng của các thành phần kinh tế hợp pháp",
-          "Thống nhất giữa bồi dưỡng phẩm chất đạo đức cách mạng với nâng cao năng lực chuyên môn và ý thức tổ chức kỷ luật của cán bộ"
+          "Mở rộng liên minh công nông trí thức đi kèm tinh giản bộ máy hành chính",
+          "Tận dụng thành quả thời đại gắn liền với phát huy nội lực tự chủ",
+          "Giữ vững bản sắc văn hóa dân tộc đi kèm nâng cao đạo đức công vụ",
+          "Củng cố quốc phòng an ninh đi kèm thay thế dần thương mại quốc tế"
         ],
-        "answer": 0,
+        "answer": 1,
         "evidenceClauses": [
           1,
           5
         ],
-        "explanation": "Cả bốn phương án đều là các cặp quan hệ biện chứng chuẩn trong Giáo trình TTHCM và dùng cấu trúc song song “Thống nhất giữa… với…”. Cặp câu `(1)` và `(5)` nối việc tận dụng thành quả khoa học của nhân loại gắn hội nhập quốc tế với nội lực “đổi mới tư duy và hành động”, “cơ cấu lại nền kinh tế” — khớp sát nhất trục **kết hợp sức mạnh dân tộc với sức mạnh thời đại** (Chương V). Ba phương án còn lại lệch trục: lần lượt thuộc *cơ cấu lực lượng đại đoàn kết trong nước* (Chương V), *cơ cấu kinh tế nhiều thành phần* (Chương III) và *chuẩn mực rèn luyện cán bộ* (Chương VI)."
+        "explanation": "1. Từ bài báo: Câu `(1)` nhấn mạnh nắm bắt thành quả phát triển nhân loại; câu `(5)` đòi hỏi đổi mới tư duy, hành động và cơ cấu lại nền kinh tế trong nước. 2. Áp dụng TTHCM: Phản ánh nguyên lý kết hợp sức mạnh dân tộc với sức mạnh thời đại (Ch. III và Ch. V). 3. Loại nhiễu: Các phương án còn lại đúng một phần hoặc lệch sang trục liên minh chính trị, văn hóa – đạo đức và cô lập thương mại trái câu `(4)`."
       },
       {
         "id": "POLI202-CL33-Q3",
@@ -69,19 +69,20 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
         "cognitiveLevel": "van-dung",
-        "question": "Đặt trong tiến trình kế thừa và phát triển tư tưởng Hồ Chí Minh về công nghiệp hóa và hội nhập quốc tế, điểm phát triển sáng tạo mới nổi bật nhất được thể hiện qua câu `(2)` và câu `(5)` là gì?",
+        "question": "Nhìn nhận tác động từ độ mở kinh tế ở câu `(3)` qua lăng kính tự lực cánh sinh của Hồ Chí Minh, cách đánh giá nào lệch chuẩn?",
         "options": [
-          "Xem việc mở rộng các mô hình kinh tế truyền thống có độ mở lớn là ưu tiên trước khi thử nghiệm kinh tế số và kinh tế xanh",
-          "Chuyển trọng tâm phát triển nhanh sang mở rộng hợp tác thương mại bên ngoài, xem việc tái cơ cấu nền kinh tế là khâu thích ứng sau",
-          "Kế thừa tinh thần tự lực cánh sinh theo hướng thu hẹp độ mở kinh tế nhằm hạn chế tác động từ các biến động chính trị toàn cầu",
-          "Nâng tầm yêu cầu phát triển lực lượng sản xuất sang mô hình kinh tế số, xanh, tuần hoàn gắn đổi mới sáng tạo và hội nhập quốc tế"
+          "Độ mở lớn đòi hỏi cơ cấu lại nền kinh tế để thích ứng kịp thời",
+          "Các mô hình kinh tế xanh và số là xu thế cần chủ động nắm bắt",
+          "Không thể đứng ngoài xu thế chung khi kinh tế thế giới biến động mạnh",
+          "Nên thu hẹp độ mở kinh tế nhằm tránh hẳn tác động từ bên ngoài"
         ],
         "answer": 3,
         "evidenceClauses": [
           2,
-          5
+          3,
+          4
         ],
-        "explanation": "Hồ Chí Minh đặt nền tảng cho tư duy đẩy mạnh khoa học – kỹ thuật và công nghiệp hóa gắn với mở rộng hợp tác quốc tế; trên cơ sở đó, câu `(2)` và câu `(5)` phát triển sáng tạo khi cụ thể hóa mô hình tăng trưởng mới (**kinh tế số, kinh tế chia sẻ, kinh tế tuần hoàn, kinh tế xanh**) dựa trên khoa học công nghệ, đổi mới sáng tạo, chuyển đổi số gắn hội nhập. Ba phương án nhiễu đều cài bẫy nửa đúng – nửa sai: phương án ưu tiên mô hình truyền thống bỏ qua yêu cầu tái cơ cấu kịp thời; phương án đặt thương mại bên ngoài lên trước đảo ngược vai trò nội lực; phương án thu hẹp độ mở trái với câu `(4)` “không thể đứng ngoài xu hướng chung”."
+        "explanation": "1. Từ bài báo: Câu `(2)` yêu cầu cơ cấu lại kinh tế thích ứng mô hình mới; câu `(3)`–`(4)` khẳng định Việt Nam có độ mở lớn nên không thể đứng ngoài xu hướng chung. 2. Áp dụng TTHCM: Tự lực cánh sinh không đồng nghĩa với khép kín, cô lập mà là chủ động hội nhập trên nền tự chủ, nâng năng lực thích ứng. 3. Loại nhiễu: Ba phương án còn lại đúng cả tinh thần bài báo lẫn lý luận; phương án thu hẹp độ mở đã hiểu máy móc tự lực thành đóng cửa."
       },
       {
         "id": "POLI202-CL33-Q4",
@@ -89,23 +90,22 @@ window.QUIZ_DATA.tthcm.push(
         "topic": "chuong3",
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
-        "cognitiveLevel": "van-dung",
-        "question": "Dưới góc nhìn Tư tưởng Hồ Chí Minh về thời cơ, nội lực và hội nhập quốc tế, nhận định nào sau đây đánh tráo bản chất lý luận so với mạch logic toàn đoạn `(1)`–`(5)`?",
+        "cognitiveLevel": "van-dung-cao",
+        "question": "Để chuyển nguy cơ tụt hậu nêu ở câu `(1)` thành bước tiến bền vững theo định hướng câu `(2)` và `(5)`, chiến lược ưu tiên nào đúng nhất?",
         "options": [
-          "Câu (1) nêu quy luật biến nguy cơ tụt hậu thành cơ hội bứt phá khi các nước đi sau chủ động tận dụng thành quả của nhân loại",
-          "Câu (3) và (4) khẳng định độ mở kinh tế lớn tự thân bảo đảm tăng trưởng bền vững nên ít cần chủ động đổi mới tư duy phát triển",
-          "Câu (2) phản ánh yêu cầu tất yếu phải cơ cấu lại nền kinh tế theo mô hình kinh tế số, chia sẻ, tuần hoàn, xanh để thích ứng thời đại",
-          "Câu (5) cụ thể hóa phương châm phát huy nội lực khoa học công nghệ, chuyển đổi số gắn chặt với tiến trình hội nhập quốc tế sâu rộng"
+          "Giữ vững các mô hình truyền thống rồi mới thử nghiệm kinh tế tuần hoàn",
+          "Mở rộng thương mại bên ngoài trước, lùi khâu cơ cấu kinh tế về sau",
+          "Cơ cấu lại theo mô hình xanh và số trên nền đổi mới sáng tạo",
+          "Dựa vào độ mở cao vì thị trường thế giới tự giúp tăng trưởng bền vững"
         ],
-        "answer": 1,
+        "answer": 2,
         "evidenceClauses": [
           1,
           2,
           3,
-          4,
           5
         ],
-        "explanation": "Bốn phương án đều dùng văn phong học thuật trung tính và bám sát từng câu `(1)`–`(5)`. Nhận định ghép câu `(3)` và câu `(4)` để suy ra “độ mở kinh tế lớn tự thân bảo đảm tăng trưởng bền vững nên ít cần chủ động đổi mới tư duy” là **đánh tráo bản chất lý luận**: độ mở lớn trong câu `(3)` khiến nền kinh tế “chịu tác động mạnh” từ biến động bên ngoài, nên câu `(5)` bắt buộc phải “đổi mới tư duy và hành động, chủ động nắm bắt kịp thời”. Ba nhận định còn lại về câu `(1)`, câu `(2)` và câu `(5)` đều khớp chặt cả ngữ liệu lẫn lý luận Chương III và Chương V."
+        "explanation": "1. Từ bài báo: Câu `(1)` cảnh báo tụt hậu, câu `(2)` nêu các mô hình số, chia sẻ, tuần hoàn, xanh và câu `(5)` gắn đổi mới sáng tạo, CĐS với cơ cấu lại kinh tế và hội nhập. 2. Áp dụng TTHCM: Phát triển lực lượng sản xuất hiện đại gắn nắm bắt thời đại phải dựa vào chủ động đổi mới bên trong chứ không phó mặc cho biến động bên ngoài. 3. Loại nhiễu: Các phương án sai trì hoãn mô hình mới, đảo ngược trình tự nội lực – ngoại lực hoặc ỷ lại vào độ mở."
       }
     ]
   },
@@ -135,18 +135,18 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Luận điểm “động lực chính để phát triển nhanh lực lượng sản xuất hiện đại, hoàn thiện quan hệ sản xuất, đổi mới phương thức quản trị quốc gia” ở câu `(4)` vận dụng trực tiếp nội dung nào trong tư tưởng Hồ Chí Minh về chủ nghĩa xã hội?",
+        "question": "Nội dung định hướng nêu ở câu `(4)` trực tiếp vận dụng cặp nhiệm vụ trọng tâm nào của tư tưởng Hồ Chí Minh về xây dựng chủ nghĩa xã hội?",
         "options": [
-          "Xây dựng nền tảng vật chất – kỹ thuật hiện đại đi đôi với cải biến và từng bước hoàn thiện quan hệ sản xuất xã hội chủ nghĩa",
-          "Thực hiện nguyên tắc phân phối công bằng theo lao động kết hợp mở rộng phúc lợi xã hội nhằm nâng cao đời sống của Nhân dân",
-          "Phát huy quyền làm chủ chính trị của Nhân dân thông qua cơ chế giám sát và kiểm soát quyền lực đối với bộ máy của Nhà nước",
-          "Tiến hành thời kỳ quá độ từ nước nông nghiệp lạc hậu theo nhịp độ từng bước vững chắc, tránh tư tưởng nóng vội chủ quan"
+          "Xây dựng cơ sở vật chất gắn hoàn thiện quan hệ sản xuất",
+          "Phân phối công bằng theo lao động kèm mở rộng phúc lợi chung",
+          "Quá độ thận trọng từng bước, tránh tư tưởng nóng vội chủ quan",
+          "Tăng cường kiểm soát quyền lực nhà nước thuộc về toàn thể dân"
         ],
         "answer": 0,
         "evidenceClauses": [
           4
         ],
-        "explanation": "Cả bốn phương án đều là luận điểm xác thực trong Chương III (TTHCM về CNXH và thời kỳ quá độ). Câu `(4)` trực tiếp gọi tên cặp phạm trù cốt lõi của phương thức sản xuất: “phát triển nhanh lực lượng sản xuất hiện đại, hoàn thiện quan hệ sản xuất”, nên khớp chuẩn xác với trục **xây dựng cơ sở vật chất – kỹ thuật gắn hoàn thiện quan hệ sản xuất XHCN**. Ba phương án còn lại lệch trục chức năng: phương án phân phối thuộc trục *công bằng – thụ hưởng*; phương án giám sát quyền lực thuộc trục *bản chất chính trị – dân chủ*; phương án nhịp độ quá độ thuộc trục *phương châm bước đi thời kỳ quá độ*."
+        "explanation": "1. Từ bài báo: Câu `(4)` dẫn NQ57 xác định động lực chính để phát triển nhanh lực lượng sản xuất hiện đại, hoàn thiện quan hệ sản xuất và đổi mới phương thức quản trị quốc gia. 2. Áp dụng TTHCM: Phản ánh trực tiếp trục xây dựng cơ sở vật chất – kỹ thuật hiện đại gắn với từng bước hoàn thiện quan hệ sản xuất XHCN ở Chương III. 3. Loại nhiễu: Các phương án kia là luận điểm đúng của Chương III nhưng lệch sang phân phối, nhịp độ quá độ và giám sát quyền lực."
       },
       {
         "id": "POLI202-CL34-Q2",
@@ -155,20 +155,19 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Mối liên kết giữa câu `(2)` (khởi nghiệp sáng tạo là chiến lược quốc gia dài hạn) với cặp câu `(4)`–`(5)` (chủ trương của Đảng được cụ thể hóa thành mục tiêu Chính phủ đến năm 2030) phản ánh trục quan hệ biện chứng nào?",
+        "question": "Việc nối tiếp văn bản ở câu `(4)` bằng văn bản ở câu `(5)` phản ánh cơ chế vận hành nào giữa hai thiết chế trong hệ thống chính trị?",
         "options": [
-          "Thống nhất giữa đẩy mạnh phát triển công nghiệp nặng then chốt với khuyến khích khôi phục thủ công nghiệp truyền thống ở nông thôn",
-          "Thống nhất giữa bảo đảm quyền tự do, dân chủ của Nhân dân lao động với tăng cường kỷ cương, pháp luật trong quản lý xã hội",
-          "Thống nhất giữa định hướng chiến lược mang tính đột phá của Đảng với cơ chế tổ chức, cụ thể hóa thành mục tiêu của Nhà nước",
-          "Thống nhất giữa việc giữ gìn bản sắc truyền thống tốt đẹp của dân tộc với việc tiếp thu có chọn lọc tinh hoa văn hóa nhân loại"
+          "Doanh nghiệp khởi nghiệp thay Đảng quyết định mục tiêu chiến lược chung",
+          "Đảng định hướng đột phá còn Nhà nước cụ thể hóa chỉ tiêu",
+          "Chính phủ đặt chỉ tiêu thay thế hoàn toàn chức năng lập pháp",
+          "Cải cách công nghệ tách khỏi tổ chức thực hiện của Nhà nước"
         ],
-        "answer": 2,
+        "answer": 1,
         "evidenceClauses": [
-          2,
           4,
           5
         ],
-        "explanation": "Cả bốn phương án đều là các quan hệ biện chứng chân chính trong Giáo trình TTHCM. Cụm mở đầu “Cụ thể hóa chủ trương đó” ở câu `(5)` nối trực tiếp Nghị quyết số 57-NQ/TW của Bộ Chính trị ở câu `(4)` với Nghị quyết số 86/NQ-CP của Chính phủ (mốc 10.000 doanh nghiệp khởi nghiệp sáng tạo, 5 doanh nghiệp định giá từ 1 tỷ USD vào năm 2030), thể hiện rõ trục **Đảng định hướng chiến lược – Nhà nước thể chế hóa, tổ chức thực hiện**. Ba phương án kia lệch trục: lần lượt thuộc *cơ cấu ngành kinh tế* (Chương III), *dân chủ gắn pháp chế* (Chương IV) và *nền văn hóa dân tộc* (Chương VI)."
+        "explanation": "1. Từ bài báo: Câu `(4)` là NQ57 của Bộ Chính trị nêu định hướng đột phá; câu `(5)` mở đầu bằng cụm cụ thể hóa chủ trương đó qua NQ86 của Chính phủ với các chỉ tiêu năm 2030. 2. Áp dụng TTHCM: Minh họa trực tiếp nguyên tắc hệ thống chính trị — Đảng lãnh đạo định hướng chiến lược, Nhà nước thể chế hóa và tổ chức thực hiện bằng kế hoạch, mục tiêu cụ thể. 3. Loại nhiễu: Ba phương án sai hoán đổi chủ thể lãnh đạo, đồng nhất hành pháp với lập pháp hoặc tách rời công nghệ khỏi quản lý nhà nước."
       },
       {
         "id": "POLI202-CL34-Q3",
@@ -177,20 +176,20 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
         "cognitiveLevel": "van-dung",
-        "question": "Điểm phát triển sáng tạo mới nổi bật nhất trong việc kế thừa tư tưởng Hồ Chí Minh về phát huy tài năng, sức sáng tạo của Nhân dân qua câu `(2)`, `(4)` và `(5)` là gì?",
+        "question": "Đặt chỉ tiêu doanh nghiệp ở câu `(5)` cạnh tầm vóc của câu `(2)` qua góc nhìn TTHCM về nhân tài và sáng tạo, nhận định nào là sự bóp méo bản chất?",
         "options": [
-          "Coi phong trào khởi nghiệp sáng tạo là giải pháp bổ trợ ngắn hạn tạo việc làm trước khi đẩy mạnh lực lượng sản xuất hiện đại",
-          "Nâng tầm khát vọng sáng tạo của người dân, doanh nghiệp thành chiến lược quốc gia dựa trên KHCN gắn mục tiêu định lượng năm 2030",
-          "Đặt mục tiêu hình thành doanh nghiệp định giá tỷ USD nằm ngoài yêu cầu hoàn thiện quan hệ sản xuất và đổi mới quản trị quốc gia",
-          "Trao quyền hoạch định chiến lược khoa học, công nghệ cho khối doanh nghiệp khởi nghiệp thay vai trò định hướng của Đảng, Nhà nước"
+          "Khởi nghiệp dựa vào công nghệ trở thành trụ cột chiến lược dài hạn",
+          "Chủ trương đột phá được lượng hóa thành mốc phát triển cụ thể năm 2030",
+          "Đích đổi mới quản trị bị thu gọn vào số doanh nghiệp thương mại mới",
+          "Tài năng và sức sáng tạo của người dân được kích hoạt phục vụ đất nước"
         ],
-        "answer": 1,
+        "answer": 2,
         "evidenceClauses": [
           2,
           4,
           5
         ],
-        "explanation": "Trên nền tảng tư tưởng Hồ Chí Minh về quý trọng nhân tài và khơi dậy sức sáng tạo của Nhân dân, câu `(2)` nâng tầm khởi nghiệp dựa trên KHCN, ĐMST, CĐS thành **chiến lược quốc gia dài hạn, trụ cột và động lực then chốt**, còn câu `(5)` lượng hóa thành mục tiêu cụ thể đến năm 2030. Ba phương án nhiễu đều bóp méo tinh vi: phương án “bổ trợ ngắn hạn” trái ngược tính “dài hạn, trụ cột” ở câu `(2)`; phương án tách mục tiêu tỷ USD khỏi quan hệ sản xuất và quản trị trái câu `(4)`; phương án thay thế vai trò định hướng của Đảng, Nhà nước trái ngược câu `(3)`–`(5)`."
+        "explanation": "1. Từ bài báo: Câu `(2)` coi khởi nghiệp công nghệ là chiến lược dài hạn, câu `(5)` đặt mục tiêu 10.000 doanh nghiệp khởi nghiệp sáng tạo và 5 doanh nghiệp từ 1 tỷ USD, cụ thể hóa một phần NQ57 ở câu `(4)`. 2. Áp dụng TTHCM: Kế thừa tư tưởng trọng dụng nhân tài nhưng phải nhìn toàn diện, không quy giản mục tiêu xây dựng chế độ hay quản trị quốc gia vào chỉ tiêu số lượng cơ học. 3. Loại nhiễu: Ba phương án còn lại khớp đúng bài báo; phương án quy giản đổi mới quản trị đánh tráo sang doanh nghiệp thương mại thuần túy."
       },
       {
         "id": "POLI202-CL34-Q4",
@@ -198,23 +197,22 @@ window.QUIZ_DATA.tthcm.push(
         "topic": "chuong3",
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
-        "cognitiveLevel": "van-dung",
-        "question": "Đối chiếu toàn bộ mạch logic đoạn `(1)`–`(5)` với tư tưởng Hồ Chí Minh về động lực xây dựng chủ nghĩa xã hội, nhận định nào sau đây đánh tráo bản chất lý luận?",
+        "cognitiveLevel": "van-dung-cao",
+        "question": "Từ vai trò câu `(1)` và mục tiêu năm 2030 nêu ở câu `(5)`, định hướng nào giúp hiện thực hóa khởi nghiệp sáng tạo đúng tinh thần bài viết?",
         "options": [
-          "Câu (1) xác lập vai trò quyết định của khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số đối với sự hưng thịnh quốc gia",
-          "Câu (2) và (3) kết hợp định hướng chiến lược dài hạn về khởi nghiệp sáng tạo với vai trò kiến tạo chính sách của Đảng, Nhà nước",
-          "Câu (4) vận dụng mối liên hệ biện chứng giữa lực lượng sản xuất hiện đại, quan hệ sản xuất và phương thức quản trị quốc gia",
-          "Câu (5) quy giản toàn bộ mục tiêu đổi mới quản trị quốc gia của Nghị quyết 57-NQ/TW vào số lượng doanh nghiệp thương mại mở mới"
+          "Coi phong trào khởi nghiệp là giải pháp tạm thời giải quyết việc làm",
+          "Chạy theo số lượng doanh nghiệp, bỏ qua đổi mới phương thức quản trị",
+          "Trao toàn quyền hoạch định chiến lược khoa học cho các công ty tỷ USD",
+          "Gắn mục tiêu định lượng khởi nghiệp với hoàn thiện quan hệ sản xuất"
         ],
         "answer": 3,
         "evidenceClauses": [
           1,
           2,
-          3,
           4,
           5
         ],
-        "explanation": "Cả bốn phương án đều diễn đạt học thuật, bám sát từng câu `(1)`–`(5)`. Nhận định về câu `(5)` theo hướng “quy giản toàn bộ mục tiêu đổi mới quản trị quốc gia… vào số lượng doanh nghiệp thương mại mở mới” là **đánh tráo bản chất lý luận**: Nghị quyết số 86/NQ-CP cụ thể hóa một trụ cột quan trọng của Nghị quyết 57 là **doanh nghiệp khởi nghiệp sáng tạo** (kèm yêu cầu định giá từ 1 tỷ USD trở lên), không đồng nhất với doanh nghiệp thương mại thuần túy và không thay thế toàn bộ mục tiêu quản trị ở câu `(4)`. Ba nhận định còn lại về câu `(1)`, `(2)`–`(3)` và `(4)` đều chuẩn xác."
+        "explanation": "1. Từ bài báo: Đoạn trích kết nối KHCN quyết định hưng thịnh quốc gia `(1)`, khởi nghiệp công nghệ là trụ cột dài hạn `(2)`, mục tiêu NQ57 về LLSX–QHSX–quản trị `(4)` và chỉ tiêu 2030 của NQ86 `(5)`. 2. Áp dụng TTHCM: Mọi chỉ tiêu kinh tế cụ thể phải gắn với mục tiêu nâng cao năng suất, hoàn thiện quan hệ xã hội mới và giữ vững định hướng lãnh đạo của Đảng. 3. Loại nhiễu: Ba phương án sai xem nhẹ tầm chiến lược dài hạn, chạy theo hình thức số lượng hoặc đẩy vai trò định hướng sang khu vực doanh nghiệp."
       }
     ]
   },
@@ -230,11 +228,11 @@ window.QUIZ_DATA.tthcm.push(
     "tag": "chum-ngu-lieu",
     "title": "Kiến tạo động lực mới cho tăng trưởng xanh và phát triển bền vững",
     "passage": "(1) Công tác chăm sóc sức khỏe nhân dân, phòng chống dịch bệnh, giải quyết việc làm và bảo vệ môi trường được triển khai đồng bộ. (2) Bên cạnh những kết quả đạt được, Chủ tịch UBND tỉnh Vĩnh Long Trần Trí Quang cũng kiến nghị Chính phủ, Thủ tướng Chính phủ và các bộ, ngành Trung ương tiếp tục quan tâm tháo gỡ các khó khăn, vướng mắc để tạo điều kiện cho địa phương phát triển nhanh và bền vững hơn trong thời gian tới. (3) Trong đó, tỉnh đề nghị hỗ trợ đầu tư hạ tầng giao thông kết nối liên vùng, nhất là các tuyến giao thông chiến lược kết nối với TPHCM và các tỉnh Đồng bằng sông Cửu Long nhằm giảm chi phí logistics và mở rộng không gian phát triển công nghiệp. (4) Tỉnh cũng kiến nghị Trung ương tiếp tục hoàn thiện cơ chế, chính sách cho phát triển năng lượng tái tạo, kinh tế xanh, kinh tế tuần hoàn và nông nghiệp công nghệ cao. (5) Một nội dung quan trọng khác là đề xuất hỗ trợ đào tạo nguồn nhân lực chất lượng cao, đẩy mạnh chuyển đổi số, phát triển khoa học công nghệ và đổi mới sáng tạo để tạo nền tảng cho tăng trưởng dài hạn.",
-    "sourceTitle": "Vĩnh Long kiến tạo động lực mới cho tăng trưởng xanh và phát triển bền vững",
+    "sourceTitle": "Vĩnh Long: Tăng trưởng kinh tế không chỉ dựa trên tốc độ mà hướng tới chất lượng",
     "sourceOrg": "Báo Điện tử Chính phủ (baochinhphu.vn)",
     "sourceDate": "26/05/2026",
     "sourceUrl": "https://baochinhphu.vn/vinh-long-tang-truong-kinh-te-khong-chi-dua-tren-toc-do-ma-huong-toi-chat-luong-102260526150103234.htm",
-    "source": "Vĩnh Long kiến tạo động lực mới cho tăng trưởng xanh và phát triển bền vững (baochinhphu.vn, 26/05/2026)",
+    "source": "Vĩnh Long: Tăng trưởng kinh tế không chỉ dựa trên tốc độ mà hướng tới chất lượng (baochinhphu.vn, 26/05/2026)",
     "takeaway": "Phát triển địa phương bền vững đòi hỏi triển khai **đồng bộ** an sinh xã hội – môi trường, **hạ tầng giao thông liên vùng**, cơ chế **kinh tế xanh – kinh tế tuần hoàn – năng lượng tái tạo**, cùng **nhân lực chất lượng cao** và chuyển đổi số.",
     "questions": [
       {
@@ -244,19 +242,19 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Sự kết hợp giữa “chăm sóc sức khỏe nhân dân, phòng chống dịch bệnh, giải quyết việc làm” ở câu `(1)` và “đào tạo nguồn nhân lực chất lượng cao” ở câu `(5)` vận dụng trực tiếp luận điểm nào trong tư tưởng Hồ Chí Minh về chủ nghĩa xã hội?",
+        "question": "Ghép nhóm nhiệm vụ xã hội ở câu `(1)` với đề xuất giáo dục ở câu `(5)` phản ánh trực tiếp quan điểm nào của Hồ Chí Minh về con người và chủ nghĩa xã hội?",
         "options": [
-          "Bảo đảm quyền làm chủ chính trị và cơ chế kiểm soát quyền lực nhà nước của Nhân dân lao động trong quản lý đời sống xã hội",
-          "Xây dựng chủ nghĩa xã hội gắn với nâng cao đời sống vật chất, sức khỏe và bồi dưỡng tri thức, năng lực sáng tạo của Nhân dân",
-          "Phát huy sức mạnh của cơ cấu kinh tế nhiều thành phần trong đó kinh tế nhà nước giữ vai trò định hướng và điều phối vĩ mô",
-          "Kết hợp cải tạo xã hội chủ nghĩa đối với quan hệ sản xuất cũ với việc từng bước xây dựng cơ sở vật chất cho công nghiệp nặng"
+          "Bảo đảm quyền kiểm soát quyền lực nhà nước của Nhân dân lao động",
+          "Chăm lo sức khỏe đi đôi bồi dưỡng năng lực cho người dân",
+          "Củng cố vai trò định hướng vĩ mô của kinh tế nhà nước",
+          "Cải tạo quan hệ sản xuất cũ gắn xây dựng công nghiệp nặng"
         ],
         "answer": 1,
         "evidenceClauses": [
           1,
           5
         ],
-        "explanation": "Cả bốn phương án đều là luận điểm chân chính trong Chương III (TTHCM về CNXH). Hai câu `(1)` và `(5)` cùng hướng tới con người với tư cách cả **mục tiêu thụ hưởng** (chăm sóc sức khỏe, phòng dịch, giải quyết việc làm, môi trường) lẫn **động lực phát triển** (đào tạo nhân lực chất lượng cao), khớp trực tiếp trục nâng cao đời sống, sức khỏe và bồi dưỡng tri thức Nhân dân. Ba phương án nhiễu lệch trục chức năng: lần lượt thuộc *bản chất chính trị – làm chủ*, *cơ cấu kinh tế nhiều thành phần* và *nhiệm vụ cải tạo – xây dựng trong thời kỳ quá độ*."
+        "explanation": "1. Từ bài báo: Câu `(1)` triển khai đồng bộ y tế, phòng dịch, việc làm, môi trường; câu `(5)` đề xuất đào tạo nhân lực chất lượng cao phục vụ tăng trưởng dài hạn. 2. Áp dụng TTHCM: Thể hiện tính thống nhất hai mặt của con người trong CNXH (Ch. III và VI) — vừa là mục tiêu thụ hưởng phúc lợi, vừa là động lực trí tuệ quyết định phát triển. 3. Loại nhiễu: Ba phương án còn lại đúng lý thuyết Chương III nhưng lệch sang chính trị làm chủ, kinh tế nhà nước và cải tạo – công nghiệp nặng."
       },
       {
         "id": "POLI202-CL35-Q2",
@@ -265,21 +263,21 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Việc câu `(2)` nêu kiến nghị Chính phủ, bộ ngành tháo gỡ vướng mắc đi liền các đề xuất liên vùng `(3)`, cơ chế xanh `(4)` và nhân lực – chuyển đổi số `(5)` phản ánh trục quan hệ biện chứng nào trong tư tưởng Hồ Chí Minh?",
+        "question": "Lý do chính khiến địa phương ở câu `(2)` đưa ra nhóm đề xuất `(3)`–`(5)` tới Trung ương phản ánh nguyên tắc phối hợp nào theo TTHCM?",
         "options": [
-          "Thống nhất giữa giữ vững độc lập, tự chủ về chính trị với tranh thủ hợp tác kinh tế bình đẳng cùng các quốc gia trong khu vực",
-          "Thống nhất giữa tăng cường công tác kiểm tra, giám sát trong Đảng với đẩy mạnh tự phê bình và phê bình của mỗi cán bộ, đảng viên",
-          "Thống nhất giữa xây dựng hệ giá trị văn hóa đậm đà bản sắc dân tộc với bài trừ các tập quán lạc hậu trong đời sống cộng đồng",
-          "Thống nhất giữa phát huy tính chủ động, sáng tạo của địa phương với sự kiến tạo thể chế và điều phối liên vùng từ Trung ương"
+          "Độc lập tự chủ chính trị gắn hợp tác kinh tế song phương khu vực",
+          "Chủ động của địa phương gắn điều phối thể chế từ Trung ương",
+          "Tự phê bình trong tổ chức đảng gắn tăng cường kiểm tra kỷ luật",
+          "Giữ gìn bản sắc truyền thống gắn bài trừ tập quán lạc hậu cơ sở"
         ],
-        "answer": 3,
+        "answer": 1,
         "evidenceClauses": [
           2,
           3,
           4,
           5
         ],
-        "explanation": "Cả bốn phương án đều là những mối quan hệ biện chứng chuẩn trong Giáo trình TTHCM. Mạch kiến nghị từ UBND tỉnh Vĩnh Long (câu `(2)`) lên Chính phủ, Thủ tướng và các bộ, ngành Trung ương về hạ tầng kết nối liên vùng `(3)`, cơ chế chính sách kinh tế xanh `(4)` và hỗ trợ đào tạo nhân lực `(5)` thể hiện rõ trục **phát huy chủ động cơ sở gắn điều phối thống nhất của Trung ương** (liên hệ nguyên tắc tổ chức quản lý nhà nước thống nhất, linh hoạt). Ba phương án còn lại lệch trục: lần lượt thuộc *đối ngoại* (Chương V), *xây dựng Đảng* (Chương IV) và *xây dựng văn hóa* (Chương VI)."
+        "explanation": "1. Từ bài báo: UBND tỉnh Vĩnh Long chủ động nhận diện điểm nghẽn và kiến nghị Chính phủ, bộ ngành hỗ trợ hạ tầng liên vùng `(3)`, cơ chế kinh tế xanh `(4)` và đào tạo nhân lực `(5)`. 2. Áp dụng TTHCM: Phản ánh nguyên tắc tổ chức quản lý thống nhất mà linh hoạt — phát huy sức chủ động cơ sở đồng thời cần sự điều phối, kiến tạo thể chế của Trung ương. 3. Loại nhiễu: Ba phương án kia đều là quan hệ biện chứng đúng trong giáo trình nhưng lệch sang đối ngoại, xây dựng Đảng và văn hóa."
       },
       {
         "id": "POLI202-CL35-Q3",
@@ -288,21 +286,21 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
         "cognitiveLevel": "van-dung",
-        "question": "Đặt trong tiến trình vận dụng sáng tạo tư tưởng Hồ Chí Minh về phát triển hài hòa kinh tế – xã hội – con người, điểm đổi mới tư duy phát triển bền vững nổi bật ở đoạn `(1)`–`(5)` là gì?",
+        "question": "Nhìn toàn mạch bốn câu `(1)`, `(3)`, `(4)`, `(5)` dưới góc độ phát triển toàn diện, cách hiểu nào làm biến dạng mối liên hệ nội tại của bài viết?",
         "options": [
-          "Gắn kết tăng trưởng công nghiệp với hạ tầng liên vùng, kinh tế xanh – tuần hoàn, an sinh xã hội và phát triển nhân lực chất lượng cao",
-          "Ưu tiên mở rộng nhanh không gian công nghiệp dựa vào hạ tầng giao thông trước khi từng bước hoàn thiện quy định bảo vệ môi trường",
-          "Đặt trọng tâm phát triển năng lượng tái tạo tại chỗ thay cho nhu cầu đầu tư hạ tầng logistics kết nối giữa các địa phương trong vùng",
-          "Xem việc đào tạo nguồn nhân lực số là nhiệm vụ riêng của cơ sở đại học, tách khỏi định hướng nông nghiệp công nghệ cao địa phương"
+          "Kết nối hạ tầng liên vùng giúp giảm chi phí mở rộng công nghiệp",
+          "Gắn kết tăng trưởng công nghiệp với môi trường và an sinh xã hội",
+          "Cơ chế kinh tế xanh thay thế hạ tầng giao thông và nhân lực",
+          "Đào tạo nhân lực số tạo nền tảng nông nghiệp công nghệ cao"
         ],
-        "answer": 0,
+        "answer": 2,
         "evidenceClauses": [
           1,
           3,
           4,
           5
         ],
-        "explanation": "Kế thừa tư duy phát triển toàn diện vì con người của Hồ Chí Minh, đoạn trích mở rộng nội hàm bền vững hiện đại khi kết nối **bảo vệ môi trường – an sinh** `(1)`, **hạ tầng liên vùng giảm logistics** `(3)`, **năng lượng tái tạo – kinh tế xanh – kinh tế tuần hoàn – nông nghiệp công nghệ cao** `(4)` và **nhân lực chất lượng cao – chuyển đổi số** `(5)`. Ba phương án nhiễu đều lệch một mặt tinh vi: phương án đặt công nghiệp trước môi trường đi ngược tính đồng bộ ở câu `(1)`; phương án thay thế logistics làm đứt gãy liên kết ở câu `(3)`; phương án tách rời nhân lực số khỏi nông nghiệp công nghệ cao phá vỡ mạch gắn kết câu `(4)`–`(5)`."
+        "explanation": "1. Từ bài báo: Các câu `(3)`, `(4)`, `(5)` dùng cách nối bổ sung song song cho thấy hạ tầng liên vùng, cơ chế kinh tế xanh – tuần hoàn và đào tạo nhân lực số đều thiết yếu. 2. Áp dụng TTHCM: Tư duy toàn diện và hệ thống đòi hỏi phối hợp đồng bộ các mặt kinh tế, xã hội, môi trường, không tuyệt đối hóa một khâu thay thế khâu khác. 3. Loại nhiễu: Ba phương án còn lại phản ánh trung thực sự gắn kết bổ trợ trong bài; phương án sai đánh tráo quan hệ bổ sung thành thay thế."
       },
       {
         "id": "POLI202-CL35-Q4",
@@ -310,15 +308,15 @@ window.QUIZ_DATA.tthcm.push(
         "topic": "chuong3",
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
-        "cognitiveLevel": "van-dung",
-        "question": "Dưới góc nhìn Tư tưởng Hồ Chí Minh về tính toàn diện và đồng bộ trong phát triển kinh tế – xã hội, nhận định nào sau đây đánh tráo bản chất lý luận so với mạch logic đoạn `(1)`–`(5)`?",
+        "cognitiveLevel": "van-dung-cao",
+        "question": "Vận dụng tư duy hài hòa giữa tăng trưởng và bền vững của Hồ Chí Minh, giải pháp điều hành nào cho tỉnh phù hợp nhất mạch `(1)`–`(5)`?",
         "options": [
-          "Câu (1) thể hiện quan điểm phát triển hài hòa khi gắn chặt chăm sóc sức khỏe, giải quyết việc làm và bảo vệ môi trường sinh thái",
-          "Câu (2) và (3) phản ánh vai trò phối hợp giữa chủ động kiến nghị địa phương với đầu tư hạ tầng liên vùng mở rộng không gian công nghiệp",
-          "Câu (4) khẳng định kinh tế xanh và năng lượng tái tạo có vai trò thay thế cho nhu cầu hạ tầng giao thông ở câu (3) và nhân lực ở câu (5)",
-          "Câu (5) nhấn mạnh nhân lực chất lượng cao, khoa học công nghệ và chuyển đổi số là nền tảng dài hạn nâng cao chất lượng tăng trưởng"
+          "Dồn vốn mở rộng công nghiệp trước rồi xử lý môi trường sau",
+          "Tách riêng đào tạo nhân lực số khỏi định hướng nông nghiệp tỉnh",
+          "Phát triển năng lượng tái tạo tại chỗ, giảm kết nối liên vùng",
+          "Đồng bộ liên kết vùng, chuyển đổi xanh, nhân lực, an sinh"
         ],
-        "answer": 2,
+        "answer": 3,
         "evidenceClauses": [
           1,
           2,
@@ -326,7 +324,7 @@ window.QUIZ_DATA.tthcm.push(
           4,
           5
         ],
-        "explanation": "Cả bốn phương án đều giữ văn phong học thuật cân xứng và dẫn chiếu đúng số câu `(1)`–`(5)`. Nhận định gán cho câu `(4)` vai trò “thay thế cho nhu cầu hạ tầng giao thông ở câu `(3)` và nhân lực ở câu `(5)`” là **đánh tráo bản chất lý luận**: nguyên văn câu `(4)` dùng cụm “Tỉnh cũng kiến nghị” và câu `(5)` mở đầu “Một nội dung quan trọng khác”, khẳng định tính **bổ sung đồng bộ**, không thay thế lẫn nhau. Ba nhận định còn lại về câu `(1)`, câu `(2)`–`(3)` và câu `(5)` đều trung thành cả ngữ liệu lẫn tư duy toàn diện của Hồ Chí Minh."
+        "explanation": "1. Từ bài báo: Bài viết đặt đồng bộ an sinh – môi trường `(1)`, giao thông liên vùng TPHCM – ĐBSCL `(3)`, năng lượng tái tạo – kinh tế xanh – tuần hoàn – nông nghiệp công nghệ cao `(4)` và nhân lực – chuyển đổi số `(5)`. 2. Áp dụng TTHCM: Quán triệt quan điểm phát triển toàn diện vì con người, không đánh đổi môi trường và an sinh lấy tốc độ đơn thuần. 3. Loại nhiễu: Các phương án sai rơi vào tư duy phát triển lệch pha, cô lập ngành nghề hoặc cắt đứt liên kết vùng."
       }
     ]
   },
@@ -356,18 +354,18 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "dai-doan-ket-dt",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Cơ chế bảo trợ và tham gia của các bộ ngành, địa phương, VUSTA, VCCI, viện nghiên cứu, trường đại học cùng doanh nghiệp trong nước và quốc tế ở câu `(3)` vận dụng trực tiếp luận điểm nào trong tư tưởng Hồ Chí Minh?",
+        "question": "Cấu trúc các đơn vị bảo trợ và tham gia nêu ở câu `(3)` cụ thể hóa trực tiếp luận điểm nào của Hồ Chí Minh về đại đoàn kết?",
         "options": [
-          "Đại đoàn kết phải đặt trên lợi ích tối cao của dân tộc, xóa bỏ thành kiến hẹp hòi để khơi dậy tinh thần yêu nước của mỗi người",
-          "Mặt trận dân tộc thống nhất hoạt động theo nguyên tắc hiệp thương dân chủ, chân thành đoàn kết và tôn trọng lẫn nhau giữa các bên",
-          "Đoàn kết quốc tế phải kết hợp chặt chẽ tinh thần độc lập, tự chủ với tôn trọng chủ quyền và lợi ích chính đáng của các dân tộc",
-          "Tập hợp và phát huy sức mạnh tổng hợp của khối liên minh công – nông – trí thức gắn với các tầng lớp xã hội và đối tác quốc tế"
+          "Quy tụ khối liên minh, giới trí thức, doanh nghiệp và đối tác quốc tế",
+          "Xóa bỏ thành kiến cá nhân dựa trên lợi ích tối cao của toàn dân tộc",
+          "Vận hành Mặt trận theo nguyên tắc hiệp thương dân chủ và tự nguyện",
+          "Giữ vững độc lập chủ quyền khi liên kết với các dân tộc tiến bộ"
         ],
-        "answer": 3,
+        "answer": 0,
         "evidenceClauses": [
           3
         ],
-        "explanation": "Cả bốn phương án đều là luận điểm chân chính trong Chương V (TTHCM về đại đoàn kết toàn dân tộc và đoàn kết quốc tế). Câu `(3)` nêu cụ thể **cấu trúc lực lượng phối hợp đa chủ thể** gồm cơ quan quản lý, tổ chức nghề nghiệp, trí thức viện – trường và cộng đồng doanh nghiệp trong nước, quốc tế — khớp sát nhất trục tập hợp, phát huy sức mạnh tổng hợp của khối liên minh và các đối tác. Ba phương án còn lại lệch trục chức năng: lần lượt thuộc *nền tảng mục tiêu – tâm thế*, *nguyên tắc hoạt động của Mặt trận* và *nguyên tắc chủ quyền trong đoàn kết quốc tế*."
+        "explanation": "1. Từ bài báo: Câu `(3)` liệt kê sự bảo trợ, tham gia của bộ ngành, địa phương, VUSTA, VCCI, viện trường và doanh nghiệp trong nước lẫn quốc tế. 2. Áp dụng TTHCM: Thể hiện trực tiếp quan điểm Chương V về lực lượng đại đoàn kết rộng rãi và kết hợp sức mạnh trong nước với đối tác quốc tế. 3. Loại nhiễu: Ba phương án kia đều đúng trong Chương V nhưng lệch sang trục tâm thế xóa thành kiến, nguyên tắc hiệp thương và chủ quyền đối ngoại."
       },
       {
         "id": "POLI202-CL36-Q2",
@@ -376,19 +374,20 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Việc câu `(2)` đặt song song Hội nghị Khoa học, Diễn đàn Doanh nghiệp, Triển lãm AT Expo và Hội chợ OCOP hướng tới mốc 2030, 2045 ở câu `(4)` phản ánh trục quan hệ biện chứng nào trong tư tưởng Hồ Chí Minh?",
+        "question": "Lý giải theo TTHCM vì sao sự kiện ở câu `(2)` lại xếp chung hoạt động học thuật, diễn đàn kinh doanh, triển lãm và sản phẩm vùng miền?",
         "options": [
-          "Thống nhất giữa xây dựng nền văn hóa đậm đà bản sắc dân tộc với việc nâng cao đời sống tinh thần của các tầng lớp Nhân dân",
-          "Thống nhất giữa nghiên cứu, làm chủ khoa học – công nghệ hiện đại với ứng dụng vào sản xuất thực tiễn và nâng cao năng suất xã hội",
-          "Thống nhất giữa bồi dưỡng đội ngũ cán bộ có đức, có tài với việc tăng cường kỷ luật, kỷ cương trong tổ chức bộ máy nhà nước",
-          "Thống nhất giữa bảo vệ thành quả độc lập dân tộc về chính trị với củng cố tiềm lực quốc phòng, an ninh vững chắc trên cả nước"
+          "Khoa học hiện đại nhằm mục đích chính là nâng cao sinh hoạt văn hóa",
+          "Nghiên cứu khoa học phải gắn ứng dụng sản xuất và đời sống thực tiễn",
+          "Hội chợ sản phẩm vùng miền sẽ thay thế dần công nghệ chiến lược mới",
+          "Hoạt động triển lãm tự tạo đột phá mà không cần liên kết đa chủ thể"
         ],
         "answer": 1,
         "evidenceClauses": [
           2,
+          3,
           4
         ],
-        "explanation": "Cả bốn phương án đều là cặp quan hệ biện chứng chuẩn trong Giáo trình TTHCM. Cấu trúc chương trình VCCA-2026 ở câu `(2)` ghép nối tri thức khoa học (Hội nghị Khoa học) với cộng đồng doanh nghiệp (Diễn đàn Doanh nghiệp), công nghệ ứng dụng (AT Expo) và sản phẩm vùng miền (OCOP) hướng tới mục tiêu thu nhập cao năm 2045 ở câu `(4)` — phản ánh trực tiếp trục **nghiên cứu, làm chủ khoa học – công nghệ gắn với ứng dụng sản xuất thực tiễn** (Chương III). Ba phương án còn lại lệch trục: lần lượt thuộc *văn hóa*, *cán bộ – nhà nước* và *độc lập – quốc phòng*."
+        "explanation": "1. Từ bài báo: Câu `(2)` kết nối Hội nghị Khoa học, Diễn đàn Doanh nghiệp, AT Expo và Hội chợ OCOP hướng tới mốc phát triển 2030, 2045 ở câu `(4)`. 2. Áp dụng TTHCM: Phản ánh nguyên lý lý luận gắn thực tiễn và khoa học phục vụ sản xuất, nâng năng suất xã hội trong Chương III. 3. Loại nhiễu: Các phương án sai làm lệch trục sang văn hóa, đánh tráo công nghệ chiến lược bằng OCOP hoặc cô lập triển lãm khỏi cơ chế phối hợp câu `(3)`."
       },
       {
         "id": "POLI202-CL36-Q3",
@@ -397,20 +396,20 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
         "cognitiveLevel": "van-dung",
-        "question": "Điểm kế thừa và phát triển sáng tạo tư tưởng Hồ Chí Minh về liên kết trí thức – sản xuất – thị trường để hiện thực hóa khát vọng năm 2030, 2045 qua câu `(1)`, `(2)` và `(4)` là gì?",
+        "question": "Nhìn từ sự gắn nối giữa văn bản ở câu `(1)`, cấu trúc câu `(2)` và hai cột mốc câu `(4)`, điểm sáng tạo trong triển khai chính sách là gì?",
         "options": [
-          "Hướng hoạt động hội nghị khoa học sang tổng kết học thuật chuyên sâu, để doanh nghiệp tự tìm kênh chuyển giao sản phẩm về sau",
-          "Sử dụng nhóm sản phẩm vùng miền OCOP làm trọng tâm thay thế dần danh mục công nghệ chiến lược trong Quyết định 21/2026/QĐ-TTg",
-          "Kết nối chủ trương công nghệ chiến lược của Đảng, Chính phủ với hệ sinh thái viện – trường – doanh nghiệp và sản phẩm vùng miền",
-          "Coi sự tham gia của đối tác và doanh nghiệp quốc tế là lực lượng định hướng chính thay cho các văn bản của Trung ương, Chính phủ"
+          "Tách riêng hội nghị khoa học phục vụ nghiên cứu thuần học thuật",
+          "Giao doanh nghiệp nước ngoài định hướng thay danh mục của Chính phủ",
+          "Mở rộng OCOP làm trụ cột thay cho tự động hóa chiến lược",
+          "Đưa công nghệ chiến lược vào trong hệ sinh thái liên kết đa chiều"
         ],
-        "answer": 2,
+        "answer": 3,
         "evidenceClauses": [
           1,
           2,
           4
         ],
-        "explanation": "Trên tinh thần gắn lý luận với thực tiễn và coi trọng vai trò của đội ngũ trí thức, đoạn trích sáng tạo ở chỗ cụ thể hóa **Nghị quyết 57-NQ/TW** và **Quyết định 21/2026/QĐ-TTg** ở câu `(1)` thành một không gian liên kết đa chiều gồm khoa học, doanh nghiệp, triển lãm công nghệ và sản phẩm OCOP ở câu `(2)` nhằm phục vụ khát vọng năm 2030, 2045 ở câu `(4)`. Ba phương án nhiễu đều cài bẫy lệch vai trò: tách học thuật khỏi chuyển giao, đánh tráo công nghệ chiến lược bằng hàng OCOP hoặc đẩy vai trò định hướng sang đối tác quốc tế."
+        "explanation": "1. Từ bài báo: Câu `(1)` dẫn NQ57 và QĐ 21/2026/QĐ-TTg, câu `(2)` cụ thể hóa thành diễn đàn kết nối tri thức – công nghệ – doanh nghiệp – vùng miền hướng tới mục tiêu 2030, 2045 ở câu `(4)`. 2. Áp dụng TTHCM: Kế thừa tinh thần trọng trí thức gắn sản xuất và phát triển sáng tạo thành mô hình hệ sinh thái liên kết thực thi nghị quyết. 3. Loại nhiễu: Ba phương án sai cắt đứt nghiên cứu khỏi ứng dụng, đẩy vai trò định hướng sang đối tác ngoại hoặc đảo ngược trọng tâm công nghệ chiến lược."
       },
       {
         "id": "POLI202-CL36-Q4",
@@ -418,22 +417,22 @@ window.QUIZ_DATA.tthcm.push(
         "topic": "chuong3",
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
-        "cognitiveLevel": "van-dung",
-        "question": "Dưới góc nhìn Tư tưởng Hồ Chí Minh về liên minh các lực lượng, gắn lý luận với thực tiễn và mục tiêu phát triển đất nước, nhận định nào đánh tráo bản chất lý luận so với đoạn `(1)`–`(4)`?",
+        "cognitiveLevel": "van-dung-cao",
+        "question": "Khi đánh giá điều kiện để tự động hóa tận dụng vận hội nêu tại câu `(4)`, kết luận nào nhất quán nhất với toàn đoạn `(1)`–`(4)`?",
         "options": [
-          "Câu (2) khẳng định riêng hoạt động triển lãm và hội chợ vùng miền đủ tạo bước nhảy vọt công nghệ mà ít cần liên kết đa chủ thể ở câu (3)",
-          "Câu (1) thể hiện sự cụ thể hóa đồng bộ giữa chủ trương đột phá của Bộ Chính trị và danh mục công nghệ chiến lược do Thủ tướng ban hành",
-          "Câu (3) phản ánh phương thức phát huy sức mạnh tổng hợp khi quy tụ cơ quan quản lý, tổ chức nghề nghiệp, viện – trường và doanh nghiệp",
-          "Câu (4) đặt công nghệ tự động hóa trong tầm nhìn chiến lược hướng tới mốc phát triển thu nhập trung bình cao 2030 và thu nhập cao 2045"
+          "Ưu tiên tổ chức thêm nhiều triển lãm thiết bị cho công chúng xem",
+          "Ưu tiên thu hút vốn ngoại vì nguồn lực viện trường trong nước chưa đủ",
+          "Phối hợp chặt nhà nước, viện trường, doanh nghiệp cùng các đối tác quốc tế",
+          "Dừng mở rộng sản xuất địa phương cho tới khi đạt mức thu nhập cao"
         ],
-        "answer": 0,
+        "answer": 2,
         "evidenceClauses": [
           1,
           2,
           3,
           4
         ],
-        "explanation": "Cả bốn phương án đều dùng cú pháp học thuật song song và dẫn chiếu chính xác từng câu `(1)`–`(4)`. Nhận định cho rằng câu `(2)` tách rời “riêng hoạt động triển lãm và hội chợ vùng miền” khỏi cơ chế phối hợp ở câu `(3)` là **đánh tráo bản chất lý luận**: sự kiện VCCA-2026 không tự thân tạo đột phá nếu thiếu sự bảo trợ và đồng hành giữa các bộ ngành, địa phương, VUSTA, VCCI, viện nghiên cứu, trường đại học và doanh nghiệp trong nước – quốc tế ở câu `(3)`. Ba nhận định còn lại về câu `(1)`, câu `(3)` và câu `(4)` đều khớp chặt ngữ liệu và lý luận."
+        "explanation": "1. Từ bài báo: Vận hội phát triển tự động hóa `(4)` gắn với khung chính sách NQ57 và QĐ 21/2026 `(1)`, không gian ứng dụng đa dạng `(2)` và lực lượng phối hợp đa chủ thể `(3)`. 2. Áp dụng TTHCM: Sức mạnh tổng hợp chỉ hình thành khi kết hợp định hướng nhà nước, khối liên minh trí thức – sản xuất và hợp tác quốc tế có chọn lọc. 3. Loại nhiễu: Các phương án sai rơi vào hình thức triển lãm, coi nhẹ nội lực trong nước hoặc trì hoãn phát triển vùng miền."
       }
     ]
   },
@@ -448,7 +447,7 @@ window.QUIZ_DATA.tthcm.push(
     "difficulty": 3,
     "tag": "chum-ngu-lieu",
     "title": "Tháo gỡ điểm nghẽn chuyển đổi số và xây dựng nền kinh tế dữ liệu ở địa phương",
-    "passage": "(1) Phát biểu tại hội nghị, Trưởng Ban Tuyên giáo và Dân vận Tỉnh ủy Hồ Trung Việt nhấn mạnh Chiến dịch 100 ngày có ý nghĩa quyết định trong việc tháo gỡ các điểm nghẽn về chuyển đổi số của tỉnh. (2) Ông yêu cầu các ngành, các cấp tập trung cao độ, khẩn trương hoàn thành các nhiệm vụ trọng tâm ngay trong tháng 7; cụ thể hóa từng phần việc theo phương châm \"rõ người, rõ việc, rõ trách nhiệm, rõ tiến độ\", người đứng đầu trực tiếp chỉ đạo và theo dõi sát tiến độ thực hiện. (3) Phó Chủ tịch UBND tỉnh Cà Mau cũng giao Sở Khoa học và Công nghệ làm đầu mối triển khai công tác đào tạo nguồn nhân lực chất lượng cao phục vụ định hướng phát triển khoa học, công nghệ giai đoạn 2026-2030; đồng thời chủ động tham mưu cơ chế, chính sách thu hút chuyên gia, nhân tài về công tác tại địa phương. (4) Nhấn mạnh ý nghĩa lâu dài của chuyển đổi số, ông Nguyễn Minh Luân khẳng định toàn hệ thống chính trị từ tỉnh đến cơ sở phải quyết liệt triển khai đồng bộ các giải pháp xây dựng nền kinh tế dữ liệu. (5) Theo ông, đây không chỉ là nhiệm vụ về công nghệ mà còn là đòn bẩy chiến lược để hiện thực hóa mục tiêu đột phá về khoa học, công nghệ và đổi mới sáng tạo, tạo động lực đưa kinh tế Cà Mau phát triển, hướng tới mục tiêu tăng trưởng hai con số bền vững trong giai đoạn mới.",
+    "passage": "(1) Phát biểu tại hội nghị, Trưởng Ban Tuyên giáo và Dân vận Tỉnh ủy Hồ Trung Việt nhấn mạnh Chiến dịch 100 ngày có ý nghĩa quyết định trong việc tháo gỡ các điểm nghẽn về chuyển đổi số của tỉnh. (2) Ông yêu cầu các ngành, các cấp tập trung cao độ, khẩn trương hoàn thành các nhiệm vụ trọng tâm ngay trong tháng 7; cụ thể hóa từng phần việc theo phương châm \"rõ người, rõ việc, rõ trách nhiệm, rõ tiến độ\", người đứng đầu trực tiếp chỉ đạo và theo dõi sát tiến độ thực hiện. [...] (3) Phó Chủ tịch UBND tỉnh Cà Mau cũng giao Sở Khoa học và Công nghệ làm đầu mối triển khai công tác đào tạo nguồn nhân lực chất lượng cao phục vụ định hướng phát triển khoa học, công nghệ giai đoạn 2026-2030; đồng thời chủ động tham mưu cơ chế, chính sách thu hút chuyên gia, nhân tài về công tác tại địa phương. (4) Nhấn mạnh ý nghĩa lâu dài của chuyển đổi số, ông Nguyễn Minh Luân khẳng định toàn hệ thống chính trị từ tỉnh đến cơ sở phải quyết liệt triển khai đồng bộ các giải pháp xây dựng nền kinh tế dữ liệu. (5) Theo ông, đây không chỉ là nhiệm vụ về công nghệ mà còn là đòn bẩy chiến lược để hiện thực hóa mục tiêu đột phá về khoa học, công nghệ và đổi mới sáng tạo, tạo động lực đưa kinh tế Cà Mau phát triển, hướng tới mục tiêu tăng trưởng hai con số bền vững trong giai đoạn mới.",
     "sourceTitle": "Cà Mau lấy kết quả phục vụ người dân làm thước đo chuyển đổi số",
     "sourceOrg": "Báo Điện tử Chính phủ (baochinhphu.vn)",
     "sourceDate": "16/07/2026",
@@ -463,18 +462,18 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "dang-cong-san",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Phương châm “rõ người, rõ việc, rõ trách nhiệm, rõ tiến độ” gắn với yêu cầu “người đứng đầu trực tiếp chỉ đạo và theo dõi sát tiến độ thực hiện” ở câu `(2)` vận dụng trực tiếp nguyên tắc nào trong tư tưởng Hồ Chí Minh về xây dựng Đảng và cán bộ?",
+        "question": "Yêu cầu thực thi và vai trò người đứng đầu ở câu `(2)` thể hiện trực tiếp nguyên tắc nào trong tư tưởng Hồ Chí Minh về công tác cán bộ?",
         "options": [
-          "Kết hợp phân công trách nhiệm cá nhân rõ ràng, vai trò nêu gương của cán bộ chủ chốt với tăng cường kiểm tra, giám sát sát sao",
-          "Thực hiện nguyên tắc tập trung dân chủ trong bàn bạc tập thể, thiểu số phục tùng đa số nhằm bảo đảm sự thống nhất ý chí chung",
-          "Giữ vững kỷ luật nghiêm minh, tự giác của tổ chức đảng gắn với việc thường xuyên tiến hành tự phê bình và phê bình chân thành",
-          "Coi đoàn kết, thống nhất trong nội bộ Đảng là cơ sở vững chắc để quy tụ sức mạnh của toàn dân tộc trong xây dựng đất nước"
+          "Rõ trách nhiệm cá nhân, nêu gương và theo dõi sát việc thực hiện",
+          "Thiểu số phục tùng đa số trong quá trình thảo luận quyết nghị tập thể",
+          "Thường xuyên tự phê bình và phê bình chân thành trong nội bộ Đảng",
+          "Đoàn kết thống nhất trong Đảng làm cơ sở quy tụ lực lượng toàn dân"
         ],
         "answer": 0,
         "evidenceClauses": [
           2
         ],
-        "explanation": "Cả bốn phương án đều là nguyên tắc chuẩn trong Chương IV (TTHCM về Đảng Cộng sản Việt Nam). Câu `(2)` nhấn vào trục **phân công trách nhiệm cá nhân và theo dõi thực thi của người đứng đầu** (“rõ người, rõ việc, rõ trách nhiệm, rõ tiến độ”, “trực tiếp chỉ đạo và theo dõi sát”) nên khớp trực tiếp với nguyên tắc cá nhân phụ trách, nêu gương của cán bộ chủ chốt gắn kiểm tra, giám sát. Ba phương án nhiễu lệch trục chức năng trong cùng Chương IV: lần lượt thuộc *tập trung dân chủ*, *kỷ luật – tự phê bình và phê bình* và *đoàn kết thống nhất nội bộ*."
+        "explanation": "1. Từ bài báo: Câu `(2)` cụ thể hóa từng phần việc rõ người, rõ việc, rõ trách nhiệm, rõ tiến độ, đồng thời yêu cầu người đứng đầu trực tiếp chỉ đạo và theo dõi sát. 2. Áp dụng TTHCM: Khớp trực tiếp trục phân công trách nhiệm cá nhân phụ trách, nêu gương của cán bộ chủ chốt gắn kiểm tra, giám sát trong Chương IV. 3. Loại nhiễu: Ba phương án kia đều là nguyên tắc xây dựng Đảng đúng ở Chương IV nhưng lệch sang tập trung dân chủ, tự phê bình và đoàn kết nội bộ."
       },
       {
         "id": "POLI202-CL37-Q2",
@@ -483,59 +482,12 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Mạch triển khai từ Chiến dịch 100 ngày ở câu `(1)`–`(2)` sang đào tạo nhân lực, thu hút nhân tài ở câu `(3)` và xây dựng nền kinh tế dữ liệu ở câu `(4)`–`(5)` phản ánh trục quan hệ biện chứng nào?",
+        "question": "Mạch triển khai từ chiến dịch ở câu `(1)`–`(2)` tới nguồn lực câu `(3)` và định hướng câu `(4)`–`(5)` giải quyết quan hệ nào?",
         "options": [
-          "Thống nhất giữa phát triển công nghiệp nặng hiện đại với bảo đảm an sinh xã hội và củng cố tiềm lực quốc phòng nơi biên giới",
-          "Thống nhất giữa tiếp thu chọn lọc tinh hoa quản trị quốc tế với giữ gìn truyền thống văn hóa và đạo lý tốt đẹp của dân tộc",
-          "Thống nhất giữa nâng cao đời sống tinh thần cho người lao động với bảo đảm nguyên tắc phân phối công bằng theo cống hiến",
-          "Thống nhất giữa tháo gỡ quyết liệt điểm nghẽn trước mắt với chuẩn bị nguồn lực con người và nền tảng chiến lược dài hạn"
-        ],
-        "answer": 3,
-        "evidenceClauses": [
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "explanation": "Cả bốn phương án đều là các quan hệ biện chứng chân chính trong Giáo trình TTHCM. Đoạn trích kết nối chặt chẽ khâu cấp bách (Chiến dịch 100 ngày hoàn thành nhiệm vụ trọng tâm ngay trong tháng 7 ở câu `(1)`–`(2)`) với khâu căn cơ, lâu dài (đào tạo nhân lực, thu hút nhân tài giai đoạn 2026–2030 ở câu `(3)` và xây dựng nền kinh tế dữ liệu tạo động lực tăng trưởng hai con số bền vững ở câu `(4)`–`(5)`), khớp sát trục **giải quyết trước mắt gắn nền tảng dài hạn**. Ba phương án còn lại lệch trục: lần lượt thuộc *công nghiệp – quốc phòng*, *quản trị quốc tế – văn hóa* và *phân phối theo cống hiến*."
-      },
-      {
-        "id": "POLI202-CL37-Q3",
-        "clusterRole": "van-dung-sang-tao",
-        "topic": "chuong3",
-        "sub": "chu-nghia-xa-hoi",
-        "difficulty": 3,
-        "cognitiveLevel": "van-dung",
-        "question": "Điểm phát triển sáng tạo khi vận dụng tư tưởng Hồ Chí Minh về công tác cán bộ và phát huy động lực con người vào chuyển đổi số ở câu `(3)`, `(4)` và `(5)` là gì?",
-        "options": [
-          "Thu hẹp trách nhiệm xây dựng nền kinh tế dữ liệu về riêng đội ngũ chuyên gia thu hút ngoài tỉnh để nâng nhanh năng lực kỹ thuật",
-          "Xem các chiến dịch ngắn hạn là phương thức thay thế cho nhu cầu đào tạo nhân lực chất lượng cao trong giai đoạn 2026–2030",
-          "Đặt chuyển đổi số và kinh tế dữ liệu thành đòn bẩy của cả hệ thống chính trị, gắn trách nhiệm người đứng đầu với trọng dụng nhân tài",
-          "Giới hạn mục tiêu chuyển đổi số địa phương trong phạm vi nâng cấp kỹ thuật công nghệ nhằm hoàn thành báo cáo nội bộ của từng sở"
-        ],
-        "answer": 2,
-        "evidenceClauses": [
-          2,
-          3,
-          4,
-          5
-        ],
-        "explanation": "Trên nền tảng tư tưởng Hồ Chí Minh về “cán bộ là cái gốc của mọi công việc” và trọng dụng nhân tài, đoạn trích phát triển sáng tạo khi xem **kinh tế dữ liệu** là “đòn bẩy chiến lược” huy động **toàn hệ thống chính trị từ tỉnh đến cơ sở** `(4)`–`(5)`, kết hợp kỷ luật người đứng đầu `(2)` với đào tạo và thu hút chuyên gia `(3)`. Ba phương án nhiễu đều bóp méo tinh vi: giao riêng cho chuyên gia ngoài tỉnh làm mất vai trò hệ thống chính trị; thay thế đào tạo dài hạn làm đứt gãy nguồn lực; giới hạn trong kỹ thuật trái câu `(5)` “không chỉ là nhiệm vụ về công nghệ”."
-      },
-      {
-        "id": "POLI202-CL37-Q4",
-        "clusterRole": "phan-bien-tong-hop",
-        "topic": "chuong3",
-        "sub": "chu-nghia-xa-hoi",
-        "difficulty": 3,
-        "cognitiveLevel": "van-dung",
-        "question": "Đối chiếu toàn đoạn `(1)`–`(5)` dưới góc nhìn Tư tưởng Hồ Chí Minh về tổ chức thực hiện và chiến lược phát triển, nhận định nào sau đây đánh tráo bản chất lý luận?",
-        "options": [
-          "Câu (1) và (2) thể hiện tác phong nói đi đôi với làm, cụ thể hóa trách nhiệm cá nhân người đứng đầu để gỡ điểm nghẽn trước mắt",
-          "Câu (5) coi kinh tế dữ liệu đơn thuần là nhiệm vụ kỹ thuật của ngành công nghệ, ít liên quan mục tiêu tăng trưởng kinh tế bền vững",
-          "Câu (3) vận dụng tư tưởng trọng dụng người tài khi kết hợp đào tạo nguồn nhân lực tại chỗ với chủ động thu hút đội ngũ chuyên gia",
-          "Câu (4) khẳng định yêu cầu huy động sức mạnh đồng bộ của toàn hệ thống chính trị từ tỉnh đến cơ sở khi kiến tạo nền kinh tế dữ liệu"
+          "Thay thế nhiệm vụ đào tạo nhân lực bằng các chiến dịch ngắn hạn",
+          "Kết hợp tháo gỡ điểm nghẽn cấp bách với chuẩn bị nền tảng dài hạn",
+          "Đưa công nghệ số vào thay thế vai trò của hệ thống chính trị cơ sở",
+          "Ưu tiên tăng trưởng nhanh hơn là củng cố chất lượng nguồn nhân lực"
         ],
         "answer": 1,
         "evidenceClauses": [
@@ -545,7 +497,52 @@ window.QUIZ_DATA.tthcm.push(
           4,
           5
         ],
-        "explanation": "Cả bốn phương án đều giữ văn phong học thuật trung tính và bám sát từng câu `(1)`–`(5)`. Nhận định gán cho câu `(5)` quan điểm “đơn thuần là nhiệm vụ kỹ thuật… ít liên quan mục tiêu tăng trưởng” là **đánh tráo bản chất lý luận**: nguyên văn câu `(5)` khẳng định đây “không chỉ là nhiệm vụ về công nghệ mà còn là đòn bẩy chiến lược” tạo động lực hướng tới **tăng trưởng hai con số bền vững**. Ba nhận định còn lại về câu `(1)`–`(2)`, câu `(3)` và câu `(4)` đều khớp chặt cả ngữ liệu lẫn lý luận."
+        "explanation": "1. Từ bài báo: Chiến dịch 100 ngày xử lý điểm nghẽn trước mắt `(1)`–`(2)` đi liền với đào tạo nhân lực, thu hút chuyên gia 2026–2030 `(3)` và xây nền kinh tế dữ liệu bền vững `(4)`–`(5)`. 2. Áp dụng TTHCM: Thể hiện sự thống nhất giữa nhiệm vụ cấp bách trước mắt với chiến lược con người và động lực phát triển lâu dài. 3. Loại nhiễu: Ba phương án sai làm đứt gãy hai chặng, đẩy kỹ thuật lên thay hệ thống chính trị hoặc xem nhẹ nhân lực."
+      },
+      {
+        "id": "POLI202-CL37-Q3",
+        "clusterRole": "van-dung-sang-tao",
+        "topic": "chuong3",
+        "sub": "chu-nghia-xa-hoi",
+        "difficulty": 3,
+        "cognitiveLevel": "van-dung",
+        "question": "Đối chiếu câu `(5)` với góc nhìn toàn diện của Hồ Chí Minh về phát triển kinh tế – xã hội, nhận định nào đánh tráo bản chất nhiệm vụ của địa phương?",
+        "options": [
+          "Kinh tế dữ liệu là đòn bẩy chiến lược hướng tới tăng trưởng bền vững",
+          "Chuyển đổi số đòi hỏi sự vào cuộc đồng bộ từ tỉnh xuống tận cơ sở",
+          "Thu hút chuyên gia cần đi đôi với đào tạo nhân lực tại chỗ",
+          "Kinh tế dữ liệu thuần túy là việc kỹ thuật riêng của ngành công nghệ"
+        ],
+        "answer": 3,
+        "evidenceClauses": [
+          3,
+          4,
+          5
+        ],
+        "explanation": "1. Từ bài báo: Câu `(5)` khẳng định rõ đây không chỉ là nhiệm vụ về công nghệ mà là đòn bẩy chiến lược cho tăng trưởng hai con số bền vững; câu `(4)` huy động toàn hệ thống chính trị. 2. Áp dụng TTHCM: Phải đặt kỹ thuật công nghệ trong mối liên hệ hữu cơ với mục tiêu kinh tế, quản trị và sức mạnh cả hệ thống chính trị. 3. Loại nhiễu: Ba phương án còn lại đúng sát mạch bài; phương án coi kinh tế dữ liệu thuần túy kỹ thuật đã quy giản sai thành bài toán cục bộ."
+      },
+      {
+        "id": "POLI202-CL37-Q4",
+        "clusterRole": "phan-bien-tong-hop",
+        "topic": "chuong3",
+        "sub": "chu-nghia-xa-hoi",
+        "difficulty": 3,
+        "cognitiveLevel": "van-dung-cao",
+        "question": "Để chuyển mục tiêu tăng trưởng ở câu `(5)` thành kết quả thực chất, tỉnh cần tránh cách làm nào trái ngược tinh thần câu `(2)`–`(4)`?",
+        "options": [
+          "Gắn trách nhiệm người đứng đầu với kết quả cụ thể từng phần việc",
+          "Phối hợp cả hệ thống chính trị nhằm xây dựng đồng bộ kinh tế dữ liệu",
+          "Khoán trắng kinh tế dữ liệu cho chuyên gia thuê ngoài, buông lỏng cơ sở",
+          "Kết hợp đào tạo nguồn nhân lực tại chỗ với chính sách mời gọi nhân tài"
+        ],
+        "answer": 2,
+        "evidenceClauses": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "explanation": "1. Từ bài báo: Câu `(2)` đòi hỏi người đứng đầu trực tiếp chỉ đạo; câu `(3)` kết hợp đào tạo và thu hút chuyên gia; câu `(4)` nhấn mạnh sự vào cuộc quyết liệt từ tỉnh đến cơ sở. 2. Áp dụng TTHCM: Trọng dụng nhân tài bên ngoài không thể thay thế trách nhiệm lãnh đạo của cán bộ chủ chốt và sức mạnh nội sinh cả hệ thống chính trị. 3. Loại nhiễu: Ba phương án còn lại đều là định hướng hành động chuẩn xác theo cả bài báo và TTHCM."
       }
     ]
   },
@@ -575,19 +572,19 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "doan-ket-quoc-te",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Việc triển khai dự án tăng cường pháp luật và tư pháp với sự tài trợ, đồng chủ trì của Liên minh châu Âu và Chương trình Phát triển Liên Hợp Quốc ở câu `(1)`–`(2)` vận dụng trực tiếp luận điểm nào trong tư tưởng Hồ Chí Minh?",
+        "question": "Cơ chế đồng chủ trì và tài trợ ở câu `(1)`–`(2)` vận dụng trực tiếp quan điểm nào trong tư tưởng Hồ Chí Minh về đoàn kết quốc tế?",
         "options": [
-          "Đoàn kết chặt chẽ với các lực lượng yêu chuộng hòa bình, tiến bộ nhằm chống chiến tranh xâm lược và bảo vệ an ninh nhân loại",
-          "Thực hiện phương châm có lý, có tình và giữ vững độc lập, tự chủ khi xử lý các bất đồng trong quan hệ đối ngoại với các nước",
-          "Mở rộng hợp tác quốc tế bình đẳng, tranh thủ nguồn lực và kinh nghiệm thời đại để phục vụ sự nghiệp xây dựng, phát triển đất nước",
-          "Gắn bó mật thiết giữa nhiệm vụ giải phóng dân tộc Việt Nam với phong trào đấu tranh giành độc lập của các dân tộc bị áp bức"
+          "Đoàn kết với lực lượng hòa bình chống các cuộc chiến tranh xâm lược",
+          "Giữ nguyên tắc có lý có tình khi xử lý bất đồng đối ngoại",
+          "Tranh thủ hợp tác và nguồn lực quốc tế để xây dựng đất nước",
+          "Gắn giải phóng dân tộc với phong trào chống thực dân thế giới"
         ],
         "answer": 2,
         "evidenceClauses": [
           1,
           2
         ],
-        "explanation": "Cả bốn phương án đều là luận điểm chân chính trong Chương V (TTHCM về đoàn kết quốc tế). Hai câu `(1)`–`(2)` đề cập khuôn khổ Dự án EU JULE II giai đoạn 2026–2030 với sự tham gia đồng chủ trì của Thứ trưởng Bộ Tư pháp, Phái đoàn EU và UNDP — khớp trực tiếp trục **hợp tác quốc tế vì mục tiêu xây dựng, phát triển thể chế**. Ba phương án nhiễu lệch trục thời kỳ/mục tiêu trong cùng Chương V: lần lượt thuộc *bảo vệ hòa bình – chống chiến tranh*, *xử lý bất đồng đối ngoại* và *liên minh chống áp bức thời kỳ giải phóng dân tộc*."
+        "explanation": "1. Từ bài báo: Câu `(1)`–`(2)` nêu khuôn khổ dự án EU JULE II giai đoạn 2026–2030 do EU tài trợ, với sự đồng chủ trì của Bộ Tư pháp, Phái đoàn EU và UNDP. 2. Áp dụng TTHCM: Khớp trực tiếp trục hợp tác quốc tế hòa bình, tranh thủ nguồn lực và kinh nghiệm thời đại phục vụ xây dựng, phát triển thể chế trong Chương V. 3. Loại nhiễu: Ba phương án còn lại đều đúng giáo trình Chương V nhưng lệch sang bối cảnh chiến tranh, xử lý bất đồng và giải phóng dân tộc."
       },
       {
         "id": "POLI202-CL38-Q2",
@@ -596,21 +593,21 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "nha-nuoc-nhan-dan",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Đặt khuôn khổ hợp tác pháp luật EU, UNDP ở câu `(1)`–`(2)` cạnh yêu cầu “đổi mới phương thức quản trị quốc gia” theo Nghị quyết 57 ở câu `(3)`–`(4)`, đoạn trích phản ánh trực tiếp trục quan hệ biện chứng nào?",
+        "question": "Việc đặt khuôn khổ đối ngoại ở câu `(1)`–`(2)` cạnh định hướng quốc gia tại câu `(3)`–`(4)` phản ánh logic nào trong TTHCM?",
         "options": [
-          "Thống nhất giữa phát triển công nghiệp nặng hiện đại với nâng cao năng suất và hiện đại hóa sản xuất trong khu vực nông nghiệp",
-          "Thống nhất giữa hiện đại hóa quản trị nhà nước bằng pháp luật, công nghệ số với chủ động hợp tác quốc tế trên nền tự chủ chiến lược",
-          "Thống nhất giữa bồi dưỡng chuẩn mực cần, kiệm, liêm, chính với nâng cao trình độ văn hóa, khoa học cho người dân lao động",
-          "Thống nhất giữa vai trò lãnh đạo toàn diện của Đảng Cộng sản với việc phát huy tính chủ động của các tổ chức trong Mặt trận"
+          "Hiện đại hóa quản trị gắn hợp tác quốc tế trên nền tự chủ",
+          "Dùng nguồn tài trợ quốc tế thay thế đường lối chính trị trong nước",
+          "Tách rời cải cách pháp luật khỏi phát triển lực lượng sản xuất mới",
+          "Tăng đối thoại đa phương nhằm thu hẹp vai trò cơ quan tư pháp"
         ],
-        "answer": 1,
+        "answer": 0,
         "evidenceClauses": [
           1,
           2,
           3,
           4
         ],
-        "explanation": "Cả bốn phương án đều là quan hệ biện chứng chuẩn trong Giáo trình TTHCM. Đoạn trích gắn kết hai vế rõ rệt: **nguồn lực hợp tác quốc tế** (EU, UNDP) về tăng cường pháp luật, tư pháp ở câu `(1)`–`(2)` và **định hướng chiến lược tự chủ** theo Nghị quyết 57-NQ/TW về đổi mới phương thức quản trị quốc gia ở câu `(3)`–`(4)`. Ba phương án còn lại lệch trục: lần lượt thuộc *cơ cấu công – nông nghiệp* (Chương III), *đạo đức – văn hóa* (Chương VI) và *Đảng – Mặt trận* (Chương IV–V)."
+        "explanation": "1. Từ bài báo: Dự án quốc tế EU–UNDP `(1)`–`(2)` được đặt trong trục triển khai NQ57-NQ/TW `(3)`–`(4)` nhằm đổi mới quản trị quốc gia, phát triển LLSX và ngăn tụt hậu. 2. Áp dụng TTHCM: Giữ vững độc lập tự chủ trong đường lối, đồng thời chủ động hợp tác quốc tế để hoàn thiện Nhà nước pháp quyền hiện đại (Ch. IV và V). 3. Loại nhiễu: Ba phương án sai hoán đổi vai trò ngoại lực – nội lực hoặc cô lập lĩnh vực pháp luật khỏi nền tảng kinh tế – xã hội."
       },
       {
         "id": "POLI202-CL38-Q3",
@@ -619,20 +616,21 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
         "cognitiveLevel": "van-dung",
-        "question": "Điểm kế thừa và phát triển sáng tạo tư tưởng Hồ Chí Minh về xây dựng Nhà nước pháp quyền gắn tiến bộ khoa học thời đại qua câu `(1)`, `(3)` và `(4)` là gì?",
+        "question": "Xét mối quan hệ giữa tiếp thu kinh nghiệm bên ngoài và đường lối tự chủ trong đoạn `(1)`–`(4)`, nhận định nào làm sai lệch bản chất?",
         "options": [
-          "Gắn kết hợp tác pháp luật quốc tế với đột phá chuyển đổi số nhằm đổi mới phương thức quản trị quốc gia và ngăn nguy cơ tụt hậu",
-          "Áp dụng nguyên mẫu quy trình quản trị tư pháp của bên tài trợ để thay thế cho việc hoạch định chủ trương theo Nghị quyết 57-NQ/TW",
-          "Thu hẹp phạm vi đổi mới phương thức quản trị quốc gia vào việc trang bị thiết bị số mới cho các đơn vị tiếp nhận hồ sơ hành chính",
-          "Đẩy mạnh đối thoại hợp tác đối ngoại ở cấp cao nhằm giảm dần sự gắn bó của lĩnh vực pháp luật với lực lượng sản xuất hiện đại"
+          "Dự án đa phương tạo kênh phối hợp nâng năng lực pháp luật tư pháp",
+          "Tài trợ EU giữ vai trò định hướng chính trị thay nghị quyết Đảng",
+          "Chuyển đổi số pháp luật phục vụ đổi mới phương thức quản trị chung",
+          "Đột phá công nghệ gắn chặt với việc ngăn chặn nguy cơ tụt hậu"
         ],
-        "answer": 0,
+        "answer": 1,
         "evidenceClauses": [
           1,
+          2,
           3,
           4
         ],
-        "explanation": "Từ tư tưởng Hồ Chí Minh về quản lý xã hội bằng pháp luật gắn với tiếp thu tiến bộ nhân loại, đoạn trích phát triển sáng tạo khi đặt **chuyển đổi số thực thi pháp luật** (với hợp tác EU, UNDP ở câu `(1)`) vào đúng trục động lực chiến lược của **Nghị quyết 57-NQ/TW** `(3)`–`(4)` để đổi mới quản trị quốc gia và ngăn tụt hậu. Ba phương án nhiễu đều cài bẫy sai lệch tinh vi: rập khuôn nước ngoài thay thế chủ trương Đảng, thu hẹp quản trị vào mua sắm thiết bị hoặc tách pháp luật khỏi phát triển lực lượng sản xuất."
+        "explanation": "1. Từ bài báo: Dự án EU JULE II ở `(1)`–`(2)` là khuôn khổ hỗ trợ hợp tác; NQ57-NQ/TW ở `(3)`–`(4)` mới là định hướng chiến lược của Bộ Chính trị. 2. Áp dụng TTHCM: Nguyên tắc kết hợp sức mạnh dân tộc với thời đại luôn đòi hỏi lấy nội lực và độc lập tự chủ về chính trị làm gốc, không lệ thuộc ngoại lực. 3. Loại nhiễu: Ba phương án đúng khớp chặt văn bản; phương án sai đánh tráo nguồn hỗ trợ kỹ thuật thành vai trò định hướng chính trị."
       },
       {
         "id": "POLI202-CL38-Q4",
@@ -640,13 +638,13 @@ window.QUIZ_DATA.tthcm.push(
         "topic": "chuong3",
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
-        "cognitiveLevel": "van-dung",
-        "question": "Dưới góc nhìn Tư tưởng Hồ Chí Minh về nội lực, ngoại lực và Nhà nước pháp quyền, nhận định nào sau đây đánh tráo bản chất lý luận so với mạch logic đoạn `(1)`–`(4)`?",
+        "cognitiveLevel": "van-dung-cao",
+        "question": "Từ tinh thần gắn pháp luật với đổi mới quản trị ở `(3)`–`(4)`, hướng tiếp nhận hợp tác ở `(1)`–`(2)` nào đúng đắn nhất?",
         "options": [
-          "Câu (1) xác định khuôn khổ hợp tác quốc tế giai đoạn 2026–2030 nhằm tăng cường năng lực pháp luật và tư pháp tại Việt Nam",
-          "Câu (2) phản ánh cơ chế đối thoại, phối hợp đa phương giữa cơ quan tư pháp Việt Nam với Phái đoàn Liên minh châu Âu và UNDP",
-          "Câu (3) và (4) đặt chuyển đổi số thực thi pháp luật trong tầm nhìn phát triển lực lượng sản xuất và đổi mới quản trị quốc gia",
-          "Câu (1) và (2) cho thấy nguồn tài trợ của Liên minh châu Âu giữ vai trò định hướng chính trị thay thế Nghị quyết 57-NQ/TW ở câu (3)"
+          "Sao chép nguyên xi mô hình tư pháp nước ngoài để rút ngắn thời gian",
+          "Giới hạn đổi mới quản trị quốc gia vào mua sắm thêm thiết bị số mới",
+          "Giữ đối thoại cấp cao nhưng tách pháp luật khỏi lực lượng sản xuất mới",
+          "Tiếp thu có chọn lọc kinh nghiệm quốc tế phục vụ nghị quyết trong nước"
         ],
         "answer": 3,
         "evidenceClauses": [
@@ -655,7 +653,7 @@ window.QUIZ_DATA.tthcm.push(
           3,
           4
         ],
-        "explanation": "Cả bốn phương án đều dùng văn phong học thuật trung tính và bám sát từng câu `(1)`–`(4)`. Nhận định cho rằng tài trợ EU ở câu `(1)`–`(2)` “giữ vai trò định hướng chính trị thay thế Nghị quyết 57-NQ/TW” là **đánh tráo bản chất lý luận**: nguyên tắc của Hồ Chí Minh là **tự lực tự cường, độc lập tự chủ làm gốc** khi tranh thủ ngoại lực; ở ngữ liệu, Nghị quyết 57-NQ/TW của Bộ Chính trị ở câu `(3)`–`(4)` giữ vai trò định hướng chiến lược, còn dự án EU JULE II là khuôn khổ hợp tác hỗ trợ thực thi. Ba nhận định còn lại đều chính xác."
+        "explanation": "1. Từ bài báo: Hai câu `(1)`–`(2)` nêu khuôn khổ hợp tác với EU, UNDP; hai câu `(3)`–`(4)` xác định NQ57 hướng tới phát triển LLSX hiện đại, hoàn thiện QHSX và đổi mới quản trị quốc gia. 2. Áp dụng TTHCM: Phải tiếp thu chọn lọc tinh hoa và kinh nghiệm nhân loại cho phù hợp điều kiện thực tiễn Việt Nam, lấy tự chủ làm nền. 3. Loại nhiễu: Các phương án sai rơi vào rập khuôn máy móc, thu hẹp đổi mới quản trị vào kỹ thuật hoặc tách rời pháp luật khỏi kinh tế."
       }
     ]
   },
@@ -685,18 +683,18 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Mục tiêu “tạo động lực, truyền cảm hứng, khuyến khích sự tham gia, hưởng ứng tích cực của người dân trong lập nghiệp… với tinh thần yên tâm, tin tưởng, phấn khởi” ở câu `(1)` vận dụng trực tiếp luận điểm nào trong tư tưởng Hồ Chí Minh về chủ nghĩa xã hội?",
+        "question": "Tâm thế mà câu `(1)` hướng tới đối với người dân lập nghiệp vận dụng trực tiếp luận điểm nào trong tư tưởng Hồ Chí Minh về động lực xây dựng xã hội mới?",
         "options": [
-          "Mục tiêu cao nhất của chủ nghĩa xã hội là không ngừng nâng cao đời sống vật chất và tinh thần ngày càng đầy đủ cho Nhân dân",
-          "Khơi dậy động lực tinh thần và tính tích cực, chủ động của Nhân dân nhằm đem tài dân, sức dân, của dân phục vụ kiến thiết đất nước",
-          "Giữ vững vai trò lãnh đạo của Đảng và quyền làm chủ chính trị của Nhân dân lao động trong toàn bộ hệ thống quản lý xã hội",
-          "Thực hiện thời kỳ quá độ tiến lên chủ nghĩa xã hội với nhịp độ vững chắc, phù hợp trình độ kinh tế – xã hội thực tế của đất nước"
+          "Bảo đảm đời sống vật chất tinh thần làm mục tiêu cao nhất",
+          "Khơi dậy tinh thần tự nguyện để dân đem sức kiến thiết nước",
+          "Phát huy quyền làm chủ chính trị của dân trong quản lý nhà nước",
+          "Thực hiện bước quá độ thận trọng phù hợp thực tiễn kinh tế xã hội"
         ],
         "answer": 1,
         "evidenceClauses": [
           1
         ],
-        "explanation": "Cả bốn phương án đều là luận điểm chân chính trong Chương III (TTHCM về CNXH). Câu `(1)` nhấn mạnh trục **động lực con người – khơi dậy tinh thần phấn khởi, tự nguyện tham gia lập nghiệp** để đóng góp xây dựng đất nước nên khớp trực tiếp với quan điểm đem tài dân, sức dân, của dân phục vụ kiến thiết đất nước. Ba phương án nhiễu lệch trục chức năng trong cùng Chương III: lần lượt thuộc *mục tiêu thụ hưởng đời sống*, *bản chất chính trị – làm chủ* và *tính chất, nhịp độ thời kỳ quá độ*."
+        "explanation": "1. Từ bài báo: Câu `(1)` nhấn mạnh tạo động lực, truyền cảm hứng để người dân yên tâm, tin tưởng, phấn khởi tham gia lập nghiệp và phát triển kinh tế tư nhân. 2. Áp dụng TTHCM: Khớp trực tiếp trục động lực tinh thần và tính tự nguyện chủ động của Nhân dân trong Chương III. 3. Loại nhiễu: Ba phương án kia là luận điểm xác thực của Chương III nhưng lệch sang mục tiêu thụ hưởng, làm chủ chính trị và nhịp độ quá độ."
       },
       {
         "id": "POLI202-CL39-Q2",
@@ -705,12 +703,12 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "nha-nuoc-nhan-dan",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Việc đặt yêu cầu điều hành trên cơ sở dữ liệu theo phương châm “6 rõ” và “3 dễ” ở câu `(2)`–`(3)` tiếp nối mục tiêu tạo niềm tin lập nghiệp ở câu `(1)` phản ánh trục quan hệ biện chứng nào?",
+        "question": "Vì sao để giữ được trạng thái nêu ở câu `(1)`, bài viết phải thiết lập ngay bộ công cụ điều hành ở câu `(2)`–`(3)`?",
         "options": [
-          "Thống nhất giữa khuyến khích niềm tin, động lực tự nguyện của Nhân dân với quản trị minh bạch, trách nhiệm giải trình của công quyền",
-          "Thống nhất giữa phát triển nhanh quy mô lực lượng sản xuất hiện đại với tăng cường vai trò định hướng của khu vực kinh tế nhà nước",
-          "Thống nhất giữa tinh thần đoàn kết quốc tế chân chính với giữ vững độc lập, tự chủ và lợi ích chiến lược của dân tộc Việt Nam",
-          "Thống nhất giữa kế thừa truyền thống hiếu học, nhân nghĩa dân tộc với tiếp thu các thành tựu khoa học tiến bộ của nhân loại"
+          "Quản trị minh bạch và rõ trách nhiệm giúp củng cố niềm tin",
+          "Tâm lý phấn khởi tự bền vững không cần giám sát công quyền",
+          "Hệ thống đo lường nhằm hạn chế tự do kinh doanh của dân",
+          "Thước đo dữ liệu thay thế cho tinh thần hợp tác xã hội"
         ],
         "answer": 0,
         "evidenceClauses": [
@@ -718,7 +716,7 @@ window.QUIZ_DATA.tthcm.push(
           2,
           3
         ],
-        "explanation": "Cả bốn phương án đều là quan hệ biện chứng chuẩn trong Giáo trình TTHCM. Câu `(1)` nêu niềm tin “yên tâm, tin tưởng, phấn khởi” của người dân lập nghiệp; câu `(2)`–`(3)` xác lập cơ chế bảo đảm thể chế bằng thước đo dựa trên dữ liệu theo **“6 rõ”** (người, việc, thời gian, sản phẩm, trách nhiệm, thẩm quyền) và **“3 dễ”** (theo dõi, thúc đẩy, đánh giá) — khớp trực tiếp trục **động lực Nhân dân gắn với trách nhiệm giải trình, minh bạch công quyền** (Chương IV). Ba phương án còn lại lệch trục: lần lượt thuộc *LLSX – kinh tế nhà nước*, *đoàn kết quốc tế* và *văn hóa*."
+        "explanation": "1. Từ bài báo: Để người dân yên tâm, tin tưởng lập nghiệp `(1)`, Chính phủ giao xây chỉ số đo lường trên dữ liệu bảo đảm 6 rõ, 3 dễ `(2)`–`(3)`. 2. Áp dụng TTHCM: Theo Chương IV, niềm tin của dân chỉ bền vững khi bộ máy công quyền làm việc khoa học, minh bạch, rõ người rõ việc và chịu trách nhiệm giải trình. 3. Loại nhiễu: Ba phương án sai cắt đứt mối liên hệ giữa niềm tin và thể chế, bóp méo mục đích bộ chỉ số hoặc đối lập dữ liệu với động lực xã hội."
       },
       {
         "id": "POLI202-CL39-Q3",
@@ -727,19 +725,20 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
         "cognitiveLevel": "van-dung",
-        "question": "Đặt trong tiến trình vận dụng sáng tạo tư tưởng Hồ Chí Minh về phát triển công thương nghiệp tư nhân và cải cách điều hành, điểm đổi mới nổi bật ở câu `(3)` và câu `(4)` là gì?",
+        "question": "Đối chiếu yêu cầu ở câu `(3)` và câu `(4)` với tư tưởng Hồ Chí Minh về phát triển sản xuất khoa học, nhận định nào là cách hiểu sai lệch?",
         "options": [
-          "Dùng thước đo “6 rõ, 3 dễ” để chấm năng suất riêng của từng hộ kinh doanh thay cho đánh giá trách nhiệm điều hành của bộ ngành",
-          "Vận động hộ kinh doanh chuyển đổi nhanh sang doanh nghiệp theo định mức hành chính nhằm sớm hoàn thành mục tiêu số lượng năm",
-          "Ưu tiên mở rộng doanh nghiệp đa quốc gia truyền thống trước khi lồng ghép tiêu chí kinh tế số, kinh tế xanh và kinh tế tuần hoàn",
-          "Kết hợp điều hành trên dữ liệu minh bạch với kiến tạo hệ sinh thái nâng tầm hộ kinh doanh gắn chuyển đổi số và kinh tế xanh"
+          "Điều hành dữ liệu giúp theo dõi, thúc đẩy đánh giá thực chất hơn",
+          "Chuyển hóa hộ kinh doanh dựa vào hệ sinh thái hỗ trợ đồng bộ",
+          "Doanh nghiệp vươn toàn cầu phải dựa vào công nghệ, kinh tế xanh",
+          "Thước đo 6 rõ dùng để thay việc đánh giá các bộ ngành"
         ],
         "answer": 3,
         "evidenceClauses": [
+          2,
           3,
           4
         ],
-        "explanation": "Kế thừa chủ trương bảo hộ công thương nghiệp có ích và tinh thần làm việc khoa học của Hồ Chí Minh, câu `(3)` và câu `(4)` sáng tạo khi đặt **quản trị dữ liệu minh bạch** (“6 rõ”, “3 dễ”) song hành với **hệ sinh thái nâng tầm 5 triệu hộ kinh doanh** thành doanh nghiệp lớn, tham gia chuỗi giá trị toàn cầu trên nền KHCN, chuyển đổi số, kinh tế xanh, tuần hoàn. Ba phương án nhiễu đều cài bẫy nửa đúng – nửa sai: đánh tráo đối tượng đo lường của “6 rõ, 3 dễ”, hành chính hóa quá trình chuyển đổi hoặc đảo thứ tự nền tảng công nghệ – xanh ở câu `(4)`."
+        "explanation": "1. Từ bài báo: Câu `(2)`–`(3)` xây chỉ số đo lường việc thực hiện NQ68, các nghị quyết của Chính phủ, Quốc hội và môi trường kinh doanh theo 6 rõ, 3 dễ; câu `(4)` kiến tạo hệ sinh thái nâng tầm hộ kinh doanh. 2. Áp dụng TTHCM: Đòi hỏi kỷ luật, rõ trách nhiệm của cán bộ, cơ quan công quyền khi phục vụ phát triển sản xuất của dân. 3. Loại nhiễu: Ba phương án còn lại chuẩn xác với mạch `(3)`–`(4)`; phương án gán thước đo 6 rõ thay đánh giá bộ ngành đã đánh tráo đối tượng chịu trách nhiệm."
       },
       {
         "id": "POLI202-CL39-Q4",
@@ -747,13 +746,13 @@ window.QUIZ_DATA.tthcm.push(
         "topic": "chuong3",
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
-        "cognitiveLevel": "van-dung",
-        "question": "Dưới góc nhìn Tư tưởng Hồ Chí Minh về động lực Nhân dân, quản trị nhà nước và kinh tế nhiều thành phần, nhận định nào đánh tráo bản chất lý luận so với mạch logic đoạn `(1)`–`(4)`?",
+        "cognitiveLevel": "van-dung-cao",
+        "question": "Để hiện thực hóa hệ sinh thái quy mô nêu ở câu `(4)` đúng tinh thần cải cách của bài viết, cách làm nào hợp lý nhất?",
         "options": [
-          "Câu (1) nhấn mạnh củng cố niềm tin xã hội để người dân yên tâm, chủ động tham gia phát triển khu vực kinh tế tư nhân hợp pháp",
-          "Câu (2) và (3) chuyển hóa chủ trương Nghị quyết 68 thành công cụ đo lường dựa trên dữ liệu, phân rõ trách nhiệm và thẩm quyền",
-          "Câu (1) khẳng định tinh thần phấn khởi lập nghiệp tự thân tạo nên hệ sinh thái bền vững mà ít cần cơ chế đo lường ở câu (3)",
-          "Câu (4) nêu lộ trình nâng tầm quy mô từ hộ kinh doanh tới doanh nghiệp tham gia chuỗi giá trị toàn cầu dựa trên công nghệ, kinh tế xanh"
+          "Giao định mức hành chính ép hộ kinh doanh chuyển đổi thật nhanh",
+          "Mở rộng doanh nghiệp lớn trước rồi mới tính kinh tế xanh",
+          "Quản trị minh bạch gắn hỗ trợ chuyển đổi số và xanh",
+          "Nặng cổ vũ tinh thần lập nghiệp, giảm đánh giá qua dữ liệu"
         ],
         "answer": 2,
         "evidenceClauses": [
@@ -762,7 +761,7 @@ window.QUIZ_DATA.tthcm.push(
           3,
           4
         ],
-        "explanation": "Cả bốn phương án đều dùng văn phong học thuật trung tính và bám sát từng câu `(1)`–`(4)`. Nhận định tách câu `(1)` khỏi câu `(3)` theo hướng “tinh thần phấn khởi lập nghiệp tự thân tạo nên hệ sinh thái bền vững mà ít cần cơ chế đo lường” là **đánh tráo bản chất lý luận**: vế đầu giữ đúng ý câu `(1)`, nhưng vế sau phủ nhận vai trò thiết yếu của bộ thước đo dữ liệu minh bạch “6 rõ”, “3 dễ” ở câu `(2)`–`(3)` vốn là bảo đảm thể chế tạo dựng niềm tin đó. Ba nhận định còn lại về câu `(1)`, `(2)`–`(3)` và `(4)` đều chuẩn xác."
+        "explanation": "1. Từ bài báo: Toàn đoạn gắn niềm tin lập nghiệp `(1)`, điều hành dữ liệu minh bạch 6 rõ, 3 dễ `(2)`–`(3)` và hệ sinh thái nâng tầm 5 triệu hộ kinh doanh dựa trên KHCN, CĐS, kinh tế số, xanh, tuần hoàn `(4)`. 2. Áp dụng TTHCM: Kết hợp động lực tự nguyện của Nhân dân với cải cách quản lý khoa học, chống bệnh mệnh lệnh hình thức. 3. Loại nhiễu: Các phương án sai rơi vào mệnh lệnh hành chính, tách quy mô khỏi chất lượng xanh – số hoặc bỏ rơi cơ chế đo lường."
       }
     ]
   },
@@ -792,19 +791,18 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "doi-tuong-pp-y-nghia",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Cách chọn mô hình thí điểm tại Điện Biên ở câu `(1)` làm “mô hình tham chiếu để hoàn thiện chính sách ở cấp quốc gia” gắn đổi mới tư duy quản lý ở câu `(4)` vận dụng trực tiếp nguyên tắc phương pháp luận nào trong Tư tưởng Hồ Chí Minh?",
+        "question": "Cách bài viết đặt vai trò của mô hình thí điểm tại câu `(1)` vận dụng trực tiếp nguyên tắc phương pháp luận nào trong môn Tư tưởng Hồ Chí Minh?",
         "options": [
-          "Quan điểm toàn diện và hệ thống đòi hỏi đặt mỗi sự kiện trong tổng thể mối liên hệ tác động qua lại của đời sống xã hội",
-          "Quan điểm lịch sử – cụ thể yêu cầu xem xét mỗi luận điểm lý luận gắn chặt với điều kiện không gian, thời gian ra đời của nó",
-          "Quan điểm kế thừa và phát triển hướng tới bảo tồn giá trị cốt lõi đồng thời bổ sung nội hàm trước yêu cầu thực tiễn mới",
-          "Thống nhất lý luận với thực tiễn, lấy kiểm nghiệm từ mô hình thực tế làm căn cứ tổng kết để hoàn thiện đường lối, chính sách"
+          "Toàn diện và hệ thống trong việc phân tích các mặt đời sống xã hội",
+          "Lịch sử cụ thể đòi hỏi gắn luận điểm với hoàn cảnh phát sinh ra nó",
+          "Thống nhất lý luận với thực tiễn, tổng kết kiểm nghiệm để hoàn thiện luật",
+          "Kế thừa và phát triển những giá trị cốt lõi trước bối cảnh lịch sử mới"
         ],
-        "answer": 3,
+        "answer": 2,
         "evidenceClauses": [
-          1,
-          4
+          1
         ],
-        "explanation": "Cả bốn phương án đều là nguyên tắc phương pháp luận chuẩn trong Chương I (Giáo trình TTHCM). Câu `(1)` dùng câu điều kiện “Nếu thành công, mô hình tại Điện Biên có thể trở thành mô hình tham chiếu để hoàn thiện chính sách ở cấp quốc gia” kết hợp đổi mới tư duy quản lý ở câu `(4)` — khớp trực tiếp trục **thống nhất giữa lý luận và thực tiễn** (tổng kết thí điểm thực tế để bổ sung, hoàn thiện chính sách). Ba phương án nhiễu lệch trục trong cùng Chương I: lần lượt thuộc *toàn diện – hệ thống*, *lịch sử – cụ thể* và *kế thừa – phát triển*."
+        "explanation": "1. Từ bài báo: Câu `(1)` nêu nếu thành công, mô hình tại Điện Biên sẽ làm tham chiếu để hoàn thiện chính sách ở cấp quốc gia về kinh tế không gian tầm thấp. 2. Áp dụng TTHCM: Khớp trực tiếp nguyên tắc thống nhất lý luận với thực tiễn (Ch. I) — lấy kết quả thí điểm thực tế làm căn cứ tổng kết và hoàn thiện thể chế. 3. Loại nhiễu: Ba phương án kia đều là nguyên tắc phương pháp luận đúng trong Chương I nhưng lệch sang toàn diện, lịch sử – cụ thể và kế thừa – phát triển."
       },
       {
         "id": "POLI202-CL40-Q2",
@@ -813,20 +811,20 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Sự kết nối giữa yêu cầu tìm kiếm động lực tăng trưởng hai con số giai đoạn 2026–2030 ở câu `(2)` với đổi mới tư duy quản lý, tạo không gian cho công nghệ mới ở câu `(4)` phản ánh trục quan hệ biện chứng nào?",
+        "question": "Sự kết nối giữa bài toán mục tiêu ở câu `(2)` với đòi hỏi đổi mới nêu tại câu `(4)` làm sáng tỏ mối quan hệ nào?",
         "options": [
-          "Thống nhất giữa phát triển nhanh sức sản xuất công nghiệp với bảo đảm công bằng, bình đẳng trong tiếp cận y tế và giáo dục",
-          "Thống nhất giữa kiên định mục tiêu độc lập dân tộc với mềm dẻo, linh hoạt trong sách lược đối ngoại theo từng hoàn cảnh lịch sử",
-          "Thống nhất giữa chủ động mở không gian sáng tạo cho động lực mới với kiểm soát rủi ro thông qua hoàn thiện thể chế quản lý phù hợp",
-          "Thống nhất giữa bồi dưỡng tinh thần yêu nước, lòng tự hào dân tộc với tiếp thu có chọn lọc tri thức khoa học tiên tiến nhân loại"
+          "Mở không gian động lực mới gắn kiểm soát bằng thể chế",
+          "Phát triển công nghiệp nặng tách khỏi bảo đảm an sinh vùng cao",
+          "Kiên định độc lập gắn mềm dẻo sách lược trong quan hệ đối ngoại",
+          "Gìn giữ tinh thần yêu nước gắn tiếp thu tri thức nhân loại"
         ],
-        "answer": 2,
+        "answer": 0,
         "evidenceClauses": [
           1,
           2,
           4
         ],
-        "explanation": "Cả bốn phương án đều là quan hệ biện chứng chuẩn trong Giáo trình TTHCM. Khát vọng tăng trưởng hai con số đòi hỏi mở không gian cho lĩnh vực tiềm năng như kinh tế không gian tầm thấp `(2)`, `(4)`, đồng thời cách làm “thử nghiệm có kiểm soát” làm mô hình tham chiếu `(1)` giữ vững khả năng kiểm soát rủi ro và hoàn thiện thể chế — khớp trực tiếp trục **khuyến khích sáng tạo gắn quản lý thể chế phù hợp**. Ba phương án còn lại lệch trục: lần lượt thuộc *an sinh – công nghiệp*, *chiến lược – sách lược đối ngoại* và *yêu nước – tinh hoa nhân loại*."
+        "explanation": "1. Từ bài báo: Mục tiêu tăng trưởng 2 con số giai đoạn 2026–2030 cần động lực mới `(2)`, nên cần đổi mới tư duy quản lý mở không gian `(4)` nhưng theo cách thử nghiệm có kiểm soát `(1)`. 2. Áp dụng TTHCM: Giải quyết biện chứng giữa khuyến khích sáng tạo phát triển và giữ vững quản lý nhà nước hiệu quả, vừa mở đường vừa tránh nóng vội mất kiểm soát. 3. Loại nhiễu: Ba phương án còn lại đều mang cấu trúc học thuật chuẩn nhưng lệch sang công nghiệp – an sinh, đối ngoại và văn hóa."
       },
       {
         "id": "POLI202-CL40-Q3",
@@ -835,12 +833,12 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
         "cognitiveLevel": "van-dung",
-        "question": "Điểm phát triển sáng tạo trong tư duy quản lý nhà nước theo tinh thần Nghị quyết 57 được thể hiện qua mô hình thử nghiệm có kiểm soát ở đoạn `(1)`–`(4)` là gì?",
+        "question": "So sánh mô hình quản lý được mô tả qua cả bốn câu `(1)`–`(4)` với lối làm cũ, nhận định nào đánh tráo tinh thần của nghị quyết nêu ở câu `(3)`?",
         "options": [
-          "Áp dụng đồng loạt kinh tế không gian tầm thấp trên cả nước ngay từ đầu nhằm sớm hiện thực hóa mục tiêu tăng trưởng hai con số",
-          "Chuyển từ tư duy chờ khung pháp lý đầy đủ sang thí điểm có kiểm soát, vừa khuyến khích đổi mới vừa tạo dữ liệu hoàn thiện chính sách",
-          "Giữ nguyên các quy chuẩn quản lý hành chính hiện hành để bảo đảm ổn định trước khi cân nhắc cho mô hình mới hoạt động tại địa phương",
-          "Xem kinh tế không gian tầm thấp là lĩnh vực đặc thù miền núi, nằm ngoài tầm định hướng chiến lược chung của Nghị quyết 57-NQ/TW"
+          "Chuyển từ chờ luật sang vừa thí điểm vừa hoàn thiện thể chế",
+          "Gỡ chuẩn kiểm soát an toàn cho công nghệ tự vận hành",
+          "Tìm động lực mới ở lĩnh vực tiềm năng phục vụ tăng trưởng",
+          "Gắn kết sáng kiến địa phương với đột phá khoa học công nghệ"
         ],
         "answer": 1,
         "evidenceClauses": [
@@ -849,7 +847,7 @@ window.QUIZ_DATA.tthcm.push(
           3,
           4
         ],
-        "explanation": "Vận dụng tác phong thí điểm, tổng kết thực tiễn của Hồ Chí Minh trong bối cảnh công nghệ biến đổi nhanh, câu `(1)`–`(4)` đổi mới tư duy quản lý từ bị động chờ luật sang **tạo không gian thử nghiệm có kiểm soát** để vừa mở đường cho động lực tăng trưởng mới `(2)`, `(4)`, vừa cung cấp bằng chứng hoàn thiện chính sách quốc gia `(1)`. Ba phương án nhiễu đều lệch bản chất: triển khai đồng loạt bỏ qua bước tham chiếu ở câu `(1)`; giữ quy chuẩn cũ cản trở “tạo không gian” ở câu `(4)`; tách khỏi Nghị quyết 57 trái câu `(3)`."
+        "explanation": "1. Từ bài báo: Câu `(4)` yêu cầu đổi mới tư duy quản lý, tạo không gian thuận lợi, đặt trong khung thí điểm tham chiếu ở `(1)` — tức là thử nghiệm có kiểm soát. 2. Áp dụng TTHCM: Đổi mới quản lý là nâng tính linh hoạt và sát thực tiễn chứ tuyệt đối không buông lỏng kỷ cương, an toàn của Nhà nước. 3. Loại nhiễu: Ba phương án kia phản ánh đúng mạch `(1)`–`(4)`; phương án gỡ chuẩn an toàn đánh tráo đổi mới quản lý thành thả nổi."
       },
       {
         "id": "POLI202-CL40-Q4",
@@ -857,22 +855,22 @@ window.QUIZ_DATA.tthcm.push(
         "topic": "chuong3",
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
-        "cognitiveLevel": "van-dung",
-        "question": "Dưới góc nhìn Tư tưởng Hồ Chí Minh về lý luận gắn với thực tiễn và đổi mới tư duy quản lý, nhận định nào sau đây đánh tráo bản chất lý luận so với mạch logic đoạn `(1)`–`(4)`?",
+        "cognitiveLevel": "van-dung-cao",
+        "question": "Với lĩnh vực kinh tế mới nêu ở câu `(2)`, lộ trình chính sách nào thận trọng và sáng tạo nhất theo tinh thần câu `(1)`–`(4)`?",
         "options": [
-          "Câu (4) đòi hỏi gỡ bỏ các chuẩn mực kiểm soát an toàn của Nhà nước để công nghệ mới tự vận hành theo nhu cầu thị trường ở câu (2)",
-          "Câu (1) phản ánh quy trình khái quát khoa học khi xem kết quả mô hình Điện Biên là cơ sở tham chiếu hoàn thiện thể chế quốc gia",
-          "Câu (2) lý giải yêu cầu tìm kiếm động lực tăng trưởng mới như kinh tế không gian tầm thấp nhằm phục vụ mục tiêu giai đoạn 2026–2030",
-          "Câu (3) đặt sáng kiến thí điểm của địa phương trong sự phù hợp và nhất quán với định hướng đột phá của Nghị quyết 57-NQ/TW"
+          "Triển khai đồng loạt toàn quốc ngay để đạt tăng trưởng hai con số",
+          "Giữ nguyên quy chuẩn hành chính cũ nhằm tránh phát sinh rủi ro",
+          "Xem đây là mô hình riêng vùng núi, tách khỏi định hướng chung",
+          "Thí điểm có kiểm soát rồi tổng kết thành chính sách quốc gia"
         ],
-        "answer": 0,
+        "answer": 3,
         "evidenceClauses": [
           1,
           2,
           3,
           4
         ],
-        "explanation": "Cả bốn phương án đều dùng cú pháp học thuật song song và bám sát từng câu `(1)`–`(4)`. Nhận định cho rằng câu `(4)` “đòi hỏi gỡ bỏ các chuẩn mực kiểm soát an toàn của Nhà nước” là **đánh tráo bản chất lý luận**: Nghị quyết yêu cầu “đổi mới tư duy quản lý, tạo không gian và điều kiện thuận lợi”, tức là chuyển sang quản lý linh hoạt, hiệu quả hơn (**thử nghiệm có kiểm soát**), chứ không buông lỏng kỷ cương an toàn nhà nước. Ba nhận định còn lại về câu `(1)`, câu `(2)` và câu `(3)` đều khớp chặt cả ngữ liệu lẫn lý luận."
+        "explanation": "1. Từ bài báo: Bài viết đặt mô hình Điện Biên làm bước tham chiếu `(1)` phục vụ mục tiêu tăng trưởng mới `(2)`, phù hợp tinh thần đổi mới tư duy quản lý của NQ57 `(3)`–`(4)`. 2. Áp dụng TTHCM: Vận dụng phương châm làm từng bước vững chắc, tổng kết thực tiễn trước khi phổ biến rộng rãi, tránh cả chủ quan nóng vội lẫn bảo thủ trì trệ. 3. Loại nhiễu: Các phương án sai mắc bệnh nóng vội đồng loạt, bảo thủ kìm hãm đổi mới hoặc cắt đứt mối liên hệ với chiến lược quốc gia."
       }
     ]
   },
@@ -902,18 +900,18 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "co-so-thuc-tien",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Cách nhận định khoa học, công nghệ là “yếu tố quyết định phát triển của các quốc gia” và “thời cơ tốt nhất để nước ta phát triển giàu mạnh, hùng cường” ở câu `(3)` vận dụng trực tiếp bài học tư duy nào trong quá trình hình thành Tư tưởng Hồ Chí Minh?",
+        "question": "Cách câu `(3)` định vị vai trò của công nghệ trong tương quan toàn cầu gợi nhắc bài học tư duy nào từ quá trình hình thành tư tưởng Hồ Chí Minh?",
         "options": [
-          "Kế thừa truyền thống yêu nước, nhân nghĩa và ý chí tự cường của dân tộc làm động lực tinh thần vượt qua thử thách lịch sử",
-          "Nhạy bén nhận diện đúng quy luật vận động của thời đại mới để chủ động nắm bắt thời cơ chiến lược phục vụ sự phát triển dân tộc",
-          "Tiếp thu có chọn lọc hạt nhân hợp lý trong các học thuyết triết học phương Đông và tư tưởng dân chủ tiến bộ của nhân loại",
-          "Khảo sát thực tiễn phong trào công nhân và thuộc địa thế giới để xác lập con đường cách mạng vô sản phù hợp với Việt Nam"
+          "Phát huy lòng yêu nước và ý chí tự cường vượt thử thách",
+          "Tiếp thu hạt nhân hợp lý trong các học thuyết triết học phương Đông",
+          "Nhạy bén nhận diện thời đại để chủ động nắm bắt thời cơ mới",
+          "Khảo sát phong trào công nhân thuộc địa để chọn đường cách mạng"
         ],
-        "answer": 1,
+        "answer": 2,
         "evidenceClauses": [
           3
         ],
-        "explanation": "Cả bốn phương án đều là bài học, cơ sở chân chính trong Chương II (Cơ sở, quá trình hình thành TTHCM). Câu `(3)` đánh giá xu thế chung của thế giới (“yếu tố quyết định phát triển của các quốc gia”) để xác lập “thời cơ tốt nhất” cho Việt Nam trong kỷ nguyên vươn mình — khớp sát nhất trục **nhạy bén nắm bắt xu thế thời đại và thời cơ chiến lược**. Ba phương án nhiễu lệch trục trong cùng Chương II: lần lượt thuộc *truyền thống dân tộc*, *tinh hoa văn hóa nhân loại* và *tìm đường cứu nước giai đoạn 1911–1920*."
+        "explanation": "1. Từ bài báo: Câu `(3)` đánh giá KHCN, ĐMST, CĐS là yếu tố quyết định phát triển của các quốc gia, từ đó xác định thời cơ tốt nhất cho nước ta trong kỷ nguyên vươn mình. 2. Áp dụng TTHCM: Tương đồng bài học phương pháp tư duy trong Chương II — luôn nhạy bén nắm bắt quy luật, xu thế thời đại để xác định cơ hội chiến lược cho dân tộc. 3. Loại nhiễu: Ba phương án còn lại đúng Chương II nhưng lệch sang truyền thống dân tộc, tinh hoa phương Đông và hành trình 1911–1920."
       },
       {
         "id": "POLI202-CL41-Q2",
@@ -922,19 +920,19 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Cấu trúc lập luận chuyển từ câu `(3)` (“điều kiện tiên quyết, thời cơ tốt nhất”) sang câu `(4)` (lực lượng sản xuất hiện đại, quan hệ sản xuất, quản trị quốc gia, ngăn tụt hậu) phản ánh trục quan hệ biện chứng nào?",
+        "question": "Mạch logic chuyển từ câu `(3)` sang câu `(4)` làm rõ quan hệ biện chứng giữa hai khâu nào?",
         "options": [
-          "Thống nhất giữa nhận diện đúng thời cơ lịch sử với chuyển hóa thành đột phá đồng bộ trên các mặt kinh tế, thể chế và quản trị",
-          "Thống nhất giữa giữ vững bản sắc văn hóa dân tộc tiên tiến với xây dựng môi trường đạo đức cách mạng trong sáng cho thế hệ trẻ",
-          "Thống nhất giữa phát huy vai trò nòng cốt của Mặt trận dân tộc với mở rộng đoàn kết cùng phong trào tiến bộ trên thế giới",
-          "Thống nhất giữa nâng cao trình độ học vấn phổ thông cho người dân với thực hiện phân phối thu nhập công bằng theo lao động"
+          "Phát triển văn hóa tiên tiến gắn rèn luyện đạo đức thế hệ trẻ",
+          "Củng cố khối đại đoàn kết trong nước gắn mở rộng mặt trận thế giới",
+          "Nhận diện đúng thời cơ gắn chuyển hóa thành đột phá đồng bộ",
+          "Nâng trình độ học vấn phổ thông gắn phân phối thu nhập theo lao động"
         ],
-        "answer": 0,
+        "answer": 2,
         "evidenceClauses": [
           3,
           4
         ],
-        "explanation": "Cả bốn phương án đều là quan hệ biện chứng chuẩn trong Giáo trình TTHCM. Câu `(3)` xác lập **nhận thức chiến lược về thời cơ**, còn câu `(4)` chuyển hóa nhận thức đó thành **định hướng hành động đột phá đồng bộ** tác động lên lực lượng sản xuất hiện đại, quan hệ sản xuất, phương thức quản trị quốc gia và mục tiêu ngăn tụt hậu. Ba phương án còn lại lệch trục: lần lượt thuộc *văn hóa – đạo đức* (Chương VI), *đại đoàn kết – quốc tế* (Chương V) và *học vấn – phân phối* (Chương III/VI)."
+        "explanation": "1. Từ bài báo: Câu `(3)` nêu nhận định thời cơ và điều kiện tiên quyết, còn câu `(4)` cụ thể hóa thành quan điểm chỉ đạo đột phá tác động tới LLSX, QHSX, quản trị quốc gia và chống tụt hậu. 2. Áp dụng TTHCM: Biến nhận thức thời cơ thành hiện thực đòi hỏi chuyển hóa thành hệ giải pháp hành động đồng bộ trên nhiều lĩnh vực. 3. Loại nhiễu: Ba phương án kia là cặp quan hệ đúng trong giáo trình nhưng lệch sang văn hóa – đạo đức, đoàn kết và học vấn – phân phối."
       },
       {
         "id": "POLI202-CL41-Q3",
@@ -943,19 +941,21 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
         "cognitiveLevel": "van-dung",
-        "question": "Điểm phát triển sáng tạo mới nổi bật nhất trong quan điểm định hướng của Nghị quyết 57-NQ/TW ở câu `(3)` và câu `(4)` là gì?",
+        "question": "Khi đối chiếu ý nghĩa thực chất của câu `(3)` và câu `(4)` với thói quen bệnh hình thức mà Hồ Chí Minh phê phán, nhận định nào là sai lệch?",
         "options": [
-          "Đưa trình tự lắng nghe tham luận và phát biểu kết luận tại hội nghị sơ kết lên làm thước đo hiệu quả triển khai Nghị quyết",
-          "Đẩy nhanh phát triển lực lượng sản xuất số trong khi giữ nguyên phương thức quản trị quốc gia cũ để bảo đảm ổn định lâu dài",
-          "Định vị khoa học, công nghệ và chuyển đổi số là điều kiện tiên quyết, đột phá hàng đầu gắn đồng bộ từ sản xuất tới quản trị",
-          "Xem nhiệm vụ ngăn chặn nguy cơ tụt hậu là khâu phòng ngừa riêng biệt, đứng bên lề khát vọng đưa đất nước phát triển hùng cường"
+          "Coi trình tự nghi thức hội nghị là thước đo hiệu quả thực hiện",
+          "Nhìn nhận công nghệ là điều kiện tiên quyết để đất nước hùng cường",
+          "Gắn phát triển lực lượng sản xuất hiện đại với đổi mới quản trị",
+          "Đặt nhiệm vụ ngăn tụt hậu song hành mục tiêu phát triển bứt phá"
         ],
-        "answer": 2,
+        "answer": 0,
         "evidenceClauses": [
+          1,
+          2,
           3,
           4
         ],
-        "explanation": "Phát triển sáng tạo tư tưởng Hồ Chí Minh về vai trò khoa học – kỹ thuật trong xây dựng đất nước, câu `(3)` và câu `(4)` nâng tầm khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số thành **điều kiện tiên quyết, thời cơ tốt nhất, đột phá quan trọng hàng đầu** tác động xuyên suốt lực lượng sản xuất, quan hệ sản xuất và quản trị quốc gia. Ba phương án nhiễu đều bóp méo tinh vi: nhầm thủ tục hội nghị `(1)`–`(2)` thành thước đo, đi ngược yêu cầu đổi mới quản trị ở câu `(4)` hoặc cắt rời hai vế liên hoàn trong câu `(4)`."
+        "explanation": "1. Từ bài báo: Hai câu `(1)`–`(2)` chỉ mô tả trình tự nghi thức hội nghị sơ kết; nội dung cốt lõi tạo bước đột phá nằm ở quan điểm chỉ đạo tại `(3)`–`(4)`. 2. Áp dụng TTHCM: Phải chống bệnh hình thức, đánh giá hiệu quả bằng kết quả thực tiễn chứ không nhầm lẫn thủ tục họp hành với thành tựu triển khai. 3. Loại nhiễu: Ba phương án còn lại trung thành nội dung câu `(3)`–`(4)`; phương án nhầm thủ tục hội nghị làm thước đo trái với tinh thần thực chất."
       },
       {
         "id": "POLI202-CL41-Q4",
@@ -963,22 +963,20 @@ window.QUIZ_DATA.tthcm.push(
         "topic": "chuong3",
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
-        "cognitiveLevel": "van-dung",
-        "question": "Dưới góc nhìn Tư tưởng Hồ Chí Minh về nắm bắt thời cơ, xây dựng chủ nghĩa xã hội và tránh bệnh hình thức, nhận định nào đánh tráo bản chất lý luận so với mạch logic đoạn `(1)`–`(4)`?",
+        "cognitiveLevel": "van-dung-cao",
+        "question": "Dựa vào tính liên hoàn giữa các vế ở câu `(4)`, kết luận chỉ đạo nào đúng đắn nhất trong bối cảnh câu `(3)`?",
         "options": [
-          "Câu (1) và (2) mô tả trình tự tổ chức hội nghị sơ kết toàn quốc nhằm lắng nghe thực tiễn các bộ ngành và thống nhất kết luận",
-          "Câu (3) xác lập vị thế chiến lược của khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số như thời cơ lớn của kỷ nguyên mới",
-          "Câu (4) cụ thể hóa đột phá thành chuỗi tác động gắn kết lực lượng sản xuất, quan hệ sản xuất, quản trị quốc gia và chống tụt hậu",
-          "Câu (3) khẳng định thành quả công nghệ thế giới tự động hoàn thiện quan hệ sản xuất mà ít cần đổi mới quản trị ở câu (4)"
+          "Thành quả công nghệ thế giới tự động hoàn thiện quan hệ sản xuất",
+          "Đẩy nhanh lực lượng sản xuất số nhưng giữ nguyên quản trị cũ",
+          "Tách riêng ngăn tụt hậu khỏi mục tiêu xây đất nước hùng cường",
+          "Đồng bộ đổi mới sản xuất và quản trị để nắm thời cơ"
         ],
         "answer": 3,
         "evidenceClauses": [
-          1,
-          2,
           3,
           4
         ],
-        "explanation": "Cả bốn phương án đều dùng văn phong học thuật trung tính và bám sát từng câu `(1)`–`(4)`. Nhận định suy diễn câu `(3)` rằng công nghệ thế giới “tự động hoàn thiện quan hệ sản xuất mà ít cần đổi mới quản trị ở câu `(4)`” là **đánh tráo bản chất lý luận**: thời cơ chỉ biến thành sức mạnh thực tế khi đi kèm hành động chủ động của hệ thống chính trị theo quan điểm **đột phá đồng bộ** ở câu `(4)` (phát triển LLSX, hoàn thiện QHSX, đổi mới quản trị). Ba nhận định còn lại về câu `(1)`–`(2)`, câu `(3)` và câu `(4)` đều chuẩn xác."
+        "explanation": "1. Từ bài báo: Câu `(3)` nêu thời cơ tốt nhất, câu `(4)` nối liền phát triển LLSX hiện đại, hoàn thiện QHSX, đổi mới quản trị quốc gia, phát triển KT-XH và ngăn tụt hậu. 2. Áp dụng TTHCM: Thời cơ không tự biến thành kết quả nếu thiếu hành động chủ động, đồng bộ giữa kinh tế, quan hệ xã hội và quản trị nhà nước. 3. Loại nhiễu: Các phương án sai rơi vào thụ động ỷ lại công nghệ ngoại, bảo thủ giữ quản trị cũ hoặc chia cắt hai vế mục tiêu."
       }
     ]
   },
@@ -1008,20 +1006,20 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "doi-tuong-pp-y-nghia",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Cách đoạn trích ghi nhận tăng trưởng 6,3%/năm cao hơn bình quân chung ở câu `(1)` đồng thời thẳng thắn nêu yếu kém về công nghệ, năng suất và thu nhập ở câu `(4)`–`(5)` vận dụng trực tiếp nguyên tắc phương pháp luận nào trong Tư tưởng Hồ Chí Minh?",
+        "question": "Cách đoạn trích đặt số liệu ở câu `(1)` cạnh đánh giá hạn chế ở câu `(4)`–`(5)` vận dụng trực tiếp nguyên tắc phương pháp luận nào?",
         "options": [
-          "Quan điểm lịch sử – cụ thể yêu cầu xem xét từng hiện tượng kinh tế gắn với điều kiện và mốc thời gian phát triển xác định",
-          "Thống nhất tính đảng và tính khoa học nhằm bảo đảm mọi nhận định lý luận phù hợp với định hướng chính trị của giai cấp công nhân",
-          "Quan điểm khách quan, toàn diện đòi hỏi nhìn nhận trung thực cả thành tựu đạt được lẫn những điểm nghẽn, yếu kém thực tế",
-          "Quan điểm phát triển hướng tới việc dự báo đúng những bước chuyển tiếp theo của sự vật thay vì dừng lại ở trạng thái trước mắt"
+          "Quan điểm khách quan, toàn diện, nhìn rõ cả thành tựu lẫn yếu kém",
+          "Quan điểm lịch sử cụ thể khi gắn sự kiện với mốc thời gian riêng",
+          "Thống nhất tính đảng và tính khoa học trong phân tích lý luận",
+          "Quan điểm phát triển tập trung dự báo các bước chuyển tương lai"
         ],
-        "answer": 2,
+        "answer": 0,
         "evidenceClauses": [
           1,
           4,
           5
         ],
-        "explanation": "Cả bốn phương án đều là nguyên tắc phương pháp luận chuẩn trong Chương I (Giáo trình TTHCM). Đoạn trích không tô hồng hay phủ nhận thành tựu: ghi nhận khách quan tăng trưởng 6,3%/năm so với 5,48%/năm ở câu `(1)`, đồng thời thẳng thắn đối diện hiệu quả, công nghệ, năng suất, thu nhập thấp ở câu `(4)`–`(5)` — khớp trực tiếp trục **quan điểm khách quan, toàn diện**. Ba phương án nhiễu lệch trục trong cùng Chương I: lần lượt thuộc *lịch sử – cụ thể*, *tính đảng – tính khoa học* và *quan điểm phát triển – dự báo*."
+        "explanation": "1. Từ bài báo: Câu `(1)` ghi nhận tăng trưởng 6,3%/năm cao hơn mức chung 5,48%/năm, nhưng câu `(4)`–`(5)` thẳng thắn chỉ ra hiệu quả, công nghệ, NSLĐ, thu nhập thấp nhất, có dấu hiệu hụt hơi. 2. Áp dụng TTHCM: Phản ánh trực tiếp nguyên tắc khách quan, toàn diện (Ch. I) — không tô hồng cũng không phủ nhận, đánh giá trung thực cả hai mặt. 3. Loại nhiễu: Ba phương án còn lại đều là nguyên tắc đúng trong Chương I nhưng lệch trọng tâm."
       },
       {
         "id": "POLI202-CL42-Q2",
@@ -1030,19 +1028,19 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 2,
         "cognitiveLevel": "thong-hieu",
-        "question": "Việc câu `(3)` đặt các mục tiêu quy mô (2 triệu doanh nghiệp, 84–85% lao động) cạnh mục tiêu chất lượng (năng suất tăng 8,5–9,5%/năm, ít nhất 20 doanh nghiệp lớn tham gia chuỗi giá trị toàn cầu) nhằm khắc phục hạn chế ở câu `(5)` phản ánh trục quan hệ biện chứng nào?",
+        "question": "Mục đích việc câu `(3)` ghép nhóm chỉ tiêu quy mô cạnh nhóm chỉ tiêu năng suất, chuỗi toàn cầu nhằm giải quyết mâu thuẫn nào ở câu `(5)`?",
         "options": [
-          "Thống nhất giữa bồi dưỡng đời sống tinh thần phong phú của Nhân dân với giữ gìn truyền thống đạo đức cần, kiệm, liêm, chính",
-          "Thống nhất giữa mở rộng khối đại đoàn kết trong Mặt trận dân tộc với tăng cường kỷ luật, kỷ cương trong bộ máy quản lý nhà nước",
-          "Thống nhất giữa củng cố năng lực quốc phòng – an ninh trên đất liền với bảo vệ vững chắc chủ quyền biển, đảo của Tổ quốc",
-          "Thống nhất giữa mở rộng quy mô số lượng lực lượng sản xuất với nâng cao chất lượng công nghệ, năng suất lao động và sức cạnh tranh"
+          "Xây dựng đời sống tinh thần gắn rèn đạo đức cần kiệm liêm chính",
+          "Mở rộng quy mô sản xuất gắn nâng chất lượng và sức cạnh tranh",
+          "Củng cố quốc phòng đất liền đi đôi bảo vệ chủ quyền biển đảo",
+          "Phát huy đoàn kết Mặt trận gắn tăng cường kỷ luật bộ máy chung"
         ],
-        "answer": 3,
+        "answer": 1,
         "evidenceClauses": [
           3,
           5
         ],
-        "explanation": "Cả bốn phương án đều là quan hệ biện chứng chuẩn trong Giáo trình TTHCM. Câu `(3)` gắn liền hai nhóm thước đo — mở rộng **lượng** (2 triệu doanh nghiệp, 55–58% GDP, 84–85% lao động) và bứt phá **chất** (năng suất tăng 8,5–9,5%/năm, ít nhất 20 doanh nghiệp lớn vươn ra chuỗi giá trị toàn cầu) — để trị đúng dấu hiệu “hụt hơi” về công nghệ, hiệu quả, năng suất ở câu `(5)`. Ba phương án còn lại lệch trục: lần lượt thuộc *văn hóa – đạo đức* (Chương VI), *đoàn kết – kỷ cương* (Chương IV–V) và *quốc phòng – chủ quyền*."
+        "explanation": "1. Từ bài báo: Câu `(3)` nêu đồng thời 2 triệu DN, 84–85% lao động (lượng) và NSLĐ tăng 8,5–9,5%/năm, ít nhất 20 DN lớn vào chuỗi toàn cầu (chất) để xử lý tình trạng hụt hơi công nghệ, năng suất ở câu `(5)`. 2. Áp dụng TTHCM: Nâng cao năng suất lao động là yếu tố cốt lõi quyết định sự phát triển bền vững của chế độ mới (Ch. III). 3. Loại nhiễu: Ba phương án kia đúng lý thuyết nhưng lệch sang văn hóa – đạo đức, quốc phòng và Mặt trận – kỷ luật."
       },
       {
         "id": "POLI202-CL42-Q3",
@@ -1051,22 +1049,21 @@ window.QUIZ_DATA.tthcm.push(
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
         "cognitiveLevel": "van-dung",
-        "question": "Điểm vận dụng sáng tạo và bám sát thực tiễn của Nghị quyết 68-NQ/TW khi xác lập mục tiêu đến năm 2030 ở câu `(2)`–`(3)` trước thực trạng nêu tại câu `(4)`–`(5)` là gì?",
+        "question": "Nếu có nhận định dựa vào số liệu câu `(1)` để suy ra khu vực này đã khắc phục xong điểm yếu ở câu `(5)`, phản biện nào chuẩn xác nhất?",
         "options": [
-          "Không dừng ở tốc độ tăng trưởng cao hơn bình quân mà đặt đồng bộ mục tiêu mở rộng quy mô, bứt phá năng suất và chuỗi giá trị toàn cầu",
-          "Ưu tiên hỗ trợ thủ tục thành lập doanh nghiệp mới để đạt sớm tỷ lệ 20 doanh nghiệp trên 1.000 dân trước khi nâng cấp trình độ công nghệ",
-          "Dựa vào tỷ trọng đóng góp 55–58% GDP dự kiến để giữ nguyên sản xuất thâm dụng lao động nhằm bảo đảm mức việc làm 84–85% lực lượng",
-          "Lấy mức tăng trưởng 6,3%/năm giai đoạn 2011–2024 làm căn cứ khẳng định khu vực tư nhân đã dẫn đầu về hiệu quả và thu nhập lao động"
+          "Tăng trưởng cao hơn chưa phản ánh chất lượng công nghệ và năng suất",
+          "Mức 5,48%/năm cho thấy nền kinh tế đang suy thoái trên mọi lĩnh vực",
+          "Nghị quyết 68 chủ trương gác mục tiêu năng suất để tăng số lượng",
+          "Khu vực tư nhân đã dẫn đầu về mức thu nhập của người lao động"
         ],
         "answer": 0,
         "evidenceClauses": [
           1,
-          2,
           3,
           4,
           5
         ],
-        "explanation": "Bám sát tinh thần thực tiễn của Hồ Chí Minh — nhìn thẳng sự thật để đề ra mục tiêu trúng điểm nghẽn — Nghị quyết 68-NQ/TW `(2)`–`(3)` không tự mãn với mức tăng trưởng 6,3%/năm `(1)` mà đặt song hành quy mô, đóng góp GDP/ngân sách với yêu cầu tăng năng suất 8,5–9,5%/năm và tham gia chuỗi giá trị toàn cầu nhằm vượt tình trạng “hụt hơi” `(4)`–`(5)`. Ba phương án nhiễu đều cài bẫy lệch hướng: thiên về số lượng đăng ký, giữ sản xuất thâm dụng lao động hoặc hiểu ngược dữ liệu câu `(5)`."
+        "explanation": "1. Từ bài báo: Câu `(1)` chỉ nói tốc độ tăng trưởng 6,3% > 5,48%; câu `(5)` chỉ rõ hiệu quả, công nghệ, NSLĐ, thu nhập vẫn thấp nhất các thành phần kinh tế. 2. Áp dụng TTHCM: Nhìn sự vật phải phân tích sâu bản chất chất lượng chứ không dừng ở con số tốc độ bề mặt để tránh bệnh chủ quan, tự mãn. 3. Loại nhiễu: Ba phương án sai xuyên tạc số liệu câu `(1)`, phủ nhận mục tiêu NSLĐ 8,5–9,5%/năm ở câu `(3)` hoặc nói ngược hoàn toàn câu `(5)`."
       },
       {
         "id": "POLI202-CL42-Q4",
@@ -1074,23 +1071,22 @@ window.QUIZ_DATA.tthcm.push(
         "topic": "chuong3",
         "sub": "chu-nghia-xa-hoi",
         "difficulty": 3,
-        "cognitiveLevel": "van-dung",
-        "question": "Dưới góc nhìn Tư tưởng Hồ Chí Minh về đánh giá khách quan thực tiễn và nâng cao năng suất lao động trong xây dựng chủ nghĩa xã hội, nhận định nào đánh tráo bản chất lý luận so với toàn đoạn `(1)`–`(5)`?",
+        "cognitiveLevel": "van-dung-cao",
+        "question": "Từ thực trạng hụt hơi ở câu `(4)`–`(5)` và hệ mục tiêu ở câu `(3)`, định hướng giải pháp nào sát nhất yêu cầu phát triển bền vững?",
         "options": [
-          "Câu (1) cho thấy kinh tế tư nhân duy trì tốc độ tăng trưởng cao hơn mức bình quân chung của nền kinh tế giai đoạn 2011–2024",
-          "Câu (3) chứng minh trọng tâm của Nghị quyết 68 hướng tới mở rộng số lượng doanh nghiệp và gác lại mục tiêu tăng năng suất lao động",
-          "Câu (4) và (5) nhận diện thẳng thắn điểm nghẽn nội tại về công nghệ, hiệu quả, năng suất và thu nhập tạo nên dấu hiệu hụt hơi",
-          "Mạch lập luận (1)–(5) thể hiện tư duy nhìn thẳng sự thật để xác lập hệ mục tiêu đột phá cả về lượng lẫn chất hướng tới 2030, 2045"
+          "Đẩy nhanh đăng ký mới nhằm sớm đạt mật độ 20 doanh nghiệp",
+          "Duy trì sản xuất thâm dụng lao động để giữ tỷ trọng 84–85% việc làm",
+          "Tập trung riêng vào tỷ trọng GDP, giảm áp lực vươn ra chuỗi toàn cầu",
+          "Song hành mở rộng số lượng với nâng công nghệ, năng suất, thu nhập"
         ],
-        "answer": 1,
+        "answer": 3,
         "evidenceClauses": [
-          1,
           2,
           3,
           4,
           5
         ],
-        "explanation": "Cả bốn phương án đều dùng văn phong học thuật cân xứng và bám sát từng câu `(1)`–`(5)`. Nhận định về câu `(3)` cho rằng Nghị quyết 68 “gác lại mục tiêu tăng năng suất lao động” là **đánh tráo bản chất lý luận**: nguyên văn câu `(3)` đặt rõ yêu cầu **năng suất lao động tăng bình quân 8,5–9,5%/năm** đi kèm có ít nhất 20 doanh nghiệp tư nhân lớn tham gia chuỗi giá trị toàn cầu nhằm xử lý đúng nút thắt tại câu `(5)`. Ba nhận định còn lại về câu `(1)`, câu `(4)`–`(5)` và mạch lập luận toàn đoạn đều chuẩn xác."
+        "explanation": "1. Từ bài báo: Để khắc phục hạn chế công nghệ, NSLĐ và thu nhập `(4)`–`(5)`, NQ68 đặt đồng bộ quy mô doanh nghiệp, GDP, ngân sách, việc làm cùng tăng NSLĐ và DN lớn tham gia chuỗi giá trị toàn cầu `(3)`. 2. Áp dụng TTHCM: Gắn tăng trưởng kinh tế với nâng cao năng suất lao động và cải thiện đời sống thực chất của người lao động. 3. Loại nhiễu: Các phương án sai phiến diện chạy theo số lượng, duy trì lao động giá rẻ hoặc bỏ qua năng lực cạnh tranh toàn cầu."
       }
     ]
   }

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   POLI202 — Tư tưởng Hồ Chí Minh | Chương III: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội [TRỌNG TÂM: Mục I & III]
-   Tổng số: 102 câu (pdf-500: 77 | generated: 25)
+   POLI202 — Tư tưởng Hồ Chí Minh | Chương III: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội [TRỌNG TÂM]
+   Tổng số: 134 câu (Sách trắc nghiệm tư tưởng hồ chí minh: 60 | legacy: 74)
    Classic Script — Zero bundler / Zero ES modules / Zero fetch
    ========================================================================== */
 
@@ -17,9 +17,9 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Ham muốn tột bậc của Hồ Chí Minh là gì?",
+    "question": "Theo nguyên văn phát biểu trả lời nhà báo nước ngoài tháng 1/1946, “ham muốn tột bậc” của Hồ Chí Minh là gì?",
     "options": [
       "Nhân dân được tự do, đồng bào ai cũng có cơm ăn, áo mặc, ai cũng được học hành",
       "Nước nhà được độc lập, đồng bào ai cũng có cơm ăn, áo mặc, ai cũng được học hành",
@@ -27,7 +27,7 @@ window.QUIZ_DATA.tthcm.push(
       "Nước nhà được độc lập, tự do, đồng bào ai cũng có cơm ăn, áo mặc, ai cũng được học hành"
     ],
     "answer": 2,
-    "explanation": "Tháng 1/1946, trả lời các nhà báo nước ngoài, Hồ Chí Minh nêu rõ ham muốn tột bậc gồm đủ ba vế: nước hoàn toàn độc lập, dân hoàn toàn tự do, và đồng bào ai cũng có cơm ăn, áo mặc, được học hành. Hai phương án đầu thiếu một vế cốt lõi (thiếu độc lập dân tộc hoặc thiếu tự do của nhân dân), còn phương án cuối rút gọn cấu trúc song hành \"nước được độc lập, dân được tự do\" nên không đúng nguyên văn câu nói của Người."
+    "explanation": "Tháng 1/1946, trả lời các nhà báo nước ngoài, Hồ Chí Minh nêu rõ ham muốn tột bậc gồm đủ ba vế: nước được hoàn toàn độc lập, dân được hoàn toàn tự do, và đồng bào ai cũng có cơm ăn, áo mặc, ai cũng được học hành. Ba phương án còn lại đều thiếu một vế cốt lõi hoặc rút gọn cấu trúc song hành “nước được độc lập, dân được tự do” nên không khớp nguyên văn lời Người."
   },
   {
     "id": "TTHCM-C3-002",
@@ -38,7 +38,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Hồ Chí Minh nói “Không có gì quý hơn độc lập, tự do” vào thời gian nào, trong bối cảnh nào?",
     "options": [
@@ -51,27 +51,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Chân lý \"Không có gì quý hơn độc lập, tự do\" được Hồ Chí Minh khẳng định trong Lời kêu gọi chống Mỹ, cứu nước ngày 17/7/1966, khi đế quốc Mỹ leo thang ném bom phá hoại miền Bắc. Mốc 1945 gắn với Thư kêu gọi Tổng khởi nghĩa (\"đem sức ta mà tự giải phóng cho ta\"), còn mốc 1954 gắn với Chiến dịch Điện Biên Phủ và Hiệp định Giơnevơ."
   },
   {
-    "id": "TTHCM-C3-003",
-    "topic": "chuong3",
-    "sub": "doc-lap-dan-toc",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi phải đi theo con đường cách mạng nào?",
-    "options": [
-      "Cách mạng tư sản",
-      "Cách mạng dân chủ",
-      "Cách mạng thuộc địa",
-      "Cách mạng vô sản"
-    ],
-    "answer": 3,
-    "explanation": "Năm 1920, sau khi đọc Luận cương của Lênin về vấn đề dân tộc và thuộc địa, Nguyễn Ái Quốc kết luận con đường cứu nước đúng đắn là cách mạng vô sản. Con đường cách mạng tư sản (như Pháp, Mỹ) được Người đánh giá là \"không đến nơi\", còn cách mạng dân chủ tư sản hay phong trào thuộc địa tự phát đều bế tắc trước nhiệm vụ giải phóng triệt để dân tộc và nhân dân lao động."
-  },
-  {
     "id": "TTHCM-C3-004",
     "topic": "chuong3",
     "sub": "doc-lap-dan-toc",
@@ -80,7 +59,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Chọn cụm từ đúng điền vào chỗ trống: “Toàn thể dân tộc Việt Nam quyết đem…để giữ vững quyền tự do, độc lập ấy”.",
     "options": [
@@ -101,7 +80,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Hồ Chí Minh đã dùng hình tượng nào dưới đây để chỉ chủ nghĩa tư bản?",
     "options": [
@@ -122,7 +101,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Hồ Chí Minh viết Lời kêu gọi toàn quốc kháng chiến vào thời gian nào?",
     "options": [
@@ -143,7 +122,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Hồ Chí Minh khẳng định độc lập, tự do là quyền thiêng liêng, bất khả xâm phạm của tất cả các dân tộc vào thời gian nào?",
     "options": [
@@ -156,27 +135,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Hồ Chí Minh khẳng định nhất quán quyền độc lập, tự do thiêng liêng, bất khả xâm phạm xuyên suốt ba chặng đường lớn: Tuyên ngôn Độc lập (Cách mạng Tháng Tám 1945), Lời kêu gọi toàn quốc kháng chiến (chống Pháp 1946) và Lời kêu gọi chống Mỹ, cứu nước (17/7/1966). Ba phương án còn lại đều bỏ sót một trong ba giai đoạn lịch sử tiêu biểu đó."
   },
   {
-    "id": "TTHCM-C3-008",
-    "topic": "chuong3",
-    "sub": "cm-giai-phong-dt",
-    "difficulty": 3,
-    "level": "VD",
-    "cognitiveLevel": "van-dung",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Chọn phương án ĐÚNG điền vào dấu ba chấm, Theo Hồ Chí Minh: “Cách mạng giải phóng dân tộc cần chủ động,..., có khả năng giành thắng lợi trước cách mạng vô sản ở chính quốc”:",
-    "options": [
-      "tích cực",
-      "quyết tâm",
-      "sáng tạo",
-      "quyết liệt"
-    ],
-    "answer": 2,
-    "explanation": "Theo Giáo trình Tư tưởng Hồ Chí Minh (Chương III), một trong năm luận điểm sáng tạo về cách mạng giải phóng dân tộc là cách mạng thuộc địa cần \"chủ động, sáng tạo, có khả năng giành thắng lợi trước cách mạng vô sản ở chính quốc\". Các từ \"tích cực\", \"quyết tâm\" hay \"quyết liệt\" không thể hiện đúng cặp phạm trù phương pháp luận chủ động - sáng tạo mà Người nhấn mạnh."
-  },
-  {
     "id": "TTHCM-C3-009",
     "topic": "chuong3",
     "sub": "doc-lap-dan-toc",
@@ -185,7 +143,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Khi viết bản “Yêu sách của nhân dân An Nam” gửi đến Hội nghị Vécxây, Nguyễn Tất Thành lấy tên là gì?",
     "options": [
@@ -206,7 +164,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Lời kêu gọi của Hồ Chí Minh “Toàn quốc đồng bào hãy đứng dậy đem sức ta mà tự giải phóng cho ta” được Người đưa ra vào thời gian nào, trong bối cảnh nào?",
     "options": [
@@ -227,7 +185,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Hồ Chí Minh nói: “Chiến tranh có thể kéo dài 5 năm, 10 năm, 20 năm hoặc lâu hơn nữa… song nhân dân Việt Nam quyết không sợ! Không có gì quý hơn độc lập tự do. Đến ngày thắng lợi, nhân dân ta sẽ xây dựng lại đất nước ta đàng hoàng hơn, to đẹp hơn” vào thời gian nào?",
     "options": [
@@ -248,7 +206,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Hồ Chí Minh nói: “Toàn thể dân tộc Việt Nam quyết đem tất cả tinh thần và lực lượng, tính mạng và của cải để giữ vững quyền tự do, độc lập ấy”. Đoạn văn trên được trích từ tác phẩm nào?",
     "options": [
@@ -261,27 +219,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Đây là câu kết đanh thép của bản Tuyên ngôn Độc lập do Chủ tịch Hồ Chí Minh đọc tại Quảng trường Ba Đình ngày 2/9/1945, tuyên bố khai sinh nước Việt Nam Dân chủ Cộng hòa. Thư kêu gọi Tổng khởi nghĩa (8/1945) và Lời kêu gọi Toàn quốc kháng chiến (12/1946) đều ra đời ở bối cảnh phát động đứng lên, không phải văn kiện khẳng định quyết tâm giữ vững nền độc lập vừa tuyên bố."
   },
   {
-    "id": "TTHCM-C3-013",
-    "topic": "chuong3",
-    "sub": "doc-lap-dan-toc",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Theo Hồ Chí Minh độc lập, tự do là quyền:",
-    "options": [
-      "Thiêng liêng và bất khả xâm phạm của tất cả các dân tộc",
-      "Bất khả xâm phạm của tất cả các dân tộc trên thế giới",
-      "Giành cho tất cả các dân tộc bị áp bức ở Á Đông",
-      "Thiêng liêng nhất của tất cả các dân tộc ở Đông Dương"
-    ],
-    "answer": 0,
-    "explanation": "Trong Tư tưởng Hồ Chí Minh, độc lập và tự do là quyền thiêng liêng và bất khả xâm phạm của tất cả các dân tộc, không phân biệt lớn nhỏ hay khu vực địa lý. Các phương án giới hạn phạm vi ở \"Á Đông\", \"Đông Dương\" hoặc lược bỏ thuộc tính \"thiêng liêng\" đều thu hẹp và làm sai lệch tầm vóc phổ quát trong tư tưởng của Người."
-  },
-  {
     "id": "TTHCM-C3-014",
     "topic": "chuong3",
     "sub": "doc-lap-dan-toc",
@@ -290,7 +227,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Vấn đề dân tộc trong Tư tưởng Hồ Chí Minh là sự kết hợp nhuần nhuyễn giữa:",
     "options": [
@@ -311,7 +248,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Hồ Chí Minh là người đấu tranh đòi quyền độc lập cho:",
     "options": [
@@ -332,7 +269,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi cần phải:",
     "options": [
@@ -353,7 +290,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc có thể bùng nổ và thắng lợi:",
     "options": [
@@ -374,7 +311,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, nọc độc và sức sống của con rắn độc đế quốc chủ nghĩa đang tập trung ở đâu?",
     "options": [
@@ -387,69 +324,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Tại Đại hội V Quốc tế Cộng sản (1924), Nguyễn Ái Quốc nêu hình ảnh nọc độc và sức sống của con rắn độc tư bản chủ nghĩa đang tập trung ở các thuộc địa trên thế giới, không phải ở chính quốc. Nhận định rằng sức sống đế quốc nằm chủ yếu ở Âu - Mỹ hoặc các nước tư bản phát triển làm đánh giá thấp vị trí chiến lược của cách mạng thuộc địa."
   },
   {
-    "id": "TTHCM-C3-019",
-    "topic": "chuong3",
-    "sub": "doc-lap-dan-toc",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Theo Hồ Chí Minh, mâu thuẫn chủ yếu ở các nước thuộc địa là mâu thuẫn giữa:",
-    "options": [
-      "Giai cấp vô sản với tư sản",
-      "Tư sản dân tộc với đế quốc",
-      "Nông dân với địa chủ phong kiến",
-      "Dân tộc thuộc địa với đế quốc"
-    ],
-    "answer": 3,
-    "explanation": "Ở các nước thuộc địa như Việt Nam, mâu thuẫn bao trùm và chủ yếu là mâu thuẫn giữa toàn thể dân tộc bị áp bức với chủ nghĩa đế quốc xâm lược và tay sai. Mâu thuẫn \"vô sản với tư sản\" là mâu thuẫn chủ yếu ở các nước tư bản phát triển, còn \"nông dân với địa chủ\" tuy gay gắt nhưng phải phục tùng nhiệm vụ giải phóng dân tộc."
-  },
-  {
-    "id": "TTHCM-C3-020",
-    "topic": "chuong3",
-    "sub": "cm-giai-phong-dt",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Trong Tư tưởng Hồ Chí Minh, nhiệm vụ hàng đầu, trên hết, trước hết của cách mạng Việt Nam là:",
-    "options": [
-      "Giải phóng nhân loại",
-      "Giải phóng giai cấp",
-      "Giải phóng dân tộc",
-      "Giải phóng con người"
-    ],
-    "answer": 2,
-    "explanation": "Từ thực tiễn một nước thuộc địa nửa phong kiến mất nước, Hồ Chí Minh đặt nhiệm vụ giải phóng dân tộc lên hàng đầu, trên hết, trước hết trong cách mạng Việt Nam. Giải phóng giai cấp, giải phóng con người và góp phần giải phóng nhân loại đều là mục tiêu cao cả, song chỉ có thể thực hiện triệt để khi đất nước đã giành được độc lập."
-  },
-  {
-    "id": "TTHCM-C3-021",
-    "topic": "chuong3",
-    "sub": "doc-lap-dan-toc",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Giải phóng dân tộc theo Tư tưởng Hồ Chí Minh, xét về thực chất là:",
-    "options": [
-      "Xóa bỏ các giai cấp bóc lột trong xã hội thuộc địa",
-      "Đánh đổ ách áp bức, thống trị của đế quốc, thực dân",
-      "Xóa bỏ chế độ bóc lột của giai cấp địa chủ phong kiến",
-      "Xóa bỏ chế độ tư hữu tư liệu sản xuất của giai cấp tư sản"
-    ],
-    "answer": 1,
-    "explanation": "Xét về thực chất, cách mạng giải phóng dân tộc nhằm đánh đổ ách áp bức, thống trị của đế quốc, thực dân để giành lại độc lập, chủ quyền cho dân tộc. Việc xóa bỏ chế độ bóc lột phong kiến, tư hữu tư sản hay các giai cấp bóc lột thuộc phạm vi cải tạo xã hội và giải phóng giai cấp ở bước tiếp theo."
-  },
-  {
     "id": "TTHCM-C3-022",
     "topic": "chuong3",
     "sub": "cm-giai-phong-dt",
@@ -458,7 +332,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, kẻ thù cần phải đánh đổ trong cách mạng giải phóng dân tộc là:",
     "options": [
@@ -479,7 +353,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Cách mạng giải phóng dân tộc muốn thắng lợi phải có sự lãnh đạo của:",
     "options": [
@@ -492,27 +366,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Trong Đường Kách mệnh (1927), Hồ Chí Minh khẳng định cách mạng muốn thắng lợi trước hết phải có đảng cách mệnh - tức Đảng Cộng sản, chính đảng tiên phong của giai cấp công nhân. Các đoàn thể yêu nước hay uy tín cá nhân lãnh tụ tuy quan trọng nhưng không thể thay thế vai trò lãnh đạo có tổ chức, có lý luận khoa học của Đảng."
   },
   {
-    "id": "TTHCM-C3-024",
-    "topic": "chuong3",
-    "sub": "cm-giai-phong-dt",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Theo Hồ Chí Minh, hình thức bạo lực trong cách mạng giải phóng dân tộc là:",
-    "options": [
-      "Kết hợp giữa chiến tranh du kích với chiến tranh quân sự",
-      "Kết hợp giữa quá trình đấu tranh công khai với đấu tranh bí mật",
-      "Đấu tranh quân sự của lực lượng vũ trang nhân dân",
-      "Kết hợp giữa đấu tranh chính trị với đấu tranh vũ trang"
-    ],
-    "answer": 3,
-    "explanation": "Hồ Chí Minh chủ trương sử dụng bạo lực cách mạng của quần chúng dựa trên hai lực lượng (chính trị và vũ trang) với hai hình thức đấu tranh cơ bản là kết hợp đấu tranh chính trị với đấu tranh vũ trang. Đấu tranh quân sự đơn thuần bỏ qua sức mạnh giác ngộ quần chúng, còn cặp \"công khai - bí mật\" hay \"du kích - quân sự\" chỉ là cách thức vận hành chiến thuật cụ thể."
-  },
-  {
     "id": "TTHCM-C3-025",
     "topic": "chuong3",
     "sub": "cm-giai-phong-dt",
@@ -521,7 +374,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Thực chất của cách mạng giải phóng dân tộc theo Tư tưởng Hồ Chí Minh là:",
     "options": [
@@ -542,7 +395,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Tư tưởng Hồ Chí Minh, giải phóng con người trước hết là giải phóng:",
     "options": [
@@ -563,7 +416,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Thực chất của vấn đề dân tộc và thuộc địa theo Hồ Chí Minh là:",
     "options": [
@@ -584,7 +437,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Kiên trì con đường Hồ Chí Minh đã lựa chọn nghĩa là gì?",
     "options": [
@@ -605,7 +458,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, lực lượng xây dựng chủ nghĩa xã hội là:",
     "options": [
@@ -618,27 +471,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Hồ Chí Minh khẳng định chủ nghĩa xã hội là công trình tập thể của nhân dân, do chính nhân dân tự xây dựng dưới sự lãnh đạo của Đảng. Công nhân, nông dân và trí thức là những lực lượng thành phần quan trọng, nhưng gọi riêng bất kỳ một giai tầng nào đều không bao quát hết chủ thể rộng lớn là toàn thể nhân dân."
   },
   {
-    "id": "TTHCM-C3-030",
-    "topic": "chuong3",
-    "sub": "chu-nghia-xa-hoi",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Điều mong muốn cuối cùng của Hồ Chí Minh được nêu trong Di chúc là gì?",
-    "options": [
-      "Xây dựng một nước Việt Nam giàu mạnh, thống nhất, độc lập, dân chủ góp phần xứng đáng vào sự nghiệp cách mạng thế giới",
-      "Xây dựng một nước Việt Nam hòa bình, thống nhất, độc lập, dân chủ, giàu mạnh và góp phần xứng đáng vào sự nghiệp cách mạng thế giới",
-      "Xây dựng một nước Việt Nam độc lập, hòa bình, thống nhất, tự lực, tự cường và phát triển bền vững lâu dài",
-      "Làm cho mọi người dân được hưởng ấm no, hạnh phúc, học hành đầy đủ và phát triển toàn diện về mọi mặt"
-    ],
-    "answer": 1,
-    "explanation": "Nguyên văn đoạn cuối Di chúc của Chủ tịch Hồ Chí Minh viết: \"xây dựng một nước Việt Nam hòa bình, thống nhất, độc lập, dân chủ và giàu mạnh, và góp phần xứng đáng vào sự nghiệp cách mạng thế giới\". Phương án đầu thiếu tính từ \"hòa bình\" và đảo trật tự, còn hai phương án sau thay đổi nội dung so với văn bản lịch sử của Người."
-  },
-  {
     "id": "TTHCM-C3-031",
     "topic": "chuong3",
     "sub": "chu-nghia-xa-hoi",
@@ -647,7 +479,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, mục tiêu tổng quát của chủ nghĩa xã hội là gì?",
     "options": [
@@ -668,7 +500,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, động lực quyết định nhất của chủ nghĩa xã hội là gì?",
     "options": [
@@ -681,27 +513,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Trong hệ thống động lực của chủ nghĩa xã hội, Hồ Chí Minh xác định con người là động lực quan trọng và quyết định nhất (vì mọi nguồn lực khác đều do con người khai thác và phát huy). Khoa học - kỹ thuật, đường lối chính trị hay sự ủng hộ quốc tế tuy cần thiết nhưng không thể thay thế vai trò chủ thể sáng tạo của con người."
   },
   {
-    "id": "TTHCM-C3-033",
-    "topic": "chuong3",
-    "sub": "chu-nghia-xa-hoi",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Theo Hồ Chí Minh, đặc điểm của thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam là gì?",
-    "options": [
-      "Công nghiệp chưa phát triển lạc hậu, nghèo đói không kinh qua giai đoạn phát triển TBCN",
-      "Công nông nghiệp lạc hậu, không kinh qua giai đoạn phát triển TBCN",
-      "Từ một nước nông nghiệp lạc hậu tiến thẳng lên CNXH không kinh qua giai đoạn phát triển TBCN",
-      "Nông nghiệp lạc hậu, nghèo đói không kinh qua giai đoạn phát triển TBCN"
-    ],
-    "answer": 2,
-    "explanation": "Tại Đại hội III của Đảng (1960), Hồ Chí Minh chỉ rõ đặc điểm lớn nhất của thời kỳ quá độ ở Việt Nam là \"từ một nước nông nghiệp lạc hậu tiến thẳng lên chủ nghĩa xã hội không phải kinh qua giai đoạn phát triển tư bản chủ nghĩa\". Ba phương án khác diễn đạt chưa chuẩn xác xuất phát điểm kinh tế - xã hội của nước ta."
-  },
-  {
     "id": "TTHCM-C3-034",
     "topic": "chuong3",
     "sub": "chu-nghia-xa-hoi",
@@ -710,9 +521,9 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Tìm luận điểm KHÔNG ĐÚNG với Tư tưởng Hồ Chí Minh",
+    "question": "Tìm luận điểm KHÔNG ĐÚNG với Tư tưởng Hồ Chí Minh về công nghiệp hóa ở Việt Nam:",
     "options": [
       "Công nghiệp hóa là con đường tất yếu phải đi của chúng ta",
       "Công nghiệp hóa phải trên cơ sở phát triển công nghiệp nhẹ, tiểu thủ công nghiệp.",
@@ -731,7 +542,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, biện pháp nào quan trọng nhất trong xây dựng chủ nghĩa xã hội?",
     "options": [
@@ -752,7 +563,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Con đường mà Hồ Chí Minh đã lựa chọn cho dân tộc Việt Nam là:",
     "options": [
@@ -765,27 +576,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Từ năm 1930, Hồ Chí Minh xác định con đường phát triển xuyên suốt của cách mạng Việt Nam là độc lập dân tộc gắn liền với chủ nghĩa xã hội. \"Độc lập - Tự do - Hạnh phúc\" là tiêu ngữ quốc gia, còn chỉ nêu \"giành độc lập dân tộc\" chưa phản ánh định hướng lâu dài sau khi đất nước giành chính quyền."
   },
   {
-    "id": "TTHCM-C3-037",
-    "topic": "chuong3",
-    "sub": "chu-nghia-xa-hoi",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Chọn phương án ĐÚNG điền vào dấu ba chấm. Theo Hồ Chí Minh “tiến lên chủ nghĩa xã hội là …”",
-    "options": [
-      "một tất yếu khách quan của lịch sử",
-      "xây dựng một xã hội dân giàu nước mạnh",
-      "xây dựng cuộc sống ấm no, hạnh phúc",
-      "đáp ứng nhu cầu chính đáng của dân"
-    ],
-    "answer": 0,
-    "explanation": "Hồ Chí Minh khẳng định tiến lên chủ nghĩa xã hội ở Việt Nam là một tất yếu khách quan, phù hợp quy luật vận động của lịch sử và khát vọng giải phóng triệt để của nhân dân. Ba phương án còn lại mô tả mục đích nhân văn hoặc thành quả cụ thể của CNXH, chứ không khái quát tính quy luật của con đường tiến lên."
-  },
-  {
     "id": "TTHCM-C3-038",
     "topic": "chuong3",
     "sub": "chu-nghia-xa-hoi",
@@ -794,7 +584,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, đặc trưng cơ bản của xã hội xã hội chủ nghĩa về chính trị là:",
     "options": [
@@ -815,7 +605,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, động lực chủ yếu của sự phát triển đất nước hiện nay là gì?",
     "options": [
@@ -836,7 +626,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Cơ sở hình thành quan niệm của Hồ Chí Minh về đặc trưng bản chất của CNXH là:",
     "options": [
@@ -857,38 +647,17 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, những trở lực kìm hãm sự phát triển của CNXH là:",
     "options": [
       "Chủ nghĩa cá nhân; bệnh tham ô, lãng phí, quan liêu; sự chia rẽ, bè phái, mất đoàn kết",
-      "Chủ nghĩa cá nhân; lối làm việc hình thức; sự chia rẽ, bè phái",
-      "Chia rẽ, bè phái, mất đoàn kết; bệnh tham ô, lãng phí, quan liêu",
-      "Bệnh tham ô, lãng phí, quan liêu; sự chia rẽ, bè phái, mất đoàn kết"
+      "Chủ nghĩa cá nhân; lối làm việc kinh nghiệm chủ nghĩa; sự ngại đổi mới, cầu an",
+      "Chia rẽ, bè phái, mất đoàn kết; tư tưởng bảo thủ, trì trệ; tâm lý bình quân chủ nghĩa",
+      "Bệnh tham ô, lãng phí, quan liêu; tư duy nóng vội, chủ quan; lối sống hưởng thụ"
     ],
     "answer": 0,
     "explanation": "Giáo trình Tư tưởng Hồ Chí Minh (Chương III) tổng kết đầy đủ ba nhóm trở lực kìm hãm CNXH gồm: chủ nghĩa cá nhân (căn bệnh mẹ); bộ ba tham ô, lãng phí, quan liêu; và sự chia rẽ, bè phái, mất đoàn kết, vô kỷ luật. Ba phương án còn lại đều lược bỏ ít nhất một trong ba nhóm trở lực trọng yếu này."
-  },
-  {
-    "id": "TTHCM-C3-042",
-    "topic": "chuong3",
-    "sub": "chu-nghia-xa-hoi",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Theo Hồ Chí Minh, muốn xây dựng CNXH, trước hết cần phải có:",
-    "options": [
-      "Con người có tài năng, giỏi chuyên môn",
-      "Con người có đạo đức, cần kiệm liêm chính",
-      "Con người năng động, dám nghĩ, dám làm",
-      "Con người xã hội chủ nghĩa"
-    ],
-    "answer": 3,
-    "explanation": "Tháng 3/1961, tại Hội nghị bồi dưỡng cán bộ lãnh đạo các cấp toàn miền Bắc, Hồ Chí Minh nêu luận điểm nổi tiếng: \"Muốn xây dựng chủ nghĩa xã hội, trước hết cần có những con người xã hội chủ nghĩa\". Tài năng, đạo đức hay tinh thần dám nghĩ dám làm đều là phẩm chất thành phần nằm trong mẫu hình toàn diện con người xã hội chủ nghĩa."
   },
   {
     "id": "TTHCM-C3-043",
@@ -899,7 +668,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "nhan-biet",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, chủ nghĩa cộng sản thích ứng ở đâu dễ hơn?",
     "options": [
@@ -912,48 +681,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Trong bài viết năm 1921 (đăng trên Tạp chí Cộng sản) về phương Đông, Nguyễn Ái Quốc nhận định chủ nghĩa cộng sản có thể thâm nhập dễ hơn ở châu Á, phương Đông do truyền thống cộng đồng làng xã và nỗi khổ bị đế quốc áp bức nặng nề. Nhận định này cho thấy tầm nhìn linh hoạt của Người so với giả định truyền thống vốn chỉ chú trọng châu Âu công nghiệp phát triển."
   },
   {
-    "id": "TTHCM-C3-044",
-    "topic": "chuong3",
-    "sub": "chu-nghia-xa-hoi",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Theo Hồ Chí Minh, đặc trưng kinh tế nổi bật nhất của CNXH là gì?",
-    "options": [
-      "Có chế độ sở hữu xã hội về tư liệu sản xuất",
-      "Có cơ cấu công - nông nghiệp hiện đại, hợp lý",
-      "Khoa học phát triển và cơ cấu công - nông hợp lý",
-      "Nền khoa học và kỹ thuật phát triển cao"
-    ],
-    "answer": 0,
-    "explanation": "Đặc trưng kinh tế nổi bật nhất phân biệt CNXH với các chế độ tư hữu trước đó là xác lập chế độ sở hữu xã hội (công hữu) về những tư liệu sản xuất chủ yếu. Cơ cấu công - nông nghiệp hợp lý và khoa học kỹ thuật phát triển cao cũng thuộc đặc trưng kinh tế, nhưng đều vận hành trên nền tảng quan hệ sở hữu xã hội này."
-  },
-  {
-    "id": "TTHCM-C3-045",
-    "topic": "chuong3",
-    "sub": "chu-nghia-xa-hoi",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Theo Hồ Chí Minh, nguyên tắc phân phối chủ yếu của CNXH là gì?",
-    "options": [
-      "Phân phối bình quân cho tất cả mọi người",
-      "Làm theo năng lực, hưởng theo nhu cầu",
-      "Làm theo năng lực, hưởng theo lao động",
-      "Phân phối theo hướng có lợi cho người nhiều tài sản"
-    ],
-    "answer": 2,
-    "explanation": "Ở giai đoạn chủ nghĩa xã hội (giai đoạn thấp của hình thái cộng sản chủ nghĩa), nguyên tắc phân phối chủ yếu là \"làm theo năng lực, hưởng theo lao động\". \"Hưởng theo nhu cầu\" là nguyên tắc ở giai đoạn cao chủ nghĩa cộng sản; còn phân phối bình quân hay thiên vị người nhiều tài sản đều làm triệt tiêu động lực lao động."
-  },
-  {
     "id": "TTHCM-C3-046",
     "topic": "chuong3",
     "sub": "chu-nghia-xa-hoi",
@@ -962,7 +689,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Đặc trưng nổi bật về chính trị của CNXH theo quan điểm Hồ Chí Minh là:",
     "options": [
@@ -983,7 +710,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Trong xây dựng CNXH, Hồ Chí Minh chủ trương đối xử với tư sản dân tộc như thế nào?",
     "options": [
@@ -996,27 +723,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Trong cải tạo xã hội chủ nghĩa ở miền Bắc, Hồ Chí Minh chủ trương đối xử hòa bình, linh hoạt với tư sản dân tộc: không tịch thu hay xóa bỏ cưỡng bức quyền sở hữu tư liệu sản xuất mà khuyến khích họ hợp tác qua hình thức công tư hợp doanh, cải tạo thành người lao động. Ba phương án còn lại đều cực đoan hóa đấu tranh giai cấp, dễ làm thu hẹp khối đại đoàn kết toàn dân."
   },
   {
-    "id": "TTHCM-C3-048",
-    "topic": "chuong3",
-    "sub": "chu-nghia-xa-hoi",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Điều mong muốn cuối cùng của Hồ Chí Minh là gì?",
-    "options": [
-      "Xây dựng một nước Việt Nam dân chủ, giàu mạnh, văn minh",
-      "Xây dựng một nước Việt Nam phồn vinh và cường thịnh",
-      "Làm cho mọi người dân được hưởng cuộc sống ấm no, hạnh phúc",
-      "Xây dựng một nước Việt Nam hòa bình, thống nhất, độc lập, dân chủ, giàu mạnh"
-    ],
-    "answer": 3,
-    "explanation": "Trong Di chúc để lại cho toàn Đảng, toàn dân, Hồ Chí Minh diễn đạt trọn vẹn mong muốn cuối cùng bằng năm mục tiêu gắn kết: hòa bình, thống nhất, độc lập, dân chủ và giàu mạnh. Ba phương án còn lại rút gọn, thay từ \"văn minh\" hoặc \"cường thịnh\" nên không phản ánh chính xác năm giá trị cốt lõi trong Di chúc."
-  },
-  {
     "id": "TTHCM-C3-049",
     "topic": "chuong3",
     "sub": "doc-lap-dan-toc",
@@ -1025,7 +731,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Hồ Chí Minh viết: “Tất cả các dân tộc trên thế giới sinh ra đều bình đẳng, dân tộc nào cũng có quyền sống, quyền sung sướng và quyền tự do”. Câu này được trích trong tác phẩm nào?",
     "options": [
@@ -1046,7 +752,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Chọn cụm từ thích hợp điền vào chỗ trống theo tư tưởng Hồ Chí Minh: “Muốn người ta giúp cho thì trước hết mình phải…”",
     "options": [
@@ -1067,7 +773,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Chọn cụm từ đúng điền vào chỗ trống. Theo Hồ Chí Minh, “Muốn cứu nước và … không có con đường nào khác con đường…”",
     "options": [
@@ -1088,7 +794,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Hồ Chí Minh xác định, cách mạng Việt Nam phải trải qua những thời kỳ nào?",
     "options": [
@@ -1101,69 +807,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Ngay từ Cương lĩnh chính trị đầu tiên (1930), Hồ Chí Minh xác định tiến trình cách mạng Việt Nam gồm hai thời kỳ gắn nối nhau: làm cách mạng giải phóng dân tộc (tư sản dân quyền và thổ địa cách mạng) rồi tiến lên cách mạng xã hội chủ nghĩa. Các cặp có \"cách mạng tư sản\", \"cách mạng phong kiến\" hay \"ruộng đất\" tách rời đều sai bản chất tiến trình cách mạng vô sản ở thuộc địa."
   },
   {
-    "id": "TTHCM-C3-053",
-    "topic": "chuong3",
-    "sub": "doc-lap-dan-toc",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Trong tư tưởng Hồ Chí Minh về giải phóng dân tộc, giải phóng giai cấp và giải phóng con người, Người đặt lên hàng đầu nhiệm vụ gì?",
-    "options": [
-      "Giải phóng dân tộc",
-      "Giải phóng con người",
-      "Giải phóng giai cấp",
-      "Giải phóng nhân loại"
-    ],
-    "answer": 0,
-    "explanation": "Trong điều kiện Việt Nam là nước thuộc địa nửa phong kiến, Hồ Chí Minh đặt nhiệm vụ giải phóng dân tộc lên hàng đầu, làm tiền đề tiên quyết để tiến tới giải phóng giai cấp, giải phóng con người và đóng góp vào giải phóng nhân loại. Coi giải phóng giai cấp hoặc giải phóng nhân loại đứng trước sẽ không phù hợp mâu thuẫn chủ yếu của xã hội thuộc địa."
-  },
-  {
-    "id": "TTHCM-C3-054",
-    "topic": "chuong3",
-    "sub": "cm-giai-phong-dt",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Theo Hồ Chí Minh, lực lượng giải phóng dân tộc bao gồm:",
-    "options": [
-      "Giai cấp nông dân nghèo",
-      "Giai cấp công nhân hiện đại",
-      "Công nhân, nông dân, trí thức",
-      "Khối đại đoàn kết toàn dân"
-    ],
-    "answer": 3,
-    "explanation": "Với quan điểm \"cách mạng là sự nghiệp chung cả dân chúng chứ không phải việc một hai người\", Hồ Chí Minh xác định lực lượng giải phóng dân tộc là khối đại đoàn kết toàn dân (trong đó liên minh công - nông làm gốc). Các phương án giới hạn ở nông dân, công nhân hay bộ ba công - nông - trí thức đều chưa bao quát hết các tầng lớp yêu nước khác."
-  },
-  {
-    "id": "TTHCM-C3-055",
-    "topic": "chuong3",
-    "sub": "cm-giai-phong-dt",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Giải phóng dân tộc theo Hồ Chí Minh thực chất là:",
-    "options": [
-      "Đánh đổ ách thống trị thực dân, đế quốc để giành độc lập chính trị nhưng vẫn giữ nguyên bộ máy nhà nước phong kiến cũ",
-      "Giải quyết trước hết mâu thuẫn giữa vô sản và tư sản, tạm gác việc đánh đổ ách thống trị của đế quốc, thực dân nước ngoài",
-      "Đánh đổ ách áp bức của đế quốc, thực dân; lập nhà nước dân tộc độc lập và tự do chọn con đường phát triển hợp xu thế thời đại",
-      "Giành quyền tự trị văn hóa và cải cách hành chính trong khuôn khổ liên hiệp thuộc địa do chính quốc tiếp tục bảo hộ"
-    ],
-    "answer": 2,
-    "explanation": "Thực chất của giải phóng dân tộc theo Hồ Chí Minh là quá trình trọn vẹn gồm ba nội dung liên hoàn: đánh đổ ách thống trị thực dân, đế quốc; thành lập nhà nước dân tộc độc lập; và tự do lựa chọn con đường phát triển phù hợp xu thế thời đại. Các phương án còn lại đều khuyết yếu tố thiết lập nhà nước mới, thu hẹp về \"tự trị trong bảo hộ\" hoặc đặt nhầm thứ tự giải quyết mâu thuẫn giai cấp lên trước dân tộc."
-  },
-  {
     "id": "TTHCM-C3-056",
     "topic": "chuong3",
     "sub": "cm-giai-phong-dt",
@@ -1172,7 +815,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Hồ Chí Minh đã dùng hình tượng nào dưới đây để mô tả mối quan hệ giữa cách mạng giải phóng các dân tộc các nước thuộc địa và cách mạng vô sản ở chính quốc?",
     "options": [
@@ -1193,7 +836,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Chọn phương án trả lời đúng với tư tưởng Hồ Chí Minh:",
     "options": [
@@ -1214,7 +857,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, vấn đề dân tộc và vấn đề giai cấp có mối quan hệ với nhau như thế nào?",
     "options": [
@@ -1235,7 +878,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Vấn đề dân tộc trong tư tưởng Hồ Chí Minh là vấn đề:",
     "options": [
@@ -1248,69 +891,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Xuất phát từ thực tiễn Việt Nam và các nước Á - Phi - Mỹ Latinh đầu thế kỷ XX, vấn đề dân tộc trong Tư tưởng Hồ Chí Minh là vấn đề dân tộc thuộc địa (chống đế quốc, giành độc lập), không phải lý luận về nguồn gốc hình thành dân tộc hay vấn đề dân tộc nói chung. Chính đặc thù thuộc địa này định hình toàn bộ đường lối giải phóng dân tộc của Người."
   },
   {
-    "id": "TTHCM-C3-060",
-    "topic": "chuong3",
-    "sub": "doc-lap-dan-toc",
-    "difficulty": 3,
-    "level": "VD",
-    "cognitiveLevel": "van-dung",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "“Tất cả các dân tộc trên thế giới đều sinh ra bình đẳng, dân tộc nào cũng có quyền sống, quyền sung sướng và quyền tự do”. Hồ Chí Minh nói câu đó trong văn kiện nào?",
-    "options": [
-      "Bản án chế độ thực dân Pháp",
-      "Tuyên ngôn Độc lập (1945)",
-      "Lời kêu gọi toàn quốc kháng chiến",
-      "Tác phẩm Đường Kách mệnh"
-    ],
-    "answer": 1,
-    "explanation": "Bằng tư duy pháp lý sáng tạo trong bản Tuyên ngôn Độc lập (2/9/1945), Hồ Chí Minh nâng quyền sống, tự do của cá nhân (trong Tuyên ngôn Mỹ 1776 và Pháp 1789) lên thành quyền bình đẳng, tự do của tất cả các dân tộc. Cần phân biệt với Bản án chế độ thực dân Pháp (tố cáo thực dân) hay Lời kêu gọi toàn quốc kháng chiến (19/12/1946)."
-  },
-  {
-    "id": "TTHCM-C3-061",
-    "topic": "chuong3",
-    "sub": "cm-giai-phong-dt",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc là sự nghiệp đoàn kết của:",
-    "options": [
-      "Giai cấp công nhân ở đô thị lớn",
-      "Toàn dân, trên cơ sở liên minh công - nông",
-      "Liên minh công nhân, nông dân, trí thức",
-      "Giai cấp công nhân và giai cấp nông dân"
-    ],
-    "answer": 1,
-    "explanation": "Hồ Chí Minh chủ trương quy tụ sức mạnh của toàn dân tộc không phân biệt giai cấp, dân tộc hay tôn giáo, trên nền tảng vững chắc là liên minh công - nông. Ba phương án còn lại đều bỏ sót bộ phận quần chúng yêu nước rộng lớn ngoài công nhân, nông dân hoặc trí thức."
-  },
-  {
-    "id": "TTHCM-C3-062",
-    "topic": "chuong3",
-    "sub": "doc-lap-dan-toc",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Nội dung cơ bản trong con đường cứu nước của Hồ Chí Minh là:",
-    "options": [
-      "Độc lập dân tộc gắn liền với chủ nghĩa xã hội",
-      "Thành lập Đảng Cộng sản Việt Nam",
-      "Giành chính quyền về tay nhân dân",
-      "Giải phóng toàn diện con người lao động"
-    ],
-    "answer": 0,
-    "explanation": "Nội dung cốt lõi, xuyên suốt trong con đường cứu nước mà Hồ Chí Minh xác lập là độc lập dân tộc gắn liền với chủ nghĩa xã hội. Thành lập Đảng hay giành chính quyền là những bước đi then chốt nhằm thực hiện con đường đó, còn giải phóng con người là mục đích nhân văn cao nhất của cả sự nghiệp."
-  },
-  {
     "id": "TTHCM-C3-063",
     "topic": "chuong3",
     "sub": "doc-lap-dan-toc",
@@ -1319,7 +899,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Trong Lời kêu gọi toàn quốc kháng chiến, Hồ Chí Minh xác định: “Chúng ta thà hy sinh tất cả, chứ nhất định …, nhất định không chịu làm nô lệ”. Điền vào chỗ trống:",
     "options": [
@@ -1332,27 +912,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Lời kêu gọi toàn quốc kháng chiến (19/12/1946) viết nguyên văn: \"Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ\". Các cụm \"không chịu khuất phục\", \"phải kháng chiến\" hay \"không chịu lùi bước\" tuy cùng tinh thần chiến đấu nhưng không khớp nguyên văn lời hiệu triệu lịch sử."
   },
   {
-    "id": "TTHCM-C3-064",
-    "topic": "chuong3",
-    "sub": "cm-giai-phong-dt",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn thắng lợi phải:",
-    "options": [
-      "Có Đảng của giai cấp công nhân lãnh đạo",
-      "Có các tổ chức đoàn thể yêu nước lãnh đạo",
-      "Có tiềm lực kinh tế và quân sự hùng mạnh",
-      "Có một cá nhân xuất sắc đứng ra lãnh đạo"
-    ],
-    "answer": 0,
-    "explanation": "Hồ Chí Minh khẳng định nhân tố hàng đầu bảo đảm thắng lợi của cách mạng giải phóng dân tộc là phải có sự lãnh đạo của Đảng Cộng sản - chính đảng của giai cấp công nhân mang bản chất cách mạng triệt để. Đoàn thể quần chúng, tiềm lực vật chất hay uy tín cá nhân không thể thay thế vai trò vạch đường lối và tổ chức đấu tranh của Đảng."
-  },
-  {
     "id": "TTHCM-C3-065",
     "topic": "chuong3",
     "sub": "cm-giai-phong-dt",
@@ -1361,7 +920,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi cần phải:",
     "options": [
@@ -1374,27 +933,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Theo Hồ Chí Minh, để đánh đổ bạo lực phản cách mạng của thực dân, cách mạng giải phóng dân tộc phải dùng bạo lực cách mạng của quần chúng, kết hợp chặt chẽ lực lượng chính trị với lực lượng vũ trang nhân dân. Các phương án thụ động chờ chính quốc, thiên lệch đấu tranh nghị trường hay vũ trang thuần túy đều bỏ lỡ quy luật thắng lợi của cách mạng Việt Nam."
   },
   {
-    "id": "TTHCM-C3-066",
-    "topic": "chuong3",
-    "sub": "doc-lap-dan-toc",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Theo Hồ Chí Minh, độc lập, tự do là:",
-    "options": [
-      "Quyền thiêng liêng của tất cả các dân tộc",
-      "Quyền thiêng liêng và bất khả xâm phạm của mọi dân tộc",
-      "Quyền tự quyết của các nước đang phát triển",
-      "Quyền bất khả xâm phạm của riêng các nước lớn"
-    ],
-    "answer": 1,
-    "explanation": "Trong hệ thống quan điểm Chương III, Hồ Chí Minh xác định độc lập, tự do hội tụ đủ hai thuộc tính nền tảng: là quyền thiêng liêng và bất khả xâm phạm của tất cả các dân tộc. Phương án đầu thiếu tính chất bất khả xâm phạm, còn hai phương án sau thu hẹp sai đối tượng sang nước đang phát triển hoặc riêng nước lớn."
-  },
-  {
     "id": "TTHCM-C3-067",
     "topic": "chuong3",
     "sub": "cm-giai-phong-dt",
@@ -1403,7 +941,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc có khả năng giành thắng lợi trước cách mạng vô sản ở chính quốc, vì:",
     "options": [
@@ -1416,27 +954,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Hồ Chí Minh giải thích khả năng thắng lợi trước của cách mạng thuộc địa từ chính mâu thuẫn kinh tế - chính trị của chủ nghĩa đế quốc: \"nọc độc và sức sống của con rắn độc tư bản chủ nghĩa\" tập trung chủ yếu ở thuộc địa, nơi bóc lột tàn bạo nhất và phản kháng cũng mãnh liệt nhất. Không phải do kẻ thù thuộc địa yếu hơn hay trông chờ viện trợ trực tiếp từ Quốc tế Cộng sản."
   },
   {
-    "id": "TTHCM-C3-068",
-    "topic": "chuong3",
-    "sub": "cm-giai-phong-dt",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Theo Hồ Chí Minh, bạo lực cách mạng là đấu tranh:",
-    "options": [
-      "Đấu tranh vũ trang thuần túy",
-      "Kết hợp vũ trang và chính trị",
-      "Vừa vũ trang, vừa hòa bình",
-      "Đấu tranh chính trị ôn hòa"
-    ],
-    "answer": 1,
-    "explanation": "Bạo lực cách mạng trong Tư tưởng Hồ Chí Minh là sự kết hợp nhuần nhuyễn giữa đấu tranh chính trị của quần chúng và đấu tranh vũ trang của lực lượng vũ trang nhân dân. Tách riêng vũ trang thuần túy hoặc chính trị ôn hòa đều làm yếu sức mạnh tổng hợp của chiến tranh nhân dân."
-  },
-  {
     "id": "TTHCM-C3-069",
     "topic": "chuong3",
     "sub": "chu-nghia-xa-hoi",
@@ -1445,7 +962,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Hồ Chí Minh coi yếu tố nào là động lực của đất nước?",
     "options": [
@@ -1466,7 +983,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Chọn cụm từ đúng điền vào chỗ trống theo Hồ Chí Minh: “tôi chỉ có một ham muốn, ham muốn tột bậc, là làm sao cho nước ta được …, dân ta hoàn toàn tự do, đồng bào ta ai cũng có cơm ăn, áo mặc, ai cũng được học hành”.",
     "options": [
@@ -1487,7 +1004,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, nhiệm vụ lịch sử của thời kỳ quá độ là:",
     "options": [
@@ -1508,7 +1025,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, chế độ chính trị mà chúng ta xây dựng là chế độ:",
     "options": [
@@ -1521,27 +1038,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Theo Hồ Chí Minh, chế độ chính trị xã hội chủ nghĩa ở nước ta là chế độ do nhân dân làm chủ, bao gồm mọi tầng lớp nhân dân yêu nước, không phân biệt nguồn gốc xuất thân. Thu hẹp chủ thể thành \"nhân dân lao động\", \"công nhân\" hay \"nông dân\" đều làm hẹp nền tảng dân chủ rộng rãi và khối đại đoàn kết toàn dân mà Người xây dựng."
   },
   {
-    "id": "TTHCM-C3-073",
-    "topic": "chuong3",
-    "sub": "chu-nghia-xa-hoi",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Theo Hồ Chí Minh, kẻ thù hung ác của chủ nghĩa xã hội là gì:",
-    "options": [
-      "Thói hư, tật xấu",
-      "Các lực lượng phản động",
-      "Tham ô, lãng phí",
-      "Chủ nghĩa cá nhân"
-    ],
-    "answer": 3,
-    "explanation": "Hồ Chí Minh gọi chủ nghĩa cá nhân là \"giặc nội xâm\", là kẻ thù hung ác của chủ nghĩa xã hội vì nó là \"bệnh mẹ\" đẻ ra hàng trăm thứ bệnh nguy hiểm khác như tham ô, lãng phí, quan liêu, bè phái. Tham ô, lãng phí chỉ là biểu hiện cụ thể bắt nguồn từ chủ nghĩa cá nhân, không phải căn nguyên gốc rễ."
-  },
-  {
     "id": "TTHCM-C3-074",
     "topic": "chuong3",
     "sub": "chu-nghia-xa-hoi",
@@ -1550,7 +1046,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Để đảm bảo thực hiện thắng lợi chủ nghĩa xã hội ở Việt Nam trong thời kỳ quá độ, theo Hồ Chí Minh phải:",
     "options": [
@@ -1563,27 +1059,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Để bảo đảm thắng lợi của CNXH trong thời kỳ quá độ, Hồ Chí Minh đòi hỏi thực hiện đồng bộ ba yếu tố: tăng cường lãnh đạo của Đảng và quản lý của Nhà nước; phát huy tính chủ động của các tổ chức chính trị - xã hội; và xây dựng đội ngũ cán bộ đủ đức, đủ tài. Ba phương án còn lại đều gài một hạn chế sai trái (tạm gác vận động quần chúng, thu hẹp tiêu chuẩn đạo đức hoặc giảm nhẹ quản lý nhà nước)."
   },
   {
-    "id": "TTHCM-C3-075",
-    "topic": "chuong3",
-    "sub": "chu-nghia-xa-hoi",
-    "difficulty": 1,
-    "level": "NB",
-    "cognitiveLevel": "nhan-biet",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "pdf-500",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Theo Hồ Chí Minh, đặc trưng nổi bật về chính trị của chủ nghĩa xã hội là gì?",
-    "options": [
-      "Mọi người được hưởng các quyền tự do dân chủ",
-      "Có sự lãnh đạo của Đảng Cộng sản cầm quyền",
-      "Thực hiện một nền dân chủ triệt để",
-      "Mọi lợi ích đều thuộc về nhân dân"
-    ],
-    "answer": 2,
-    "explanation": "Đặc trưng chính trị nổi bật nhất của chủ nghĩa xã hội theo Hồ Chí Minh là thực hiện một nền dân chủ triệt để, bảo đảm mọi quyền hành và lực lượng đều ở nơi dân. Sự lãnh đạo của Đảng là nhân tố bảo đảm định hướng chính trị, còn \"mọi lợi ích thuộc về nhân dân\" nhấn mạnh mục tiêu xã hội - nhân văn."
-  },
-  {
     "id": "TTHCM-C3-076",
     "topic": "chuong3",
     "sub": "chu-nghia-xa-hoi",
@@ -1592,7 +1067,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, quá độ lên chủ nghĩa xã hội ở Việt Nam là kiểu quá độ:",
     "options": [
@@ -1613,7 +1088,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "pdf-500",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Hồ Chí Minh, trong mối quan hệ giữa hai nhiệm vụ cải tạo xã hội cũ và xây dựng xã hội mới thì:",
     "options": [
@@ -1634,7 +1109,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Nét độc đáo trong cách tiếp cận về quyền dân tộc của Hồ Chí Minh trong bản *Tuyên ngôn Độc lập* (2/9/1945) là gì?",
     "options": [
@@ -1655,7 +1130,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Tư tưởng Hồ Chí Minh, vì sao một nền độc lập chỉ có quốc kỳ, quốc ca và chính phủ hình thức nhưng nhân dân vẫn đói rét, bị phụ thuộc lại KHÔNG phải độc lập thật sự?",
     "options": [
@@ -1676,7 +1151,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Nội dung “độc lập dân tộc phải gắn liền với thống nhất và toàn vẹn lãnh thổ” thể hiện rõ nhất ở câu nói nổi tiếng nào của Hồ Chí Minh?",
     "options": [
@@ -1697,7 +1172,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Mối quan hệ giữa hai luận điểm “độc lập dân tộc là quyền thiêng liêng” và “độc lập gắn với tự do, cơm no, áo ấm” cho thấy chiều sâu nhân văn nào?",
     "options": [
@@ -1718,7 +1193,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Khẩu hiệu “Không có gì quý hơn độc lập, tự do” (17/7/1966) mang tầm vóc thời đại vì lý do nào?",
     "options": [
@@ -1739,7 +1214,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Đặt vấn đề dân tộc thuộc địa trong bối cảnh hiện đại, việc kiên định “độc lập thật sự, hoàn toàn” đòi hỏi thái độ nào khi hội nhập quốc tế sâu rộng?",
     "options": [
@@ -1752,27 +1227,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Vận dụng tư tưởng độc lập thật sự, hoàn toàn trong thời kỳ hội nhập sâu rộng đòi hỏi Việt Nam phải chủ động hợp tác bình đẳng, cùng có lợi nhưng kiên quyết giữ vững chủ quyền, tự chủ đường lối và lợi ích quốc gia - dân tộc. Ba phương án đóng cửa khép kín, đánh đổi chủ quyền lấy vốn hay giao ngành mũi nhọn cho đối tác đều là thái độ cực đoan trái với phương châm \"dĩ bất biến, ứng vạn biến\"."
   },
   {
-    "id": "TTHCM-C3-084",
-    "topic": "chuong3",
-    "sub": "cm-giai-phong-dt",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "trong-tam-kho",
-    "type": "mcq",
-    "source": "generated",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Luận điểm nào được đánh giá là **sáng tạo nhất, đột phá lý luận lớn nhất** của Hồ Chí Minh về cách mạng giải phóng dân tộc?",
-    "options": [
-      "Cách mạng thuộc địa muốn thắng lợi phải do tầng lớp quý tộc phong kiến tiến bộ đứng ra lãnh đạo",
-      "Cách mạng giải phóng dân tộc phải nổ ra sau khi cách mạng vô sản ở chính quốc đã thành công",
-      "Đấu tranh nghị trường ôn hòa là phương pháp phù hợp với hầu hết các nước thuộc địa châu Á",
-      "Cách mạng giải phóng dân tộc cần chủ động, sáng tạo, có khả năng giành thắng lợi trước cách mạng vô sản ở chính quốc"
-    ],
-    "answer": 3,
-    "explanation": "Khắc phục khuynh hướng coi nhẹ cách mạng thuộc địa trong Quốc tế Cộng sản những năm 1920, luận điểm đột phá nhất của Hồ Chí Minh là cách mạng giải phóng dân tộc có tính chủ động, sáng tạo và có khả năng giành thắng lợi trước cách mạng vô sản ở chính quốc. Đấu tranh nghị trường ôn hòa hay trông chờ quý tộc phong kiến đều đã thất bại trước ách thống trị thực dân."
-  },
-  {
     "id": "TTHCM-C3-085",
     "topic": "chuong3",
     "sub": "cm-giai-phong-dt",
@@ -1781,7 +1235,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Bằng hình tượng “con đỉa hai vòi” (một vòi bám vào vô sản chính quốc, một vòi bám vào nhân dân thuộc địa), Hồ Chí Minh muốn khẳng định điều gì?",
     "options": [
@@ -1802,7 +1256,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Vì sao Hồ Chí Minh khẳng định cách mạng giải phóng dân tộc ở Việt Nam **tất yếu** phải đi theo con đường cách mạng vô sản?",
     "options": [
@@ -1823,7 +1277,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Trong quan điểm về lực lượng của cách mạng giải phóng dân tộc, mối quan hệ giữa “toàn dân tộc” và “liên minh công – nông” được hiểu chuẩn xác là:",
     "options": [
@@ -1844,7 +1298,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Theo Tư tưởng Hồ Chí Minh, **bạo lực cách mạng** mang bản chất gì và khác hẳn bạo lực phản cách mạng ở điểm nào?",
     "options": [
@@ -1865,7 +1319,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Hai lực lượng và hai hình thức đấu tranh cơ bản cấu thành **bạo lực cách mạng của quần chúng** theo Hồ Chí Minh là gì?",
     "options": [
@@ -1886,7 +1340,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "moc-lich-su",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Thắng lợi của **Cách mạng Tháng Tám (1945)** minh chứng trực tiếp cho luận điểm sáng tạo nào của Hồ Chí Minh?",
     "options": [
@@ -1907,7 +1361,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "ly-luan",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Vai trò “người cầm lái” của Đảng Cộng sản trong cách mạng giải phóng dân tộc nhằm bảo đảm điều gì?",
     "options": [
@@ -1928,7 +1382,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Điểm khác biệt quan trọng giữa giải quyết vấn đề dân tộc của **Hồ Chí Minh** so với một số trào lưu dân tộc hẹp hòi là:",
     "options": [
@@ -1949,7 +1403,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Vì sao trong *Tuyên ngôn Độc lập* và *Lời kêu gọi Toàn quốc kháng chiến* (1946), Hồ Chí Minh nhấn mạnh nỗ lực hòa bình trước khi tiến hành chiến tranh tự vệ?",
     "options": [
@@ -1970,7 +1424,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Điểm đặc sắc trong cách Hồ Chí Minh tiếp cận và giải thích về **chủ nghĩa xã hội** cho nhân dân lao động là gì?",
     "options": [
@@ -1991,7 +1445,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Phân biệt giữa **chủ nghĩa xã hội** và **chủ nghĩa cộng sản** theo quan niệm của Hồ Chí Minh, nhận định nào ĐÚNG?",
     "options": [
@@ -2012,14 +1466,14 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "thong-hieu",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Bốn đặc trưng cơ bản của xã hội xã hội chủ nghĩa theo Tư tưởng Hồ Chí Minh bao quát những lĩnh vực nào?",
     "options": [
-      "Tập trung xây dựng bộ máy hành chính cồng kềnh để quản lý trực tiếp mọi hoạt động sinh hoạt dân cư",
-      "Đề cập riêng chế độ chính trị bầu cử mà không bàn tới văn hóa, đạo đức hay công bằng xã hội",
+      "Chính trị (chế độ nghị viện), kinh tế (tư hữu tự do), văn hóa (bảo tồn truyền thống), xã hội (tự phát thị trường)",
+      "Chính trị (tập quyền hành chính), kinh tế (kế hoạch hóa bao cấp), văn hóa (học thuật hàn lâm), xã hội (phân phối bình quân)",
       "Chính trị (dân làm chủ), kinh tế (phát triển cao, công hữu), văn hóa - đạo đức (tiến bộ), xã hội (công bằng, không áp bức)",
-      "Tập trung riêng lĩnh vực kinh tế công nghiệp nặng và mở rộng giao thương với thị trường bên ngoài"
+      "Chính trị (đối ngoại đa phương), kinh tế (công nghiệp nặng ưu tiên), văn hóa (tiếp biến hiện đại), xã hội (ổn định trật tự)"
     ],
     "answer": 2,
     "explanation": "Giáo trình Tư tưởng Hồ Chí Minh (Chương III) hệ thống hóa bốn đặc trưng cơ bản của CNXH bao quát toàn diện: chính trị (dân làm chủ), kinh tế (phát triển cao, sở hữu xã hội về TLSX chủ yếu), văn hóa - đạo đức - quan hệ xã hội (tiến bộ, công bằng) và chủ thể xây dựng (nhân dân). Ba phương án còn lại đều phiến diện khi bó hẹp vào một lĩnh vực hoặc cổ súy bộ máy hành chính cồng kềnh."
@@ -2033,7 +1487,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Trong hệ thống các động lực và trở lực của chủ nghĩa xã hội, cặp phân loại nào sau đây CHUẨN XÁC?",
     "options": [
@@ -2046,27 +1500,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Phân loại đúng trong Tư tưởng Hồ Chí Minh đặt con người, đại đoàn kết và nội lực nhân dân vào nhóm động lực thúc đẩy CNXH; còn chủ nghĩa cá nhân, tham ô, lãng phí, quan liêu vào nhóm trở lực kìm hãm. Ba phương án kia đều đảo lộn vị trí giữa động lực và trở lực hoặc đề cao tâm lý trông chờ viện trợ bên ngoài."
   },
   {
-    "id": "TTHCM-C3-098",
-    "topic": "chuong3",
-    "sub": "chu-nghia-xa-hoi",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "trong-tam-kho",
-    "type": "mcq",
-    "source": "generated",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Đặc điểm lớn nhất của **thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam** mà Hồ Chí Minh chỉ rõ là gì?",
-    "options": [
-      "Thực hiện quá độ trực tiếp trong một nhiệm kỳ kế hoạch kinh tế ngắn hạn từ 5 đến 10 năm",
-      "Từ một nước nông nghiệp lạc hậu tiến thẳng lên chủ nghĩa xã hội không kinh qua giai đoạn tư bản chủ nghĩa",
-      "Trong suốt thời kỳ quá độ đã xóa sạch ngay mọi yếu tố cũ đan xen trong đời sống kinh tế - xã hội",
-      "Từ một nước tư bản phát triển cao chuyển thẳng sang giai đoạn cao của chủ nghĩa cộng sản"
-    ],
-    "answer": 1,
-    "explanation": "Đặc điểm lớn nhất của thời kỳ quá độ lên CNXH ở Việt Nam là quá độ gián tiếp: từ một nước nông nghiệp lạc hậu tiến thẳng lên CNXH, không kinh qua giai đoạn phát triển tư bản chủ nghĩa. Chính vì vậy, thời kỳ này lâu dài, phức tạp và luôn đan xen yếu tố cũ - mới, không thể rút gọn trong một nhiệm kỳ 5-10 năm hay xóa sạch cái cũ ngay lập tức."
-  },
-  {
     "id": "TTHCM-C3-099",
     "topic": "chuong3",
     "sub": "chu-nghia-xa-hoi",
@@ -2075,7 +1508,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Bốn nguyên tắc xây dựng chủ nghĩa xã hội trong thời kỳ quá độ theo Tư tưởng Hồ Chí Minh đòi hỏi điều gì khi học tập kinh nghiệm nước ngoài?",
     "options": [
@@ -2096,7 +1529,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "so-sanh-khai-niem",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Mối quan hệ biện chứng giữa **độc lập dân tộc** và **chủ nghĩa xã hội** trong Tư tưởng Hồ Chí Minh được khái quát chuẩn xác là:",
     "options": [
@@ -2109,27 +1542,6 @@ window.QUIZ_DATA.tthcm.push(
     "explanation": "Mối quan hệ biện chứng giữa hai mục tiêu chiến lược được khái quát rõ: độc lập dân tộc là cơ sở, tiền đề để tiến lên CNXH; ngược lại, CNXH tạo nền tảng kinh tế, xã hội và lòng dân vững chắc nhất để bảo vệ nền độc lập lâu dài. Ba phương án kia đảo ngược trình tự, tách rời mục tiêu hoặc xem nhẹ chủ quyền quốc gia."
   },
   {
-    "id": "TTHCM-C3-101",
-    "topic": "chuong3",
-    "sub": "chu-nghia-xa-hoi",
-    "difficulty": 2,
-    "level": "TH",
-    "cognitiveLevel": "thong-hieu",
-    "tag": "ly-luan",
-    "type": "mcq",
-    "source": "generated",
-    "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
-    "question": "Trong hai nhiệm vụ chiến lược của thời kỳ quá độ là “cải tạo xã hội cũ” và “xây dựng xã hội mới”, Hồ Chí Minh xác định mối quan hệ ra sao?",
-    "options": [
-      "Có thể giữ nguyên mọi tàn tích cũ mà không cần đấu tranh loại bỏ để tránh gây xáo trộn xã hội",
-      "Cần phá bỏ triệt để toàn bộ cái cũ xong hết rồi mới bắt đầu lập kế hoạch xây dựng cái mới",
-      "Xây dựng xã hội mới là nhiệm vụ trọng tâm, cốt yếu, lâu dài; cải tạo đi đôi với xây dựng",
-      "Cải tạo xã hội cũ quan trọng hơn hẳn việc xây dựng nền kinh tế và con người mới xã hội chủ nghĩa"
-    ],
-    "answer": 2,
-    "explanation": "Trong thời kỳ quá độ, cải tạo xã hội cũ và xây dựng xã hội mới phải tiến hành đồng thời (\"xây đi đôi với chống\"), trong đó xây dựng xã hội mới giữ vai trò trọng tâm, cốt yếu, chủ chốt và lâu dài. Chủ trương phá sạch xong mới xây gây đứt gãy kinh tế - xã hội, còn giữ nguyên tàn tích cũ làm triệt tiêu động lực đổi mới."
-  },
-  {
     "id": "TTHCM-C3-102",
     "topic": "chuong3",
     "sub": "chu-nghia-xa-hoi",
@@ -2138,7 +1550,7 @@ window.QUIZ_DATA.tthcm.push(
     "cognitiveLevel": "van-dung",
     "tag": "trong-tam-kho",
     "type": "mcq",
-    "source": "generated",
+    "source": "legacy",
     "reference": "Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT) — Chương III",
     "question": "Một địa phương đạt tốc độ tăng trưởng kinh tế cao nhưng lại để ô nhiễm nặng, khoảng cách giàu nghèo nới rộng và người dân thiếu tiếp cận y tế cơ bản. Đánh giá nào đúng với tinh thần CNXH Hồ Chí Minh?",
     "options": [
@@ -2149,5 +1561,1265 @@ window.QUIZ_DATA.tthcm.push(
     ],
     "answer": 1,
     "explanation": "Theo Tư tưởng Hồ Chí Minh, phát triển kinh tế trong chủ nghĩa xã hội phải đi đôi với tiến bộ, công bằng xã hội và không ngừng nâng cao chất lượng sống của nhân dân. Tăng trưởng GDP cao mà đánh đổi môi trường, nới rộng bất bình đẳng và bỏ rơi y tế cơ bản là lệch khỏi bản chất nhân văn của CNXH, không thể trì hoãn đến giai đoạn cộng sản."
+  },
+  {
+    "id": "TTHCM-C3-103",
+    "topic": "chuong3",
+    "sub": "doc-lap-dan-toc",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 1)",
+    "question": "Theo tiếp cận mới, tư tưởng Hồ Chí Minh về vấn đề độc lập dân tộc gồm bao nhiêu nội dung?",
+    "options": [
+      "3 nội dung",
+      "4 nội dung",
+      "5 nội dung",
+      "6 nội dung"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Theo Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&ĐT 2021, Chương III), vấn đề độc lập dân tộc gồm 4 nội dung/luận điểm cơ bản: (1) quyền thiêng liêng bất khả xâm phạm; (2) gắn với tự do, cơm no, áo ấm, hạnh phúc; (3) độc lập thật sự, hoàn toàn, triệt để; (4) gắn với thống nhất và toàn vẹn lãnh thổ."
+  },
+  {
+    "id": "TTHCM-C3-104",
+    "topic": "chuong3",
+    "sub": "doc-lap-dan-toc",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 2)",
+    "question": "Nội dung quan trọng hàng đầu theo tư tưởng Hồ Chí Minh về vấn đề độc lập dân tộc là:",
+    "options": [
+      "Độc lập, tự do là quyền thiêng liêng, bất khả xâm phạm của dân tộc",
+      "Độc lập dân tộc phải gắn liền tự do, cơm no, áo ấm của quần chúng",
+      "Độc lập dân tộc phải là nền độc lập thật sự, hoàn toàn và triệt để",
+      "Độc lập dân tộc gắn liền với thống nhất và toàn vẹn lãnh thổ."
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Luận điểm đầu tiên và quan trọng hàng đầu về vấn đề độc lập dân tộc của Hồ Chí Minh là khẳng định độc lập, tự do là quyền thiêng liêng, bất khả xâm phạm của tất cả các dân tộc."
+  },
+  {
+    "id": "TTHCM-C3-105",
+    "topic": "chuong3",
+    "sub": "doc-lap-dan-toc",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 3)",
+    "question": "Theo Hồ Chí Minh: cái mà tôi cần nhất trên đời là...",
+    "options": [
+      "Đất nước tôi được độc lập, nhân dân tôi sung sướng",
+      "Đồng bào tôi được tự do, Tổ quốc tôi được độc lập.",
+      "Đất nước sạch bóng quân thù, nhà nhà hạnh phúc",
+      "Dân giàu, nước mạnh, xã hội dân chủ, công bằng, văn minh."
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Trích nguyên văn lời bộc bạch của Hồ Chí Minh: “Cái mà tôi cần nhất trên đời là đồng bào tôi được tự do, Tổ quốc tôi được độc lập”, thể hiện trọn vẹn lý tưởng sống gắn liền với dân tộc."
+  },
+  {
+    "id": "TTHCM-C3-106",
+    "topic": "chuong3",
+    "sub": "doc-lap-dan-toc",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 4)",
+    "question": "“Dù hy sinh tới đâu, dù phải đốt cháy cả dãy Trường Sơn cũng phải kiên quyết giành cho được độc lập”. Nhận định của Hồ Chí Minh được nói vào thời gian nào?",
+    "options": [
+      "Năm 1919",
+      "Năm 1930",
+      "Năm 1945",
+      "Năm 1954"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Tháng 8/1945 tại Tân Trào (Tuyên Quang), dù đang ốm nặng, Chủ tịch Hồ Chí Minh vẫn truyền đạt chỉ thị quyết liệt cho đồng chí Võ Nguyên Giáp: “Dù hy sinh tới đâu, dù phải đốt cháy cả dãy Trường Sơn cũng phải kiên quyết giành cho được độc lập”."
+  },
+  {
+    "id": "TTHCM-C3-107",
+    "topic": "chuong3",
+    "sub": "doc-lap-dan-toc",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 5)",
+    "question": "Khi đế quốc tiến hành chiến lược “Chiến tranh cục bộ” và mở rộng chiến tranh ra miền Bắc, Hồ Chí Minh đã nêu lên chân lý thời đại nào sau đây?",
+    "options": [
+      "Dù hy sinh tới đâu, dù phải đốt cháy cả dãy Trường Sơn cũng phải kiên quyết giành cho được độc lập",
+      "Nhân dân chúng tôi... kiên quyết chiến đấu đến cùng để bảo vệ những quyền thiêng liêng nhất: toàn vẹn lãnh thổ cho Tổ quốc và độc lập cho đất nước",
+      "Không có gì quý hơn độc lập, tự do",
+      "Không! Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Ngày 17/7/1966, khi đế quốc Mỹ đẩy mạnh “Chiến tranh cục bộ” và đánh phá miền Bắc, Hồ Chí Minh ra Lời kêu gọi chống Mỹ cứu nước nêu chân lý thời đại: “Không có gì quý hơn độc lập, tự do”."
+  },
+  {
+    "id": "TTHCM-C3-108",
+    "topic": "chuong3",
+    "sub": "doc-lap-dan-toc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 6)",
+    "question": "Trong Chánh cương vắn tắt của Đảng (1930), Hồ Chí Minh đã xác định mục tiêu chính trị của Đảng và cũng là mục tiêu đầu tiên của cách mạng Việt Nam là:",
+    "options": [
+      "Đánh đổ phong kiến, làm nước Nam được hoàn toàn độc lập",
+      "Đánh đổ đế quốc thực dân, giành độc lập dân tộc",
+      "Đánh đổ đế quốc Pháp và bọn phong kiến",
+      "Đánh đổ Pháp, dựng ra chính phủ công nông binh..."
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Trong Chánh cương vắn tắt (2/1930), Hồ Chí Minh xác định mục tiêu chính trị trước hết và hàng đầu là đánh đổ đế quốc thực dân Pháp và bọn phong kiến, làm cho nước Nam hoàn toàn độc lập."
+  },
+  {
+    "id": "TTHCM-C3-109",
+    "topic": "chuong3",
+    "sub": "doc-lap-dan-toc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 7)",
+    "question": "Hồ Chí Minh nhận định “Nước độc lập mà dân không hưởng hạnh phúc tự do, thì độc lập cũng chẳng có ý nghĩa gì” nhằm mục đích nhấn mạnh:",
+    "options": [
+      "Độc lập dân tộc phải gắn liền tự do, cơm no, áo ấm và hạnh phúc của nhân dân",
+      "Độc lập, tự do là lẽ sống của con người, của mỗi dân tộc bị áp bức.",
+      "Độc lập là điều kiện để thực hiện tự do, cơm áo cho nhân dân",
+      "Độc lập dân tộc phải là nền độc lập thực sự, đem lại cơm no, áo ấm cho con người."
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Câu nói trong Thư gửi Ủy ban nhân dân các kỳ, tỉnh, huyện và làng (10/1945) nhấn mạnh luận điểm thứ hai về độc lập dân tộc: độc lập phải gắn liền với tự do, cơm no, áo ấm và hạnh phúc thiết thực của nhân dân."
+  },
+  {
+    "id": "TTHCM-C3-110",
+    "topic": "chuong3",
+    "sub": "doc-lap-dan-toc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 8)",
+    "question": "Theo tư tưởng Hồ Chí Minh, độc lập dân tộc phải gắn liền tự do, cơm no, áo ấm và hạnh phúc của nhân dân là nhiệm vụ của cách mạng:",
+    "options": [
+      "Dân tộc giải phóng",
+      "Dân chủ nhân dân",
+      "Dân tộc dân chủ",
+      "Dân chủ giải phóng"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Theo Tư tưởng Hồ Chí Minh, việc gắn độc lập dân tộc với tự do, cơm no, áo ấm và hạnh phúc của nhân dân vừa là mục tiêu nhân văn vừa là nhiệm vụ xuyên suốt của cuộc cách mạng dân tộc dân chủ."
+  },
+  {
+    "id": "TTHCM-C3-111",
+    "topic": "chuong3",
+    "sub": "doc-lap-dan-toc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 9)",
+    "question": "Theo Hồ Chí Minh: “Độc lập dân tộc phải là nền độc lập thật sự, hoàn toàn và triệt để” là nền độc lập:",
+    "options": [
+      "Độc lập trên tất cả các lĩnh vực chính trị, quân sự, ngoại giao...",
+      "Độc lập mà trong đó người dân có quyền tự quyết về ngoại giao",
+      "Độc lập mà nhân dân ta được có quân đội riêng",
+      "Độc lập mà nhân dân ta có nền tài chính riêng"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Nền độc lập thật sự, hoàn toàn và triệt để không chỉ dừng ở danh nghĩa hay một vài quyền lẻ tẻ mà phải là độc lập toàn diện trên tất cả các lĩnh vực chính trị, quân sự, ngoại giao, kinh tế, tài chính..."
+  },
+  {
+    "id": "TTHCM-C3-112",
+    "topic": "chuong3",
+    "sub": "doc-lap-dan-toc",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 10)",
+    "question": "Hồ Chí Minh khẳng định: “Đồng bào Nam Bộ là dân nước Việt Nam. Sông có thể cạn, núi có thể mòn, song chân lý đó không bao giờ thay đổi” vào thời gian nào?",
+    "options": [
+      "Năm 1945",
+      "Năm 1946",
+      "Năm 1958",
+      "Năm 1969"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Tháng 5/1946, trong Thư gửi đồng bào Nam Bộ trước khi lên đường sang Pháp đàm phán, Hồ Chí Minh khẳng định chân lý bất biến về sự thống nhất non sông: “Đồng bào Nam Bộ là dân nước Việt Nam. Sông có thể cạn, núi có thể mòn, song chân lý đó không bao giờ thay đổi”."
+  },
+  {
+    "id": "TTHCM-C3-113",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 11)",
+    "question": "Theo Hồ Chí Minh, nhiệm vụ hàng đầu của cách mạng Việt Nam là:",
+    "options": [
+      "Giải phóng giai cấp",
+      "Giải phóng con người",
+      "Giải phóng dân tộc",
+      "Giải phóng thế giới"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Trong điều kiện Việt Nam là nước thuộc địa nửa phong kiến, Hồ Chí Minh xác định nhiệm vụ hàng đầu, trên hết và trước hết của cách mạng là giải phóng dân tộc khỏi ách thống trị đế quốc."
+  },
+  {
+    "id": "TTHCM-C3-114",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 12)",
+    "question": "Theo Hồ Chí Minh, thực chất của giải phóng dân tộc là:",
+    "options": [
+      "Đấu tranh chống chủ nghĩa tư bản giải phóng giai cấp công nhân",
+      "Đấu tranh đánh đổ phong kiến làm cho người cày có ruộng",
+      "Đánh đổ thực dân đem lại sản nghiệp lớn cho nhân dân lao động.",
+      "Đánh đổ thực dân để giải phóng dân tộc"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Xét về thực chất, giải phóng dân tộc ở thuộc địa là đánh đổ ách áp bức, thống trị của chủ nghĩa thực dân, đế quốc để giành lại quyền độc lập, tự chủ cho dân tộc."
+  },
+  {
+    "id": "TTHCM-C3-115",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 13)",
+    "question": "Mâu thuẫn chủ yếu ở các dân tộc thuộc địa là mâu thuẫn giữa:",
+    "options": [
+      "Vô sản - tư sản",
+      "Nông dân - địa chủ",
+      "Dân tộc - đế quốc",
+      "Nhân dân - phong kiến"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Khác với các nước tư bản phát triển (mâu thuẫn vô sản – tư sản), ở các nước thuộc địa mâu thuẫn chủ yếu và gay gắt nhất là mâu thuẫn giữa toàn thể dân tộc bị áp bức với chủ nghĩa đế quốc xâm lược."
+  },
+  {
+    "id": "TTHCM-C3-116",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 14)",
+    "question": "Theo tư tưởng Hồ Chí Minh, cách mạng giải phóng dân tộc muốn thắng lợi phải đi theo con đường nào?",
+    "options": [
+      "Cách mạng tư sản",
+      "Cách mạng dân chủ",
+      "Cách mạng vô sản",
+      "Cách mạng xã hội chủ nghĩa"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Từ bài học thất bại của các con đường phong kiến và tư sản, Hồ Chí Minh khẳng định: muốn cứu nước và giải phóng dân tộc, không có con đường nào khác con đường cách mạng vô sản."
+  },
+  {
+    "id": "TTHCM-C3-117",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 15)",
+    "question": "Chọn từ thích hợp điền vào chỗ trống sau: “Cách mệnh Pháp cũng như cách mệnh Mỹ, nghĩa là cách mệnh... cách mệnh không đến nơi, tiếng là cộng hòa và dân chủ, kỳ thực trong thì nó tước lục công nông, ngoài thì nó áp bức thuộc địa”",
+    "options": [
+      "nhân dân",
+      "tư bản",
+      "vô sản",
+      "dân chủ"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Trong tác phẩm Đường cách mệnh (1927), Hồ Chí Minh nhận định Cách mạng Pháp và Cách mạng Mỹ là “cách mệnh tư bản” — tức cách mạng không đến nơi vì vẫn tước lột công nông ở trong nước và áp bức thuộc địa ở bên ngoài."
+  },
+  {
+    "id": "TTHCM-C3-118",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 16)",
+    "question": "Hồ Chí Minh tìm thấy con đường giải phóng dân tộc cho cách mạng Việt Nam vào năm nào?",
+    "options": [
+      "Năm 1911",
+      "Năm 1919",
+      "Năm 1920",
+      "Năm 1930"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Mốc năm 1920 (đọc Luận cương Lênin tháng 7/1920 và bỏ phiếu gia nhập Quốc tế III tháng 12/1920) đánh dấu thời điểm Hồ Chí Minh tìm thấy con đường giải phóng dân tộc đúng đắn cho cách mạng Việt Nam."
+  },
+  {
+    "id": "TTHCM-C3-119",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 17)",
+    "question": "Theo Hồ Chí Minh, ở Việt Nam và các nước thuộc địa, vấn đề được đặt lên hàng đầu là:",
+    "options": [
+      "Giải phóng giai cấp",
+      "Giải phóng xã hội",
+      "Giải phóng dân tộc",
+      "Giải phóng con người"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Đối với Việt Nam và các nước thuộc địa bị thực dân thống trị, Hồ Chí Minh luôn đặt nhiệm vụ giải phóng dân tộc lên vị trí hàng đầu để tạo tiền đề giải phóng giai cấp và con người."
+  },
+  {
+    "id": "TTHCM-C3-120",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 3,
+    "level": "VD",
+    "cognitiveLevel": "van-dung",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 18)",
+    "question": "Theo Mác và Ăngghen, con đường cách mạng vô sản ở châu Âu là đi từ:",
+    "options": [
+      "Giải phóng giai cấp - giải phóng dân tộc - giải phóng xã hội - giải phóng con người.",
+      "Giải phóng dân tộc - giải phóng giai cấp - giải phóng xã hội - giải phóng con người.",
+      "Giải phóng con người - giải phóng dân tộc - giải phóng xã hội - giải phóng giai cấp.",
+      "Giải phóng xã hội - giải phóng giai cấp - giải phóng con người - giải phóng dân tộc."
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Ở châu Âu (các nước tư bản phát triển), C. Mác và Ph. Ăngghen chỉ ra tiến trình đi từ giải phóng giai cấp đến giải phóng dân tộc, giải phóng xã hội và giải phóng con người; ở thuộc địa, Hồ Chí Minh sáng tạo đặt giải phóng dân tộc lên đầu."
+  },
+  {
+    "id": "TTHCM-C3-121",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 19)",
+    "question": "“Cách mạng tư sản dân quyền trước hết là phải đánh đổ đế quốc và bọn phong kiến làm cho nước Nam được hoàn toàn độc lập...” là tư tưởng của Hồ Chí Minh được khẳng định trong tác phẩm nào?",
+    "options": [
+      "Đường cách mệnh (1927)",
+      "Chánh cương vắn tắt (1930)",
+      "Thư gửi đồng bào Nam Bộ (1946)",
+      "Lời kêu gọi toàn quốc kháng chiến (1946)"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Luận điểm xác định nhiệm vụ “tư sản dân quyền cách mạng trước hết là đánh đổ đế quốc và bọn phong kiến làm cho nước Nam hoàn toàn độc lập” được ghi rõ trong Chánh cương vắn tắt của Đảng (2/1930)."
+  },
+  {
+    "id": "TTHCM-C3-122",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 20)",
+    "question": "Hãy điền từ thích hợp vào chỗ trống sau: Trong tác phẩm Đường cách mệnh (1927), Hồ Chí Minh kết luận: Cách mệnh trước hết phải có đảng cách mệnh, để ... Việt Nam cũng như liên lạc với các dân tộc bị áp bức và vô sản giai cấp mọi nơi.",
+    "options": [
+      "đoàn kết dân chúng",
+      "đoàn kết và giáo dục quần chúng",
+      "vận động và tổ chức quần chúng",
+      "tổ chức và huấn luyện dân chúng"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Nguyên văn trong tác phẩm Đường cách mệnh (1927): “Cách mệnh trước hết phải có đảng cách mệnh, để trong thì vận động và tổ chức dân chúng (quần chúng), ngoài thì liên lạc với dân tộc bị áp bức và vô sản giai cấp mọi nơi”."
+  },
+  {
+    "id": "TTHCM-C3-123",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 21)",
+    "question": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn thắng lợi phải do Đảng Cộng sản lãnh đạo để nhằm mục đích gì?",
+    "options": [
+      "Đoàn kết quần chúng nhân dân đấu tranh chống kẻ thù",
+      "Đoàn kết liên minh công - nông và vô sản toàn thế giới, dân tộc bị áp bức ở các nước thuộc địa, phụ thuộc.",
+      "Tổ chức, tập hợp quần chúng và các dân tộc bị áp bức",
+      "Tập hợp quần chúng và đoàn kết các dân tộc bị áp bức, vô sản toàn thế giới."
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Vai trò lãnh đạo của Đảng Cộng sản trong cách mạng giải phóng dân tộc nhằm tập hợp, tổ chức quần chúng nhân dân trong nước đồng thời liên kết chặt chẽ với các dân tộc bị áp bức và giai cấp vô sản toàn thế giới."
+  },
+  {
+    "id": "TTHCM-C3-124",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 22)",
+    "question": "Theo Hồ Chí Minh, lực lượng cách mạng giải phóng dân tộc bao gồm:",
+    "options": [
+      "Liên minh công - nông",
+      "Công nhân, nông dân và tiểu tư sản",
+      "Đoàn kết toàn dân tộc",
+      "Nhân dân bị áp bức, bóc lột"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Theo Hồ Chí Minh, lực lượng của cách mạng giải phóng dân tộc không chỉ bó hẹp trong một giai cấp mà là khối đoàn kết toàn dân tộc, lấy liên minh công - nông làm nền tảng."
+  },
+  {
+    "id": "TTHCM-C3-125",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 23)",
+    "question": "“Cách mệnh là việc chung cả dân chúng chứ không phải việc một hai người” là nhận định của ai?",
+    "options": [
+      "C. Mác",
+      "Tôn Dật Tiên",
+      "V.I. Lênin",
+      "Hồ Chí Minh"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Câu nói nổi tiếng “Cách mệnh là việc chung cả dân chúng chứ không phải việc một hai người” là của Chủ tịch Hồ Chí Minh trong tác phẩm Đường cách mệnh (1927), nhấn mạnh vai trò chủ thể của quần chúng."
+  },
+  {
+    "id": "TTHCM-C3-126",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 24)",
+    "question": "Theo Hồ Chí Minh, nền tảng của lực lượng cách mạng giải phóng dân tộc là:",
+    "options": [
+      "Giai cấp công nhân",
+      "Giai cấp nông dân",
+      "Liên minh công - nông",
+      "Đội ngũ trí thức"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Trong lực lượng cách mạng giải phóng dân tộc (gồm toàn dân tộc), Hồ Chí Minh xác định nền tảng vững chắc nhất là liên minh công - nông vì đây là hai giai cấp đông đảo và bị bóc lột nặng nề nhất."
+  },
+  {
+    "id": "TTHCM-C3-127",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 25)",
+    "question": "Hồ Chí Minh coi công nông là chủ cách mệnh, công nông là gốc cách mệnh, vì công nhân và nông dân là:",
+    "options": [
+      "Hai giai cấp đông đảo và cách mạng nhất, bị bóc lột nặng nề nhất",
+      "Hai giai cấp thực hiện cách mạng triệt để nhất, bị bóc lột nặng nề nhất",
+      "Những người trắng tay, kiên quyết đấu tranh cách mạng đến cùng",
+      "Người bị áp bức, bóc lột nhiều nhất, hăng hái cách mạng nhất."
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Trong Đường cách mệnh (1927), Hồ Chí Minh gọi công nông là gốc cách mệnh vì công nhân và nông dân là hai giai cấp đông đảo nhất, chịu áp bức bóc lột nặng nề nhất và có tinh thần cách mạng triệt để nhất."
+  },
+  {
+    "id": "TTHCM-C3-128",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "trong-tam-kho",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 26)",
+    "question": "Luận điểm độc đáo, sáng tạo nhất của Hồ Chí Minh khi vận dụng chủ nghĩa Mác - Lênin về lý luận cách mạng giải phóng dân tộc là:",
+    "options": [
+      "Cách mạng giải phóng dân tộc muốn thắng lợi phải đi theo con đường cách mạng vô sản.",
+      "Cách mạng giải phóng dân tộc muốn thắng lợi phải do Đảng Cộng sản lãnh đạo.",
+      "Cách mạng giải phóng dân tộc cần tiến hành chủ động, sáng tạo và có khả năng giành thắng lợi trước cách mạng vô sản ở chính quốc.",
+      "Cách mạng giải phóng dân tộc phải dựa trên lực lượng đại đoàn kết toàn dân, lấy liên minh công - nông làm nền tảng."
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Luận điểm độc đáo, sáng tạo bậc nhất của Hồ Chí Minh khi phát triển lý luận Mác - Lênin là khẳng định cách mạng giải phóng dân tộc ở thuộc địa cần tiến hành chủ động, sáng tạo và có khả năng giành thắng lợi trước cách mạng vô sản ở chính quốc."
+  },
+  {
+    "id": "TTHCM-C3-129",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 27)",
+    "question": "Theo Hồ Chí Minh, mối quan hệ giữa cách mạng vô sản ở chính quốc và cách mạng giải phóng dân tộc ở thuộc địa là mối quan hệ:",
+    "options": [
+      "Trước - sau",
+      "Chính - phụ",
+      "Bình đẳng",
+      "Biện chứng"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Khác với quan niệm phụ thuộc máy móc một chiều trước đó, Hồ Chí Minh xác định cách mạng vô sản chính quốc và cách mạng giải phóng dân tộc ở thuộc địa có mối quan hệ bình đẳng, phối hợp tương trợ lẫn nhau (như hai cánh của con chim)."
+  },
+  {
+    "id": "TTHCM-C3-130",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 28)",
+    "question": "Luận điểm “Chủ nghĩa tư bản là một con đỉa có một cái vòi bám vào giai cấp vô sản ở chính quốc và một cái vòi khác bám vào giai cấp vô sản ở thuộc địa...” được Hồ Chí Minh nhắc đến trong tác phẩm nào?",
+    "options": [
+      "Bản án chế độ thực dân Pháp",
+      "Đường cách mệnh",
+      "Chánh cương vắn tắt",
+      "Sách lược vắn tắt"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Hình tượng nổi tiếng ví chủ nghĩa tư bản như “một con đỉa có một cái vòi bám vào giai cấp vô sản ở chính quốc và một cái vòi khác bám vào giai cấp vô sản ở thuộc địa” được Hồ Chí Minh trình bày trong tác phẩm Bản án chế độ thực dân Pháp (1925)."
+  },
+  {
+    "id": "TTHCM-C3-131",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 3,
+    "level": "VD",
+    "cognitiveLevel": "van-dung",
+    "tag": "trong-tam-kho",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 29)",
+    "question": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc ở thuộc địa có thể giành thắng lợi trước cách mạng vô sản ở chính quốc là do:",
+    "options": [
+      "Thuộc địa bị bóc lột nặng nề hơn chính quốc",
+      "Thuộc địa bị bóc lột nặng nề và tinh thần đấu tranh cách mạng quyết liệt",
+      "Thuộc địa có tầm quan trọng đặc biệt đối với chủ nghĩa đế quốc",
+      "Thuộc địa hình thành một “lực lượng khổng lồ” chống chủ nghĩa đế quốc."
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Cách mạng thuộc địa có thể thắng lợi trước chính quốc vì tại thuộc địa sự bóc lột của thực dân vô cùng nặng nề, nọc độc đế quốc tập trung ở đó, khơi dậy tinh thần đấu tranh cách mạng quyết liệt và quật cường của nhân dân."
+  },
+  {
+    "id": "TTHCM-C3-132",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 30)",
+    "question": "“Chế độ thực dân, tự bản thân nó, đã là một hành động bạo lực của kẻ mạnh đối với kẻ yếu rồi” là câu nói của ai?",
+    "options": [
+      "Các Mác",
+      "Ăngghen",
+      "Hồ Chí Minh",
+      "Lênin"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Luận điểm “Chế độ thực dân, tự bản thân nó, đã là một hành động bạo lực của kẻ mạnh đối với kẻ yếu rồi” là khẳng định của Chủ tịch Hồ Chí Minh nhằm lý giải tính tất yếu tự vệ của bạo lực cách mạng."
+  },
+  {
+    "id": "TTHCM-C3-133",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 31)",
+    "question": "Theo Hồ Chí Minh, bạo lực cách mạng ở đây là bạo lực của quần chúng được thực hiện qua lực lượng đấu tranh nào dưới đây?",
+    "options": [
+      "Chính trị và vũ trang",
+      "Chính trị và quân sự",
+      "Chính trị và kinh tế",
+      "Quân sự và ngoại giao"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Theo đáp án sách trắc nghiệm Tư tưởng Hồ Chí Minh (SSOT), bạo lực cách mạng của quần chúng được thực hiện qua sự kết hợp chặt chẽ giữa hai lực lượng đấu tranh chính trị và quân sự (trong giáo trình còn gọi phổ biến là lực lượng chính trị và lực lượng vũ trang)."
+  },
+  {
+    "id": "TTHCM-C3-134",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 32)",
+    "question": "Điền từ thích hợp vào chỗ trống sau: Chính trị và đấu tranh chính trị của quần chúng là... cho việc xây dựng lực lượng vũ trang và đấu tranh vũ trang.",
+    "options": [
+      "quyết định",
+      "cơ sở, tiền đề",
+      "cơ sở, nền tảng",
+      "phối hợp"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Trong phương pháp cách mạng Hồ Chí Minh, lực lượng chính trị và đấu tranh chính trị của quần chúng luôn giữ vai trò là cơ sở, nền tảng cho việc xây dựng lực lượng vũ trang và đẩy mạnh đấu tranh vũ trang."
+  },
+  {
+    "id": "TTHCM-C3-135",
+    "topic": "chuong3",
+    "sub": "cm-giai-phong-dt",
+    "difficulty": 3,
+    "level": "VD",
+    "cognitiveLevel": "van-dung",
+    "tag": "trong-tam-kho",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 33)",
+    "question": "Nét độc đáo trong quan niệm của Hồ Chí Minh về phương pháp tiến hành cách mạng là:",
+    "options": [
+      "Cách mạng giải phóng dân tộc phải tiến hành bằng bạo lực cách mạng",
+      "Phải dùng bạo lực cách mạng để chống lại bạo lực phản cách mạng",
+      "Đấu tranh chính trị kết hợp đấu tranh vũ trang để kết thúc chiến tranh",
+      "Thống nhất biện chứng bạo lực cách mạng với nhân đạo và hòa bình"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Nét độc đáo, giàu tính nhân văn trong tư tưởng phương pháp cách mạng của Hồ Chí Minh là luôn thống nhất biện chứng giữa bạo lực cách mạng tự vệ với tư tưởng nhân đạo và khát vọng hòa bình, tận dụng mọi cơ hội tránh đổ máu."
+  },
+  {
+    "id": "TTHCM-C3-136",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 34)",
+    "question": "Hồ Chí Minh nói “chủ nghĩa xã hội trước hết nhằm làm cho nhân dân lao động thoát khỏi bần cùng, làm cho mọi người có công ăn việc làm, được ấm no và sống một đời hạnh phúc” là thực hiện nội dung gì?",
+    "options": [
+      "Động lực của chủ nghĩa xã hội",
+      "Mục tiêu cơ bản của chủ nghĩa xã hội",
+      "Tính tất yếu của chủ nghĩa xã hội",
+      "Đặc trưng của chủ nghĩa xã hội"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Quan niệm mộc mạc, gần gũi của Hồ Chí Minh rằng chủ nghĩa xã hội trước hết giúp nhân dân thoát khỏi bần cùng, có việc làm, ấm no, hạnh phúc nhằm chỉ rõ mục tiêu cơ bản và thiết thực nhất của chế độ mới."
+  },
+  {
+    "id": "TTHCM-C3-137",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 35)",
+    "question": "Khi nói về chủ nghĩa xã hội, Hồ Chí Minh quan niệm như thế nào về mối quan hệ giữa cá nhân và tập thể?",
+    "options": [
+      "Lợi ích cá nhân nằm trong lợi ích tập thể",
+      "Lợi ích tập thể bao bọc lợi ích cá nhân",
+      "Lợi ích cá nhân song hành lợi ích tập thể",
+      "Lợi ích cá nhân nằm ngoài lợi ích tập thể"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Về mối quan hệ giữa cá nhân và tập thể dưới chủ nghĩa xã hội, Hồ Chí Minh xác định lợi ích cá nhân chính đáng nằm trong lợi ích tập thể; không tách rời hay đối lập cá nhân với lợi ích chung của cộng đồng."
+  },
+  {
+    "id": "TTHCM-C3-138",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 36)",
+    "question": "Điền vào chỗ trống từ thích hợp: Con đường đi lên chủ nghĩa xã hội của nhân loại nói chung, của Việt Nam nói riêng vừa là... vừa đáp ứng được khát vọng của các dân tộc.",
+    "options": [
+      "một hiện thực lịch sử",
+      "một tất yếu lịch sử",
+      "một sự thật khách quan",
+      "một lẽ tất nhiên"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Theo quy luật phát triển khách quan của xã hội loài người và thực tiễn cách mạng Việt Nam, Hồ Chí Minh khẳng định tiến lên chủ nghĩa xã hội là “một tất yếu lịch sử” đáp ứng khát vọng giải phóng của các dân tộc."
+  },
+  {
+    "id": "TTHCM-C3-139",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 37)",
+    "question": "Đặc trưng cơ bản của xã hội xã hội chủ nghĩa theo tư tưởng Hồ Chí Minh được thể hiện ở một số nội dung về:",
+    "options": [
+      "Kinh tế - văn hóa - xã hội - quân sự - ngoại giao",
+      "Chính trị - quân sự - ngoại giao - đối nội - kinh tế",
+      "Chính trị - kinh tế - văn hóa - đạo đức - xã hội",
+      "Kinh tế - văn hóa - xã hội - đạo đức - đối ngoại"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Bốn đặc trưng tổng quát của xã hội xã hội chủ nghĩa theo tư tưởng Hồ Chí Minh bao quát các mặt: chính trị (dân làm chủ), kinh tế (phát triển cao, công hữu), văn hóa - đạo đức (phát triển cao) và xã hội (công bằng, hợp lý)."
+  },
+  {
+    "id": "TTHCM-C3-140",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 38)",
+    "question": "Theo quan niệm của Hồ Chí Minh, đặc trưng về kinh tế của chủ nghĩa xã hội là chế độ:",
+    "options": [
+      "Tư hữu về tư liệu sản xuất",
+      "Công hữu về tư liệu sản xuất",
+      "Nhà nước quản lý về tư liệu sản xuất",
+      "Tư liệu sản xuất thuộc về tập thể"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Đặc trưng cốt lõi về kinh tế của xã hội xã hội chủ nghĩa là dựa trên chế độ công hữu (sở hữu xã hội) về tư liệu sản xuất chủ yếu, kết hợp với lực lượng sản xuất phát triển cao."
+  },
+  {
+    "id": "TTHCM-C3-141",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 39)",
+    "question": "“Chủ nghĩa xã hội là... Ai làm nhiều thì ăn nhiều, ai làm ít thì ăn ít, ai không làm thì không ăn, tất nhiên là trừ những người già cả, đau yếu và trẻ con”, Hồ Chí Minh muốn nhấn mạnh về vấn đề gì?",
+    "options": [
+      "Chế độ phân phối theo hiệu quả kinh tế",
+      "Chế độ phân phối theo mức đóng góp vốn và các nguồn lực khác",
+      "Chế độ phân phối theo an sinh xã hội, phúc lợi xã hội",
+      "Chế độ phân phối theo kết quả lao động"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Lời giải thích “Ai làm nhiều thì ăn nhiều, ai làm ít thì ăn ít, ai không làm thì không ăn…” (trừ người già, ốm đau, trẻ nhỏ) diễn đạt sinh động nguyên tắc phân phối theo kết quả lao động dưới chủ nghĩa xã hội."
+  },
+  {
+    "id": "TTHCM-C3-142",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "so-sanh-khai-niem",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 40)",
+    "question": "Xã hội không còn hiện tượng người bóc lột người; con người được tôn trọng, được đảm bảo đối xử công bằng, bình đẳng; được tạo điều kiện để phát huy năng lực của mình... đề cập đến đặc trưng nào của chủ nghĩa xã hội?",
+    "options": [
+      "Đạo đức - chính trị",
+      "Văn hóa - xã hội",
+      "Chính trị - kinh tế",
+      "Văn hóa - kinh tế"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Việc xóa bỏ hiện tượng người bóc lột người, bảo đảm con người được tôn trọng, đối xử công bằng, bình đẳng và phát huy năng lực thuộc đặc trưng văn hóa - xã hội (quan hệ xã hội) của chủ nghĩa xã hội."
+  },
+  {
+    "id": "TTHCM-C3-143",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 41)",
+    "question": "Chủ nghĩa xã hội đảm bảo tính công bằng và hợp lý trong các quan hệ xã hội, qua biểu hiện nào sau đây?",
+    "options": [
+      "Đem lại quyền bình đẳng trước pháp luật cho mọi công dân",
+      "Cộng đồng người đoàn kết chặt chẽ trên cơ sở bình đẳng về quyền lợi và nghĩa vụ.",
+      "Ai cũng phải lao động và có quyền lao động, được hưởng thành quả lao động của mình",
+      "Mọi người bình đẳng về quyền lợi, pháp luật và hưởng thành quả theo kết quả lao động"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Tính công bằng và hợp lý trong quan hệ xã hội của CNXH được bảo đảm toàn diện khi mọi công dân đều bình đẳng về quyền lợi, trước pháp luật và thụ hưởng thành quả xứng đáng theo kết quả lao động."
+  },
+  {
+    "id": "TTHCM-C3-144",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 42)",
+    "question": "Điền từ vào chỗ trống thích hợp: Chủ nghĩa xã hội là công trình tập thể của... dưới sự lãnh đạo của Đảng Cộng sản",
+    "options": [
+      "công nhân",
+      "nông dân",
+      "xã hội",
+      "nhân dân"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Hồ Chí Minh nhấn mạnh chủ nghĩa xã hội là công trình tập thể của chính nhân dân tự xây dựng lấy dưới sự lãnh đạo của Đảng Cộng sản, chứ không phải ban phát từ trên xuống."
+  },
+  {
+    "id": "TTHCM-C3-145",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 43)",
+    "question": "Theo Hồ Chí Minh, mục tiêu đầu tiên về chủ nghĩa xã hội ở Việt Nam là:",
+    "options": [
+      "Kinh tế",
+      "Chính trị",
+      "Xã hội",
+      "Văn hóa"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Trong 4 mục tiêu cơ bản của chủ nghĩa xã hội (chính trị, kinh tế, văn hóa, quan hệ xã hội), Giáo trình Chương III trình bày mục tiêu đầu tiên là mục tiêu về chế độ chính trị — phải xây dựng được chế độ dân chủ, nhân dân làm chủ."
+  },
+  {
+    "id": "TTHCM-C3-146",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 44)",
+    "question": "Theo Hồ Chí Minh, mục tiêu về kinh tế của công cuộc xây dựng chủ nghĩa xã hội ở Việt Nam nhằm xây dựng?",
+    "options": [
+      "Nền kinh tế phát triển cao với công nghiệp và nông nghiệp hiện đại, khoa học kỹ thuật tiên tiến.",
+      "Nền kinh tế thuần nhất với công nghiệp và nông nghiệp hiện đại, khoa học kỹ thuật tiên tiến",
+      "Nền kinh tế phát triển cao với công nghiệp và nông nghiệp hiện đại, với chế độ tư hữu về tư liệu sản xuất.",
+      "Nền kinh tế phát triển “nông nghiệp hiện đại gắn với khoa học kỹ thuật tiên tiến”"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Mục tiêu về kinh tế của CNXH ở Việt Nam theo Hồ Chí Minh là xây dựng nền kinh tế phát triển cao với công nghiệp và nông nghiệp hiện đại, khoa học kỹ thuật tiên tiến trên nền tảng sở hữu xã hội."
+  },
+  {
+    "id": "TTHCM-C3-147",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 45)",
+    "question": "Đâu là mục tiêu xây dựng nền văn hóa của Việt Nam theo quan niệm của Hồ Chí Minh?",
+    "options": [
+      "Tiên tiến đậm đà bản sắc dân tộc",
+      "Có nội dung xã hội chủ nghĩa, có tính đảng và tính nhân dân",
+      "Mang tính dân tộc, khoa học, đại chúng và tiếp thu tinh hoa văn hóa của nhân loại.",
+      "Đa dạng, thống nhất mở cửa hội nhập, tích cực tiếp thu văn hóa của nhân loại."
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Mục tiêu văn hóa trong xây dựng CNXH là xây dựng nền văn hóa mang tính dân tộc, khoa học, đại chúng và tiếp thu có chọn lọc tinh hoa văn hóa của nhân loại để bồi đắp con người mới."
+  },
+  {
+    "id": "TTHCM-C3-148",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 46)",
+    "question": "Động lực hàng đầu của chủ nghĩa xã hội ở Việt Nam là:",
+    "options": [
+      "Giá trị vật chất và tinh thần",
+      "Thể chế chính trị Việt Nam",
+      "Nội lực dân tộc, sức mạnh toàn dân",
+      "Sự giúp đỡ to lớn của các nước xã hội chủ nghĩa"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Trong các động lực của chủ nghĩa xã hội (nội lực và ngoại lực), Hồ Chí Minh xác định động lực hàng đầu và quyết định nhất là nội lực dân tộc, sức mạnh đại đoàn kết toàn dân."
+  },
+  {
+    "id": "TTHCM-C3-149",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 47)",
+    "question": "Theo Hồ Chí Minh, muốn xây dựng chủ nghĩa xã hội trước hết cần có:",
+    "options": [
+      "Kinh tế phát triển cao gắn với khoa học kỹ thuật hiện đại",
+      "Con người xã hội chủ nghĩa",
+      "Xã hội không còn người bóc lột người",
+      "Chính trị do dân là chủ và dân làm chủ"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Hồ Chí Minh đúc kết câu nói bất hủ: “Muốn xây dựng chủ nghĩa xã hội, trước hết cần có những con người xã hội chủ nghĩa” — khẳng định nhân tố con người giữ vai trò quyết định nhất."
+  },
+  {
+    "id": "TTHCM-C3-150",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 48)",
+    "question": "Theo tư tưởng Hồ Chí Minh, con người xã hội chủ nghĩa theo Hồ Chí Minh là con người cần phải có?",
+    "options": [
+      "Tình yêu với chủ nghĩa xã hội",
+      "Thái độ ủng hộ xã hội chủ nghĩa",
+      "Tư tưởng và tác phong xã hội chủ nghĩa",
+      "Ý thức và tinh thần làm chủ tập thể"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Theo sách trắc nghiệm Tư tưởng Hồ Chí Minh (SSOT), con người xã hội chủ nghĩa trước hết là người có tình yêu, niềm tin và ý thức gắn bó với chủ nghĩa xã hội làm nền tảng hình thành tư tưởng và tác phong mới."
+  },
+  {
+    "id": "TTHCM-C3-151",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 49)",
+    "question": "Điền từ thích hợp vào chỗ trống: Tính chất của thời kỳ quá độ: Đây là thời kỳ... nhất nhưng phức tạp, lâu dài, khó khăn, gian khổ.",
+    "options": [
+      "cải biến sâu sắc",
+      "cải cách vượt trội",
+      "cải tạo nhanh chóng",
+      "cải biến chắc chắn"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Giáo trình Chương III xác định tính chất của thời kỳ quá độ lên CNXH là thời kỳ cải biến sâu sắc nhất nhưng phức tạp, lâu dài, khó khăn, gian khổ vì phải thay đổi toàn diện nếp sống cũ lâu đời."
+  },
+  {
+    "id": "TTHCM-C3-152",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 50)",
+    "question": "Đặc điểm lớn nhất của thời kỳ quá độ ở Việt Nam là:",
+    "options": [
+      "Từ một nước nông nghiệp lạc hậu phi thẳng lên chủ nghĩa xã hội, không trải qua giai đoạn phát triển tư bản chủ nghĩa.",
+      "Từ một nước nông nghiệp lạc hậu tiến thẳng lên chủ nghĩa xã hội, không trải qua giai đoạn phát triển tư bản chủ nghĩa.",
+      "Từ một nước nông nghiệp lạc hậu tiến thẳng lên chủ nghĩa cộng sản, không trải qua giai đoạn phát triển tư bản chủ nghĩa.",
+      "Từ một nước nông nghiệp tiến thẳng lên chủ nghĩa xã hội, không trải qua giai đoạn phát triển tư bản chủ nghĩa."
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Đặc điểm lớn nhất của thời kỳ quá độ lên CNXH ở Việt Nam là từ một nước nông nghiệp lạc hậu tiến thẳng lên chủ nghĩa xã hội, không trải qua giai đoạn phát triển tư bản chủ nghĩa (quá độ gián tiếp)."
+  },
+  {
+    "id": "TTHCM-C3-153",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 51)",
+    "question": "Hãy tìm từ thích hợp điền vào chỗ trống: Nhiệm vụ của thời kỳ quá độ: Đấu tranh cải tạo, xóa bỏ tàn tích của... xây dựng các yếu tố mới phù hợp với quy luật tiến lên chủ nghĩa xã hội trên tất cả các lĩnh vực của đời sống.",
+    "options": [
+      "chế độ xã hội phong kiến",
+      "chế độ xã hội tư bản",
+      "chế độ xã hội cũ",
+      "chế độ xã hội lỗi thời"
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Nhiệm vụ của thời kỳ quá độ là đấu tranh cải tạo, xóa bỏ những tàn tích của chế độ xã hội cũ (cả phong kiến lẫn thực dân) đi đôi với xây dựng các yếu tố mới phù hợp quy luật tiến lên CNXH."
+  },
+  {
+    "id": "TTHCM-C3-154",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "trong-tam-kho",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 52)",
+    "question": "Theo cách tiếp cận mới, nguyên tắc đầu tiên xây dựng chủ nghĩa xã hội trong thời kỳ quá độ là:",
+    "options": [
+      "Phải giữ vững độc lập dân tộc cho nhân dân Việt Nam",
+      "Phải đoàn kết, học tập kinh nghiệm của các nước anh em trên thế giới",
+      "Xây dựng xã hội và phải đi đôi với chống những thế lực cản trở, phá hoại cách mạng.",
+      "Mọi tư tưởng, hành động phải được thực hiện trên nền tảng chủ nghĩa Mác - Lênin."
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Trong 4 nguyên tắc xây dựng CNXH thời kỳ quá độ theo Giáo trình mới (Bộ GD&ĐT 2021), nguyên tắc đầu tiên giữ vai trò định hướng là mọi tư tưởng, hành động phải được thực hiện trên nền tảng chủ nghĩa Mác - Lênin."
+  },
+  {
+    "id": "TTHCM-C3-155",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 53)",
+    "question": "Điền từ thích hợp vào chỗ trống nhận định sau đây: Độc lập dân tộc ... để tiến lên chủ nghĩa xã hội",
+    "options": [
+      "cơ sở, tiền đề",
+      "điều kiện chắc chắn",
+      "tiền đề bảo đảm",
+      "điều kiện không thể bỏ qua"
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Trong mối quan hệ biện chứng giữa hai mục tiêu chiến lược, độc lập dân tộc là cơ sở, tiền đề tất yếu để Việt Nam có thể tiến lên xây dựng chủ nghĩa xã hội."
+  },
+  {
+    "id": "TTHCM-C3-156",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 54)",
+    "question": "Chủ nghĩa xã hội có vai trò như thế nào với độc lập dân tộc:",
+    "options": [
+      "Là điều kiện thực hiện độc lập dân tộc thành công.",
+      "Là điều kiện tiên quyết để giành độc lập dân tộc.",
+      "Là điều kiện để bảo đảm nền độc lập vững chắc.",
+      "Là cơ sở ban đầu để thực hiện nhiệm vụ giành độc lập."
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Ngược lại, chủ nghĩa xã hội giữ vai trò là điều kiện chắc chắn để bảo đảm và giữ vững nền độc lập dân tộc thực sự, lâu dài, không rơi lại vào phụ thuộc hay đói nghèo."
+  },
+  {
+    "id": "TTHCM-C3-157",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "trong-tam-kho",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 55)",
+    "question": "Điều kiện quan trọng nhất để đảm bảo độc lập dân tộc gắn liền với chủ nghĩa xã hội là:",
+    "options": [
+      "Phải củng cố và tăng cường khối đại đoàn kết dân tộc mà nền tảng là khối liên minh công - nông - trí thức.",
+      "Phải đoàn kết, gắn bó chặt chẽ với cách mạng thế giới.",
+      "Phải bảo đảm vai trò lãnh đạo tuyệt đối của đảng cộng sản trong suốt tiến trình cách mạng.",
+      "Phải kiên trì thực hiện mục tiêu độc lập dân tộc với chủ nghĩa xã hội đến cùng."
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Theo Tư tưởng Hồ Chí Minh, trong ba điều kiện bảo đảm độc lập dân tộc gắn liền với CNXH, nhân tố quan trọng nhất, giữ vai trò quyết định là bảo đảm sự lãnh đạo của Đảng Cộng sản trong suốt tiến trình cách mạng."
+  },
+  {
+    "id": "TTHCM-C3-158",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 56)",
+    "question": "Theo Hồ Chí Minh, phát huy dân chủ xã hội chủ nghĩa là:",
+    "options": [
+      "Bảo đảm con người được tự do đi lại, học tập và hưởng thụ",
+      "Bảo đảm tất cả quyền lực nhà nước thuộc về nhân dân",
+      "Bảo đảm sự lãnh đạo tuyệt đối của Đảng Cộng sản",
+      "Bảo đảm sự phát triển kinh tế gắn với công bằng, tiến bộ xã hội"
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Bản chất của việc phát huy dân chủ xã hội chủ nghĩa theo Hồ Chí Minh là bảo đảm tất cả quyền lực nhà nước và trong xã hội đều thuộc về nhân dân — dân là chủ và dân làm chủ."
+  },
+  {
+    "id": "TTHCM-C3-159",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 57)",
+    "question": "Đâu là bài học kinh nghiệm được xác định đầu tiên trong “Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội (bổ sung, phát triển năm 2011)”?",
+    "options": [
+      "Sự lãnh đạo đúng đắn của Đảng là nhân tố hàng đầu quyết định thắng lợi của cách mạng Việt Nam.",
+      "Kết hợp sức mạnh dân tộc với sức mạnh thời đại, sức mạnh trong nước với sức mạnh quốc tế.",
+      "Nắm vững ngọn cờ độc lập dân tộc và chủ nghĩa xã hội.",
+      "Sự nghiệp cách mạng là của nhân dân, do nhân dân và vì nhân dân."
+    ],
+    "answer": 2,
+    "explanation": "[Giải thích bổ sung] Cương lĩnh bổ sung, phát triển năm 2011 xác định bài học kinh nghiệm lớn đầu tiên của cách mạng Việt Nam là “nắm vững ngọn cờ độc lập dân tộc và chủ nghĩa xã hội” — sợi chỉ đỏ xuyên suốt từ khi có Đảng."
+  },
+  {
+    "id": "TTHCM-C3-160",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 3,
+    "level": "VD",
+    "cognitiveLevel": "van-dung",
+    "tag": "moc-lich-su",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 58)",
+    "question": "Trong Chánh cương vắn tắt của Đảng (1930), Hồ Chí Minh: “chủ trương làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản” là thực hiện:",
+    "options": [
+      "Mục tiêu dân tộc dân chủ",
+      "Mục tiêu độc lập dân tộc, người cày có ruộng",
+      "Mục tiêu giải phóng dân tộc và giải phóng giai cấp",
+      "Mục tiêu độc lập dân tộc tiến lên chủ nghĩa cộng sản"
+    ],
+    "answer": 3,
+    "explanation": "[Giải thích bổ sung] Ngay từ Chánh cương vắn tắt (2/1930), Hồ Chí Minh đã đặt nền móng cho sự gắn kết chiến lược giữa mục tiêu độc lập dân tộc trước mắt với đích đến lâu dài là tiến lên xã hội cộng sản (CNXH)."
+  },
+  {
+    "id": "TTHCM-C3-161",
+    "topic": "chuong3",
+    "sub": "doc-lap-dan-toc",
+    "difficulty": 2,
+    "level": "TH",
+    "cognitiveLevel": "thong-hieu",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 59)",
+    "question": "Luận điểm nào sau đây thể hiện tư tưởng độc lập dân tộc phải gắn liền với cơm no, áo ấm, hạnh phúc của nhân dân?",
+    "options": [
+      "Nếu nước độc lập mà dân không được hưởng hạnh phúc, tự do thì độc lập chẳng có nghĩa lý gì.",
+      "Chính phủ hứa với dân, sẽ gắng sức làm cho ai nấy đều có phần hạnh phúc.",
+      "Các cơ quan của Chính phủ từ toàn quốc cho đến các làng đều là công bộc của dân.",
+      "Việc gì có lợi cho dân, ta hết sức làm. Việc gì có hại cho dân, ta phải hết sức tránh."
+    ],
+    "answer": 0,
+    "explanation": "[Giải thích bổ sung] Luận điểm “Nếu nước độc lập mà dân không được hưởng hạnh phúc, tự do thì độc lập chẳng có nghĩa lý gì” thể hiện trực tiếp yêu cầu độc lập dân tộc phải gắn liền với đời sống cơm no, áo ấm, hạnh phúc của nhân dân."
+  },
+  {
+    "id": "TTHCM-C3-162",
+    "topic": "chuong3",
+    "sub": "chu-nghia-xa-hoi",
+    "difficulty": 1,
+    "level": "NB",
+    "cognitiveLevel": "nhan-biet",
+    "tag": "ly-luan",
+    "type": "mcq",
+    "source": "Sách trắc nghiệm tư tưởng hồ chí minh",
+    "reference": "Sách Hệ thống câu hỏi trắc nghiệm môn Tư tưởng Hồ Chí Minh — Chương III (Câu 60)",
+    "question": "Đâu là nội dung cốt lõi trong hệ thống nội dung cơ bản của Hồ Chí Minh?",
+    "options": [
+      "Độc lập dân tộc và tự do cho nhân dân",
+      "Độc lập dân tộc gắn liền với chủ nghĩa xã hội",
+      "Giải phóng dân tộc, giải phóng giai cấp và giải phóng con người",
+      "Dân giàu, nước mạnh, dân chủ, công bằng, văn minh."
+    ],
+    "answer": 1,
+    "explanation": "[Giải thích bổ sung] Nội dung cốt lõi xuyên suốt toàn bộ hệ thống Tư tưởng Hồ Chí Minh là độc lập dân tộc gắn liền với chủ nghĩa xã hội — vừa phản ánh quy luật lịch sử dân tộc vừa phù hợp xu thế thời đại."
   }
 );
