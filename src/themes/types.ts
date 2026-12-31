@@ -16,6 +16,7 @@ export interface ThemeHostSnapshot {
   reducedMotion: boolean;
   pageTransitions: boolean;
   stateVersion: number;
+  catalogReady: boolean;
 }
 
 export interface ThemeHostContext {
@@ -31,6 +32,7 @@ export interface RouteTransitionOptions {
 export interface ThemeRuntimeModule {
   mount: (host: ThemeHostContext) => void;
   update?: (snapshot: ThemeHostSnapshot) => void;
+  syncDom?: (snapshot: ThemeHostSnapshot) => void;
   unmount: () => void;
   transitionTheme?: (applyFn: () => void, opts?: Record<string, unknown>) => boolean | void;
   runRouteTransition?: (opts: RouteTransitionOptions) => boolean;

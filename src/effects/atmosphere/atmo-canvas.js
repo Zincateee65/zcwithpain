@@ -844,16 +844,17 @@
       resizeCanvas();
       needReconfig = true;
     }
-    if (patch.heroEl && patch.heroEl !== state.heroEl) {
+    if (patch.heroEl && (patch.heroEl !== state.heroEl || !state.heroCanvas || state.heroCanvas.parentNode !== patch.heroEl)) {
       state.heroEl = patch.heroEl;
       ensureHeroCanvas();
+      updateHeroBounds();
       attachIntersectionObserver();
       resizeHeroCanvas();
       needReconfig = true;
     } else {
       var prevOff = state.heroOffscreen;
       updateHeroBounds();
-      if (prevOff && !state.heroOffscreen) {
+      if (!state.heroOffscreen && (prevOff || (state.heroCanvas && (state.heroCanvas.width <= 1 || state.heroW <= 20)))) {
         resizeHeroCanvas();
         if (state.heroCanvas) configureHeroPoolsOnly();
       } else if (!prevOff && state.heroOffscreen && state.heroCtx) {

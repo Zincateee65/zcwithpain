@@ -560,6 +560,8 @@ export interface SubjectDraftSummary {
   kind: 'exam' | 'practice' | string;
   route: string;
   label: string;
+  answeredCount: number;
+  totalCount: number;
 }
 
 export interface LobbySubjectSummary {

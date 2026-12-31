@@ -1,10 +1,11 @@
 /* ==========================================================================
    Zincate Math Proof Engine Entry (Lazy-loaded by AppShell)
    ========================================================================== */
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { getRawSubjectData } from '../../services/data-service';
 import { readSubjectStateRaw, writeSubjectStateRaw } from '../../services/storage-service';
 import { useApp } from '../../app/AppContext';
+import { themeManager } from '../../themes/ThemeManager';
 import {
   defaultMathProofState,
   getMathProofBankFromRaw,
@@ -21,6 +22,10 @@ export const MathProofEngine: React.FC<{
   view: 'dashboard' | 'practice' | 'exam' | 'review';
 }> = ({ subject, view }) => {
   const { navigateHash, bumpStateVersion, stateVersion } = useApp();
+
+  useLayoutEffect(() => {
+    themeManager.reconcileDom();
+  }, [view, subject.id, stateVersion]);
   const bank = useMemo(() => getMathProofBankFromRaw(getRawSubjectData(subject.id)), [subject.id, stateVersion]);
   const [state, setState] = useState<MathProofSubjectState>(() => {
     const raw = readSubjectStateRaw(subject.id);

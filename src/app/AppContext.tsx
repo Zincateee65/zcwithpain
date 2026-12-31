@@ -613,8 +613,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }, []);
 
+  // Guard ThemeManager async lifecycle across React StrictMode mount -> cleanup -> remount
+  useEffect(() => {
+    return () => {
+      themeManager.resetLifecycle();
+    };
+  }, []);
+
   // Sync lazy Theme Pack lifecycle with React state (zero MutationObservers)
   useEffect(() => {
+    const effectivePack: ThemePackId = themeMode === 'off' ? 'clean' : themePack;
+    document.documentElement.setAttribute('data-theme-pack', effectivePack);
+    document.documentElement.setAttribute('data-effect-level', themeMode);
     void themeManager.sync({
       themePack,
       themeMode,
@@ -623,9 +633,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       activeSubjectId,
       reducedMotion,
       pageTransitions,
-      stateVersion
+      stateVersion,
+      catalogReady
     });
-  }, [themePack, themeMode, theme, routeView, activeSubjectId, reducedMotion, pageTransitions, stateVersion]);
+  }, [themePack, themeMode, theme, routeView, activeSubjectId, reducedMotion, pageTransitions, stateVersion, catalogReady]);
 
   useEffect(() => {
     const gw = window as unknown as WindowBridge;

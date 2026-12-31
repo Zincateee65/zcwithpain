@@ -1,18 +1,28 @@
 /* ==========================================================================
    Zincate Subject Hub (LobbyView)
-   Dynamic group filter counts, zero exam schedule, keeps DOM hooks for effects.
+   Balanced 4-cell KPI strip with smart quick-launch tile, dynamic group filter
+   counts, and synchronous DOM reconciliation for Theme Packs.
    ========================================================================== */
-import React, { useMemo, useState } from 'react';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { SubjectCard } from './SubjectCard';
 import { useApp } from '../app/AppContext';
 import { isSubjectReady } from '../services/data-service';
 import { engineRegistry } from '../core/engine-registry';
+import { themeManager } from '../themes/ThemeManager';
+import type { SubjectDraftSummary, SubjectMeta } from '../types/schema';
 
 type GroupFilter = 'all' | 'general' | 'major';
 
 export const LobbyView: React.FC = () => {
-  const { subjects, navigateHash, stateVersion } = useApp();
+  const { subjects, navigateHash, stateVersion, routeView, themePack, themeMode, theme } = useApp();
   const [groupFilter, setGroupFilter] = useState<GroupFilter>('all');
+  const mastheadRef = useRef<HTMLDivElement | null>(null);
+
+  useLayoutEffect(() => {
+    if (mastheadRef.current && routeView === 'subjects') {
+      themeManager.reconcileDom();
+    }
+  }, [routeView, groupFilter, subjects.length, themePack, themeMode, theme, stateVersion]);
 
   const stats = useMemo(() => {
     void stateVersion;
@@ -21,16 +31,56 @@ export const LobbyView: React.FC = () => {
     let doneItems = 0;
     let generalCount = 0;
     let majorCount = 0;
+    let totalChapters = 0;
+    let totalReviewCount = 0;
+    let topReviewCount = 0;
+    let topReviewSubject: SubjectMeta | null = null;
+    let activeDraft: { subject: SubjectMeta; draft: SubjectDraftSummary } | null = null;
+    let firstReadySubject: SubjectMeta | null = null;
+
     subjects.forEach((s) => {
-      if (isSubjectReady(s)) readyCount++;
+      const ready = isSubjectReady(s);
+      if (ready) {
+        readyCount++;
+        if (!firstReadySubject) firstReadySubject = s;
+        totalChapters += Array.isArray(s.topics) ? s.topics.length : 0;
+      }
       if (s.group === 'major') majorCount++;
       else generalCount++;
-      const sum = engineRegistry.getEngineForSubject(s).getLobbySummary(s);
+
+      const engine = engineRegistry.getEngineForSubject(s);
+      const sum = engine.getLobbySummary(s);
       totalItems += sum.totalItems;
       doneItems += sum.completedItems;
+
+      if (ready && !activeDraft && sum.draft && sum.draft.answeredCount > 0) {
+        activeDraft = { subject: s, draft: sum.draft };
+      }
+
+      if (ready) {
+        const badge = engine.getNavBadgeCount(s);
+        totalReviewCount += badge;
+        if (badge > topReviewCount) {
+          topReviewCount = badge;
+          topReviewSubject = s;
+        }
+      }
     });
+
     const pct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
-    return { readyCount, totalItems, doneItems, pct, generalCount, majorCount };
+    return {
+      readyCount,
+      totalItems,
+      doneItems,
+      pct,
+      generalCount,
+      majorCount,
+      totalChapters,
+      totalReviewCount,
+      topReviewSubject: topReviewSubject as SubjectMeta | null,
+      activeDraft: activeDraft as { subject: SubjectMeta; draft: SubjectDraftSummary } | null,
+      firstReadySubject: firstReadySubject as SubjectMeta | null
+    };
   }, [subjects, stateVersion]);
 
   const filteredSubjects = useMemo(() => {
@@ -38,9 +88,35 @@ export const LobbyView: React.FC = () => {
     return subjects.filter((s) => (s.group === 'major' ? 'major' : 'general') === groupFilter);
   }, [subjects, groupFilter]);
 
+  const quickAction = useMemo(() => {
+    if (stats.activeDraft) {
+      return {
+        title: `Tiếp tục ${stats.activeDraft.subject.code}`,
+        sub: `Đang làm dở ${stats.activeDraft.draft.answeredCount}/${stats.activeDraft.draft.totalCount} câu`,
+        route: stats.activeDraft.draft.route
+      };
+    }
+    if (stats.totalReviewCount > 0 && stats.topReviewSubject) {
+      return {
+        title: `${stats.totalReviewCount} mục cần ôn`,
+        sub: `Câu sai & sao • ${stats.topReviewSubject.code}`,
+        route: `#/${stats.topReviewSubject.id}/review`
+      };
+    }
+    if (stats.firstReadySubject) {
+      const chCount = Array.isArray(stats.firstReadySubject.topics) ? stats.firstReadySubject.topics.length : 0;
+      return {
+        title: 'Bắt đầu ôn',
+        sub: chCount > 0 ? `${stats.firstReadySubject.code} • ${chCount} chương` : stats.firstReadySubject.code,
+        route: `#/${stats.firstReadySubject.id}`
+      };
+    }
+    return null;
+  }, [stats]);
+
   return (
     <>
-      <div className="lobby-masthead">
+      <div className="lobby-masthead" ref={mastheadRef}>
         <div className="lobby-masthead-top">
           <div className="lobby-masthead-copy">
             <div className="hero-meta-row">
@@ -62,7 +138,31 @@ export const LobbyView: React.FC = () => {
           <div className="kpi-cell">
             <span className="kpi-value">{stats.doneItems.toLocaleString('vi-VN')}</span>
             <span className="kpi-label">Đã hoàn thành ({stats.pct}%)</span>
+            <div className="kpi-mini-progress" aria-hidden="true">
+              <div className="kpi-mini-progress-fill" style={{ width: `${stats.pct}%` }} />
+            </div>
           </div>
+          {quickAction ? (
+            <button
+              type="button"
+              className="kpi-cell kpi-cell-action"
+              onClick={() => navigateHash(quickAction.route)}
+            >
+              <span className="kpi-value kpi-action-value">
+                <svg className="kpi-action-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M10 2.5l1.8 4.4 4.7 1.3-3.6 3.1 1 4.7L10 13.5 6.1 16l1-4.7-3.6-3.1 4.7-1.3L10 2.5z" />
+                </svg>
+                <span className="kpi-action-title">{quickAction.title}</span>
+                <span className="kpi-action-arrow" aria-hidden="true">→</span>
+              </span>
+              <span className="kpi-label kpi-action-sub">{quickAction.sub}</span>
+            </button>
+          ) : (
+            <div className="kpi-cell">
+              <span className="kpi-value">{stats.totalChapters}</span>
+              <span className="kpi-label">Chương học sẵn có</span>
+            </div>
+          )}
         </div>
       </div>
 

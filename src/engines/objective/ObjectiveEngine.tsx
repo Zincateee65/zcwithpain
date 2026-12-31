@@ -1,12 +1,13 @@
 /* ==========================================================================
    Zincate Objective Engine Entry (Lazy-loaded by AppShell)
    ========================================================================== */
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import { ObjectiveDashboard } from './Dashboard';
 import { ObjectivePractice, type PracticeSessionState } from './Practice';
 import { ObjectiveExam, type ExamSessionState } from './Exam';
 import { ObjectiveReview } from './Review';
 import { useApp } from '../../app/AppContext';
+import { themeManager } from '../../themes/ThemeManager';
 import type { NormalizedObjectiveQuestion, SubjectMeta } from '../../types/schema';
 
 export interface ObjectiveEngineProps {
@@ -15,7 +16,11 @@ export interface ObjectiveEngineProps {
 }
 
 export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view }) => {
-  const { navigateHash } = useApp();
+  const { navigateHash, stateVersion } = useApp();
+
+  useLayoutEffect(() => {
+    themeManager.reconcileDom();
+  }, [view, subject.id, stateVersion]);
 
   const [practiceSession, setPracticeSession] = useState<PracticeSessionState>({
     active: false,

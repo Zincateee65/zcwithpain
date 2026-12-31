@@ -733,11 +733,11 @@
     if (!masthead) return;
 
     var existing = document.getElementById('atmoHeroContainer');
-    if (existing) {
+    if (existing && existing.parentNode === masthead) {
       S.heroContainerEl = existing;
       S.heroPanoramaEl = document.getElementById('atmoHeroPanorama');
-      S.heroLightSvgEl = document.getElementById('atmoHeroSvgLight');
-      S.heroDarkSvgEl = document.getElementById('atmoHeroSvgDark');
+      S.heroLightSvgEl = document.getElementById('atmoHeroSvgLightBg') || document.getElementById('atmoHeroSvgLight');
+      S.heroDarkSvgEl = document.getElementById('atmoHeroSvgDarkBg') || document.getElementById('atmoHeroSvgDark');
       S.heroCopyEl = existing.querySelector('.atmo-hero-copy');
       S.heroTitleEl = existing.querySelector('.atmo-hero-title');
       S.heroSubEl = existing.querySelector('.atmo-hero-sub');
@@ -750,6 +750,9 @@
         });
       }
       return;
+    }
+    if (existing && existing.parentNode) {
+      existing.parentNode.removeChild(existing);
     }
 
     var kpiStrip = document.getElementById('lobbyStats');
@@ -1567,28 +1570,45 @@
     var svg = H.svgEl('svg', {
       'class': 'atmo-card-rim',
       width: '100%',
-      height: '22',
+      height: '26',
       'aria-hidden': 'true',
       focusable: 'false'
     });
     var defs = H.svgEl('defs', {}, svg);
-    // Light pattern: lush conservatory trailing vine molding with sculpted leaves, sky-blue buds & 3D crystal dewdrops
+    // Light frosted-jade eaves gradient anchored at y=0
+    addGrad(defs, uid + 'ltGrad', 0, 0, 0, 1, [
+      ['0%', '#eef7f5'],
+      ['65%', '#e6f3ef'],
+      ['100%', '#dfeeea']
+    ]);
+    // Dark midnight observatory cornice gradient anchored at y=0
+    addGrad(defs, uid + 'dkGrad', 0, 0, 0, 1, [
+      ['0%', '#1e2b38'],
+      ['100%', '#131b23']
+    ]);
+
+    // Light pattern: lush conservatory trailing vine molding flush to y=0
     var ltPat = H.svgEl('pattern', {
       id: uid + 'lt',
       width: '220',
-      height: '22',
+      height: '26',
       patternUnits: 'userSpaceOnUse'
     }, defs);
-    // Soft translucent glass lip backing
+    // Full-coverage translucent glass eaves backing anchored at y=0
     H.svgEl('path', {
-      d: 'M0 13 C26 6, 52 8, 76 11 C104 15, 130 5, 160 8 C184 11, 202 7, 220 13 L220 17 C200 19, 182 20, 160 17 C132 14, 106 20, 80 18 C54 16, 26 20, 0 17 Z',
-      fill: '#eaf5f2',
-      stroke: '#6f9f96',
-      'stroke-width': '0.9'
+      d: 'M0 0 L220 0 L220 15 C200 19, 182 21, 160 17 C132 13, 106 21, 80 18 C54 15, 26 21, 0 16 Z',
+      fill: 'url(#' + uid + 'ltGrad)'
     }, ltPat);
-    // Twining dark-pine stem undulating along top rim
+    // Bottom rim stroke only (no harsh top stroke)
     H.svgEl('path', {
-      d: 'M0 12 C28 5, 60 15, 92 8 C126 3, 158 14, 190 8 C204 5, 214 9, 220 12',
+      d: 'M0 16 C26 21, 54 15, 80 18 C106 21, 132 13, 160 17 C182 21, 200 19, 220 15',
+      fill: 'none',
+      stroke: '#6f9f96',
+      'stroke-width': '1.0'
+    }, ltPat);
+    // Twining dark-pine stem undulating along eaves
+    H.svgEl('path', {
+      d: 'M0 12 C28 6, 60 16, 92 9 C126 5, 158 15, 190 9 C204 6, 214 9, 220 12',
       fill: 'none',
       stroke: '#1e4d42',
       'stroke-width': '1.6',
@@ -1596,22 +1616,22 @@
     }, ltPat);
     // Layered glossy heart-shaped conservatory leaves
     var ltLeaves = [
-      [18, 9, -28, 0.46, '#235a4c'],
-      [48, 12, 32, 0.42, '#3a7f6b'],
-      [84, 8, -22, 0.48, '#1b473e'],
-      [118, 7, 26, 0.44, '#4c947d'],
-      [152, 11, -34, 0.44, '#2a6958'],
-      [186, 8, 22, 0.46, '#1f5346']
+      [18, 10, -28, 0.46, '#235a4c'],
+      [48, 13, 32, 0.42, '#3a7f6b'],
+      [84, 9, -22, 0.48, '#1b473e'],
+      [118, 8, 26, 0.44, '#4c947d'],
+      [152, 12, -34, 0.44, '#2a6958'],
+      [186, 9, 22, 0.46, '#1f5346']
     ];
     for (var li = 0; li < ltLeaves.length; li++) {
       var lf = ltLeaves[li];
       addMorningGloryLeaf(ltPat, lf[0], lf[1], lf[2], lf[3], lf[4], '#bfe3d0');
     }
     // Miniature Morning Glory blossom buds
-    addMorningGloryBud(ltPat, 64, 13, 24, 0.56, 'blue');
-    addMorningGloryBud(ltPat, 168, 13, -26, 0.54, 'violet');
+    addMorningGloryBud(ltPat, 64, 14, 24, 0.56, 'blue');
+    addMorningGloryBud(ltPat, 168, 14, -26, 0.54, 'violet');
     // 3D crystal dewdrops glistening on the glass lip
-    var ltDrops = [[32, 13.8, 2.3], [104, 12.6, 2.0], [136, 13.4, 2.5], [204, 13.8, 2.1]];
+    var ltDrops = [[32, 15.2, 2.3], [104, 14.0, 2.0], [136, 14.8, 2.5], [204, 15.2, 2.1]];
     for (var di = 0; di < ltDrops.length; di++) {
       var dr = ltDrops[di];
       H.svgEl('ellipse', {
@@ -1621,46 +1641,51 @@
       H.svgEl('circle', { cx: (dr[0] - dr[2] * 0.3).toFixed(1), cy: (dr[1] - dr[2] * 0.25).toFixed(1), r: '0.75', fill: '#dffaf8' }, ltPat);
     }
 
-    // Dark pattern: moonlight-silver observatory architrave molding with deep-navy recesses & silver star keystone (0% brown-gold)
+    // Dark pattern: moonlight-silver observatory cornice flush to y=0
     var dkPat = H.svgEl('pattern', {
       id: uid + 'dk',
       width: '220',
-      height: '22',
+      height: '26',
       patternUnits: 'userSpaceOnUse'
     }, defs);
-    // Raised sculpted observatory dome cornice cap breaking above card edge
+    // Full-coverage sculpted observatory dome cornice anchored at y=0
     H.svgEl('path', {
-      d: 'M0 14 C18 8, 36 8, 55 12 C74 8, 92 4, 110 3 C128 4, 146 8, 165 12 C184 8, 202 8, 220 14 L220 18 H0 Z',
-      fill: '#151c23',
+      d: 'M0 0 L220 0 L220 15 C202 18, 184 18, 165 15 C146 19, 128 22, 110 22 C92 22, 74 19, 55 15 C36 18, 18 18, 0 15 Z',
+      fill: 'url(#' + uid + 'dkGrad)'
+    }, dkPat);
+    // Moonlight silver scalloped bottom stroke only
+    H.svgEl('path', {
+      d: 'M0 15 C18 18, 36 18, 55 15 C74 19, 92 22, 110 22 C128 22, 146 19, 165 15 C184 18, 202 18, 220 15',
+      fill: 'none',
       stroke: '#6b8aa0',
       'stroke-width': '1.05'
     }, dkPat);
-    // Inner orbital double-arc highlight
+    // Inner orbital silver filigree arcs
     H.svgEl('path', {
-      d: 'M4 15.2 C22 10.5, 38 10.5, 55 14 C75 10, 92 6.8, 110 6 C128 6.8, 145 10, 165 14 C182 10.5, 198 10.5, 216 15.2',
+      d: 'M4 11 C22 14, 38 14, 55 11 C75 15, 92 17.5, 110 17.5 C128 17.5, 145 15, 165 11 C182 14, 198 14, 216 11',
       fill: 'none',
       stroke: '#c4d4df',
       'stroke-width': '0.72',
       opacity: '0.58'
     }, dkPat);
-    // Bottom moonlight hairline
-    H.svgEl('line', { x1: '0', y1: '17.2', x2: '220', y2: '17.2', stroke: '#4a758d', 'stroke-width': '0.9', opacity: '0.68' }, dkPat);
+    // Subtle upper hairline accent
+    H.svgEl('line', { x1: '0', y1: '4.5', x2: '220', y2: '4.5', stroke: '#4a758d', 'stroke-width': '0.8', opacity: '0.45' }, dkPat);
     // Tiny starlight bead rivets
     var rivets = [18, 36, 55, 76, 93, 127, 144, 165, 184, 202];
     for (var ri = 0; ri < rivets.length; ri++) {
       var rx = rivets[ri];
       var isMajor = rx === 55 || rx === 165;
       H.svgEl('circle', {
-        cx: rx, cy: isMajor ? '14.5' : '15.2', r: isMajor ? '1.6' : '0.95',
+        cx: rx, cy: isMajor ? '11.2' : '9.6', r: isMajor ? '1.6' : '0.95',
         fill: isMajor ? '#e4e9ed' : '#7fa1b3', opacity: isMajor ? '0.92' : '0.68'
       }, dkPat);
     }
-    // Center 4-point silver-white star keystone crest at peak
-    addStar4(dkPat, 110, 9.8, 5.2, 1.2, '#e9f0f4', { stroke: '#365f75', 'stroke-width': '0.45' });
-    H.svgEl('circle', { cx: '110', cy: '9.8', r: '1.2', fill: '#ffffff' }, dkPat);
+    // Center 4-point silver-white star keystone crest
+    addStar4(dkPat, 110, 12.5, 5.2, 1.2, '#e9f0f4', { stroke: '#365f75', 'stroke-width': '0.45' });
+    H.svgEl('circle', { cx: '110', cy: '12.5', r: '1.2', fill: '#ffffff' }, dkPat);
 
-    H.svgEl('rect', { 'class': 'atmo-decor-light', x: '0', y: '0', width: '100%', height: '22', fill: 'url(#' + uid + 'lt)' }, svg);
-    H.svgEl('rect', { 'class': 'atmo-decor-dark', x: '0', y: '0', width: '100%', height: '22', fill: 'url(#' + uid + 'dk)' }, svg);
+    H.svgEl('rect', { 'class': 'atmo-decor-light', x: '0', y: '0', width: '100%', height: '26', fill: 'url(#' + uid + 'lt)' }, svg);
+    H.svgEl('rect', { 'class': 'atmo-decor-dark', x: '0', y: '0', width: '100%', height: '26', fill: 'url(#' + uid + 'dk)' }, svg);
     return svg;
   }
 

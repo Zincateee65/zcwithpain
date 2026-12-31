@@ -23,6 +23,16 @@
         if (rm === '1' || (rm === null && osReduce)) {
           document.documentElement.classList.add('motion-reduced');
         }
+        var pack = window.localStorage.getItem('zincate_v3_theme_pack') || window.localStorage.getItem('zincate_theme_pack_v1') || 'clean';
+        var effectLevel = window.localStorage.getItem('zincate_v3_theme_mode')
+          || window.localStorage.getItem('zincate_atmosphere_mode_v1')
+          || window.localStorage.getItem('zincate_xmas_mode_v2')
+          || (window.localStorage.getItem('zincate_xmas_theme_v1') === 'off' ? 'off' : 'full');
+        if (effectLevel !== 'full' && effectLevel !== 'static' && effectLevel !== 'off') {
+          effectLevel = osReduce ? 'static' : 'full';
+        }
+        document.documentElement.setAttribute('data-theme-pack', effectLevel === 'off' ? 'clean' : pack);
+        document.documentElement.setAttribute('data-effect-level', effectLevel);
         if (!raw) return;
         var g = JSON.parse(raw);
         if (!g || typeof g !== 'object') return;

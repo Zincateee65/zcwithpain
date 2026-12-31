@@ -14,6 +14,7 @@
   --surface: #ffffff;
   --surface-2: #efece3;
   --surface-3: #e5e0d4;
+  --surface-subtle: rgba(21, 23, 28, 0.032);
   --topbar-glass: rgba(255, 255, 255, 0.88);
 
   --text: #15171c;
@@ -125,6 +126,7 @@
   --surface: #181a1f;
   --surface-2: #21242b;
   --surface-3: #2a2e37;
+  --surface-subtle: rgba(255, 255, 255, 0.042);
   --topbar-glass: rgba(24, 26, 31, 0.90);
 
   --text: #f2efe9;

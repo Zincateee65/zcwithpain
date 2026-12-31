@@ -109,9 +109,21 @@ export function computeMathProofSummary(
     : null;
 
   let draftLabel: string | null = null;
-  if (draft && draft.status === 'active') {
-    const mins = Math.max(0, Math.floor((draft.remainingSec || 0) / 60));
-    draftLabel = `Đang thi thử dở • Còn ${mins} phút`;
+  let draftAnswered = 0;
+  const draftTotal = draft?.exam?.questions?.length || 0;
+  if (draft && draft.status === 'active' && draftTotal > 0) {
+    const noteKeys = Object.entries(draft.notes || {})
+      .filter(([, v]) => String(v || '').trim().length > 0)
+      .map(([k]) => k);
+    const rubricKeys = Object.entries(draft.rubricChecks || {})
+      .filter(([, v]) => Boolean(v))
+      .map(([k]) => k.split(':')[0]);
+    const answeredSet = new Set([...noteKeys, ...rubricKeys]);
+    if (answeredSet.size > 0) {
+      draftAnswered = Math.min(draftTotal, answeredSet.size);
+      const mins = Math.max(0, Math.floor((draft.remainingSec || 0) / 60));
+      draftLabel = `Đang thi thử dở • Còn ${mins} phút`;
+    }
   }
 
   return {
@@ -123,7 +135,9 @@ export function computeMathProofSummary(
     masteredTotal,
     starredCount: st.starred.length,
     bestScore,
-    draftLabel
+    draftLabel,
+    draftAnswered,
+    draftTotal
   };
 }
 

@@ -1,10 +1,11 @@
 /* ==========================================================================
    Zincate Essay Engine Entry (Lazy-loaded by AppShell)
    ========================================================================== */
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { getRawSubjectData } from '../../services/data-service';
 import { readSubjectStateRaw, writeSubjectStateRaw } from '../../services/storage-service';
 import { useApp } from '../../app/AppContext';
+import { themeManager } from '../../themes/ThemeManager';
 import { defaultEssayState, getEssayBankFromRaw, normalizeEssayState } from './essay-logic';
 import { EssayDashboard } from './Dashboard';
 import { TheoryView } from './TheoryView';
@@ -18,6 +19,10 @@ export const EssayEngine: React.FC<{
   view: 'dashboard' | 'practice' | 'exam' | 'review';
 }> = ({ subject, view }) => {
   const { navigateHash, bumpStateVersion, stateVersion } = useApp();
+
+  useLayoutEffect(() => {
+    themeManager.reconcileDom();
+  }, [view, subject.id, stateVersion]);
   const bank = useMemo(() => getEssayBankFromRaw(getRawSubjectData(subject.id)), [subject.id, stateVersion]);
   const [state, setState] = useState<EssaySubjectState>(() => {
     const raw = readSubjectStateRaw(subject.id);

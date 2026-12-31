@@ -67,29 +67,49 @@ const fmtTime = (sec: number): string => {
 const hasKeys = (obj: unknown): boolean => Boolean(obj && typeof obj === 'object' && Object.keys(obj as object).length > 0);
 const hasItems = (arr: unknown): boolean => Boolean(Array.isArray(arr) && arr.length > 0);
 
+function countAnswered(answers?: Record<string, unknown>): number {
+  if (!answers || typeof answers !== 'object') return 0;
+  return Object.values(answers).filter((val) => {
+    if (val === null || val === undefined) return false;
+    if (typeof val === 'number') return Number.isFinite(val);
+    if (typeof val === 'boolean') return true;
+    if (typeof val === 'string') return val.trim().length > 0;
+    if (typeof val === 'object') return Object.keys(val as object).length > 0;
+    return false;
+  }).length;
+}
+
 function getObjectiveDraftSummary(subject: SubjectMeta): SubjectDraftSummary | null {
   if (!isSubjectReady(subject)) return null;
   const sess = loadSubjectSessionRaw(subject.id);
   if (!sess) return null;
   const exam = sess.exam as { status?: string; items?: unknown[]; answers?: Record<string, unknown>; remainingSec?: number; durationSec?: number } | undefined;
   if (exam && exam.status === 'active' && Array.isArray(exam.items) && exam.items.length > 0) {
-    const answered = Object.keys(exam.answers || {}).length;
-    const rem = typeof exam.remainingSec === 'number' ? exam.remainingSec : 0;
-    const dur = Number(exam.durationSec) || 0;
-    return {
-      kind: 'exam',
-      route: `#/${subject.id}/exam`,
-      label: `Đang thi thử dở: ${answered}/${exam.items.length} câu${dur > 0 ? ` • Còn ${fmtTime(rem)}` : ''}`
-    };
+    const answered = countAnswered(exam.answers);
+    if (answered > 0) {
+      const rem = typeof exam.remainingSec === 'number' ? exam.remainingSec : 0;
+      const dur = Number(exam.durationSec) || 0;
+      return {
+        kind: 'exam',
+        route: `#/${subject.id}/exam`,
+        label: `Đang thi thử dở: ${answered}/${exam.items.length} câu${dur > 0 ? ` • Còn ${fmtTime(rem)}` : ''}`,
+        answeredCount: answered,
+        totalCount: exam.items.length
+      };
+    }
   }
   const prac = sess.practice as { active?: boolean; submitted?: boolean; items?: unknown[]; answers?: Record<string, unknown> } | undefined;
   if (prac && prac.active && !prac.submitted && Array.isArray(prac.items) && prac.items.length > 0) {
-    const answered = Object.keys(prac.answers || {}).length;
-    return {
-      kind: 'practice',
-      route: `#/${subject.id}/practice`,
-      label: `Đang luyện tập dở: ${answered}/${prac.items.length} câu`
-    };
+    const answered = countAnswered(prac.answers);
+    if (answered > 0) {
+      return {
+        kind: 'practice',
+        route: `#/${subject.id}/practice`,
+        label: `Đang luyện tập dở: ${answered}/${prac.items.length} câu`,
+        answeredCount: answered,
+        totalCount: prac.items.length
+      };
+    }
   }
   return null;
 }
@@ -223,19 +243,27 @@ const essayEngine: SubjectEngine = {
     const st = readEssayStateFor(subject.id);
     const draft = readSubjectSessionRaw(subject.id) as EssayExamDraft | null;
     const sum = computeEssaySummary(subject, bank, st, draft);
-    const pct = sum.theoryTotal ? Math.round((sum.masteredCount / sum.theoryTotal) * 100) : 0;
+    const totalItems = sum.theoryTotal + sum.q4Total;
+    const completedItems = sum.masteredCount + sum.q4DoneCount;
+    const pct = totalItems ? Math.round((completedItems / totalItems) * 100) : 0;
     return {
-      totalItems: sum.theoryTotal + sum.q4Total,
-      completedItems: sum.masteredCount + sum.q4DoneCount,
-      progressCurrent: sum.masteredCount,
-      progressMax: sum.theoryTotal,
+      totalItems,
+      completedItems,
+      progressCurrent: completedItems,
+      progressMax: totalItems,
       progressPct: pct,
       progressLabel: `Đã vững: ${sum.masteredCount}/${sum.theoryTotal} • Câu 4: ${sum.q4DoneCount}/${sum.q4Total}`,
       metaLabel: sum.bestScore !== null
         ? `Cao nhất: ${fmtScore(sum.bestScore)}đ`
         : `${sum.starredCount} sao • ${sum.frameCount} nhớ khung`,
-      draft: isSubjectReady(subject) && sum.draftLabel
-        ? { kind: 'exam', route: `#/${subject.id}/exam`, label: sum.draftLabel }
+      draft: isSubjectReady(subject) && sum.draftLabel && sum.draftAnswered > 0
+        ? {
+          kind: 'exam',
+          route: `#/${subject.id}/exam`,
+          label: sum.draftLabel,
+          answeredCount: sum.draftAnswered,
+          totalCount: sum.draftTotal
+        }
         : null
     };
   },
@@ -315,17 +343,23 @@ const mathProofEngine: SubjectEngine = {
     const st = readMathProofStateFor(subject.id);
     const draft = readSubjectSessionRaw(subject.id) as MathProofExamDraft | null;
     const sum = computeMathProofSummary(subject, bank, st, draft);
-    const pct = sum.exTotal ? Math.round((sum.masteredEx / sum.exTotal) * 100) : 0;
+    const pct = sum.totalItems ? Math.round((sum.masteredTotal / sum.totalItems) * 100) : 0;
     return {
       totalItems: sum.totalItems,
-      completedItems: sum.masteredEx + sum.masteredConcepts,
-      progressCurrent: sum.masteredEx,
-      progressMax: sum.exTotal,
+      completedItems: sum.masteredTotal,
+      progressCurrent: sum.masteredTotal,
+      progressMax: sum.totalItems,
       progressPct: pct,
       progressLabel: `Bài CM vững: ${sum.masteredEx}/${sum.exTotal} • Định lí: ${sum.masteredConcepts}/${sum.conceptTotal}`,
       metaLabel: sum.bestScore !== null ? `Cao nhất: ${fmtScore(sum.bestScore)}đ` : `${sum.starredCount} sao`,
-      draft: isSubjectReady(subject) && sum.draftLabel
-        ? { kind: 'exam', route: `#/${subject.id}/exam`, label: sum.draftLabel }
+      draft: isSubjectReady(subject) && sum.draftLabel && sum.draftAnswered > 0
+        ? {
+          kind: 'exam',
+          route: `#/${subject.id}/exam`,
+          label: sum.draftLabel,
+          answeredCount: sum.draftAnswered,
+          totalCount: sum.draftTotal
+        }
         : null
     };
   },

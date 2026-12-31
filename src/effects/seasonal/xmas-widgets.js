@@ -18,16 +18,20 @@
   var ORNAMENT_BY_CODE = C.ORNAMENT_BY_CODE;
 
   function injectHeroPanorama() {
-    if (document.getElementById('xmasHeroPanorama')) {
-      S.heroPanoramaEl = document.getElementById('xmasHeroPanorama');
+    var masthead = document.querySelector('#view-subjects .lobby-masthead');
+    if (!masthead) return;
+
+    var existing = document.getElementById('xmasHeroPanorama');
+    if (existing && existing.parentNode === masthead) {
+      S.heroPanoramaEl = existing;
       S.heroLightSvgEl = document.getElementById('xmasHeroSvgLight');
       S.heroDarkSvgEl = document.getElementById('xmasHeroSvgDark');
       NS.scenes.syncHeroViewBox();
       return;
     }
-
-    var masthead = document.querySelector('#view-subjects .lobby-masthead');
-    if (!masthead) return;
+    if (existing && existing.parentNode) {
+      existing.parentNode.removeChild(existing);
+    }
     var kpiStrip = document.getElementById('lobbyStats');
 
     var container = document.createElement('div');
@@ -83,7 +87,7 @@
     var svg = svgEl('svg', {
       'class': 'xmas-card-snow',
       width: '100%',
-      height: '22',
+      height: '26',
       'aria-hidden': 'true',
       focusable: 'false'
     });
@@ -91,19 +95,31 @@
     var pat = svgEl('pattern', {
       id: patId,
       width: '220',
-      height: '22',
+      height: '26',
       patternUnits: 'userSpaceOnUse'
     });
+    // Full-coverage snow blanket flush to y=0
     pat.appendChild(svgEl('path', {
-      d: 'M0 12 C24 4 46 6 70 10 C96 14 120 3 148 7 C174 11 198 4 220 12 L220 16 C204 16 196 20 182 20 C166 20 158 13 140 13 C122 13 114 20 98 20 C82 20 74 13 56 13 C38 13 28 19 14 19 C6 19 2 16 0 16 Z',
-      fill: 'var(--xmas-snow)',
+      d: 'M0 0 L220 0 L220 13 C202 13, 194 21, 178 21 C162 21, 154 13, 136 13 C118 13, 110 22, 94 22 C78 22, 70 13, 52 13 C34 13, 26 20, 12 20 C5 20, 2 16, 0 15 Z',
+      fill: 'var(--xmas-snow)'
+    }));
+    // Soft snow depth contour along lower ridge
+    pat.appendChild(svgEl('path', {
+      d: 'M0 11 C24 14, 42 9, 64 11 C88 13, 108 18, 132 10 C156 12, 174 17, 196 11 C208 9, 214 10, 220 10 L220 13 C202 13, 194 21, 178 21 C162 21, 154 13, 136 13 C118 13, 110 22, 94 22 C78 22, 70 13, 52 13 C34 13, 26 20, 12 20 C5 20, 2 16, 0 15 Z',
+      fill: 'var(--xmas-snow-mid)',
+      opacity: '0.55'
+    }));
+    // Crisp scalloped bottom rim stroke only (no hard top line)
+    pat.appendChild(svgEl('path', {
+      d: 'M0 15 C2 16, 5 20, 12 20 C26 20, 34 13, 52 13 C70 13, 78 22, 94 22 C110 22, 118 13, 136 13 C154 13, 162 21, 178 21 C194 21, 202 13, 220 13',
+      fill: 'none',
       stroke: 'var(--xmas-snow-rim)',
-      'stroke-width': '1.0'
+      'stroke-width': '1.05'
     }));
     defs.appendChild(pat);
     svg.appendChild(defs);
     svg.appendChild(svgEl('rect', {
-      x: '0', y: '0', width: '100%', height: '22',
+      x: '0', y: '0', width: '100%', height: '26',
       fill: 'url(#' + patId + ')'
     }));
     return svg;

@@ -116,6 +116,10 @@
   }
 
   function isReducedMotionActive() {
+    var explicit = safeGetLocal('zincate_v3_reduced_motion');
+    if (explicit === null) explicit = safeGetLocal('zincate-reduced-motion');
+    if (explicit === '1') return true;
+    if (explicit === '0') return false;
     return isInAppReducedMotion() || isOsReducedMotion();
   }
 

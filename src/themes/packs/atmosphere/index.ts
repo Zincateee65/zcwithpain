@@ -89,7 +89,6 @@ function getAtmoNS(): AtmoNS | null {
 
 let mounted = false;
 let currentSnap: ThemeHostSnapshot | null = null;
-let unsubscribeHost: (() => void) | null = null;
 let cleanupFns: Array<() => void> = [];
 let pendingSyncRaf = 0;
 let resizeTimer: number | null = null;
@@ -167,17 +166,13 @@ function getProfile(NS: AtmoNS, snap: ThemeHostSnapshot): string {
   return 'full';
 }
 
-function syncCanvasAndBackdrop(NS: AtmoNS, snap: ThemeHostSnapshot): void {
+function applyBodyClasses(NS: AtmoNS, snap: ThemeHostSnapshot): { mode: 'full' | 'static'; profile: string; reduced: boolean } {
   const S = NS.config.state;
-  const isDark = snap.colorMode === 'dark';
-  const mode = snap.themeMode === 'static' ? 'static' : 'full';
+  const mode: 'full' | 'static' = snap.themeMode === 'static' ? 'static' : 'full';
   const profile = getProfile(NS, snap);
-  const reduced = snap.reducedMotion || NS.config.helpers.isReducedMotionActive();
-  const hidden = Boolean(document.hidden);
-  const printing = Boolean(NS.config.helpers.isPrinting() || S.browserPrinting);
-  const rtBusy = Boolean(NS.routeTransition && NS.routeTransition.isRouteTransitionBusy());
+  const reduced = snap.reducedMotion;
 
-  S.isDark = isDark;
+  S.isDark = snap.colorMode === 'dark';
   S.mode = mode;
   S.suspended = false;
   S.isQuietView = profile === 'off';
@@ -192,6 +187,17 @@ function syncCanvasAndBackdrop(NS: AtmoNS, snap: ThemeHostSnapshot): void {
     body.setAttribute('data-atmo-motion-root', 'true');
     body.setAttribute('data-atmo-mode', mode);
   }
+
+  return { mode, profile, reduced };
+}
+
+function syncCanvasAndBackdrop(NS: AtmoNS, snap: ThemeHostSnapshot): void {
+  const S = NS.config.state;
+  const isDark = snap.colorMode === 'dark';
+  const { mode, profile, reduced } = applyBodyClasses(NS, snap);
+  const hidden = Boolean(document.hidden);
+  const printing = Boolean(NS.config.helpers.isPrinting() || S.browserPrinting);
+  const rtBusy = Boolean(NS.routeTransition && NS.routeTransition.isRouteTransitionBusy());
 
   NS.background?.syncState({
     theme: isDark ? 'dark' : 'light',
@@ -274,17 +280,17 @@ const atmospherePack: ThemeRuntimeModule = {
 
     const S = NS.config.state;
     S.qualityTier = NS.config.helpers.detectInitialQualityTier();
-    S.mode = currentSnap.themeMode === 'static' ? 'static' : 'full';
-    S.suspended = false;
-    S.isDark = currentSnap.colorMode === 'dark';
+    const { mode, profile, reduced } = applyBodyClasses(NS, currentSnap);
 
     const W = NS.widgets;
     if (W) {
       W.injectLogoOrnament();
       W.injectTopbarDecor();
-      W.injectHeroPanorama();
+      if (currentSnap.routeView === 'subjects') {
+        W.injectHeroPanorama();
+        W.decorateSubjectCards();
+      }
       W.injectFooterScene();
-      W.decorateSubjectCards();
       W.syncHeroCopy();
       W.syncDecorVisibility();
       if (currentSnap.routeView === 'dashboard') {
@@ -292,14 +298,13 @@ const atmospherePack: ThemeRuntimeModule = {
       }
     }
 
-    const profile = getProfile(NS, currentSnap);
     NS.background?.init();
     NS.background?.syncState({
       theme: currentSnap.colorMode,
-      mode: S.mode,
+      mode,
       profile,
       suspended: false,
-      reducedMotion: currentSnap.reducedMotion,
+      reducedMotion: reduced,
       tabHidden: Boolean(document.hidden),
       printing: NS.config.helpers.isPrinting()
     });
@@ -309,11 +314,11 @@ const atmospherePack: ThemeRuntimeModule = {
       heroEl: S.heroPanoramaEl || document.getElementById('atmoHeroPanorama'),
       mountParent: document.body,
       theme: currentSnap.colorMode,
-      mode: S.mode,
+      mode,
       profile,
       suspended: false,
       quiet: profile === 'off',
-      reducedMotion: currentSnap.reducedMotion,
+      reducedMotion: reduced,
       qualityTier: S.qualityTier
     });
 
@@ -371,10 +376,6 @@ const atmospherePack: ThemeRuntimeModule = {
       () => window.removeEventListener('zincate:route-transition-end', onRouteEnd)
     ];
 
-    unsubscribeHost = host.subscribe((nextSnap) => {
-      scheduleSync(nextSnap);
-    });
-
     // Warm up route transition sprites only if user enabled canvas page transitions
     if (currentSnap.pageTransitions) {
       NS.routeTransition?.scheduleSpriteWarmup?.();
@@ -383,6 +384,20 @@ const atmospherePack: ThemeRuntimeModule = {
 
   update(snapshot: ThemeHostSnapshot) {
     scheduleSync(snapshot);
+  },
+
+  syncDom(snapshot: ThemeHostSnapshot) {
+    currentSnap = snapshot;
+    if (!mounted) return;
+    if (pendingSyncRaf) {
+      window.cancelAnimationFrame(pendingSyncRaf);
+      pendingSyncRaf = 0;
+    }
+    const NS = getAtmoNS();
+    if (!NS) return;
+    applyBodyClasses(NS, snapshot);
+    syncDecorations(NS, snapshot);
+    syncCanvasAndBackdrop(NS, snapshot);
   },
 
   unmount() {
@@ -395,10 +410,6 @@ const atmospherePack: ThemeRuntimeModule = {
     if (resizeTimer !== null) {
       window.clearTimeout(resizeTimer);
       resizeTimer = null;
-    }
-    if (unsubscribeHost) {
-      unsubscribeHost();
-      unsubscribeHost = null;
     }
     cleanupFns.forEach((fn) => {
       try { fn(); } catch { /* ignore */ }

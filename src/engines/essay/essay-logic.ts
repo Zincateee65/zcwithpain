@@ -161,10 +161,16 @@ export function computeEssaySummary(
     : null;
 
   let draftLabel: string | null = null;
-  if (draft && draft.status === 'active') {
+  let draftAnswered = 0;
+  const draftTotal = draft && Array.isArray(draft.questions) ? draft.questions.length : 0;
+  if (draft && draft.status === 'active' && draftTotal > 0) {
     const filled = Object.values(draft.drafts || {}).filter((v) => String(v || '').trim().length > 0).length;
-    draftLabel = `Đang thi tự luận dở: ${filled}/${draft.questions.length} câu${draft.durationSec > 0 ? ` • Còn ${formatEssayTimer(draft.remainingSec)}` : ''}`;
-  } else if (draft && draft.status === 'grading') {
+    if (filled > 0) {
+      draftAnswered = filled;
+      draftLabel = `Đang thi tự luận dở: ${filled}/${draftTotal} câu${draft.durationSec > 0 ? ` • Còn ${formatEssayTimer(draft.remainingSec)}` : ''}`;
+    }
+  } else if (draft && draft.status === 'grading' && draftTotal > 0) {
+    draftAnswered = draftTotal;
     draftLabel = `Có bài thi tự luận chờ tự chấm điểm (${draft.title})`;
   }
 
@@ -177,7 +183,9 @@ export function computeEssaySummary(
     starredCount: st.starred.length,
     unmasteredCount: Math.max(0, theoryTotal - masteredCount),
     bestScore,
-    draftLabel
+    draftLabel,
+    draftAnswered,
+    draftTotal
   };
 }
 

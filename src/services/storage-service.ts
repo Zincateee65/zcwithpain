@@ -11,6 +11,7 @@ import {
   getSubjectById,
   getSubjects
 } from './data-service';
+import { getThemePacks } from '../themes/registry';
 import type {
   BackupPayloadV3,
   EffectIntensity,
@@ -507,10 +508,11 @@ export function setReducedMotion(enabled: boolean): void {
 }
 
 export function getThemePack(): ThemePackId {
+  const registeredIds = new Set(getThemePacks().map((p) => p.id));
   const v3 = safeGetItem(THEME_PACK_KEY);
-  if (v3 === 'clean' || v3 === 'xmas' || v3 === 'atmosphere') return v3;
+  if (v3 && registeredIds.has(v3)) return v3;
   const legacy = safeGetItem(LEGACY_THEME_PACK_KEY);
-  if (legacy === 'xmas' || legacy === 'atmosphere') return legacy;
+  if (legacy && legacy !== 'clean' && registeredIds.has(legacy)) return legacy;
   return 'clean';
 }
 

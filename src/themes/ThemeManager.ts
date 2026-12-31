@@ -20,9 +20,11 @@ type ApplySelectionCallback = (pack: ThemePackId, mode: ThemeHostSnapshot['theme
 
 class ZincateThemeManager {
   private moduleCache = new Map<ThemePackId, ThemeRuntimeModule>();
+  private inflightLoads = new Map<ThemePackId, Promise<ThemeRuntimeModule>>();
   private activePackId: ThemePackId | null = null;
   private activeRuntime: ThemeRuntimeModule | null = null;
   private loadSeq = 0;
+  private pendingDomReconcile = false;
   private listeners = new Set<Listener>();
   private loadingListeners = new Set<LoadingListener>();
   private snapshot: ThemeHostSnapshot;
@@ -38,7 +40,8 @@ class ZincateThemeManager {
       activeSubjectId: null,
       reducedMotion: false,
       pageTransitions: false,
-      stateVersion: 0
+      stateVersion: 0,
+      catalogReady: false
     };
 
     this.host = {
@@ -89,8 +92,38 @@ class ZincateThemeManager {
     this.listeners.forEach((fn) => fn(this.snapshot));
   }
 
+  private syncHtmlAttributes(snap: ThemeHostSnapshot): void {
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    const effectivePack: ThemePackId = snap.themeMode === 'off' ? 'clean' : snap.themePack;
+    root.setAttribute('data-theme-pack', effectivePack);
+    root.setAttribute('data-effect-level', snap.themeMode);
+  }
+
+  private loadPackModule(targetId: ThemePackId): Promise<ThemeRuntimeModule> {
+    const existing = this.inflightLoads.get(targetId);
+    if (existing) return existing;
+
+    const def = getThemePackById(targetId);
+    const promise = def.load()
+      .then((mod) => {
+        const runtime = mod.default;
+        this.moduleCache.set(targetId, runtime);
+        return runtime;
+      })
+      .finally(() => {
+        if (this.inflightLoads.get(targetId) === promise) {
+          this.inflightLoads.delete(targetId);
+        }
+      });
+
+    this.inflightLoads.set(targetId, promise);
+    return promise;
+  }
+
   async sync(next: ThemeHostSnapshot): Promise<void> {
     this.snapshot = next;
+    this.syncHtmlAttributes(next);
     const shouldBeClean = next.themePack === 'clean' || next.themeMode === 'off';
     const targetId: ThemePackId = shouldBeClean ? 'clean' : next.themePack;
 
@@ -98,8 +131,9 @@ class ZincateThemeManager {
     if (this.activePackId === targetId && this.activeRuntime) {
       if (targetId === 'clean') {
         purgeAllThemeDomArtifacts();
+      } else if (this.activeRuntime.update) {
+        this.activeRuntime.update(next);
       } else {
-        this.activeRuntime.update?.(next);
         this.emitSnapshot();
       }
       return;
@@ -109,21 +143,19 @@ class ZincateThemeManager {
 
     // Zero-chunk path for Clean / Off mode
     if (targetId === 'clean') {
+      this.pendingDomReconcile = false;
       this.unmountActive();
       this.activePackId = 'clean';
       this.emitLoading(null);
       return;
     }
 
-    // Dynamic lazy-load pack module
+    // Dynamic lazy-load pack module (deduplicated across StrictMode / rapid switches)
     let runtime = this.moduleCache.get(targetId);
     if (!runtime) {
       this.emitLoading(targetId);
       try {
-        const def = getThemePackById(targetId);
-        const mod = await def.load();
-        runtime = mod.default;
-        this.moduleCache.set(targetId, runtime);
+        runtime = await this.loadPackModule(targetId);
       } catch (err) {
         if (seq === this.loadSeq) {
           this.emitLoading(null);
@@ -140,6 +172,24 @@ class ZincateThemeManager {
     this.activePackId = targetId;
     this.activeRuntime = runtime;
     runtime.mount(this.host);
+    if (this.pendingDomReconcile) {
+      this.pendingDomReconcile = false;
+      runtime.syncDom?.(this.snapshot);
+    }
+  }
+
+  reconcileDom(): void {
+    if (this.activeRuntime && this.activePackId && this.activePackId !== 'clean') {
+      if (this.activeRuntime.syncDom) {
+        this.activeRuntime.syncDom(this.snapshot);
+      } else {
+        this.activeRuntime.update?.(this.snapshot);
+      }
+      return;
+    }
+    if (this.snapshot.themePack !== 'clean' && this.snapshot.themeMode !== 'off') {
+      this.pendingDomReconcile = true;
+    }
   }
 
   private unmountActive(): void {
@@ -189,11 +239,22 @@ class ZincateThemeManager {
     }
   }
 
-  dispose(): void {
+  resetLifecycle(): void {
     this.loadSeq += 1;
+    this.pendingDomReconcile = false;
     this.unmountActive();
+    this.emitLoading(null);
+  }
+
+  dispose(): void {
+    this.resetLifecycle();
     this.listeners.clear();
     this.loadingListeners.clear();
+    this.applySelectionHandler = null;
+    if (typeof document !== 'undefined') {
+      document.documentElement.removeAttribute('data-theme-pack');
+      document.documentElement.removeAttribute('data-effect-level');
+    }
   }
 }
 

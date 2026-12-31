@@ -87,7 +87,6 @@ function getXmasNS(): XmasNS | null {
 
 let mounted = false;
 let currentSnap: ThemeHostSnapshot | null = null;
-let unsubscribeHost: (() => void) | null = null;
 let cleanupFns: Array<() => void> = [];
 let pendingSyncRaf = 0;
 let resizeTimer: number | null = null;
@@ -155,9 +154,9 @@ function syncXmasState(NS: XmasNS, snap: ThemeHostSnapshot): void {
 
   const mode = snap.themeMode === 'static' ? 'static' : 'full';
   const viewId = snap.routeView ? `view-${snap.routeView}` : H.getActiveViewId();
-  const isQuiet = H.isQuietStudyView();
+  const isQuiet = viewId !== 'view-subjects' && viewId !== 'view-dashboard';
   const nextProfile = H.getSnowProfileForView(viewId);
-  const reduced = snap.reducedMotion || H.isReducedMotionActive();
+  const reduced = snap.reducedMotion;
   const printing = H.isPrinting();
 
   S.isDark = snap.colorMode === 'dark';
@@ -324,10 +323,6 @@ const xmasPack: ThemeRuntimeModule = {
       () => window.removeEventListener('zincate:avalanche-end', onAvalancheEnd)
     ];
 
-    unsubscribeHost = host.subscribe((nextSnap) => {
-      scheduleSync(nextSnap);
-    });
-
     if (currentSnap.pageTransitions) {
       NS.avalanche.scheduleSpriteWarmup();
     }
@@ -335,6 +330,18 @@ const xmasPack: ThemeRuntimeModule = {
 
   update(snapshot: ThemeHostSnapshot) {
     scheduleSync(snapshot);
+  },
+
+  syncDom(snapshot: ThemeHostSnapshot) {
+    currentSnap = snapshot;
+    if (!mounted) return;
+    if (pendingSyncRaf) {
+      window.cancelAnimationFrame(pendingSyncRaf);
+      pendingSyncRaf = 0;
+    }
+    const NS = getXmasNS();
+    if (!NS) return;
+    syncXmasState(NS, snapshot);
   },
 
   unmount() {
@@ -347,10 +354,6 @@ const xmasPack: ThemeRuntimeModule = {
     if (resizeTimer !== null) {
       window.clearTimeout(resizeTimer);
       resizeTimer = null;
-    }
-    if (unsubscribeHost) {
-      unsubscribeHost();
-      unsubscribeHost = null;
     }
     cleanupFns.forEach((fn) => {
       try { fn(); } catch { /* ignore */ }
