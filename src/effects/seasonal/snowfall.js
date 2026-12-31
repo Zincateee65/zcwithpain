@@ -338,6 +338,16 @@
   }
 
 
+  function destroy() {
+    stopSnow();
+    if (snowCanvas && snowCanvas.parentNode) snowCanvas.parentNode.removeChild(snowCanvas);
+    snowCanvas = null;
+    snowCtx = null;
+    flakes = [];
+    snowW = 0;
+    snowH = 0;
+  }
+
   window.Zincate.register('Effects.seasonal.snowfall', {
     initFlakes,
     ensureSnowCanvas,
@@ -346,6 +356,7 @@
     canRunSnow,
     stopSnow,
     syncSnowLoop,
+    destroy,
     getFlakeCount: function () { return flakes.length; },
     hasCanvas: function () { return Boolean(snowCanvas); },
     isRunning: function () { return snowRafId !== null; }

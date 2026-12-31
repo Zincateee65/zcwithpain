@@ -20,7 +20,7 @@ export type CognitiveLevel = 'nhan-biet' | 'thong-hieu' | 'van-dung' | 'van-dung
 export type SubjectSubView = 'dashboard' | 'practice' | 'exam' | 'review';
 export type ThemeMode = 'light' | 'dark';
 export type ReadingLayout = 'split' | 'vertical';
-export type ThemePackId = 'atmosphere' | 'xmas';
+export type ThemePackId = 'clean' | 'atmosphere' | 'xmas' | (string & {});
 export type EffectIntensity = 'full' | 'static' | 'off';
 
 export interface SubjectNavLabels {
@@ -543,6 +543,7 @@ export interface GlobalSettings {
   themePack?: ThemePackId;
   atmosphereMode?: EffectIntensity;
   reducedMotion?: boolean;
+  pageTransitions?: boolean;
 }
 
 export interface BackupPayloadV3 {

@@ -11,6 +11,8 @@ import { ShortcutsModal } from '../components/ShortcutsModal';
 import { ConfirmModal } from '../components/ConfirmModal';
 import { ExamPdfModal } from '../components/ExamPdfModal';
 import { ToastContainer } from '../components/ToastContainer';
+import { ThemeGalleryModal } from '../themes/ThemeGalleryModal';
+import { getThemeHintSeen, setThemeHintSeen } from '../services/storage-service';
 import { engineRegistry } from '../core/engine-registry';
 
 const ObjectiveEngine = React.lazy(() => import('../engines/objective/ObjectiveEngine'));
@@ -37,6 +39,8 @@ export const AppShell: React.FC = () => {
     srStatus,
     openBackupModal,
     openShortcutsModal,
+    openThemeGallery,
+    themeGalleryOpen,
     backupOpen,
     shortcutsOpen,
     confirmConfig,
@@ -44,17 +48,29 @@ export const AppShell: React.FC = () => {
   } = useApp();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showThemeHint, setShowThemeHint] = useState<boolean>(() => !getThemeHintSeen());
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
-  const effectsStartedRef = useRef(false);
 
-  // Initialize theme/motion effects once after initial shell commit
+  const dismissThemeHint = () => {
+    setShowThemeHint(false);
+    setThemeHintSeen(true);
+  };
+
+  // Auto-dismiss first-visit theme hint after 7s or on Escape
   useEffect(() => {
-    if (effectsStartedRef.current) return;
-    effectsStartedRef.current = true;
-    import('../effects/bootstrap-effects')
-      .then((m) => m.bootstrapLegacyEffects())
-      .catch(() => { /* ignore optional effects error */ });
-  }, []);
+    if (!showThemeHint) return;
+    const timer = window.setTimeout(() => {
+      dismissThemeHint();
+    }, 7000);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') dismissThemeHint();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [showThemeHint]);
 
   // Close mobile utilities menu on outside click / Esc
   useEffect(() => {
@@ -78,7 +94,7 @@ export const AppShell: React.FC = () => {
   // Global '?' shortcut to open Shortcuts Modal
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (backupOpen || shortcutsOpen || confirmConfig || examPdfConfig) return;
+      if (backupOpen || shortcutsOpen || confirmConfig || examPdfConfig || themeGalleryOpen) return;
       const target = e.target as HTMLElement | null;
       const tag = target?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) return;
@@ -89,7 +105,7 @@ export const AppShell: React.FC = () => {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [backupOpen, shortcutsOpen, confirmConfig, examPdfConfig, openShortcutsModal]);
+  }, [backupOpen, shortcutsOpen, confirmConfig, examPdfConfig, themeGalleryOpen, openShortcutsModal]);
 
   const inSubject = Boolean(activeSubject && routeView !== 'subjects' && routeView !== 'preview');
   const isCustomDom = Boolean(activeSubject && engineRegistry.getEngineForSubject(activeSubject).usesCustomDom);
@@ -294,8 +310,44 @@ export const AppShell: React.FC = () => {
               </button>
             </div>
 
-            {/* Stable wrapper for Theme Pack button injected by legacy effects + Dark/Light toggle */}
+            {/* Theme Gallery Trigger (icon-only + first-visit hint) + Dark/Light toggle */}
             <div className="topbar-theme-group">
+              <div className="topbar-theme-btn-wrap">
+                <button
+                  type="button"
+                  className="icon-btn"
+                  id="btnThemeGallery"
+                  title="Chủ đề giao diện"
+                  aria-label="Mở thư viện chủ đề giao diện"
+                  aria-haspopup="dialog"
+                  aria-expanded={themeGalleryOpen}
+                  aria-describedby={showThemeHint ? 'themeFirstVisitHint' : undefined}
+                  onClick={() => {
+                    if (showThemeHint) dismissThemeHint();
+                    openThemeGallery();
+                  }}
+                >
+                  <svg className="ui-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                    <path d="M10 2.5a7.5 7.5 0 1 0 0 15h1.2a2.1 2.1 0 0 0 1.5-3.6l-.5-.5a1.5 1.5 0 0 1 1.1-2.5h1.2A3 3 0 0 0 17.5 8 5.5 5.5 0 0 0 10 2.5z" />
+                    <circle cx="7.2" cy="7.5" r="1.1" fill="currentColor" stroke="none" />
+                    <circle cx="11.5" cy="6.2" r="1.1" fill="currentColor" stroke="none" />
+                    <circle cx="6.2" cy="11.4" r="1.1" fill="currentColor" stroke="none" />
+                  </svg>
+                </button>
+                {showThemeHint ? (
+                  <div className="tg-first-hint" id="themeFirstVisitHint" role="status">
+                    <span>Bạn có thể đổi chủ đề giao diện ở đây</span>
+                    <button
+                      type="button"
+                      className="tg-first-hint-close"
+                      aria-label="Đóng gợi ý"
+                      onClick={dismissThemeHint}
+                    >
+                      ✕
+                    </button>
+                  </div>
+                ) : null}
+              </div>
               <button
                 type="button"
                 className="icon-btn"
@@ -448,6 +500,7 @@ export const AppShell: React.FC = () => {
       <ShortcutsModal />
       <ConfirmModal />
       <ExamPdfModal />
+      <ThemeGalleryModal />
       <ToastContainer toasts={toasts} />
     </>
   );

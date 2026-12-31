@@ -19,6 +19,7 @@ export interface ModalProps {
   open: boolean;
   titleId: string;
   title: React.ReactNode;
+  headerActions?: React.ReactNode;
   cardClassName?: string;
   onClose: () => void;
   footer?: React.ReactNode;
@@ -30,6 +31,7 @@ export const Modal: React.FC<ModalProps> = ({
   open,
   titleId,
   title,
+  headerActions,
   cardClassName = '',
   onClose,
   footer,
@@ -103,14 +105,17 @@ export const Modal: React.FC<ModalProps> = ({
       <div className={`modal-card ${cardClassName}`.trim()} ref={cardRef} tabIndex={-1}>
         <div className="modal-head">
           <h3 id={titleId}>{title}</h3>
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={onClose}
-            aria-label="Đóng hộp thoại"
-          >
-            ✕
-          </button>
+          <div className="modal-head-actions">
+            {headerActions}
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={onClose}
+              aria-label="Đóng hộp thoại"
+            >
+              ✕
+            </button>
+          </div>
         </div>
         <div className="modal-body">{children}</div>
         {footer ? <div className="modal-foot">{footer}</div> : null}

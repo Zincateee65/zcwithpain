@@ -397,3 +397,12 @@
 .site-footer-sep {
   color: var(--border-strong);
 }
+
+/* Mobile GPU protection: disable backdrop-filter blur <= 768px */
+@media (max-width: 768px) {
+  .topbar {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

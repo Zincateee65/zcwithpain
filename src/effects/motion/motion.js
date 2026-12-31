@@ -294,60 +294,13 @@
       });
     }
 
-    var appRoot = document.getElementById('appRoot');
-    if (appRoot && typeof MutationObserver === 'function') {
-      var obs = new MutationObserver(function (mutations) {
-        var changedGroups = [];
-        var needsInitScan = false;
-        for (var i = 0; i < mutations.length; i++) {
-          var m = mutations[i];
-          if (m.type === 'childList') {
-            needsInitScan = true;
-            continue;
-          }
-          if (m.type === 'attributes') {
-            var t = m.target;
-            if (!t || t.nodeType !== 1) continue;
-            if (t.classList.contains('seg-indicator')) continue;
-            if (t.classList.contains('seg-btn')) {
-              var grp = t.closest ? t.closest('.segmented, .seg-control') : null;
-              if (grp && changedGroups.indexOf(grp) === -1) changedGroups.push(grp);
-              continue;
-            }
-            if (m.attributeName === 'hidden' || t.classList.contains('view')) {
-              needsInitScan = true;
-            }
-          }
-        }
-        if (!needsInitScan && changedGroups.length === 0) return;
-        if (segMutRaf !== null) return;
-        segMutRaf = window.requestAnimationFrame(function () {
-          segMutRaf = null;
-          if (needsInitScan) {
-            var groups = document.querySelectorAll('.segmented, .seg-control');
-            for (var j = 0; j < groups.length; j++) {
-              var ind = groups[j].querySelector(':scope > .seg-indicator');
-              var ready = Boolean(ind && ind.classList.contains('is-ready') && groups[j].classList.contains('has-seg-indicator'));
-              if (!ready) {
-                syncSegmentedIndicator(groups[j], { instant: true, recomputeBase: true });
-              }
-            }
-          }
-          for (var k = 0; k < changedGroups.length; k++) {
-            var g = changedGroups[k];
-            var gInd = g.querySelector(':scope > .seg-indicator');
-            var gReady = Boolean(gInd && gInd.classList.contains('is-ready') && g.classList.contains('has-seg-indicator'));
-            syncSegmentedIndicator(g, { instant: !gReady, recomputeBase: !gReady });
-          }
-        });
+    window.addEventListener('zincate:route-change', function () {
+      if (segMutRaf !== null) return;
+      segMutRaf = window.requestAnimationFrame(function () {
+        segMutRaf = null;
+        syncAllSegmentedIndicators(true, true);
       });
-      obs.observe(appRoot, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ['class', 'hidden']
-      });
-    }
+    });
   }
 
   /* ----------------------------------------------------------------------

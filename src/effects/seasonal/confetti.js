@@ -130,10 +130,18 @@
      3. HEADER: SANTA HAT, BOTANICAL GARLAND & MULTICOLOR STRING LIGHTS
      ---------------------------------------------------------------------- */
 
+  function destroy() {
+    stopConfetti();
+    if (confettiCanvas && confettiCanvas.parentNode) confettiCanvas.parentNode.removeChild(confettiCanvas);
+    confettiCanvas = null;
+    confettiCtx = null;
+  }
+
   window.Zincate.register('Effects.seasonal.confetti', {
     ensureConfettiCanvas,
     stopConfetti,
-    launchConfetti
+    launchConfetti,
+    destroy
   });
 
 })();

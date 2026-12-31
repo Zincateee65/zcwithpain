@@ -51,15 +51,15 @@ export const LobbyView: React.FC = () => {
           </div>
         </div>
         <div className="lobby-kpi-strip" id="lobbyStats">
-          <div className="kpi-pill">
+          <div className="kpi-cell">
             <span className="kpi-value">{stats.readyCount} / {subjects.length}</span>
             <span className="kpi-label">Học phần sẵn sàng</span>
           </div>
-          <div className="kpi-pill">
+          <div className="kpi-cell">
             <span className="kpi-value">{stats.totalItems.toLocaleString('vi-VN')}</span>
             <span className="kpi-label">Câu hỏi &amp; bài học</span>
           </div>
-          <div className="kpi-pill">
+          <div className="kpi-cell">
             <span className="kpi-value">{stats.doneItems.toLocaleString('vi-VN')}</span>
             <span className="kpi-label">Đã hoàn thành ({stats.pct}%)</span>
           </div>

@@ -28,6 +28,7 @@ export const GLOBAL_KEY = 'zincate_v3_global';
 export const REDUCED_MOTION_KEY = 'zincate_v3_reduced_motion';
 export const THEME_PACK_KEY = 'zincate_v3_theme_pack';
 export const THEME_MODE_KEY = 'zincate_v3_theme_mode';
+export const PAGE_TRANSITIONS_KEY = 'zincate_v3_page_transitions';
 export const THEME_HINT_SEEN_KEY = 'zincate_v3_theme_hint_seen';
 export const MIGRATION_FLAG_KEY = 'zincate_v3_migrated_v1';
 
@@ -507,13 +508,23 @@ export function setReducedMotion(enabled: boolean): void {
 
 export function getThemePack(): ThemePackId {
   const v3 = safeGetItem(THEME_PACK_KEY);
-  if (v3 === 'xmas' || v3 === 'atmosphere') return v3;
+  if (v3 === 'clean' || v3 === 'xmas' || v3 === 'atmosphere') return v3;
   const legacy = safeGetItem(LEGACY_THEME_PACK_KEY);
-  return legacy === 'xmas' ? 'xmas' : 'atmosphere';
+  if (legacy === 'xmas' || legacy === 'atmosphere') return legacy;
+  return 'clean';
 }
 
 export function setThemePack(pack: ThemePackId): void {
   safeSetItem(THEME_PACK_KEY, pack, { silent: true });
+}
+
+export function getPageTransitions(): boolean {
+  const v = safeGetItem(PAGE_TRANSITIONS_KEY);
+  return v === null ? true : v === '1';
+}
+
+export function setPageTransitions(enabled: boolean): void {
+  safeSetItem(PAGE_TRANSITIONS_KEY, enabled ? '1' : '0', { silent: true });
 }
 
 export function getThemeMode(): EffectIntensity {
@@ -524,6 +535,9 @@ export function getThemeMode(): EffectIntensity {
   const legacyXmas = safeGetItem(LEGACY_XMAS_MODE_KEY);
   if (legacyXmas === 'full' || legacyXmas === 'static' || legacyXmas === 'off') return legacyXmas;
   if (safeGetItem(LEGACY_XMAS_THEME_KEY) === 'off') return 'off';
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'static';
+  }
   return 'full';
 }
 
@@ -868,6 +882,7 @@ export function buildBackupPayloadV3(): BackupPayloadV3 {
   const reducedMotion = g.ZINCATE_MOTION?.isReducedMotion
     ? g.ZINCATE_MOTION.isReducedMotion()
     : getReducedMotion();
+  const pageTransitions = getPageTransitions();
 
   return {
     format: 'zincate-study-backup-v3',
@@ -878,7 +893,8 @@ export function buildBackupPayloadV3(): BackupPayloadV3 {
       ...S.globalSettings,
       themePack,
       atmosphereMode,
-      reducedMotion
+      reducedMotion,
+      pageTransitions
     },
     subjects: subjectsData
   };
@@ -923,7 +939,7 @@ export function importBackupObject(parsed: Record<string, unknown>): boolean {
       };
       saveGlobalSettings();
 
-      const nextPack = (gl.themePack === 'atmosphere' || gl.themePack === 'xmas') ? gl.themePack : null;
+      const nextPack = (gl.themePack === 'clean' || gl.themePack === 'atmosphere' || gl.themePack === 'xmas') ? gl.themePack : null;
       const nextMode = (gl.atmosphereMode === 'full' || gl.atmosphereMode === 'static' || gl.atmosphereMode === 'off')
         ? gl.atmosphereMode
         : null;
@@ -932,11 +948,14 @@ export function importBackupObject(parsed: Record<string, unknown>): boolean {
         if (nextMode) setThemeMode(nextMode);
         if (g.ZINCATE_THEME?.applySelection) {
           g.ZINCATE_THEME.applySelection(
-            nextPack || (g.ZINCATE_THEME.getPack ? g.ZINCATE_THEME.getPack() : 'atmosphere'),
+            nextPack || (g.ZINCATE_THEME.getPack ? g.ZINCATE_THEME.getPack() : 'clean'),
             nextMode || (g.ZINCATE_THEME.getMode ? g.ZINCATE_THEME.getMode() : 'full'),
             true
           );
         }
+      }
+      if (typeof gl.pageTransitions === 'boolean') {
+        setPageTransitions(gl.pageTransitions);
       }
       if (typeof gl.reducedMotion === 'boolean') {
         setReducedMotion(gl.reducedMotion);
@@ -1013,6 +1032,7 @@ export const storageService = {
   REDUCED_MOTION_KEY,
   THEME_PACK_KEY,
   THEME_MODE_KEY,
+  PAGE_TRANSITIONS_KEY,
   THEME_HINT_SEEN_KEY,
   initStorage,
   stateStorageKey,
@@ -1041,6 +1061,8 @@ export const storageService = {
   setThemePack,
   getThemeMode,
   setThemeMode,
+  getPageTransitions,
+  setPageTransitions,
   getThemeHintSeen,
   setThemeHintSeen,
   migrateLegacyData,

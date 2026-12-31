@@ -18,11 +18,8 @@ import '../styles/features/exam.css';
 import '../styles/features/essay.css';
 import '../styles/features/math-proof.css';
 import '../styles/responsive.css';
-import '../styles/effects/seasonal-xmas.css';
-import '../styles/effects/seasonal-xmas-motion.css';
-import '../styles/effects/atmosphere-base.css';
-import '../styles/effects/atmosphere-motion.css';
 import '../styles/effects/motion.css';
+import './themes/theme-gallery.css';
 import './styles/phase3.css';
 import './styles/print.css';
 
@@ -38,6 +35,7 @@ import './services/data-service.ts';
 import './services/storage-service.ts';
 import './services/pdf-export/print-runner.ts';
 import './core/engine-registry.ts';
+import './effects/motion/motion.js';
 
 // React App Shell
 import { App } from './app/App';

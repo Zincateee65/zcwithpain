@@ -51,6 +51,13 @@
   font-size: 1.125rem;
 }
 
+.modal-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .modal-body {
   padding: var(--space-5);
   overflow-y: auto;
@@ -191,6 +198,12 @@ kbd {
 }
 
 @media (max-width: 768px) {
+  .modal-backdrop {
+    background: rgba(17, 18, 21, 0.78);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
   .exam-setup-actions,
   .exam-setup-actions .btn {
     width: 100%;

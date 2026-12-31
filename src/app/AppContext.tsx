@@ -25,13 +25,27 @@ import {
 import {
   GLOBAL_KEY,
   clearAllData,
+  getPageTransitions,
   getReducedMotion,
+  getThemeMode,
+  getThemePack,
   initStorage,
   saveGlobalSettings,
-  setReducedMotion as persistReducedMotion
+  setPageTransitions as persistPageTransitions,
+  setReducedMotion as persistReducedMotion,
+  setThemeMode as persistThemeMode,
+  setThemePack as persistThemePack
 } from '../services/storage-service';
 import { engineRegistry, stopAllTimers } from '../core/engine-registry';
-import type { GlobalSettings, ReadingLayout, SubjectMeta, ThemeMode } from '../types/schema';
+import { themeManager } from '../themes/ThemeManager';
+import type {
+  EffectIntensity,
+  GlobalSettings,
+  ReadingLayout,
+  SubjectMeta,
+  ThemeMode,
+  ThemePackId
+} from '../types/schema';
 import type { ToastItem } from '../components/ToastContainer';
 
 export type RouteView =
@@ -79,11 +93,21 @@ export interface AppContextValue {
   fontScale: number;
   readingLayout: ReadingLayout;
   reducedMotion: boolean;
+  themePack: ThemePackId;
+  themeMode: EffectIntensity;
+  pageTransitions: boolean;
+  loadingThemePackId: ThemePackId | null;
+  themeGalleryOpen: boolean;
   setTheme: (next: ThemeMode, animate?: boolean) => void;
   toggleTheme: () => void;
   setFontScale: (scale: number, showFeedback?: boolean) => void;
   setReadingLayout: (layout: ReadingLayout) => void;
   setReducedMotion: (enabled: boolean) => void;
+  selectThemePack: (pack: ThemePackId) => void;
+  setThemeMode: (mode: EffectIntensity) => void;
+  setPageTransitions: (enabled: boolean) => void;
+  openThemeGallery: () => void;
+  closeThemeGallery: () => void;
 
   stateVersion: number;
   bumpStateVersion: () => void;
@@ -184,6 +208,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [fontScale, setFontScaleState] = useState<number>(initialGlobal.fontScale);
   const [readingLayout, setReadingLayoutState] = useState<ReadingLayout>(initialGlobal.readingLayout);
   const [reducedMotion, setReducedMotionState] = useState<boolean>(() => getReducedMotion());
+  const [themePack, setThemePackState] = useState<ThemePackId>(() => getThemePack());
+  const [themeMode, setThemeModeState] = useState<EffectIntensity>(() => getThemeMode());
+  const [pageTransitions, setPageTransitionsState] = useState<boolean>(() => getPageTransitions());
+  const [loadingThemePackId, setLoadingThemePackId] = useState<ThemePackId | null>(null);
+  const [themeGalleryOpen, setThemeGalleryOpen] = useState(false);
 
   const [stateVersion, setStateVersion] = useState(0);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
@@ -200,11 +229,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const fontScaleRef = useRef(fontScale);
   const readingLayoutRef = useRef(readingLayout);
   const activeSubjectIdRef = useRef(activeSubjectId);
+  const themePackRef = useRef(themePack);
+  const themeModeRef = useRef(themeMode);
+  const pageTransitionsRef = useRef(pageTransitions);
+  const reducedMotionRef = useRef(reducedMotion);
 
   themeRef.current = theme;
   fontScaleRef.current = fontScale;
   readingLayoutRef.current = readingLayout;
   activeSubjectIdRef.current = activeSubjectId;
+  themePackRef.current = themePack;
+  themeModeRef.current = themeMode;
+  pageTransitionsRef.current = pageTransitions;
+  reducedMotionRef.current = reducedMotion;
 
   const bumpStateVersion = useCallback(() => {
     setStateVersion((v) => v + 1);
@@ -246,9 +283,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         readingLayout: readingLayoutRef.current
       });
     };
-    const gw = window as unknown as WindowBridge;
-    if (animate && gw.ZINCATE_THEME?.transitionTheme) {
-      gw.ZINCATE_THEME.transitionTheme(commit, { animate: true, toTheme: next });
+    if (animate) {
+      themeManager.transitionTheme(commit, { animate: true, toTheme: next });
     } else {
       commit();
     }
@@ -294,12 +330,60 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch { /* ignore */ }
   }, []);
 
+  const selectThemePack = useCallback((pack: ThemePackId) => {
+    persistThemePack(pack);
+    setThemePackState(pack);
+    if (pack !== 'clean' && themeModeRef.current === 'off') {
+      const osReduce = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const nextMode: EffectIntensity = osReduce ? 'static' : 'full';
+      persistThemeMode(nextMode);
+      setThemeModeState(nextMode);
+    }
+    const label =
+      pack === 'clean' ? 'Tối giản' :
+      pack === 'atmosphere' ? 'Khí quyển' :
+      pack === 'xmas' ? 'Giáng sinh' : pack;
+    announceSR(`Chủ đề giao diện: ${label}`);
+  }, [announceSR]);
+
+  const setThemeMode = useCallback((mode: EffectIntensity) => {
+    persistThemeMode(mode);
+    setThemeModeState(mode);
+    if (mode === 'static') {
+      setReducedMotion(true);
+    } else if (mode === 'full') {
+      setReducedMotion(false);
+    }
+    const label = mode === 'full' ? 'Động' : mode === 'static' ? 'Tĩnh' : 'Tắt hiệu ứng';
+    announceSR(`Hiệu ứng nền: ${label}`);
+  }, [announceSR, setReducedMotion]);
+
+  const setPageTransitions = useCallback((enabled: boolean) => {
+    persistPageTransitions(enabled);
+    setPageTransitionsState(enabled);
+    announceSR(enabled ? 'Đã bật hiệu ứng chuyển trang' : 'Đã tắt hiệu ứng chuyển trang');
+  }, [announceSR]);
+
   const navigateHash = useCallback((hash: string) => {
     const target = hash.startsWith('#') ? hash : `#${hash}`;
-    if (window.location.hash === target) {
-      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    const go = () => {
+      if (window.location.hash === target) {
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      } else {
+        window.location.hash = target;
+      }
+    };
+    const shouldAnimate =
+      pageTransitionsRef.current &&
+      themePackRef.current !== 'clean' &&
+      themeModeRef.current === 'full' &&
+      !reducedMotionRef.current &&
+      window.location.hash !== target;
+    if (shouldAnimate) {
+      themeManager.runRouteTransition({ onCover: go, direction: target === '#/' ? 'reverse' : 'forward' });
     } else {
-      window.location.hash = target;
+      go();
     }
   }, []);
 
@@ -512,11 +596,45 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return () => window.removeEventListener('hashchange', onHash);
   }, [catalogReady, resolveRoute]);
 
+  // Wire ThemeManager loading status & backup restore handler
+  useEffect(() => {
+    const offLoading = themeManager.onLoadingChange(setLoadingThemePackId);
+    themeManager.setApplySelectionHandler((pack, mode, persist) => {
+      if (persist) {
+        persistThemePack(pack);
+        persistThemeMode(mode);
+      }
+      setThemePackState(pack);
+      setThemeModeState(mode);
+    });
+    return () => {
+      offLoading();
+      themeManager.setApplySelectionHandler(null);
+    };
+  }, []);
+
+  // Sync lazy Theme Pack lifecycle with React state (zero MutationObservers)
+  useEffect(() => {
+    void themeManager.sync({
+      themePack,
+      themeMode,
+      colorMode: theme,
+      routeView,
+      activeSubjectId,
+      reducedMotion,
+      pageTransitions,
+      stateVersion
+    });
+  }, [themePack, themeMode, theme, routeView, activeSubjectId, reducedMotion, pageTransitions, stateVersion]);
+
   useEffect(() => {
     const gw = window as unknown as WindowBridge;
     if (gw.ZINCATE_MOTION?.syncFocusMode) {
       gw.ZINCATE_MOTION.syncFocusMode(routeView);
     }
+    try {
+      window.dispatchEvent(new CustomEvent('zincate:route-change', { detail: { view: routeView } }));
+    } catch { /* ignore */ }
   }, [routeView]);
 
   // Refresh subjects metadata if needed
@@ -539,11 +657,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     fontScale,
     readingLayout,
     reducedMotion,
+    themePack,
+    themeMode,
+    pageTransitions,
+    loadingThemePackId,
+    themeGalleryOpen,
     setTheme,
     toggleTheme,
     setFontScale,
     setReadingLayout,
     setReducedMotion,
+    selectThemePack,
+    setThemeMode,
+    setPageTransitions,
+    openThemeGallery: () => setThemeGalleryOpen(true),
+    closeThemeGallery: () => setThemeGalleryOpen(false),
 
     stateVersion,
     bumpStateVersion,
@@ -572,7 +700,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }), [
     currentSubjects, catalogReady, catalogError, loadCatalogSafe,
     routeView, activeSubjectId, activeSubject, loadingSubject, loadError,
-    theme, fontScale, readingLayout, reducedMotion, setTheme, toggleTheme, setFontScale, setReadingLayout, setReducedMotion,
+    theme, fontScale, readingLayout, reducedMotion, themePack, themeMode, pageTransitions, loadingThemePackId, themeGalleryOpen,
+    setTheme, toggleTheme, setFontScale, setReadingLayout, setReducedMotion, selectThemePack, setThemeMode, setPageTransitions,
     stateVersion, bumpStateVersion,
     navigateHash, resetActiveSubjectProgress, resetAllSubjectsProgress,
     toasts, showToast, announceSR, srStatus,

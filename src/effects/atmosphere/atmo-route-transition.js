@@ -2696,6 +2696,20 @@
     return Object.assign({}, lastMetrics, { state: curState });
   }
 
+  function destroy() {
+    cancelRouteTransition({ commitPending: false });
+    if (rafId) {
+      global.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
+    canvas = null;
+    ctx = null;
+    covCanvas = null;
+    covCtx = null;
+    warmupScheduled = false;
+  }
+
   var api = {
     CANVAS_ID: CANVAS_ID,
     STATES: STATES,
@@ -2711,7 +2725,8 @@
     resizeCanvas: resizeCanvas,
     hasCanvas: function () { return Boolean(canvas); },
     inspectFrame: inspectFrame,
-    clearInspectFrame: clearInspectFrame
+    clearInspectFrame: clearInspectFrame,
+    destroy: destroy
   };
 
   if (global.Zincate && typeof global.Zincate.register === 'function') {

@@ -686,6 +686,33 @@ body.theme-xmas .xmas-garland-corner.is-right { right: 0; }
   }
 }
 
+@media (max-width: 768px) {
+  body.theme-xmas .topbar,
+  body.theme-xmas #view-practice .panel,
+  body.theme-xmas #view-practice .question-card,
+  body.theme-xmas #view-exam .panel,
+  body.theme-xmas #view-exam .question-card,
+  body.theme-xmas #view-exam .exam-topbar {
+    background: var(--xmas-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (max-width: 640px) {
+  body.theme-xmas .xmas-garland-corner,
+  body.theme-xmas .xmas-garland-corner.is-left,
+  body.theme-xmas .xmas-garland-corner.is-right,
+  body.theme-xmas .xmas-garland-bow-wrap {
+    display: none;
+  }
+
+  body.theme-xmas .xmas-garland-strip {
+    height: 10px;
+    opacity: 0.78;
+  }
+}
+
 /* Draped Multicolor String Lights BELOW Header (big, clear red/gold/green bulbs) */
 body.theme-xmas .xmas-string-lights {
   position: absolute;

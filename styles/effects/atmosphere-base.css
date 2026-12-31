@@ -2376,6 +2376,30 @@ body.atmo-active #view-preview .preview-banner {
   box-shadow: 0 12px 28px rgba(4, 8, 12, 0.52);
 }
 
+/* Mobile GPU protection: disable backdrop-filter blur <= 768px */
+@media (max-width: 768px) {
+  body.atmo-active #lobbyStats,
+  body.atmo-active .atmo-progress-card,
+  body.atmo-active #view-practice .panel,
+  body.atmo-active #view-practice .question-card,
+  body.atmo-active #view-practice .essay-study-card,
+  body.atmo-active #view-practice .mp-skill-row,
+  body.atmo-active #view-exam .panel,
+  body.atmo-active #view-exam .question-card,
+  body.atmo-active #view-exam .passage-panel,
+  body.atmo-active #view-exam .exam-topbar,
+  body.atmo-active #view-exam .essay-exam-sticky-bar,
+  body.atmo-active #view-review .panel,
+  body.atmo-active #view-review .review-item-card,
+  body.atmo-active #view-preview .panel,
+  body.atmo-active #view-preview .question-card,
+  body.atmo-active #view-preview .preview-banner {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
 /* 9.10 Theme Morph Veil (Light <-> Dark GPU-only sweep) */
 .atmo-theme-morph-veil {
   position: fixed;

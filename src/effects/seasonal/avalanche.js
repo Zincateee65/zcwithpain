@@ -1581,6 +1581,18 @@
   }
 
 
+  function destroy() {
+    cancelAvalanche({ commitPending: false });
+    if (avSafetyTimer !== null) {
+      window.clearTimeout(avSafetyTimer);
+      avSafetyTimer = null;
+    }
+    if (avCanvas && avCanvas.parentNode) avCanvas.parentNode.removeChild(avCanvas);
+    avCanvas = null;
+    avCtx = null;
+    avWarmupScheduled = false;
+  }
+
   window.Zincate.register('Effects.seasonal.avalanche', {
     canRunAvalanche,
     isAvalancheBusy,
@@ -1590,6 +1602,7 @@
     runAvalancheTransition,
     runAvalancheReveal,
     cancelAvalanche,
+    destroy,
     getPerfMetrics: function () { return lastTransitionStats; },
     getAcademicSprites: function () {
       ensureAcademicSprites();
