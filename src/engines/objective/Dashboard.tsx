@@ -1,10 +1,19 @@
 /* ==========================================================================
    Zincate Objective Dashboard (React)
+   - Synced with active-session-store v3 for Resume Banner
+   - Redesigned Chapter Practice Cards: inline header + exam weight badge,
+     2-line clamped summary + sub-topic chips, accuracy & wrong-count telemetry,
+     chapter-colored progress bar, and primary + quick wrong-drill CTAs.
    ========================================================================== */
 import React, { useMemo } from 'react';
 import { useApp } from '../../app/AppContext';
 import { getSubjectBank } from '../../services/data-service';
 import { loadSubjectSessionRaw, loadSubjectState, saveSubjectState } from '../../services/storage-service';
+import {
+  countSessionAnswered,
+  loadActiveExamSession,
+  loadActivePracticeSession
+} from '../../services/active-session-store';
 import type { SubjectMeta } from '../../types/schema';
 
 const fmtScore = (val: number): string => Number(val || 0).toFixed(2).replace('.', ',');
@@ -16,12 +25,14 @@ const fmtTime = (sec: number): string => {
 export interface DashboardProps {
   subject: SubjectMeta;
   onStartTopicPractice: (topicId: string) => void;
+  onStartTopicWrongPractice?: (topicId: string) => void;
   onOpenReviewTab: (tab: 'wrong' | 'starred') => void;
 }
 
 export const ObjectiveDashboard: React.FC<DashboardProps> = ({
   subject,
   onStartTopicPractice,
+  onStartTopicWrongPractice,
   onOpenReviewTab
 }) => {
   const { navigateHash, stateVersion, bumpStateVersion, openConfirmModal } = useApp();
@@ -40,21 +51,38 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
       ? Math.max(...st.examHistory.map((h) => Number(h.score) || 0))
       : null;
 
-    const sess = loadSubjectSessionRaw(subject.id) as {
-      exam?: { status?: string; items?: unknown[]; answers?: Record<string, unknown>; remainingSec?: number; durationSec?: number };
-      practice?: { active?: boolean; submitted?: boolean; items?: unknown[]; answers?: Record<string, unknown> };
-    } | null;
+    // Prefer v3 active-session-store, fallback to legacy session raw
     let draftBanner: { label: string; hash: string } | null = null;
-    if (sess?.exam?.status === 'active' && Array.isArray(sess.exam.items) && sess.exam.items.length > 0) {
+    const v3Exam = loadActiveExamSession(subject.id);
+    const v3Prac = loadActivePracticeSession(subject.id);
+    if (v3Exam && v3Exam.questionIds.length > 0) {
+      const answered = countSessionAnswered(v3Exam.answers);
       draftBanner = {
-        label: `Đang thi thử dở: ${Object.keys(sess.exam.answers || {}).length}/${sess.exam.items.length} câu${sess.exam.durationSec ? ` • Còn ${fmtTime(sess.exam.remainingSec || 0)}` : ''}`,
+        label: `Đang thi thử dở: ${answered}/${v3Exam.questionIds.length} câu${v3Exam.durationSec ? ` • Còn ${fmtTime(v3Exam.remainingSec || 0)}` : ''}`,
         hash: `#/${subject.id}/exam`
       };
-    } else if (sess?.practice?.active && !sess.practice.submitted && Array.isArray(sess.practice.items) && sess.practice.items.length > 0) {
+    } else if (v3Prac && !v3Prac.submitted && v3Prac.questionIds.length > 0) {
+      const answered = countSessionAnswered(v3Prac.answers);
       draftBanner = {
-        label: `Đang luyện tập dở: ${Object.keys(sess.practice.answers || {}).length}/${sess.practice.items.length} câu`,
+        label: `Đang luyện tập dở: ${v3Prac.title} (Câu ${v3Prac.currentIndex + 1}/${v3Prac.questionIds.length} · đã làm ${answered} câu)`,
         hash: `#/${subject.id}/practice`
       };
+    } else {
+      const sess = loadSubjectSessionRaw(subject.id) as {
+        exam?: { status?: string; items?: unknown[]; answers?: Record<string, unknown>; remainingSec?: number; durationSec?: number };
+        practice?: { active?: boolean; submitted?: boolean; items?: unknown[]; answers?: Record<string, unknown> };
+      } | null;
+      if (sess?.exam?.status === 'active' && Array.isArray(sess.exam.items) && sess.exam.items.length > 0) {
+        draftBanner = {
+          label: `Đang thi thử dở: ${Object.keys(sess.exam.answers || {}).length}/${sess.exam.items.length} câu${sess.exam.durationSec ? ` • Còn ${fmtTime(sess.exam.remainingSec || 0)}` : ''}`,
+          hash: `#/${subject.id}/exam`
+        };
+      } else if (sess?.practice?.active && !sess.practice.submitted && Array.isArray(sess.practice.items) && sess.practice.items.length > 0) {
+        draftBanner = {
+          label: `Đang luyện tập dở: ${Object.keys(sess.practice.answers || {}).length}/${sess.practice.items.length} câu`,
+          hash: `#/${subject.id}/practice`
+        };
+      }
     }
 
     // Misconception diagnosis counts
@@ -94,6 +122,7 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
   const topics = bank ? bank.topics : [];
   const cfg = subject.examConfig;
   const totalExamCount = topics.reduce((s, t) => s + (t.examCount || 0), 0) || cfg.totalItems;
+  const wrongPoolSet = useMemo(() => new Set(data.st.wrongPool), [data.st.wrongPool]);
 
   return (
     <>
@@ -162,37 +191,108 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
       <div className="topics-grid" id="topicsGrid" data-count={topics.length}>
         {topics.map((t) => {
           const tTotal = t.questions.length;
-          const tDone = t.questions.filter((q) => Boolean(data.st.progress[q.id])).length;
+          const tDoneQs = t.questions.filter((q) => Boolean(data.st.progress[q.id]));
+          const tDone = tDoneQs.length;
+          const tCorrect = tDoneQs.filter((q) => data.st.progress[q.id]?.isCorrect).length;
+          const tWrong = t.questions.filter((q) => wrongPoolSet.has(q.id)).length;
           const tPct = tTotal ? Math.round((tDone / tTotal) * 100) : 0;
+          const tAcc = tDone ? Math.round((tCorrect / tDone) * 100) : null;
+          const accTone = tAcc === null
+            ? 'is-idle'
+            : (tAcc >= 80 ? 'is-high' : (tAcc >= 55 ? 'is-mid' : 'is-low'));
+
+          const subLabels = Object.values(t.subs || {}).filter(Boolean);
+          const visibleSubs = subLabels.slice(0, 3);
+          const extraSubs = Math.max(0, subLabels.length - visibleSubs.length);
+          const examBadgeText = t.weightLabel || `${t.examCount || 0} ${cfg.unitLabel} / đề`;
+
           return (
             <article
               key={t.id}
-              className="topic-card"
+              className="topic-card topic-card-v2"
               style={{ '--topic-bar': t.colorVar || t.color || 'var(--primary)' } as React.CSSProperties}
             >
               <div className="topic-card-top">
-                <div className="topic-head-id">
+                <div className="topic-head-inline">
                   <span className="topic-index">{t.indexNum || t.code}</span>
                   <span className="topic-code">{t.code}</span>
                 </div>
-                {t.weightLabel ? <span className="pill pill-neutral">{t.weightLabel}</span> : null}
+                <span className="topic-exam-badge" title="Tỉ trọng trong đề thi chuẩn">
+                  {examBadgeText}
+                </span>
               </div>
+
               <h3 className="topic-title">{t.title}</h3>
-              {t.description ? <p className="muted topic-desc">{t.description}</p> : null}
-              <div className="progress-meta-row">
-                <span className="progress-meta-label">Đã luyện: {tDone}/{tTotal} ({tPct}%)</span>
-                <span className="progress-meta-sub">{t.examCount || 0} {cfg.unitLabel} / đề</span>
+
+              {t.description ? (
+                <p className="muted topic-desc" title={t.description}>
+                  {t.description}
+                </p>
+              ) : null}
+
+              {visibleSubs.length > 0 ? (
+                <div className="topic-sub-chips" aria-label="Nhóm kiến thức chính">
+                  {visibleSubs.map((lbl, idx) => (
+                    <span key={idx} className="topic-sub-chip" title={lbl}>{lbl}</span>
+                  ))}
+                  {extraSubs > 0 ? (
+                    <span className="topic-sub-chip is-more">+{extraSubs} nhóm</span>
+                  ) : null}
+                </div>
+              ) : null}
+
+              <div className="topic-progress-box">
+                <div className="topic-metrics-row">
+                  <span className="topic-done-stat">
+                    Đã luyện <strong>{tDone}/{tTotal}</strong> <span className="topic-pct-muted">({tPct}%)</span>
+                  </span>
+                  <span className={`topic-acc-pill ${accTone}`}>
+                    {tAcc !== null ? `Đúng ${tAcc}%` : 'Chưa luyện'}
+                  </span>
+                </div>
+                <div
+                  className="progress-track topic-progress-track"
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={tPct}
+                  aria-label={`Tiến độ ${t.code}: ${tPct}%`}
+                >
+                  <div className="progress-fill" style={{ width: `${tPct}%` }} />
+                </div>
+                <div className="topic-status-note">
+                  {tWrong > 0 ? (
+                    <span className="topic-status-warn">● {tWrong} câu sai cần ôn lại</span>
+                  ) : tDone > 0 && tDone === tTotal ? (
+                    <span className="topic-status-good">✓ Đã luyện hết ngân hàng chương</span>
+                  ) : tDone > 0 ? (
+                    <span className="topic-status-good">✓ Không có câu sai tồn đọng</span>
+                  ) : (
+                    <span className="muted">{tTotal} câu sẵn sàng luyện tập</span>
+                  )}
+                </div>
               </div>
-              <div className="progress-track">
-                <div className="progress-fill" style={{ width: `${tPct}%` }} />
+
+              <div className="topic-card-actions">
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm topic-cta-primary"
+                  onClick={() => onStartTopicPractice(t.id)}
+                >
+                  <span>Luyện {t.code}</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                {tWrong > 0 && onStartTopicWrongPractice ? (
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm topic-cta-wrong"
+                    title={`Luyện lại ${tWrong} câu đã làm sai trong ${t.code}`}
+                    onClick={() => onStartTopicWrongPractice(t.id)}
+                  >
+                    Ôn sai ({tWrong})
+                  </button>
+                ) : null}
               </div>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm btn-block"
-                onClick={() => onStartTopicPractice(t.id)}
-              >
-                Luyện {t.code} →
-              </button>
             </article>
           );
         })}

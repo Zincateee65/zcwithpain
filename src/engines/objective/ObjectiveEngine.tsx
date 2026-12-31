@@ -10,6 +10,8 @@ import { ObjectiveExam, type ExamSessionState } from './Exam';
 import { ObjectiveReview } from './Review';
 import { useApp } from '../../app/AppContext';
 import { themeManager } from '../../themes/ThemeManager';
+import { getSubjectBank } from '../../services/data-service';
+import { loadSubjectState } from '../../services/storage-service';
 import {
   loadHydratedExamSession,
   loadHydratedPracticeSession
@@ -111,6 +113,24 @@ export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view 
         subject={subject}
         onStartTopicPractice={(topicId) => {
           setInitialTopic(topicId);
+          navigateHash(`#/${subject.id}/practice`);
+        }}
+        onStartTopicWrongPractice={(topicId) => {
+          const bank = getSubjectBank(subject.id);
+          const st = loadSubjectState(subject.id);
+          const topic = bank?.topicMap.get(topicId);
+          if (!topic) return;
+          const wrongSet = new Set(st.wrongPool);
+          const wrongQs = topic.questions.filter((q) => wrongSet.has(q.id));
+          if (!wrongQs.length) {
+            setInitialTopic(topicId);
+            navigateHash(`#/${subject.id}/practice`);
+            return;
+          }
+          setCustomSet({
+            questions: wrongQs,
+            title: `Ôn câu sai · ${topic.code}`
+          });
           navigateHash(`#/${subject.id}/practice`);
         }}
         onOpenReviewTab={(tab) => {
