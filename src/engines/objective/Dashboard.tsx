@@ -202,7 +202,13 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
             : (tAcc >= 80 ? 'is-high' : (tAcc >= 55 ? 'is-mid' : 'is-low'));
 
           const subLabels = Object.values(t.subs || {}).filter(Boolean);
-          const visibleSubs = subLabels.slice(0, 3);
+          const visibleSubs = subLabels.slice(0, 3).map((lbl) => {
+            const clean = String(lbl).trim();
+            return {
+              full: clean,
+              short: clean.length > 26 ? `${clean.slice(0, 24).trim()}…` : clean
+            };
+          });
           const extraSubs = Math.max(0, subLabels.length - visibleSubs.length);
           const examBadgeText = t.weightLabel || `${t.examCount || 0} ${cfg.unitLabel} / đề`;
 
@@ -224,16 +230,12 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
 
               <h3 className="topic-title">{t.title}</h3>
 
-              {t.description ? (
-                <p className="muted topic-desc" title={t.description}>
-                  {t.description}
-                </p>
-              ) : null}
-
               {visibleSubs.length > 0 ? (
                 <div className="topic-sub-chips" aria-label="Nhóm kiến thức chính">
-                  {visibleSubs.map((lbl, idx) => (
-                    <span key={idx} className="topic-sub-chip" title={lbl}>{lbl}</span>
+                  {visibleSubs.map((sub, idx) => (
+                    <span key={idx} className="topic-sub-chip" title={sub.full}>
+                      {sub.short}
+                    </span>
                   ))}
                   {extraSubs > 0 ? (
                     <span className="topic-sub-chip is-more">+{extraSubs} nhóm</span>
@@ -241,14 +243,15 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
                 </div>
               ) : null}
 
-              <div className="topic-progress-box">
-                <div className="topic-metrics-row">
-                  <span className="topic-done-stat">
-                    Đã luyện <strong>{tDone}/{tTotal}</strong> <span className="topic-pct-muted">({tPct}%)</span>
-                  </span>
-                  <span className={`topic-acc-pill ${accTone}`}>
-                    {tAcc !== null ? `Đúng ${tAcc}%` : 'Chưa luyện'}
-                  </span>
+              <div className="topic-progress-panel">
+                <div className="topic-progress-head">
+                  <span className="topic-big-pct">{tPct}%</span>
+                  <div className="topic-progress-right">
+                    <span className="topic-done-stat">Đã luyện <strong>{tDone}/{tTotal}</strong></span>
+                    <span className={`topic-acc-pill ${accTone}`}>
+                      {tAcc !== null ? `Đúng ${tAcc}%` : 'Chưa luyện'}
+                    </span>
+                  </div>
                 </div>
                 <div
                   className="progress-track topic-progress-track"
@@ -260,27 +263,16 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
                 >
                   <div className="progress-fill" style={{ width: `${tPct}%` }} />
                 </div>
-                <div className="topic-status-note">
-                  {tWrong > 0 ? (
-                    <span className="topic-status-warn">● {tWrong} câu sai cần ôn lại</span>
-                  ) : tDone > 0 && tDone === tTotal ? (
-                    <span className="topic-status-good">✓ Đã luyện hết ngân hàng chương</span>
-                  ) : tDone > 0 ? (
-                    <span className="topic-status-good">✓ Không có câu sai tồn đọng</span>
-                  ) : (
-                    <span className="muted">{tTotal} câu sẵn sàng luyện tập</span>
-                  )}
-                </div>
               </div>
 
               <div className="topic-card-actions">
                 <button
                   type="button"
-                  className="btn btn-secondary btn-sm topic-cta-primary"
+                  className="btn btn-sm topic-cta-primary"
                   onClick={() => onStartTopicPractice(t.id)}
                 >
                   <span>Luyện {t.code}</span>
-                  <span aria-hidden="true">→</span>
+                  <span className="topic-cta-arrow" aria-hidden="true">→</span>
                 </button>
                 {tWrong > 0 && onStartTopicWrongPractice ? (
                   <button
