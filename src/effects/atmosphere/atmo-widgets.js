@@ -970,9 +970,9 @@
       'stroke-width': '0.55'
     }, dkSvg);
     // Crisp starlet beside crescent
-    addStar4(dkSvg, 21.6, 9.0, 4.2, 0.9, '#e9f0f4', { stroke: '#7fa1b3', 'stroke-width': '0.4' });
-    H.svgEl('circle', { cx: '21.6', cy: '9.0', r: '0.95', fill: '#fff3d1' }, dkSvg);
-    H.svgEl('circle', { cx: '25.2', cy: '13.8', r: '1.0', fill: '#7cc2a4', opacity: '0.90' }, dkSvg);
+    addStar4(dkSvg, 21.6, 9.0, 4.2, 0.9, '#f4f8fc', { stroke: '#7fa1b3', 'stroke-width': '0.4' });
+    H.svgEl('circle', { cx: '21.6', cy: '9.0', r: '0.95', fill: '#ebd092' }, dkSvg);
+    H.svgEl('circle', { cx: '25.2', cy: '13.8', r: '1.0', fill: '#5ce0b0', opacity: '0.94' }, dkSvg);
     wrap.appendChild(dkSvg);
 
     logo.appendChild(wrap);
@@ -984,8 +984,8 @@
      ---------------------------------------------------------------------- */
   function addMoonPhase(parent, cx, cy, r, phaseIdx, strokeColor) {
     // phaseIdx: 0=new, 1=waxing crescent, 2=first quarter, 3=waxing gibbous, 4=full
-    var lit = '#eef0fa';
-    var dark = '#12131f';
+    var lit = '#f4f8fc';
+    var dark = '#0e151d';
     var st = strokeColor || '#7fa1b3';
     H.svgEl('circle', { cx: cx, cy: cy, r: r, fill: dark, stroke: st, 'stroke-width': '0.75' }, parent);
     if (phaseIdx === 4) {
@@ -1052,10 +1052,10 @@
       }, g);
     }
     // Crisp Polaris 4-point silver star + tiny starlight companion
-    addStar4(g, 8.2, 8.0, 3.8, 0.85, '#e4e9ed', { opacity: '0.96' });
+    addStar4(g, 8.2, 8.0, 3.8, 0.85, '#f4f8fc', { opacity: '0.98' });
     H.svgEl('circle', { cx: '8.2', cy: '8.0', r: '0.95', fill: '#ffffff' }, g);
-    H.svgEl('circle', { cx: '26', cy: '7.5', r: '1.1', fill: '#8eb2c6', opacity: '0.86' }, g);
-    H.svgEl('circle', { cx: '36', cy: '5.5', r: '0.85', fill: '#7cc2a4', opacity: '0.72' }, g);
+    H.svgEl('circle', { cx: '26', cy: '7.5', r: '1.1', fill: '#ebd092', opacity: '0.90' }, g);
+    H.svgEl('circle', { cx: '36', cy: '5.5', r: '0.85', fill: '#5ce0b0', opacity: '0.82' }, g);
     return svg;
   }
 
@@ -1132,12 +1132,12 @@
         addMoonPhase(g, mm[0], mm[1], mp === 2 ? 3.5 : 2.6, mm[2], '#7fa1b3');
       }
 
-      // Twinkling 4-point silver stars
+      // Twinkling 4-point silver & warm-gold stars
       var stars = [
-        { x: 24, y: 12.0, r: 2.3, c: '#e4e9ed', cls: 'atmo-bokeh-1' },
-        { x: 136, y: 9.0, r: 2.5, c: '#bdd2df', cls: 'atmo-bokeh-2' },
-        { x: 224, y: 9.0, r: 2.5, c: '#8eb2c6', cls: 'atmo-bokeh-1' },
-        { x: 336, y: 12.0, r: 2.3, c: '#e4e9ed', cls: 'atmo-bokeh-3' }
+        { x: 24, y: 12.0, r: 2.3, c: '#f4f8fc', cls: 'atmo-bokeh-1' },
+        { x: 136, y: 9.0, r: 2.5, c: '#ebd092', cls: 'atmo-bokeh-2' },
+        { x: 224, y: 9.0, r: 2.5, c: '#5ce0b0', cls: 'atmo-bokeh-1' },
+        { x: 336, y: 12.0, r: 2.3, c: '#f4f8fc', cls: 'atmo-bokeh-3' }
       ];
       for (var s = 0; s < stars.length; s++) {
         var st = stars[s];
@@ -1200,7 +1200,7 @@
       fill: '#e6edf2', opacity: '0.92'
     }, sway);
     // 4-point star at moon heart
-    addStar4(sway, 47, 46, 5.2, 1.0, '#7cc2a4', { stroke: '#ffffff', 'stroke-width': '0.4' });
+    addStar4(sway, 47, 46, 5.2, 1.0, '#5ce0b0', { stroke: '#ffffff', 'stroke-width': '0.4' });
     // Faceted crystal prism hanging below astrolabe
     H.svgEl('line', { x1: '42', y1: '68', x2: '42', y2: '72', stroke: '#dce6ed', 'stroke-width': '1.0' }, sway);
     H.svgEl('polygon', {
@@ -2271,7 +2271,7 @@
     // Far highland observatory ridge (y: 66..96)
     H.svgEl('path', {
       d: 'M0 78 Q48 66 96 74 Q160 62 224 72 Q278 65 320 78 L320 96 L0 96 Z',
-      fill: '#131420', opacity: '0.96'
+      fill: '#0e151d', opacity: '0.96'
     }, pat);
     // Moonlight-silver ridge rim highlight
     H.svgEl('path', {
@@ -2366,7 +2366,7 @@
     // Main Observatory Drum Cylinder
     H.svgEl('rect', { x: '182', y: '58', width: '76', height: '38', fill: 'url(#atmoFtDomeBase)', stroke: '#7a98ab', 'stroke-width': '1.0' }, svg);
     // Horizontal moonlight ring trim around drum collar
-    H.svgEl('rect', { x: '179', y: '55', width: '82', height: '5', rx: '2', fill: '#26293d', stroke: '#8eb2c6', 'stroke-width': '0.9' }, svg);
+    H.svgEl('rect', { x: '179', y: '55', width: '82', height: '5', rx: '2', fill: '#1b2530', stroke: '#8eb2c6', 'stroke-width': '0.9' }, svg);
     // Entry door & narrow arched observation window
     H.svgEl('path', { d: 'M213 96 V82 A7 7 0 0 1 227 82 V96 Z', fill: '#09090f', stroke: '#6b8aa0', 'stroke-width': '0.85' }, svg);
     H.svgEl('rect', { x: '192', y: '68', width: '7', height: '10', rx: '1.2', fill: '#f4cb7e', opacity: '0.90' }, svg);
@@ -2393,10 +2393,10 @@
     H.svgEl('circle', { cx: '243.5', cy: '34.5', r: '1.8', fill: '#ffffff' }, svg);
 
     // Tiny decorative flanking stars
-    addStar4(svg, 64, 58, 3.6, 0.8, '#e4e9ed', { 'class': 'atmo-dome-star-pulse' });
-    addStar4(svg, 376, 56, 4.0, 0.85, '#8eb2c6', { 'class': 'atmo-bokeh-2' });
+    addStar4(svg, 64, 58, 3.6, 0.8, '#f4f8fc', { 'class': 'atmo-dome-star-pulse' });
+    addStar4(svg, 376, 56, 4.0, 0.85, '#ebd092', { 'class': 'atmo-bokeh-2' });
     H.svgEl('circle', { cx: '138', cy: '44', r: '1.4', fill: '#92b3c6', opacity: '0.88' }, svg);
-    H.svgEl('circle', { cx: '304', cy: '42', r: '1.4', fill: '#7cc2a4', opacity: '0.84' }, svg);
+    H.svgEl('circle', { cx: '304', cy: '42', r: '1.4', fill: '#5ce0b0', opacity: '0.88' }, svg);
     return svg;
   }
 
@@ -2437,13 +2437,13 @@
     // Rocky cliff ledge supporting the Radio Telescope
     H.svgEl('path', {
       d: 'M0 96 L0 74 Q42 68 88 76 Q128 84 166 96 Z',
-      fill: '#131420', stroke: '#6b8aa0', 'stroke-width': '0.8', 'stroke-opacity': '0.48'
+      fill: '#0e151d', stroke: '#6b8aa0', 'stroke-width': '0.8', 'stroke-opacity': '0.48'
     }, svg);
 
     // Parabolic Radio Telescope Dish (x: 42..118, y: 30..82)
     // Concrete/steel pedestal truss
     H.svgEl('polygon', { points: '70,84 88,84 83,66 75,66', fill: '#1c2630', stroke: '#7a98ab', 'stroke-width': '0.9' }, svg);
-    H.svgEl('rect', { x: '66', y: '82', width: '26', height: '5', rx: '1.5', fill: '#26293d', stroke: '#8eb2c6', 'stroke-width': '0.8' }, svg);
+    H.svgEl('rect', { x: '66', y: '82', width: '26', height: '5', rx: '1.5', fill: '#1b2530', stroke: '#8eb2c6', 'stroke-width': '0.8' }, svg);
     // Dish tilted smoothly up-right
     var dishG = H.svgEl('g', { transform: 'translate(79 58) rotate(-32)' }, svg);
     H.svgEl('path', {
@@ -2459,7 +2459,7 @@
     H.svgEl('line', { x1: '18', y1: '2', x2: '0', y2: '-22', stroke: '#8eb2c6', 'stroke-width': '1.0' }, dishG);
     H.svgEl('line', { x1: '0', y1: '8', x2: '0', y2: '-22', stroke: '#6b8aa0', 'stroke-width': '0.8' }, dishG);
     // Blinking emerald radio beacon at focus tip
-    H.svgEl('circle', { cx: '0', cy: '-23', r: '5.5', fill: '#7cc2a4', opacity: '0.46', 'class': 'atmo-radio-beacon' }, dishG);
+    H.svgEl('circle', { cx: '0', cy: '-23', r: '5.5', fill: '#5ce0b0', opacity: '0.52', 'class': 'atmo-radio-beacon' }, dishG);
     H.svgEl('circle', { cx: '0', cy: '-23', r: '2.0', fill: '#ffffff' }, dishG);
 
     // Distant second mini dish silhouette on far left for scale depth
@@ -2529,10 +2529,10 @@
     // Rocky right highland ledge with sleek Silver Armillary / Meridian Pedestal
     H.svgEl('path', {
       d: 'M250 96 L250 72 Q208 66 164 78 Q128 86 96 96 Z',
-      fill: '#131420', stroke: '#6b8aa0', 'stroke-width': '0.8', 'stroke-opacity': '0.48'
+      fill: '#0e151d', stroke: '#6b8aa0', 'stroke-width': '0.8', 'stroke-opacity': '0.48'
     }, svg);
     var armX = 204;
-    H.svgEl('rect', { x: armX - 10, y: '74', width: '20', height: '5', rx: '1.2', fill: '#26293d', stroke: '#8eb2c6', 'stroke-width': '0.8' }, svg);
+    H.svgEl('rect', { x: armX - 10, y: '74', width: '20', height: '5', rx: '1.2', fill: '#1b2530', stroke: '#8eb2c6', 'stroke-width': '0.8' }, svg);
     H.svgEl('rect', { x: armX - 3, y: '56', width: '6', height: '18', fill: '#1c2630', stroke: '#7a98ab', 'stroke-width': '0.7' }, svg);
     H.svgEl('circle', { cx: armX, cy: '44', r: '12', fill: 'none', stroke: '#dce6ed', 'stroke-width': '1.2' }, svg);
     H.svgEl('ellipse', { cx: armX, cy: '44', rx: '12', ry: '4.4', transform: 'rotate(-24 ' + armX + ' 44)', fill: 'none', stroke: '#8eb2c6', 'stroke-width': '0.9' }, svg);

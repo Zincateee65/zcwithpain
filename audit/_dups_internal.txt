@@ -1,0 +1,450 @@
+TTHCM-C1-001(pdf-500) <-> TTHCM-C1-018(pdf-500) [sw=0.009 sa=0.004 sc=0.112 sj=0.04 aj=0.0 qo=1.0]
+  1: Đại hội Đại biểu toàn quốc lần thứ mấy của Đảng Cộng sản Việt Nam xác định: “Chủ nghĩa Mác – Lênin, Tư tưởng Hồ Chí Minh là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng”? => Đại hội lần thứ VII
+  2: Thuật ngữ “Tư tưởng Hồ Chí Minh” được dùng theo nghĩa nào? => Là tư tưởng của một giai cấp, một dân tộc
+TTHCM-C1-002(pdf-500) <-> TTHCM-C1-018(pdf-500) [sw=1.0 sa=0.64 sc=0.957 sj=1.0 aj=0.5 qo=0.0]
+  1: Thuật ngữ “Tư tưởng” trong Tư tưởng Hồ Chí Minh được dùng theo nghĩa nào? => Là tư tưởng đại diện cho ý chí, nguyện vọng của một giai cấp, một dân tộc
+  2: Thuật ngữ “Tư tưởng Hồ Chí Minh” được dùng theo nghĩa nào? => Là tư tưởng của một giai cấp, một dân tộc
+TTHCM-C1-003(pdf-500) <-> TTHCM-C1-018(pdf-500) [sw=0.0 sa=0.0 sc=0.065 sj=0.0 aj=0.0 qo=1.0]
+  1: Chọn phương án đúng điền vào dấu ba chấm “Tư tưởng Hồ Chí Minh là một … về những vấn đề cơ bản của cách mạng Việt Nam”. => Hệ thống quan điểm toàn diện và sâu sắc
+  2: Thuật ngữ “Tư tưởng Hồ Chí Minh” được dùng theo nghĩa nào? => Là tư tưởng của một giai cấp, một dân tộc
+TTHCM-C1-003(pdf-500) <-> TTHCM-C1-041(generated) [sw=0.497 sa=0.225 sc=0.397 sj=0.5 aj=0.0 qo=1.0]
+  1: Chọn phương án đúng điền vào dấu ba chấm “Tư tưởng Hồ Chí Minh là một … về những vấn đề cơ bản của cách mạng Việt Nam”. => Hệ thống quan điểm toàn diện và sâu sắc
+  2: Hạt nhân cốt lõi của “những vấn đề cơ bản của cách mạng Việt Nam” trong Tư tưởng Hồ Chí Minh bao gồm những trụ cột nào? => Mục tiêu, con đường, lực lượng, phương pháp và các điều kiện bảo đảm thắng lợi cách mạng
+TTHCM-C1-004(pdf-500) <-> TTHCM-C1-018(pdf-500) [sw=0.009 sa=0.004 sc=0.062 sj=0.04 aj=0.0 qo=1.0]
+  1: Chọn phương án đúng điền vào dấu ba chấm. Đại hội VI của Đảng đã khẳng định: “Đảng ta phải nắm vững bản chất cách mạng và khoa học của chủ nghĩa Mác – Lênin, kế thừa … về tư tưởng và lý luận cách mạng của Chủ tịch Hồ Chí Minh”. => Di sản quý báu
+  2: Thuật ngữ “Tư tưởng Hồ Chí Minh” được dùng theo nghĩa nào? => Là tư tưởng của một giai cấp, một dân tộc
+TTHCM-C1-004(pdf-500) <-> TTHCM-C1-051(generated) [sw=0.64 sa=0.619 sc=0.699 sj=0.6 aj=0.0 qo=1.0]
+  1: Chọn phương án đúng điền vào dấu ba chấm. Đại hội VI của Đảng đã khẳng định: “Đảng ta phải nắm vững bản chất cách mạng và khoa học của chủ nghĩa Mác – Lênin, kế thừa … về tư tưởng và lý luận cách mạng của Chủ tịch Hồ Chí Minh”. => Di sản quý báu
+  2: Cột mốc nào gắn với lời khẳng định: “Đảng ta phải nắm vững bản chất cách mạng và khoa học của chủ nghĩa Mác – Lênin, kế thừa di sản quý báu về tư tưởng và lý luận cách mạng của Chủ tịch Hồ Chí Minh”? => Đại hội đại biểu toàn quốc lần thứ VI (12/1986)
+TTHCM-C1-015(pdf-500) <-> TTHCM-C1-017(pdf-500) [sw=1.0 sa=0.208 sc=0.924 sj=1.0 aj=0.148 qo=0.0]
+  1: Chọn câu trả lời ĐÚNG NHẤT. => Cùng với chủ nghĩa Mác – Lênin, Tư tưởng Hồ Chí Minh là nền tảng tư tưởng và là kim chỉ nam cho hành động của Đảng ta
+  2: Chọn câu trả lời ĐÚNG NHẤT. Tư tưởng Hồ Chí Minh là: => Kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta
+TTHCM-C1-015(pdf-500) <-> TTHCM-C3-057(pdf-500) [sw=1.0 sa=0.116 sc=0.707 sj=1.0 aj=0.0 qo=0.0]
+  1: Chọn câu trả lời ĐÚNG NHẤT. => Cùng với chủ nghĩa Mác – Lênin, Tư tưởng Hồ Chí Minh là nền tảng tư tưởng và là kim chỉ nam cho hành động của Đảng ta
+  2: Chọn phương án trả lời đúng với tư tưởng Hồ Chí Minh: => Cách mạng giải phóng dân tộc ở thuộc địa có khả năng nổ ra và giành thắng lợi trước cách mạng vô sản ở chính quốc
+TTHCM-C1-017(pdf-500) <-> TTHCM-C3-057(pdf-500) [sw=1.0 sa=0.099 sc=0.746 sj=1.0 aj=0.0 qo=0.0]
+  1: Chọn câu trả lời ĐÚNG NHẤT. Tư tưởng Hồ Chí Minh là: => Kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta
+  2: Chọn phương án trả lời đúng với tư tưởng Hồ Chí Minh: => Cách mạng giải phóng dân tộc ở thuộc địa có khả năng nổ ra và giành thắng lợi trước cách mạng vô sản ở chính quốc
+TTHCM-C1-018(pdf-500) <-> TTHCM-C1-019(pdf-500) [sw=0.006 sa=0.062 sc=0.078 sj=0.022 aj=0.0 qo=1.0]
+  1: Thuật ngữ “Tư tưởng Hồ Chí Minh” được dùng theo nghĩa nào? => Là tư tưởng của một giai cấp, một dân tộc
+  2: Điền vào chỗ trống để hoàn thiện định nghĩa Tư tưởng Hồ Chí Minh: “Tư tưởng Hồ Chí Minh là một hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của […], là kết quả của sự vận dụng và phát triển sáng tạo […] vào điều kiện cụ thể của nước ta, đồng thời là kết tinh tinh hoa dân tộc và trí tuệ thời đại, giải phóng dân tộc, giải phóng giai cấp, giải phóng con người”. => Cách mạng Việt Nam; chủ nghĩa Mác – Lênin
+TTHCM-C1-018(pdf-500) <-> TTHCM-C1-029(generated) [sw=0.01 sa=0.004 sc=0.097 sj=0.043 aj=0.0 qo=1.0]
+  1: Thuật ngữ “Tư tưởng Hồ Chí Minh” được dùng theo nghĩa nào? => Là tư tưởng của một giai cấp, một dân tộc
+  2: Khi phân tích câu “Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta”, nhận định nào SAI? => Tư tưởng Hồ Chí Minh chỉ sao chép nguyên mẫu mô hình cách mạng châu Âu
+TTHCM-C1-018(pdf-500) <-> TTHCM-C1-032(generated) [sw=0.0 sa=0.006 sc=0.053 sj=0.0 aj=0.0 qo=1.0]
+  1: Thuật ngữ “Tư tưởng Hồ Chí Minh” được dùng theo nghĩa nào? => Là tư tưởng của một giai cấp, một dân tộc
+  2: Một sinh viên tóm tắt: “Tư tưởng Hồ Chí Minh là hệ thống quan điểm do Người sáng lập dựa trên truyền thống yêu nước và văn hóa phương Đông”. Thiếu sót lớn nhất của cách tóm tắt này là gì? => Bỏ qua nền tảng chủ nghĩa Mác – Lênin, tinh hoa văn hóa nhân loại và ý nghĩa soi đường
+TTHCM-C1-018(pdf-500) <-> TTHCM-C1-036(generated) [sw=0.0 sa=0.0 sc=0.057 sj=0.0 aj=0.0 qo=1.0]
+  1: Thuật ngữ “Tư tưởng Hồ Chí Minh” được dùng theo nghĩa nào? => Là tư tưởng của một giai cấp, một dân tộc
+  2: Một tài liệu cho rằng: “Tư tưởng Hồ Chí Minh thực chất chỉ là sự ghép cơ học giữa học thuyết Mác – Lênin và đạo đức Nho giáo”. Lập luận này sai ở điểm căn bản nào? => Phủ nhận sự chọn lọc, cải biến sáng tạo và bản sắc thực tiễn cách mạng Việt Nam
+TTHCM-C1-018(pdf-500) <-> TTHCM-C1-051(generated) [sw=0.008 sa=0.004 sc=0.066 sj=0.034 aj=0.0 qo=1.0]
+  1: Thuật ngữ “Tư tưởng Hồ Chí Minh” được dùng theo nghĩa nào? => Là tư tưởng của một giai cấp, một dân tộc
+  2: Cột mốc nào gắn với lời khẳng định: “Đảng ta phải nắm vững bản chất cách mạng và khoa học của chủ nghĩa Mác – Lênin, kế thừa di sản quý báu về tư tưởng và lý luận cách mạng của Chủ tịch Hồ Chí Minh”? => Đại hội đại biểu toàn quốc lần thứ VI (12/1986)
+TTHCM-C1-018(pdf-500) <-> TTHCM-C1-054(generated) [sw=0.009 sa=0.005 sc=0.085 sj=0.04 aj=0.0 qo=1.0]
+  1: Thuật ngữ “Tư tưởng Hồ Chí Minh” được dùng theo nghĩa nào? => Là tư tưởng của một giai cấp, một dân tộc
+  2: Trong tiến trình nhận thức của Đảng, Đại hội nào khẳng định “kiên định và vận dụng, phát triển sáng tạo chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh” là vấn đề mang tính nguyên tắc? => Đại hội XIII (2021)
+TTHCM-C1-018(pdf-500) <-> TTHCM-C1-062(generated) [sw=0.0 sa=0.0 sc=0.079 sj=0.0 aj=0.0 qo=1.0]
+  1: Thuật ngữ “Tư tưởng Hồ Chí Minh” được dùng theo nghĩa nào? => Là tư tưởng của một giai cấp, một dân tộc
+  2: Nhận định “Quá trình nhận thức của Đảng về Tư tưởng Hồ Chí Minh là một đường thẳng hoàn chỉnh ngay từ năm 1930” sai vì lý do nào? => Vì nhận thức của Đảng trải qua quá trình tích lũy, có lúc gặp thử thách do khuynh hướng tả khuynh và hoàn thiện dần qua các Đại hội
+TTHCM-C1-018(pdf-500) <-> TTHCM-C1-086(generated) [sw=0.0 sa=0.0 sc=0.103 sj=0.0 aj=0.0 qo=1.0]
+  1: Thuật ngữ “Tư tưởng Hồ Chí Minh” được dùng theo nghĩa nào? => Là tư tưởng của một giai cấp, một dân tộc
+  2: Nhận định “Học tập Tư tưởng Hồ Chí Minh giúp sinh viên nâng cao năng lực tư duy lý luận” được hiểu đúng nhất là: => Giúp hình thành khả năng phân tích, nhận diện đúng – sai và vận dụng lý luận giải quyết vấn đề thực tiễn
+TTHCM-C1-018(pdf-500) <-> TTHCM-C2-073(generated) [sw=0.0 sa=0.0 sc=0.046 sj=0.0 aj=0.0 qo=1.0]
+  1: Thuật ngữ “Tư tưởng Hồ Chí Minh” được dùng theo nghĩa nào? => Là tư tưởng của một giai cấp, một dân tộc
+  2: Một sinh viên viết: “Hồ Chí Minh kế thừa Nho giáo ở tư tưởng cứu khổ cứu nạn, vị tha và nếp sống thoát tục”. Điểm nhầm lẫn trong câu này là gì? => Đã gán nhầm các yếu tố đặc trưng của Phật giáo sang thành nội dung kế thừa của Nho giáo
+TTHCM-C1-018(pdf-500) <-> TTHCM-C2-081(generated) [sw=0.0 sa=0.0 sc=0.04 sj=0.0 aj=0.0 qo=1.0]
+  1: Thuật ngữ “Tư tưởng Hồ Chí Minh” được dùng theo nghĩa nào? => Là tư tưởng của một giai cấp, một dân tộc
+  2: Trong các nhận định về **cơ sở lý luận**, nếu có câu khẳng định: “Không có nhân tố chủ quan của Hồ Chí Minh thì các tiền đề khách quan vẫn tự động kết tinh thành Tư tưởng Hồ Chí Minh”, nhận định này sai ở đâu? => Bỏ qua vai trò năng lực tư duy độc lập, trí tuệ sáng tạo và hoạt động thực tiễn của chính chủ thể Hồ Chí Minh
+TTHCM-C1-019(pdf-500) <-> TTHCM-C1-037(generated) [sw=0.165 sa=0.108 sc=0.274 sj=0.13 aj=0.0 qo=1.0]
+  1: Điền vào chỗ trống để hoàn thiện định nghĩa Tư tưởng Hồ Chí Minh: “Tư tưởng Hồ Chí Minh là một hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của […], là kết quả của sự vận dụng và phát triển sáng tạo […] vào điều kiện cụ thể của nước ta, đồng thời là kết tinh tinh hoa dân tộc và trí tuệ thời đại, giải phóng dân tộc, giải phóng giai cấp, giải phóng con người”. => Cách mạng Việt Nam; chủ nghĩa Mác – Lênin
+  2: Khái niệm “hệ thống quan điểm toàn diện và sâu sắc” đòi hỏi người nghiên cứu phải nhìn nhận di sản Hồ Chí Minh như thế nào? => Đặt các quan điểm trong chỉnh thể thống nhất về mục tiêu, lực lượng, phương pháp
+TTHCM-C1-019(pdf-500) <-> TTHCM-C1-044(generated) [sw=0.109 sa=0.1 sc=0.154 sj=0.113 aj=0.0 qo=1.0]
+  1: Điền vào chỗ trống để hoàn thiện định nghĩa Tư tưởng Hồ Chí Minh: “Tư tưởng Hồ Chí Minh là một hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của […], là kết quả của sự vận dụng và phát triển sáng tạo […] vào điều kiện cụ thể của nước ta, đồng thời là kết tinh tinh hoa dân tộc và trí tuệ thời đại, giải phóng dân tộc, giải phóng giai cấp, giải phóng con người”. => Cách mạng Việt Nam; chủ nghĩa Mác – Lênin
+  2: Nếu một bài viết chỉ nhắc tới khái niệm “mãi mãi soi đường” mà tách rời vế “vận dụng và phát triển sáng tạo”, người viết dễ rơi vào khuynh hướng nào? => Tư duy giáo điều, rập khuôn, xa rời sự vận động của thực tiễn
+TTHCM-C1-019(pdf-500) <-> TTHCM-C1-045(generated) [sw=0.134 sa=0.111 sc=0.186 sj=0.133 aj=0.0 qo=1.0]
+  1: Điền vào chỗ trống để hoàn thiện định nghĩa Tư tưởng Hồ Chí Minh: “Tư tưởng Hồ Chí Minh là một hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của […], là kết quả của sự vận dụng và phát triển sáng tạo […] vào điều kiện cụ thể của nước ta, đồng thời là kết tinh tinh hoa dân tộc và trí tuệ thời đại, giải phóng dân tộc, giải phóng giai cấp, giải phóng con người”. => Cách mạng Việt Nam; chủ nghĩa Mác – Lênin
+  2: Cụm từ “điều kiện cụ thể của nước ta” trong định nghĩa Đại hội XI nhắc tới đặc trưng lịch sử nền tảng nào của Việt Nam đầu thế kỷ XX? => Một nước thuộc địa nửa phong kiến, nông nghiệp lạc hậu, giàu truyền thống yêu nước
+TTHCM-C1-029(generated) <-> TTHCM-C1-044(generated) [sw=0.176 sa=0.128 sc=0.198 sj=0.15 aj=0.0 qo=1.0]
+  1: Khi phân tích câu “Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta”, nhận định nào SAI? => Tư tưởng Hồ Chí Minh chỉ sao chép nguyên mẫu mô hình cách mạng châu Âu
+  2: Nếu một bài viết chỉ nhắc tới khái niệm “mãi mãi soi đường” mà tách rời vế “vận dụng và phát triển sáng tạo”, người viết dễ rơi vào khuynh hướng nào? => Tư duy giáo điều, rập khuôn, xa rời sự vận động của thực tiễn
+TTHCM-C1-029(generated) <-> TTHCM-C1-045(generated) [sw=0.216 sa=0.121 sc=0.251 sj=0.184 aj=0.0 qo=1.0]
+  1: Khi phân tích câu “Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta”, nhận định nào SAI? => Tư tưởng Hồ Chí Minh chỉ sao chép nguyên mẫu mô hình cách mạng châu Âu
+  2: Cụm từ “điều kiện cụ thể của nước ta” trong định nghĩa Đại hội XI nhắc tới đặc trưng lịch sử nền tảng nào của Việt Nam đầu thế kỷ XX? => Một nước thuộc địa nửa phong kiến, nông nghiệp lạc hậu, giàu truyền thống yêu nước
+TTHCM-C1-037(generated) <-> TTHCM-C1-064(generated) [sw=0.189 sa=0.101 sc=0.329 sj=0.163 aj=0.045 qo=1.0]
+  1: Khái niệm “hệ thống quan điểm toàn diện và sâu sắc” đòi hỏi người nghiên cứu phải nhìn nhận di sản Hồ Chí Minh như thế nào? => Đặt các quan điểm trong chỉnh thể thống nhất về mục tiêu, lực lượng, phương pháp
+  2: Trong một bài trắc nghiệm, câu hỏi ghi: “Hệ thống quan điểm toàn diện và sâu sắc… là tài sản tinh thần vô cùng to lớn và quý giá, mãi mãi soi đường”. Nếu chọn đáp án là “Đại hội VII (1991)” thì mắc lỗi gì? => Lỗi gán ngược định nghĩa đã hoàn chỉnh của Đại hội XI (2011) vào mốc Đại hội VII (1991)
+TTHCM-C1-038(generated) <-> TTHCM-C1-084(generated) [sw=0.139 sa=0.062 sc=0.206 sj=0.135 aj=0.051 qo=1.0]
+  1: Vì sao trong định nghĩa Đại hội XI (2011), động từ “kế thừa và phát triển” được dùng cho truyền thống dân tộc, còn “tiếp thu” được dùng cho tinh hoa văn hóa nhân loại? => Vì truyền thống dân tộc là nền tảng nội sinh lâu đời cần phát huy; tinh hoa nhân loại cần chọn lọc tiếp nhận
+  2: Ý nghĩa của “quan điểm kế thừa và phát triển” trong nghiên cứu Tư tưởng Hồ Chí Minh khi đối mặt với những vấn đề mới của chuyển đổi số là gì? => Giữ vững giá trị cốt lõi (lấy dân làm gốc, độc lập, nhân văn) và vận dụng sáng tạo vào bối cảnh số
+TTHCM-C1-044(generated) <-> TTHCM-C1-054(generated) [sw=0.17 sa=0.109 sc=0.192 sj=0.143 aj=0.0 qo=1.0]
+  1: Nếu một bài viết chỉ nhắc tới khái niệm “mãi mãi soi đường” mà tách rời vế “vận dụng và phát triển sáng tạo”, người viết dễ rơi vào khuynh hướng nào? => Tư duy giáo điều, rập khuôn, xa rời sự vận động của thực tiễn
+  2: Trong tiến trình nhận thức của Đảng, Đại hội nào khẳng định “kiên định và vận dụng, phát triển sáng tạo chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh” là vấn đề mang tính nguyên tắc? => Đại hội XIII (2021)
+TTHCM-C1-049(generated) <-> TTHCM-C1-064(generated) [sw=0.418 sa=0.459 sc=0.479 sj=0.333 aj=0.214 qo=1.0]
+  1: Một báo cáo viết: “Tại Đại hội VII (1991), Đảng ta đã đưa ra định nghĩa đầy đủ về tài sản tinh thần vô cùng to lớn, mãi mãi soi đường”. Nhận xét nào chính xác nhất? => Nhầm lẫn: vế “tài sản tinh thần vô cùng to lớn… mãi mãi soi đường” được hoàn chỉnh ở Đại hội XI (2011)
+  2: Trong một bài trắc nghiệm, câu hỏi ghi: “Hệ thống quan điểm toàn diện và sâu sắc… là tài sản tinh thần vô cùng to lớn và quý giá, mãi mãi soi đường”. Nếu chọn đáp án là “Đại hội VII (1991)” thì mắc lỗi gì? => Lỗi gán ngược định nghĩa đã hoàn chỉnh của Đại hội XI (2011) vào mốc Đại hội VII (1991)
+TTHCM-C1-074(generated) <-> TTHCM-C6-013(pdf-500) [sw=0.206 sa=0.2 sc=0.239 sj=0.161 aj=0.0 qo=1.0]
+  1: Khi nghiên cứu luận điểm “Văn hóa soi đường cho quốc dân đi”, nếu một nhóm tách rời văn hóa khỏi chính trị, kinh tế và đạo đức thì đã vi phạm nguyên tắc phương pháp luận nào? => Quan điểm toàn diện và hệ thống
+  2: Điền vào chỗ trống để hoàn thiện câu nói của Hồ Chí Minh: “Văn hóa … cho quốc dân đi”. => phải soi đường
+TTHCM-C2-004(pdf-500) <-> TTHCM-C2-006(pdf-500) [sw=1.0 sa=0.237 sc=1.0 sj=1.0 aj=0.0 qo=0.0]
+  1: Điều nào sau đây KHÔNG thuộc về nguồn gốc của Tư tưởng Hồ Chí Minh? => Kế thừa lòng nhân ái, đức hy sinh của Hồi giáo
+  2: Điều nào sau đây KHÔNG thuộc về nguồn gốc của Tư tưởng Hồ Chí Minh? => Quan niệm về xã hội tĩnh tại, bảo thủ phong kiến
+TTHCM-C2-047(pdf-500) <-> TTHCM-C2-048(pdf-500) [sw=1.0 sa=0.772 sc=1.0 sj=1.0 aj=0.182 qo=0.0]
+  1: Một trong những nội dung cơ bản của bản Yêu sách của nhân dân An Nam do Nguyễn Ái Quốc gửi đến Hội nghị Vécxây (Pháp) là đòi: => Các quyền tự do, dân chủ cho nhân dân
+  2: Một trong những nội dung cơ bản của bản Yêu sách của nhân dân An Nam do Nguyễn Ái Quốc gửi đến Hội nghị Vécxây (Pháp) là đòi: => Bình đẳng về chế độ pháp lý cho nhân dân
+TTHCM-C2-071(generated) <-> TTHCM-C6-040(pdf-500) [sw=0.148 sa=0.051 sc=0.225 sj=0.118 aj=0.0 qo=1.0]
+  1: Hồ Chí Minh sử dụng lại các khái niệm cũ của Nho giáo như “trung”, “hiếu”, “cần, kiệm, liêm, chính” nhưng truyền vào đó nội dung mới. Cách làm này phản ánh điều gì? => Sự kế thừa có chọn lọc và cải biến sáng tạo cho phù hợp mục tiêu cách mạng dân tộc – nhân dân
+  2: Trong những luận điểm sau đây về đạo đức, luận điểm nào được Hồ Chí Minh viết trong tác phẩm “Cần, Kiệm, Liêm, Chính”? => Chớ nịnh hót người trên, chớ xem khinh người dưới; thái độ phải chân thành, khiêm tốn, thật thà đoàn kết và học hỏi
+TTHCM-C2-071(generated) <-> TTHCM-C6-041(pdf-500) [sw=0.158 sa=0.056 sc=0.253 sj=0.114 aj=0.0 qo=1.0]
+  1: Hồ Chí Minh sử dụng lại các khái niệm cũ của Nho giáo như “trung”, “hiếu”, “cần, kiệm, liêm, chính” nhưng truyền vào đó nội dung mới. Cách làm này phản ánh điều gì? => Sự kế thừa có chọn lọc và cải biến sáng tạo cho phù hợp mục tiêu cách mạng dân tộc – nhân dân
+  2: Luận điểm về đạo đức nào sau đây được Hồ Chí Minh thể hiện trong tác phẩm “Cần, Kiệm, Liêm, Chính”? => Việc thiện dù nhỏ cũng làm, việc ác dù nhỏ cũng tránh; có lợi cho mình mà hại cho nước thì quyết không làm
+TTHCM-C2-071(generated) <-> TTHCM-C6-043(pdf-500) [sw=0.054 sa=0.073 sc=0.139 sj=0.08 aj=0.0 qo=1.0]
+  1: Hồ Chí Minh sử dụng lại các khái niệm cũ của Nho giáo như “trung”, “hiếu”, “cần, kiệm, liêm, chính” nhưng truyền vào đó nội dung mới. Cách làm này phản ánh điều gì? => Sự kế thừa có chọn lọc và cải biến sáng tạo cho phù hợp mục tiêu cách mạng dân tộc – nhân dân
+  2: Hồ Chí Minh viết: “Trời có bốn mùa: Xuân, Hạ, Thu, Đông Đất có bốn phương: Đông, Tây, Nam, Bắc Người có bốn đức: Cần, Kiệm, Liêm, Chính Thiếu một mùa, thì không thành trời Thiếu một phương, thì không thành đất Thiếu một đức thì không thành người” Sáu câu thơ trên được Người viết trong tác phẩm nào sau đây: => Cần, Kiệm, Liêm, Chính
+TTHCM-C2-071(generated) <-> TTHCM-C6-069(pdf-500) [sw=0.1 sa=0.074 sc=0.199 sj=0.073 aj=0.095 qo=1.0]
+  1: Hồ Chí Minh sử dụng lại các khái niệm cũ của Nho giáo như “trung”, “hiếu”, “cần, kiệm, liêm, chính” nhưng truyền vào đó nội dung mới. Cách làm này phản ánh điều gì? => Sự kế thừa có chọn lọc và cải biến sáng tạo cho phù hợp mục tiêu cách mạng dân tộc – nhân dân
+  2: Trong tác phẩm Cần Kiệm Liêm Chính (năm 1949), Hồ Chí Minh đưa ra sáu câu thơ: “Trời có bốn mùa: Xuân, Hạ, Thu, Đông Đất có bốn phương: Đông, Tây, Nam, Bắc Người có bốn đức: Cần, Kiệm, Liêm, Chính Thiếu một mùa, thì không thành trời Thiếu một phương, thì không thành đất Thiếu một đức thì không thành người” là đề cập đến: => Các chuẩn mực đạo đức cách mạng
+TTHCM-C2-071(generated) <-> TTHCM-C6-071(pdf-500) [sw=0.087 sa=0.084 sc=0.188 sj=0.089 aj=0.095 qo=1.0]
+  1: Hồ Chí Minh sử dụng lại các khái niệm cũ của Nho giáo như “trung”, “hiếu”, “cần, kiệm, liêm, chính” nhưng truyền vào đó nội dung mới. Cách làm này phản ánh điều gì? => Sự kế thừa có chọn lọc và cải biến sáng tạo cho phù hợp mục tiêu cách mạng dân tộc – nhân dân
+  2: Hồ Chí Minh nói: “Học để làm việc, làm người, làm cán bộ; Học để phụng sự Đoàn thể, giai cấp và nhân dân, Tổ quốc và nhân loại; Muốn đạt mục đích, thì phải cần, kiệm, liêm, chính, chí công vô tư.” là đề cập đến: => Các chuẩn mực đạo đức cách mạng
+TTHCM-C2-092(generated) <-> TTHCM-C6-039(pdf-500) [sw=0.235 sa=0.115 sc=0.238 sj=0.139 aj=0.0 qo=1.0]
+  1: Nếu một đề cương sắp xếp sự kiện “Hồ Chí Minh viết *Tuyên ngôn Độc lập* (1945)” và “*Sửa đổi lối làm việc* (1947)” vào giai đoạn **1930–1941**, người học cần chỉnh lại sang giai đoạn nào? => Giai đoạn 1941–1969: Tư tưởng Hồ Chí Minh tiếp tục phát triển, soi đường cho cách mạng
+  2: Luận điểm về đạo đức nào sau đây được Hồ Chí Minh thể hiện trong tác phẩm “Sửa đổi lối làm việc”? => Đem lòng chí công vô tư đối với người, với việc; đối nghịch với chí công vô tư là dĩ công vi tư cần chống lại
+TTHCM-C3-002(pdf-500) <-> TTHCM-C3-011(pdf-500) [sw=0.285 sa=0.164 sc=0.433 sj=0.222 aj=0.042 qo=1.0]
+  1: Hồ Chí Minh nói “Không có gì quý hơn độc lập, tự do” vào thời gian nào, trong bối cảnh nào? => Năm 1966 trong bối cảnh cuộc kháng chiến chống đế quốc Mỹ xâm lược đang diễn ra hết sức quyết liệt
+  2: Hồ Chí Minh nói: “Chiến tranh có thể kéo dài 5 năm, 10 năm, 20 năm hoặc lâu hơn nữa… song nhân dân Việt Nam quyết không sợ! Không có gì quý hơn độc lập tự do. Đến ngày thắng lợi, nhân dân ta sẽ xây dựng lại đất nước ta đàng hoàng hơn, to đẹp hơn” vào thời gian nào? => Lời kêu gọi của Hồ Chí Minh 17/7/1966
+TTHCM-C3-002(pdf-500) <-> TTHCM-C3-082(generated) [sw=0.366 sa=0.139 sc=0.423 sj=0.364 aj=0.0 qo=1.0]
+  1: Hồ Chí Minh nói “Không có gì quý hơn độc lập, tự do” vào thời gian nào, trong bối cảnh nào? => Năm 1966 trong bối cảnh cuộc kháng chiến chống đế quốc Mỹ xâm lược đang diễn ra hết sức quyết liệt
+  2: Khẩu hiệu “Không có gì quý hơn độc lập, tự do” (17/7/1966) mang tầm vóc thời đại vì lý do nào? => Đúc kết chân lý đấu tranh của dân tộc Việt Nam và cổ vũ mạnh mẽ các dân tộc bị áp bức trên thế giới
+TTHCM-C3-004(pdf-500) <-> TTHCM-C3-012(pdf-500) [sw=0.581 sa=0.693 sc=0.607 sj=0.485 aj=0.0 qo=1.0]
+  1: Chọn cụm từ đúng điền vào chỗ trống: “Toàn thể dân tộc Việt Nam quyết đem…để giữ vững quyền tự do, độc lập ấy”. => Tất cả tinh thần và lực lượng, tính mạng và của cải
+  2: Hồ Chí Minh nói: “Toàn thể dân tộc Việt Nam quyết đem tất cả tinh thần và lực lượng, tính mạng và của cải để giữ vững quyền tự do, độc lập ấy”. Đoạn văn trên được trích từ tác phẩm nào? => Tuyên ngôn Độc lập (2/9/1945)
+TTHCM-C3-011(pdf-500) <-> TTHCM-C3-082(generated) [sw=0.184 sa=0.167 sc=0.266 sj=0.151 aj=0.0 qo=1.0]
+  1: Hồ Chí Minh nói: “Chiến tranh có thể kéo dài 5 năm, 10 năm, 20 năm hoặc lâu hơn nữa… song nhân dân Việt Nam quyết không sợ! Không có gì quý hơn độc lập tự do. Đến ngày thắng lợi, nhân dân ta sẽ xây dựng lại đất nước ta đàng hoàng hơn, to đẹp hơn” vào thời gian nào? => Lời kêu gọi của Hồ Chí Minh 17/7/1966
+  2: Khẩu hiệu “Không có gì quý hơn độc lập, tự do” (17/7/1966) mang tầm vóc thời đại vì lý do nào? => Đúc kết chân lý đấu tranh của dân tộc Việt Nam và cổ vũ mạnh mẽ các dân tộc bị áp bức trên thế giới
+TTHCM-C3-016(pdf-500) <-> TTHCM-C3-065(pdf-500) [sw=1.0 sa=0.427 sc=1.0 sj=1.0 aj=0.059 qo=0.0]
+  1: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi cần phải: => Được tiến hành một cách chủ động và sáng tạo
+  2: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi cần phải: => Dùng bạo lực cách mạng, kết hợp lực lượng chính trị và vũ trang
+TTHCM-C3-049(pdf-500) <-> TTHCM-C3-060(pdf-500) [sw=0.731 sa=0.716 sc=0.852 sj=0.679 aj=1.0 qo=1.0]
+  1: Hồ Chí Minh viết: “Tất cả các dân tộc trên thế giới sinh ra đều bình đẳng, dân tộc nào cũng có quyền sống, quyền sung sướng và quyền tự do”. Câu này được trích trong tác phẩm nào? => Tuyên ngôn Độc lập (1945)
+  2: “Tất cả các dân tộc trên thế giới đều sinh ra bình đẳng, dân tộc nào cũng có quyền sống, quyền sung sướng và quyền tự do”. Hồ Chí Minh nói câu đó trong văn kiện nào? => Tuyên ngôn Độc lập (1945)
+TTHCM-C6-012(pdf-500) <-> TTHCM-C6-022(pdf-500) [sw=0.419 sa=0.348 sc=0.492 sj=0.333 aj=0.0 qo=1.0]
+  1: Điền vào chỗ trống để hoàn thiện câu nói của Hồ Chí Minh: “Văn hóa nghệ thuật … một mặt trận”. => cũng là
+  2: Hồ Chí Minh chỉ rõ “Văn hóa nghệ thuật cũng là một mặt trận” nhằm đề cập đến vấn đề gì sau đây của văn hóa: => Vị trí và vai trò của văn hóa
+TTHCM-C6-014(pdf-500) <-> TTHCM-C6-015(pdf-500) [sw=1.0 sa=0.575 sc=1.0 sj=1.0 aj=0.143 qo=0.0]
+  1: Luận điểm nào Hồ Chí Minh đề cập đến vị trí, vai trò của văn hóa? => Văn hóa không thể đứng ngoài kinh tế và chính trị
+  2: Luận điểm nào Hồ Chí Minh đề cập đến vị trí, vai trò của văn hóa? => Văn hóa nghệ thuật cũng là một mặt trận
+TTHCM-C6-016(pdf-500) <-> TTHCM-C6-017(pdf-500) [sw=1.0 sa=0.367 sc=1.0 sj=1.0 aj=0.143 qo=0.0]
+  1: Luận điểm nào Hồ Chí Minh đề cập đến chức năng của văn hóa? => Nghệ thuật chân chính cốt phục vụ nhân dân và tinh thần quốc tế
+  2: Luận điểm nào Hồ Chí Minh đề cập đến chức năng của văn hóa? => Văn hóa phải thiết thực phục vụ nhân dân, nâng cao đời sống vui tươi lành mạnh của quần chúng
+TTHCM-C6-016(pdf-500) <-> TTHCM-C6-018(pdf-500) [sw=1.0 sa=0.257 sc=1.0 sj=1.0 aj=0.071 qo=0.0]
+  1: Luận điểm nào Hồ Chí Minh đề cập đến chức năng của văn hóa? => Nghệ thuật chân chính cốt phục vụ nhân dân và tinh thần quốc tế
+  2: Luận điểm nào Hồ Chí Minh đề cập đến chức năng của văn hóa? => Văn hóa phải sửa đổi được tham nhũng, lười biếng, phù hoa, xa xỉ trong tâm lý quốc dân
+TTHCM-C6-017(pdf-500) <-> TTHCM-C6-018(pdf-500) [sw=1.0 sa=0.285 sc=1.0 sj=1.0 aj=0.125 qo=0.0]
+  1: Luận điểm nào Hồ Chí Minh đề cập đến chức năng của văn hóa? => Văn hóa phải thiết thực phục vụ nhân dân, nâng cao đời sống vui tươi lành mạnh của quần chúng
+  2: Luận điểm nào Hồ Chí Minh đề cập đến chức năng của văn hóa? => Văn hóa phải sửa đổi được tham nhũng, lười biếng, phù hoa, xa xỉ trong tâm lý quốc dân
+TTHCM-C6-019(pdf-500) <-> TTHCM-C6-063(pdf-500) [sw=0.844 sa=0.753 sc=0.868 sj=0.815 aj=0.0 qo=1.0]
+  1: Trong bài báo Đáng khen, Hồ Chí Minh viết bốn câu thơ: “Cán bộ xung trước / Làng nước theo sau / Việc khó đến đâu / Cũng làm được hết”. Bốn câu thơ trên của Hồ Chí Minh đã đề cập tới lĩnh vực: => Văn hóa đời sống
+  2: Trong bài báo Đáng khen, Hồ Chí Minh viết bốn câu thơ: “Cán bộ xung trước Làng nước theo sau Việc khó đến đâu Cũng làm được hết” là đề cập đến: => Nguyên tắc xây dựng đạo đức mới
+TTHCM-C6-035(pdf-500) <-> TTHCM-C6-038(pdf-500) [sw=0.622 sa=0.524 sc=0.733 sj=0.216 aj=0.0 qo=1.0]
+  1: Luận điểm: “Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố. Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong” là của ai? => Hồ Chí Minh
+  2: Câu nói: “Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong” được Hồ Chí Minh viết trong tác phẩm nào? => Tác phẩm Đạo đức cách mạng (bút danh Trần Lực, 1958)
+TTHCM-C6-035(pdf-500) <-> TTHCM-C6-060(pdf-500) [sw=0.947 sa=0.911 sc=0.97 sj=0.838 aj=0.0 qo=1.0]
+  1: Luận điểm: “Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố. Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong” là của ai? => Hồ Chí Minh
+  2: Hồ Chí Minh nói: “Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố. Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong” là đề cập đến => Nguyên tắc xây dựng đạo đức mới
+TTHCM-C6-035(pdf-500) <-> TTHCM-C6-106(generated) [sw=0.67 sa=0.6 sc=0.614 sj=0.667 aj=0.0 qo=1.0]
+  1: Luận điểm: “Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố. Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong” là của ai? => Hồ Chí Minh
+  2: Câu nói “Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố” khẳng định nguyên tắc nào? => Tu dưỡng đạo đức suốt đời
+TTHCM-C6-038(pdf-500) <-> TTHCM-C6-060(pdf-500) [sw=0.622 sa=0.509 sc=0.742 sj=0.237 aj=0.125 qo=1.0]
+  1: Câu nói: “Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong” được Hồ Chí Minh viết trong tác phẩm nào? => Tác phẩm Đạo đức cách mạng (bút danh Trần Lực, 1958)
+  2: Hồ Chí Minh nói: “Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố. Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong” là đề cập đến => Nguyên tắc xây dựng đạo đức mới
+TTHCM-C6-040(pdf-500) <-> TTHCM-C6-041(pdf-500) [sw=0.667 sa=0.125 sc=0.768 sj=0.75 aj=0.0 qo=1.0]
+  1: Trong những luận điểm sau đây về đạo đức, luận điểm nào được Hồ Chí Minh viết trong tác phẩm “Cần, Kiệm, Liêm, Chính”? => Chớ nịnh hót người trên, chớ xem khinh người dưới; thái độ phải chân thành, khiêm tốn, thật thà đoàn kết và học hỏi
+  2: Luận điểm về đạo đức nào sau đây được Hồ Chí Minh thể hiện trong tác phẩm “Cần, Kiệm, Liêm, Chính”? => Việc thiện dù nhỏ cũng làm, việc ác dù nhỏ cũng tránh; có lợi cho mình mà hại cho nước thì quyết không làm
+TTHCM-C6-040(pdf-500) <-> TTHCM-C6-043(pdf-500) [sw=0.196 sa=0.155 sc=0.228 sj=0.286 aj=0.0 qo=1.0]
+  1: Trong những luận điểm sau đây về đạo đức, luận điểm nào được Hồ Chí Minh viết trong tác phẩm “Cần, Kiệm, Liêm, Chính”? => Chớ nịnh hót người trên, chớ xem khinh người dưới; thái độ phải chân thành, khiêm tốn, thật thà đoàn kết và học hỏi
+  2: Hồ Chí Minh viết: “Trời có bốn mùa: Xuân, Hạ, Thu, Đông Đất có bốn phương: Đông, Tây, Nam, Bắc Người có bốn đức: Cần, Kiệm, Liêm, Chính Thiếu một mùa, thì không thành trời Thiếu một phương, thì không thành đất Thiếu một đức thì không thành người” Sáu câu thơ trên được Người viết trong tác phẩm nào sau đây: => Cần, Kiệm, Liêm, Chính
+TTHCM-C6-040(pdf-500) <-> TTHCM-C6-069(pdf-500) [sw=0.257 sa=0.126 sc=0.239 sj=0.206 aj=0.0 qo=1.0]
+  1: Trong những luận điểm sau đây về đạo đức, luận điểm nào được Hồ Chí Minh viết trong tác phẩm “Cần, Kiệm, Liêm, Chính”? => Chớ nịnh hót người trên, chớ xem khinh người dưới; thái độ phải chân thành, khiêm tốn, thật thà đoàn kết và học hỏi
+  2: Trong tác phẩm Cần Kiệm Liêm Chính (năm 1949), Hồ Chí Minh đưa ra sáu câu thơ: “Trời có bốn mùa: Xuân, Hạ, Thu, Đông Đất có bốn phương: Đông, Tây, Nam, Bắc Người có bốn đức: Cần, Kiệm, Liêm, Chính Thiếu một mùa, thì không thành trời Thiếu một phương, thì không thành đất Thiếu một đức thì không thành người” là đề cập đến: => Các chuẩn mực đạo đức cách mạng
+TTHCM-C6-040(pdf-500) <-> TTHCM-C6-071(pdf-500) [sw=0.135 sa=0.085 sc=0.162 sj=0.103 aj=0.0 qo=1.0]
+  1: Trong những luận điểm sau đây về đạo đức, luận điểm nào được Hồ Chí Minh viết trong tác phẩm “Cần, Kiệm, Liêm, Chính”? => Chớ nịnh hót người trên, chớ xem khinh người dưới; thái độ phải chân thành, khiêm tốn, thật thà đoàn kết và học hỏi
+  2: Hồ Chí Minh nói: “Học để làm việc, làm người, làm cán bộ; Học để phụng sự Đoàn thể, giai cấp và nhân dân, Tổ quốc và nhân loại; Muốn đạt mục đích, thì phải cần, kiệm, liêm, chính, chí công vô tư.” là đề cập đến: => Các chuẩn mực đạo đức cách mạng
+TTHCM-C6-041(pdf-500) <-> TTHCM-C6-043(pdf-500) [sw=0.154 sa=0.12 sc=0.233 sj=0.233 aj=0.0 qo=1.0]
+  1: Luận điểm về đạo đức nào sau đây được Hồ Chí Minh thể hiện trong tác phẩm “Cần, Kiệm, Liêm, Chính”? => Việc thiện dù nhỏ cũng làm, việc ác dù nhỏ cũng tránh; có lợi cho mình mà hại cho nước thì quyết không làm
+  2: Hồ Chí Minh viết: “Trời có bốn mùa: Xuân, Hạ, Thu, Đông Đất có bốn phương: Đông, Tây, Nam, Bắc Người có bốn đức: Cần, Kiệm, Liêm, Chính Thiếu một mùa, thì không thành trời Thiếu một phương, thì không thành đất Thiếu một đức thì không thành người” Sáu câu thơ trên được Người viết trong tác phẩm nào sau đây: => Cần, Kiệm, Liêm, Chính
+TTHCM-C6-041(pdf-500) <-> TTHCM-C6-069(pdf-500) [sw=0.274 sa=0.122 sc=0.288 sj=0.2 aj=0.0 qo=1.0]
+  1: Luận điểm về đạo đức nào sau đây được Hồ Chí Minh thể hiện trong tác phẩm “Cần, Kiệm, Liêm, Chính”? => Việc thiện dù nhỏ cũng làm, việc ác dù nhỏ cũng tránh; có lợi cho mình mà hại cho nước thì quyết không làm
+  2: Trong tác phẩm Cần Kiệm Liêm Chính (năm 1949), Hồ Chí Minh đưa ra sáu câu thơ: “Trời có bốn mùa: Xuân, Hạ, Thu, Đông Đất có bốn phương: Đông, Tây, Nam, Bắc Người có bốn đức: Cần, Kiệm, Liêm, Chính Thiếu một mùa, thì không thành trời Thiếu một phương, thì không thành đất Thiếu một đức thì không thành người” là đề cập đến: => Các chuẩn mực đạo đức cách mạng
+TTHCM-C6-041(pdf-500) <-> TTHCM-C6-071(pdf-500) [sw=0.156 sa=0.115 sc=0.212 sj=0.128 aj=0.0 qo=1.0]
+  1: Luận điểm về đạo đức nào sau đây được Hồ Chí Minh thể hiện trong tác phẩm “Cần, Kiệm, Liêm, Chính”? => Việc thiện dù nhỏ cũng làm, việc ác dù nhỏ cũng tránh; có lợi cho mình mà hại cho nước thì quyết không làm
+  2: Hồ Chí Minh nói: “Học để làm việc, làm người, làm cán bộ; Học để phụng sự Đoàn thể, giai cấp và nhân dân, Tổ quốc và nhân loại; Muốn đạt mục đích, thì phải cần, kiệm, liêm, chính, chí công vô tư.” là đề cập đến: => Các chuẩn mực đạo đức cách mạng
+TTHCM-C6-042(pdf-500) <-> TTHCM-C6-056(pdf-500) [sw=0.886 sa=0.692 sc=0.896 sj=0.758 aj=0.0 qo=1.0]
+  1: Câu nói: “Nói chung thì các dân tộc phương Đông đều giàu tình cảm, và đối với họ một tấm gương sống còn có giá trị hơn một trăm bài diễn văn tuyên truyền” được Hồ Chí Minh viết trong tác phẩm nào? => Thư gửi đồng chí Pêtơrốp, Tổng Thư ký Ban phương Đông
+  2: Hồ Chí Minh chỉ rõ: “Nói chung thì các dân tộc phương Đông đều giàu tình cảm, và đối với họ một tấm gương sống còn có giá trị hơn một trăm bài diễn văn tuyên truyền” là đề cập đến: => Nguyên tắc xây dựng đạo đức mới
+TTHCM-C6-043(pdf-500) <-> TTHCM-C6-069(pdf-500) [sw=0.872 sa=0.88 sc=0.922 sj=0.727 aj=0.0 qo=1.0]
+  1: Hồ Chí Minh viết: “Trời có bốn mùa: Xuân, Hạ, Thu, Đông Đất có bốn phương: Đông, Tây, Nam, Bắc Người có bốn đức: Cần, Kiệm, Liêm, Chính Thiếu một mùa, thì không thành trời Thiếu một phương, thì không thành đất Thiếu một đức thì không thành người” Sáu câu thơ trên được Người viết trong tác phẩm nào sau đây: => Cần, Kiệm, Liêm, Chính
+  2: Trong tác phẩm Cần Kiệm Liêm Chính (năm 1949), Hồ Chí Minh đưa ra sáu câu thơ: “Trời có bốn mùa: Xuân, Hạ, Thu, Đông Đất có bốn phương: Đông, Tây, Nam, Bắc Người có bốn đức: Cần, Kiệm, Liêm, Chính Thiếu một mùa, thì không thành trời Thiếu một phương, thì không thành đất Thiếu một đức thì không thành người” là đề cập đến: => Các chuẩn mực đạo đức cách mạng
+TTHCM-C6-044(pdf-500) <-> TTHCM-C6-045(pdf-500) [sw=1.0 sa=0.286 sc=1.0 sj=1.0 aj=0.037 qo=0.0]
+  1: Phương án nào sau đây diễn đạt SAI nội dung Tư tưởng Hồ Chí Minh về Cần, Kiệm, Liêm, Chính? => Cần là làm việc gì cũng tính toán kỹ, đặt lợi ích của Đảng và dân tộc lên trên hết
+  2: Phương án nào sau đây diễn đạt SAI nội dung Tư tưởng Hồ Chí Minh về Cần, Kiệm, Liêm, Chính? => Kiệm là biết giữ gìn tinh thần của mình, tính kế cho dài lâu
+TTHCM-C6-044(pdf-500) <-> TTHCM-C6-046(pdf-500) [sw=1.0 sa=0.277 sc=1.0 sj=1.0 aj=0.0 qo=0.0]
+  1: Phương án nào sau đây diễn đạt SAI nội dung Tư tưởng Hồ Chí Minh về Cần, Kiệm, Liêm, Chính? => Cần là làm việc gì cũng tính toán kỹ, đặt lợi ích của Đảng và dân tộc lên trên hết
+  2: Phương án nào sau đây diễn đạt SAI nội dung Tư tưởng Hồ Chí Minh về Cần, Kiệm, Liêm, Chính? => Liêm là không bủn xỉn, keo kiệt, không chạy theo danh vọng
+TTHCM-C6-044(pdf-500) <-> TTHCM-C6-047(pdf-500) [sw=1.0 sa=0.304 sc=1.0 sj=1.0 aj=0.08 qo=0.0]
+  1: Phương án nào sau đây diễn đạt SAI nội dung Tư tưởng Hồ Chí Minh về Cần, Kiệm, Liêm, Chính? => Cần là làm việc gì cũng tính toán kỹ, đặt lợi ích của Đảng và dân tộc lên trên hết
+  2: Phương án nào sau đây diễn đạt SAI nội dung Tư tưởng Hồ Chí Minh về Cần, Kiệm, Liêm, Chính? => Chính là không nhút nhát, làm việc không sợ gian khổ, khó khăn
+TTHCM-C6-045(pdf-500) <-> TTHCM-C6-046(pdf-500) [sw=1.0 sa=0.31 sc=1.0 sj=1.0 aj=0.0 qo=0.0]
+  1: Phương án nào sau đây diễn đạt SAI nội dung Tư tưởng Hồ Chí Minh về Cần, Kiệm, Liêm, Chính? => Kiệm là biết giữ gìn tinh thần của mình, tính kế cho dài lâu
+  2: Phương án nào sau đây diễn đạt SAI nội dung Tư tưởng Hồ Chí Minh về Cần, Kiệm, Liêm, Chính? => Liêm là không bủn xỉn, keo kiệt, không chạy theo danh vọng
+TTHCM-C6-045(pdf-500) <-> TTHCM-C6-047(pdf-500) [sw=1.0 sa=0.302 sc=1.0 sj=1.0 aj=0.0 qo=0.0]
+  1: Phương án nào sau đây diễn đạt SAI nội dung Tư tưởng Hồ Chí Minh về Cần, Kiệm, Liêm, Chính? => Kiệm là biết giữ gìn tinh thần của mình, tính kế cho dài lâu
+  2: Phương án nào sau đây diễn đạt SAI nội dung Tư tưởng Hồ Chí Minh về Cần, Kiệm, Liêm, Chính? => Chính là không nhút nhát, làm việc không sợ gian khổ, khó khăn
+TTHCM-C6-046(pdf-500) <-> TTHCM-C6-047(pdf-500) [sw=1.0 sa=0.305 sc=1.0 sj=1.0 aj=0.0 qo=0.0]
+  1: Phương án nào sau đây diễn đạt SAI nội dung Tư tưởng Hồ Chí Minh về Cần, Kiệm, Liêm, Chính? => Liêm là không bủn xỉn, keo kiệt, không chạy theo danh vọng
+  2: Phương án nào sau đây diễn đạt SAI nội dung Tư tưởng Hồ Chí Minh về Cần, Kiệm, Liêm, Chính? => Chính là không nhút nhát, làm việc không sợ gian khổ, khó khăn
+TTHCM-C6-051(pdf-500) <-> TTHCM-C6-093(generated) [sw=0.272 sa=0.268 sc=0.443 sj=0.268 aj=0.353 qo=1.0]
+  1: Hồ Chí Minh chỉ rõ: “Cũng như sông thì có nguồn mới có nước, không có nguồn thì sông cạn. Cây phải có gốc, không có gốc thì cây héo. Người cách mạng phải có đạo đức, không có đạo đức thì có tài giỏi mấy cũng không lãnh đạo được nhân dân” là đề cập đến: => Vai trò và sức mạnh đạo đức
+  2: Một sinh viên trích câu “Sông thì phải có nguồn mới có nước… Người cách mạng phải có đạo đức” nhưng lại xếp vào nhóm **nguyên tắc xây dựng đạo đức**. Cách xếp này sai ở đâu? => Nhầm lẫn: luận điểm này nói về **vai trò, sức mạnh (vị trí nền tảng)** của đạo đức cách mạng
+TTHCM-C6-060(pdf-500) <-> TTHCM-C6-106(generated) [sw=0.693 sa=0.628 sc=0.627 sj=0.676 aj=0.182 qo=1.0]
+  1: Hồ Chí Minh nói: “Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố. Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong” là đề cập đến => Nguyên tắc xây dựng đạo đức mới
+  2: Câu nói “Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố” khẳng định nguyên tắc nào? => Tu dưỡng đạo đức suốt đời
+TTHCM-C1-029(generated) <-> TTHCM-C1-054(generated) [sw=0.352 sa=0.2 sc=0.468 sj=0.273 aj=0.0 qo=0.889]
+  1: Khi phân tích câu “Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta”, nhận định nào SAI? => Tư tưởng Hồ Chí Minh chỉ sao chép nguyên mẫu mô hình cách mạng châu Âu
+  2: Trong tiến trình nhận thức của Đảng, Đại hội nào khẳng định “kiên định và vận dụng, phát triển sáng tạo chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh” là vấn đề mang tính nguyên tắc? => Đại hội XIII (2021)
+TTHCM-C1-019(pdf-500) <-> TTHCM-C1-029(generated) [sw=0.412 sa=0.308 sc=0.501 sj=0.34 aj=0.125 qo=0.857]
+  1: Điền vào chỗ trống để hoàn thiện định nghĩa Tư tưởng Hồ Chí Minh: “Tư tưởng Hồ Chí Minh là một hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của […], là kết quả của sự vận dụng và phát triển sáng tạo […] vào điều kiện cụ thể của nước ta, đồng thời là kết tinh tinh hoa dân tộc và trí tuệ thời đại, giải phóng dân tộc, giải phóng giai cấp, giải phóng con người”. => Cách mạng Việt Nam; chủ nghĩa Mác – Lênin
+  2: Khi phân tích câu “Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta”, nhận định nào SAI? => Tư tưởng Hồ Chí Minh chỉ sao chép nguyên mẫu mô hình cách mạng châu Âu
+TTHCM-C3-037(pdf-500) <-> TTHCM-C6-009(pdf-500) [sw=0.254 sa=0.115 sc=0.174 sj=0.185 aj=0.0 qo=0.857]
+  1: Chọn phương án ĐÚNG điền vào dấu ba chấm. Theo Hồ Chí Minh “tiến lên chủ nghĩa xã hội là …” => một tất yếu khách quan của lịch sử
+  2: Điền vào chỗ trống sao cho phù hợp với quan điểm của Hồ Chí Minh: “Muốn tiến lên chủ nghĩa xã hội thì phải phát triển kinh tế và văn hóa. Vì sao không nói phát triển văn hóa và kinh tế? Tục ngữ ta có câu: Có thực mới vực được đạo, vì thế …” => Kinh tế phải đi trước
+TTHCM-C1-012(pdf-500) <-> TTHCM-C1-020(pdf-500) [sw=0.833 sa=0.81 sc=0.839 sj=0.727 aj=1.0 qo=0.0]
+  1: Khái niệm Tư tưởng Hồ Chí Minh được Đảng ta chính thức sử dụng từ năm nào? => Từ năm 1991
+  2: Khái niệm tư tưởng Hồ Chí Minh được Đảng ta chính thức sử dụng vào thời gian nào? => Năm 1991
+TTHCM-C1-032(generated) <-> TTHCM-C1-034(generated) [sw=0.04 sa=0.144 sc=0.136 sj=0.049 aj=0.074 qo=0.833]
+  1: Một sinh viên tóm tắt: “Tư tưởng Hồ Chí Minh là hệ thống quan điểm do Người sáng lập dựa trên truyền thống yêu nước và văn hóa phương Đông”. Thiếu sót lớn nhất của cách tóm tắt này là gì? => Bỏ qua nền tảng chủ nghĩa Mác – Lênin, tinh hoa văn hóa nhân loại và ý nghĩa soi đường
+  2: Tại sao định nghĩa Đại hội XI dùng cụm từ “tiếp thu tinh hoa văn hóa nhân loại” thay vì chỉ nêu “tư tưởng văn hóa phương Tây”? => Vì Hồ Chí Minh kết hợp chọn lọc cả tinh hoa phương Đông lẫn giá trị tiến bộ phương Tây
+TTHCM-C6-065(pdf-500) <-> TTHCM-C6-089(pdf-500) [sw=0.064 sa=0.064 sc=0.142 sj=0.049 aj=0.222 qo=0.833]
+  1: Hồ Chí Minh nói: “Mỗi con người đều có thiện và ác ở trong lòng. Ta phải biết làm cho phần tốt ở trong mỗi con người nảy nở như hoa mùa xuân và phần xấu bị mất dần đi, đó là thái độ của người cách mạng. Đối với những người có thói hư tật xấu, trừ hạng người phản bội lại Tổ quốc và nhân dân, ta cũng phải giúp họ tiến bộ bằng cách làm cho cái phần thiện trong con người nảy nở để đẩy lùi phần ác, chứ không phải đập cho tơi bời” là đề cập đến: => Nguyên tắc xây dựng đạo đức mới
+  2: Theo Hồ Chí Minh, yếu tố nào sau đây “là gốc của người cách mạng”? => Đạo đức cách mạng
+TTHCM-C3-013(pdf-500) <-> TTHCM-C3-066(pdf-500) [sw=0.804 sa=0.813 sc=0.866 sj=0.8 aj=0.667 qo=0.0]
+  1: Theo Hồ Chí Minh độc lập, tự do là quyền: => Thiêng liêng và bất khả xâm phạm của tất cả các dân tộc
+  2: Theo Hồ Chí Minh, độc lập, tự do là: => Quyền thiêng liêng và bất khả xâm phạm của mọi dân tộc
+TTHCM-C3-008(pdf-500) <-> TTHCM-C3-067(pdf-500) [sw=0.81 sa=0.467 sc=0.795 sj=0.842 aj=0.0 qo=0.0]
+  1: Chọn phương án ĐÚNG điền vào dấu ba chấm, Theo Hồ Chí Minh: “Cách mạng giải phóng dân tộc cần chủ động,..., có khả năng giành thắng lợi trước cách mạng vô sản ở chính quốc”: => sáng tạo
+  2: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc có khả năng giành thắng lợi trước cách mạng vô sản ở chính quốc, vì: => Nọc độc và sức sống của con rắn độc tư bản chủ nghĩa tập trung ở thuộc địa hơn ở chính quốc
+TTHCM-C3-023(pdf-500) <-> TTHCM-C3-064(pdf-500) [sw=0.78 sa=0.784 sc=0.76 sj=0.769 aj=0.714 qo=0.0]
+  1: Cách mạng giải phóng dân tộc muốn thắng lợi phải có sự lãnh đạo của: => Đảng của giai cấp công nhân
+  2: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn thắng lợi phải: => Có Đảng của giai cấp công nhân lãnh đạo
+TTHCM-C3-046(pdf-500) <-> TTHCM-C3-075(pdf-500) [sw=0.731 sa=0.77 sc=0.698 sj=0.545 aj=1.0 qo=0.0]
+  1: Đặc trưng nổi bật về chính trị của CNXH theo quan điểm Hồ Chí Minh là: => Thực hiện một nền dân chủ triệt để
+  2: Theo Hồ Chí Minh, đặc trưng nổi bật về chính trị của chủ nghĩa xã hội là gì? => Thực hiện một nền dân chủ triệt để
+TTHCM-C6-015(pdf-500) <-> TTHCM-C6-022(pdf-500) [sw=0.21 sa=0.729 sc=0.316 sj=0.25 aj=0.182 qo=0.0]
+  1: Luận điểm nào Hồ Chí Minh đề cập đến vị trí, vai trò của văn hóa? => Văn hóa nghệ thuật cũng là một mặt trận
+  2: Hồ Chí Minh chỉ rõ “Văn hóa nghệ thuật cũng là một mặt trận” nhằm đề cập đến vấn đề gì sau đây của văn hóa: => Vị trí và vai trò của văn hóa
+TTHCM-C3-030(pdf-500) <-> TTHCM-C3-048(pdf-500) [sw=0.718 sa=0.701 sc=0.808 sj=0.75 aj=0.565 qo=0.0]
+  1: Điều mong muốn cuối cùng của Hồ Chí Minh được nêu trong Di chúc là gì? => Xây dựng một nước Việt Nam hòa bình, thống nhất, độc lập, dân chủ, giàu mạnh và góp phần xứng đáng vào sự nghiệp cách mạng thế giới
+  2: Điều mong muốn cuối cùng của Hồ Chí Minh là gì? => Xây dựng một nước Việt Nam hòa bình, thống nhất, độc lập, dân chủ, giàu mạnh
+TTHCM-C1-021(pdf-500) <-> TTHCM-C3-053(pdf-500) [sw=0.018 sa=0.714 sc=0.099 sj=0.059 aj=0.5 qo=0.0]
+  1: Mục đích tư tưởng Hồ Chí Minh là gì? => Giải phóng dân tộc, giải phóng giai cấp và giải phóng con người
+  2: Trong tư tưởng Hồ Chí Minh về giải phóng dân tộc, giải phóng giai cấp và giải phóng con người, Người đặt lên hàng đầu nhiệm vụ gì? => Giải phóng dân tộc
+TTHCM-C3-033(pdf-500) <-> TTHCM-C3-098(generated) [sw=0.598 sa=0.684 sc=0.772 sj=0.75 aj=0.6 qo=0.0]
+  1: Theo Hồ Chí Minh, đặc điểm của thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam là gì? => Từ một nước nông nghiệp lạc hậu tiến thẳng lên CNXH không kinh qua giai đoạn phát triển TBCN
+  2: Đặc điểm lớn nhất của **thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam** mà Hồ Chí Minh chỉ rõ là gì? => Từ một nước nông nghiệp lạc hậu tiến thẳng lên chủ nghĩa xã hội không kinh qua giai đoạn tư bản chủ nghĩa
+TTHCM-C3-003(pdf-500) <-> TTHCM-C3-016(pdf-500) [sw=0.675 sa=0.434 sc=0.845 sj=0.733 aj=0.111 qo=0.0]
+  1: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi phải đi theo con đường cách mạng nào? => Cách mạng vô sản
+  2: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi cần phải: => Được tiến hành một cách chủ động và sáng tạo
+TTHCM-C3-003(pdf-500) <-> TTHCM-C3-065(pdf-500) [sw=0.675 sa=0.374 sc=0.845 sj=0.733 aj=0.143 qo=0.0]
+  1: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi phải đi theo con đường cách mạng nào? => Cách mạng vô sản
+  2: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi cần phải: => Dùng bạo lực cách mạng, kết hợp lực lượng chính trị và vũ trang
+TTHCM-C3-077(pdf-500) <-> TTHCM-C3-101(generated) [sw=0.641 sa=0.671 sc=0.732 sj=0.565 aj=0.611 qo=0.0]
+  1: Theo Hồ Chí Minh, trong mối quan hệ giữa hai nhiệm vụ cải tạo xã hội cũ và xây dựng xã hội mới thì: => Xây dựng xã hội mới là trọng tâm, cốt yếu, chủ chốt, lâu dài
+  2: Trong hai nhiệm vụ chiến lược của thời kỳ quá độ là “cải tạo xã hội cũ” và “xây dựng xã hội mới”, Hồ Chí Minh xác định mối quan hệ ra sao? => Xây dựng xã hội mới là nhiệm vụ trọng tâm, cốt yếu, lâu dài; cải tạo đi đôi với xây dựng
+TTHCM-C3-008(pdf-500) <-> TTHCM-C3-084(generated) [sw=0.13 sa=0.668 sc=0.161 sj=0.222 aj=0.1 qo=0.0]
+  1: Chọn phương án ĐÚNG điền vào dấu ba chấm, Theo Hồ Chí Minh: “Cách mạng giải phóng dân tộc cần chủ động,..., có khả năng giành thắng lợi trước cách mạng vô sản ở chính quốc”: => sáng tạo
+  2: Luận điểm nào được đánh giá là **sáng tạo nhất, đột phá lý luận lớn nhất** của Hồ Chí Minh về cách mạng giải phóng dân tộc? => Cách mạng giải phóng dân tộc cần chủ động, sáng tạo, có khả năng giành thắng lợi trước cách mạng vô sản ở chính quốc
+TTHCM-C3-001(pdf-500) <-> TTHCM-C3-070(pdf-500) [sw=0.397 sa=0.664 sc=0.42 sj=0.148 aj=0.111 qo=0.0]
+  1: Ham muốn tột bậc của Hồ Chí Minh là gì? => Nước được độc lập, dân được tự do, đồng bào ai cũng có cơm ăn, áo mặc, ai cũng được học hành
+  2: Chọn cụm từ đúng điền vào chỗ trống theo Hồ Chí Minh: “tôi chỉ có một ham muốn, ham muốn tột bậc, là làm sao cho nước ta được …, dân ta hoàn toàn tự do, đồng bào ta ai cũng có cơm ăn, áo mặc, ai cũng được học hành”. => Hoàn toàn độc lập
+TTHCM-C3-025(pdf-500) <-> TTHCM-C3-055(pdf-500) [sw=0.66 sa=0.087 sc=0.759 sj=0.75 aj=0.026 qo=0.0]
+  1: Thực chất của cách mạng giải phóng dân tộc theo Tư tưởng Hồ Chí Minh là: => Xóa bỏ bóc lột và nghèo khổ đưa quần chúng nhân dân lên nắm quyền
+  2: Giải phóng dân tộc theo Hồ Chí Minh thực chất là: => Đánh đổ ách áp bức của đế quốc, thực dân; lập nhà nước dân tộc độc lập và tự do chọn con đường phát triển hợp xu thế thời đại
+TTHCM-C3-003(pdf-500) <-> TTHCM-C3-064(pdf-500) [sw=0.643 sa=0.382 sc=0.805 sj=0.714 aj=0.0 qo=0.0]
+  1: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi phải đi theo con đường cách mạng nào? => Cách mạng vô sản
+  2: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn thắng lợi phải: => Có Đảng của giai cấp công nhân lãnh đạo
+TTHCM-C6-032(pdf-500) <-> TTHCM-C6-033(pdf-500) [sw=0.642 sa=0.244 sc=0.725 sj=0.6 aj=0.0 qo=0.0]
+  1: Theo Hồ Chí Minh, việc tu dưỡng đạo đức phải: => Kiên trì, bền bỉ, suốt đời
+  2: Theo Hồ Chí Minh, việc tu dưỡng đạo đức ở mỗi người phải được thực hiện trong: => Mọi hoạt động thực tiễn và mọi mối quan hệ xã hội
+TTHCM-C1-015(pdf-500) <-> TTHCM-C1-025(pdf-500) [sw=0.0 sa=0.64 sc=0.0 sj=0.0 aj=0.231 qo=0.0]
+  1: Chọn câu trả lời ĐÚNG NHẤT. => Cùng với chủ nghĩa Mác – Lênin, Tư tưởng Hồ Chí Minh là nền tảng tư tưởng và là kim chỉ nam cho hành động của Đảng ta
+  2: Nền tảng tư tưởng và kim chỉ nam cho hành động của Đảng và cách mạng Việt Nam là? => Chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh
+TTHCM-C6-021(pdf-500) <-> TTHCM-C6-022(pdf-500) [sw=0.457 sa=0.632 sc=0.569 sj=0.421 aj=1.0 qo=0.0]
+  1: Hồ Chí Minh xác định “Văn hóa là một kiến trúc thượng tầng” nhằm đề cập đến vấn đề gì sau đây của văn hóa: => Vị trí và vai trò của văn hóa
+  2: Hồ Chí Minh chỉ rõ “Văn hóa nghệ thuật cũng là một mặt trận” nhằm đề cập đến vấn đề gì sau đây của văn hóa: => Vị trí và vai trò của văn hóa
+TTHCM-C2-001(pdf-500) <-> TTHCM-C2-051(pdf-500) [sw=0.62 sa=0.373 sc=0.654 sj=0.667 aj=0.0 qo=0.0]
+  1: Truyền thống quý báu nhất của dân tộc Việt Nam được Hồ Chí Minh kế thừa và phát triển là gì? => Chủ nghĩa yêu nước
+  2: Chọn phương án SAI. Giá trị truyền thống của dân tộc Việt Nam được Hồ Chí Minh kế thừa và phát triển là: => Tư tưởng tự do, bình đẳng, bác ái từ cách mạng tư sản Pháp
+TTHCM-C2-002(pdf-500) <-> TTHCM-C2-058(pdf-500) [sw=0.62 sa=0.526 sc=0.637 sj=0.5 aj=0.333 qo=0.0]
+  1: Hồ Chí Minh thành lập Hội Việt Nam cách mạng thanh niên vào năm nào? => Năm 1925
+  2: Nguyễn Ái Quốc sáng lập Hội Việt Nam Cách mạng Thanh niên vào thời gian nào? => Tháng 6/1925
+TTHCM-C3-007(pdf-500) <-> TTHCM-C3-013(pdf-500) [sw=0.429 sa=0.62 sc=0.409 sj=0.294 aj=0.0 qo=0.0]
+  1: Hồ Chí Minh khẳng định độc lập, tự do là quyền thiêng liêng, bất khả xâm phạm của tất cả các dân tộc vào thời gian nào? => Trong Cách mạng Tháng Tám, trong kháng chiến chống Pháp, trong kháng chiến chống Mỹ
+  2: Theo Hồ Chí Minh độc lập, tự do là quyền: => Thiêng liêng và bất khả xâm phạm của tất cả các dân tộc
+TTHCM-C3-016(pdf-500) <-> TTHCM-C3-064(pdf-500) [sw=0.613 sa=0.281 sc=0.837 sj=0.833 aj=0.0 qo=0.0]
+  1: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi cần phải: => Được tiến hành một cách chủ động và sáng tạo
+  2: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn thắng lợi phải: => Có Đảng của giai cấp công nhân lãnh đạo
+TTHCM-C3-064(pdf-500) <-> TTHCM-C3-065(pdf-500) [sw=0.613 sa=0.234 sc=0.837 sj=0.833 aj=0.0 qo=0.0]
+  1: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn thắng lợi phải: => Có Đảng của giai cấp công nhân lãnh đạo
+  2: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi cần phải: => Dùng bạo lực cách mạng, kết hợp lực lượng chính trị và vũ trang
+TTHCM-C3-038(pdf-500) <-> TTHCM-C3-096(generated) [sw=0.609 sa=0.386 sc=0.611 sj=0.5 aj=0.154 qo=0.0]
+  1: Theo Hồ Chí Minh, đặc trưng cơ bản của xã hội xã hội chủ nghĩa về chính trị là: => Xã hội do nhân dân làm chủ mọi mặt
+  2: Bốn đặc trưng cơ bản của xã hội xã hội chủ nghĩa theo Tư tưởng Hồ Chí Minh bao quát những lĩnh vực nào? => Chính trị (dân làm chủ), kinh tế (phát triển cao, công hữu), văn hóa - đạo đức (tiến bộ), xã hội (công bằng, không áp bức)
+TTHCM-C3-058(pdf-500) <-> TTHCM-C3-059(pdf-500) [sw=0.607 sa=0.409 sc=0.55 sj=0.364 aj=0.2 qo=0.0]
+  1: Theo Hồ Chí Minh, vấn đề dân tộc và vấn đề giai cấp có mối quan hệ với nhau như thế nào? => Giải phóng dân tộc là tiền đề để giải phóng giai cấp
+  2: Vấn đề dân tộc trong tư tưởng Hồ Chí Minh là vấn đề: => Dân tộc thuộc địa
+TTHCM-C1-015(pdf-500) <-> TTHCM-C4-007(pdf-500) [sw=0.592 sa=0.175 sc=0.612 sj=0.286 aj=0.143 qo=0.0]
+  1: Chọn câu trả lời ĐÚNG NHẤT. => Cùng với chủ nghĩa Mác – Lênin, Tư tưởng Hồ Chí Minh là nền tảng tư tưởng và là kim chỉ nam cho hành động của Đảng ta
+  2: Chọn phương án trả lời đúng. Theo Hồ Chí Minh, Đảng Cộng sản Việt Nam là: => Đảng của giai cấp công nhân, của nhân dân lao động và của dân tộc Việt Nam
+TTHCM-C1-017(pdf-500) <-> TTHCM-C1-029(generated) [sw=0.0 sa=0.592 sc=0.122 sj=0.0 aj=0.0 qo=0.0]
+  1: Chọn câu trả lời ĐÚNG NHẤT. Tư tưởng Hồ Chí Minh là: => Kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta
+  2: Khi phân tích câu “Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta”, nhận định nào SAI? => Tư tưởng Hồ Chí Minh chỉ sao chép nguyên mẫu mô hình cách mạng châu Âu
+TTHCM-C1-017(pdf-500) <-> TTHCM-C4-007(pdf-500) [sw=0.592 sa=0.115 sc=0.57 sj=0.286 aj=0.0 qo=0.0]
+  1: Chọn câu trả lời ĐÚNG NHẤT. Tư tưởng Hồ Chí Minh là: => Kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta
+  2: Chọn phương án trả lời đúng. Theo Hồ Chí Minh, Đảng Cộng sản Việt Nam là: => Đảng của giai cấp công nhân, của nhân dân lao động và của dân tộc Việt Nam
+TTHCM-C3-057(pdf-500) <-> TTHCM-C4-007(pdf-500) [sw=0.592 sa=0.126 sc=0.73 sj=0.286 aj=0.069 qo=0.0]
+  1: Chọn phương án trả lời đúng với tư tưởng Hồ Chí Minh: => Cách mạng giải phóng dân tộc ở thuộc địa có khả năng nổ ra và giành thắng lợi trước cách mạng vô sản ở chính quốc
+  2: Chọn phương án trả lời đúng. Theo Hồ Chí Minh, Đảng Cộng sản Việt Nam là: => Đảng của giai cấp công nhân, của nhân dân lao động và của dân tộc Việt Nam
+TTHCM-C6-072(pdf-500) <-> TTHCM-C6-088(pdf-500) [sw=0.587 sa=0.065 sc=0.411 sj=0.667 aj=0.125 qo=0.0]
+  1: Theo Hồ Chí Minh thì CON NGƯỜI: => Vừa là mục tiêu vừa là động lực của sự nghiệp cách mạng
+  2: Con người theo quan điểm Hồ Chí Minh là: => Vốn quý nhất, nhân tố quyết định thắng lợi của cách mạng
+TTHCM-C1-015(pdf-500) <-> TTHCM-C1-058(generated) [sw=0.0 sa=0.586 sc=0.008 sj=0.0 aj=0.923 qo=0.0]
+  1: Chọn câu trả lời ĐÚNG NHẤT. => Cùng với chủ nghĩa Mác – Lênin, Tư tưởng Hồ Chí Minh là nền tảng tư tưởng và là kim chỉ nam cho hành động của Đảng ta
+  2: Trong nhận thức của Đại hội VII (1991), Tư tưởng Hồ Chí Minh được xác định ra sao trong mối quan hệ với chủ nghĩa Mác – Lênin? => Cùng với chủ nghĩa Mác – Lênin là nền tảng tư tưởng và kim chỉ nam cho hành động của Đảng
+TTHCM-C3-033(pdf-500) <-> TTHCM-C3-076(pdf-500) [sw=0.579 sa=0.266 sc=0.651 sj=0.615 aj=0.0 qo=0.0]
+  1: Theo Hồ Chí Minh, đặc điểm của thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam là gì? => Từ một nước nông nghiệp lạc hậu tiến thẳng lên CNXH không kinh qua giai đoạn phát triển TBCN
+  2: Theo Hồ Chí Minh, quá độ lên chủ nghĩa xã hội ở Việt Nam là kiểu quá độ: => Quá độ gián tiếp
+TTHCM-C6-090(pdf-500) <-> TTHCM-C6-099(generated) [sw=0.04 sa=0.576 sc=0.23 sj=0.067 aj=1.0 qo=0.0]
+  1: Hồ Chí Minh đề cập đến đạo đức trong những quan hệ nào sau đây? => Đối với mình, đối với người và đối với việc
+  2: Theo Hồ Chí Minh, phẩm chất **“Chính”** phải được thể hiện đồng bộ trong ba mối quan hệ nào? => Đối với mình, đối với người và đối với việc
+TTHCM-C2-039(pdf-500) <-> TTHCM-C2-040(pdf-500) [sw=0.571 sa=0.371 sc=0.603 sj=0.467 aj=0.0 qo=0.0]
+  1: Hồ Chí Minh bị thực dân Anh bắt ở Hồng Kông vào ngày, tháng, năm nào? => Ngày 06/6/1931
+  2: Khi bị thực dân Anh bắt ở Hồng Kông, Hồ Chí Minh mang thẻ căn cước có tên: => Tên Tống Văn Sơ
+TTHCM-C3-021(pdf-500) <-> TTHCM-C3-055(pdf-500) [sw=0.568 sa=0.502 sc=0.696 sj=0.857 aj=0.333 qo=0.0]
+  1: Giải phóng dân tộc theo Tư tưởng Hồ Chí Minh, xét về thực chất là: => Đánh đổ ách áp bức, thống trị của đế quốc, thực dân
+  2: Giải phóng dân tộc theo Hồ Chí Minh thực chất là: => Đánh đổ ách áp bức của đế quốc, thực dân; lập nhà nước dân tộc độc lập và tự do chọn con đường phát triển hợp xu thế thời đại
+TTHCM-C3-024(pdf-500) <-> TTHCM-C3-089(generated) [sw=0.343 sa=0.565 sc=0.415 sj=0.286 aj=0.727 qo=0.0]
+  1: Theo Hồ Chí Minh, hình thức bạo lực trong cách mạng giải phóng dân tộc là: => Kết hợp giữa đấu tranh chính trị với đấu tranh vũ trang
+  2: Hai lực lượng và hai hình thức đấu tranh cơ bản cấu thành **bạo lực cách mạng của quần chúng** theo Hồ Chí Minh là gì? => Lực lượng chính trị với lực lượng vũ trang; kết hợp đấu tranh chính trị với đấu tranh vũ trang
+TTHCM-C2-042(pdf-500) <-> TTHCM-C2-068(pdf-500) [sw=0.5 sa=0.563 sc=0.608 sj=0.5 aj=0.75 qo=0.0]
+  1: Hồ Chí Minh về nước trực tiếp lãnh đạo phong trào cách mạng từ ngày, tháng, năm nào? => Ngày 28/01/1941
+  2: Sau hành trình tìm đường cứu nước, Bác Hồ về nước trực tiếp lãnh đạo cách mạng Việt Nam vào ngày tháng năm nào? => 28/01/1941
+TTHCM-C2-047(pdf-500) <-> TTHCM-C3-009(pdf-500) [sw=0.561 sa=0.506 sc=0.641 sj=0.481 aj=0.0 qo=0.0]
+  1: Một trong những nội dung cơ bản của bản Yêu sách của nhân dân An Nam do Nguyễn Ái Quốc gửi đến Hội nghị Vécxây (Pháp) là đòi: => Các quyền tự do, dân chủ cho nhân dân
+  2: Khi viết bản “Yêu sách của nhân dân An Nam” gửi đến Hội nghị Vécxây, Nguyễn Tất Thành lấy tên là gì? => Nguyễn Ái Quốc
+TTHCM-C2-048(pdf-500) <-> TTHCM-C3-009(pdf-500) [sw=0.561 sa=0.475 sc=0.641 sj=0.481 aj=0.0 qo=0.0]
+  1: Một trong những nội dung cơ bản của bản Yêu sách của nhân dân An Nam do Nguyễn Ái Quốc gửi đến Hội nghị Vécxây (Pháp) là đòi: => Bình đẳng về chế độ pháp lý cho nhân dân
+  2: Khi viết bản “Yêu sách của nhân dân An Nam” gửi đến Hội nghị Vécxây, Nguyễn Tất Thành lấy tên là gì? => Nguyễn Ái Quốc
+TTHCM-C1-014(pdf-500) <-> TTHCM-C1-015(pdf-500) [sw=0.551 sa=0.132 sc=0.643 sj=0.4 aj=0.04 qo=0.0]
+  1: Chọn câu trả lời đúng nhất theo Nghị quyết của UNESCO => Hồ Chí Minh là Anh hùng giải phóng dân tộc, là một nhà văn hóa kiệt xuất của Việt Nam
+  2: Chọn câu trả lời ĐÚNG NHẤT. => Cùng với chủ nghĩa Mác – Lênin, Tư tưởng Hồ Chí Minh là nền tảng tư tưởng và là kim chỉ nam cho hành động của Đảng ta
+TTHCM-C1-014(pdf-500) <-> TTHCM-C1-017(pdf-500) [sw=0.551 sa=0.108 sc=0.611 sj=0.4 aj=0.0 qo=0.0]
+  1: Chọn câu trả lời đúng nhất theo Nghị quyết của UNESCO => Hồ Chí Minh là Anh hùng giải phóng dân tộc, là một nhà văn hóa kiệt xuất của Việt Nam
+  2: Chọn câu trả lời ĐÚNG NHẤT. Tư tưởng Hồ Chí Minh là: => Kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta
+TTHCM-C1-014(pdf-500) <-> TTHCM-C3-057(pdf-500) [sw=0.551 sa=0.152 sc=0.455 sj=0.4 aj=0.138 qo=0.0]
+  1: Chọn câu trả lời đúng nhất theo Nghị quyết của UNESCO => Hồ Chí Minh là Anh hùng giải phóng dân tộc, là một nhà văn hóa kiệt xuất của Việt Nam
+  2: Chọn phương án trả lời đúng với tư tưởng Hồ Chí Minh: => Cách mạng giải phóng dân tộc ở thuộc địa có khả năng nổ ra và giành thắng lợi trước cách mạng vô sản ở chính quốc
+TTHCM-C4-016(pdf-500) <-> TTHCM-C4-019(pdf-500) [sw=0.41 sa=0.546 sc=0.409 sj=0.25 aj=1.0 qo=0.0]
+  1: “Giặc nội xâm” theo Tư tưởng Hồ Chí Minh là gì? => Tham ô, lãng phí, quan liêu
+  2: Những căn bệnh nào trong bộ máy nhà nước mà Hồ Chí Minh gọi là "giặc nội xâm"? => Tham ô, lãng phí, quan liêu
+TTHCM-C3-021(pdf-500) <-> TTHCM-C3-025(pdf-500) [sw=0.542 sa=0.106 sc=0.655 sj=0.667 aj=0.042 qo=0.0]
+  1: Giải phóng dân tộc theo Tư tưởng Hồ Chí Minh, xét về thực chất là: => Đánh đổ ách áp bức, thống trị của đế quốc, thực dân
+  2: Thực chất của cách mạng giải phóng dân tộc theo Tư tưởng Hồ Chí Minh là: => Xóa bỏ bóc lột và nghèo khổ đưa quần chúng nhân dân lên nắm quyền
+TTHCM-C1-025(pdf-500) <-> TTHCM-C1-058(generated) [sw=0.0 sa=0.541 sc=0.055 sj=0.0 aj=0.25 qo=0.0]
+  1: Nền tảng tư tưởng và kim chỉ nam cho hành động của Đảng và cách mạng Việt Nam là? => Chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh
+  2: Trong nhận thức của Đại hội VII (1991), Tư tưởng Hồ Chí Minh được xác định ra sao trong mối quan hệ với chủ nghĩa Mác – Lênin? => Cùng với chủ nghĩa Mác – Lênin là nền tảng tư tưởng và kim chỉ nam cho hành động của Đảng
+TTHCM-C1-015(pdf-500) <-> TTHCM-C2-022(pdf-500) [sw=0.539 sa=0.109 sc=0.679 sj=0.333 aj=0.04 qo=0.0]
+  1: Chọn câu trả lời ĐÚNG NHẤT. => Cùng với chủ nghĩa Mác – Lênin, Tư tưởng Hồ Chí Minh là nền tảng tư tưởng và là kim chỉ nam cho hành động của Đảng ta
+  2: Chọn câu trả lời ĐÚNG về các giai đoạn hình thành Tư tưởng Hồ Chí Minh? => Từ 1921 đến 1930: Giai đoạn hình thành cơ bản tư tưởng về cách mạng Việt Nam
+TTHCM-C1-017(pdf-500) <-> TTHCM-C2-022(pdf-500) [sw=0.539 sa=0.089 sc=0.702 sj=0.333 aj=0.0 qo=0.0]
+  1: Chọn câu trả lời ĐÚNG NHẤT. Tư tưởng Hồ Chí Minh là: => Kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta
+  2: Chọn câu trả lời ĐÚNG về các giai đoạn hình thành Tư tưởng Hồ Chí Minh? => Từ 1921 đến 1930: Giai đoạn hình thành cơ bản tư tưởng về cách mạng Việt Nam
+TTHCM-C2-022(pdf-500) <-> TTHCM-C3-057(pdf-500) [sw=0.539 sa=0.102 sc=0.596 sj=0.333 aj=0.065 qo=0.0]
+  1: Chọn câu trả lời ĐÚNG về các giai đoạn hình thành Tư tưởng Hồ Chí Minh? => Từ 1921 đến 1930: Giai đoạn hình thành cơ bản tư tưởng về cách mạng Việt Nam
+  2: Chọn phương án trả lời đúng với tư tưởng Hồ Chí Minh: => Cách mạng giải phóng dân tộc ở thuộc địa có khả năng nổ ra và giành thắng lợi trước cách mạng vô sản ở chính quốc
+TTHCM-C3-008(pdf-500) <-> TTHCM-C3-057(pdf-500) [sw=0.0 sa=0.537 sc=0.22 sj=0.0 aj=0.0 qo=0.0]
+  1: Chọn phương án ĐÚNG điền vào dấu ba chấm, Theo Hồ Chí Minh: “Cách mạng giải phóng dân tộc cần chủ động,..., có khả năng giành thắng lợi trước cách mạng vô sản ở chính quốc”: => sáng tạo
+  2: Chọn phương án trả lời đúng với tư tưởng Hồ Chí Minh: => Cách mạng giải phóng dân tộc ở thuộc địa có khả năng nổ ra và giành thắng lợi trước cách mạng vô sản ở chính quốc
+TTHCM-C1-023(pdf-500) <-> TTHCM-C1-025(pdf-500) [sw=0.07 sa=0.536 sc=0.232 sj=0.158 aj=0.0 qo=0.0]
+  1: Tư tưởng Hồ Chí Minh có vị trí như thế nào trong hệ thống tư tưởng của Đảng Cộng sản Việt Nam? => Là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng
+  2: Nền tảng tư tưởng và kim chỉ nam cho hành động của Đảng và cách mạng Việt Nam là? => Chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh
+TTHCM-C2-010(pdf-500) <-> TTHCM-C2-053(pdf-500) [sw=0.534 sa=0.349 sc=0.55 sj=0.429 aj=0.0 qo=0.0]
+  1: Hồ Chí Minh ra đi tìm đường cứu nước vào năm nào? => Năm 1911
+  2: Nguyễn Tất Thành ra đi tìm đường cứu nước lúc bao nhiêu tuổi? => 21 tuổi
+TTHCM-C1-001(pdf-500) <-> TTHCM-C1-025(pdf-500) [sw=0.53 sa=0.494 sc=0.563 sj=0.375 aj=0.0 qo=0.0]
+  1: Đại hội Đại biểu toàn quốc lần thứ mấy của Đảng Cộng sản Việt Nam xác định: “Chủ nghĩa Mác – Lênin, Tư tưởng Hồ Chí Minh là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng”? => Đại hội lần thứ VII
+  2: Nền tảng tư tưởng và kim chỉ nam cho hành động của Đảng và cách mạng Việt Nam là? => Chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh
+TTHCM-C6-022(pdf-500) <-> TTHCM-C6-023(pdf-500) [sw=0.53 sa=0.508 sc=0.647 sj=0.455 aj=0.222 qo=0.0]
+  1: Hồ Chí Minh chỉ rõ “Văn hóa nghệ thuật cũng là một mặt trận” nhằm đề cập đến vấn đề gì sau đây của văn hóa: => Vị trí và vai trò của văn hóa
+  2: Hồ Chí Minh chỉ rõ: “Văn hóa phải gắn liền với lao động sản xuất” nhằm đề cập đến vấn đề gì sau đây của văn hóa: => Xây dựng nền văn hóa
+TTHCM-C2-018(pdf-500) <-> TTHCM-C2-083(generated) [sw=0.529 sa=0.397 sc=0.545 sj=0.389 aj=0.227 qo=0.0]
+  1: Theo Hồ Chí Minh, ưu điểm lớn nhất của chủ nghĩa Tam dân của Tôn Trung Sơn là gì? => Có điểm phù hợp điều kiện thực tế nước ta
+  2: Vì sao chủ nghĩa Tam dân của Tôn Trung Sơn lại được Hồ Chí Minh đánh giá có điểm ưu việt và tiếp thu có chọn lọc? => Vì có yếu tố phù hợp với điều kiện các nước châu Á (dân tộc độc lập, dân quyền tự do, dân sinh hạnh phúc)
+TTHCM-C3-024(pdf-500) <-> TTHCM-C3-068(pdf-500) [sw=0.464 sa=0.527 sc=0.466 sj=0.333 aj=0.667 qo=0.0]
+  1: Theo Hồ Chí Minh, hình thức bạo lực trong cách mạng giải phóng dân tộc là: => Kết hợp giữa đấu tranh chính trị với đấu tranh vũ trang
+  2: Theo Hồ Chí Minh, bạo lực cách mạng là đấu tranh: => Kết hợp vũ trang và chính trị
+TTHCM-C6-003(pdf-500) <-> TTHCM-C6-080(pdf-500) [sw=0.524 sa=0.357 sc=0.864 sj=0.571 aj=0.25 qo=0.0]
+  1: Theo Hồ Chí Minh, mục tiêu của văn hóa giáo dục là: => Đào tạo con người tốt, công dân hữu ích, phát triển toàn diện và phát huy năng lực sẵn có của người học
+  2: Theo Hồ Chí Minh, mục tiêu của giáo dục là gì? => Đào tạo những con người tốt, những cán bộ tốt
+TTHCM-C1-003(pdf-500) <-> TTHCM-C1-027(generated) [sw=0.133 sa=0.519 sc=0.21 sj=0.217 aj=0.429 qo=0.0]
+  1: Chọn phương án đúng điền vào dấu ba chấm “Tư tưởng Hồ Chí Minh là một … về những vấn đề cơ bản của cách mạng Việt Nam”. => Hệ thống quan điểm toàn diện và sâu sắc
+  2: Trong định nghĩa Tư tưởng Hồ Chí Minh của Đại hội XI (2011), cụm từ nào phản ánh trực tiếp bản chất khoa học, cách mạng và phạm vi vấn đề? => Hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của cách mạng Việt Nam
+TTHCM-C1-003(pdf-500) <-> TTHCM-C1-040(generated) [sw=0.0 sa=0.517 sc=0.087 sj=0.0 aj=0.429 qo=0.0]
+  1: Chọn phương án đúng điền vào dấu ba chấm “Tư tưởng Hồ Chí Minh là một … về những vấn đề cơ bản của cách mạng Việt Nam”. => Hệ thống quan điểm toàn diện và sâu sắc
+  2: Trong các nhận định sau về trật tự nội hàm khái niệm Tư tưởng Hồ Chí Minh (Đại hội XI), nhận định nào DIỄN ĐẠT CHUẨN XÁC nhất? => Hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của cách mạng Việt Nam
+TTHCM-C6-090(pdf-500) <-> TTHCM-C6-091(pdf-500) [sw=0.517 sa=0.193 sc=0.478 sj=0.5 aj=0.0 qo=0.0]
+  1: Hồ Chí Minh đề cập đến đạo đức trong những quan hệ nào sau đây? => Đối với mình, đối với người và đối với việc
+  2: Tác phẩm đầu tiên Hồ Chí Minh đề cập đến đạo đức là: => Tác phẩm Đường Kách mệnh
+TTHCM-C6-012(pdf-500) <-> TTHCM-C6-013(pdf-500) [sw=0.515 sa=0.402 sc=0.645 sj=0.417 aj=0.0 qo=0.0]
+  1: Điền vào chỗ trống để hoàn thiện câu nói của Hồ Chí Minh: “Văn hóa nghệ thuật … một mặt trận”. => cũng là
+  2: Điền vào chỗ trống để hoàn thiện câu nói của Hồ Chí Minh: “Văn hóa … cho quốc dân đi”. => phải soi đường
+TTHCM-C6-039(pdf-500) <-> TTHCM-C6-041(pdf-500) [sw=0.515 sa=0.16 sc=0.608 sj=0.438 aj=0.037 qo=0.0]
+  1: Luận điểm về đạo đức nào sau đây được Hồ Chí Minh thể hiện trong tác phẩm “Sửa đổi lối làm việc”? => Đem lòng chí công vô tư đối với người, với việc; đối nghịch với chí công vô tư là dĩ công vi tư cần chống lại
+  2: Luận điểm về đạo đức nào sau đây được Hồ Chí Minh thể hiện trong tác phẩm “Cần, Kiệm, Liêm, Chính”? => Việc thiện dù nhỏ cũng làm, việc ác dù nhỏ cũng tránh; có lợi cho mình mà hại cho nước thì quyết không làm
+TTHCM-C3-007(pdf-500) <-> TTHCM-C3-066(pdf-500) [sw=0.345 sa=0.504 sc=0.35 sj=0.235 aj=0.0 qo=0.0]
+  1: Hồ Chí Minh khẳng định độc lập, tự do là quyền thiêng liêng, bất khả xâm phạm của tất cả các dân tộc vào thời gian nào? => Trong Cách mạng Tháng Tám, trong kháng chiến chống Pháp, trong kháng chiến chống Mỹ
+  2: Theo Hồ Chí Minh, độc lập, tự do là: => Quyền thiêng liêng và bất khả xâm phạm của mọi dân tộc
+TTHCM-C3-003(pdf-500) <-> TTHCM-C3-023(pdf-500) [sw=0.502 sa=0.368 sc=0.621 sj=0.588 aj=0.0 qo=0.0]
+  1: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi phải đi theo con đường cách mạng nào? => Cách mạng vô sản
+  2: Cách mạng giải phóng dân tộc muốn thắng lợi phải có sự lãnh đạo của: => Đảng của giai cấp công nhân
+TTHCM-C1-014(pdf-500) <-> TTHCM-C1-016(pdf-500) [sw=0.183 sa=0.501 sc=0.345 sj=0.13 aj=0.0 qo=0.0]
+  1: Chọn câu trả lời đúng nhất theo Nghị quyết của UNESCO => Hồ Chí Minh là Anh hùng giải phóng dân tộc, là một nhà văn hóa kiệt xuất của Việt Nam
+  2: Tổ chức UNESCO ra Nghị quyết công nhận Hồ Chí Minh là anh hùng giải phóng dân tộc Việt Nam và nhà văn hóa kiệt xuất vào năm nào? => Năm 1987
+TTHCM-C3-003(pdf-500) <-> TTHCM-C3-086(generated) [sw=0.5 sa=0.426 sc=0.513 sj=0.455 aj=0.2 qo=0.0]
+  1: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi phải đi theo con đường cách mạng nào? => Cách mạng vô sản
+  2: Vì sao Hồ Chí Minh khẳng định cách mạng giải phóng dân tộc ở Việt Nam **tất yếu** phải đi theo con đường cách mạng vô sản? => Vì con đường phong kiến và dân chủ tư sản đều thất bại; chỉ cách mạng vô sản mới giải phóng triệt để dân tộc và nhân dân
+TTHCM-C3-016(pdf-500) <-> TTHCM-C3-023(pdf-500) [sw=0.478 sa=0.27 sc=0.648 sj=0.667 aj=0.0 qo=0.0]
+  1: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi cần phải: => Được tiến hành một cách chủ động và sáng tạo
+  2: Cách mạng giải phóng dân tộc muốn thắng lợi phải có sự lãnh đạo của: => Đảng của giai cấp công nhân
+TTHCM-C3-023(pdf-500) <-> TTHCM-C3-065(pdf-500) [sw=0.478 sa=0.226 sc=0.648 sj=0.667 aj=0.0 qo=0.0]
+  1: Cách mạng giải phóng dân tộc muốn thắng lợi phải có sự lãnh đạo của: => Đảng của giai cấp công nhân
+  2: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi cần phải: => Dùng bạo lực cách mạng, kết hợp lực lượng chính trị và vũ trang
+TTHCM-C1-005(pdf-500) <-> TTHCM-C1-022(pdf-500) [sw=0.414 sa=0.473 sc=0.791 sj=0.571 aj=0.538 qo=0.0]
+  1: Đối tượng nghiên cứu của môn học Tư tưởng Hồ Chí Minh là gì? => Hệ thống quan điểm và quá trình “hiện thực hóa” những quan điểm của Chủ tịch Hồ Chí Minh
+  2: Đối tượng của môn tư tưởng Hồ Chí Minh là gì? => Hệ thống quan điểm về cách mạng Việt Nam và quá trình Đảng hiện thực hóa trong thực tiễn
+TTHCM-C2-005(pdf-500) <-> TTHCM-C2-024(pdf-500) [sw=0.465 sa=0.274 sc=0.803 sj=0.562 aj=0.0 qo=0.0]
+  1: Tìm phương án SAI. Một trong những nguồn gốc của Tư tưởng Hồ Chí Minh là tiếp thu văn hóa phương Đông. Cụ thể là: => Kế thừa giá trị văn hóa tiến bộ thời kỳ Phục hưng
+  2: Tìm phương án SAI. Một trong những nguồn gốc hình thành Tư tưởng Hồ Chí Minh là sự tiếp thu tinh hoa văn hóa phương Tây. Cụ thể là: => Tiếp thu những mặt tích cực của Nho giáo
+TTHCM-C5-003(pdf-500) <-> TTHCM-C5-006(pdf-500) [sw=0.462 sa=0.352 sc=0.716 sj=0.667 aj=0.0 qo=0.0]
+  1: Mặt trận Tổ quốc Việt Nam được thành lập vào thời gian nào? => 1955
+  2: Mặt trận Việt Nam độc lập đồng minh (Việt Minh) được thành lập vào thời gian nào? => 19/5/1941
+TTHCM-C3-017(pdf-500) <-> TTHCM-C3-064(pdf-500) [sw=0.396 sa=0.243 sc=0.529 sj=0.615 aj=0.0 qo=0.0]
+  1: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc có thể bùng nổ và thắng lợi: => Trước khi cách mạng vô sản ở chính quốc thắng lợi
+  2: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn thắng lợi phải: => Có Đảng của giai cấp công nhân lãnh đạo
+TTHCM-C3-061(pdf-500) <-> TTHCM-C5-011(pdf-500) [sw=0.385 sa=0.153 sc=0.583 sj=0.615 aj=0.0 qo=0.0]
+  1: Theo Hồ Chí Minh, cách mạng giải phóng dân tộc là sự nghiệp đoàn kết của: => Toàn dân, trên cơ sở liên minh công - nông
+  2: Theo Hồ Chí Minh, đại đoàn kết dân tộc có ý nghĩa thế nào trong sự nghiệp cách mạng? => Là vấn đề có ý nghĩa chiến lược
+TTHCM-C3-038(pdf-500) <-> TTHCM-C3-075(pdf-500) [sw=0.376 sa=0.207 sc=0.617 sj=0.583 aj=0.083 qo=0.0]
+  1: Theo Hồ Chí Minh, đặc trưng cơ bản của xã hội xã hội chủ nghĩa về chính trị là: => Xã hội do nhân dân làm chủ mọi mặt
+  2: Theo Hồ Chí Minh, đặc trưng nổi bật về chính trị của chủ nghĩa xã hội là gì? => Thực hiện một nền dân chủ triệt để
+TTHCM-C3-057(pdf-500) <-> TTHCM-C5-009(pdf-500) [sw=0 sa=0.015 sc=0.754 sj=0.0 aj=0.088 qo=0.0]
+  1: Chọn phương án trả lời đúng với tư tưởng Hồ Chí Minh: => Cách mạng giải phóng dân tộc ở thuộc địa có khả năng nổ ra và giành thắng lợi trước cách mạng vô sản ở chính quốc
+  2: Chọn phương án ĐÚNG với Tư tưởng Hồ Chí Minh: => Đảng Cộng sản Việt Nam vừa là thành viên, vừa là lực lượng lãnh đạo Mặt trận Dân tộc thống nhất.

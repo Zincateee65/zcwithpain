@@ -165,7 +165,7 @@ body:not(.atmo-active) .atmo-page-backdrop,
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(11, 16, 21, 0.52) 0%, rgba(16, 21, 26, 0.22) 54%, rgba(20, 29, 37, 0.28) 100%);
+    linear-gradient(180deg, rgba(6, 10, 16, 0.56) 0%, rgba(10, 16, 22, 0.24) 54%, rgba(12, 20, 28, 0.30) 100%);
 }
 
 .atmo-bg-aurora {
@@ -179,7 +179,7 @@ body:not(.atmo-active) .atmo-page-backdrop,
   height: 48vh;
   top: -10vh;
   right: -8vw;
-  background: radial-gradient(ellipse at center, rgba(127, 161, 179, 0.10) 0%, rgba(84, 122, 144, 0.04) 52%, transparent 76%);
+  background: radial-gradient(ellipse at center, rgba(58, 178, 214, 0.08) 0%, rgba(36, 104, 144, 0.035) 52%, transparent 76%);
 }
 
 .atmo-bg-aurora-2 {
@@ -187,7 +187,7 @@ body:not(.atmo-active) .atmo-page-backdrop,
   height: 48vh;
   bottom: 2vh;
   left: -12vw;
-  background: radial-gradient(ellipse at center, rgba(124, 194, 164, 0.05) 0%, rgba(127, 161, 179, 0.03) 52%, transparent 76%);
+  background: radial-gradient(ellipse at center, rgba(46, 216, 168, 0.05) 0%, rgba(44, 118, 148, 0.025) 52%, transparent 76%);
 }
 
 .atmo-bg-aurora-3 {
@@ -195,7 +195,7 @@ body:not(.atmo-active) .atmo-page-backdrop,
   height: 40vh;
   top: 18vh;
   right: -10vw;
-  background: radial-gradient(ellipse at center, rgba(189, 210, 223, 0.06) 0%, rgba(94, 128, 146, 0.03) 56%, transparent 78%);
+  background: radial-gradient(ellipse at center, rgba(132, 204, 232, 0.05) 0%, rgba(46, 112, 144, 0.025) 56%, transparent 78%);
 }
 
 .atmo-bg-vignette {
@@ -329,7 +329,7 @@ body.atmo-active .subject-card:hover {
   --selection-bg: rgba(127, 161, 179, 0.32);
   --selection-text: #f5f9fc;
 
-  --atmo-hero-bg: #0d1217;
+  --atmo-hero-bg: #05080d;
   --atmo-eyebrow: #8eb2c6;
   --atmo-pill-bg: #1a242d;
   --atmo-pill-border: rgba(142, 178, 198, 0.32);
@@ -347,14 +347,14 @@ body.atmo-active .subject-card:hover {
   --atmo-study-card-bg: rgba(23, 30, 37, 0.94);
   --atmo-ambient-study-opacity: 0.52;
 
-  --atmo-sky-star-1: #e4edf3;
-  --atmo-sky-star-2: #bdd2df;
-  --atmo-sky-star-3: #e6d7bc;
-  --atmo-sky-star-4: #9bbcc9;
-  --atmo-sky-aurora-1: 127, 161, 179;
-  --atmo-sky-aurora-2: 124, 194, 164;
-  --atmo-sky-meteor-tail: 164, 198, 218;
-  --atmo-sky-meteor-core: #f4f9fc;
+  --atmo-sky-star-1: #ffffff;
+  --atmo-sky-star-2: #bfe6ff;
+  --atmo-sky-star-3: #f7dfaa;
+  --atmo-sky-star-4: #7ae8c4;
+  --atmo-sky-aurora-1: 58, 178, 214;
+  --atmo-sky-aurora-2: 46, 216, 168;
+  --atmo-sky-meteor-tail: 132, 214, 252;
+  --atmo-sky-meteor-core: #ffffff;
 }
 
 [data-theme="dark"] body.atmo-active .topbar {
@@ -406,8 +406,8 @@ body.atmo-active #view-subjects .lobby-masthead {
 }
 
 [data-theme="dark"] body.atmo-active #view-subjects .lobby-masthead {
-  border-color: var(--border-strong);
-  box-shadow: var(--atmo-shadow-hero), inset 0 1px 0 rgba(189, 210, 223, 0.10);
+  border-color: rgba(142, 178, 198, 0.28);
+  box-shadow: 0 18px 42px rgba(3, 6, 10, 0.62), inset 0 1px 0 rgba(212, 232, 245, 0.14);
 }
 
 body.atmo-active #view-subjects .lobby-masthead-top {

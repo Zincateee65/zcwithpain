@@ -97,20 +97,20 @@
     });
     svgEl('path', {
       d: 'M 0 132 L 140 112 L 265 128 L 420 94 L 570 122 L 735 86 L 905 114 L 1060 84 L 1225 110 L 1360 90 L 1440 106 L 1440 200 L 0 200 Z',
-      fill: '#141c24',
-      opacity: '0.68'
+      fill: '#0d141c',
+      opacity: '0.72'
     }, svg);
     svgEl('path', {
       d: 'M 0 132 L 140 112 L 265 128 L 420 94 L 570 122 L 735 86 L 905 114 L 1060 84 L 1225 110 L 1360 90 L 1440 106',
       fill: 'none',
-      stroke: '#647a8c',
+      stroke: '#7898ad',
       'stroke-width': '1.0',
-      opacity: '0.28'
+      opacity: '0.30'
     }, svg);
     svgEl('path', {
       d: 'M 0 158 L 195 136 L 345 150 L 515 124 L 690 146 L 860 122 L 1030 142 L 1195 120 L 1350 140 L 1440 132 L 1440 200 L 0 200 Z',
-      fill: '#0d1218',
-      opacity: '0.88'
+      fill: '#080d13',
+      opacity: '0.90'
     }, svg);
     return svg;
   }

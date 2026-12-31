@@ -23,30 +23,30 @@
   'use strict';
 
   var TWO_PI = Math.PI * 2;
-  var STAR_COLORS = ['#e4edf3', '#bdd2df', '#e6d7bc', '#9bbcc9', '#c7d8e2', '#d9bf9a'];
+  var STAR_COLORS = ['#ffffff', '#bfe6ff', '#f7dfaa', '#7ae8c4', '#e4f2fc', '#ebd092'];
   var skyPal = {
-    star1: '#e4edf3',
-    star2: '#bdd2df',
-    star3: '#e6d7bc',
-    star4: '#9bbcc9',
-    aurora1: '127, 161, 179',
-    aurora2: '124, 194, 164',
-    meteorTail: '164, 198, 218',
-    meteorCore: '#f4f9fc',
+    star1: '#ffffff',
+    star2: '#bfe6ff',
+    star3: '#f7dfaa',
+    star4: '#7ae8c4',
+    aurora1: '58, 178, 214',
+    aurora2: '46, 216, 168',
+    meteorTail: '132, 214, 252',
+    meteorCore: '#ffffff',
     sig: ''
   };
 
   function readSkyPalette() {
     if (!document.body || typeof global.getComputedStyle !== 'function') return skyPal;
     var cs = global.getComputedStyle(document.body);
-    var s1 = (cs.getPropertyValue('--atmo-sky-star-1') || '').trim() || '#e4edf3';
-    var s2 = (cs.getPropertyValue('--atmo-sky-star-2') || '').trim() || '#bdd2df';
-    var s3 = (cs.getPropertyValue('--atmo-sky-star-3') || '').trim() || '#e6d7bc';
-    var s4 = (cs.getPropertyValue('--atmo-sky-star-4') || '').trim() || '#9bbcc9';
-    var a1 = (cs.getPropertyValue('--atmo-sky-aurora-1') || '').trim() || '127, 161, 179';
-    var a2 = (cs.getPropertyValue('--atmo-sky-aurora-2') || '').trim() || '124, 194, 164';
-    var mt = (cs.getPropertyValue('--atmo-sky-meteor-tail') || '').trim() || '164, 198, 218';
-    var mc = (cs.getPropertyValue('--atmo-sky-meteor-core') || '').trim() || '#f4f9fc';
+    var s1 = (cs.getPropertyValue('--atmo-sky-star-1') || '').trim() || '#ffffff';
+    var s2 = (cs.getPropertyValue('--atmo-sky-star-2') || '').trim() || '#bfe6ff';
+    var s3 = (cs.getPropertyValue('--atmo-sky-star-3') || '').trim() || '#f7dfaa';
+    var s4 = (cs.getPropertyValue('--atmo-sky-star-4') || '').trim() || '#7ae8c4';
+    var a1 = (cs.getPropertyValue('--atmo-sky-aurora-1') || '').trim() || '58, 178, 214';
+    var a2 = (cs.getPropertyValue('--atmo-sky-aurora-2') || '').trim() || '46, 216, 168';
+    var mt = (cs.getPropertyValue('--atmo-sky-meteor-tail') || '').trim() || '132, 214, 252';
+    var mc = (cs.getPropertyValue('--atmo-sky-meteor-core') || '').trim() || '#ffffff';
     var sig = [s1, s2, s3, s4, a1, a2, mt, mc].join('|');
     if (sig !== skyPal.sig) {
       skyPal.star1 = s1;
@@ -58,7 +58,7 @@
       skyPal.meteorTail = mt;
       skyPal.meteorCore = mc;
       skyPal.sig = sig;
-      STAR_COLORS = [s1, '#f4f9fc', s2, s3, s4, '#d9bf9a'];
+      STAR_COLORS = [s1, '#f4f9fc', s2, s3, s4, '#ebd092'];
       sprites.ready = false;
     }
     return skyPal;
@@ -172,12 +172,12 @@
     var c = makeOffscreen(w, h);
     var cx = c.getContext('2d');
     var puffs = [
-      [0.18, 0.70, 0.30, 0.32, '44, 64, 80', 0.18],
-      [0.38, 0.54, 0.32, 0.30, '72, 102, 122', 0.16],
-      [0.56, 0.40, 0.30, 0.28, '94, 128, 146', 0.15],
-      [0.74, 0.28, 0.26, 0.26, '92, 148, 134', 0.12],
-      [0.88, 0.18, 0.22, 0.22, '142, 178, 198', 0.12],
-      [0.48, 0.46, 0.18, 0.16, '189, 210, 223', 0.10]
+      [0.18, 0.70, 0.30, 0.32, '30, 58, 92', 0.18],
+      [0.38, 0.54, 0.32, 0.30, '42, 108, 146', 0.18],
+      [0.56, 0.40, 0.30, 0.28, '50, 148, 176', 0.16],
+      [0.74, 0.28, 0.26, 0.26, '44, 186, 156', 0.15],
+      [0.88, 0.18, 0.22, 0.22, '124, 194, 228', 0.14],
+      [0.48, 0.46, 0.18, 0.16, '188, 230, 248', 0.12]
     ];
     for (var i = 0; i < puffs.length; i++) {
       var pf = puffs[i];
@@ -200,15 +200,15 @@
   function ensureSprites() {
     readSkyPalette();
     if (sprites.ready) return;
-    sprites.starIce = buildStarGlow(36, 'rgba(244,249,252,0.96)', 'rgba(189,210,223,0.52)', 'rgba(127,161,179,0.12)');
-    sprites.starGold = buildStarGlow(36, 'rgba(252,248,238,0.96)', 'rgba(221,184,116,0.48)', 'rgba(199,168,126,0.10)');
-    sprites.starMoon = buildStarGlow(36, 'rgba(242,248,252,0.96)', 'rgba(155,188,201,0.52)', 'rgba(84,122,144,0.12)');
-    sprites.starBrass = buildStarGlow(36, 'rgba(242,250,248,0.96)', 'rgba(124,194,164,0.44)', 'rgba(90,146,138,0.10)');
-    sprites.fireflyWarm = buildStarGlow(32, 'rgba(252,246,222,0.94)', 'rgba(221,184,116,0.48)', 'rgba(199,168,126,0.10)');
-    sprites.fireflyGold = buildStarGlow(32, 'rgba(232,248,242,0.94)', 'rgba(124,194,164,0.44)', 'rgba(90,146,138,0.10)');
-    sprites.cometComa = buildCometComa(64, 'rgba(236,248,252,0.96)', 'rgba(142,178,198,0.48)', 'rgba(72,112,136,0.16)');
-    sprites.cometGold = buildCometComa(52, 'rgba(252,246,232,0.94)', 'rgba(217,191,154,0.46)', 'rgba(127,161,179,0.12)');
-    sprites.cometMoon = buildCometComa(52, 'rgba(236,248,252,0.94)', 'rgba(142,178,198,0.48)', 'rgba(72,112,136,0.14)');
+    sprites.starIce = buildStarGlow(36, 'rgba(255,255,255,0.98)', 'rgba(176,226,255,0.64)', 'rgba(78,166,224,0.16)');
+    sprites.starGold = buildStarGlow(36, 'rgba(255,252,238,0.98)', 'rgba(245,216,148,0.58)', 'rgba(196,162,104,0.14)');
+    sprites.starMoon = buildStarGlow(36, 'rgba(244,251,255,0.98)', 'rgba(136,204,244,0.62)', 'rgba(64,136,196,0.16)');
+    sprites.starBrass = buildStarGlow(36, 'rgba(240,255,250,0.98)', 'rgba(84,226,184,0.54)', 'rgba(46,166,196,0.14)');
+    sprites.fireflyWarm = buildStarGlow(32, 'rgba(255,250,218,0.98)', 'rgba(242,207,126,0.58)', 'rgba(196,168,118,0.12)');
+    sprites.fireflyGold = buildStarGlow(32, 'rgba(232,255,248,0.96)', 'rgba(92,226,186,0.56)', 'rgba(48,176,206,0.14)');
+    sprites.cometComa = buildCometComa(64, 'rgba(238,254,255,0.98)', 'rgba(66,222,190,0.60)', 'rgba(62,148,214,0.20)');
+    sprites.cometGold = buildCometComa(52, 'rgba(255,250,232,0.96)', 'rgba(242,208,136,0.56)', 'rgba(116,178,224,0.16)');
+    sprites.cometMoon = buildCometComa(52, 'rgba(236,250,255,0.96)', 'rgba(78,216,200,0.56)', 'rgba(68,144,210,0.18)');
     sprites.nebulaBand = buildNebulaBand(320, 140);
     sprites.cloudWisp = buildNocturnalCloudWisp(240, 64);
     sprites.ready = true;
@@ -705,24 +705,24 @@
        continuous moonlight azure -> twilight sapphire -> midnight-indigo gradient
        with subtle warm antique starlight shimmer, tapering seamlessly to alpha 0. */
   var VOLUMETRIC_SHELLS_PRIMARY = [
-    { d: 1.15, u: 1.18, rgb: '58, 88, 108',   a: 0.068, fp: 0.0 },
-    { d: 0.94, u: 0.92, rgb: '84, 122, 144',  a: 0.082, fp: 0.45 },
-    { d: 0.74, u: 0.68, rgb: '110, 148, 168', a: 0.092, fp: 0.90 },
-    { d: 0.56, u: 0.46, rgb: '127, 161, 179', a: 0.098, fp: 1.35 },
-    { d: 0.40, u: 0.28, rgb: '108, 168, 152', a: 0.092, fp: 1.80 },
-    { d: 0.26, u: 0.16, rgb: '124, 194, 164', a: 0.078, fp: 2.25 },
-    { d: 0.14, u: 0.08, rgb: '189, 214, 224', a: 0.056, fp: 2.65 },
-    { d: 1.06, u: 0.50, rgb: '127, 161, 179', a: 0.044, fp: 3.10 }
+    { d: 1.15, u: 1.18, rgb: '32, 92, 138',   a: 0.074, fp: 0.0 },
+    { d: 0.94, u: 0.92, rgb: '44, 132, 178',  a: 0.096, fp: 0.45 },
+    { d: 0.74, u: 0.68, rgb: '54, 176, 214',  a: 0.118, fp: 0.90 },
+    { d: 0.56, u: 0.46, rgb: '46, 206, 186',  a: 0.128, fp: 1.35 },
+    { d: 0.40, u: 0.28, rgb: '42, 224, 168',  a: 0.124, fp: 1.80 },
+    { d: 0.26, u: 0.16, rgb: '116, 242, 206', a: 0.096, fp: 2.25 },
+    { d: 0.14, u: 0.08, rgb: '198, 250, 236', a: 0.068, fp: 2.65 },
+    { d: 1.06, u: 0.50, rgb: '54, 176, 214',  a: 0.048, fp: 3.10 }
   ];
 
   var VOLUMETRIC_SHELLS_UPPER = [
-    { d: 1.12, u: 1.18, rgb: '58, 88, 108',   a: 0.064, fp: 0.30 },
-    { d: 0.88, u: 0.90, rgb: '84, 122, 144',  a: 0.076, fp: 0.75 },
-    { d: 0.68, u: 0.64, rgb: '110, 148, 168', a: 0.084, fp: 1.20 },
-    { d: 0.50, u: 0.40, rgb: '127, 161, 179', a: 0.082, fp: 1.65 },
-    { d: 0.34, u: 0.23, rgb: '108, 168, 152', a: 0.070, fp: 2.10 },
-    { d: 0.20, u: 0.11, rgb: '189, 210, 223', a: 0.052, fp: 2.50 },
-    { d: 1.02, u: 0.46, rgb: '94, 128, 146',  a: 0.036, fp: 2.95 }
+    { d: 1.12, u: 1.18, rgb: '28, 84, 130',   a: 0.070, fp: 0.30 },
+    { d: 0.88, u: 0.90, rgb: '46, 128, 176',  a: 0.092, fp: 0.75 },
+    { d: 0.68, u: 0.64, rgb: '62, 172, 214',  a: 0.106, fp: 1.20 },
+    { d: 0.50, u: 0.40, rgb: '52, 204, 188',  a: 0.106, fp: 1.65 },
+    { d: 0.34, u: 0.23, rgb: '64, 222, 174',  a: 0.090, fp: 2.10 },
+    { d: 0.20, u: 0.11, rgb: '156, 244, 220', a: 0.064, fp: 2.50 },
+    { d: 1.02, u: 0.46, rgb: '44, 132, 178',  a: 0.040, fp: 2.95 }
   ];
 
   // Reusable scratch buffers for zero per-frame garbage pressure
@@ -840,13 +840,13 @@
       var xBase = isDesktopHero ? (w * 0.34) : -w * 0.04;
       var spanW = isDesktopHero ? (w * 0.70) : (w * 1.08);
 
-      // Soft Slate-Teal & muted sage horizon airglow
+      // Soft Arctic Emerald -> Cyan horizon airglow
       var hg = ctx.createLinearGradient(0, h * 0.44, 0, h * 0.80);
-      hg.addColorStop(0, 'rgba(16, 21, 26, 0)');
-      hg.addColorStop(0.50, 'rgba(' + skyPal.aurora2 + ', 0.036)');
-      hg.addColorStop(0.76, 'rgba(' + skyPal.aurora1 + ', 0.052)');
-      hg.addColorStop(0.92, 'rgba(189, 210, 223, 0.030)');
-      hg.addColorStop(1, 'rgba(11, 16, 21, 0.01)');
+      hg.addColorStop(0, 'rgba(8, 14, 22, 0)');
+      hg.addColorStop(0.50, 'rgba(' + skyPal.aurora2 + ', 0.042)');
+      hg.addColorStop(0.76, 'rgba(' + skyPal.aurora1 + ', 0.056)');
+      hg.addColorStop(0.92, 'rgba(176, 226, 248, 0.032)');
+      hg.addColorStop(1, 'rgba(6, 10, 15, 0.01)');
       ctx.globalAlpha = 1;
       ctx.fillStyle = hg;
       ctx.fillRect(xBase - w * 0.04, h * 0.44, spanW + w * 0.08, h * 0.36);
@@ -1159,23 +1159,23 @@
     var tailX = m.x - ux * m.len;
     var tailY = m.y - uy * m.len;
 
-    // Outer soft slate-teal meteor glow
+    // Outer luminous ice-cyan / warm-gold meteor glow
     var glowGrad = ctx.createLinearGradient(tailX, tailY, m.x, m.y);
     glowGrad.addColorStop(0, 'rgba(' + skyPal.meteorTail + ', 0)');
-    glowGrad.addColorStop(0.62, m.colorMode === 1 ? 'rgba(221, 184, 116, 0.32)' : (m.colorMode === 2 ? 'rgba(142, 178, 198, 0.36)' : 'rgba(189, 210, 223, 0.32)'));
-    glowGrad.addColorStop(1, 'rgba(244, 249, 252, 0.78)');
-    ctx.globalAlpha = alpha * 0.82;
+    glowGrad.addColorStop(0.62, m.colorMode === 1 ? 'rgba(242, 207, 126, 0.42)' : (m.colorMode === 2 ? 'rgba(124, 208, 248, 0.44)' : 'rgba(176, 226, 255, 0.38)'));
+    glowGrad.addColorStop(1, 'rgba(255, 255, 255, 0.88)');
+    ctx.globalAlpha = alpha * 0.90;
     ctx.strokeStyle = glowGrad;
-    ctx.lineWidth = m.width * (m.tier === 2 ? 2.6 : 2.1);
+    ctx.lineWidth = m.width * (m.tier === 2 ? 3.0 : 2.4);
     ctx.beginPath();
     ctx.moveTo(tailX, tailY);
     ctx.lineTo(m.x, m.y);
     ctx.stroke();
 
-    // Hot silver core
+    // Hot white core
     var grad = ctx.createLinearGradient(tailX, tailY, m.x, m.y);
     grad.addColorStop(0, 'rgba(' + skyPal.meteorTail + ', 0)');
-    grad.addColorStop(0.55, m.colorMode === 1 ? 'rgba(230, 215, 188, 0.68)' : (m.colorMode === 2 ? 'rgba(189, 210, 223, 0.70)' : 'rgba(184, 206, 220, 0.64)'));
+    grad.addColorStop(0.55, m.colorMode === 1 ? 'rgba(247, 223, 164, 0.76)' : (m.colorMode === 2 ? 'rgba(188, 232, 255, 0.78)' : 'rgba(196, 234, 255, 0.72)'));
     grad.addColorStop(1, skyPal.meteorCore);
     ctx.globalAlpha = alpha;
     ctx.strokeStyle = grad;
@@ -1402,7 +1402,7 @@
         }
 
         var env = prog < 0.14 ? (prog / 0.14) : (prog > 0.66 ? (1 - prog) / 0.34 : 1);
-        var mAlpha = Math.max(0, env) * (isHero ? 0.90 : (isStudy ? 0.58 : 0.78));
+        var mAlpha = Math.max(0, env) * (isHero ? 0.95 : (isStudy ? 0.56 : 0.84));
         if (isDesktopHero && m.x < w * 0.46) {
           mAlpha *= Math.max(0, (m.x - w * 0.32) / (w * 0.14));
         }

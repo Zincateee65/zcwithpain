@@ -1,0 +1,386 @@
+[
+  {
+    "id": "POLI202-CL01",
+    "topic": "chuong1",
+    "title": "Kiên định nền tảng tư tưởng và đồng bộ các nhiệm vụ chiến lược",
+    "note": "Giữ nguyên ngữ liệu Đại hội XIII. Rút gọn 4 câu từ 20–32 từ xuống 9–14 từ, đẩy cụm chung lên stem, phá khuôn câu dẫn mòn, tái phân tầng 1 TH -> 2 VD -> 1 VDC.",
+    "questions": [
+      {
+        "id": "POLI202-CL01-Q1",
+        "cognitiveLevel": "thong-hieu",
+        "difficulty": 2,
+        "question": "Cụm “kiên định và vận dụng, phát triển sáng tạo” ở câu `(1)` gắn với nguyên tắc phương pháp luận nào?",
+        "options": [
+          "Kế thừa giá trị gốc gắn phát triển sáng tạo",
+          "Thống nhất lý luận khoa học với tổng kết thực tiễn",
+          "Lịch sử – cụ thể gắn bối cảnh từng thời kỳ",
+          "Toàn diện và hệ thống bao quát nhiều lĩnh vực"
+        ],
+        "answer": 0,
+        "explanation": "Câu `(1)` nhấn vào việc giữ vững nền tảng đồng thời làm mới theo thời cuộc, khớp trực tiếp nguyên tắc kế thừa và phát triển. Ba phương án còn lại đều là nguyên tắc đúng của Chương I nhưng khác trục phân tích."
+      },
+      {
+        "id": "POLI202-CL01-Q2",
+        "cognitiveLevel": "van-dung",
+        "difficulty": 3,
+        "question": "Việc câu `(3)` đặt song hành bốn trụ cột phát triển đòi hỏi cách hiểu nào?",
+        "options": [
+          "Cân bằng nội lực dân tộc với hợp tác quốc tế",
+          "Gắn kết vật chất, chính trị, tinh thần và quốc phòng",
+          "Kết hợp độc lập dân tộc với định hướng xã hội chủ nghĩa",
+          "Gắn giải phóng dân tộc với nâng cao đời sống dân"
+        ],
+        "answer": 1,
+        "explanation": "Bốn trụ cột ở câu `(3)` (kinh tế – xã hội, xây dựng Đảng, văn hóa, quốc phòng – an ninh) tương ứng bốn mặt vật chất, chính trị, tinh thần và bảo vệ Tổ quốc. Các nhiễu kia ứng với những câu khác trong ngữ liệu."
+      },
+      {
+        "id": "POLI202-CL01-Q3",
+        "cognitiveLevel": "van-dung",
+        "difficulty": 3,
+        "question": "Kết nối câu `(1)`, `(3)` và `(4)`, điểm mới nổi bật về động lực phát triển là gì?",
+        "options": [
+          "Dùng công nghệ thay nền tảng tư tưởng",
+          "Hệ trụ cột gắn công nghệ, nhân tài",
+          "Ưu tiên kinh tế trước khi làm văn hóa",
+          "Coi luật quốc tế là động lực nội sinh"
+        ],
+        "answer": 1,
+        "explanation": "Văn kiện cụ thể hóa nền tảng `(1)` thành bốn trụ cột `(3)` và bổ sung động lực thời đại mới (nhân tài, đổi mới sáng tạo, CMCN 4.0) ở `(4)`. Ba nhiễu kia đều đánh tráo vị trí hoặc chia cắt sự đồng bộ."
+      },
+      {
+        "id": "POLI202-CL01-Q4",
+        "cognitiveLevel": "van-dung-cao",
+        "difficulty": 3,
+        "question": "Cách suy luận nào sau đây lệch bản chất so với toàn đoạn `(1)`–`(4)`?",
+        "options": [
+          "Câu (4) thay thế vai trò định hướng của nền tảng ở câu (1)",
+          "Câu (2) gắn lợi ích dân tộc với luật pháp quốc tế",
+          "Câu (3) xác định kinh tế là trung tâm gắn ba trụ cột khác",
+          "Câu (1) giữ vai trò tiền đề định hướng công cuộc đổi mới"
+        ],
+        "answer": 0,
+        "explanation": "Đổi mới sáng tạo và nhân lực là động lực thực thi, không thể thay thế vị trí nền tảng dẫn đường của chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh ở câu `(1)`. Ba nhận định đầu đều khớp cả ngữ liệu lẫn lý luận."
+      }
+    ]
+  },
+  {
+    "id": "POLI202-CL02",
+    "topic": "chuong3",
+    "title": "Kỷ nguyên vươn mình của dân tộc và mục tiêu chiến lược 2030–2045",
+    "note": "Giữ nguyên ngữ liệu. Cắt bỏ độ dài thừa 24–33 từ xuống 9–14 từ, cân đối độ dài 4 phương án, phá khuôn câu dẫn mòn.",
+    "questions": [
+      {
+        "id": "POLI202-CL02-Q1",
+        "cognitiveLevel": "thong-hieu",
+        "difficulty": 2,
+        "question": "Mục tiêu “mọi người dân đều có cuộc sống ấm no, tự do, hạnh phúc” ở câu `(2)` thể hiện điều gì?",
+        "options": [
+          "Đặc trưng chính trị về quyền làm chủ của nhân dân",
+          "Cơ sở kinh tế dựa trên công hữu tư liệu sản xuất",
+          "Động lực kết hợp sức mạnh nội sinh với nguồn lực ngoài",
+          "Lấy hạnh phúc con người làm đích đến"
+        ],
+        "answer": 3,
+        "explanation": "Câu `(2)` đặt trọng tâm vào phát triển toàn diện và hạnh phúc của người dân — mục tiêu cao nhất của chủ nghĩa xã hội theo Hồ Chí Minh. Ba phương án kia là luận điểm đúng nhưng thuộc trục chức năng khác."
+      },
+      {
+        "id": "POLI202-CL02-Q2",
+        "cognitiveLevel": "van-dung",
+        "difficulty": 3,
+        "question": "Mối liên hệ giữa mốc 2030 và 2045 ở câu `(2)` và `(5)` đòi hỏi cách hiểu nào?",
+        "options": [
+          "Hai giai đoạn tách rời, không ảnh hưởng lẫn nhau",
+          "Chờ trật tự thế giới ổn định mới khởi động giai đoạn 2030",
+          "Đạt mốc 2045 trước rồi mới hoàn thiện nền tảng 2030",
+          "Mốc 2030 tạo tiền đề nước rút tiến tới mục tiêu 2045"
+        ],
+        "answer": 3,
+        "explanation": "Câu `(5)` xác định giai đoạn đến 2030 là bước nước rút tạo tiền đề vững chắc cho mục tiêu 100 năm thành lập nước (2045). Ba phương án còn lại đều đảo ngược hoặc cắt đứt mối liên hệ tiến trình."
+      },
+      {
+        "id": "POLI202-CL02-Q3",
+        "cognitiveLevel": "van-dung",
+        "difficulty": 3,
+        "question": "Theo câu `(6)`, yếu tố nào bảo đảm hiện thực hóa khát vọng ở câu `(1)`–`(2)`?",
+        "options": [
+          "Sức mạnh đại đoàn kết và quyết tâm của cả hệ thống",
+          "Thu hút tối đa vốn vay ngoại bất kể năng lực trong nước",
+          "Chỉ trông chờ nguồn lực từ doanh nghiệp có vốn ngoại",
+          "Giảm vai trò lãnh đạo của Đảng trong điều hành chiến lược"
+        ],
+        "answer": 0,
+        "explanation": "Câu `(6)` đặt sức mạnh đại đoàn kết toàn dân tộc cùng sự vào cuộc của toàn Đảng, toàn dân, toàn quân làm động lực then chốt. Các nhiễu kia trái cả câu `(6)` lẫn vai trò lãnh đạo ở câu `(1)`."
+      },
+      {
+        "id": "POLI202-CL02-Q4",
+        "cognitiveLevel": "van-dung-cao",
+        "difficulty": 3,
+        "question": "Nhận định nào bóp méo tinh thần chủ quyền và phát triển trong đoạn `(1)`–`(6)`?",
+        "options": [
+          "Phát triển bứt phá gắn liền giữ vững độc lập, chủ quyền",
+          "Chấp nhận nhượng bộ chủ quyền để rút ngắn mốc thu nhập cao",
+          "Thành tựu 40 năm đổi mới mở ra thời điểm bước vào kỷ nguyên mới",
+          "Lợi ích quốc gia – dân tộc luôn được bảo đảm vững chắc"
+        ],
+        "answer": 1,
+        "explanation": "Câu `(4)` khẳng định độc lập, chủ quyền, toàn vẹn lãnh thổ được giữ vững làm điều kiện song hành với mục tiêu kinh tế 2030–2045. Ba nhận định đầu đều khớp trực tiếp nội dung ngữ liệu."
+      }
+    ]
+  },
+  {
+    "id": "POLI202-CL10",
+    "topic": "chuong6",
+    "title": "Xây dựng và phát huy giá trị nền văn hóa tiên tiến, đậm đà bản sắc dân tộc",
+    "note": "Mẫu nâng cấp Chương VI (Văn hóa). Giữ ngữ liệu, cắt gọn 4 phương án 9–14 từ, tăng sắc bén distractor.",
+    "questions": [
+      {
+        "id": "POLI202-CL10-Q1",
+        "cognitiveLevel": "thong-hieu",
+        "difficulty": 2,
+        "question": "Yêu cầu giữ “bản sắc dân tộc” trong xây dựng văn hóa nhằm chống lại khuynh hướng nào?",
+        "options": [
+          "Hòa tan bản sắc khi hội nhập sâu với trào lưu ngoại",
+          "Tiếp thu có chọn lọc tinh hoa văn hóa tiến bộ thế giới",
+          "Đổi mới phương thức sáng tạo nghệ thuật phù hợp thời đại",
+          "Phát huy giá trị yêu nước và nhân nghĩa truyền thống"
+        ],
+        "answer": 0,
+        "explanation": "Hồ Chí Minh chủ trương 'dân tộc' đi đôi 'khoa học, đại chúng'; giữ bản sắc nhằm chống sao chép, hòa tan trước văn hóa ngoại lai mà không đóng cửa bảo thủ."
+      },
+      {
+        "id": "POLI202-CL10-Q2",
+        "cognitiveLevel": "van-dung",
+        "difficulty": 3,
+        "question": "Mối quan hệ giữa tính 'tiên tiến' và tính 'đậm đà bản sắc' cần được vận dụng ra sao?",
+        "options": [
+          "Kế thừa giá trị tốt đẹp kết hợp đổi mới theo thời đại",
+          "Bảo tồn nguyên xi mọi tập tục cũ bất kể lạc hậu",
+          "Thay thế truyền thống dân tộc bằng chuẩn mực văn hóa phương Tây",
+          "Ưu tiên tính đại trà hơn chiều sâu giá trị nhân văn"
+        ],
+        "answer": 0,
+        "explanation": "Hai thuộc tính thống nhất biện chứng: chọn lọc giữ tinh hoa truyền thống đồng thời hiện đại hóa, loại bỏ hủ tục. Nhiễu 'bảo tồn nguyên xi' đánh đồng bản sắc với bảo thủ."
+      },
+      {
+        "id": "POLI202-CL10-Q3",
+        "cognitiveLevel": "van-dung",
+        "difficulty": 3,
+        "question": "Hoạt động nào phản ánh đúng nhất vai trò văn hóa là 'nền tảng tinh thần xã hội'?",
+        "options": [
+          "Đầu tư quảng bá ngắn hạn bỏ quên chiều sâu giáo dục",
+          "Thương mại hóa di sản lịch sử mà thiếu kiểm duyệt nội dung",
+          "Tách rời phát triển văn hóa khỏi nhiệm vụ kinh tế, chính trị",
+          "Nuôi dưỡng chuẩn mực chân, thiện, mỹ trong đời sống cộng đồng"
+        ],
+        "answer": 3,
+        "explanation": "Văn hóa làm nền tảng tinh thần khi thấm vào đạo đức, lối sống và nuôi dưỡng giá trị chân, thiện, mỹ. Ba phương án kia đều hạ thấp văn hóa thành công cụ thương mại hoặc lĩnh vực tách biệt."
+      },
+      {
+        "id": "POLI202-CL10-Q4",
+        "cognitiveLevel": "van-dung-cao",
+        "difficulty": 3,
+        "question": "Cách hiểu nào sai lệch so với quan điểm Hồ Chí Minh về văn hóa soi đường?",
+        "options": [
+          "Văn hóa vừa là mục tiêu vừa là động lực phát triển",
+          "Xây dựng văn hóa cần gắn với đấu tranh chống cái xấu",
+          "Văn hóa phải phục vụ đời sống tinh thần của đông đảo dân",
+          "Kinh tế tăng trưởng nhanh tự động tạo ra văn hóa tiến bộ"
+        ],
+        "answer": 3,
+        "explanation": "Hồ Chí Minh đặt văn hóa ở vị trí ngang hàng, soi đường cho kinh tế và chính trị chứ không xem văn hóa là hệ quả tự động đi sau tăng trưởng vật chất."
+      }
+    ]
+  },
+  {
+    "id": "POLI202-CL11",
+    "topic": "chuong6",
+    "title": "Chuẩn mực đạo đức cách mạng của cán bộ, đảng viên giai đoạn mới",
+    "note": "Mẫu nâng cấp Chương VI (Đạo đức). Bỏ lối kéo dài 25–34 từ, đưa khái niệm cận kề làm nhiễu.",
+    "questions": [
+      {
+        "id": "POLI202-CL11-Q1",
+        "cognitiveLevel": "thong-hieu",
+        "difficulty": 2,
+        "question": "Theo Hồ Chí Minh, chuẩn mực 'chí công vô tư' đối lập trực tiếp với căn bệnh nào?",
+        "options": [
+          "Tác phong cẩn trọng theo quy định pháp luật",
+          "Chủ nghĩa cá nhân vì lợi ích riêng",
+          "Tự phê bình nhằm sửa chữa khuyết điểm riêng",
+          "Tiết kiệm thời gian và nguồn lực tập thể"
+        ],
+        "answer": 1,
+        "explanation": "'Chí công vô tư' là hoàn toàn vì việc công, không thiên tư; đối lập trực tiếp nhất là chủ nghĩa cá nhân — 'giặc nội xâm' theo Hồ Chí Minh."
+      },
+      {
+        "id": "POLI202-CL11-Q2",
+        "cognitiveLevel": "van-dung",
+        "difficulty": 3,
+        "question": "Vì sao 'cần' và 'kiệm' luôn được Hồ Chí Minh đặt song hành?",
+        "options": [
+          "Tiết kiệm đồng nghĩa với bủn xỉn, không dám đầu tư mới",
+          "Chỉ cần lao động nhiều là đủ, không cần quản lý chi tiêu",
+          "Chăm chỉ làm nhưng lãng phí thì khó tích lũy bền vững",
+          "Hai đức tính áp dụng riêng cho khu vực hành chính sự nghiệp"
+        ],
+        "answer": 2,
+        "explanation": "Hồ Chí Minh ví 'cần mà không kiệm thì như thùng không đáy'. Nhầm 'kiệm' với bủn xỉn là lỗi nhận thức phổ biến mà giáo trình nhấn mạnh phân biệt."
+      },
+      {
+        "id": "POLI202-CL11-Q3",
+        "cognitiveLevel": "van-dung",
+        "difficulty": 3,
+        "question": "Một cán bộ không tham ô nhưng dĩ hòa vi quý trước sai phạm người khác thì thiếu đức tính nào?",
+        "options": [
+          "Thiếu tính 'kiệm' — tiết kiệm vật chất và thời gian công",
+          "Thiếu tính 'cần' — siêng năng trong công việc hàng ngày",
+          "Thiếu tính 'chính' — ngay thẳng, dám bảo vệ lẽ phải",
+          "Thiếu năng lực trình bày văn bản trong cuộc họp nội bộ"
+        ],
+        "answer": 2,
+        "explanation": "'Liêm' là trong sạch, không tham lam; còn 'chính' là thẳng thắn, đứng đắn, không nể nang bao che sai trái. Cán bộ trong tình huống giữ được 'liêm' nhưng thiếu 'chính'."
+      },
+      {
+        "id": "POLI202-CL11-Q4",
+        "cognitiveLevel": "van-dung-cao",
+        "difficulty": 3,
+        "question": "Nguyên tắc 'xây đi đôi với chống' trong rèn luyện đạo đức đòi hỏi cách làm nào?",
+        "options": [
+          "Chỉ phê bình khuyết điểm mà không bồi dưỡng chuẩn mực mới",
+          "Chờ hoàn thiện pháp luật xong mới bắt đầu giáo dục đạo đức",
+          "Bồi dưỡng hành vi tốt gắn kiên quyết đẩy lùi thói hư",
+          "Tách rời trách nhiệm nêu gương khỏi kiểm tra thường xuyên"
+        ],
+        "answer": 2,
+        "explanation": "'Xây' (giáo dục chuẩn mực, nêu gương việc tốt) và 'chống' (phê phán, loại trừ cái xấu, chủ nghĩa cá nhân) phải đi liền nhau mới tạo chuyển biến bền vững."
+      }
+    ]
+  },
+  {
+    "id": "POLI202-CL12",
+    "topic": "chuong2",
+    "title": "Tinh thần độc lập, tự chủ từ Lời kêu gọi Toàn quốc kháng chiến",
+    "note": "Mẫu nâng cấp Chương II (Giai đoạn 1941–1969). Cô đọng phương án, bỏ mẫu stem lặp.",
+    "questions": [
+      {
+        "id": "POLI202-CL12-Q1",
+        "cognitiveLevel": "thong-hieu",
+        "difficulty": 2,
+        "question": "Ý chí “thà hy sinh tất cả, chứ nhất định không chịu mất nước” khẳng định giá trị nào?",
+        "options": [
+          "Ưu tiên quân sự thay cho bồi dưỡng dân",
+          "Khước từ mọi giải pháp đàm phán ngoại giao",
+          "Độc lập, tự do là giá trị tối cao",
+          "Kháng chiến dựa riêng lực lượng chính quy"
+        ],
+        "answer": 2,
+        "explanation": "Lời thề ngày 19/12/1946 thể hiện quyết tâm bảo vệ nền độc lập, tự do bằng mọi giá của dân tộc Việt Nam — giá trị tinh thần xuyên suốt tư tưởng Hồ Chí Minh."
+      },
+      {
+        "id": "POLI202-CL12-Q2",
+        "cognitiveLevel": "van-dung",
+        "difficulty": 3,
+        "question": "Đặt trong giai đoạn 1945–1946, lời kêu gọi kháng chiến phản ánh bài học lịch sử nào?",
+        "options": [
+          "Dựa hoàn toàn vào trung gian quốc tế để tránh xung đột",
+          "Phát động chiến tranh ngay từ khi mới tuyên ngôn độc lập",
+          "Kiên trì hòa bình nhưng chủ động cầm súng khi bị ép",
+          "Thu hẹp kháng chiến vào nhóm nhỏ cán bộ cách mạng"
+        ],
+        "answer": 2,
+        "explanation": "Trước khi kêu gọi toàn quốc kháng chiến, Việt Nam đã nhân nhượng thiện chí để giữ hòa bình; khi thực dân lấn tới mới kiên quyết đứng lên tự vệ toàn dân."
+      },
+      {
+        "id": "POLI202-CL12-Q3",
+        "cognitiveLevel": "van-dung",
+        "difficulty": 3,
+        "question": "Tính 'toàn dân' trong phương châm kháng chiến được thể hiện qua ý nghĩa nào?",
+        "options": [
+          "Giao toàn bộ trách nhiệm cứu nước cho quân đội chính quy",
+          "Mọi người dân đều có thể góp sức theo điều kiện riêng",
+          "Loại trừ người không mang vũ khí khỏi mặt trận kháng chiến",
+          "Phân biệt nhiệm vụ cứu nước theo địa vị kinh tế từng người"
+        ],
+        "answer": 1,
+        "explanation": "'Hễ là người Việt Nam thì phải đứng lên đánh thực dân Pháp' khẳng định mỗi công dân, bằng bất kỳ công cụ và cách thức phù hợp nào, đều tham gia bảo vệ Tổ quốc."
+      },
+      {
+        "id": "POLI202-CL12-Q4",
+        "cognitiveLevel": "van-dung-cao",
+        "difficulty": 3,
+        "question": "Giá trị cốt lõi nào của tinh thần năm 1946 tiếp tục soi sáng sự nghiệp hôm nay?",
+        "options": [
+          "Hạn chế tiếp nhận tri thức khoa học từ các nước phát triển",
+          "Đóng cửa biên giới để bảo vệ an ninh kinh tế nội địa",
+          "Trì hoãn cải cách thể chế khi bối cảnh quốc tế biến động",
+          "Tự chủ, tự cường dân tộc làm gốc khi hội nhập quốc tế"
+        ],
+        "answer": 3,
+        "explanation": "Tinh thần độc lập, tự chủ và tự lực tự cường năm 1946 được kế thừa trong thời bình như bản lĩnh giữ vững chủ quyền và nội lực giữa hội nhập toàn cầu."
+      }
+    ]
+  },
+  {
+    "id": "POLI202-CL13",
+    "topic": "chuong1",
+    "title": "Bảo vệ nền tảng tư tưởng của Đảng trong môi trường thông tin mới",
+    "note": "Mẫu nâng cấp Chương I. Cắt từ 23–34 từ xuống 9–14 từ, loại bỏ boilerplate explanation.",
+    "questions": [
+      {
+        "id": "POLI202-CL13-Q1",
+        "cognitiveLevel": "thong-hieu",
+        "difficulty": 2,
+        "question": "Yêu cầu bản lĩnh chính trị và tư duy rõ ràng ở câu `(1)` hướng tới năng lực nào?",
+        "options": [
+          "Phân biệt tên các đại hội từ mốc năm 1991 đến nay",
+          "Chỉ học thuộc nguyên văn tài liệu không cần vận dụng",
+          "Lược sử các giai đoạn hình thành tư tưởng đầu thế kỷ XX",
+          "Chủ động phân tích, lý giải vấn đề trên nền lý luận"
+        ],
+        "answer": 3,
+        "explanation": "Câu `(1)` nhấn mạnh năng lực chủ thể khi học tập và vận dụng lý luận vào phân tích thực tiễn, không dừng ở ghi nhớ cơ học các mốc lịch sử."
+      },
+      {
+        "id": "POLI202-CL13-Q2",
+        "cognitiveLevel": "van-dung",
+        "difficulty": 3,
+        "question": "Việc viết chính luận gắn “rèn tư duy lý luận” với “tổng kết thực tiễn” ở câu `(3)`–`(4)` phản ánh điều gì?",
+        "options": [
+          "Thống nhất tính đảng cách mạng với tính khoa học khách quan",
+          "Tách riêng phương pháp lôgíc khỏi diễn biến lịch sử",
+          "Kết hợp chặt lý luận nền tảng với tổng kết thực tiễn",
+          "Thay thế phân tích chứng cứ bằng cảm xúc cá nhân"
+        ],
+        "answer": 2,
+        "explanation": "Hai vế song hành trong câu `(3)`–`(4)` thể hiện đúng trục thống nhất lý luận với thực tiễn nhằm tạo lập luận chặt chẽ, thuyết phục. Nhiễu 'tính đảng – tính khoa học' cũng chuẩn Chương I nhưng lệch trọng tâm câu chữ."
+      },
+      {
+        "id": "POLI202-CL13-Q3",
+        "cognitiveLevel": "van-dung",
+        "difficulty": 3,
+        "question": "Đặt trong môi trường mạng ở câu `(2)`, điểm mới về phương thức bảo vệ nền tảng là gì?",
+        "options": [
+          "Giao hẳn nhiệm vụ phản biện cho cơ quan lý luận chuyên trách",
+          "Mỗi cán bộ chủ động viết chính luận, lập luận thuyết phục",
+          "Dùng tin ngắn cảm tính thay cho phân tích có hệ thống",
+          "Ngừng tiếp xúc mọi thông tin đa chiều trên không gian mạng"
+        ],
+        "answer": 1,
+        "explanation": "Trước tần suất cao của thông tin trái chiều ở câu `(2)`, giải pháp ở câu `(1)`–`(3)` là trao chủ động cho mỗi cán bộ trực tiếp lập luận khoa học, thay vì chỉ trông chờ cơ quan chuyên trách."
+      },
+      {
+        "id": "POLI202-CL13-Q4",
+        "cognitiveLevel": "van-dung-cao",
+        "difficulty": 3,
+        "question": "Nhận định nào sau đây đánh giá sai mối liên hệ giữa các câu `(1)`–`(4)`?",
+        "options": [
+          "Câu (3) cho phép bỏ tổng kết thực tiễn khi đã vững lý thuyết",
+          "Câu (2) chỉ ra bối cảnh số làm nền tảng cho đấu tranh",
+          "Câu (1) nêu yêu cầu bản lĩnh gắn khả năng lý giải thực tế",
+          "Câu (4) đòi hỏi quan điểm chính trị có hệ thống, chặt chẽ"
+        ],
+        "answer": 0,
+        "explanation": "Câu `(3)` yêu cầu gắn liền tư duy lý luận với tổng kết thực tiễn; tách bỏ tổng kết thực tiễn sẽ rơi vào bệnh 'lý luận suông' trái với mạch toàn đoạn."
+      }
+    ]
+  }
+]
