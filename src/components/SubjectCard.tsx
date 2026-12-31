@@ -98,10 +98,10 @@ export const SubjectCard: React.FC<SubjectCardProps> = ({ subject, onOpen }) => 
   const progressDone = summary.completedItems;
   const progressPct = progressTotal > 0 ? Math.round((progressDone / progressTotal) * 100) : 0;
 
-  const hasActiveDraft = Boolean(ready && summary.draft && summary.draft.answeredCount > 0);
+  const hasActiveDraft = Boolean(ready && summary.draft && summary.draft.totalCount > 0);
   const ctaRoute = hasActiveDraft ? summary.draft!.route : `#/${subject.id}`;
   const ctaLabel = hasActiveDraft
-    ? `Tiếp tục ôn tập (${summary.draft!.answeredCount}/${summary.draft!.totalCount}) →`
+    ? `Tiếp tục (${summary.draft!.answeredCount}/${summary.draft!.totalCount}) →`
     : 'Vào ôn tập →';
 
   return (

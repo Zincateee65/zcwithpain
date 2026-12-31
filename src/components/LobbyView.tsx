@@ -53,7 +53,7 @@ export const LobbyView: React.FC = () => {
       totalItems += sum.totalItems;
       doneItems += sum.completedItems;
 
-      if (ready && !activeDraft && sum.draft && sum.draft.answeredCount > 0) {
+      if (ready && !activeDraft && sum.draft && sum.draft.totalCount > 0) {
         activeDraft = { subject: s, draft: sum.draft };
       }
 

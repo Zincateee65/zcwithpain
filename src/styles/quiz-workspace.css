@@ -1742,3 +1742,68 @@ body.theme-kyoto {
     height: 36px;
   }
 }
+
+/* ==========================================================================
+   PART 3: RESUME IN-PROGRESS SESSION BANNER (FILTER PANEL)
+   ========================================================================== */
+
+.resume-session-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--primary-soft) 72%, var(--surface));
+  border: 1.5px solid color-mix(in srgb, var(--primary) 42%, var(--border));
+}
+
+.resume-session-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.resume-session-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.resume-session-copy strong {
+  color: var(--text);
+  font-size: 0.96rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.resume-session-copy .muted {
+  font-size: 0.84rem;
+}
+
+.resume-session-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .resume-session-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .resume-session-actions {
+    width: 100%;
+  }
+  .resume-session-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

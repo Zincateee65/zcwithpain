@@ -1,8 +1,8 @@
 /* ==========================================================================
    Zincate Session Annotations Hook
    - Stores highlights & underlines keyed by questionId in session React state
+   - Supports initial hydration & programmatic replacement from persisted sessions
    - Mirrors shared passage ('context') marks across sibling items in a cluster
-   - Cleared automatically when a new practice session / mock exam starts
    ========================================================================== */
 import { useCallback, useState } from 'react';
 import {
@@ -32,8 +32,13 @@ function getAffectedQuestionIds(
   return Array.from(ids);
 }
 
-export function useSessionAnnotations(items: readonly ObjectiveSessionItem[]) {
-  const [annotationsByQ, setAnnotationsByQ] = useState<Record<string, TextAnnotation[]>>({});
+export function useSessionAnnotations(
+  items: readonly ObjectiveSessionItem[],
+  initialMap?: Record<string, TextAnnotation[]>
+) {
+  const [annotationsByQ, setAnnotationsByQ] = useState<Record<string, TextAnnotation[]>>(
+    () => (initialMap && typeof initialMap === 'object' ? { ...initialMap } : {})
+  );
 
   const getAnnotations = useCallback(
     (questionId: string | undefined): TextAnnotation[] => {
@@ -146,6 +151,10 @@ export function useSessionAnnotations(items: readonly ObjectiveSessionItem[]) {
     setAnnotationsByQ({});
   }, []);
 
+  const replaceAllAnnotations = useCallback((nextMap: Record<string, TextAnnotation[]>) => {
+    setAnnotationsByQ(nextMap && typeof nextMap === 'object' ? { ...nextMap } : {});
+  }, []);
+
   return {
     annotationsByQ,
     getAnnotations,
@@ -154,6 +163,7 @@ export function useSessionAnnotations(items: readonly ObjectiveSessionItem[]) {
     removeAnnotation,
     removeInRange,
     clearAnnotations,
-    resetAllAnnotations
+    resetAllAnnotations,
+    replaceAllAnnotations
   };
 }

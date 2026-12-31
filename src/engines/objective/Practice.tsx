@@ -5,7 +5,7 @@
    - Keyboard-First Footer & Shortcuts (1-4, Shift+1-4, ←/→, Enter, S, F, Z)
    - QuestionPaletteSidebar (Timer, 3 Mini Scorecards, 1-click Filter, 5-col Grid)
    ========================================================================== */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getSessionItemStatus } from '../../components/Palette';
 import { QuestionPaletteSidebar } from '../../components/QuestionPaletteSidebar';
 import { QuestionCard } from './QuestionCard';
@@ -27,9 +27,15 @@ import {
 import {
   loadSubjectState,
   recordQuestionAttempt,
-  saveSubjectState,
-  writeSubjectSessionRaw
+  saveSubjectState
 } from '../../services/storage-service';
+import {
+  clearActivePracticeSession,
+  countSessionAnswered,
+  loadHydratedPracticeSession,
+  saveActivePracticeSession,
+  serializeObjectiveItems
+} from '../../services/active-session-store';
 import {
   LETTERS,
   buildPracticeSessionItems,
@@ -84,23 +90,33 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
   externalCustomSet,
   onConsumeCustomSet
 }) => {
-  const { readingLayout, setReadingLayout, showToast, announceSR, bumpStateVersion, openConfirmModal } = useApp();
+  const { readingLayout, setReadingLayout, showToast, announceSR, bumpStateVersion, openConfirmModal, navigateHash } = useApp();
   const bank = getSubjectBank(subject.id);
 
-  const [filters, setFilters] = useState<PracticeFilterCriteria>(DEFAULT_FILTERS);
-  const [limit, setLimit] = useState('20');
+  const hydratedOnMount = useMemo(() => loadHydratedPracticeSession(subject.id), [subject.id]);
+
+  const [filters, setFilters] = useState<PracticeFilterCriteria>(() =>
+    hydratedOnMount?.persisted.filters
+      ? { ...DEFAULT_FILTERS, ...hydratedOnMount.persisted.filters }
+      : DEFAULT_FILTERS
+  );
+  const [limit, setLimit] = useState(() => hydratedOnMount?.persisted.limit || '20');
   const [advancedOpen, setAdvancedOpen] = useState(false);
 
   const initialSt = useMemo(() => loadSubjectState(subject.id), [subject.id]);
   const [instantFeedback, setInstantFeedback] = useState(initialSt.settings.instantFeedback);
   const [shufflePractice, setShufflePractice] = useState(initialSt.settings.shufflePractice);
 
-  // Active workspace UI states
+  // Active workspace UI states (hydrated from persisted v3 session if present)
   const [focusMode, setFocusMode] = useState(false);
-  const [elapsedSec, setElapsedSec] = useState(0);
-  const [eliminatedMap, setEliminatedMap] = useState<Record<string, number[]>>({});
-  const [requeuedKeys, setRequeuedKeys] = useState<Set<string>>(() => new Set());
-  const sessionAnn = useSessionAnnotations(session.items);
+  const [elapsedSec, setElapsedSec] = useState(() => Number(hydratedOnMount?.persisted.elapsedSeconds) || 0);
+  const [eliminatedMap, setEliminatedMap] = useState<Record<string, number[]>>(
+    () => (hydratedOnMount?.persisted.eliminatedByQuestion ? { ...hydratedOnMount.persisted.eliminatedByQuestion } : {})
+  );
+  const [requeuedKeys, setRequeuedKeys] = useState<Set<string>>(
+    () => new Set(hydratedOnMount?.persisted.requeuedKeys || [])
+  );
+  const sessionAnn = useSessionAnnotations(session.items, hydratedOnMount?.persisted.annotationsByQuestion);
 
   // Session elapsed timer
   useEffect(() => {
@@ -153,22 +169,96 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     onConsumeCustomSet?.();
   }, [externalCustomSet, instantFeedback, onConsumeCustomSet, setSession, shufflePractice, subject.id]);
 
-  // Persist session draft when session changes
-  useEffect(() => {
-    if (!session.active) return;
-    writeSubjectSessionRaw(subject.id, {
-      practice: {
-        active: session.active,
-        items: session.items,
-        index: session.index,
-        answers: session.answers,
-        flagged: Array.from(session.flagged),
-        instant: session.instant,
-        submitted: session.submitted,
-        title: session.title
-      }
+  // Keep latest mutable ref for zero-loss flush on beforeunload / unmount / temp exit
+  const snapshotRef = useRef({
+    session,
+    elapsedSec,
+    filters,
+    limit,
+    eliminatedMap,
+    requeuedKeys,
+    annotationsByQ: sessionAnn.annotationsByQ
+  });
+  snapshotRef.current = {
+    session,
+    elapsedSec,
+    filters,
+    limit,
+    eliminatedMap,
+    requeuedKeys,
+    annotationsByQ: sessionAnn.annotationsByQ
+  };
+
+  const flushPracticeSnapshot = useCallback(() => {
+    const cur = snapshotRef.current;
+    if (!cur.session.items.length || cur.session.submitted) return;
+    const { questionIds, itemRefs } = serializeObjectiveItems(cur.session.items);
+    if (!questionIds.length) return;
+    saveActivePracticeSession({
+      version: 3,
+      subjectId: subject.id,
+      mode: 'practice',
+      status: 'in_progress',
+      title: cur.session.title || 'Luyện tập tổng hợp',
+      questionIds,
+      itemRefs,
+      currentIndex: cur.session.index,
+      answers: cur.session.answers,
+      elapsedSeconds: cur.elapsedSec,
+      instant: cur.session.instant,
+      submitted: cur.session.submitted,
+      filters: cur.filters,
+      limit: cur.limit,
+      flaggedIds: Array.from(cur.session.flagged),
+      eliminatedByQuestion: cur.eliminatedMap,
+      annotationsByQuestion: cur.annotationsByQ,
+      requeuedKeys: Array.from(cur.requeuedKeys),
+      updatedAt: Date.now()
     });
-  }, [session, subject.id]);
+  }, [subject.id]);
+
+  // Auto-save immediately whenever answers, index, flags, eliminations, requeues, or annotations change
+  useEffect(() => {
+    if (session.submitted) {
+      clearActivePracticeSession(subject.id);
+      bumpStateVersion();
+      return;
+    }
+    if (!session.items.length) return;
+    flushPracticeSnapshot();
+  }, [
+    session.items,
+    session.index,
+    session.answers,
+    session.flagged,
+    session.instant,
+    session.submitted,
+    session.title,
+    eliminatedMap,
+    requeuedKeys,
+    sessionAnn.annotationsByQ,
+    filters,
+    limit,
+    subject.id,
+    flushPracticeSnapshot,
+    bumpStateVersion
+  ]);
+
+  // Periodically persist elapsedSec (every 5s) so F5 preserves timer accurately
+  useEffect(() => {
+    if (!session.active || session.submitted || elapsedSec <= 0 || elapsedSec % 5 !== 0) return;
+    flushPracticeSnapshot();
+  }, [elapsedSec, session.active, session.submitted, flushPracticeSnapshot]);
+
+  // Flush before browser reload/close and on component unmount (tab switch / Lobby exit)
+  useEffect(() => {
+    const onBeforeUnload = () => flushPracticeSnapshot();
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => {
+      window.removeEventListener('beforeunload', onBeforeUnload);
+      flushPracticeSnapshot();
+    };
+  }, [flushPracticeSnapshot]);
 
   const currentSt = loadSubjectState(subject.id);
   const matched = useMemo(
@@ -205,11 +295,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     return out;
   }, [bank, filters.topic]);
 
-  const startSession = () => {
-    if (!matched.length) {
-      showToast('Không có câu hỏi nào phù hợp bộ lọc.', 'warning');
-      return;
-    }
+  const launchFreshSession = () => {
     const st = loadSubjectState(subject.id);
     const items = buildPracticeSessionItems(matched, st, {
       statusVal: filters.status,
@@ -218,6 +304,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     });
     const topicObj = bank?.topicMap.get(filters.topic);
     const title = topicObj ? `${topicObj.code} — ${topicObj.shortTitle}` : 'Luyện tập tổng hợp';
+    clearActivePracticeSession(subject.id);
     setElapsedSec(0);
     setEliminatedMap({});
     setRequeuedKeys(new Set());
@@ -232,7 +319,112 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
       submitted: false,
       title
     });
+    bumpStateVersion();
     showToast(`Bắt đầu phiên luyện ${items.length} câu!`);
+  };
+
+  const getExistingDraftInfo = () => {
+    if (session.items.length > 0 && !session.submitted) {
+      return {
+        title: session.title || 'Luyện tập tổng hợp',
+        index: session.index,
+        total: session.items.length,
+        answered: countSessionAnswered(session.answers),
+        fromMemory: true
+      };
+    }
+    const hydrated = loadHydratedPracticeSession(subject.id);
+    if (hydrated) {
+      return {
+        title: hydrated.persisted.title || 'Luyện tập tổng hợp',
+        index: hydrated.index,
+        total: hydrated.items.length,
+        answered: countSessionAnswered(hydrated.persisted.answers),
+        fromMemory: false,
+        hydrated
+      };
+    }
+    return null;
+  };
+
+  const resumeSavedSession = () => {
+    if (session.items.length > 0 && !session.submitted) {
+      setSession((p) => ({ ...p, active: true }));
+      return;
+    }
+    const hydrated = loadHydratedPracticeSession(subject.id);
+    if (!hydrated) return;
+    setElapsedSec(Number(hydrated.persisted.elapsedSeconds) || 0);
+    setEliminatedMap(hydrated.persisted.eliminatedByQuestion ? { ...hydrated.persisted.eliminatedByQuestion } : {});
+    setRequeuedKeys(new Set(hydrated.persisted.requeuedKeys || []));
+    sessionAnn.replaceAllAnnotations(hydrated.persisted.annotationsByQuestion || {});
+    if (hydrated.persisted.filters) {
+      setFilters({ ...DEFAULT_FILTERS, ...hydrated.persisted.filters });
+    }
+    if (hydrated.persisted.limit) {
+      setLimit(hydrated.persisted.limit);
+    }
+    setSession({
+      active: true,
+      items: hydrated.items,
+      index: hydrated.index,
+      answers: { ...(hydrated.persisted.answers || {}) },
+      flagged: new Set(hydrated.persisted.flaggedIds || []),
+      instant: Boolean(hydrated.persisted.instant),
+      submitted: Boolean(hydrated.persisted.submitted),
+      title: hydrated.persisted.title || 'Luyện tập tổng hợp'
+    });
+  };
+
+  const discardSavedSession = () => {
+    const info = getExistingDraftInfo();
+    const doClear = () => {
+      clearActivePracticeSession(subject.id);
+      setElapsedSec(0);
+      setEliminatedMap({});
+      setRequeuedKeys(new Set());
+      sessionAnn.resetAllAnnotations();
+      setSession({
+        active: false,
+        items: [],
+        index: 0,
+        answers: {},
+        flagged: new Set(),
+        instant: instantFeedback,
+        submitted: false,
+        title: 'Luyện tập'
+      });
+      bumpStateVersion();
+      showToast('Đã hủy phiên luyện tập đang dở.');
+    };
+    if (info && info.answered > 0) {
+      openConfirmModal({
+        title: 'Hủy phiên luyện tập đang dở?',
+        message: `Bạn đang làm dở ${info.answered}/${info.total} câu. Hủy phiên này sẽ xóa trạng thái phiên hiện tại (không ảnh hưởng tiến độ tích lũy).`,
+        confirmLabel: 'Hủy phiên cũ',
+        onConfirm: doClear
+      });
+    } else {
+      doClear();
+    }
+  };
+
+  const startSession = () => {
+    if (!matched.length) {
+      showToast('Không có câu hỏi nào phù hợp bộ lọc.', 'warning');
+      return;
+    }
+    const existing = getExistingDraftInfo();
+    if (existing && existing.answered > 0) {
+      openConfirmModal({
+        title: 'Tạo phiên luyện tập mới?',
+        message: `Bạn đang làm dở ${existing.answered}/${existing.total} câu. Tạo phiên mới sẽ thay thế phiên hiện tại?`,
+        confirmLabel: 'Tạo phiên mới',
+        onConfirm: launchFreshSession
+      });
+      return;
+    }
+    launchFreshSession();
   };
 
   const commitQuestionProgress = (item: ObjectiveSessionItem, ansVal: unknown) => {
@@ -459,8 +651,38 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
 
   if (!session.active) {
     const qTypes = Array.isArray(subject.questionTypes) ? subject.questionTypes : ['mcq'];
+    const resumableDraft = getExistingDraftInfo();
     return (
       <div className="panel filter-panel" id="practiceFilterPanel">
+        {resumableDraft ? (
+          <div className="resume-session-banner" role="region" aria-label="Khôi phục phiên luyện tập đang dở">
+            <div className="resume-session-info">
+              <span className="pill pill-accent">Phiên đang dở</span>
+              <div className="resume-session-copy">
+                <strong>{resumableDraft.title}</strong>
+                <span className="muted">
+                  Câu {resumableDraft.index + 1}/{resumableDraft.total} · Đã làm {resumableDraft.answered}/{resumableDraft.total} câu
+                </span>
+              </div>
+            </div>
+            <div className="resume-session-actions">
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={resumeSavedSession}
+              >
+                Tiếp tục phiên đang dở (Câu {resumableDraft.index + 1}/{resumableDraft.total} · đã làm {resumableDraft.answered} câu) →
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={discardSavedSession}
+              >
+                Hủy phiên cũ
+              </button>
+            </div>
+          </div>
+        ) : null}
         <div className="filter-header">
           <div>
             <h2>Luyện tập theo Chương &amp; Nhóm kiến thức</h2>
@@ -683,8 +905,12 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
           <button
             type="button"
             className="telemetry-back-btn"
-            onClick={() => setSession((p) => ({ ...p, active: false }))}
-            title="Quay lại bộ lọc luyện tập"
+            onClick={() => {
+              flushPracticeSnapshot();
+              bumpStateVersion();
+              navigateHash(`#/${subject.id}`);
+            }}
+            title="Tạm thoát về Tổng quan môn học (giữ nguyên phiên đang dở)"
           >
             <span aria-hidden="true">←</span>
             <span className="telemetry-mode-name">{session.title}</span>
@@ -747,7 +973,11 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
           <button
             type="button"
             className="btn btn-secondary btn-sm"
-            onClick={() => setSession((p) => ({ ...p, active: false }))}
+            onClick={() => {
+              flushPracticeSnapshot();
+              bumpStateVersion();
+              setSession((p) => ({ ...p, active: false }));
+            }}
           >
             Đổi bộ lọc
           </button>

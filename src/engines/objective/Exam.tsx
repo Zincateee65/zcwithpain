@@ -3,7 +3,7 @@
    Setup, Active (countdown timer + sticky bar + Print PDF modal), Result.
    Full keyboard shortcuts: 1-4 / A-D, ← / →, S, F
    ========================================================================== */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Palette, type PaletteSection } from '../../components/Palette';
 import { QuestionCard } from './QuestionCard';
 import { useSessionAnnotations } from '../../hooks/useSessionAnnotations';
@@ -20,9 +20,14 @@ import {
 import {
   loadSubjectState,
   recordQuestionAttempt,
-  saveSubjectState,
-  writeSubjectSessionRaw
+  saveSubjectState
 } from '../../services/storage-service';
+import {
+  clearActiveExamSession,
+  loadHydratedExamSession,
+  saveActiveExamSession,
+  serializeObjectiveItems
+} from '../../services/active-session-store';
 import { generateExamCode } from '../../services/pdf-export/format-helpers';
 import { registerTimerStopper } from '../../core/engine-registry';
 import {
@@ -80,9 +85,12 @@ export const ObjectiveExam: React.FC<{
 
   const [durationMin, setDurationMin] = useState<number>(cfg.durationMin || 60);
   const [mixMode, setMixMode] = useState<string>('matrix');
+  const hydratedExam = useMemo(() => loadHydratedExamSession(subject.id), [subject.id]);
   const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'flagged'>('all');
-  const [eliminatedMap, setEliminatedMap] = useState<Record<string, number[]>>({});
-  const sessionAnn = useSessionAnnotations(session.items);
+  const [eliminatedMap, setEliminatedMap] = useState<Record<string, number[]>>(
+    () => (hydratedExam?.persisted.eliminatedByQuestion ? { ...hydratedExam.persisted.eliminatedByQuestion } : {})
+  );
+  const sessionAnn = useSessionAnnotations(session.items, hydratedExam?.persisted.annotationsByQuestion);
 
   const finishExam = (cur: ExamSessionState) => {
     const res = computeExamResult(subject, cur.items, cur.answers, {
@@ -103,7 +111,7 @@ export const ObjectiveExam: React.FC<{
     });
     st.examHistory = [res.historyEntry, ...(st.examHistory || [])].slice(0, 60);
     saveSubjectState(subject.id, st);
-    writeSubjectSessionRaw(subject.id, {});
+    clearActiveExamSession(subject.id);
     bumpStateVersion();
     setReviewFilter('all');
     setSession((p) => ({ ...p, status: 'result', result: res }));
@@ -133,22 +141,78 @@ export const ObjectiveExam: React.FC<{
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session.status, session.durationSec]);
 
-  // Persist active exam draft
+  const examSnapRef = useRef({
+    session,
+    eliminatedMap,
+    annotationsByQ: sessionAnn.annotationsByQ
+  });
+  examSnapRef.current = {
+    session,
+    eliminatedMap,
+    annotationsByQ: sessionAnn.annotationsByQ
+  };
+
+  const flushExamSnapshot = useCallback(() => {
+    const cur = examSnapRef.current;
+    if (cur.session.status !== 'active' || !cur.session.items.length) return;
+    const { questionIds, itemRefs } = serializeObjectiveItems(cur.session.items);
+    if (!questionIds.length) return;
+    const elapsed = cur.session.durationSec > 0
+      ? Math.max(0, cur.session.durationSec - cur.session.remainingSec)
+      : 0;
+    saveActiveExamSession({
+      version: 3,
+      subjectId: subject.id,
+      mode: 'exam',
+      status: 'in_progress',
+      examCode: cur.session.examCode,
+      mixMode: cur.session.mixMode,
+      questionIds,
+      itemRefs,
+      currentIndex: cur.session.index,
+      answers: cur.session.answers,
+      durationSec: cur.session.durationSec,
+      remainingSec: cur.session.remainingSec,
+      elapsedSeconds: elapsed,
+      flaggedIds: Array.from(cur.session.flagged),
+      eliminatedByQuestion: cur.eliminatedMap,
+      annotationsByQuestion: cur.annotationsByQ,
+      updatedAt: Date.now()
+    });
+  }, [subject.id]);
+
+  // Auto-save active exam draft whenever state changes
   useEffect(() => {
     if (session.status !== 'active') return;
-    writeSubjectSessionRaw(subject.id, {
-      exam: {
-        status: session.status,
-        examCode: session.examCode,
-        items: session.items,
-        index: session.index,
-        answers: session.answers,
-        flagged: Array.from(session.flagged),
-        durationSec: session.durationSec,
-        remainingSec: session.remainingSec
-      }
-    });
-  }, [session.status, session.index, session.answers, session.flagged, session.examCode, session.items, session.durationSec, session.remainingSec, subject.id]);
+    flushExamSnapshot();
+  }, [
+    session.status,
+    session.index,
+    session.answers,
+    session.flagged,
+    session.examCode,
+    session.items,
+    session.durationSec,
+    eliminatedMap,
+    sessionAnn.annotationsByQ,
+    flushExamSnapshot
+  ]);
+
+  // Periodically save countdown remainingSec every 5s
+  useEffect(() => {
+    if (session.status !== 'active' || session.durationSec <= 0 || session.remainingSec % 5 !== 0) return;
+    flushExamSnapshot();
+  }, [session.status, session.durationSec, session.remainingSec, flushExamSnapshot]);
+
+  // Flush exam snapshot on beforeunload / unmount
+  useEffect(() => {
+    const onBeforeUnload = () => flushExamSnapshot();
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => {
+      window.removeEventListener('beforeunload', onBeforeUnload);
+      flushExamSnapshot();
+    };
+  }, [flushExamSnapshot]);
 
   // Keyboard shortcuts during active exam
   useEffect(() => {

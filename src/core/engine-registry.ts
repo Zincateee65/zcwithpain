@@ -9,6 +9,11 @@ import {
   isSubjectReady
 } from '../services/data-service';
 import {
+  countSessionAnswered,
+  loadActiveExamSession,
+  loadActivePracticeSession
+} from '../services/active-session-store';
+import {
   clearSubjectData,
   loadSubjectSessionRaw,
   loadSubjectState,
@@ -81,6 +86,37 @@ function countAnswered(answers?: Record<string, unknown>): number {
 
 function getObjectiveDraftSummary(subject: SubjectMeta): SubjectDraftSummary | null {
   if (!isSubjectReady(subject)) return null;
+
+  // Prefer v3 dedicated per-mode active session store
+  const activeExam = loadActiveExamSession(subject.id);
+  if (activeExam && activeExam.questionIds.length > 0) {
+    const answered = countSessionAnswered(activeExam.answers);
+    const total = activeExam.questionIds.length;
+    const rem = typeof activeExam.remainingSec === 'number' ? activeExam.remainingSec : 0;
+    const dur = Number(activeExam.durationSec) || 0;
+    return {
+      kind: 'exam',
+      route: `#/${subject.id}/exam`,
+      label: `Đang thi thử dở: ${answered}/${total} câu${dur > 0 ? ` • Còn ${fmtTime(rem)}` : ''}`,
+      answeredCount: answered,
+      totalCount: total
+    };
+  }
+
+  const activePrac = loadActivePracticeSession(subject.id);
+  if (activePrac && !activePrac.submitted && activePrac.questionIds.length > 0) {
+    const answered = countSessionAnswered(activePrac.answers);
+    const total = activePrac.questionIds.length;
+    return {
+      kind: 'practice',
+      route: `#/${subject.id}/practice`,
+      label: `Đang luyện tập dở: ${answered}/${total} câu`,
+      answeredCount: answered,
+      totalCount: total
+    };
+  }
+
+  // Legacy fallback
   const sess = loadSubjectSessionRaw(subject.id);
   if (!sess) return null;
   const exam = sess.exam as { status?: string; items?: unknown[]; answers?: Record<string, unknown>; remainingSec?: number; durationSec?: number } | undefined;

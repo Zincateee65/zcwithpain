@@ -399,6 +399,8 @@ export function writeSubjectSessionRaw(
 export function clearSubjectSession(subjectId: string): void {
   if (!subjectId) return;
   getAllSessionKeys(subjectId).forEach((k) => safeRemoveItem(k));
+  safeRemoveItem(`zincate_active_session_v3_${subjectId}_practice`);
+  safeRemoveItem(`zincate_active_session_v3_${subjectId}_exam`);
 }
 
 export function clearSubjectData(subjectId: string): void {
@@ -413,7 +415,7 @@ export function clearAllData(): void {
     const keys: string[] = [];
     for (let i = 0; i < window.localStorage.length; i++) {
       const k = window.localStorage.key(i);
-      if (k && (k.startsWith('zincate_v3_state_') || k.startsWith('zincate_v3_session_'))) {
+      if (k && (k.startsWith('zincate_v3_state_') || k.startsWith('zincate_v3_session_') || k.startsWith('zincate_active_session_v3_'))) {
         keys.push(k);
       }
     }

@@ -1,13 +1,19 @@
 /* ==========================================================================
    Zincate Objective Engine Entry (Lazy-loaded by AppShell)
+   Hydrates in-progress practice & exam sessions per subject from
+   `active-session-store` on mount and whenever `subject.id` changes.
    ========================================================================== */
-import React, { useLayoutEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ObjectiveDashboard } from './Dashboard';
 import { ObjectivePractice, type PracticeSessionState } from './Practice';
 import { ObjectiveExam, type ExamSessionState } from './Exam';
 import { ObjectiveReview } from './Review';
 import { useApp } from '../../app/AppContext';
 import { themeManager } from '../../themes/ThemeManager';
+import {
+  loadHydratedExamSession,
+  loadHydratedPracticeSession
+} from '../../services/active-session-store';
 import type { NormalizedObjectiveQuestion, SubjectMeta } from '../../types/schema';
 
 export interface ObjectiveEngineProps {
@@ -15,14 +21,21 @@ export interface ObjectiveEngineProps {
   view: 'dashboard' | 'practice' | 'exam' | 'review';
 }
 
-export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view }) => {
-  const { navigateHash, stateVersion } = useApp();
-
-  useLayoutEffect(() => {
-    themeManager.reconcileDom();
-  }, [view, subject.id, stateVersion]);
-
-  const [practiceSession, setPracticeSession] = useState<PracticeSessionState>({
+function buildInitialPracticeSession(subjectId: string): PracticeSessionState {
+  const hydrated = loadHydratedPracticeSession(subjectId);
+  if (hydrated) {
+    return {
+      active: true,
+      items: hydrated.items,
+      index: hydrated.index,
+      answers: { ...(hydrated.persisted.answers || {}) },
+      flagged: new Set(hydrated.persisted.flaggedIds || []),
+      instant: Boolean(hydrated.persisted.instant),
+      submitted: Boolean(hydrated.persisted.submitted),
+      title: hydrated.persisted.title || 'Luyện tập tổng hợp'
+    };
+  }
+  return {
     active: false,
     items: [],
     index: 0,
@@ -31,9 +44,26 @@ export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view 
     instant: true,
     submitted: false,
     title: 'Luyện tập'
-  });
+  };
+}
 
-  const [examSession, setExamSession] = useState<ExamSessionState>({
+function buildInitialExamSession(subject: SubjectMeta): ExamSessionState {
+  const hydrated = loadHydratedExamSession(subject.id);
+  if (hydrated) {
+    return {
+      status: 'active',
+      examCode: hydrated.persisted.examCode,
+      mixMode: hydrated.persisted.mixMode || 'matrix',
+      items: hydrated.items,
+      index: hydrated.index,
+      answers: { ...(hydrated.persisted.answers || {}) },
+      flagged: new Set(hydrated.persisted.flaggedIds || []),
+      durationSec: hydrated.persisted.durationSec,
+      remainingSec: hydrated.persisted.remainingSec,
+      result: null
+    };
+  }
+  return {
     status: 'setup',
     examCode: null,
     mixMode: 'matrix',
@@ -44,7 +74,32 @@ export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view 
     durationSec: (subject.examConfig?.durationMin || 60) * 60,
     remainingSec: (subject.examConfig?.durationMin || 60) * 60,
     result: null
-  });
+  };
+}
+
+export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view }) => {
+  const { navigateHash, stateVersion } = useApp();
+  const prevSubjectIdRef = useRef(subject.id);
+
+  useLayoutEffect(() => {
+    themeManager.reconcileDom();
+  }, [view, subject.id, stateVersion]);
+
+  const [practiceSession, setPracticeSession] = useState<PracticeSessionState>(
+    () => buildInitialPracticeSession(subject.id)
+  );
+
+  const [examSession, setExamSession] = useState<ExamSessionState>(
+    () => buildInitialExamSession(subject)
+  );
+
+  // Re-hydrate sessions when switching between subjects directly
+  useEffect(() => {
+    if (prevSubjectIdRef.current === subject.id) return;
+    prevSubjectIdRef.current = subject.id;
+    setPracticeSession(buildInitialPracticeSession(subject.id));
+    setExamSession(buildInitialExamSession(subject));
+  }, [subject]);
 
   const [initialTopic, setInitialTopic] = useState<string | null>(null);
   const [reviewTab, setReviewTab] = useState<'wrong' | 'starred'>('wrong');
@@ -69,6 +124,7 @@ export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view 
   if (view === 'practice') {
     return (
       <ObjectivePractice
+        key={subject.id}
         subject={subject}
         session={practiceSession}
         setSession={setPracticeSession}
@@ -83,6 +139,7 @@ export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view 
   if (view === 'exam') {
     return (
       <ObjectiveExam
+        key={subject.id}
         subject={subject}
         session={examSession}
         setSession={setExamSession}
