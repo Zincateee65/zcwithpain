@@ -80,6 +80,7 @@ export const ObjectiveExam: React.FC<{
   const [durationMin, setDurationMin] = useState<number>(cfg.durationMin || 60);
   const [mixMode, setMixMode] = useState<string>('matrix');
   const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'flagged'>('all');
+  const [eliminatedMap, setEliminatedMap] = useState<Record<string, number[]>>({});
 
   const finishExam = (cur: ExamSessionState) => {
     const res = computeExamResult(subject, cur.items, cur.answers, {
@@ -235,6 +236,7 @@ export const ObjectiveExam: React.FC<{
     st.recentExamIds = appendRecentExamIds(st.recentExamIds, qs);
     saveSubjectState(subject.id, st);
 
+    setEliminatedMap({});
     setSession({
       status: 'active',
       examCode: generateExamCode(),
@@ -421,6 +423,7 @@ export const ObjectiveExam: React.FC<{
                 answers={session.answers}
                 instantMode={false}
                 submitted
+                isExamMode
                 subject={subject}
                 readingLayout="vertical"
                 onChangeReadingLayout={setReadingLayout}
@@ -481,6 +484,34 @@ export const ObjectiveExam: React.FC<{
             answers={session.answers}
             instantMode={false}
             submitted={false}
+            isExamMode
+            isStarred={isStarred}
+            isFlagged={isFlagged}
+            eliminatedIndices={currentItem ? (eliminatedMap[currentItem.q.id] || []) : []}
+            onToggleStar={() => {
+              if (!currentItem) return;
+              const next = loadSubjectState(subject.id);
+              const i = next.starred.indexOf(currentItem.q.id);
+              if (i >= 0) next.starred.splice(i, 1); else next.starred.push(currentItem.q.id);
+              saveSubjectState(subject.id, next);
+              bumpStateVersion();
+            }}
+            onToggleFlag={() => {
+              if (!currentItem) return;
+              setSession((p) => {
+                const next = new Set(p.flagged);
+                if (next.has(currentItem.q.id)) next.delete(currentItem.q.id); else next.add(currentItem.q.id);
+                return { ...p, flagged: next };
+              });
+            }}
+            onToggleEliminate={(di) => {
+              if (!currentItem) return;
+              setEliminatedMap((prev) => {
+                const cur = prev[currentItem.q.id] || [];
+                const next = cur.includes(di) ? cur.filter((x) => x !== di) : [...cur, di];
+                return { ...prev, [currentItem.q.id]: next };
+              });
+            }}
             subject={subject}
             readingLayout={readingLayout}
             onChangeReadingLayout={setReadingLayout}

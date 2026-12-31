@@ -20,6 +20,13 @@ export interface ObjectiveSessionItem {
   optOrder?: number[];
   displayOptions?: string[];
   correctIdx?: number;
+  instanceKey?: string;
+  isRequeued?: boolean;
+}
+
+export function getSessionItemKey(item: ObjectiveSessionItem | null | undefined): string {
+  if (!item) return '';
+  return item.instanceKey || item.q.id;
 }
 
 export interface PracticeFilterCriteria {

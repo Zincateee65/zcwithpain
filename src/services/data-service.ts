@@ -397,6 +397,8 @@ export function isSubjectReady(subject: SubjectMeta | null | undefined): boolean
 interface SessionItemLike {
   q?: NormalizedObjectiveQuestion;
   correctIdx?: number;
+  instanceKey?: string;
+  isRequeued?: boolean;
 }
 
 export function isTrueFalseItem(item: SessionItemLike | null | undefined): boolean {
@@ -453,9 +455,9 @@ export function getClusterSiblings(items: SessionItemLike[], clusterId: string |
 }
 
 export function isClusterComplete(items: SessionItemLike[], clusterId: string | undefined, answers: Record<string, unknown> | undefined): boolean {
-  const siblings = getClusterSiblings(items, clusterId);
+  const siblings = getClusterSiblings(items, clusterId).filter(({ it }) => !it.isRequeued);
   if (!siblings.length) return false;
-  return siblings.every(({ it }) => Boolean(it.q && typeof (answers && answers[it.q.id]) === 'number'));
+  return siblings.every(({ it }) => Boolean(it.q && typeof (answers && answers[it.instanceKey || it.q.id]) === 'number'));
 }
 
 export function isClusterRevealed(
@@ -467,6 +469,9 @@ export function isClusterRevealed(
 ): boolean {
   if (submitted) return true;
   if (!instantMode || !item || !item.q || !item.q.clusterId) return false;
+  if (item.isRequeued && item.instanceKey) {
+    return typeof (answers && answers[item.instanceKey]) === 'number';
+  }
   return isClusterComplete(items, item.q.clusterId, answers);
 }
 

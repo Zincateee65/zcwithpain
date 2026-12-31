@@ -1,6 +1,7 @@
 /* ==========================================================================
    Zincate Reusable Question Palette Component
-   Supports flat grids and multi-part exam section headers.
+   Supports 5-column grids, 1-click filtering (all/wrong/flagged), and
+   multi-part exam section headers.
    ========================================================================== */
 import React from 'react';
 import {
@@ -14,7 +15,9 @@ import {
   isTrueFalseItem,
   isTrueFalseRevealed
 } from '../services/data-service';
-import type { ObjectiveSessionItem } from '../engines/objective/objective-logic';
+import { getSessionItemKey, type ObjectiveSessionItem } from '../engines/objective/objective-logic';
+
+export type PaletteFilterMode = 'all' | 'wrong' | 'flagged';
 
 export interface PaletteSection {
   title: string;
@@ -32,33 +35,25 @@ export interface PaletteProps {
   instant: boolean;
   submitted: boolean;
   isExamGrid?: boolean;
+  filterMode?: PaletteFilterMode;
   sections?: PaletteSection[] | null;
   onSelect: (index: number) => void;
 }
 
-function getButtonMeta(
+export type ItemVisualStatus = 'unanswered' | 'answered' | 'partial' | 'correct' | 'wrong';
+
+export function getSessionItemStatus(
   item: ObjectiveSessionItem,
-  index: number,
-  currentIndex: number,
   items: ObjectiveSessionItem[],
   answers: Record<string, unknown>,
-  flagged: Set<string>,
   instant: boolean,
   submitted: boolean
-): { cls: string; aria: string } {
-  const isCurrent = index === currentIndex;
-  const ans = answers[item.q.id];
-  const isFlagged = flagged.has(item.q.id);
-  const classes = ['pal-btn'];
-  const statusParts: string[] = [];
-
-  if (isCurrent) {
-    classes.push('current');
-    statusParts.push('đang xem');
-  }
-
+): ItemVisualStatus {
+  const key = getSessionItemKey(item);
+  const ans = answers[key];
   const tf = isTrueFalseItem(item);
   const passage = isPassageItem(item);
+
   const isRevealed = submitted || (
     instant && (
       tf
@@ -70,38 +65,72 @@ function getButtonMeta(
   if (isRevealed) {
     const cmdCount = getItemCommandCount(item);
     const correctCmds = getItemCorrectCommandCount(item, ans);
-    if (correctCmds === cmdCount && cmdCount > 0) {
-      classes.push('correct');
-      statusParts.push('đúng');
-    } else if (correctCmds > 0) {
-      classes.push('partial');
-      statusParts.push(`đúng ${correctCmds}/${cmdCount}`);
-    } else {
-      classes.push('wrong');
-      statusParts.push(getItemAnsweredCommandCount(item, ans) > 0 ? 'sai' : 'bỏ trống');
-    }
+    if (correctCmds === cmdCount && cmdCount > 0) return 'correct';
+    if (correctCmds > 0) return 'partial';
+    return 'wrong';
+  }
+
+  const full = isItemFullyAnswered(item, ans);
+  const partial = getItemAnsweredCommandCount(item, ans) > 0 && !full;
+  if (full || (passage && isClusterComplete(items, item.q.clusterId || '', answers))) {
+    return 'answered';
+  }
+  if (partial) return 'partial';
+  return 'unanswered';
+}
+
+function getButtonMeta(
+  item: ObjectiveSessionItem,
+  index: number,
+  currentIndex: number,
+  items: ObjectiveSessionItem[],
+  answers: Record<string, unknown>,
+  flagged: Set<string>,
+  instant: boolean,
+  submitted: boolean
+): { cls: string; aria: string; status: ItemVisualStatus; isFlagged: boolean } {
+  const isCurrent = index === currentIndex;
+  const isFlagged = flagged.has(item.q.id);
+  const status = getSessionItemStatus(item, items, answers, instant, submitted);
+  const classes = ['pal-btn'];
+  const statusParts: string[] = [];
+
+  if (isCurrent) {
+    classes.push('current');
+    statusParts.push('đang xem');
+  }
+
+  if (status === 'correct') {
+    classes.push('correct');
+    statusParts.push('đúng');
+  } else if (status === 'partial') {
+    classes.push('partial');
+    statusParts.push('đúng một phần');
+  } else if (status === 'wrong') {
+    classes.push('wrong');
+    const ans = answers[getSessionItemKey(item)];
+    statusParts.push(getItemAnsweredCommandCount(item, ans) > 0 ? 'sai' : 'bỏ trống');
+  } else if (status === 'answered') {
+    classes.push('answered');
+    statusParts.push('đã chọn');
   } else {
-    const full = isItemFullyAnswered(item, ans);
-    const partial = getItemAnsweredCommandCount(item, ans) > 0 && !full;
-    if (full || (passage && isClusterComplete(items, item.q.clusterId || '', answers))) {
-      classes.push('answered');
-      statusParts.push('đã chọn');
-    } else if (partial) {
-      classes.push('partial');
-      statusParts.push('đang chọn dở');
-    } else {
-      statusParts.push('chưa làm');
-    }
+    statusParts.push('chưa làm');
   }
 
   if (isFlagged) {
     classes.push('flagged');
     statusParts.push('gắn cờ');
   }
+  if (item.isRequeued) {
+    classes.push('is-requeued');
+    statusParts.push('nhắc lại');
+  }
 
   return {
     cls: classes.join(' '),
-    aria: `Câu ${index + 1}: ${statusParts.join(', ')}`
+    aria: `Câu ${index + 1}: ${statusParts.join(', ')}`,
+    status,
+    isFlagged
   };
 }
 
@@ -114,31 +143,55 @@ export const Palette: React.FC<PaletteProps> = ({
   instant,
   submitted,
   isExamGrid = false,
+  filterMode = 'all',
   sections = null,
   onSelect
 }) => {
   const gridCls = `palette-grid${isExamGrid ? ' exam-palette' : ''}`;
 
-  const renderSlice = (start: number, end: number) => (
-    <div className={gridCls}>
-      {items.slice(start, end).map((item, offset) => {
+  const renderSlice = (start: number, end: number) => {
+    const entries = items
+      .slice(start, end)
+      .map((item, offset) => {
         const idx = start + offset;
-        const { cls, aria } = getButtonMeta(item, idx, currentIndex, items, answers, flagged, instant, submitted);
-        return (
+        const meta = getButtonMeta(item, idx, currentIndex, items, answers, flagged, instant, submitted);
+        return { item, idx, ...meta };
+      })
+      .filter((entry) => {
+        if (filterMode === 'wrong') return entry.status === 'wrong' || entry.status === 'partial';
+        if (filterMode === 'flagged') return entry.isFlagged;
+        return true;
+      });
+
+    if (!entries.length) {
+      return (
+        <div className="palette-empty-state">
+          {filterMode === 'wrong'
+            ? 'Chưa có câu làm sai nào.'
+            : 'Chưa có câu gắn cờ nào.'}
+        </div>
+      );
+    }
+
+    return (
+      <div className={gridCls}>
+        {entries.map(({ item, idx, cls, aria, isFlagged }) => (
           <button
-            key={`${item.q.id}-${idx}`}
+            key={`${getSessionItemKey(item)}-${idx}`}
             type="button"
             className={cls}
             aria-label={aria}
             aria-current={idx === currentIndex ? 'true' : undefined}
+            title={aria}
             onClick={() => onSelect(idx)}
           >
-            {idx + 1}
+            <span>{idx + 1}</span>
+            {isFlagged ? <span className="pal-flag-dot" aria-hidden="true" /> : null}
           </button>
-        );
-      })}
-    </div>
-  );
+        ))}
+      </div>
+    );
+  };
 
   if (sections && sections.length > 1) {
     return (
@@ -147,7 +200,9 @@ export const Palette: React.FC<PaletteProps> = ({
           <div key={si} className="palette-section">
             <div className="palette-section-title">
               <span>{sec.title}</span>
-              {typeof sec.points === 'number' ? <span className="palette-section-pts">{sec.points.toFixed(1).replace('.', ',')}đ</span> : null}
+              {typeof sec.points === 'number' ? (
+                <span className="palette-section-pts">{sec.points.toFixed(1).replace('.', ',')}đ</span>
+              ) : null}
             </div>
             {renderSlice(sec.start, sec.end)}
           </div>

@@ -21,6 +21,7 @@ import '../styles/responsive.css';
 import '../styles/effects/motion.css';
 import './themes/theme-gallery.css';
 import './styles/phase3.css';
+import './styles/quiz-workspace.css';
 import './styles/print.css';
 
 // Core Namespace, Config & Pure Utilities (used by services & theme packs)

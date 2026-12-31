@@ -1,9 +1,12 @@
 /* ==========================================================================
    Zincate Objective QuestionCard (React — ZERO .innerHTML)
-   Supports Standalone MCQ, True/False 4-Statement Group, and Passage Cluster
-   Split-Reading with interactive numbered clause highlighting.
+   - Clean 1-row header: Câu X/N · truncated Chương · Bài · max 1 level badge + ★ / ⚑
+   - Clean .option-btn: ONLY 32x32 keycap + raw option.text + eliminate / status pill
+   - 3-Tab "Chẩn đoán & Giải thích" panel + 💡 Ghi nhớ nhanh + "+ Nhắc lại sau 3 câu"
+   - Full compatibility: MCQ, True/False 4-statement group, Context, Passage Split-Reading, KaTeX
+   - Strict Exam Mode safety: hides all colors, diagnosis & requeue until submitted
    ========================================================================== */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { MathText } from '../../components/MathText';
 import {
   getItemCorrectCommandCount,
@@ -15,20 +18,73 @@ import {
   isTrueFalseItem,
   isTrueFalseRevealed
 } from '../../services/data-service';
-import type { ReadingLayout, SubjectMeta } from '../../types/schema';
-import { LETTERS, type ObjectiveSessionItem } from './objective-logic';
+import type { ReadingLayout, SubjectMeta, TrueFalseTaskItem } from '../../types/schema';
+import { LETTERS, getSessionItemKey, type ObjectiveSessionItem } from './objective-logic';
 
-const DIFF_LABELS: Record<number, { label: string; cls: string }> = {
-  1: { label: 'Mức 1 · Cơ bản', cls: 'pill-diff-1' },
-  2: { label: 'Mức 2 · Trung bình', cls: 'pill-diff-2' },
-  3: { label: 'Mức 3 · Vận dụng', cls: 'pill-diff-3' }
+type DiagnosisTab = 'quick' | 'full' | 'breakdown';
+
+const COGNITIVE_BADGE: Record<string, { label: string; cls: string }> = {
+  'nhan-biet': { label: 'Nhận biết', cls: 'pill-diff-1' },
+  'thong-hieu': { label: 'Thông hiểu', cls: 'pill-diff-2' },
+  'van-dung': { label: 'Vận dụng', cls: 'pill-diff-3' },
+  'van-dung-cao': { label: 'Vận dụng cao', cls: 'pill-diff-3' }
 };
 
-function getMisconceptionDisplay(key: string): string {
+const DIFF_FALLBACK_BADGE: Record<number, { label: string; cls: string }> = {
+  1: { label: 'Cơ bản', cls: 'pill-diff-1' },
+  2: { label: 'Trung bình', cls: 'pill-diff-2' },
+  3: { label: 'Vận dụng', cls: 'pill-diff-3' }
+};
+
+function getMisconceptionDisplay(key: string | null | undefined): string | null {
+  if (!key) return null;
+  const trimmed = String(key).trim();
+  if (!trimmed || trimmed === 'TỐI_ƯU' || trimmed === 'optimal') return null;
   const fn = (window as unknown as {
     Zincate?: { Config?: { getMisconceptionLabel?: (k: string, fb?: string) => string } };
   }).Zincate?.Config?.getMisconceptionLabel;
-  return fn ? fn(key, key) : key;
+  return fn ? fn(trimmed, trimmed) : trimmed;
+}
+
+function getLevelBadge(cognitiveLevel: string | undefined, difficulty: number | undefined): { label: string; cls: string } {
+  if (cognitiveLevel && COGNITIVE_BADGE[cognitiveLevel]) {
+    return COGNITIVE_BADGE[cognitiveLevel];
+  }
+  return DIFF_FALLBACK_BADGE[Number(difficulty) || 1] || DIFF_FALLBACK_BADGE[1];
+}
+
+function getShortKeywordPill(tagLabel: string, subLabel: string): string | null {
+  const candidate = (tagLabel || subLabel || '').trim();
+  if (!candidate) return null;
+  return candidate.length > 36 ? `${candidate.slice(0, 34).trim()}…` : candidate;
+}
+
+function renderTaskItem(task: TrueFalseTaskItem, idx: number): React.ReactNode {
+  if (typeof task === 'string') {
+    return (
+      <li key={idx} className="tf-task-item tf-task-item--plain">
+        <span className="tf-task-bullet" aria-hidden="true" />
+        <span className="tf-task-text"><MathText text={task} inline /></span>
+      </li>
+    );
+  }
+  const hasLabel = Boolean(task.label && String(task.label).trim());
+  const isIndex = task.listStyle === 'index';
+  return (
+    <li
+      key={idx}
+      className={`tf-task-item ${hasLabel ? 'tf-task-item--badge' : (isIndex ? 'tf-task-item--index' : 'tf-task-item--plain')}`}
+    >
+      {hasLabel ? (
+        <span className="tf-task-label">{task.label}</span>
+      ) : isIndex ? (
+        <span className="tf-task-index">{idx + 1}</span>
+      ) : (
+        <span className="tf-task-bullet" aria-hidden="true" />
+      )}
+      <span className="tf-task-text"><MathText text={task.text} inline /></span>
+    </li>
+  );
 }
 
 export interface QuestionCardProps {
@@ -39,6 +95,15 @@ export interface QuestionCardProps {
   submitted: boolean;
   subject: SubjectMeta;
   readingLayout: ReadingLayout;
+  isExamMode?: boolean;
+  isStarred?: boolean;
+  isFlagged?: boolean;
+  eliminatedIndices?: number[];
+  isRequeuedDone?: boolean;
+  onToggleStar?: () => void;
+  onToggleFlag?: () => void;
+  onToggleEliminate?: (displayIdx: number) => void;
+  onRequeueWrong?: () => void;
   onChangeReadingLayout: (layout: ReadingLayout) => void;
   onJump: (targetIndex: number) => void;
   onChooseMcq: (displayIdx: number, targetIndex?: number) => void;
@@ -53,6 +118,15 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   submitted,
   subject,
   readingLayout,
+  isExamMode = false,
+  isStarred = false,
+  isFlagged = false,
+  eliminatedIndices = [],
+  isRequeuedDone = false,
+  onToggleStar,
+  onToggleFlag,
+  onToggleEliminate,
+  onRequeueWrong,
   onChangeReadingLayout,
   onJump,
   onChooseMcq,
@@ -60,63 +134,125 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
 }) => {
   const [activeClause, setActiveClause] = useState<number | null>(null);
   const item = items[index];
+  const itemKey = getSessionItemKey(item);
+  const q = item?.q;
 
+  const rawOptionFeedback = useMemo(() => {
+    if (!q) return null;
+    const arr = Array.isArray(q.optionRationales)
+      ? q.optionRationales
+      : (Array.isArray(q.optionFeedback) ? q.optionFeedback : null);
+    if (!arr || !arr.some((s) => typeof s === 'string' && s.trim().length > 0)) return null;
+    return arr;
+  }, [q]);
+
+  const rawMisconceptions = useMemo(() => {
+    if (!q) return null;
+    const arr = Array.isArray(q.misconceptionTags)
+      ? q.misconceptionTags
+      : (Array.isArray(q.misconceptions) ? q.misconceptions : null);
+    return arr && arr.length ? arr : null;
+  }, [q]);
+
+  const hasOptionFeedback = Boolean(rawOptionFeedback);
+  const [diagTab, setDiagTab] = useState<DiagnosisTab>(hasOptionFeedback ? 'quick' : 'full');
+
+  // Reset clause highlight & default diagnosis tab whenever switching questions
   useEffect(() => {
     setActiveClause(null);
-  }, [item?.q.id]);
+    setDiagTab(hasOptionFeedback ? 'quick' : 'full');
+  }, [itemKey, hasOptionFeedback]);
 
-  if (!item) return null;
-  const q = item.q;
-  const ans = answers[q.id];
+  if (!item || !q) return null;
+
+  const ans = answers[itemKey];
   const isTF = isTrueFalseItem(item);
   const isPassage = isPassageItem(item);
-  const diffMeta = DIFF_LABELS[Number(q.difficulty) || 1] || DIFF_LABELS[1];
   const topicMeta = subject.topics.find((t) => t.id === q.topic);
   const subLabel = getSubLabel(q.topic || '', q.sub || '', subject);
   const tagLabel = getTagLabel(q.tag || '', subject);
+  const levelBadge = getLevelBadge(q.cognitiveLevel, q.difficulty);
 
-  const revealed = submitted || (
-    instantMode && (
-      isTF
-        ? isTrueFalseRevealed(item, ans, instantMode, submitted)
-        : (isPassage
-          ? isClusterRevealed(items, item, answers, instantMode, submitted)
-          : typeof ans === 'number')
-    )
-  );
+  // Strict Exam Mode guard: never reveal answers/colors/diagnosis before submission
+  const revealed = isExamMode
+    ? submitted
+    : (submitted || (
+      instantMode && (
+        isTF
+          ? isTrueFalseRevealed(item, ans, instantMode, submitted)
+          : (isPassage
+            ? isClusterRevealed(items, item, answers, instantMode, submitted)
+            : typeof ans === 'number')
+      )
+    ));
 
   const isSplitEligible = isPassage || (isTF && Boolean(q.context));
   const useSplit = isSplitEligible && readingLayout === 'split';
+  const topicSubText = [topicMeta?.code, subLabel].filter(Boolean).join(' · ');
+  const eliminatedSet = new Set(eliminatedIndices);
 
   const renderMetaHeader = () => (
     <div className="q-meta-row">
       <div className="q-meta-left">
         <span className="q-number-pill">Câu {index + 1} / {items.length}</span>
-        {topicMeta ? <span className="pill pill-neutral">{topicMeta.code}</span> : null}
-        {subLabel ? <span className="pill pill-neutral">{subLabel}</span> : null}
-        {tagLabel && tagLabel !== subLabel ? <span className="pill pill-tag">{tagLabel}</span> : null}
-        <span className={`pill ${diffMeta.cls}`}>{diffMeta.label}</span>
+        {topicSubText ? (
+          <span className="pill pill-neutral q-topic-pill" title={topicSubText}>
+            {topicSubText}
+          </span>
+        ) : null}
+        <span className={`pill q-level-pill ${levelBadge.cls}`}>{levelBadge.label}</span>
+        {item.isRequeued ? (
+          <span className="pill q-requeue-pill" title="Câu hỏi được hẹn nhắc lại trong phiên">
+            ↺ Ôn lại
+          </span>
+        ) : null}
       </div>
-      {isSplitEligible ? (
-        <div className="layout-switch-group" role="group" aria-label="Bố cục đọc đề">
+      <div className="q-meta-right">
+        {isSplitEligible ? (
+          <div className="layout-switcher" role="group" aria-label="Bố cục đọc đề">
+            <button
+              type="button"
+              className={`layout-switch-btn${readingLayout === 'split' ? ' active' : ''}`}
+              aria-pressed={readingLayout === 'split'}
+              onClick={() => onChangeReadingLayout('split')}
+            >
+              Chia đôi
+            </button>
+            <button
+              type="button"
+              className={`layout-switch-btn${readingLayout === 'vertical' ? ' active' : ''}`}
+              aria-pressed={readingLayout === 'vertical'}
+              onClick={() => onChangeReadingLayout('vertical')}
+            >
+              Xếp dọc
+            </button>
+          </div>
+        ) : null}
+        {onToggleStar ? (
           <button
             type="button"
-            className={`layout-switch-btn${readingLayout === 'split' ? ' active' : ''}`}
-            aria-pressed={readingLayout === 'split'}
-            onClick={() => onChangeReadingLayout('split')}
+            className={`q-icon-btn q-star-btn${isStarred ? ' is-active' : ''}`}
+            aria-pressed={isStarred}
+            aria-label={isStarred ? 'Bỏ đánh dấu sao' : 'Đánh dấu sao'}
+            title={isStarred ? 'Bỏ đánh dấu sao (S)' : 'Đánh dấu sao (S)'}
+            onClick={onToggleStar}
           >
-            Chia đôi
+            <span aria-hidden="true">{isStarred ? '★' : '☆'}</span>
           </button>
+        ) : null}
+        {onToggleFlag ? (
           <button
             type="button"
-            className={`layout-switch-btn${readingLayout === 'vertical' ? ' active' : ''}`}
-            aria-pressed={readingLayout === 'vertical'}
-            onClick={() => onChangeReadingLayout('vertical')}
+            className={`q-icon-btn q-flag-btn${isFlagged ? ' is-active' : ''}`}
+            aria-pressed={isFlagged}
+            aria-label={isFlagged ? 'Bỏ gắn cờ' : 'Gắn cờ xem lại'}
+            title={isFlagged ? 'Bỏ gắn cờ (F)' : 'Gắn cờ xem lại (F)'}
+            onClick={onToggleFlag}
           >
-            Xếp dọc
+            <span aria-hidden="true">⚑</span>
           </button>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
     </div>
   );
 
@@ -130,12 +266,12 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
     return (
       <div className="cluster-nav-bar" role="tablist" aria-label="Các câu trong chùm ngữ liệu">
         <span className="cluster-nav-label">
-          Chùm ngữ liệu ({siblingIndices.length} câu){clusterDone && instantMode ? ' • Đã mở đáp án' : ''}
+          Chùm ngữ liệu ({siblingIndices.length} câu){clusterDone && instantMode && !isExamMode ? ' • Đã mở đáp án' : ''}
         </span>
         <div className="cluster-tab-list">
           {siblingIndices.map((idx, pos) => {
             const sibItem = items[idx];
-            const sibAns = answers[sibItem.q.id];
+            const sibAns = answers[getSessionItemKey(sibItem)];
             const isAct = idx === index;
             const answered = typeof sibAns === 'number';
             let statusCls = '';
@@ -146,7 +282,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             }
             return (
               <button
-                key={sibItem.q.id}
+                key={`${getSessionItemKey(sibItem)}-${idx}`}
                 type="button"
                 role="tab"
                 aria-selected={isAct}
@@ -165,13 +301,16 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   const renderPassagePane = () => {
     if (!isPassage) return null;
     const passageText = q.passage || q.context || '';
+    const srcText = String(q.clusterSource || q.source || '');
     return (
       <div className="passage-panel">
-        <div className="passage-panel-head">
-          <span className="passage-panel-eyebrow">Ngữ liệu đọc hiểu</span>
-          {q.clusterTitle ? <h4 className="passage-panel-title">{q.clusterTitle}</h4> : null}
+        <div className="passage-head">
+          <div>
+            <span className="passage-eyebrow">Ngữ liệu đọc hiểu</span>
+            {q.clusterTitle ? <h4 className="passage-title">{q.clusterTitle}</h4> : null}
+          </div>
         </div>
-        <div className="passage-panel-body">
+        <div className="passage-body">
           <MathText
             text={passageText}
             enableClauses
@@ -180,9 +319,9 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             onClauseClick={(n) => setActiveClause((cur) => (cur === n ? null : n))}
           />
         </div>
-        {q.passageSource || q.source ? (
-          <div className="passage-panel-source">
-            Nguồn: {String(q.passageSource || q.source)}
+        {srcText ? (
+          <div className="passage-source">
+            Nguồn: {srcText}
           </div>
         ) : null}
       </div>
@@ -195,24 +334,238 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       <div className="question-context-box">
         <div className="context-eyebrow">Tình huống / Ngữ cảnh</div>
         <MathText text={q.context} className="context-body" />
+        {Array.isArray(q.tasks) && q.tasks.length > 0 ? (
+          <ul className="tf-tasks-list">
+            {q.tasks.map((t, ti) => renderTaskItem(t, ti))}
+          </ul>
+        ) : null}
       </div>
+    );
+  };
+
+  const renderDiagnosisPanel = (opts: string[], optOrder: number[], correctIdx: number, chosenIdx: number) => {
+    const isCorrect = chosenIdx === correctIdx;
+    const isWrong = chosenIdx !== -1 && chosenIdx !== correctIdx;
+    const origChosen = chosenIdx >= 0 ? optOrder[chosenIdx] : -1;
+    const origCorrect = correctIdx >= 0 ? optOrder[correctIdx] : -1;
+
+    const chosenRationale = origChosen >= 0 && rawOptionFeedback && typeof rawOptionFeedback[origChosen] === 'string'
+      ? rawOptionFeedback[origChosen]
+      : '';
+    const chosenMisc = origChosen >= 0 && rawMisconceptions
+      ? getMisconceptionDisplay(rawMisconceptions[origChosen])
+      : null;
+
+    const correctRationale = origCorrect >= 0 && rawOptionFeedback && typeof rawOptionFeedback[origCorrect] === 'string'
+      ? rawOptionFeedback[origCorrect]
+      : (q.explanation || '');
+
+    const keywordPill = getShortKeywordPill(tagLabel, subLabel);
+    const sourceText = String(q.source || q.reference || q.clusterSource || '').trim();
+    const canRequeue = !isExamMode && isWrong && Boolean(onRequeueWrong);
+    const showFooter = Boolean(q.takeaway) || canRequeue;
+
+    return (
+      <section className="diagnosis-panel" aria-label="Chẩn đoán và Giải thích">
+        <div className="diag-tabs" role="tablist" aria-label="Chế độ xem giải thích">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={diagTab === 'quick'}
+            className={`diag-tab-btn${diagTab === 'quick' ? ' is-active' : ''}`}
+            onClick={() => setDiagTab('quick')}
+          >
+            Chẩn đoán nhanh
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={diagTab === 'full'}
+            className={`diag-tab-btn${diagTab === 'full' ? ' is-active' : ''}`}
+            onClick={() => setDiagTab('full')}
+          >
+            Giải thích đầy đủ
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={diagTab === 'breakdown'}
+            className={`diag-tab-btn${diagTab === 'breakdown' ? ' is-active' : ''}`}
+            onClick={() => setDiagTab('breakdown')}
+          >
+            Phân tích 4 đáp án
+          </button>
+        </div>
+
+        <div className="diag-body" role="tabpanel">
+          {diagTab === 'quick' ? (
+            isWrong ? (
+              <div className="diag-compare-grid">
+                <div className="diag-card is-wrong">
+                  <div className="diag-card-head">
+                    <span className="diag-card-title">
+                      ✕ Bẫy bạn vừa gặp (Câu {LETTERS[chosenIdx] || chosenIdx + 1})
+                    </span>
+                    {chosenMisc ? (
+                      <span className="diag-pill is-wrong">{chosenMisc}</span>
+                    ) : null}
+                  </div>
+                  <div className="diag-card-text">
+                    {chosenRationale ? (
+                      <MathText text={chosenRationale} />
+                    ) : (
+                      <span>Phương án bạn chọn chưa đáp ứng đúng yêu cầu trọng tâm của câu hỏi. Xem thêm mục Giải thích đầy đủ.</span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="diag-card is-correct">
+                  <div className="diag-card-head">
+                    <span className="diag-card-title">
+                      ✓ Cốt lõi đáp án đúng (Câu {LETTERS[correctIdx] || correctIdx + 1})
+                    </span>
+                    {keywordPill ? (
+                      <span className="diag-pill is-correct">{keywordPill}</span>
+                    ) : null}
+                  </div>
+                  <div className="diag-card-text">
+                    {correctRationale ? (
+                      <MathText text={correctRationale} />
+                    ) : (
+                      <span>Đáp án chính xác là phương án {LETTERS[correctIdx]}.</span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="diag-card is-correct is-single">
+                <div className="diag-card-head">
+                  <span className="diag-card-title">
+                    {isCorrect
+                      ? `✓ Chính xác! (Đáp án ${LETTERS[correctIdx] || correctIdx + 1})`
+                      : `✓ Cốt lõi đáp án đúng (Câu ${LETTERS[correctIdx] || correctIdx + 1})`}
+                  </span>
+                  {keywordPill ? (
+                    <span className="diag-pill is-correct">{keywordPill}</span>
+                  ) : null}
+                </div>
+                <div className="diag-card-text">
+                  {correctRationale ? (
+                    <MathText text={correctRationale} />
+                  ) : (
+                    <span>Bạn đã nắm chắc kiến thức cốt lõi của câu hỏi này.</span>
+                  )}
+                </div>
+              </div>
+            )
+          ) : null}
+
+          {diagTab === 'full' ? (
+            <div className="diag-full-wrap">
+              {q.explanation ? (
+                <MathText text={q.explanation} className="diag-full-body" />
+              ) : (
+                <p className="muted">Chưa có giải thích giáo trình chi tiết cho câu hỏi này.</p>
+              )}
+              {(sourceText || q.id) ? (
+                <div className="diag-source-bar">
+                  <span className="diag-source-left">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                    <strong className="diag-source-label">Nguồn:</strong>
+                    <span>{sourceText || `${subject.code} — ${subject.title}`}</span>
+                  </span>
+                  {q.id ? <code className="diag-qid-code">{q.id}</code> : null}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
+          {diagTab === 'breakdown' ? (
+            <ul className="diag-breakdown-list">
+              {opts.map((optText, di) => {
+                const origIdx = optOrder[di];
+                const isOptCorrect = di === correctIdx;
+                const isOptUserWrong = di === chosenIdx && !isOptCorrect;
+                const fbText = rawOptionFeedback && typeof rawOptionFeedback[origIdx] === 'string'
+                  ? rawOptionFeedback[origIdx]
+                  : '';
+                const miscLabel = rawMisconceptions ? getMisconceptionDisplay(rawMisconceptions[origIdx]) : null;
+                const rowCls = [
+                  'diag-breakdown-row',
+                  isOptCorrect ? 'is-correct' : '',
+                  isOptUserWrong ? 'is-user-wrong' : ''
+                ].filter(Boolean).join(' ');
+
+                return (
+                  <li key={`${itemKey}-bd-${di}`} className={rowCls}>
+                    <div className="diag-bd-head">
+                      <span className="diag-bd-key">{LETTERS[di] || di + 1}</span>
+                      {isOptCorrect ? (
+                        <span className="diag-pill is-correct">✓ Đúng</span>
+                      ) : (
+                        <span className={`diag-pill ${isOptUserWrong ? 'is-wrong' : 'is-neutral'}`}>
+                          {miscLabel || 'Phương án nhiễu'}
+                        </span>
+                      )}
+                      {isOptUserWrong ? (
+                        <span className="diag-pill is-wrong-outline">Bạn đã chọn</span>
+                      ) : null}
+                    </div>
+                    <div className="diag-bd-text">
+                      {fbText ? (
+                        <MathText text={fbText} inline />
+                      ) : (
+                        <MathText text={optText} inline />
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
+        </div>
+
+        {showFooter ? (
+          <div className="diag-footer">
+            {q.takeaway ? (
+              <div className="diag-takeaway">
+                <span className="diag-takeaway-label">💡 Ghi nhớ nhanh:</span>{' '}
+                <MathText text={q.takeaway} inline />
+              </div>
+            ) : <div />}
+            {canRequeue ? (
+              <button
+                type="button"
+                className={`diag-requeue-btn${isRequeuedDone ? ' is-done' : ''}`}
+                disabled={isRequeuedDone}
+                onClick={onRequeueWrong}
+              >
+                {isRequeuedDone ? '✓ Đã hẹn nhắc lại' : '+ Nhắc lại sau 3 câu'}
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+      </section>
     );
   };
 
   const renderMcqBody = () => {
     const opts = item.displayOptions || q.options || [];
-    const correctIdx = typeof item.correctIdx === 'number' ? item.correctIdx : (typeof q.answer === 'number' ? q.answer : -1);
+    const correctIdx = typeof item.correctIdx === 'number'
+      ? item.correctIdx
+      : (typeof q.answer === 'number' ? q.answer : -1);
     const chosenIdx = typeof ans === 'number' ? ans : -1;
     const locked = revealed;
-    const rawOpts = Array.isArray(q.optionRationales) ? q.optionRationales : (Array.isArray(q.optionFeedback) ? q.optionFeedback : null);
-    const rawMisc = Array.isArray(q.misconceptionTags) ? q.misconceptionTags : (Array.isArray(q.misconceptions) ? q.misconceptions : null);
     const optOrder = Array.isArray(item.optOrder) ? item.optOrder : opts.map((_, i) => i);
 
     return (
       <div className="mcq-block">
         <MathText
           text={q.question || q.prompt || ''}
-          className="question-stem"
+          className="question-stem q-prompt"
           highlightClauseRefs={isPassage}
           activeClause={activeClause}
           onClauseHover={setActiveClause}
@@ -222,79 +575,85 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           {opts.map((optText, di) => {
             const isSelected = chosenIdx === di;
             const isCorrect = di === correctIdx;
+            const isEliminated = !revealed && eliminatedSet.has(di);
             const cls = ['option-btn'];
+
             if (revealed) {
-              if (isCorrect) cls.push('is-correct');
-              else if (isSelected) cls.push('is-wrong');
+              if (isCorrect) cls.push('correct', 'is-correct');
+              else if (isSelected) cls.push('wrong', 'is-wrong');
               else cls.push('is-muted');
-            } else if (isSelected) {
-              cls.push('is-selected');
+            } else {
+              if (isSelected) cls.push('selected', 'is-selected');
+              if (isEliminated) cls.push('is-eliminated');
             }
-            const origIdx = optOrder[di];
-            const rationale = revealed && rawOpts && typeof rawOpts[origIdx] === 'string' ? rawOpts[origIdx] : null;
-            const miscTag = revealed && rawMisc && typeof rawMisc[origIdx] === 'string' && rawMisc[origIdx] && rawMisc[origIdx] !== 'TỐI_ƯU'
-              ? getMisconceptionDisplay(rawMisc[origIdx] as string)
-              : null;
+
+            let statusPill: React.ReactNode = null;
+            if (revealed) {
+              if (isCorrect) {
+                statusPill = (
+                  <span className="opt-status-pill is-correct">
+                    {isSelected ? '✓ Bạn chọn đúng' : '✓ Đáp án đúng'}
+                  </span>
+                );
+              } else if (isSelected) {
+                statusPill = (
+                  <span className="opt-status-pill is-wrong">
+                    ✕ Bạn đã chọn
+                  </span>
+                );
+              }
+            }
 
             return (
-              <button
-                key={`${q.id}-opt-${di}`}
-                type="button"
-                role="radio"
-                aria-checked={isSelected}
-                className={cls.join(' ')}
-                disabled={locked}
-                onClick={() => onChooseMcq(di, index)}
-              >
-                <span className="opt-key">{LETTERS[di] || di + 1}</span>
-                <span className="opt-body">
-                  <MathText
-                    text={optText}
-                    inline
-                    highlightClauseRefs={isPassage}
-                    activeClause={activeClause}
-                    onClauseHover={setActiveClause}
-                    onClauseClick={(n) => setActiveClause((cur) => (cur === n ? null : n))}
-                  />
-                  {revealed && (rationale || miscTag) ? (
-                    <span className="opt-rationale">
-                      {miscTag ? <span className="misc-tag-pill">{miscTag}</span> : null}
-                      {rationale ? <MathText text={rationale} inline /> : null}
-                    </span>
-                  ) : null}
-                </span>
-                {revealed && isCorrect ? <span className="opt-status-icon" aria-label="Đáp án đúng">✓</span> : null}
-                {revealed && isSelected && !isCorrect ? <span className="opt-status-icon" aria-label="Đáp án sai">✕</span> : null}
-              </button>
+              <div key={`${itemKey}-opt-${di}`} className={`option-item${!revealed && onToggleEliminate ? ' has-elim' : ''}`}>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={isSelected}
+                  className={cls.join(' ')}
+                  disabled={locked}
+                  onClick={() => onChooseMcq(di, index)}
+                  onContextMenu={(e) => {
+                    if (!revealed && onToggleEliminate) {
+                      e.preventDefault();
+                      onToggleEliminate(di);
+                    }
+                  }}
+                >
+                  <span className="option-letter opt-key">{LETTERS[di] || di + 1}</span>
+                  <span className="option-text opt-body">
+                    <MathText
+                      text={optText}
+                      inline
+                      highlightClauseRefs={isPassage}
+                      activeClause={activeClause}
+                      onClauseHover={setActiveClause}
+                      onClauseClick={(n) => setActiveClause((cur) => (cur === n ? null : n))}
+                    />
+                  </span>
+                  {statusPill}
+                </button>
+                {!revealed && onToggleEliminate ? (
+                  <button
+                    type="button"
+                    className={`opt-elim-btn${isEliminated ? ' is-active' : ''}`}
+                    aria-pressed={isEliminated}
+                    aria-label={`${isEliminated ? 'Bỏ gạch loại trừ' : 'Gạch loại trừ'} phương án ${LETTERS[di] || di + 1}`}
+                    title={`Gạch loại trừ phương án ${LETTERS[di] || di + 1} (Shift+${di + 1} hoặc chuột phải)`}
+                    onClick={() => onToggleEliminate(di)}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <line x1="5.6" y1="18.4" x2="18.4" y2="5.6" />
+                    </svg>
+                  </button>
+                ) : null}
+              </div>
             );
           })}
         </div>
 
-        {revealed ? (
-          <div className={`feedback-box ${chosenIdx === correctIdx ? 'is-correct' : 'is-wrong'}`}>
-            <div className="feedback-head">
-              <strong>
-                {chosenIdx === correctIdx
-                  ? `✓ Chính xác! Đáp án đúng là ${LETTERS[correctIdx]}`
-                  : chosenIdx === -1
-                    ? `• Chưa chọn đáp án. Đáp án đúng là ${LETTERS[correctIdx]}`
-                    : `✕ Chưa đúng. Đáp án đúng là ${LETTERS[correctIdx]}`}
-              </strong>
-            </div>
-            {q.explanation ? <MathText text={q.explanation} className="feedback-body" /> : null}
-            {q.takeaway ? (
-              <div className="takeaway-box">
-                <strong>Ghi nhớ nhanh: </strong>
-                <MathText text={q.takeaway} inline />
-              </div>
-            ) : null}
-            {q.source || q.reference ? (
-              <div className="feedback-source">
-                Nguồn: {String(q.source || q.reference)}
-              </div>
-            ) : null}
-          </div>
-        ) : null}
+        {revealed ? renderDiagnosisPanel(opts, optOrder, correctIdx, chosenIdx) : null}
       </div>
     );
   };
@@ -304,51 +663,76 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
     const ansMap = (ans && typeof ans === 'object' ? ans : {}) as Record<string, boolean>;
     const locked = revealed;
     const correctCount = revealed ? getItemCorrectCommandCount(item, ans) : 0;
+    const isAllCorrect = revealed && correctCount === statements.length;
+    const canRequeue = revealed && !isExamMode && !isAllCorrect && Boolean(onRequeueWrong);
 
     return (
       <div className="tf-block">
-        <MathText text={q.prompt || q.question || 'Xét tính Đúng / Sai của từng nhận định sau:'} className="question-stem" />
+        <MathText text={q.prompt || q.question || 'Xét tính Đúng / Sai của từng nhận định sau:'} className="question-stem q-prompt" />
         <div className="tf-statements-list">
           {statements.map((st) => {
             const val = ansMap[st.key];
             const hasVal = typeof val === 'boolean';
             const isOk = revealed && val === st.answer;
-            const rowCls = ['tf-statement-row'];
-            if (revealed) rowCls.push(isOk ? 'is-correct' : 'is-wrong');
+            const rowCls = ['tf-row'];
+            if (revealed) rowCls.push(isOk ? 'tf-correct' : 'tf-wrong');
+            else if (hasVal) rowCls.push('tf-selected');
+
+            const trueCls = ['tf-choice-btn'];
+            const falseCls = ['tf-choice-btn'];
+            if (revealed) {
+              if (st.answer === true) trueCls.push('is-right');
+              else if (val === true) trueCls.push('is-wrong');
+              if (st.answer === false) falseCls.push('is-right');
+              else if (val === false) falseCls.push('is-wrong');
+            } else {
+              if (val === true) trueCls.push('is-chosen');
+              if (val === false) falseCls.push('is-chosen');
+            }
+
+            const stMisc = revealed ? getMisconceptionDisplay(st.misconception || st.misconceptionTag) : null;
+
             return (
               <div key={st.key} className={rowCls.join(' ')}>
-                <div className="tf-statement-main">
-                  <span className="tf-key-badge">{st.key})</span>
-                  <MathText text={st.text} className="tf-statement-text" inline />
-                </div>
-                <div className="tf-choice-group" role="group" aria-label={`Nhận định ${st.key}`}>
-                  <button
-                    type="button"
-                    className={`tf-choice-btn${val === true ? ' is-selected' : ''}${revealed && st.answer === true ? ' is-truth' : ''}`}
-                    aria-pressed={val === true}
-                    disabled={locked}
-                    onClick={() => onChooseTF(st.key, true)}
-                  >
-                    <span>Đúng</span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`tf-choice-btn${val === false ? ' is-selected' : ''}${revealed && st.answer === false ? ' is-truth' : ''}`}
-                    aria-pressed={val === false}
-                    disabled={locked}
-                    onClick={() => onChooseTF(st.key, false)}
-                  >
-                    <span>Sai</span>
-                  </button>
+                <div className="tf-row-main">
+                  <div className="tf-row-left">
+                    <span className="tf-letter">{st.key}</span>
+                    <div className="tf-text">
+                      <MathText text={st.text} inline />
+                    </div>
+                  </div>
+                  <div className="tf-toggle-group" role="group" aria-label={`Nhận định ${st.key}`}>
+                    <button
+                      type="button"
+                      className={trueCls.join(' ')}
+                      aria-pressed={val === true}
+                      disabled={locked}
+                      onClick={() => onChooseTF(st.key, true)}
+                    >
+                      Đúng
+                    </button>
+                    <button
+                      type="button"
+                      className={falseCls.join(' ')}
+                      aria-pressed={val === false}
+                      disabled={locked}
+                      onClick={() => onChooseTF(st.key, false)}
+                    >
+                      Sai
+                    </button>
+                  </div>
                 </div>
                 {revealed ? (
-                  <div className="tf-statement-feedback">
-                    <span className={`tf-verdict ${isOk ? 'is-correct' : 'is-wrong'}`}>
-                      {isOk ? '✓ Chính xác' : (hasVal ? '✕ Chưa đúng' : '• Chưa chọn')} · Đáp án: <strong>{st.answer ? 'Đúng' : 'Sai'}</strong>
-                    </span>
-                    {st.explanation ? <MathText text={st.explanation} className="tf-exp" /> : null}
+                  <div className="tf-row-feedback">
+                    <div className="tf-fb-status-row">
+                      <span className={`tf-fb-badge ${isOk ? 'good' : (hasVal ? 'bad' : 'neutral')}`}>
+                        {isOk ? '✓ Chính xác' : (hasVal ? '✕ Chưa đúng' : '• Chưa chọn')} · Đáp án: {st.answer ? 'Đúng' : 'Sai'}
+                      </span>
+                      {stMisc ? <span className="diag-pill is-wrong">{stMisc}</span> : null}
+                    </div>
+                    {st.explanation ? <MathText text={st.explanation} className="tf-fb-explanation" /> : null}
                     {st.answer === false && st.correction ? (
-                      <div className="tf-correction">
+                      <div className="tf-fb-correction">
                         <strong>Sửa lại cho đúng: </strong>
                         <MathText text={st.correction} inline />
                       </div>
@@ -361,18 +745,52 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         </div>
 
         {revealed ? (
-          <div className={`feedback-box ${correctCount === statements.length ? 'is-correct' : (correctCount > 0 ? 'is-partial' : 'is-wrong')}`}>
-            <div className="feedback-head">
-              <strong>Kết quả câu Đúng/Sai: đúng {correctCount}/{statements.length} mệnh đề</strong>
+          <section className="diagnosis-panel" aria-label="Tổng kết câu Đúng/Sai">
+            <div className="diag-body">
+              <div className={`diag-card ${isAllCorrect ? 'is-correct' : 'is-wrong'} is-single`}>
+                <div className="diag-card-head">
+                  <span className="diag-card-title">
+                    {isAllCorrect
+                      ? `✓ Chính xác hoàn toàn (${correctCount}/${statements.length} mệnh đề)`
+                      : `Kết quả câu Đúng/Sai: đúng ${correctCount}/${statements.length} mệnh đề`}
+                  </span>
+                </div>
+              </div>
+              {(q.source || q.id) ? (
+                <div className="diag-source-bar">
+                  <span className="diag-source-left">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                    <strong className="diag-source-label">Nguồn:</strong>
+                    <span>{q.source || `${subject.code} — ${subject.title}`}</span>
+                  </span>
+                  {q.id ? <code className="diag-qid-code">{q.id}</code> : null}
+                </div>
+              ) : null}
             </div>
-            {q.takeaway ? (
-              <div className="takeaway-box">
-                <strong>Ghi nhớ nhanh: </strong>
-                <MathText text={q.takeaway} inline />
+            {(q.takeaway || canRequeue) ? (
+              <div className="diag-footer">
+                {q.takeaway ? (
+                  <div className="diag-takeaway">
+                    <span className="diag-takeaway-label">💡 Ghi nhớ nhanh:</span>{' '}
+                    <MathText text={q.takeaway} inline />
+                  </div>
+                ) : <div />}
+                {canRequeue ? (
+                  <button
+                    type="button"
+                    className={`diag-requeue-btn${isRequeuedDone ? ' is-done' : ''}`}
+                    disabled={isRequeuedDone}
+                    onClick={onRequeueWrong}
+                  >
+                    {isRequeuedDone ? '✓ Đã hẹn nhắc lại' : '+ Nhắc lại sau 3 câu'}
+                  </button>
+                ) : null}
               </div>
             ) : null}
-            {q.source ? <div className="feedback-source">Nguồn: {q.source}</div> : null}
-          </div>
+          </section>
         ) : null}
       </div>
     );

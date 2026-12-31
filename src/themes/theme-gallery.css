@@ -151,6 +151,19 @@
   height: 100%;
 }
 
+/* Strictly static previews: freeze all SVG animations, transitions & GPU layer hints */
+.tg-scene-stage .tg-scene-svg,
+.tg-scene-stage .tg-scene-svg *,
+body.theme-xmas .tg-scene-stage .tg-scene-svg *,
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .tg-scene-stage .tg-scene-svg *,
+body.atmo-active .tg-scene-stage .tg-scene-svg *,
+body.atmo-active.atmo-mode-full:not(.atmo-study-quiet) .tg-scene-stage .tg-scene-svg * {
+  animation: none;
+  animation-play-state: paused;
+  transition: none;
+  will-change: auto;
+}
+
 /* Clean Study Mini-UI Preview (Light #f5f2eb / #1b365d, Dark #181a1f / #94bbe9) */
 .tg-clean-ui {
   position: absolute;

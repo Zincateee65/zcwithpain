@@ -152,6 +152,7 @@ export const PreviewView: React.FC<{ subject: SubjectMeta }> = ({ subject }) => 
           answers={answers}
           instantMode={mode === 'instant'}
           submitted={submitted}
+          isExamMode={mode === 'exam'}
           subject={subject}
           readingLayout={readingLayout}
           onChangeReadingLayout={setReadingLayout}

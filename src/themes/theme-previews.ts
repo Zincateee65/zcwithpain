@@ -98,11 +98,14 @@ function scopeSvgIds(svg: SVGSVGElement, prefix: string): void {
 function finalizePreviewSvg(svg: SVGSVGElement, viewBox: string, prefix: string): SVGSVGElement {
   svg.removeAttribute('id');
   svg.setAttribute('class', 'tg-scene-svg');
+  svg.setAttribute('data-tg-static', 'true');
   svg.setAttribute('viewBox', viewBox);
   svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
   svg.setAttribute('aria-hidden', 'true');
   svg.setAttribute('focusable', 'false');
   svg.removeAttribute('data-scene-active');
+  // Strip expensive SVG filter attributes (blur/drop-shadow) so gallery thumbnails stay instant & static
+  svg.querySelectorAll('[filter]').forEach((node) => node.removeAttribute('filter'));
   scopeSvgIds(svg, prefix);
   return svg;
 }

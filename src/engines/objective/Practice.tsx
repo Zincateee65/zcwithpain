@@ -1,24 +1,27 @@
 /* ==========================================================================
-   Zincate Objective Practice View (React)
-   2-Tier Mobile Filter:
-     Tier 1 (always visible above the fold): Chương, Số câu, 2 toggles, CTA
-     Tier 2 (collapsible accordion w/ badge): Search, Sub, Type, Diff, Cog, Tag, Status
-   Full keyboard shortcuts: 1-4 / A-D, ← / →, S, F
+   Zincate Objective Practice View / QuizWorkspace (React)
+   - Session Telemetry Top Bar (Back + Mode Title | Segmented Progress | Accuracy + Focus (Z) + Filter)
+   - QuestionCard with Elimination Mode, 3-Tab Diagnosis, Takeaway & Requeue (+3)
+   - Keyboard-First Footer & Shortcuts (1-4, Shift+1-4, ←/→, Enter, S, F, Z)
+   - QuestionPaletteSidebar (Timer, 3 Mini Scorecards, 1-click Filter, 5-col Grid)
    ========================================================================== */
 import React, { useEffect, useMemo, useState } from 'react';
-import { Palette } from '../../components/Palette';
+import { getSessionItemStatus } from '../../components/Palette';
+import { QuestionPaletteSidebar } from '../../components/QuestionPaletteSidebar';
 import { QuestionCard } from './QuestionCard';
 import { useApp } from '../../app/AppContext';
 import {
   calcItemScore,
-  getItemCorrectCommandCount,
   getItemCommandCount,
+  getItemCorrectCommandCount,
   getItemMaxScore,
   getSubjectBank,
   isClusterComplete,
+  isClusterRevealed,
   isItemFullyAnswered,
   isPassageItem,
-  isTrueFalseItem
+  isTrueFalseItem,
+  isTrueFalseRevealed
 } from '../../services/data-service';
 import {
   loadSubjectState,
@@ -29,7 +32,9 @@ import {
 import {
   LETTERS,
   buildPracticeSessionItems,
+  buildSessionItem,
   filterObjectiveQuestions,
+  getSessionItemKey,
   type ObjectiveSessionItem,
   type PracticeFilterCriteria
 } from './objective-logic';
@@ -89,6 +94,28 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
   const [instantFeedback, setInstantFeedback] = useState(initialSt.settings.instantFeedback);
   const [shufflePractice, setShufflePractice] = useState(initialSt.settings.shufflePractice);
 
+  // Active workspace UI states
+  const [focusMode, setFocusMode] = useState(false);
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const [eliminatedMap, setEliminatedMap] = useState<Record<string, number[]>>({});
+  const [requeuedKeys, setRequeuedKeys] = useState<Set<string>>(() => new Set());
+
+  // Session elapsed timer
+  useEffect(() => {
+    if (!session.active) return;
+    const id = window.setInterval(() => {
+      setElapsedSec((s) => s + 1);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [session.active]);
+
+  // Reset focus mode when exiting session
+  useEffect(() => {
+    if (!session.active) {
+      setFocusMode(false);
+    }
+  }, [session.active]);
+
   // Apply topic pre-filter from Dashboard
   useEffect(() => {
     if (!initialTopic) return;
@@ -107,6 +134,9 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
       shouldShuffle: shufflePractice,
       isCustomSet: true
     });
+    setElapsedSec(0);
+    setEliminatedMap({});
+    setRequeuedKeys(new Set());
     setSession({
       active: true,
       items,
@@ -185,6 +215,9 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     });
     const topicObj = bank?.topicMap.get(filters.topic);
     const title = topicObj ? `${topicObj.code} — ${topicObj.shortTitle}` : 'Luyện tập tổng hợp';
+    setElapsedSec(0);
+    setEliminatedMap({});
+    setRequeuedKeys(new Set());
     setSession({
       active: true,
       items,
@@ -209,21 +242,28 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     const idx = typeof targetIndex === 'number' ? targetIndex : session.index;
     const item = session.items[idx];
     if (!item || isTrueFalseItem(item) || session.submitted) return;
+    const itemKey = getSessionItemKey(item);
     if (session.instant) {
       if (isPassageItem(item)) {
         if (isClusterComplete(session.items, item.q.clusterId || '', session.answers)) return;
-      } else if (typeof session.answers[item.q.id] === 'number') {
+      } else if (typeof session.answers[itemKey] === 'number') {
         return;
       }
     }
-    const nextAnswers = { ...session.answers, [item.q.id]: displayIdx };
-    setSession((prev) => ({ ...prev, index: idx, answers: { ...prev.answers, [item.q.id]: displayIdx } }));
+    const nextAnswers = { ...session.answers, [itemKey]: displayIdx };
+    setSession((prev) => ({ ...prev, index: idx, answers: { ...prev.answers, [itemKey]: displayIdx } }));
+    // Clear elimination mark on the chosen option if it had been crossed out
+    setEliminatedMap((prev) => {
+      const cur = prev[itemKey];
+      if (!cur || !cur.includes(displayIdx)) return prev;
+      return { ...prev, [itemKey]: cur.filter((x) => x !== displayIdx) };
+    });
     if (session.instant) {
       if (isPassageItem(item)) {
         if (isClusterComplete(session.items, item.q.clusterId || '', nextAnswers)) {
           session.items
             .filter((it) => it.q.clusterId === item.q.clusterId)
-            .forEach((sib) => commitQuestionProgress(sib, nextAnswers[sib.q.id]));
+            .forEach((sib) => commitQuestionProgress(sib, nextAnswers[getSessionItemKey(sib)]));
         }
       } else {
         commitQuestionProgress(item, displayIdx);
@@ -235,15 +275,62 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
   const handleChooseTF = (stKey: string, boolVal: boolean) => {
     const item = session.items[session.index];
     if (!item || session.submitted) return;
-    const curMap = (session.answers[item.q.id] && typeof session.answers[item.q.id] === 'object')
-      ? { ...(session.answers[item.q.id] as Record<string, boolean>) }
+    const itemKey = getSessionItemKey(item);
+    const curMap = (session.answers[itemKey] && typeof session.answers[itemKey] === 'object')
+      ? { ...(session.answers[itemKey] as Record<string, boolean>) }
       : {};
     if (session.instant && isItemFullyAnswered(item, curMap)) return;
     curMap[stKey] = boolVal;
-    setSession((prev) => ({ ...prev, answers: { ...prev.answers, [item.q.id]: curMap } }));
+    setSession((prev) => ({ ...prev, answers: { ...prev.answers, [itemKey]: curMap } }));
     if (session.instant && isItemFullyAnswered(item, curMap)) {
       commitQuestionProgress(item, curMap);
     }
+  };
+
+  const handleToggleEliminate = (displayIdx: number) => {
+    const item = session.items[session.index];
+    if (!item || isTrueFalseItem(item) || session.submitted) return;
+    const itemKey = getSessionItemKey(item);
+    const ans = session.answers[itemKey];
+    const isRev = session.instant && (
+      isPassageItem(item)
+        ? isClusterRevealed(session.items, item, session.answers, session.instant, session.submitted)
+        : typeof ans === 'number'
+    );
+    if (isRev) return;
+
+    setEliminatedMap((prev) => {
+      const cur = prev[itemKey] || [];
+      const exists = cur.includes(displayIdx);
+      const next = exists ? cur.filter((x) => x !== displayIdx) : [...cur, displayIdx];
+      return { ...prev, [itemKey]: next };
+    });
+  };
+
+  const handleRequeueWrong = () => {
+    const item = session.items[session.index];
+    if (!item) return;
+    const itemKey = getSessionItemKey(item);
+    if (requeuedKeys.has(itemKey)) return;
+
+    const retryItem: ObjectiveSessionItem = {
+      ...buildSessionItem(item.q, shufflePractice),
+      instanceKey: `${item.q.id}__retry_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      isRequeued: true
+    };
+
+    setSession((prev) => {
+      const insertAt = Math.min(prev.items.length, prev.index + 3);
+      const nextItems = prev.items.slice();
+      nextItems.splice(insertAt, 0, retryItem);
+      return { ...prev, items: nextItems };
+    });
+    setRequeuedKeys((prev) => {
+      const next = new Set(prev);
+      next.add(itemKey);
+      return next;
+    });
+    showToast('Đã hẹn nhắc lại câu này sau 3 câu!');
   };
 
   const toggleStar = () => {
@@ -280,8 +367,9 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
       confirmLabel: 'Nộp bài & Chấm điểm',
       onConfirm: () => {
         session.items.forEach((it) => {
-          if (isItemFullyAnswered(it, session.answers[it.q.id])) {
-            commitQuestionProgress(it, session.answers[it.q.id]);
+          const k = getSessionItemKey(it);
+          if (isItemFullyAnswered(it, session.answers[k])) {
+            commitQuestionProgress(it, session.answers[k]);
           }
         });
         setSession((prev) => ({ ...prev, submitted: true }));
@@ -289,7 +377,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     });
   };
 
-  // Keyboard shortcuts
+  // Keyboard shortcuts (1-4, Shift+1-4, ←/→, Enter when answered, S, F, Z)
   useEffect(() => {
     if (!session.active) return;
     const onKey = (e: KeyboardEvent) => {
@@ -297,10 +385,26 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
       const tag = target?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) return;
       if (document.querySelector('.modal-backdrop')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
 
       const key = e.key.toLowerCase();
       const currentItem = session.items[session.index];
-      if (currentItem && !isTrueFalseItem(currentItem)) {
+
+      // Shift + 1..4 => Toggle elimination
+      if (e.shiftKey && currentItem && !isTrueFalseItem(currentItem)) {
+        const elimIdx = e.code === 'Digit1' || e.key === '!' ? 0
+          : e.code === 'Digit2' || e.key === '@' ? 1
+            : e.code === 'Digit3' || e.key === '#' ? 2
+              : e.code === 'Digit4' || e.key === '$' ? 3 : -1;
+        if (elimIdx !== -1) {
+          e.preventDefault();
+          handleToggleEliminate(elimIdx);
+          return;
+        }
+      }
+
+      // 1..4 or A..D => Select MCQ option
+      if (!e.shiftKey && currentItem && !isTrueFalseItem(currentItem)) {
         const idx = key === '1' || key === 'a' ? 0
           : key === '2' || key === 'b' ? 1
             : key === '3' || key === 'c' ? 2
@@ -311,18 +415,38 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
           return;
         }
       }
+
       if (e.key === 'ArrowLeft' && session.index > 0) {
         e.preventDefault();
         setSession((p) => ({ ...p, index: Math.max(0, p.index - 1) }));
       } else if (e.key === 'ArrowRight' && session.index < session.items.length - 1) {
         e.preventDefault();
         setSession((p) => ({ ...p, index: Math.min(p.items.length - 1, p.index + 1) }));
-      } else if (key === 's') {
+      } else if (e.key === 'Enter' && tag !== 'button' && tag !== 'a' && currentItem && session.index < session.items.length - 1) {
+        const curKey = getSessionItemKey(currentItem);
+        const curAns = session.answers[curKey];
+        const isRev = session.submitted || (
+          session.instant && (
+            isTrueFalseItem(currentItem)
+              ? isTrueFalseRevealed(currentItem, curAns, session.instant, session.submitted)
+              : (isPassageItem(currentItem)
+                ? isClusterRevealed(session.items, currentItem, session.answers, session.instant, session.submitted)
+                : typeof curAns === 'number')
+          )
+        );
+        if (isRev) {
+          e.preventDefault();
+          setSession((p) => ({ ...p, index: Math.min(p.items.length - 1, p.index + 1) }));
+        }
+      } else if (key === 's' && !e.shiftKey) {
         e.preventDefault();
         toggleStar();
-      } else if (key === 'f') {
+      } else if (key === 'f' && !e.shiftKey) {
         e.preventDefault();
         toggleFlag();
+      } else if (key === 'z' && !e.shiftKey) {
+        e.preventDefault();
+        setFocusMode((v) => !v);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -372,7 +496,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
           </div>
         </div>
 
-        {/* TIER 1: Quick Filter Bar (always visible above the fold on 375x812) */}
+        {/* TIER 1: Quick Filter Bar */}
         <div className="practice-quick-bar">
           <div className="field">
             <label htmlFor="filterTopic">Chương</label>
@@ -409,7 +533,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
           </div>
         </div>
 
-        {/* TIER 2: Collapsible Advanced Filters Accordion with Active Count Badge */}
+        {/* TIER 2: Collapsible Advanced Filters Accordion */}
         <div className="practice-advanced-wrap">
           <button
             type="button"
@@ -515,128 +639,198 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
 
   const total = session.items.length;
   const currentItem = session.items[session.index];
-  const answeredCount = session.items.filter((it) => isItemFullyAnswered(it, session.answers[it.q.id])).length;
-  const pct = total ? Math.round((answeredCount / total) * 100) : 0;
+  const currentKey = getSessionItemKey(currentItem);
   const isStarred = currentItem ? currentSt.starred.includes(currentItem.q.id) : false;
   const isFlagged = currentItem ? session.flagged.has(currentItem.q.id) : false;
+
+  // Accuracy & per-item telemetry statuses
+  const itemStatuses = session.items.map((it) =>
+    getSessionItemStatus(it, session.items, session.answers, session.instant, session.submitted)
+  );
+  let gradedCommands = 0;
+  let correctCommands = 0;
+  session.items.forEach((it, idx) => {
+    const st = itemStatuses[idx];
+    if (st === 'correct' || st === 'wrong' || st === 'partial') {
+      gradedCommands += getItemCommandCount(it);
+      correctCommands += getItemCorrectCommandCount(it, session.answers[getSessionItemKey(it)]);
+    }
+  });
+  const accuracyPct = gradedCommands > 0 ? Math.round((correctCommands / gradedCommands) * 100) : null;
 
   let batchSummary: { score: number; maxScore: number; right: number; cmds: number } | null = null;
   if (session.submitted) {
     let score = 0; let maxScore = 0; let right = 0; let cmds = 0;
     session.items.forEach((it) => {
-      score += calcItemScore(it, session.answers[it.q.id], subject);
+      const k = getSessionItemKey(it);
+      score += calcItemScore(it, session.answers[k], subject);
       maxScore += getItemMaxScore(it, subject);
-      right += getItemCorrectCommandCount(it, session.answers[it.q.id]);
+      right += getItemCorrectCommandCount(it, session.answers[k]);
       cmds += getItemCommandCount(it);
     });
     batchSummary = { score, maxScore, right, cmds };
   }
 
   return (
-    <div className="quiz-layout" id="practiceWorkspace">
-      <div className="quiz-main">
-        <div className="quiz-session-bar">
-          <div className="session-info">
-            <span className="pill pill-neutral">{session.title}</span>
-            <span className="muted">Câu {session.index + 1} / {total} • Đã làm {answeredCount}/{total}</span>
+    <div className={`quiz-workspace${focusMode ? ' is-focus-mode' : ''}`} id="practiceWorkspace">
+      {/* 1. Session Telemetry Bar */}
+      <header className="quiz-telemetry-bar" aria-label="Thanh trạng thái phiên luyện tập">
+        <div className="telemetry-left">
+          <button
+            type="button"
+            className="telemetry-back-btn"
+            onClick={() => setSession((p) => ({ ...p, active: false }))}
+            title="Quay lại bộ lọc luyện tập"
+          >
+            <span aria-hidden="true">←</span>
+            <span className="telemetry-mode-name">{session.title}</span>
+          </button>
+        </div>
+
+        <div className="telemetry-center" role="navigation" aria-label="Tiến độ từng câu hỏi">
+          <div className="telemetry-segments">
+            {session.items.map((it, idx) => {
+              const st = itemStatuses[idx];
+              const isCur = idx === session.index;
+              const segCls = [
+                'telemetry-seg',
+                `seg-${st}`,
+                isCur ? 'is-current' : ''
+              ].filter(Boolean).join(' ');
+              return (
+                <button
+                  key={`${getSessionItemKey(it)}-${idx}`}
+                  type="button"
+                  className={segCls}
+                  aria-label={`Chuyển đến câu ${idx + 1}`}
+                  aria-current={isCur ? 'step' : undefined}
+                  title={`Câu ${idx + 1}`}
+                  onClick={() => setSession((p) => ({ ...p, index: idx }))}
+                />
+              );
+            })}
           </div>
-          <div className="session-actions">
-            {!session.instant && !session.submitted ? (
-              <button type="button" className="btn btn-outline btn-sm" onClick={submitBatch}>
-                Nộp bài &amp; Chấm điểm
-              </button>
-            ) : null}
-            <button type="button" className="btn btn-secondary btn-sm" onClick={() => setSession((p) => ({ ...p, active: false }))}>
-              Đổi bộ lọc
+        </div>
+
+        <div className="telemetry-right">
+          <span
+            className={`telemetry-accuracy-pill${accuracyPct !== null && accuracyPct >= 70 ? ' is-high' : (accuracyPct !== null && accuracyPct < 50 ? ' is-low' : '')}`}
+            aria-label={accuracyPct !== null ? `Độ chính xác ${accuracyPct}%` : 'Chưa có dữ liệu độ chính xác'}
+          >
+            Độ chính xác {accuracyPct !== null ? `${accuracyPct}%` : '—'}
+          </span>
+
+          <button
+            type="button"
+            className={`btn btn-secondary btn-sm focus-toggle-btn${focusMode ? ' is-active' : ''}`}
+            aria-pressed={focusMode}
+            title="Bật/tắt Chế độ Tập trung (Phím Z)"
+            onClick={() => setFocusMode((v) => !v)}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
+            </svg>
+            <span>Tập trung <kbd className="inline-kbd">Z</kbd></span>
+          </button>
+
+          {!session.instant && !session.submitted ? (
+            <button type="button" className="btn btn-primary btn-sm" onClick={submitBatch}>
+              Nộp bài
             </button>
-          </div>
+          ) : null}
+
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => setSession((p) => ({ ...p, active: false }))}
+          >
+            Đổi bộ lọc
+          </button>
         </div>
+      </header>
 
-        <div className="session-progress-wrap">
-          <div className="progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={answeredCount}>
-            <div className="progress-fill" style={{ width: `${pct}%` }} />
+      <div className={`quiz-layout${focusMode ? ' is-focus-layout' : ''}`}>
+        <div className="quiz-main">
+          {batchSummary ? (
+            <div className="result-banner">
+              <strong>
+                Kết quả phiên luyện: {batchSummary.right}/{batchSummary.cmds} {subject.examConfig.unitLabel} đúng ({fmtScore(batchSummary.score)} / {fmtScore(batchSummary.maxScore)}đ)
+              </strong>
+            </div>
+          ) : null}
+
+          <div className="question-stage" id="pracQuestionStage">
+            <QuestionCard
+              items={session.items}
+              index={session.index}
+              answers={session.answers}
+              instantMode={session.instant}
+              submitted={session.submitted}
+              subject={subject}
+              readingLayout={readingLayout}
+              isExamMode={false}
+              isStarred={isStarred}
+              isFlagged={isFlagged}
+              eliminatedIndices={eliminatedMap[currentKey] || []}
+              isRequeuedDone={requeuedKeys.has(currentKey)}
+              onToggleStar={toggleStar}
+              onToggleFlag={toggleFlag}
+              onToggleEliminate={handleToggleEliminate}
+              onRequeueWrong={handleRequeueWrong}
+              onChangeReadingLayout={setReadingLayout}
+              onJump={(idx) => setSession((p) => ({ ...p, index: idx }))}
+              onChooseMcq={handleChooseMcq}
+              onChooseTF={handleChooseTF}
+            />
           </div>
-        </div>
 
-        {batchSummary ? (
-          <div className="result-banner">
-            <strong>
-              Kết quả phiên luyện: {batchSummary.right}/{batchSummary.cmds} {subject.examConfig.unitLabel} đúng ({fmtScore(batchSummary.score)} / {fmtScore(batchSummary.maxScore)}đ)
-            </strong>
-          </div>
-        ) : null}
-
-        <div className="question-stage" id="pracQuestionStage">
-          <QuestionCard
-            items={session.items}
-            index={session.index}
-            answers={session.answers}
-            instantMode={session.instant}
-            submitted={session.submitted}
-            subject={subject}
-            readingLayout={readingLayout}
-            onChangeReadingLayout={setReadingLayout}
-            onJump={(idx) => setSession((p) => ({ ...p, index: idx }))}
-            onChooseMcq={handleChooseMcq}
-            onChooseTF={handleChooseTF}
-          />
-        </div>
-
-        <div className="quiz-nav-footer">
-          <div className="footer-nav-pair">
+          {/* 4. Keyboard-First Footer */}
+          <div className="quiz-nav-footer qf-bar">
             <button
               type="button"
-              className="btn btn-secondary"
+              className="btn btn-secondary qf-prev-btn"
               disabled={session.index === 0}
               onClick={() => setSession((p) => ({ ...p, index: Math.max(0, p.index - 1) }))}
             >
               ← Câu trước
             </button>
+
+            <div className="quiz-kbd-hints" aria-hidden="true">
+              <span><kbd>1-4</kbd> Chọn</span>
+              <span className="kbd-dot">·</span>
+              <span><kbd>→</kbd> Tiếp</span>
+              <span className="kbd-dot">·</span>
+              <span><kbd>Z</kbd> Tập trung</span>
+            </div>
+
             <button
               type="button"
-              className="btn btn-primary"
+              className="btn btn-primary qf-next-btn"
               disabled={session.index === total - 1}
               onClick={() => setSession((p) => ({ ...p, index: Math.min(total - 1, p.index + 1) }))}
             >
               Câu tiếp →
             </button>
           </div>
-          <div className="footer-mid">
-            <button type="button" className="btn btn-ghost btn-sm" aria-pressed={isStarred} onClick={toggleStar}>
-              {isStarred ? '★ Đã đánh dấu sao' : '☆ Đánh dấu sao'}
-            </button>
-            <button type="button" className="btn btn-ghost btn-sm" aria-pressed={isFlagged} onClick={toggleFlag}>
-              {isFlagged ? '⚑ Đã gắn cờ' : '⚑ Gắn cờ'}
-            </button>
-          </div>
         </div>
-      </div>
 
-      <aside className="quiz-sidebar" aria-label="Bảng điều hướng câu hỏi luyện tập">
-        <div className="panel sticky-sidebar">
-          <div className="sidebar-head">
-            <h3>Bảng câu hỏi</h3>
-            <span className="muted">{answeredCount}/{total} đã làm</span>
-          </div>
-          <Palette
+        {/* 5. QuestionPaletteSidebar (Hidden cleanly in Focus Mode) */}
+        {!focusMode ? (
+          <QuestionPaletteSidebar
             items={session.items}
             currentIndex={session.index}
             answers={session.answers}
             flagged={session.flagged}
             instant={session.instant}
             submitted={session.submitted}
+            elapsedSec={elapsedSec}
             onSelect={(i) => setSession((p) => ({ ...p, index: i }))}
           />
-          <div className="palette-legend">
-            <span><i className="dot dot-current" aria-hidden="true" />Đang xem</span>
-            <span><i className="dot dot-correct" aria-hidden="true" />✓ Đúng</span>
-            <span><i className="dot dot-partial" aria-hidden="true" />◐ Đúng một phần</span>
-            <span><i className="dot dot-wrong" aria-hidden="true" />✕ Sai</span>
-            <span><i className="dot dot-answered" aria-hidden="true" />• Đã chọn</span>
-            <span><i className="dot dot-flag" aria-hidden="true" />⚑ Gắn cờ</span>
-          </div>
-        </div>
-      </aside>
+        ) : null}
+      </div>
     </div>
   );
 };
+
+export const QuizWorkspace = ObjectivePractice;
