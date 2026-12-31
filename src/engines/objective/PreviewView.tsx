@@ -3,6 +3,7 @@
    ========================================================================== */
 import React, { useMemo, useState } from 'react';
 import { QuestionCard } from './QuestionCard';
+import { useSessionAnnotations } from '../../hooks/useSessionAnnotations';
 import { useApp } from '../../app/AppContext';
 import {
   calcItemScore,
@@ -40,6 +41,7 @@ export const PreviewView: React.FC<{ subject: SubjectMeta }> = ({ subject }) => 
   const [submitted, setSubmitted] = useState(false);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, unknown>>({});
+  const sessionAnn = useSessionAnnotations(initialItems);
 
   if (!initialItems.length) {
     return (
@@ -54,6 +56,7 @@ export const PreviewView: React.FC<{ subject: SubjectMeta }> = ({ subject }) => 
     setSubmitted(false);
     setIndex(0);
     setAnswers({});
+    sessionAnn.resetAllAnnotations();
   };
 
   let summary: { right: number; cmds: number; pts: number; maxPts: number } | null = null;
@@ -155,6 +158,12 @@ export const PreviewView: React.FC<{ subject: SubjectMeta }> = ({ subject }) => 
           isExamMode={mode === 'exam'}
           subject={subject}
           readingLayout={readingLayout}
+          annotations={initialItems[index] ? sessionAnn.getAnnotations(initialItems[index].q.id) : []}
+          onAddAnnotation={(input) => { const cur = initialItems[index]; if (cur) sessionAnn.addAnnotation(cur.q.id, input); }}
+          onUpdateAnnotation={(id, patch) => { const cur = initialItems[index]; if (cur) sessionAnn.updateAnnotation(cur.q.id, id, patch); }}
+          onRemoveAnnotation={(id) => { const cur = initialItems[index]; if (cur) sessionAnn.removeAnnotation(cur.q.id, id); }}
+          onRemoveAnnotationsInRange={(t, st, en) => { const cur = initialItems[index]; if (cur) sessionAnn.removeInRange(cur.q.id, t, st, en); }}
+          onClearAnnotations={(t) => { const cur = initialItems[index]; if (cur) sessionAnn.clearAnnotations(cur.q.id, t); }}
           onChangeReadingLayout={setReadingLayout}
           onJump={setIndex}
           onChooseMcq={(displayIdx, targetIdx) => {

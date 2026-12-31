@@ -8,6 +8,8 @@
    ========================================================================== */
 import React, { useEffect, useMemo, useState } from 'react';
 import { MathText } from '../../components/MathText';
+import { AnnotatableText } from '../../components/AnnotatableText';
+import type { AnnotationTarget, TextAnnotation } from '../../utils/annotations';
 import {
   getItemCorrectCommandCount,
   getSubLabel,
@@ -100,6 +102,12 @@ export interface QuestionCardProps {
   isFlagged?: boolean;
   eliminatedIndices?: number[];
   isRequeuedDone?: boolean;
+  annotations?: TextAnnotation[];
+  onAddAnnotation?: (input: Omit<TextAnnotation, 'id'>) => void;
+  onUpdateAnnotation?: (id: string, patch: Partial<Pick<TextAnnotation, 'color' | 'style'>>) => void;
+  onRemoveAnnotation?: (id: string) => void;
+  onRemoveAnnotationsInRange?: (target: AnnotationTarget, start: number, end: number) => void;
+  onClearAnnotations?: (target?: AnnotationTarget) => void;
   onToggleStar?: () => void;
   onToggleFlag?: () => void;
   onToggleEliminate?: (displayIdx: number) => void;
@@ -123,6 +131,12 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   isFlagged = false,
   eliminatedIndices = [],
   isRequeuedDone = false,
+  annotations = [],
+  onAddAnnotation,
+  onUpdateAnnotation,
+  onRemoveAnnotation,
+  onRemoveAnnotationsInRange,
+  onClearAnnotations,
   onToggleStar,
   onToggleFlag,
   onToggleEliminate,
@@ -190,6 +204,9 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   const useSplit = isSplitEligible && readingLayout === 'split';
   const topicSubText = [topicMeta?.code, subLabel].filter(Boolean).join(' · ');
   const eliminatedSet = new Set(eliminatedIndices);
+  const canAnnotate = Boolean(onAddAnnotation);
+  const hasContextAnns = annotations.some((a) => a.target === 'context');
+  const hasPromptAnns = annotations.some((a) => a.target === 'prompt');
 
   const renderMetaHeader = () => (
     <div className="q-meta-row">
@@ -309,9 +326,26 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             <span className="passage-eyebrow">Ngữ liệu đọc hiểu</span>
             {q.clusterTitle ? <h4 className="passage-title">{q.clusterTitle}</h4> : null}
           </div>
+          {hasContextAnns && onClearAnnotations ? (
+            <button
+              type="button"
+              className="ann-clear-btn"
+              onClick={() => onClearAnnotations('context')}
+              title="Xóa toàn bộ đánh dấu trong ngữ liệu"
+            >
+              Xóa đánh dấu
+            </button>
+          ) : null}
         </div>
         <div className="passage-body">
-          <MathText
+          <AnnotatableText
+            target="context"
+            annotations={annotations}
+            enabled={canAnnotate}
+            onAddAnnotation={onAddAnnotation}
+            onUpdateAnnotation={onUpdateAnnotation}
+            onRemoveAnnotation={onRemoveAnnotation}
+            onRemoveInRange={onRemoveAnnotationsInRange}
             text={passageText}
             enableClauses
             activeClause={activeClause}
@@ -332,8 +366,30 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
     if (isPassage || !q.context) return null;
     return (
       <div className="question-context-box">
-        <div className="context-eyebrow">Tình huống / Ngữ cảnh</div>
-        <MathText text={q.context} className="context-body" />
+        <div className="context-box-head">
+          <div className="context-eyebrow">Tình huống / Ngữ cảnh</div>
+          {hasContextAnns && onClearAnnotations ? (
+            <button
+              type="button"
+              className="ann-clear-btn"
+              onClick={() => onClearAnnotations('context')}
+              title="Xóa toàn bộ đánh dấu trong ngữ cảnh"
+            >
+              Xóa đánh dấu
+            </button>
+          ) : null}
+        </div>
+        <AnnotatableText
+          target="context"
+          annotations={annotations}
+          enabled={canAnnotate}
+          onAddAnnotation={onAddAnnotation}
+          onUpdateAnnotation={onUpdateAnnotation}
+          onRemoveAnnotation={onRemoveAnnotation}
+          onRemoveInRange={onRemoveAnnotationsInRange}
+          text={q.context}
+          className="context-body"
+        />
         {Array.isArray(q.tasks) && q.tasks.length > 0 ? (
           <ul className="tf-tasks-list">
             {q.tasks.map((t, ti) => renderTaskItem(t, ti))}
@@ -563,14 +619,33 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
 
     return (
       <div className="mcq-block">
-        <MathText
-          text={q.question || q.prompt || ''}
-          className="question-stem q-prompt"
-          highlightClauseRefs={isPassage}
-          activeClause={activeClause}
-          onClauseHover={setActiveClause}
-          onClauseClick={(n) => setActiveClause((cur) => (cur === n ? null : n))}
-        />
+        <div className="q-prompt-wrap">
+          <AnnotatableText
+            target="prompt"
+            annotations={annotations}
+            enabled={canAnnotate}
+            onAddAnnotation={onAddAnnotation}
+            onUpdateAnnotation={onUpdateAnnotation}
+            onRemoveAnnotation={onRemoveAnnotation}
+            onRemoveInRange={onRemoveAnnotationsInRange}
+            text={q.question || q.prompt || ''}
+            className="question-stem q-prompt"
+            highlightClauseRefs={isPassage}
+            activeClause={activeClause}
+            onClauseHover={setActiveClause}
+            onClauseClick={(n) => setActiveClause((cur) => (cur === n ? null : n))}
+          />
+          {hasPromptAnns && onClearAnnotations ? (
+            <button
+              type="button"
+              className="ann-clear-btn q-prompt-clear-btn"
+              onClick={() => onClearAnnotations('prompt')}
+              title="Xóa toàn bộ đánh dấu trong câu hỏi"
+            >
+              Xóa đánh dấu
+            </button>
+          ) : null}
+        </div>
         <div className="options-list" role="radiogroup" aria-label="Các phương án trả lời">
           {opts.map((optText, di) => {
             const isSelected = chosenIdx === di;
@@ -668,7 +743,29 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
 
     return (
       <div className="tf-block">
-        <MathText text={q.prompt || q.question || 'Xét tính Đúng / Sai của từng nhận định sau:'} className="question-stem q-prompt" />
+        <div className="q-prompt-wrap">
+          <AnnotatableText
+            target="prompt"
+            annotations={annotations}
+            enabled={canAnnotate}
+            onAddAnnotation={onAddAnnotation}
+            onUpdateAnnotation={onUpdateAnnotation}
+            onRemoveAnnotation={onRemoveAnnotation}
+            onRemoveInRange={onRemoveAnnotationsInRange}
+            text={q.prompt || q.question || 'Xét tính Đúng / Sai của từng nhận định sau:'}
+            className="question-stem q-prompt"
+          />
+          {hasPromptAnns && onClearAnnotations ? (
+            <button
+              type="button"
+              className="ann-clear-btn q-prompt-clear-btn"
+              onClick={() => onClearAnnotations('prompt')}
+              title="Xóa toàn bộ đánh dấu trong câu hỏi"
+            >
+              Xóa đánh dấu
+            </button>
+          ) : null}
+        </div>
         <div className="tf-statements-list">
           {statements.map((st) => {
             const val = ansMap[st.key];
@@ -797,7 +894,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   };
 
   return (
-    <article className={`question-card${useSplit ? ' is-split-layout' : ''}`}>
+    <article className={`question-card ${useSplit ? 'is-split-layout' : 'is-stacked-layout'}`}>
       {renderMetaHeader()}
       {renderClusterTabs()}
       {useSplit ? (
@@ -810,10 +907,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           </div>
         </div>
       ) : (
-        <>
+        <div className="stacked-reading-flow">
           {isPassage ? renderPassagePane() : renderContextBox()}
           {isTF ? renderTrueFalseBody() : renderMcqBody()}
-        </>
+        </div>
       )}
     </article>
   );

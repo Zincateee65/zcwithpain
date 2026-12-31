@@ -9,6 +9,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { getSessionItemStatus } from '../../components/Palette';
 import { QuestionPaletteSidebar } from '../../components/QuestionPaletteSidebar';
 import { QuestionCard } from './QuestionCard';
+import { useSessionAnnotations } from '../../hooks/useSessionAnnotations';
 import { useApp } from '../../app/AppContext';
 import {
   calcItemScore,
@@ -99,6 +100,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
   const [elapsedSec, setElapsedSec] = useState(0);
   const [eliminatedMap, setEliminatedMap] = useState<Record<string, number[]>>({});
   const [requeuedKeys, setRequeuedKeys] = useState<Set<string>>(() => new Set());
+  const sessionAnn = useSessionAnnotations(session.items);
 
   // Session elapsed timer
   useEffect(() => {
@@ -137,6 +139,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     setElapsedSec(0);
     setEliminatedMap({});
     setRequeuedKeys(new Set());
+    sessionAnn.resetAllAnnotations();
     setSession({
       active: true,
       items,
@@ -218,6 +221,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     setElapsedSec(0);
     setEliminatedMap({});
     setRequeuedKeys(new Set());
+    sessionAnn.resetAllAnnotations();
     setSession({
       active: true,
       items,
@@ -774,6 +778,12 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
               isFlagged={isFlagged}
               eliminatedIndices={eliminatedMap[currentKey] || []}
               isRequeuedDone={requeuedKeys.has(currentKey)}
+              annotations={currentItem ? sessionAnn.getAnnotations(currentItem.q.id) : []}
+              onAddAnnotation={(input) => { if (currentItem) sessionAnn.addAnnotation(currentItem.q.id, input); }}
+              onUpdateAnnotation={(id, patch) => { if (currentItem) sessionAnn.updateAnnotation(currentItem.q.id, id, patch); }}
+              onRemoveAnnotation={(id) => { if (currentItem) sessionAnn.removeAnnotation(currentItem.q.id, id); }}
+              onRemoveAnnotationsInRange={(t, st, en) => { if (currentItem) sessionAnn.removeInRange(currentItem.q.id, t, st, en); }}
+              onClearAnnotations={(t) => { if (currentItem) sessionAnn.clearAnnotations(currentItem.q.id, t); }}
               onToggleStar={toggleStar}
               onToggleFlag={toggleFlag}
               onToggleEliminate={handleToggleEliminate}

@@ -6,6 +6,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Palette, type PaletteSection } from '../../components/Palette';
 import { QuestionCard } from './QuestionCard';
+import { useSessionAnnotations } from '../../hooks/useSessionAnnotations';
 import { useApp } from '../../app/AppContext';
 import {
   calcItemScore,
@@ -81,6 +82,7 @@ export const ObjectiveExam: React.FC<{
   const [mixMode, setMixMode] = useState<string>('matrix');
   const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'flagged'>('all');
   const [eliminatedMap, setEliminatedMap] = useState<Record<string, number[]>>({});
+  const sessionAnn = useSessionAnnotations(session.items);
 
   const finishExam = (cur: ExamSessionState) => {
     const res = computeExamResult(subject, cur.items, cur.answers, {
@@ -237,6 +239,7 @@ export const ObjectiveExam: React.FC<{
     saveSubjectState(subject.id, st);
 
     setEliminatedMap({});
+    sessionAnn.resetAllAnnotations();
     setSession({
       status: 'active',
       examCode: generateExamCode(),
@@ -426,6 +429,7 @@ export const ObjectiveExam: React.FC<{
                 isExamMode
                 subject={subject}
                 readingLayout="vertical"
+                annotations={sessionAnn.getAnnotations(it.q.id)}
                 onChangeReadingLayout={setReadingLayout}
                 onJump={(ti) => setSession((p) => ({ ...p, index: ti }))}
                 onChooseMcq={() => {}}
@@ -488,6 +492,12 @@ export const ObjectiveExam: React.FC<{
             isStarred={isStarred}
             isFlagged={isFlagged}
             eliminatedIndices={currentItem ? (eliminatedMap[currentItem.q.id] || []) : []}
+            annotations={currentItem ? sessionAnn.getAnnotations(currentItem.q.id) : []}
+            onAddAnnotation={(input) => { if (currentItem) sessionAnn.addAnnotation(currentItem.q.id, input); }}
+            onUpdateAnnotation={(id, patch) => { if (currentItem) sessionAnn.updateAnnotation(currentItem.q.id, id, patch); }}
+            onRemoveAnnotation={(id) => { if (currentItem) sessionAnn.removeAnnotation(currentItem.q.id, id); }}
+            onRemoveAnnotationsInRange={(t, st, en) => { if (currentItem) sessionAnn.removeInRange(currentItem.q.id, t, st, en); }}
+            onClearAnnotations={(t) => { if (currentItem) sessionAnn.clearAnnotations(currentItem.q.id, t); }}
             onToggleStar={() => {
               if (!currentItem) return;
               const next = loadSubjectState(subject.id);
