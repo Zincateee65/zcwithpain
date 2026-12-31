@@ -11,7 +11,8 @@
   const { formatScore, formatTime } = window.Zincate.Utils.format;
   const { createFreshSeed, mulberry32, buildSessionItem } = window.Zincate.Utils.random;
   const { renderMathIn, appendRichText, appendRichContent, buildPassageSourceElement, appendPassageWithClauses } = window.Zincate.Utils.richText;
-  const { isCustomEngineSubject, isTrueFalseItem, isPassageItem, getItemCommandCount, getItemCorrectCommandCount, isItemFullyAnswered, calcScoreFromUnits, getItemMaxScore, calcItemScore, getSubLabel, getTagLabel } = window.Zincate.Services.data;
+  const { isTrueFalseItem, isPassageItem, getItemCommandCount, getItemCorrectCommandCount, isItemFullyAnswered, calcScoreFromUnits, getItemMaxScore, calcItemScore, getSubLabel, getTagLabel } = window.Zincate.Services.data;
+  const registry = () => window.Zincate.Core.engineRegistry;
   const storage = () => window.Zincate.Services.storage;
   const router = () => window.Zincate.Core.router;
   const modal = () => window.Zincate.Components.modal;
@@ -23,7 +24,7 @@
   const examEngine = () => window.Zincate.Features.exam.engine;
 
   function isObjectivePrintAvailable() {
-    return Boolean(S.activeSubject && !isCustomEngineSubject(S.activeSubject) && window.ZincateExamPdfExport);
+    return Boolean(S.activeSubject && registry().getEngineForSubject(S.activeSubject).id === 'objective' && window.ZincateExamPdfExport);
   }
 
   function openObjectivePrintDialog() {

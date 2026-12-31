@@ -34,10 +34,21 @@
   var pTgtY = 0;
   var heroElRef = null;
 
-  var REDUCED_MOTION_KEY = 'zincate-reduced-motion';
+  var REDUCED_MOTION_KEY = 'zincate_v3_reduced_motion';
+  var LEGACY_REDUCED_MOTION_KEY = 'zincate-reduced-motion';
+
+  function getStorageSvc() {
+    return window.Zincate && window.Zincate.Services && window.Zincate.Services.storage;
+  }
 
   function readStoredReducedMotion() {
-    try { return window.localStorage.getItem(REDUCED_MOTION_KEY) === '1'; } catch (e) { return false; }
+    var st = getStorageSvc();
+    if (st && typeof st.getReducedMotion === 'function') return st.getReducedMotion();
+    try {
+      var v3 = window.localStorage.getItem(REDUCED_MOTION_KEY);
+      if (v3 === '1' || v3 === '0') return v3 === '1';
+      return window.localStorage.getItem(LEGACY_REDUCED_MOTION_KEY) === '1';
+    } catch (e) { return false; }
   }
 
   // Only reduce motion when user explicitly opts in via the in-app toggle
@@ -49,7 +60,12 @@
     var on = Boolean(enabled);
     document.documentElement.classList.toggle('motion-reduced', on);
     if (persist) {
-      try { window.localStorage.setItem(REDUCED_MOTION_KEY, on ? '1' : '0'); } catch (e) {}
+      var st = getStorageSvc();
+      if (st && typeof st.setReducedMotion === 'function') {
+        st.setReducedMotion(on);
+      } else {
+        try { window.localStorage.setItem(REDUCED_MOTION_KEY, on ? '1' : '0'); } catch (e) {}
+      }
     }
     if (on) {
       resetHeroParallax(true);

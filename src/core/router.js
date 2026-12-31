@@ -7,16 +7,11 @@
 
   const S = window.Zincate.State;
   const { $, el } = window.Zincate.Utils.dom;
-  const { SUBJECT_MAP, getSubjectBank, isEssaySubject, isMathProofSubject, isCustomEngineSubject, isSubjectReady, isSubjectDataLoaded, ensureSubjectDataLoaded } = window.Zincate.Services.data;
+  const { SUBJECT_MAP, isSubjectReady, isSubjectDataLoaded, ensureSubjectDataLoaded, loadPreviewSamples, getPreviewSamples, hasPreviewSamples } = window.Zincate.Services.data;
   let routeLoadSeq = 0;
-  const storage = () => window.Zincate.Services.storage;
+  const registry = () => window.Zincate.Core.engineRegistry;
   const toast = () => window.Zincate.Components.toast;
   const subjectList = () => window.Zincate.Features.subjects.list;
-  const subjectDashboard = () => window.Zincate.Features.subjects.dashboard;
-  const practiceUi = () => window.Zincate.Features.practice.ui;
-  const examEngine = () => window.Zincate.Features.exam.engine;
-  const examUi = () => window.Zincate.Features.exam.ui;
-  const reviewUi = () => window.Zincate.Features.review;
   const previewUi = () => window.Zincate.Features.preview;
 
   function toggleEssayDomMode(isEssay) {
@@ -53,14 +48,8 @@
     const badge = $('navReviewBadge');
     if (!badge) return;
     let total = 0;
-    if (S.activeSubjectId) {
-      if (isEssaySubject(S.activeSubject) && window.ZINCATE_ESSAY) {
-        total = window.ZINCATE_ESSAY.getNavBadgeCount(S.activeSubjectId);
-      } else if (isMathProofSubject(S.activeSubject) && window.ZINCATE_MATH_PROOF) {
-        total = window.ZINCATE_MATH_PROOF.getNavBadgeCount(S.activeSubjectId);
-      } else {
-        total = S.subjectState.wrongPool.length;
-      }
+    if (S.activeSubjectId && S.activeSubject) {
+      total = registry().getEngineForSubject(S.activeSubject).getNavBadgeCount(S.activeSubject);
     }
     if (total > 0) {
       badge.textContent = String(total);
@@ -94,8 +83,7 @@
     if (parsed.view === 'subjects') return true;
     if (parsed.view === 'preview') {
       const subj = SUBJECT_MAP.get(parsed.subjectId);
-      const samples = window.QUIZ_PREVIEW_SAMPLES && window.QUIZ_PREVIEW_SAMPLES[parsed.subjectId];
-      return Boolean(subj && Array.isArray(samples) && samples.length);
+      return Boolean(subj && (hasPreviewSamples(parsed.subjectId) || !window.QUIZ_PREVIEW_SAMPLES));
     }
     const subj = SUBJECT_MAP.get(parsed.subjectId);
     const validSubViews = ['dashboard', 'practice', 'exam', 'review'];
@@ -138,11 +126,11 @@
         handleHashChange();
       } else {
         S.router.suppressHashCount = (S.router.suppressHashCount || 0) + 1;
-        S.router.suppressNextHashAvalanche = true;
+        S.router.suppressNextHashTransition = true;
         window.location.hash = target;
         window.setTimeout(() => {
           if (S.router.suppressHashCount > 0) S.router.suppressHashCount--;
-          if (!S.router.suppressHashCount) S.router.suppressNextHashAvalanche = false;
+          if (!S.router.suppressHashCount) S.router.suppressNextHashTransition = false;
         }, 160);
       }
     }
@@ -234,22 +222,12 @@
       mainNav.hidden = false;
       const navPracticeLabel = $('navPracticeLabel');
       const navReviewLabel = $('navReviewLabel');
-      if (isEssaySubject(subjectObj)) {
-        if (navPracticeLabel) navPracticeLabel.textContent = 'Ôn theo Chương';
-        navExamLabel.textContent = 'Thi thử 90p (CLC)';
-        if (navReviewLabel) navReviewLabel.textContent = 'Cần ôn & Sao';
-        toggleEssayDomMode(true);
-      } else if (isMathProofSubject(subjectObj)) {
-        if (navPracticeLabel) navPracticeLabel.textContent = 'Ôn tập & Luyện CM';
-        navExamLabel.textContent = 'Thi thử 120p (CLC)';
-        if (navReviewLabel) navReviewLabel.textContent = 'Cần ôn & Sao';
-        toggleEssayDomMode(true);
-      } else {
-        if (navPracticeLabel) navPracticeLabel.textContent = 'Luyện theo Chương';
-        navExamLabel.textContent = `Thi thử ${subjectObj.examConfig.totalItems} câu`;
-        if (navReviewLabel) navReviewLabel.textContent = 'Câu sai & Sao';
-        toggleEssayDomMode(false);
-      }
+      const labels = subjectObj.navLabels || {};
+      const engine = registry().getEngineForSubject(subjectObj);
+      if (navPracticeLabel) navPracticeLabel.textContent = labels.practice || 'Luyện theo Chương';
+      navExamLabel.textContent = labels.exam || `Thi thử ${(subjectObj.examConfig && subjectObj.examConfig.totalItems) || 50} câu`;
+      if (navReviewLabel) navReviewLabel.textContent = labels.review || 'Câu sai & Sao';
+      toggleEssayDomMode(Boolean(engine && engine.usesCustomDom));
       if (footerCourse) {
         footerCourse.textContent = `${subjectObj.shortTitle} (${subjectObj.code})`;
         footerCourse.hidden = false;
@@ -268,21 +246,52 @@
   }
 
   function deactivateCurrentSubject() {
-    if (S.activeSubjectId && !S.isPreviewMode) {
-      if (isEssaySubject(S.activeSubject) && window.ZINCATE_ESSAY) {
-        window.ZINCATE_ESSAY.deactivate();
-      } else if (isMathProofSubject(S.activeSubject) && window.ZINCATE_MATH_PROOF) {
-        window.ZINCATE_MATH_PROOF.deactivate();
-      } else {
-        examEngine().pauseExamTimer();
-        storage().saveSubjectState(S.activeSubjectId, S.subjectState);
-        storage().saveSessionDrafts();
-      }
+    if (S.activeSubjectId && S.activeSubject && !S.isPreviewMode) {
+      registry().getEngineForSubject(S.activeSubject).deactivate(S.activeSubject);
     }
     S.activeSubjectId = null;
     S.activeSubject = null;
     S.activeBank = null;
     S.resetRuntimeSessions();
+  }
+
+  function renderLoadErrorView(title, message, onRetry, showBackButton) {
+    const viewEl = $('view-loading');
+    if (!viewEl) return;
+    viewEl.textContent = '';
+
+    const shell = el('div', 'subject-loading-shell');
+    const card = el('div', 'loading-status-card loading-error-card');
+    card.setAttribute('role', 'alert');
+
+    const copy = el('div', 'loading-status-copy');
+    const meta = el('div', 'loading-status-meta');
+    meta.appendChild(el('span', 'pill pill-neutral', 'Lỗi kết nối'));
+    copy.appendChild(meta);
+    copy.appendChild(el('h1', 'loading-status-title', title));
+    copy.appendChild(el('p', 'muted loading-status-sub', message));
+
+    const actions = el('div', 'loading-error-actions');
+    const retryBtn = el('button', 'btn btn-primary', 'Thử lại');
+    retryBtn.type = 'button';
+    retryBtn.addEventListener('click', () => {
+      if (typeof onRetry === 'function') onRetry();
+    });
+    actions.appendChild(retryBtn);
+
+    if (showBackButton !== false) {
+      const backBtn = el('button', 'btn btn-secondary', '← Về chọn môn');
+      backBtn.type = 'button';
+      backBtn.addEventListener('click', () => navigateHash('#/', { immediate: true }));
+      actions.appendChild(backBtn);
+    }
+
+    copy.appendChild(actions);
+    card.appendChild(copy);
+    shell.appendChild(card);
+    viewEl.appendChild(shell);
+    viewEl.setAttribute('aria-busy', 'false');
+    activateViewSection('loading');
   }
 
   function renderSubjectLoadingView(subj) {
@@ -344,31 +353,17 @@
   }
 
   function activateSubjectContext(subjectId) {
-    if (S.activeSubjectId === subjectId && S.activeSubject && (S.activeBank || isCustomEngineSubject(S.activeSubject))) return;
+    const subj = SUBJECT_MAP.get(subjectId);
+    if (!subj) return;
+    const engine = registry().getEngineForSubject(subj);
+    if (S.activeSubjectId === subjectId && S.activeSubject && (S.activeBank || engine.usesCustomDom)) return;
 
     deactivateCurrentSubject();
 
-    const subj = SUBJECT_MAP.get(subjectId);
     S.activeSubjectId = subjectId;
     S.activeSubject = subj;
     S.isPreviewMode = false;
-    if (isEssaySubject(subj)) {
-      S.activeBank = null;
-      if (window.ZINCATE_ESSAY) window.ZINCATE_ESSAY.activate(subj);
-      updateNavBadge();
-      return;
-    }
-    if (isMathProofSubject(subj)) {
-      S.activeBank = null;
-      if (window.ZINCATE_MATH_PROOF) window.ZINCATE_MATH_PROOF.activate(subj);
-      updateNavBadge();
-      return;
-    }
-    const bank = getSubjectBank(subjectId);
-    S.activeBank = bank;
-    S.subjectState = storage().loadSubjectState(subjectId);
-    storage().restoreSessionDrafts(subjectId, bank);
-    practiceUi().initFilterOptions();
+    engine.activate(subj);
     updateNavBadge();
   }
 
@@ -403,61 +398,12 @@
   }
 
   function finishSubjectRoute(subj, viewName) {
+    const loadingView = $('view-loading');
+    if (loadingView) loadingView.setAttribute('aria-busy', 'false');
     activateSubjectContext(subj.id);
     updateShellChrome('subject', subj);
     activateViewSection(viewName);
-
-    if (isEssaySubject(subj) && window.ZINCATE_ESSAY) {
-      updateMainSplitContainer(false);
-      window.ZINCATE_ESSAY.renderCurrentView(viewName);
-      window.scrollTo({ top: 0 });
-      return;
-    }
-    if (isMathProofSubject(subj) && window.ZINCATE_MATH_PROOF) {
-      updateMainSplitContainer(false);
-      window.ZINCATE_MATH_PROOF.renderCurrentView(viewName);
-      window.scrollTo({ top: 0 });
-      return;
-    }
-
-    if (viewName !== 'exam') {
-      examEngine().pauseExamTimer();
-    }
-
-    if (viewName === 'dashboard') {
-      updateMainSplitContainer(false);
-      subjectDashboard().renderDashboard();
-    } else if (viewName === 'practice') {
-      if (S.practice.active) {
-        $('practiceFilterPanel').hidden = true;
-        $('practiceWorkspace').hidden = false;
-        practiceUi().renderPracticeCurrent();
-      } else {
-        updateMainSplitContainer(false);
-        $('practiceFilterPanel').hidden = false;
-        $('practiceWorkspace').hidden = true;
-        practiceUi().updatePracticeMatchCount();
-      }
-    } else if (viewName === 'exam') {
-      if (S.exam.status === 'active') {
-        $('examSetupView').hidden = true;
-        $('examResultView').hidden = true;
-        $('examActiveView').hidden = false;
-        examEngine().startExamTimer();
-        examUi().renderExamCurrent();
-      } else if (S.exam.status === 'result' && S.exam.lastResult) {
-        updateMainSplitContainer(false);
-        examUi().renderExamResult();
-      } else {
-        updateMainSplitContainer(false);
-        examUi().renderExamSetup();
-      }
-    } else if (viewName === 'review') {
-      updateMainSplitContainer(false);
-      reviewUi().renderReviewView();
-    }
-
-    storage().saveSessionDrafts();
+    registry().getEngineForSubject(subj).renderView(subj, viewName);
     window.scrollTo({ top: 0 });
   }
 
@@ -476,21 +422,47 @@
 
     if (parsed.view === 'preview') {
       const subj = SUBJECT_MAP.get(parsed.subjectId);
-      const samples = window.QUIZ_PREVIEW_SAMPLES && window.QUIZ_PREVIEW_SAMPLES[parsed.subjectId];
-      if (!subj || !Array.isArray(samples) || !samples.length) {
-        toast().showToast('Không tìm thấy mẫu xem trước cho học phần này.');
+      if (!subj) {
+        toast().showToast('Không tìm thấy học phần xem trước.');
         navigateHash('#/', { immediate: true });
         return;
       }
-      deactivateCurrentSubject();
-      S.isPreviewMode = true;
-      toggleEssayDomMode(false);
-      updateMainSplitContainer(false);
-      updateNavBadge();
-      updateShellChrome('preview', subj);
-      activateViewSection('preview');
-      previewUi().initPreviewSession(subj, samples);
-      window.scrollTo({ top: 0 });
+      const startPreview = () => {
+        const samples = getPreviewSamples(parsed.subjectId);
+        if (!samples.length) {
+          toast().showToast('Không tìm thấy mẫu xem trước cho học phần này.');
+          navigateHash('#/', { immediate: true });
+          return;
+        }
+        deactivateCurrentSubject();
+        S.isPreviewMode = true;
+        toggleEssayDomMode(false);
+        updateMainSplitContainer(false);
+        updateNavBadge();
+        updateShellChrome('preview', subj);
+        activateViewSection('preview');
+        previewUi().initPreviewSession(subj, samples);
+        window.scrollTo({ top: 0 });
+      };
+
+      if (hasPreviewSamples(parsed.subjectId)) {
+        startPreview();
+      } else {
+        loadPreviewSamples()
+          .then(() => {
+            if (seq !== routeLoadSeq) return;
+            startPreview();
+          })
+          .catch((err) => {
+            if (seq !== routeLoadSeq) return;
+            renderLoadErrorView(
+              'Không thể tải mẫu xem trước',
+              (err && err.message) || 'Lỗi mạng khi tải preview_samples.json.',
+              () => handleHashChange(),
+              true
+            );
+          });
+      }
       return;
     }
 
@@ -517,6 +489,8 @@
     S.isPreviewMode = false;
     updateShellChrome('subject', subj);
     updateMainSplitContainer(false);
+    const loadingView = $('view-loading');
+    if (loadingView) loadingView.setAttribute('aria-busy', 'true');
     renderSubjectLoadingView(subj);
     activateViewSection('loading');
     window.scrollTo({ top: 0 });
@@ -526,10 +500,34 @@
         if (seq !== routeLoadSeq) return;
         finishSubjectRoute(subj, parsed.view);
       })
-      .catch(() => {
+      .catch((err) => {
         if (seq !== routeLoadSeq) return;
-        toast().showToast('Không thể tải dữ liệu học phần. Vui lòng thử lại.');
-        navigateHash('#/', { immediate: true });
+        renderLoadErrorView(
+          `Không thể tải học phần ${subj.code}`,
+          `Lỗi khi nạp dữ liệu ${subj.title}: ${(err && err.message) || 'Mất kết nối mạng'}.`,
+          () => {
+            const retrySeq = ++routeLoadSeq;
+            if (loadingView) loadingView.setAttribute('aria-busy', 'true');
+            renderSubjectLoadingView(subj);
+            activateViewSection('loading');
+            ensureSubjectDataLoaded(subj.id, { force: true })
+              .then(() => {
+                if (retrySeq !== routeLoadSeq) return;
+                finishSubjectRoute(subj, parsed.view);
+              })
+              .catch(() => {
+                if (retrySeq !== routeLoadSeq) return;
+                toast().showToast('Tải lại không thành công. Vui lòng kiểm tra kết nối mạng.');
+                renderLoadErrorView(
+                  `Không thể tải học phần ${subj.code}`,
+                  'Vẫn chưa thể nạp ngân hàng câu hỏi. Hãy kiểm tra kết nối rồi bấm Thử lại.',
+                  () => handleHashChange(),
+                  true
+                );
+              });
+          },
+          true
+        );
       });
   }
 
@@ -547,6 +545,7 @@
     deactivateCurrentSubject,
     deactivateToLobby,
     renderSubjectLoadingView,
+    renderLoadErrorView,
     activateViewSection,
     handleHashChange
   });

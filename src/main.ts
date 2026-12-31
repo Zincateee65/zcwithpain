@@ -1,5 +1,5 @@
-// Zincate Study Suite — Vite Entry Point (Phase 1)
-// Exact original CSS cascade order (styles/main.css removed as dead code)
+// Zincate Study Suite — Vite Entry Point (Phase 2)
+// Exact CSS cascade order (styles/main.css removed as dead code)
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/layout.css';
@@ -19,9 +19,6 @@ import '../styles/effects/atmosphere-base.css';
 import '../styles/effects/atmosphere-motion.css';
 import '../styles/effects/motion.css';
 
-// Subject Registry
-import './data/subjects.js';
-
 // Core Namespace, Config & State
 import './core/namespace.js';
 import './core/config.js';
@@ -33,10 +30,10 @@ import './utils/format.js';
 import './utils/random.js';
 import './utils/rich-text.js';
 
-// Services
-import './services/data-service.js';
-import './services/storage.js';
-import './services/export-service.js';
+// Typed Services (JSON fetch catalog/banks, zincate_v3 storage, modular PDF export)
+import './services/data-service.ts';
+import './services/storage-service.ts';
+import './services/pdf-export/print-runner.ts';
 
 // Reusable UI Components
 import './components/toast.js';
@@ -51,7 +48,10 @@ import './effects/motion/motion.js';
 import './features/essay/essay-engine.js';
 import './features/math-proof/math-proof-engine.js';
 
-// Core Feature Modules (lobby-schedule.js removed)
+// SubjectEngine Plugin Registry (registers objective / essay / math-proof)
+import './core/engine-registry.ts';
+
+// Core Feature Modules
 import './features/subjects/subject-list.js';
 import './features/subjects/subject-dashboard.js';
 import './features/practice/practice-engine.js';

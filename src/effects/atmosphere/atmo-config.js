@@ -5,8 +5,9 @@
 (function (global) {
   'use strict';
 
-  var STORAGE_KEY = 'zincate_atmosphere_mode_v1';
-  var THEME_HINT_SEEN_KEY = 'zincate_theme_hint_seen_v1';
+  var STORAGE_KEY = 'zincate_v3_theme_mode';
+  var THEME_HINT_SEEN_KEY = 'zincate_v3_theme_hint_seen';
+  var LEGACY_STORAGE_KEY = 'zincate_atmosphere_mode_v1';
   var ACTIVE_CLASS = 'atmo-active';
   var MODE_FULL_CLASS = 'atmo-mode-full';
   var MODE_STATIC_CLASS = 'atmo-mode-static';
@@ -119,7 +120,11 @@
   }
 
   function loadInitialMode() {
-    var saved = safeGetLocal(STORAGE_KEY);
+    var storageSvc = global.Zincate && global.Zincate.Services && global.Zincate.Services.storage;
+    if (storageSvc && typeof storageSvc.getThemeMode === 'function') {
+      return storageSvc.getThemeMode();
+    }
+    var saved = safeGetLocal(STORAGE_KEY) || safeGetLocal(LEGACY_STORAGE_KEY);
     if (saved === 'full' || saved === 'static' || saved === 'off') {
       return saved;
     }

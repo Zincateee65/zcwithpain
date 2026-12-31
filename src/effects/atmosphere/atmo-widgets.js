@@ -234,6 +234,10 @@
   }
 
   function hasSeenThemeHint() {
+    var storageSvc = global.Zincate && global.Zincate.Services && global.Zincate.Services.storage;
+    if (storageSvc && typeof storageSvc.getThemeHintSeen === 'function') {
+      return storageSvc.getThemeHintSeen();
+    }
     return H.safeGetLocal(C.THEME_HINT_SEEN_KEY) === '1';
   }
 
@@ -266,7 +270,12 @@
       S.themeHintTimer = null;
     }
     if (persist !== false) {
-      H.safeSetLocal(C.THEME_HINT_SEEN_KEY, '1');
+      var storageSvc = global.Zincate && global.Zincate.Services && global.Zincate.Services.storage;
+      if (storageSvc && typeof storageSvc.setThemeHintSeen === 'function') {
+        storageSvc.setThemeHintSeen(true);
+      } else {
+        H.safeSetLocal(C.THEME_HINT_SEEN_KEY, '1');
+      }
     }
     if (S.toggleBtnEl) {
       S.toggleBtnEl.classList.remove('has-theme-hint');
@@ -1847,26 +1856,20 @@
     var subjId = getActiveSubjectId();
     if (!subjId) return null;
 
-    if (subjId === 'ppdh1' && global.ZINCATE_ESSAY && typeof global.ZINCATE_ESSAY.getLobbySummary === 'function') {
-      var es = global.ZINCATE_ESSAY.getLobbySummary(subjId);
-      var t = es.theoryTotal || 0;
-      var d = es.masteredCount || 0;
-      return {
-        done: d, total: t,
-        pct: t ? Math.round((d / t) * 100) : 0,
-        label: 'Lý thuyết đã vững'
-      };
-    }
+    var dataSvc = global.Zincate && global.Zincate.Services && global.Zincate.Services.data;
+    var registry = global.Zincate && global.Zincate.Core && global.Zincate.Core.engineRegistry;
+    var subj = dataSvc && typeof dataSvc.getSubjectById === 'function'
+      ? dataSvc.getSubjectById(subjId)
+      : null;
 
-    if (subjId === 'math211a' && global.ZINCATE_MATH_PROOF && typeof global.ZINCATE_MATH_PROOF.getLobbySummary === 'function') {
-      var ms = global.ZINCATE_MATH_PROOF.getLobbySummary(subjId);
-      var mt = ms.totalItems || 0;
-      var md = ms.masteredTotal || 0;
-      return {
-        done: md, total: mt,
-        pct: mt ? Math.round((md / mt) * 100) : 0,
-        label: 'Mục đã thành thạo'
-      };
+    if (subj && registry && typeof registry.getEngineForSubject === 'function') {
+      try {
+        var engine = registry.getEngineForSubject(subj);
+        if (engine && typeof engine.getDashboardProgress === 'function') {
+          var metric = engine.getDashboardProgress(subj);
+          if (metric && metric.total > 0) return metric;
+        }
+      } catch (e) { /* fallback to DOM */ }
     }
 
     var tile = document.querySelector('#dashboardStats .stat-tile');
@@ -1883,29 +1886,6 @@
         };
       }
     }
-
-    var storageSvc = global.Zincate && global.Zincate.Services && global.Zincate.Services.storage;
-    var dataSvc = global.Zincate && global.Zincate.Services && global.Zincate.Services.data;
-    try {
-      var st = storageSvc && typeof storageSvc.loadSubjectState === 'function'
-        ? storageSvc.loadSubjectState(subjId)
-        : null;
-      if (st) {
-        var ans = st.progress ? Object.keys(st.progress).length : 0;
-        var bank = dataSvc && typeof dataSvc.getSubjectBank === 'function' ? dataSvc.getSubjectBank(subjId) : null;
-        var bankTotal = bank
-          ? bank.allQuestions.length
-          : ((global.QUIZ_DATA && Array.isArray(global.QUIZ_DATA[subjId])) ? global.QUIZ_DATA[subjId].length : 0);
-        if (bankTotal > 0) {
-          return {
-            done: Math.min(ans, bankTotal),
-            total: bankTotal,
-            pct: Math.round((Math.min(ans, bankTotal) / bankTotal) * 100),
-            label: 'Tiến độ ngân hàng'
-          };
-        }
-      }
-    } catch (e) { /* ignore */ }
     return null;
   }
 

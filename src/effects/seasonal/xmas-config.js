@@ -4,8 +4,9 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY_V2 = 'zincate_xmas_mode_v2';
-  var LEGACY_STORAGE_KEY = 'zincate_xmas_theme_v1';
+  var STORAGE_KEY_V2 = 'zincate_v3_theme_mode';
+  var LEGACY_STORAGE_KEY = 'zincate_xmas_mode_v2';
+  var LEGACY_STORAGE_KEY_V1 = 'zincate_xmas_theme_v1';
   var THEME_CLASS = 'theme-xmas';
   var MODE_FULL_CLASS = 'xmas-mode-full';
   var MODE_STATIC_CLASS = 'xmas-mode-static';
@@ -128,11 +129,15 @@
   }
 
   function loadInitialMode() {
-    var savedV2 = safeGetLocal(STORAGE_KEY_V2);
-    if (savedV2 === 'full' || savedV2 === 'static' || savedV2 === 'off') {
-      return savedV2;
+    var storageSvc = window.Zincate && window.Zincate.Services && window.Zincate.Services.storage;
+    if (storageSvc && typeof storageSvc.getThemeMode === 'function') {
+      return storageSvc.getThemeMode();
     }
-    var legacy = safeGetLocal(LEGACY_STORAGE_KEY);
+    var savedV3 = safeGetLocal(STORAGE_KEY_V2) || safeGetLocal(LEGACY_STORAGE_KEY);
+    if (savedV3 === 'full' || savedV3 === 'static' || savedV3 === 'off') {
+      return savedV3;
+    }
+    var legacy = safeGetLocal(LEGACY_STORAGE_KEY_V1);
     if (legacy === 'off') {
       return 'off';
     }

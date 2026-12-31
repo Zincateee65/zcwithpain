@@ -5,82 +5,70 @@
    - Xác minh 100% câu có đủ 4 options, answer hợp lệ 0..3, khớp topic/sub/tag
    - Xác minh ma trận đề thi thử 50 câu (matrix & hard) đủ nguồn câu hỏi
    ========================================================================== */
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const rootDir = path.join(__dirname, '..');
-const dataDir = path.join(rootDir, 'data', 'lsd');
+const dataDir = path.join(rootDir, 'public', 'data', 'lsd');
 
 const EXPECTED_FILES = [
-  { file: 'chuong0_nhap_mon.js', topic: 'chuong0', ch: 0, expectedCount: 49 },
-  { file: 'chuong1_1930_1945.js', topic: 'chuong1', ch: 1, expectedCount: 152 },
-  { file: 'chuong2_1945_1975.js', topic: 'chuong2', ch: 2, expectedCount: 133 },
-  { file: 'chuong3_1975_nay.js', topic: 'chuong3', ch: 3, expectedCount: 125 },
-  { file: 'chuong4_tong_ket.js', topic: 'chuong4', ch: 4, expectedCount: 26 }
+  { file: 'chuong0_nhap_mon.json', topic: 'chuong0', ch: 0, expectedCount: 75 },
+  { file: 'chuong1_1930_1945.json', topic: 'chuong1', ch: 1, expectedCount: 225 },
+  { file: 'chuong2_1945_1975.json', topic: 'chuong2', ch: 2, expectedCount: 195 },
+  { file: 'chuong3_1975_nay.json', topic: 'chuong3', ch: 3, expectedCount: 195 },
+  { file: 'chuong4_tong_ket.json', topic: 'chuong4', ch: 4, expectedCount: 60 }
 ];
 
 const errors = [];
 const warnings = [];
 
-// 1. Check index.html load order
-const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-const subjPos = indexHtml.indexOf('src/data/subjects.js');
-const appPos = indexHtml.indexOf('src/core/app.js');
-for (const spec of EXPECTED_FILES) {
-  const pos = indexHtml.indexOf(`data/lsd/${spec.file}`);
-  if (pos === -1) errors.push(`index.html missing <script> for data/lsd/${spec.file}`);
-  else if (pos > subjPos || pos > appPos) errors.push(`index.html loads data/lsd/${spec.file} after src/data/subjects.js or src/core/app.js`);
-}
-
-// 2. Load data files and subjects.js in isolated VM
-const ctx = { window: {} };
-vm.createContext(ctx);
-const perFileCounts = {};
-
-for (const spec of EXPECTED_FILES) {
-  const fullPath = path.join(dataDir, spec.file);
-  if (!fs.existsSync(fullPath)) {
-    errors.push(`Missing file data/lsd/${spec.file}`);
-    continue;
-  }
-  const beforeLen = (ctx.window.QUIZ_DATA && Array.isArray(ctx.window.QUIZ_DATA.lsd)) ? ctx.window.QUIZ_DATA.lsd.length : 0;
-  try {
-    vm.runInContext(fs.readFileSync(fullPath, 'utf8'), ctx, { filename: spec.file });
-  } catch (e) {
-    errors.push(`Syntax/runtime error in data/lsd/${spec.file}: ${e.message}`);
-    continue;
-  }
-  const afterLen = (ctx.window.QUIZ_DATA && Array.isArray(ctx.window.QUIZ_DATA.lsd)) ? ctx.window.QUIZ_DATA.lsd.length : 0;
-  const loaded = afterLen - beforeLen;
-  perFileCounts[spec.file] = loaded;
-  if (loaded !== spec.expectedCount) {
-    errors.push(`data/lsd/${spec.file}: expected ${spec.expectedCount} questions, loaded ${loaded}`);
-  }
-}
-
-try {
-  vm.runInContext(fs.readFileSync(path.join(rootDir, 'src/data/subjects.js'), 'utf8'), ctx, { filename: 'src/data/subjects.js' });
-} catch (e) {
-  errors.push(`Syntax/runtime error in src/data/subjects.js: ${e.message}`);
-}
-
-// Check src/core/app.js syntax
-try {
-  new vm.Script(fs.readFileSync(path.join(rootDir, 'src/core/app.js'), 'utf8'), { filename: 'src/core/app.js' });
-} catch (e) {
-  errors.push(`Syntax error in src/core/app.js: ${e.message}`);
-}
-
-const lsdSubj = (ctx.window.QUIZ_SUBJECTS || []).find((s) => s.id === 'lsd');
+// 1. Check catalog.json registration
+const catalog = JSON.parse(fs.readFileSync(path.join(rootDir, 'public/data/catalog.json'), 'utf8'));
+const lsdSubj = (catalog.subjects || []).find((s) => s.id === 'lsd');
 if (!lsdSubj) {
-  errors.push('subjects.js missing subject id "lsd"');
+  errors.push('catalog.json missing subject id "lsd"');
 } else {
+  EXPECTED_FILES.forEach((spec) => {
+    const rel = `data/lsd/${spec.file}`;
+    if (!Array.isArray(lsdSubj.dataFiles) || !lsdSubj.dataFiles.includes(rel)) {
+      errors.push(`catalog.json lsd.dataFiles missing ${rel}`);
+    }
+  });
   if (lsdSubj.status !== 'ready') errors.push(`lsd.status is "${lsdSubj.status}", expected "ready"`);
   if (lsdSubj.code !== 'POLI204') errors.push(`lsd.code is "${lsdSubj.code}", expected "POLI204"`);
   if (!Array.isArray(lsdSubj.topics) || lsdSubj.topics.length !== 5) {
     errors.push(`lsd.topics expected 5 chapters, found ${lsdSubj.topics ? lsdSubj.topics.length : 0}`);
   }
+}
+
+// 2. Load JSON data files
+const perFileCounts = {};
+const items = [];
+for (const spec of EXPECTED_FILES) {
+  const fullPath = path.join(dataDir, spec.file);
+  if (!fs.existsSync(fullPath)) {
+    errors.push(`Missing file public/data/lsd/${spec.file}`);
+    continue;
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+  } catch (e) {
+    errors.push(`JSON parse error in public/data/lsd/${spec.file}: ${e.message}`);
+    continue;
+  }
+  if (!Array.isArray(parsed)) {
+    errors.push(`public/data/lsd/${spec.file} must contain a JSON Array`);
+    continue;
+  }
+  perFileCounts[spec.file] = parsed.length;
+  if (parsed.length !== spec.expectedCount) {
+    errors.push(`public/data/lsd/${spec.file}: expected ${spec.expectedCount} questions, loaded ${parsed.length}`);
+  }
+  items.push(...parsed);
 }
 
 const validTags = new Set(Object.keys((lsdSubj && lsdSubj.tagLabels) || {}));
@@ -94,9 +82,8 @@ if (totalSubsSet.size !== 15) {
   errors.push(`Expected 15 subs across 5 chapters, found ${totalSubsSet.size}`);
 }
 
-const items = (ctx.window.QUIZ_DATA && ctx.window.QUIZ_DATA.lsd) || [];
-if (items.length !== 485) {
-  errors.push(`Expected 485 total questions in window.QUIZ_DATA.lsd, found ${items.length}`);
+if (items.length !== 750) {
+  errors.push(`Expected 750 total questions in public/data/lsd/*.json, found ${items.length}`);
 }
 
 const idSet = new Set();

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-'use strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
 
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
-
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const ALLOWED_CHAPTERS = new Set([1, 2, 3, 5, 6]);
 const ALLOWED_CONCEPT_TYPES = new Set(['definition', 'theorem', 'hierarchy']);
@@ -109,34 +110,42 @@ const sandbox = vm.createContext({
   setTimeout
 });
 
+const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/catalog.json'), 'utf8'));
+const mathDataDir = path.join(ROOT, 'public/data/math211a');
+const readMathJson = (file) => JSON.parse(fs.readFileSync(path.join(mathDataDir, file), 'utf8'));
+const mergedMathData = Object.assign(
+  {},
+  readMathJson('concepts.json'),
+  readMathJson('algorithms.json'),
+  readMathJson('examples.json'),
+  readMathJson('calc_exercises.json'),
+  readMathJson('proof_exercises.json'),
+  readMathJson('past_exams.json'),
+  readMathJson('exam_bank.json')
+);
+sandbox.window.QUIZ_SUBJECTS = catalog.subjects;
+sandbox.window.QUIZ_DATA = { math211a: mergedMathData };
+
 loadScript('src/core/namespace.js', sandbox);
 loadScript('src/utils/dom.js', sandbox);
 loadScript('src/utils/format.js', sandbox);
 loadScript('src/utils/random.js', sandbox);
-loadScript('src/data/subjects.js', sandbox);
-loadScript('data/math211a/concepts.js', sandbox);
-loadScript('data/math211a/algorithms.js', sandbox);
-loadScript('data/math211a/examples.js', sandbox);
-loadScript('data/math211a/calc_exercises.js', sandbox);
-loadScript('data/math211a/proof_exercises.js', sandbox);
-loadScript('data/math211a/past_exams.js', sandbox);
-loadScript('data/math211a/exam_bank.js', sandbox);
 loadScript('src/features/math-proof/math-proof-engine.js', sandbox);
 
-// 1. Check subjects.js registration
+// 1. Check catalog.json registration
 const subjects = sandbox.window.QUIZ_SUBJECTS || [];
 const mathSubj = subjects.find((s) => s.id === 'math211a');
 if (!mathSubj) {
-  err('Không tìm thấy môn math211a trong window.QUIZ_SUBJECTS.');
+  err('Không tìm thấy môn math211a trong public/data/catalog.json.');
 } else {
-  if (mathSubj.subjectFormat !== 'math-proof') {
-    err(`subjectFormat phải là 'math-proof', hiện tại là '${mathSubj.subjectFormat}'.`);
+  if (mathSubj.format !== 'math-proof') {
+    err(`format phải là 'math-proof', hiện tại là '${mathSubj.format}'.`);
   }
   if (!Array.isArray(mathSubj.topics) || mathSubj.topics.length !== 5) {
     err(`math211a phải có đúng 5 chương (I, II, III, V, VI), hiện có ${mathSubj.topics ? mathSubj.topics.length : 0}.`);
   } else {
     const ids = mathSubj.topics.map((t) => t.id);
-    if (ids.includes('ch4')) err('Phát hiện Chương IV (ch4) trong subjects.js — vi phạm phạm vi K75 CLC!');
+    if (ids.includes('ch4')) err('Phát hiện Chương IV (ch4) trong catalog.json — vi phạm phạm vi K75 CLC!');
   }
 }
 

@@ -9,8 +9,9 @@
   const S = window.Zincate.State;
   const { $, getFocusableElements, announceSR } = window.Zincate.Utils.dom;
   const { renderMathIn } = window.Zincate.Utils.richText;
-  const { SUBJECTS, isEssaySubject, isMathProofSubject, isTrueFalseItem, isPassageItem, isClusterComplete } = window.Zincate.Services.data;
+  const { getSubjects, isTrueFalseItem, isPassageItem, isClusterComplete, loadCatalog } = window.Zincate.Services.data;
   const storage = () => window.Zincate.Services.storage;
+  const registry = () => window.Zincate.Core.engineRegistry;
   const router = () => window.Zincate.Core.router;
   const toast = () => window.Zincate.Components.toast;
   const modal = () => window.Zincate.Components.modal;
@@ -404,7 +405,7 @@
     });
 
     $('btnResetCurrentSubject').addEventListener('click', () => {
-      if (!S.activeSubjectId) return;
+      if (!S.activeSubjectId || !S.activeSubject) return;
       const targetId = S.activeSubjectId;
       const targetSubject = S.activeSubject;
       const code = targetSubject.code;
@@ -414,28 +415,8 @@
         message: `Xóa toàn bộ tiến độ học tập của môn ${code}?`,
         confirmLabel: 'Đặt lại tiến độ',
         onConfirm: () => {
-          examEngine().pauseExamTimer();
-          if (window.ZINCATE_ESSAY && typeof window.ZINCATE_ESSAY.stopTimer === 'function') {
-            window.ZINCATE_ESSAY.stopTimer();
-          }
-          if (window.ZINCATE_MATH_PROOF && typeof window.ZINCATE_MATH_PROOF.stopTimer === 'function') {
-            window.ZINCATE_MATH_PROOF.stopTimer();
-          }
-          storage().clearSubjectData(targetId);
-
-          if (isEssaySubject(targetSubject) && window.ZINCATE_ESSAY) {
-            if (typeof window.ZINCATE_ESSAY.resetRuntime === 'function') window.ZINCATE_ESSAY.resetRuntime();
-            window.ZINCATE_ESSAY.saveEssayState(targetId, window.ZINCATE_ESSAY.defaultEssayState());
-            window.ZINCATE_ESSAY.activate(targetSubject);
-          } else if (isMathProofSubject(targetSubject) && window.ZINCATE_MATH_PROOF) {
-            if (typeof window.ZINCATE_MATH_PROOF.resetRuntime === 'function') window.ZINCATE_MATH_PROOF.resetRuntime();
-            window.ZINCATE_MATH_PROOF.saveState(targetId, window.ZINCATE_MATH_PROOF.defaultState());
-            window.ZINCATE_MATH_PROOF.activate(targetSubject);
-          } else {
-            S.resetRuntimeSessions();
-            S.subjectState = S.defaultSubjectState();
-            storage().saveSubjectState(targetId, S.subjectState);
-          }
+          registry().stopAllTimers();
+          registry().getEngineForSubject(targetSubject).resetState(targetId, targetSubject);
           router().updateNavBadge();
           router().handleHashChange();
           toast().showToast(`Đã đặt lại tiến độ môn ${code}.`);
@@ -450,21 +431,8 @@
         message: 'Bạn có chắc chắn muốn xóa toàn bộ tiến độ của TẤT CẢ các môn học?',
         confirmLabel: 'Xóa toàn bộ',
         onConfirm: () => {
-          examEngine().pauseExamTimer();
-          if (window.ZINCATE_ESSAY) {
-            if (typeof window.ZINCATE_ESSAY.resetRuntime === 'function') window.ZINCATE_ESSAY.resetRuntime();
-            else if (typeof window.ZINCATE_ESSAY.stopTimer === 'function') window.ZINCATE_ESSAY.stopTimer();
-          }
-          if (window.ZINCATE_MATH_PROOF) {
-            if (typeof window.ZINCATE_MATH_PROOF.resetRuntime === 'function') window.ZINCATE_MATH_PROOF.resetRuntime();
-            else if (typeof window.ZINCATE_MATH_PROOF.stopTimer === 'function') window.ZINCATE_MATH_PROOF.stopTimer();
-          }
-          S.resetRuntimeSessions();
-          S.subjectState = S.defaultSubjectState();
-          S.activeSubjectId = null;
-          S.activeSubject = null;
-          S.activeBank = null;
-          SUBJECTS.forEach((subj) => {
+          registry().resetAllEngines();
+          getSubjects().forEach((subj) => {
             storage().clearSubjectData(subj.id);
           });
           router().updateNavBadge();
@@ -476,9 +444,9 @@
 
     // Global Hash Router Listener
     window.addEventListener('hashchange', () => {
-      if (S.router.suppressHashCount > 0 || S.router.suppressNextHashAvalanche) {
+      if (S.router.suppressHashCount > 0 || S.router.suppressNextHashTransition) {
         if (S.router.suppressHashCount > 0) S.router.suppressHashCount--;
-        if (!S.router.suppressHashCount) S.router.suppressNextHashAvalanche = false;
+        if (!S.router.suppressHashCount) S.router.suppressNextHashTransition = false;
         router().handleHashChange();
         return;
       }
@@ -534,11 +502,8 @@
         return;
       }
 
-      if (S.activeSubject && isEssaySubject(S.activeSubject) && window.ZINCATE_ESSAY) {
-        if (window.ZINCATE_ESSAY.handleKeydown(e, S.currentRouteView)) return;
-      }
-      if (S.activeSubject && isMathProofSubject(S.activeSubject) && window.ZINCATE_MATH_PROOF) {
-        if (window.ZINCATE_MATH_PROOF.handleKeydown(e, S.currentRouteView)) return;
+      if (S.activeSubject && registry().getEngineForSubject(S.activeSubject).handleKeydown(S.activeSubject, e, S.currentRouteView)) {
+        return;
       }
 
       const inPractice = S.currentRouteView === 'practice' && S.practice.active;
@@ -627,6 +592,37 @@
     });
   }
 
+  function bootstrapApp() {
+    loadCatalog({ force: false })
+      .then(() => {
+        storage().initStorage();
+        applyTheme(S.globalSettings.theme);
+        applyFontScale(S.globalSettings.fontScale);
+        if (!window.location.hash) {
+          window.location.hash = '#/';
+        }
+        router().handleHashChange();
+        window.requestAnimationFrame(() => {
+          S.router.hasInitializedRoute = true;
+        });
+
+        const codes = getSubjects().map((s) => s.code).join(' / ');
+        console.info(
+          `%c ZINCATE %c Multi-Subject Study Suite • ${codes}`,
+          'background:#1E3A5F;color:#FBF9F5;font-weight:700;padding:2px 6px;border-radius:3px;',
+          'color:#64748B;font-weight:500;'
+        );
+      })
+      .catch((err) => {
+        router().renderLoadErrorView(
+          'Không thể tải danh mục học phần',
+          `Không thể nạp data/catalog.json: ${(err && err.message) || 'Lỗi mạng'}. Vui lòng bấm Thử lại.`,
+          () => bootstrapApp(),
+          false
+        );
+      });
+  }
+
   function init() {
     storage().initStorage();
     if (window.ZINCATE_ESSAY) {
@@ -652,20 +648,7 @@
     applyTheme(S.globalSettings.theme);
     applyFontScale(S.globalSettings.fontScale);
     bindEvents();
-
-    if (!window.location.hash) {
-      window.location.hash = '#/';
-    }
-    router().handleHashChange();
-    window.requestAnimationFrame(() => {
-      S.router.hasInitializedRoute = true;
-    });
-
-    console.info(
-      '%c ZINCATE %c Multi-Subject Study Suite • COMM004 / COMM005 / POLI202 / POLI204 / MATH352A / MATH211A',
-      'background:#1E3A5F;color:#FBF9F5;font-weight:700;padding:2px 6px;border-radius:3px;',
-      'color:#64748B;font-weight:500;'
-    );
+    bootstrapApp();
   }
 
   window.Zincate.register('Core.app', {

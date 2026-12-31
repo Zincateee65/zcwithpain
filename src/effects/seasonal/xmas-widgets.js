@@ -206,28 +206,22 @@
     var subjId = getActiveSubjectId();
     if (!subjId) return null;
 
-    if (subjId === 'ppdh1' && window.ZINCATE_ESSAY && typeof window.ZINCATE_ESSAY.getLobbySummary === 'function') {
-      var es = window.ZINCATE_ESSAY.getLobbySummary(subjId);
-      var t = es.theoryTotal || 0;
-      var d = es.masteredCount || 0;
-      return {
-        done: d,
-        total: t,
-        pct: t ? Math.round((d / t) * 100) : 0,
-        label: 'Lý thuyết đã vững'
-      };
-    }
+    var dataSvc = window.Zincate && window.Zincate.Services && window.Zincate.Services.data;
+    var registry = window.Zincate && window.Zincate.Core && window.Zincate.Core.engineRegistry;
+    var subj = dataSvc && typeof dataSvc.getSubjectById === 'function'
+      ? dataSvc.getSubjectById(subjId)
+      : null;
 
-    if (subjId === 'math211a' && window.ZINCATE_MATH_PROOF && typeof window.ZINCATE_MATH_PROOF.getLobbySummary === 'function') {
-      var ms = window.ZINCATE_MATH_PROOF.getLobbySummary(subjId);
-      var mt = ms.totalItems || 0;
-      var md = ms.masteredTotal || 0;
-      return {
-        done: md,
-        total: mt,
-        pct: mt ? Math.round((md / mt) * 100) : 0,
-        label: 'Mục đã thành thạo'
-      };
+    if (subj && registry && typeof registry.getEngineForSubject === 'function') {
+      try {
+        var engine = registry.getEngineForSubject(subj);
+        if (engine && typeof engine.getDashboardProgress === 'function') {
+          var metric = engine.getDashboardProgress(subj);
+          if (metric && metric.total > 0) return metric;
+        }
+      } catch (e) {
+        // fallback to DOM
+      }
     }
 
     // Objective MCQ/TF subjects: read directly from rendered #dashboardStats so it matches 100%
@@ -245,32 +239,6 @@
           label: 'Tiến độ ngân hàng'
         };
       }
-    }
-
-    // Fallback to Storage Facade
-    var storageSvc = window.Zincate && window.Zincate.Services && window.Zincate.Services.storage;
-    var dataSvc = window.Zincate && window.Zincate.Services && window.Zincate.Services.data;
-    try {
-      var st = storageSvc && typeof storageSvc.loadSubjectState === 'function'
-        ? storageSvc.loadSubjectState(subjId)
-        : null;
-      if (st) {
-        var ans = st.progress ? Object.keys(st.progress).length : 0;
-        var bank = dataSvc && typeof dataSvc.getSubjectBank === 'function' ? dataSvc.getSubjectBank(subjId) : null;
-        var bankTotal = bank
-          ? bank.allQuestions.length
-          : ((window.QUIZ_DATA && Array.isArray(window.QUIZ_DATA[subjId])) ? window.QUIZ_DATA[subjId].length : 0);
-        if (bankTotal > 0) {
-          return {
-            done: Math.min(ans, bankTotal),
-            total: bankTotal,
-            pct: Math.round((Math.min(ans, bankTotal) / bankTotal) * 100),
-            label: 'Tiến độ ngân hàng'
-          };
-        }
-      }
-    } catch (e) {
-      // ignore
     }
     return null;
   }

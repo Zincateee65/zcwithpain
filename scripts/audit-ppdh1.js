@@ -10,32 +10,77 @@
  *  - Balanced LaTeX $ / $$ delimiters across all strings
  *  - 100 simulated CLC matrix exams: 100% sum to 10 pts (2-3-3-2), zero cluster/domain collisions on Q2 & Q3
  */
-'use strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
 
-const fs = require('fs');
-const path = require('path');
-
-global.window = {};
-global.document = {
-  getElementById: () => null,
-  body: { classList: { toggle: () => {} } }
-};
-global.localStorage = {
-  getItem: () => null,
-  setItem: () => {},
-  removeItem: () => {}
-};
-
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const root = path.resolve(__dirname, '..');
-require(path.join(root, 'data/ppdh1/theory_41.js'));
-require(path.join(root, 'data/ppdh1/practical_q4.js'));
-require(path.join(root, 'data/ppdh1/past_exams.js'));
-require(path.join(root, 'src/core/namespace.js'));
-require(path.join(root, 'src/utils/dom.js'));
-require(path.join(root, 'src/utils/format.js'));
-require(path.join(root, 'src/utils/random.js'));
-require(path.join(root, 'src/data/subjects.js'));
-require(path.join(root, 'src/features/essay/essay-engine.js'));
+
+const catalog = JSON.parse(fs.readFileSync(path.join(root, 'public/data/catalog.json'), 'utf8'));
+const theoryJson = JSON.parse(fs.readFileSync(path.join(root, 'public/data/ppdh1/theory_41.json'), 'utf8'));
+const practicalJson = JSON.parse(fs.readFileSync(path.join(root, 'public/data/ppdh1/practical_q4.json'), 'utf8'));
+const pastExamsJson = JSON.parse(fs.readFileSync(path.join(root, 'public/data/ppdh1/past_exams.json'), 'utf8'));
+
+const windowObj = {
+  QUIZ_SUBJECTS: catalog.subjects,
+  QUIZ_DATA: {
+    ppdh1: {
+      chapters: theoryJson.chapters || [],
+      theory: theoryJson.theory || [],
+      practical: practicalJson.practical || [],
+      pastExams: pastExamsJson.pastExams || []
+    }
+  }
+};
+
+const sandbox = vm.createContext({
+  window: windowObj,
+  globalThis: null,
+  document: {
+    getElementById: () => null,
+    body: { classList: { toggle: () => {} } }
+  },
+  localStorage: {
+    getItem: () => null,
+    setItem: () => {},
+    removeItem: () => {}
+  },
+  console,
+  Math,
+  Date,
+  Set,
+  Map,
+  JSON,
+  Number,
+  String,
+  Array,
+  Object,
+  Boolean,
+  RegExp,
+  parseInt,
+  parseFloat,
+  isNaN,
+  setInterval,
+  clearInterval,
+  setTimeout,
+  clearTimeout
+});
+sandbox.globalThis = sandbox;
+
+[
+  'src/core/namespace.js',
+  'src/utils/dom.js',
+  'src/utils/format.js',
+  'src/utils/random.js',
+  'src/features/essay/essay-engine.js'
+].forEach((rel) => {
+  vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8'), sandbox, { filename: rel });
+});
+
+const window = sandbox.window;
 
 const errors = [];
 const warnings = [];
@@ -102,7 +147,7 @@ practical.forEach((p) => {
   check(p.difficulty === 'moderate' || p.difficulty === 'advanced', `Invalid difficulty in ${p.id}`);
   checkBalancedLatex(p.statement, `practical ${p.id} statement`);
   if (p.figure) {
-    const absFig = path.join(root, p.figure);
+    const absFig = path.join(root, 'public', p.figure);
     check(fs.existsSync(absFig) && fs.statSync(absFig).size > 200, `Missing or empty SVG figure for ${p.id}: ${p.figure}`);
     if (p.figureCaption) checkBalancedLatex(p.figureCaption, `practical ${p.id} figureCaption`);
   }
@@ -132,8 +177,8 @@ pastExams.forEach((ex) => {
 
 // 4. Subject registry check
 const reg = (window.QUIZ_SUBJECTS || []).find((s) => s.id === 'ppdh1');
-check(Boolean(reg), 'ppdh1 not registered in window.QUIZ_SUBJECTS');
-check(reg && reg.subjectFormat === 'essay', 'ppdh1 subjectFormat must be "essay"');
+check(Boolean(reg), 'ppdh1 not registered in public/data/catalog.json');
+check(reg && reg.format === 'essay', 'ppdh1 format must be "essay"');
 check(reg && reg.topics && reg.topics.length === 6, 'ppdh1 must define 6 chapters');
 
 // 5. Simulate 100 CLC matrix exams

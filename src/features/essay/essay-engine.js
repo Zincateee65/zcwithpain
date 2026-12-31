@@ -122,7 +122,9 @@
   }
 
   function getSubjectData(subjectId) {
-    const raw = window.QUIZ_DATA && window.QUIZ_DATA[subjectId];
+    const dataSvc = window.Zincate && window.Zincate.Services && window.Zincate.Services.data;
+    const raw = (dataSvc && typeof dataSvc.getRawSubjectData === 'function' ? dataSvc.getRawSubjectData(subjectId) : null)
+      || (window.QUIZ_DATA && window.QUIZ_DATA[subjectId]);
     return {
       theory: (raw && Array.isArray(raw.theory)) ? raw.theory : [],
       practical: (raw && Array.isArray(raw.practical)) ? raw.practical : [],
@@ -156,14 +158,14 @@
     const facade = getStorageFacade();
     return facade && typeof facade.stateStorageKey === 'function'
       ? facade.stateStorageKey(subjectId)
-      : `zincate_quiz_state_v2_${subjectId}`;
+      : `zincate_v3_state_${subjectId}`;
   }
 
   function sessionKey(subjectId) {
     const facade = getStorageFacade();
     return facade && typeof facade.sessionStorageKey === 'function'
       ? facade.sessionStorageKey(subjectId)
-      : `zincate_quiz_session_v2_${subjectId}`;
+      : `zincate_v3_session_${subjectId}`;
   }
 
   function defaultEssayState() {
@@ -318,7 +320,10 @@
       frameCount = data.theory.filter((q) => st.mastery[q.id] === 'frame').length;
       q4DoneCount = data.practical.filter((p) => st.practicalDone[p.id]).length;
     } else {
-      const reg = Array.isArray(window.QUIZ_SUBJECTS) ? window.QUIZ_SUBJECTS.find((s) => s.id === subjectId) : null;
+      const dataSvc = window.Zincate && window.Zincate.Services && window.Zincate.Services.data;
+      const reg = dataSvc && typeof dataSvc.getSubjectById === 'function'
+        ? dataSvc.getSubjectById(subjectId)
+        : (Array.isArray(window.QUIZ_SUBJECTS) ? window.QUIZ_SUBJECTS.find((s) => s.id === subjectId) : null);
       const sum = (reg && reg.bankSummary) || {};
       theoryTotal = sum.theoryTotal || 0;
       q4Total = sum.q4Total || 0;

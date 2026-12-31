@@ -12,8 +12,8 @@
 (function () {
   'use strict';
 
-  const STATE_KEY_PREFIX = 'zincate_quiz_state_v2_';
-  const SESSION_KEY_PREFIX = 'zincate_quiz_session_v2_';
+  const STATE_KEY_PREFIX = 'zincate_v3_state_';
+  const SESSION_KEY_PREFIX = 'zincate_v3_session_';
 
   const CHAPTER_META = {
     1: {
@@ -139,7 +139,10 @@
   }
 
   function getBank(subjectId) {
-    const d = (window.QUIZ_DATA && window.QUIZ_DATA[subjectId]) || {};
+    const dataSvc = window.Zincate && window.Zincate.Services && window.Zincate.Services.data;
+    const d = (dataSvc && typeof dataSvc.getRawSubjectData === 'function' ? dataSvc.getRawSubjectData(subjectId) : null)
+      || (window.QUIZ_DATA && window.QUIZ_DATA[subjectId])
+      || {};
     return {
       concepts: Array.isArray(d.concepts) ? d.concepts : [],
       algorithms: Array.isArray(d.algorithms) ? d.algorithms : [],
@@ -683,7 +686,10 @@
       masteredAlgos = bank.algorithms.filter((a) => st.algoStatus[a.id] === 'mastered').length;
       masteredExamples = bank.examples.filter((e) => st.exampleStatus[e.id] === 'mastered').length;
     } else {
-      const reg = Array.isArray(window.QUIZ_SUBJECTS) ? window.QUIZ_SUBJECTS.find((s) => s.id === subjectId) : null;
+      const dataSvc = window.Zincate && window.Zincate.Services && window.Zincate.Services.data;
+      const reg = dataSvc && typeof dataSvc.getSubjectById === 'function'
+        ? dataSvc.getSubjectById(subjectId)
+        : (Array.isArray(window.QUIZ_SUBJECTS) ? window.QUIZ_SUBJECTS.find((s) => s.id === subjectId) : null);
       const sum = (reg && reg.bankSummary) || {};
       exTotal = sum.exTotal || 0;
       conceptTotal = sum.conceptTotal || 0;

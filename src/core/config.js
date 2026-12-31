@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const GLOBAL_STORAGE_KEY = 'zincate_quiz_global_v1';
+  const GLOBAL_STORAGE_KEY = 'zincate_v3_global';
   const MAX_RECENT_EXAM_IDS = 200;
   const LETTERS = ['A', 'B', 'C', 'D'];
   const TF_KEYS = ['a', 'b', 'c', 'd'];
@@ -40,6 +40,31 @@
     'phan-bien-tong-hop': 'Tầng 4 · Phản biện tổng hợp'
   };
 
+  const LEGACY_MISCONCEPTION_MAP = {
+    'TỐI_ƯU': 'optimal',
+    'SAI_CẤP_ĐỘ': 'wrong-level',
+    'NGƯỢC_QUY_TRÌNH': 'reversed-process',
+    'ĐÚNG_NHƯNG_THIẾU_ĐIỀU_KIỆN': 'missing-condition',
+    'NHẦM_KHÁI_NIỆM': 'concept-model-confusion',
+    'GIẢI_PHÁP_BỀ_MẶT': 'surface-solution',
+    'CẮT_GIẢM_CƠ_HỌC': 'mechanical-cut',
+    'SAI_THẨM_QUYỀN': 'wrong-authority',
+    'NHẦM_CẤP_HỌC': 'wrong-school-level',
+    'NHẦM_MỐC_QUY_ĐỊNH': 'wrong-regulation-milestone',
+    'NHẦM_CẤP_QUẢN_LÝ': 'wrong-management-level',
+    'NHẦM_LOẠI_HÌNH_VÀ_NỘI_DUNG': 'type-content-confusion',
+    'NHẦM_MỤC_TIÊU_HOẠT_ĐỘNG': 'activity-goal-confusion',
+    'ĐÚNG_NHƯNG_PHỤ': 'secondary-detail',
+    'LÁNG_GIỀNG_KHÁI_NIỆM': 'neighbor-concept',
+    'HOÁN_ĐỔI_THUỘC_TÍNH': 'swapped-attribute',
+    'ĐÁNH_ĐỒNG_PHẠM_VI': 'scope-conflation',
+    'ĐẢO_NGƯỢC_NHÂN_QUẢ': 'causal-reversal',
+    'LỆCH_BẢN_CHẤT_ĐỐI_TƯỢNG': 'object-nature-shift',
+    'THIẾU_ĐIỀU_KIỆN_CỐT_LÕI': 'missing-core-condition',
+    'NHẦM_PHƯƠNG_PHÁP_VÀ_SẢN_PHẨM': 'method-product-confusion',
+    'THIẾU_PHƯƠNG_PHÁP_QUAN_SÁT': 'missing-observation-method'
+  };
+
   const MISCONCEPTION_LABELS = {
     'concept-confusion': 'Nhầm lẫn khái niệm',
     'reversal': 'Đảo ngược quan hệ',
@@ -51,29 +76,44 @@
     'partial-truth': 'Đúng một phần / thiếu điều kiện',
     'contextual-misapplication': 'Sai điều kiện bối cảnh',
     'threshold-error': 'Sai ngưỡng / quy định số liệu',
-    'TỐI_ƯU': 'Tối ưu nhất',
-    'SAI_CẤP_ĐỘ': 'Sai cấp độ quản lý',
-    'NGƯỢC_QUY_TRÌNH': 'Ngược / lệch quy trình',
-    'ĐÚNG_NHƯNG_THIẾU_ĐIỀU_KIỆN': 'Đúng hướng nhưng thiếu điều kiện',
-    'NHẦM_KHÁI_NIỆM': 'Nhầm khái niệm / mô hình',
-    'GIẢI_PHÁP_BỀ_MẶT': 'Giải pháp bề mặt',
-    'CẮT_GIẢM_CƠ_HỌC': 'Cắt giảm cơ học',
-    'SAI_THẨM_QUYỀN': 'Sai thẩm quyền',
-    'NHẦM_CẤP_HỌC': 'Nhầm quy định cấp học',
-    'NHẦM_MỐC_QUY_ĐỊNH': 'Nhầm mốc quy định',
-    'NHẦM_CẤP_QUẢN_LÝ': 'Nhầm cấp quản lý',
-    'NHẦM_LOẠI_HÌNH_VÀ_NỘI_DUNG': 'Nhầm loại hình & nội dung',
-    'NHẦM_MỤC_TIÊU_HOẠT_ĐỘNG': 'Nhầm mục tiêu hoạt động',
-    'ĐÚNG_NHƯNG_PHỤ': 'Đúng nhưng là ý phụ',
-    'LÁNG_GIỀNG_KHÁI_NIỆM': 'Láng giềng khái niệm',
-    'HOÁN_ĐỔI_THUỘC_TÍNH': 'Hoán đổi thuộc tính',
-    'ĐÁNH_ĐỒNG_PHẠM_VI': 'Đánh đồng phạm vi',
-    'ĐẢO_NGƯỢC_NHÂN_QUẢ': 'Đảo ngược nhân quả',
-    'LỆCH_BẢN_CHẤT_ĐỐI_TƯỢNG': 'Lệch bản chất đối tượng',
-    'THIẾU_ĐIỀU_KIỆN_CỐT_LÕI': 'Thiếu điều kiện cốt lõi',
-    'NHẦM_PHƯƠNG_PHÁP_VÀ_SẢN_PHẨM': 'Nhầm phương pháp & sản phẩm',
-    'THIẾU_PHƯƠNG_PHÁP_QUAN_SÁT': 'Thiếu phương pháp quan sát'
+    'optimal': 'Tối ưu nhất',
+    'wrong-level': 'Sai cấp độ quản lý',
+    'reversed-process': 'Ngược / lệch quy trình',
+    'missing-condition': 'Đúng hướng nhưng thiếu điều kiện',
+    'concept-model-confusion': 'Nhầm khái niệm / mô hình',
+    'surface-solution': 'Giải pháp bề mặt',
+    'mechanical-cut': 'Cắt giảm cơ học',
+    'wrong-authority': 'Sai thẩm quyền',
+    'wrong-school-level': 'Nhầm quy định cấp học',
+    'wrong-regulation-milestone': 'Nhầm mốc quy định',
+    'wrong-management-level': 'Nhầm cấp quản lý',
+    'type-content-confusion': 'Nhầm loại hình & nội dung',
+    'activity-goal-confusion': 'Nhầm mục tiêu hoạt động',
+    'secondary-detail': 'Đúng nhưng là ý phụ',
+    'neighbor-concept': 'Láng giềng khái niệm',
+    'swapped-attribute': 'Hoán đổi thuộc tính',
+    'scope-conflation': 'Đánh đồng phạm vi',
+    'causal-reversal': 'Đảo ngược nhân quả',
+    'object-nature-shift': 'Lệch bản chất đối tượng',
+    'missing-core-condition': 'Thiếu điều kiện cốt lõi',
+    'method-product-confusion': 'Nhầm phương pháp & sản phẩm',
+    'missing-observation-method': 'Thiếu phương pháp quan sát'
   };
+
+  function normalizeMisconceptionKey(key) {
+    if (!key) return '';
+    const raw = String(key).trim();
+    if (!raw) return '';
+    return LEGACY_MISCONCEPTION_MAP[raw] || raw;
+  }
+
+  function getMisconceptionLabel(key, fallback) {
+    const normalized = normalizeMisconceptionKey(key);
+    if (normalized && Object.prototype.hasOwnProperty.call(MISCONCEPTION_LABELS, normalized)) {
+      return MISCONCEPTION_LABELS[normalized];
+    }
+    return fallback !== undefined ? fallback : normalized;
+  }
 
   window.Zincate.register('Config', {
     GLOBAL_STORAGE_KEY,
@@ -84,6 +124,9 @@
     COGNITIVE_LABELS,
     TYPE_LABELS,
     CLUSTER_ROLE_LABELS,
-    MISCONCEPTION_LABELS
+    LEGACY_MISCONCEPTION_MAP,
+    MISCONCEPTION_LABELS,
+    normalizeMisconceptionKey,
+    getMisconceptionLabel
   });
 })();

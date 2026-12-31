@@ -9,8 +9,10 @@
 (function (global) {
   'use strict';
 
-  var PACK_KEY = 'zincate_theme_pack_v1';
-  var MODE_KEY = 'zincate_atmosphere_mode_v1';
+  var PACK_KEY = 'zincate_v3_theme_pack';
+  var MODE_KEY = 'zincate_v3_theme_mode';
+  var LEGACY_PACK_KEY = 'zincate_theme_pack_v1';
+  var LEGACY_MODE_KEY = 'zincate_atmosphere_mode_v1';
 
   var state = {
     pack: 'atmosphere',
@@ -19,11 +21,25 @@
     initialized: false
   };
 
-  function safeGet(key) {
-    try { return global.localStorage.getItem(key); } catch (e) { return null; }
+  function getStorageSvc() {
+    return global.Zincate && global.Zincate.Services && global.Zincate.Services.storage;
+  }
+
+  function safeGet(key, fallbackKey) {
+    try {
+      var v = global.localStorage.getItem(key);
+      if (v !== null) return v;
+      if (fallbackKey) return global.localStorage.getItem(fallbackKey);
+      return null;
+    } catch (e) { return null; }
   }
 
   function safeSet(key, val) {
+    var st = getStorageSvc();
+    if (st && typeof st.safeSetItem === 'function') {
+      st.safeSetItem(key, val, { silent: true });
+      return;
+    }
     try { global.localStorage.setItem(key, val); } catch (e) {}
   }
 
@@ -48,9 +64,15 @@
   }
 
   function loadInitial() {
-    var p = safeGet(PACK_KEY);
+    var st = getStorageSvc();
+    if (st && typeof st.getThemePack === 'function' && typeof st.getThemeMode === 'function') {
+      state.pack = st.getThemePack();
+      state.mode = st.getThemeMode();
+      return;
+    }
+    var p = safeGet(PACK_KEY, LEGACY_PACK_KEY);
     state.pack = (p === 'xmas' || p === 'atmosphere') ? p : 'atmosphere';
-    var m = safeGet(MODE_KEY);
+    var m = safeGet(MODE_KEY, LEGACY_MODE_KEY);
     state.mode = (m === 'full' || m === 'static' || m === 'off') ? m : 'full';
   }
 

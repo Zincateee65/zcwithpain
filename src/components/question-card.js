@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const { LETTERS, DIFF_LABELS, COGNITIVE_LABELS, CLUSTER_ROLE_LABELS, MISCONCEPTION_LABELS } = window.Zincate.Config;
+  const { LETTERS, DIFF_LABELS, COGNITIVE_LABELS, CLUSTER_ROLE_LABELS, getMisconceptionLabel } = window.Zincate.Config;
   const S = window.Zincate.State;
   const { el, createCheckIcon, createSvgIcon, announceSR } = window.Zincate.Utils.dom;
   const { formatScore } = window.Zincate.Utils.format;
@@ -270,7 +270,7 @@
         const selOrigIdx = Array.isArray(item.optOrder) ? item.optOrder[selectedChoice] : selectedChoice;
         const ansOrigIdx = Array.isArray(item.optOrder) ? item.optOrder[item.correctIdx] : item.correctIdx;
         const selTag = miscTags ? miscTags[selOrigIdx] : null;
-        const selTagLabel = selTag && MISCONCEPTION_LABELS[selTag] ? MISCONCEPTION_LABELS[selTag] : 'Ngộ nhận khái niệm / bối cảnh';
+        const selTagLabel = selTag ? getMisconceptionLabel(selTag, 'Ngộ nhận khái niệm / bối cảnh') : 'Ngộ nhận khái niệm / bối cảnh';
 
         const diagBox = el('div', 'diagnostic-box');
         diagBox.appendChild(el('div', 'diagnostic-title', `Chẩn đoán lỗi sai • Dạng ngộ nhận: ${selTagLabel}`));
@@ -319,7 +319,7 @@
           const rawTag = miscTags ? miscTags[origIdx] : null;
           const tagLabel = isOptCorrect
             ? 'Đáp án đúng'
-            : (rawTag && MISCONCEPTION_LABELS[rawTag] ? MISCONCEPTION_LABELS[rawTag] : 'Phương án nhiễu');
+            : (rawTag ? getMisconceptionLabel(rawTag, 'Phương án nhiễu') : 'Phương án nhiễu');
           fbHead.appendChild(el('span', 'opt-fb-tag', isOptUserWrong ? `${tagLabel} • Bạn chọn` : tagLabel));
           fbItem.appendChild(fbHead);
 
@@ -572,7 +572,7 @@
           statusRow.appendChild(el('span', 'tf-cog-pill', COGNITIVE_LABELS[st.cognitiveLevel]));
         }
         if (st.misconception) {
-          const mLabel = MISCONCEPTION_LABELS[st.misconception] || st.misconception;
+          const mLabel = getMisconceptionLabel(st.misconception, st.misconception);
           statusRow.appendChild(el('span', 'opt-fb-tag', mLabel));
         }
         fb.appendChild(statusRow);

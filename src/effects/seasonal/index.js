@@ -110,8 +110,12 @@
     var changed = nextMode !== S.mode;
     S.mode = nextMode;
     if (persist) {
-      safeSetLocal(STORAGE_KEY_V2, S.mode);
-      safeSetLocal(LEGACY_STORAGE_KEY, S.mode === 'off' ? 'off' : 'on');
+      var storageSvc = window.Zincate && window.Zincate.Services && window.Zincate.Services.storage;
+      if (storageSvc && typeof storageSvc.setThemeMode === 'function') {
+        storageSvc.setThemeMode(S.mode);
+      } else {
+        safeSetLocal(STORAGE_KEY_V2, S.mode);
+      }
     }
     if (S.suspended) return S.mode;
 
@@ -366,7 +370,11 @@
     readThemeMode();
     S.qualityTier = detectInitialQualityTier();
     S.mode = loadInitialMode();
-    S.suspended = H.safeGetLocal('zincate_theme_pack_v1') !== 'xmas';
+    var storageSvc = window.Zincate && window.Zincate.Services && window.Zincate.Services.storage;
+    var savedPack = (storageSvc && typeof storageSvc.getThemePack === 'function')
+      ? storageSvc.getThemePack()
+      : (H.safeGetLocal('zincate_v3_theme_pack') || H.safeGetLocal('zincate_theme_pack_v1'));
+    S.suspended = savedPack !== 'xmas';
 
     NS.widgets.injectModeControl();
     if (NS.scenes && typeof NS.scenes.injectPageBackdrop === 'function') {

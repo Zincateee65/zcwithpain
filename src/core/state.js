@@ -90,7 +90,8 @@
     },
 
     router: {
-      suppressNextHashAvalanche: false,
+      suppressHashCount: 0,
+      suppressNextHashTransition: false,
       hasInitializedRoute: false
     },
 

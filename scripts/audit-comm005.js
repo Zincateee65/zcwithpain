@@ -9,21 +9,23 @@
    - Chuẩn hóa thuật ngữ tiếng Việt, ba triết lí đánh giá, KHÔNG gắn tên nhà giáo dục/tác giả
    - Cân bằng phân bố đáp án, độ khó dự kiến, mức độ nhận thức, chống trùng lặp & lộ đáp án
    ========================================================================== */
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const rootDir = path.join(__dirname, '..');
-const dataDir = path.join(rootDir, 'data', 'dggd');
+const dataDir = path.join(rootDir, 'public', 'data', 'dggd');
 
 const DATA_FILES = [
-  'chuong1.js',
-  'chuong2.js',
-  'chuong3.js',
-  'phan2_dung_sai.js'
+  'chuong1.json',
+  'chuong2.json',
+  'chuong3.json',
+  'phan2_dung_sai.json'
 ];
 
-const VALID_COGNITIVE = new Set(['nhan-biet', 'thong-hieu', 'van-dung']);
+const VALID_COGNITIVE = new Set(['nhan-biet', 'thong-hieu', 'van-dung', 'van-dung-cao']);
 const VALID_MISCONCEPTIONS = new Set([
   'concept-confusion',
   'reversal',
@@ -65,45 +67,46 @@ function jaccard(a, b) {
 const errors = [];
 const warnings = [];
 
-// 1. Check index.html load order
-const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-const subjPos = indexHtml.indexOf('src/data/subjects.js');
-const appPos = indexHtml.indexOf('src/core/app.js');
-for (const f of DATA_FILES) {
-  const pos = indexHtml.indexOf(`data/dggd/${f}`);
-  if (pos === -1) errors.push(`index.html missing <script> for data/dggd/${f}`);
-  else if (pos > subjPos || pos > appPos) errors.push(`index.html loads data/dggd/${f} after src/data/subjects.js or src/core/app.js`);
+// 1. Check catalog.json registration
+const catalog = JSON.parse(fs.readFileSync(path.join(rootDir, 'public/data/catalog.json'), 'utf8'));
+const dggd = (catalog.subjects || []).find((s) => s.id === 'dggd');
+if (!dggd) {
+  errors.push('catalog.json missing dggd');
+} else {
+  if (dggd.status !== 'ready') {
+    errors.push(`catalog.json dggd.status is "${dggd.status}", expected "ready"`);
+  }
+  DATA_FILES.forEach((f) => {
+    const rel = `data/dggd/${f}`;
+    if (!Array.isArray(dggd.dataFiles) || !dggd.dataFiles.includes(rel)) {
+      errors.push(`catalog.json dggd.dataFiles missing ${rel}`);
+    }
+  });
 }
 
-// 2. Load files in VM
-const ctx = { window: {} };
-vm.createContext(ctx);
+// 2. Load JSON data files
+const items = [];
 for (const f of DATA_FILES) {
   const fullPath = path.join(dataDir, f);
   if (!fs.existsSync(fullPath)) {
-    errors.push(`Missing file data/dggd/${f}`);
+    errors.push(`Missing file public/data/dggd/${f}`);
     continue;
   }
   try {
-    vm.runInContext(fs.readFileSync(fullPath, 'utf8'), ctx, { filename: f });
+    const parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+    if (!Array.isArray(parsed)) {
+      errors.push(`public/data/dggd/${f} must contain a JSON Array`);
+    } else {
+      items.push(...parsed);
+    }
   } catch (e) {
-    errors.push(`Syntax error in data/dggd/${f}: ${e.message}`);
+    errors.push(`JSON parse error in public/data/dggd/${f}: ${e.message}`);
   }
 }
-vm.runInContext(fs.readFileSync(path.join(rootDir, 'src/data/subjects.js'), 'utf8'), ctx, { filename: 'src/data/subjects.js' });
 
-const dggd = (ctx.window.QUIZ_SUBJECTS || []).find((s) => s.id === 'dggd');
-if (!dggd) {
-  errors.push('subjects.js missing dggd');
-} else if (dggd.status !== 'ready') {
-  errors.push(`subjects.js dggd.status is "${dggd.status}", expected "ready"`);
-}
-
-const validTags = new Set(Object.keys(dggd.tagLabels));
+const validTags = new Set(Object.keys((dggd && dggd.tagLabels) || {}));
 const topicSubs = {};
-dggd.topics.forEach((t) => { topicSubs[t.id] = new Set(Object.keys(t.subs)); });
-
-const items = (ctx.window.QUIZ_DATA && ctx.window.QUIZ_DATA.dggd) || [];
+((dggd && dggd.topics) || []).forEach((t) => { topicSubs[t.id] = new Set(Object.keys(t.subs)); });
 const mcqs = items.filter((x) => x.type === 'mcq');
 const tfs = items.filter((x) => x.type === 'true_false_group' || x.type === 'true_false');
 const unknownTypes = items.filter((x) => !['mcq', 'true_false_group', 'true_false'].includes(x.type));
@@ -118,12 +121,12 @@ const mcqDiffByTopic = {
   chuong3: { 1: 0, 2: 0, 3: 0 }
 };
 const mcqCogByTopic = {
-  chuong1: { 'nhan-biet': 0, 'thong-hieu': 0, 'van-dung': 0 },
-  chuong2: { 'nhan-biet': 0, 'thong-hieu': 0, 'van-dung': 0 },
-  chuong3: { 'nhan-biet': 0, 'thong-hieu': 0, 'van-dung': 0 }
+  chuong1: { 'nhan-biet': 0, 'thong-hieu': 0, 'van-dung': 0, 'van-dung-cao': 0 },
+  chuong2: { 'nhan-biet': 0, 'thong-hieu': 0, 'van-dung': 0, 'van-dung-cao': 0 },
+  chuong3: { 'nhan-biet': 0, 'thong-hieu': 0, 'van-dung': 0, 'van-dung-cao': 0 }
 };
 const mcqDiffDist = { 1: 0, 2: 0, 3: 0 };
-const mcqCogDist = { 'nhan-biet': 0, 'thong-hieu': 0, 'van-dung': 0 };
+const mcqCogDist = { 'nhan-biet': 0, 'thong-hieu': 0, 'van-dung': 0, 'van-dung-cao': 0 };
 const misconceptionDist = {};
 const questionSets = {};
 
@@ -262,7 +265,7 @@ const tfDiffByTopic = {
 };
 const tfDiffDist = { 1: 0, 2: 0, 3: 0 };
 const tfTypeCounts = { true_false_group: 0, true_false: 0 };
-const tfCogDist = { 'nhan-biet': 0, 'thong-hieu': 0, 'van-dung': 0 };
+const tfCogDist = { 'nhan-biet': 0, 'thong-hieu': 0, 'van-dung': 0, 'van-dung-cao': 0 };
 const tfPatterns = {};
 const tfTaskStats = { total: 0, objectBadge: 0, objectPlain: 0, legacyString: 0 };
 let tfTrue = 0;
@@ -361,7 +364,7 @@ tfs.forEach((g) => {
         });
 
         if (label && text) {
-          const escLabel = label.replace(/[.*+?^${}()|[\]\\]/g, '\\  if (!g.source || g.source.trim().length < 8) errors.push(`${g.id}: source missing`);');
+          const escLabel = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
           const dupRe = new RegExp(`^(?:\\*\\*)?${escLabel}(?:\\*\\*)?\\s*[:：]`, 'i');
           if (dupRe.test(text)) {
             errors.push(`${g.id}.tasks[${ti}]: duplicate label prefix in text ("${label}")`);

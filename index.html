@@ -16,7 +16,12 @@
   <script>
     (function () {
       try {
-        var raw = window.localStorage.getItem('zincate_quiz_global_v1');
+        var raw = window.localStorage.getItem('zincate_v3_global') || window.localStorage.getItem('zincate_quiz_global_v1');
+        var rm = window.localStorage.getItem('zincate_v3_reduced_motion');
+        if (rm === null) rm = window.localStorage.getItem('zincate-reduced-motion');
+        if (rm === '1') {
+          document.documentElement.classList.add('motion-reduced');
+        }
         if (!raw) return;
         var g = JSON.parse(raw);
         if (!g || typeof g !== 'object') return;
@@ -794,8 +799,7 @@
   <!-- Toast Notification -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <!-- Load Isolated UI Preview Samples & KaTeX (Subject Data Banks Lazy-Loaded on Demand) -->
-  <script src="data/preview_samples.js"></script>
+  <!-- Load KaTeX (Subject Catalog & Preview Samples fetched dynamically as JSON) -->
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 

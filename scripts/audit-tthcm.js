@@ -14,30 +14,34 @@
        • 53 URL duy nhất trên miền chính thống & 53 đoạn văn nguyên văn không trùng
    - Stress-test 50 đề thi thử POLI202 liên tiếp (matrix/hard/random)
    ========================================================================== */
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+import { stripTypeScriptTypes } from 'node:module';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const rootDir = path.join(__dirname, '..');
-const dataDir = path.join(rootDir, 'data', 'tthcm');
+const dataDir = path.join(rootDir, 'public', 'data', 'tthcm');
 
 const EXPECTED_MCQ_FILES = [
-  { file: 'chuong1.js', topic: 'chuong1', isFocus: true, minCount: 80, maxCount: 300, expectedCount: 94, examMcqCount: 6 },
-  { file: 'chuong2.js', topic: 'chuong2', isFocus: true, minCount: 80, maxCount: 300, expectedCount: 133, examMcqCount: 7 },
-  { file: 'chuong3.js', topic: 'chuong3', isFocus: true, minCount: 80, maxCount: 300, expectedCount: 134, examMcqCount: 8 },
-  { file: 'chuong4.js', topic: 'chuong4', isFocus: false, minCount: 50, maxCount: 100, expectedCount: 65, examMcqCount: 2 },
-  { file: 'chuong5.js', topic: 'chuong5', isFocus: false, minCount: 50, maxCount: 100, expectedCount: 60, examMcqCount: 2 },
-  { file: 'chuong6.js', topic: 'chuong6', isFocus: true, minCount: 80, maxCount: 300, expectedCount: 152, examMcqCount: 7 }
+  { file: 'chuong1.json', topic: 'chuong1', isFocus: true, minCount: 80, maxCount: 300, expectedCount: 94, examMcqCount: 6 },
+  { file: 'chuong2.json', topic: 'chuong2', isFocus: true, minCount: 80, maxCount: 300, expectedCount: 133, examMcqCount: 7 },
+  { file: 'chuong3.json', topic: 'chuong3', isFocus: true, minCount: 80, maxCount: 300, expectedCount: 134, examMcqCount: 8 },
+  { file: 'chuong4.json', topic: 'chuong4', isFocus: false, minCount: 50, maxCount: 100, expectedCount: 65, examMcqCount: 2 },
+  { file: 'chuong5.json', topic: 'chuong5', isFocus: false, minCount: 50, maxCount: 100, expectedCount: 60, examMcqCount: 2 },
+  { file: 'chuong6.json', topic: 'chuong6', isFocus: true, minCount: 80, maxCount: 300, expectedCount: 152, examMcqCount: 7 }
 ];
 
 const CLUSTER_FILES = [
-  { file: 'chum_ngu_lieu.js', expectedClusters: 7 },
-  { file: 'chum_ngu_lieu_mo_rong_1.js', expectedClusters: 10 },
-  { file: 'chum_ngu_lieu_mo_rong_2.js', expectedClusters: 10 },
-  { file: 'chum_ngu_lieu_mo_rong_3.js', expectedClusters: 10 },
-  { file: 'chum_ngu_lieu_mo_rong_4.js', expectedClusters: 4 },
-  { file: 'chum_ngu_lieu_mo_rong_5.js', expectedClusters: 2 },
-  { file: 'chum_ngu_lieu_mo_rong_6.js', expectedClusters: 10 }
+  { file: 'chum_ngu_lieu.json', expectedClusters: 7 },
+  { file: 'chum_ngu_lieu_mo_rong_1.json', expectedClusters: 10 },
+  { file: 'chum_ngu_lieu_mo_rong_2.json', expectedClusters: 10 },
+  { file: 'chum_ngu_lieu_mo_rong_3.json', expectedClusters: 10 },
+  { file: 'chum_ngu_lieu_mo_rong_4.json', expectedClusters: 4 },
+  { file: 'chum_ngu_lieu_mo_rong_5.json', expectedClusters: 2 },
+  { file: 'chum_ngu_lieu_mo_rong_6.json', expectedClusters: 10 }
 ];
 
 const ALL_FILES = [...EXPECTED_MCQ_FILES.map((f) => f.file), ...CLUSTER_FILES.map((f) => f.file)];
@@ -158,87 +162,91 @@ function findExtremeHits(text, passageLower) {
 const errors = [];
 const warnings = [];
 
-// 1. Check Classic Script rules & subjects.js dataScripts registration (lazy-loaded by data-service.js)
-const subjectsSrc = fs.readFileSync(path.join(rootDir, 'src/data/subjects.js'), 'utf8');
-for (const f of ALL_FILES) {
-  if (!subjectsSrc.includes(`data/tthcm/${f}`)) {
-    errors.push(`src/data/subjects.js missing dataScript for data/tthcm/${f}`);
-  }
-
-  const fullPath = path.join(dataDir, f);
-  if (!fs.existsSync(fullPath)) {
-    errors.push(`Missing file data/tthcm/${f}`);
-    continue;
-  }
-  const src = fs.readFileSync(fullPath, 'utf8');
-  if (ESM_FETCH_RE.test(src)) {
-    errors.push(`Classic Script violation (import/export/fetch) in data/tthcm/${f}`);
+// 1. Check catalog.json dataFiles registration
+const catalog = JSON.parse(fs.readFileSync(path.join(rootDir, 'public/data/catalog.json'), 'utf8'));
+const tthcmFromCatalog = (catalog.subjects || []).find((s) => s.id === 'tthcm');
+if (!tthcmFromCatalog) {
+  errors.push('public/data/catalog.json missing subject id "tthcm"');
+} else {
+  for (const f of ALL_FILES) {
+    const rel = `data/tthcm/${f}`;
+    if (!Array.isArray(tthcmFromCatalog.dataFiles) || !tthcmFromCatalog.dataFiles.includes(rel)) {
+      errors.push(`public/data/catalog.json tthcm.dataFiles missing ${rel}`);
+    }
   }
 }
 
-// 2. Load data files + subjects.js in isolated VM
-const ctx = { window: {} };
-vm.createContext(ctx);
+// 2. Load JSON data files
+const ctx = { window: { QUIZ_SUBJECTS: catalog.subjects || [], QUIZ_DATA: { tthcm: [] } } };
 const perFileCounts = {};
 
 for (const spec of EXPECTED_MCQ_FILES) {
   const fullPath = path.join(dataDir, spec.file);
-  if (!fs.existsSync(fullPath)) continue;
-  const before = (ctx.window.QUIZ_DATA && Array.isArray(ctx.window.QUIZ_DATA.tthcm)) ? ctx.window.QUIZ_DATA.tthcm.length : 0;
-  try {
-    vm.runInContext(fs.readFileSync(fullPath, 'utf8'), ctx, { filename: spec.file });
-  } catch (e) {
-    errors.push(`Syntax/runtime error in data/tthcm/${spec.file}: ${e.message}`);
+  if (!fs.existsSync(fullPath)) {
+    errors.push(`Missing file public/data/tthcm/${spec.file}`);
     continue;
   }
-  const after = (ctx.window.QUIZ_DATA && Array.isArray(ctx.window.QUIZ_DATA.tthcm)) ? ctx.window.QUIZ_DATA.tthcm.length : 0;
-  const loaded = after - before;
+  let parsed;
+  try {
+    parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+  } catch (e) {
+    errors.push(`JSON parse error in public/data/tthcm/${spec.file}: ${e.message}`);
+    continue;
+  }
+  if (!Array.isArray(parsed)) {
+    errors.push(`public/data/tthcm/${spec.file} must contain a JSON Array`);
+    continue;
+  }
+  ctx.window.QUIZ_DATA.tthcm.push(...parsed);
+  const loaded = parsed.length;
   perFileCounts[spec.file] = loaded;
   if (loaded < spec.minCount || loaded > spec.maxCount) {
-    errors.push(`data/tthcm/${spec.file}: count ${loaded} outside target range [${spec.minCount}, ${spec.maxCount}]`);
+    errors.push(`public/data/tthcm/${spec.file}: count ${loaded} outside target range [${spec.minCount}, ${spec.maxCount}]`);
   }
   if (loaded !== spec.expectedCount) {
-    errors.push(`data/tthcm/${spec.file}: expected ${spec.expectedCount}, loaded ${loaded}`);
+    errors.push(`public/data/tthcm/${spec.file}: expected ${spec.expectedCount}, loaded ${loaded}`);
   }
 }
 
 for (const cspec of CLUSTER_FILES) {
   const fullPath = path.join(dataDir, cspec.file);
-  if (!fs.existsSync(fullPath)) continue;
-  const before = (ctx.window.QUIZ_DATA && Array.isArray(ctx.window.QUIZ_DATA.tthcm)) ? ctx.window.QUIZ_DATA.tthcm.length : 0;
-  try {
-    vm.runInContext(fs.readFileSync(fullPath, 'utf8'), ctx, { filename: cspec.file });
-  } catch (e) {
-    errors.push(`Syntax/runtime error in data/tthcm/${cspec.file}: ${e.message}`);
+  if (!fs.existsSync(fullPath)) {
+    errors.push(`Missing file public/data/tthcm/${cspec.file}`);
     continue;
   }
-  const after = (ctx.window.QUIZ_DATA && Array.isArray(ctx.window.QUIZ_DATA.tthcm)) ? ctx.window.QUIZ_DATA.tthcm.length : 0;
-  const loaded = after - before;
+  let parsed;
+  try {
+    parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+  } catch (e) {
+    errors.push(`JSON parse error in public/data/tthcm/${cspec.file}: ${e.message}`);
+    continue;
+  }
+  if (!Array.isArray(parsed)) {
+    errors.push(`public/data/tthcm/${cspec.file} must contain a JSON Array`);
+    continue;
+  }
+  ctx.window.QUIZ_DATA.tthcm.push(...parsed);
+  const loaded = parsed.length;
   perFileCounts[cspec.file] = loaded;
   if (loaded !== cspec.expectedClusters) {
-    errors.push(`data/tthcm/${cspec.file}: expected ${cspec.expectedClusters} clusters, loaded ${loaded}`);
+    errors.push(`public/data/tthcm/${cspec.file}: expected ${cspec.expectedClusters} clusters, loaded ${loaded}`);
   }
 }
 
-try {
-  vm.runInContext(fs.readFileSync(path.join(rootDir, 'src/data/subjects.js'), 'utf8'), ctx, { filename: 'src/data/subjects.js' });
-} catch (e) {
-  errors.push(`Syntax/runtime error in src/data/subjects.js: ${e.message}`);
-}
-
-// Check syntax + zero-innerHTML policy across all core, utils, data/storage services, components & objective features
+// Check syntax (.js only) + zero-innerHTML policy (.js & .ts) across all core, utils, data/storage services, components & objective features
 const ZERO_INNERHTML_MODULES = [
   'src/core/namespace.js',
   'src/core/config.js',
   'src/core/state.js',
+  'src/core/engine-registry.ts',
   'src/core/router.js',
   'src/core/app.js',
   'src/utils/dom.js',
   'src/utils/format.js',
   'src/utils/random.js',
   'src/utils/rich-text.js',
-  'src/services/data-service.js',
-  'src/services/storage.js',
+  'src/services/data-service.ts',
+  'src/services/storage-service.ts',
   'src/components/toast.js',
   'src/components/modal.js',
   'src/components/palette.js',
@@ -259,10 +267,12 @@ for (const relMod of ZERO_INNERHTML_MODULES) {
     continue;
   }
   const modSrc = fs.readFileSync(fullMod, 'utf8');
-  try {
-    new vm.Script(modSrc, { filename: relMod });
-  } catch (e) {
-    errors.push(`Syntax error in ${relMod}: ${e.message}`);
+  if (relMod.endsWith('.js')) {
+    try {
+      new vm.Script(modSrc, { filename: relMod });
+    } catch (e) {
+      errors.push(`Syntax error in ${relMod}: ${e.message}`);
+    }
   }
   if (/\.innerHTML\s*=/.test(modSrc)) {
     errors.push(`${relMod} violates zero-innerHTML policy`);
@@ -689,7 +699,17 @@ if (!dm) {
 
 // 6. Stress-test 50 consecutive POLI202 mock exams via the real exam-engine.js dynamic matrix
 const engineCtx = {
-  window: { QUIZ_DATA: { tthcm: rawEntries }, QUIZ_SUBJECTS: ctx.window.QUIZ_SUBJECTS },
+  window: { QUIZ_DATA: {}, QUIZ_SUBJECTS: [] },
+  fetch: async (relPath) => {
+    const abs = path.join(rootDir, 'public', relPath);
+    if (!fs.existsSync(abs)) {
+      return { ok: false, status: 404, json: async () => ({}) };
+    }
+    const text = fs.readFileSync(abs, 'utf8');
+    return { ok: true, status: 200, json: async () => JSON.parse(text) };
+  },
+  exports: {},
+  module: { exports: {} },
   console,
   Math,
   Date,
@@ -707,13 +727,22 @@ vm.createContext(engineCtx);
   'src/core/state.js',
   'src/utils/dom.js',
   'src/utils/format.js',
-  'src/utils/random.js',
-  'src/services/data-service.js',
+  'src/utils/random.js'
+].forEach((rel) => {
+  vm.runInContext(fs.readFileSync(path.join(rootDir, rel), 'utf8'), engineCtx, { filename: rel });
+});
+const dataSvcTs = fs.readFileSync(path.join(rootDir, 'src/services/data-service.ts'), 'utf8');
+const dataSvcJs = stripTypeScriptTypes(dataSvcTs, { mode: 'strip' })
+  .replace(/^\s*export\s+(?=(?:async\s+)?function\b|const\b|let\b|var\b|class\b)/gm, '');
+vm.runInContext(dataSvcJs, engineCtx, { filename: 'src/services/data-service.ts' });
+[
   'src/features/practice/practice-engine.js',
   'src/features/exam/exam-engine.js'
 ].forEach((rel) => {
   vm.runInContext(fs.readFileSync(path.join(rootDir, rel), 'utf8'), engineCtx, { filename: rel });
 });
+await engineCtx.window.Zincate.Services.data.loadCatalog();
+await engineCtx.window.Zincate.Services.data.ensureSubjectDataLoaded('tthcm');
 const bank = engineCtx.window.Zincate.Services.data.getSubjectBank('tthcm');
 engineCtx.window.Zincate.State.activeSubjectId = 'tthcm';
 engineCtx.window.Zincate.State.activeSubject = tthcm;

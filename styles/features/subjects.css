@@ -1148,3 +1148,16 @@ html.motion-reduced .skeleton-stat,
 html.motion-reduced .loading-spinner {
   animation: none;
 }
+
+.loading-error-card {
+  border-color: var(--danger-border, var(--border-strong));
+  border-left: 4px solid var(--danger-solid, #b42318);
+  align-items: flex-start;
+}
+
+.loading-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}

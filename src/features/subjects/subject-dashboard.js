@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const { MISCONCEPTION_LABELS } = window.Zincate.Config;
+  const { normalizeMisconceptionKey, getMisconceptionLabel } = window.Zincate.Config;
   const S = window.Zincate.State;
   const { $, el } = window.Zincate.Utils.dom;
   const { formatScore, formatTime } = window.Zincate.Utils.format;
@@ -287,7 +287,8 @@
       if (q.type === 'mcq' && Array.isArray(p.optionCounts) && Array.isArray(q.misconceptionTags)) {
         p.optionCounts.forEach((cnt, optIdx) => {
           if (cnt > 0 && optIdx !== q.answer && q.misconceptionTags[optIdx]) {
-            const tag = q.misconceptionTags[optIdx];
+            const tag = normalizeMisconceptionKey(q.misconceptionTags[optIdx]);
+            if (!tag) return;
             misconceptionCounts.set(tag, (misconceptionCounts.get(tag) || 0) + cnt);
             if (!misconceptionQuestionIds.has(tag)) misconceptionQuestionIds.set(tag, new Set());
             misconceptionQuestionIds.get(tag).add(q.id);
@@ -334,14 +335,15 @@
       sortedMisc.slice(0, 6).forEach(([tag, cnt]) => {
         const chip = el('button', 'misconception-chip');
         chip.type = 'button';
-        chip.appendChild(el('span', '', MISCONCEPTION_LABELS[tag] || tag));
+        const label = getMisconceptionLabel(tag, tag);
+        chip.appendChild(el('span', '', label));
         chip.appendChild(el('span', 'misconception-chip-count', `×${cnt}`));
-        chip.setAttribute('aria-label', `Luyện các câu liên quan đến lỗi ${MISCONCEPTION_LABELS[tag] || tag}`);
+        chip.setAttribute('aria-label', `Luyện các câu liên quan đến lỗi ${label}`);
         chip.addEventListener('click', () => {
           const ids = misconceptionQuestionIds.get(tag);
           const pool = allQs.filter((q) => ids && ids.has(q.id));
           if (pool.length) {
-            practiceEngine().startPracticeSession(pool, `Luyện khắc phục lỗi: ${MISCONCEPTION_LABELS[tag] || tag}`);
+            practiceEngine().startPracticeSession(pool, `Luyện khắc phục lỗi: ${label}`);
             router().navigateHash(`#/${S.activeSubjectId}/practice`);
           }
         });

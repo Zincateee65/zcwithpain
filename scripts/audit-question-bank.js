@@ -1,18 +1,25 @@
 /* Audit question bank structure, matrix quotas, pedagogical quality & text safety. */
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const rootDir = path.join(__dirname, '..');
+const dataDir = path.join(rootDir, 'public', 'data', 'ptctnt');
+const catalog = JSON.parse(fs.readFileSync(path.join(rootDir, 'public', 'data', 'catalog.json'), 'utf8'));
+const ptctntMeta = (catalog.subjects || []).find((s) => s.id === 'ptctnt');
 
 const partialMode = process.argv.includes('--partial');
 const chapterArg = process.argv.find((a) => a.startsWith('--chapter='));
 const targetChapter = chapterArg ? chapterArg.split('=')[1].trim().toUpperCase() : null;
-const dataDir = path.join(__dirname, '..', 'data');
 
 const EXPECTED_FILES = [
   {
-    file: 'chuong1_co_ban.js',
+    file: 'chuong1_co_ban.json',
     globalVar: 'CHUONG1',
     idPrefix: 'c1-',
+    topic: 'chuong1',
     total: 90,
     subs: {
       'khai-niem': { 1: 6, 2: 10, 3: 4 },
@@ -23,9 +30,10 @@ const EXPECTED_FILES = [
     }
   },
   {
-    file: 'chuong2_quy_trinh.js',
+    file: 'chuong2_quy_trinh.json',
     globalVar: 'CHUONG2',
     idPrefix: 'c2-',
+    topic: 'chuong2',
     total: 120,
     subs: {
       'quy-trinh-ptctnt': { 1: 11, 2: 17, 3: 7 },
@@ -35,9 +43,10 @@ const EXPECTED_FILES = [
     }
   },
   {
-    file: 'chuong3_ke_hoach.js',
+    file: 'chuong3_ke_hoach.json',
     globalVar: 'CHUONG3',
     idPrefix: 'c3-',
+    topic: 'chuong3',
     total: 90,
     subs: {
       'yeu-cau-kh': { 1: 6, 2: 10, 3: 4 },
@@ -120,6 +129,18 @@ if (targetChapter && filesToAudit.length === 0) {
   process.exit(1);
 }
 
+const VALID_COGNITIVE = new Set(['nhan-biet', 'thong-hieu', 'van-dung']);
+if (!ptctntMeta) {
+  errors.push('catalog.json missing subject id "ptctnt"');
+} else {
+  EXPECTED_FILES.forEach((spec) => {
+    const rel = `data/ptctnt/${spec.file}`;
+    if (!Array.isArray(ptctntMeta.dataFiles) || !ptctntMeta.dataFiles.includes(rel)) {
+      errors.push(`catalog.json ptctnt.dataFiles missing ${rel}`);
+    }
+  });
+}
+
 for (const spec of filesToAudit) {
   const fullPath = path.join(dataDir, spec.file);
   if (!fs.existsSync(fullPath)) {
@@ -127,22 +148,20 @@ for (const spec of filesToAudit) {
       summary[spec.globalVar] = 'SKIPPED (missing in --partial mode)';
       continue;
     }
-    errors.push(`Missing required data file: data/${spec.file}`);
+    errors.push(`Missing required data file: public/data/ptctnt/${spec.file}`);
     continue;
   }
 
-  const context = { window: {} };
-  vm.createContext(context);
+  let arr;
   try {
-    vm.runInContext(fs.readFileSync(fullPath, 'utf8'), context, { filename: spec.file });
+    arr = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
   } catch (err) {
-    errors.push(`Syntax/runtime error in data/${spec.file}: ${err.message}`);
+    errors.push(`JSON parse error in public/data/ptctnt/${spec.file}: ${err.message}`);
     continue;
   }
 
-  const arr = context.window[spec.globalVar];
   if (!Array.isArray(arr)) {
-    errors.push(`data/${spec.file} did not define window.${spec.globalVar} as an Array`);
+    errors.push(`public/data/ptctnt/${spec.file} must contain a JSON Array`);
     continue;
   }
 
@@ -193,6 +212,15 @@ for (const spec of filesToAudit) {
 
     if (!VALID_TAGS.has(q.tag)) {
       errors.push(`${label}: invalid tag "${q.tag}"`);
+    }
+    if (q.type !== 'mcq') {
+      errors.push(`${label}: invalid or missing type "${q.type}" (expected "mcq")`);
+    }
+    if (q.topic !== spec.topic) {
+      errors.push(`${label}: invalid topic "${q.topic}" (expected "${spec.topic}")`);
+    }
+    if (!VALID_COGNITIVE.has(q.cognitiveLevel)) {
+      errors.push(`${label}: invalid or missing cognitiveLevel "${q.cognitiveLevel}"`);
     }
 
     if (q.context !== undefined && typeof q.context !== 'string') {
