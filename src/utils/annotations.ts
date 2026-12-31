@@ -1,11 +1,13 @@
 /* ==========================================================================
    Zincate Text Annotations — Pure Data Model & Non-Overlapping Range Logic
-   Supports theme-adaptive + 4 personal highlight colors & 2px underlines.
+   Supports theme-adaptive + 4 personal highlight colors, 2.5px underlines,
+   and full-question zones (context, prompt, option-0..3, tf-0..3, task-*).
    ========================================================================== */
 
 export type HighlightColorKey = 'theme' | 'amber' | 'mint' | 'sky' | 'rose';
 export type AnnotationStyle = 'highlight' | 'underline';
-export type AnnotationTarget = 'context' | 'prompt';
+export type AnnotationTarget = string;
+export type BrushTool = 'none' | 'highlight' | 'underline';
 
 export interface TextAnnotation {
   id: string;
@@ -96,11 +98,9 @@ export function addAnnotationRange(
       next.push(a);
       continue;
     }
-    // Left remainder before new range
     if (a.start < input.start) {
       next.push({ ...a, id: createAnnotationId(), end: input.start });
     }
-    // Right remainder after new range
     if (a.end > input.end) {
       next.push({ ...a, id: createAnnotationId(), start: input.end });
     }

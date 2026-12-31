@@ -450,9 +450,9 @@ export interface MathTextProps {
 /* -------------------- PURE REACT ANNOTATION TREE WALKER -------------------- */
 function isMathAtomicElement(node: React.ReactElement): boolean {
   if (node.type === KatexSpan) return true;
-  const props = node.props as { className?: string; 'data-ann-ignore'?: string } | undefined;
+  const props = node.props as { className?: string; 'data-ann-ignore'?: string; 'data-no-annotate'?: string } | undefined;
   if (!props) return false;
-  if (props['data-ann-ignore'] === 'true') return true;
+  if (props['data-ann-ignore'] === 'true' || props['data-no-annotate'] === 'true') return true;
   const cls = typeof props.className === 'string' ? props.className : '';
   return cls.includes('math-inline') || cls.includes('math-block') || cls.includes('katex');
 }

@@ -115,16 +115,27 @@ export function useSessionAnnotations(items: readonly ObjectiveSessionItem[]) {
 
   const clearAnnotations = useCallback(
     (questionId: string, target?: AnnotationTarget) => {
-      const targetIds = target === 'context'
-        ? getAffectedQuestionIds(items, questionId, 'context')
-        : [questionId];
+      const clusterIds = getAffectedQuestionIds(items, questionId, 'context');
       setAnnotationsByQ((prev) => {
         const next = { ...prev };
-        targetIds.forEach((qid) => {
-          const list = prev[qid];
-          if (!list || !list.length) return;
-          next[qid] = clearAnnotationsByTarget(list, target);
-        });
+        if (!target) {
+          if (prev[questionId]?.length) {
+            next[questionId] = [];
+          }
+          clusterIds.forEach((qid) => {
+            if (qid === questionId) return;
+            const list = prev[qid];
+            if (!list || !list.length) return;
+            next[qid] = clearAnnotationsByTarget(list, 'context');
+          });
+        } else {
+          const targetIds = target === 'context' ? clusterIds : [questionId];
+          targetIds.forEach((qid) => {
+            const list = prev[qid];
+            if (!list || !list.length) return;
+            next[qid] = clearAnnotationsByTarget(list, target);
+          });
+        }
         return next;
       });
     },

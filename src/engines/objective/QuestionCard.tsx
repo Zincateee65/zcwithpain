@@ -9,7 +9,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { MathText } from '../../components/MathText';
 import { AnnotatableText } from '../../components/AnnotatableText';
-import type { AnnotationTarget, TextAnnotation } from '../../utils/annotations';
+import { loadPreferredHighlightColor, type AnnotationTarget, type BrushTool, type HighlightColorKey, type TextAnnotation } from '../../utils/annotations';
 import {
   getItemCorrectCommandCount,
   getSubLabel,
@@ -61,12 +61,38 @@ function getShortKeywordPill(tagLabel: string, subLabel: string): string | null 
   return candidate.length > 36 ? `${candidate.slice(0, 34).trim()}…` : candidate;
 }
 
-function renderTaskItem(task: TrueFalseTaskItem, idx: number): React.ReactNode {
+interface TaskAnnContext {
+  annotations: readonly TextAnnotation[];
+  enabled: boolean;
+  brushTool: BrushTool;
+  onAddAnnotation?: (input: Omit<TextAnnotation, 'id'>) => void;
+  onUpdateAnnotation?: (id: string, patch: Partial<Pick<TextAnnotation, 'color' | 'style'>>) => void;
+  onRemoveAnnotation?: (id: string) => void;
+  onRemoveAnnotationsInRange?: (target: AnnotationTarget, start: number, end: number) => void;
+}
+
+function renderTaskItem(task: TrueFalseTaskItem, idx: number, annCtx: TaskAnnContext): React.ReactNode {
+  const renderTaskBody = (txt: string) => (
+    <AnnotatableText
+      target={`task-${idx}`}
+      inline
+      annotations={annCtx.annotations}
+      enabled={annCtx.enabled}
+      brushTool={annCtx.brushTool}
+      onAddAnnotation={annCtx.onAddAnnotation}
+      onUpdateAnnotation={annCtx.onUpdateAnnotation}
+      onRemoveAnnotation={annCtx.onRemoveAnnotation}
+      onRemoveInRange={annCtx.onRemoveAnnotationsInRange}
+      text={txt}
+      className="tf-task-text"
+    />
+  );
+
   if (typeof task === 'string') {
     return (
       <li key={idx} className="tf-task-item tf-task-item--plain">
-        <span className="tf-task-bullet" aria-hidden="true" />
-        <span className="tf-task-text"><MathText text={task} inline /></span>
+        <span className="tf-task-bullet" aria-hidden="true" data-no-annotate="true" />
+        {renderTaskBody(task)}
       </li>
     );
   }
@@ -78,13 +104,13 @@ function renderTaskItem(task: TrueFalseTaskItem, idx: number): React.ReactNode {
       className={`tf-task-item ${hasLabel ? 'tf-task-item--badge' : (isIndex ? 'tf-task-item--index' : 'tf-task-item--plain')}`}
     >
       {hasLabel ? (
-        <span className="tf-task-label">{task.label}</span>
+        <span className="tf-task-label" data-no-annotate="true">{task.label}</span>
       ) : isIndex ? (
-        <span className="tf-task-index">{idx + 1}</span>
+        <span className="tf-task-index" data-no-annotate="true">{idx + 1}</span>
       ) : (
-        <span className="tf-task-bullet" aria-hidden="true" />
+        <span className="tf-task-bullet" aria-hidden="true" data-no-annotate="true" />
       )}
-      <span className="tf-task-text"><MathText text={task.text} inline /></span>
+      {renderTaskBody(task.text)}
     </li>
   );
 }
@@ -147,6 +173,28 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   onChooseTF
 }) => {
   const [activeClause, setActiveClause] = useState<number | null>(null);
+  const [brushTool, setBrushTool] = useState<BrushTool>('none');
+  const [preferredColor, setPreferredColor] = useState<HighlightColorKey>(() => loadPreferredHighlightColor());
+
+  useEffect(() => {
+    const onColorSync = (e: Event) => {
+      const detail = (e as CustomEvent<HighlightColorKey>).detail;
+      if (detail) setPreferredColor(detail);
+    };
+    window.addEventListener('zincate:hl-color-change', onColorSync);
+    return () => window.removeEventListener('zincate:hl-color-change', onColorSync);
+  }, []);
+
+  useEffect(() => {
+    if (brushTool === 'none') return;
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setBrushTool('none');
+      }
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => window.removeEventListener('keydown', onEsc);
+  }, [brushTool]);
   const item = items[index];
   const itemKey = getSessionItemKey(item);
   const q = item?.q;
@@ -205,11 +253,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   const topicSubText = [topicMeta?.code, subLabel].filter(Boolean).join(' · ');
   const eliminatedSet = new Set(eliminatedIndices);
   const canAnnotate = Boolean(onAddAnnotation);
-  const hasContextAnns = annotations.some((a) => a.target === 'context');
-  const hasPromptAnns = annotations.some((a) => a.target === 'prompt');
+  const hasAnyAnns = annotations.length > 0;
 
   const renderMetaHeader = () => (
-    <div className="q-meta-row">
+    <div className="q-meta-row" data-no-annotate="true">
       <div className="q-meta-left">
         <span className="q-number-pill">Câu {index + 1} / {items.length}</span>
         {topicSubText ? (
@@ -243,6 +290,52 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             >
               Xếp dọc
             </button>
+          </div>
+        ) : null}
+        {canAnnotate ? (
+          <div className="q-brush-group" role="group" aria-label="Công cụ bút đánh dấu nhanh">
+            <button
+              type="button"
+              className={`q-icon-btn q-brush-btn${brushTool === 'highlight' ? ' is-active' : ''}`}
+              aria-pressed={brushTool === 'highlight'}
+              aria-label="Bút Highlight nhanh"
+              title={brushTool === 'highlight'
+                ? 'Đang bật Bút Highlight — kéo quét để tô ngay (bấm lại hoặc Esc để tắt)'
+                : 'Bút Highlight nhanh — kéo quét để tô ngay không bị menu trình duyệt che'}
+              onClick={() => setBrushTool((cur) => (cur === 'highlight' ? 'none' : 'highlight'))}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 11l-6 6v3h9l3-3" />
+                <path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />
+              </svg>
+              <span className={`q-brush-dot color-${preferredColor}`} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className={`q-icon-btn q-brush-btn${brushTool === 'underline' ? ' is-active' : ''}`}
+              aria-pressed={brushTool === 'underline'}
+              aria-label="Bút Gạch chân nhanh"
+              title={brushTool === 'underline'
+                ? 'Đang bật Bút Gạch chân — kéo quét để gạch ngay (bấm lại hoặc Esc để tắt)'
+                : 'Bút Gạch chân nhanh — kéo quét để gạch ngay không bị menu trình duyệt che'}
+              onClick={() => setBrushTool((cur) => (cur === 'underline' ? 'none' : 'underline'))}
+            >
+              <span className={`ann-u-glyph color-${preferredColor}`} aria-hidden="true">U</span>
+            </button>
+            {hasAnyAnns && onClearAnnotations ? (
+              <button
+                type="button"
+                className="q-icon-btn q-eraser-btn"
+                aria-label="Xóa toàn bộ đánh dấu câu này"
+                title="Xóa toàn bộ đánh dấu câu này"
+                onClick={() => onClearAnnotations()}
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.4 2.8c.8-.8 2-.8 2.8 0L21 7.6c.8.8.8 2 0 2.8L11.4 20" />
+                  <path d="M6.5 11.5L12.5 17.5" />
+                </svg>
+              </button>
+            ) : null}
           </div>
         ) : null}
         {onToggleStar ? (
@@ -281,7 +374,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
     if (siblingIndices.length <= 1) return null;
     const clusterDone = isClusterComplete(items, q.clusterId, answers);
     return (
-      <div className="cluster-nav-bar" role="tablist" aria-label="Các câu trong chùm ngữ liệu">
+      <div className="cluster-nav-bar" role="tablist" aria-label="Các câu trong chùm ngữ liệu" data-no-annotate="true">
         <span className="cluster-nav-label">
           Chùm ngữ liệu ({siblingIndices.length} câu){clusterDone && instantMode && !isExamMode ? ' • Đã mở đáp án' : ''}
         </span>
@@ -321,27 +414,18 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
     const srcText = String(q.clusterSource || q.source || '');
     return (
       <div className="passage-panel">
-        <div className="passage-head">
+        <div className="passage-head" data-no-annotate="true">
           <div>
             <span className="passage-eyebrow">Ngữ liệu đọc hiểu</span>
             {q.clusterTitle ? <h4 className="passage-title">{q.clusterTitle}</h4> : null}
           </div>
-          {hasContextAnns && onClearAnnotations ? (
-            <button
-              type="button"
-              className="ann-clear-btn"
-              onClick={() => onClearAnnotations('context')}
-              title="Xóa toàn bộ đánh dấu trong ngữ liệu"
-            >
-              Xóa đánh dấu
-            </button>
-          ) : null}
         </div>
         <div className="passage-body">
           <AnnotatableText
             target="context"
             annotations={annotations}
             enabled={canAnnotate}
+            brushTool={brushTool}
             onAddAnnotation={onAddAnnotation}
             onUpdateAnnotation={onUpdateAnnotation}
             onRemoveAnnotation={onRemoveAnnotation}
@@ -354,7 +438,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           />
         </div>
         {srcText ? (
-          <div className="passage-source">
+          <div className="passage-source" data-no-annotate="true">
             Nguồn: {srcText}
           </div>
         ) : null}
@@ -366,23 +450,14 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
     if (isPassage || !q.context) return null;
     return (
       <div className="question-context-box">
-        <div className="context-box-head">
+        <div className="context-box-head" data-no-annotate="true">
           <div className="context-eyebrow">Tình huống / Ngữ cảnh</div>
-          {hasContextAnns && onClearAnnotations ? (
-            <button
-              type="button"
-              className="ann-clear-btn"
-              onClick={() => onClearAnnotations('context')}
-              title="Xóa toàn bộ đánh dấu trong ngữ cảnh"
-            >
-              Xóa đánh dấu
-            </button>
-          ) : null}
         </div>
         <AnnotatableText
           target="context"
           annotations={annotations}
           enabled={canAnnotate}
+          brushTool={brushTool}
           onAddAnnotation={onAddAnnotation}
           onUpdateAnnotation={onUpdateAnnotation}
           onRemoveAnnotation={onRemoveAnnotation}
@@ -392,7 +467,15 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         />
         {Array.isArray(q.tasks) && q.tasks.length > 0 ? (
           <ul className="tf-tasks-list">
-            {q.tasks.map((t, ti) => renderTaskItem(t, ti))}
+            {q.tasks.map((t, ti) => renderTaskItem(t, ti, {
+              annotations,
+              enabled: canAnnotate,
+              brushTool,
+              onAddAnnotation,
+              onUpdateAnnotation,
+              onRemoveAnnotation,
+              onRemoveAnnotationsInRange
+            }))}
           </ul>
         ) : null}
       </div>
@@ -624,6 +707,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             target="prompt"
             annotations={annotations}
             enabled={canAnnotate}
+            brushTool={brushTool}
             onAddAnnotation={onAddAnnotation}
             onUpdateAnnotation={onUpdateAnnotation}
             onRemoveAnnotation={onRemoveAnnotation}
@@ -635,16 +719,6 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             onClauseHover={setActiveClause}
             onClauseClick={(n) => setActiveClause((cur) => (cur === n ? null : n))}
           />
-          {hasPromptAnns && onClearAnnotations ? (
-            <button
-              type="button"
-              className="ann-clear-btn q-prompt-clear-btn"
-              onClick={() => onClearAnnotations('prompt')}
-              title="Xóa toàn bộ đánh dấu trong câu hỏi"
-            >
-              Xóa đánh dấu
-            </button>
-          ) : null}
         </div>
         <div className="options-list" role="radiogroup" aria-label="Các phương án trả lời">
           {opts.map((optText, di) => {
@@ -661,18 +735,19 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               if (isSelected) cls.push('selected', 'is-selected');
               if (isEliminated) cls.push('is-eliminated');
             }
+            if (locked) cls.push('is-locked');
 
             let statusPill: React.ReactNode = null;
             if (revealed) {
               if (isCorrect) {
                 statusPill = (
-                  <span className="opt-status-pill is-correct">
+                  <span className="opt-status-pill is-correct" data-no-annotate="true">
                     {isSelected ? '✓ Bạn chọn đúng' : '✓ Đáp án đúng'}
                   </span>
                 );
               } else if (isSelected) {
                 statusPill = (
-                  <span className="opt-status-pill is-wrong">
+                  <span className="opt-status-pill is-wrong" data-no-annotate="true">
                     ✕ Bạn đã chọn
                   </span>
                 );
@@ -681,13 +756,26 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
 
             return (
               <div key={`${itemKey}-opt-${di}`} className={`option-item${!revealed && onToggleEliminate ? ' has-elim' : ''}`}>
-                <button
-                  type="button"
+                <div
                   role="radio"
+                  tabIndex={locked ? -1 : 0}
                   aria-checked={isSelected}
+                  aria-disabled={locked || undefined}
                   className={cls.join(' ')}
-                  disabled={locked}
-                  onClick={() => onChooseMcq(di, index)}
+                  onClick={() => {
+                    if (locked) return;
+                    if (brushTool !== 'none') return;
+                    const sel = window.getSelection();
+                    if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
+                    onChooseMcq(di, index);
+                  }}
+                  onKeyDown={(e) => {
+                    if (locked || brushTool !== 'none') return;
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onChooseMcq(di, index);
+                    }
+                  }}
                   onContextMenu={(e) => {
                     if (!revealed && onToggleEliminate) {
                       e.preventDefault();
@@ -695,22 +783,30 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     }
                   }}
                 >
-                  <span className="option-letter opt-key">{LETTERS[di] || di + 1}</span>
-                  <span className="option-text opt-body">
-                    <MathText
-                      text={optText}
-                      inline
-                      highlightClauseRefs={isPassage}
-                      activeClause={activeClause}
-                      onClauseHover={setActiveClause}
-                      onClauseClick={(n) => setActiveClause((cur) => (cur === n ? null : n))}
-                    />
-                  </span>
+                  <span className="option-letter opt-key" data-no-annotate="true">{LETTERS[di] || di + 1}</span>
+                  <AnnotatableText
+                    target={`option-${optOrder[di] ?? di}`}
+                    inline
+                    annotations={annotations}
+                    enabled={canAnnotate}
+                    brushTool={brushTool}
+                    onAddAnnotation={onAddAnnotation}
+                    onUpdateAnnotation={onUpdateAnnotation}
+                    onRemoveAnnotation={onRemoveAnnotation}
+                    onRemoveInRange={onRemoveAnnotationsInRange}
+                    text={optText}
+                    className="option-text opt-body"
+                    highlightClauseRefs={isPassage}
+                    activeClause={activeClause}
+                    onClauseHover={setActiveClause}
+                    onClauseClick={(n) => setActiveClause((cur) => (cur === n ? null : n))}
+                  />
                   {statusPill}
-                </button>
+                </div>
                 {!revealed && onToggleEliminate ? (
                   <button
                     type="button"
+                    data-no-annotate="true"
                     className={`opt-elim-btn${isEliminated ? ' is-active' : ''}`}
                     aria-pressed={isEliminated}
                     aria-label={`${isEliminated ? 'Bỏ gạch loại trừ' : 'Gạch loại trừ'} phương án ${LETTERS[di] || di + 1}`}
@@ -748,6 +844,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             target="prompt"
             annotations={annotations}
             enabled={canAnnotate}
+            brushTool={brushTool}
             onAddAnnotation={onAddAnnotation}
             onUpdateAnnotation={onUpdateAnnotation}
             onRemoveAnnotation={onRemoveAnnotation}
@@ -755,19 +852,9 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             text={q.prompt || q.question || 'Xét tính Đúng / Sai của từng nhận định sau:'}
             className="question-stem q-prompt"
           />
-          {hasPromptAnns && onClearAnnotations ? (
-            <button
-              type="button"
-              className="ann-clear-btn q-prompt-clear-btn"
-              onClick={() => onClearAnnotations('prompt')}
-              title="Xóa toàn bộ đánh dấu trong câu hỏi"
-            >
-              Xóa đánh dấu
-            </button>
-          ) : null}
         </div>
         <div className="tf-statements-list">
-          {statements.map((st) => {
+          {statements.map((st, stIdx) => {
             const val = ansMap[st.key];
             const hasVal = typeof val === 'boolean';
             const isOk = revealed && val === st.answer;
@@ -793,12 +880,23 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               <div key={st.key} className={rowCls.join(' ')}>
                 <div className="tf-row-main">
                   <div className="tf-row-left">
-                    <span className="tf-letter">{st.key}</span>
+                    <span className="tf-letter" data-no-annotate="true">{st.key}</span>
                     <div className="tf-text">
-                      <MathText text={st.text} inline />
+                      <AnnotatableText
+                        target={`tf-${stIdx}`}
+                        inline
+                        annotations={annotations}
+                        enabled={canAnnotate}
+                        brushTool={brushTool}
+                        onAddAnnotation={onAddAnnotation}
+                        onUpdateAnnotation={onUpdateAnnotation}
+                        onRemoveAnnotation={onRemoveAnnotation}
+                        onRemoveInRange={onRemoveAnnotationsInRange}
+                        text={st.text}
+                      />
                     </div>
                   </div>
-                  <div className="tf-toggle-group" role="group" aria-label={`Nhận định ${st.key}`}>
+                  <div className="tf-toggle-group" role="group" aria-label={`Nhận định ${st.key}`} data-no-annotate="true">
                     <button
                       type="button"
                       className={trueCls.join(' ')}
@@ -894,7 +992,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   };
 
   return (
-    <article className={`question-card ${useSplit ? 'is-split-layout' : 'is-stacked-layout'}`}>
+    <article className={`question-card ${useSplit ? 'is-split-layout' : 'is-stacked-layout'}${brushTool !== 'none' ? ` is-brush-active is-brush-${brushTool}` : ''}`}>
       {renderMetaHeader()}
       {renderClusterTabs()}
       {useSplit ? (
