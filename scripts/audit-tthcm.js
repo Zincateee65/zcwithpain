@@ -237,28 +237,34 @@ for (const cspec of CLUSTER_FILES) {
 const ZERO_INNERHTML_MODULES = [
   'src/core/namespace.js',
   'src/core/config.js',
-  'src/core/state.js',
   'src/core/engine-registry.ts',
-  'src/core/router.js',
-  'src/core/app.js',
   'src/utils/dom.js',
   'src/utils/format.js',
   'src/utils/random.js',
-  'src/utils/rich-text.js',
   'src/services/data-service.ts',
   'src/services/storage-service.ts',
-  'src/components/toast.js',
-  'src/components/modal.js',
-  'src/components/palette.js',
-  'src/components/question-card.js',
-  'src/features/subjects/subject-list.js',
-  'src/features/subjects/subject-dashboard.js',
-  'src/features/practice/practice-engine.js',
-  'src/features/practice/practice-ui.js',
-  'src/features/exam/exam-engine.js',
-  'src/features/exam/exam-ui.js',
-  'src/features/review/review-ui.js',
-  'src/features/preview/preview-ui.js'
+  'src/components/MathText.tsx',
+  'src/components/Modal.tsx',
+  'src/components/Palette.tsx',
+  'src/components/LobbyView.tsx',
+  'src/components/SubjectCard.tsx',
+  'src/components/ExamPdfModal.tsx',
+  'src/app/AppContext.tsx',
+  'src/app/AppShell.tsx',
+  'src/engines/objective/objective-logic.ts',
+  'src/engines/objective/QuestionCard.tsx',
+  'src/engines/objective/Dashboard.tsx',
+  'src/engines/objective/Practice.tsx',
+  'src/engines/objective/Exam.tsx',
+  'src/engines/objective/Review.tsx',
+  'src/engines/objective/PreviewView.tsx',
+  'src/engines/essay/essay-logic.ts',
+  'src/engines/essay/TheoryView.tsx',
+  'src/engines/essay/PracticalQ4View.tsx',
+  'src/engines/essay/ExamView.tsx',
+  'src/engines/math-proof/math-proof-logic.ts',
+  'src/engines/math-proof/PillarsView.tsx',
+  'src/engines/math-proof/ExamView.tsx'
 ];
 for (const relMod of ZERO_INNERHTML_MODULES) {
   const fullMod = path.join(rootDir, relMod);
@@ -697,7 +703,7 @@ if (!dm) {
   }
 }
 
-// 6. Stress-test 50 consecutive POLI202 mock exams via the real exam-engine.js dynamic matrix
+// 6. Stress-test 50 consecutive POLI202 mock exams via the real objective-logic.ts dynamic matrix
 const engineCtx = {
   window: { QUIZ_DATA: {}, QUIZ_SUBJECTS: [] },
   fetch: async (relPath) => {
@@ -724,31 +730,22 @@ vm.createContext(engineCtx);
 [
   'src/core/namespace.js',
   'src/core/config.js',
-  'src/core/state.js',
   'src/utils/dom.js',
   'src/utils/format.js',
   'src/utils/random.js'
 ].forEach((rel) => {
   vm.runInContext(fs.readFileSync(path.join(rootDir, rel), 'utf8'), engineCtx, { filename: rel });
 });
-const dataSvcTs = fs.readFileSync(path.join(rootDir, 'src/services/data-service.ts'), 'utf8');
-const dataSvcJs = stripTypeScriptTypes(dataSvcTs, { mode: 'strip' })
+const stripTsMod = (src) => stripTypeScriptTypes(src, { mode: 'strip' })
+  .replace(/^\s*import\s+[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '')
   .replace(/^\s*export\s+(?=(?:async\s+)?function\b|const\b|let\b|var\b|class\b)/gm, '');
-vm.runInContext(dataSvcJs, engineCtx, { filename: 'src/services/data-service.ts' });
-[
-  'src/features/practice/practice-engine.js',
-  'src/features/exam/exam-engine.js'
-].forEach((rel) => {
-  vm.runInContext(fs.readFileSync(path.join(rootDir, rel), 'utf8'), engineCtx, { filename: rel });
-});
+vm.runInContext(stripTsMod(fs.readFileSync(path.join(rootDir, 'src/services/data-service.ts'), 'utf8')), engineCtx, { filename: 'src/services/data-service.ts' });
+vm.runInContext(stripTsMod(fs.readFileSync(path.join(rootDir, 'src/engines/objective/objective-logic.ts'), 'utf8')), engineCtx, { filename: 'src/engines/objective/objective-logic.ts' });
 await engineCtx.window.Zincate.Services.data.loadCatalog();
 await engineCtx.window.Zincate.Services.data.ensureSubjectDataLoaded('tthcm');
 const bank = engineCtx.window.Zincate.Services.data.getSubjectBank('tthcm');
-engineCtx.window.Zincate.State.activeSubjectId = 'tthcm';
-engineCtx.window.Zincate.State.activeSubject = tthcm;
-engineCtx.window.Zincate.State.activeBank = bank;
-engineCtx.window.Zincate.State.isPreviewMode = true;
-engineCtx.window.Zincate.State.subjectState = { progress: {}, wrongPool: [], starred: [], recentExamIds: [], examHistory: [] };
+const emptyState = { version: 2, settings: { instantFeedback: true, shufflePractice: true }, progress: {}, wrongPool: [], starred: [], recentExamIds: [], examHistory: [], examGenCounter: 0 };
+engineCtx.assembleWithLogic = (mode, seed) => engineCtx.assembleExamQuestions(tthcm, bank, emptyState, mode, seed);
 
 const focusSubSet = new Set((dm ? dm.focusSubs : []).map((e) => `${e.topic}/${e.sub}`));
 const nonFocusSubSet = new Set((dm ? dm.nonFocusSubs : []).map((e) => `${e.topic}/${e.sub}`));
@@ -769,7 +766,7 @@ const chStats = {};
 
 for (let i = 0; i < STRESS_RUNS; i++) {
   const mode = modes[i % modes.length];
-  const exam = engineCtx.window.Zincate.Features.exam.engine.assembleExamQuestions(mode, 100000 + i * 7919);
+  const exam = engineCtx.assembleWithLogic(mode, 100000 + i * 7919);
   const ids = new Set(exam.map((q) => q.id));
   const singles = exam.filter((q) => q.type === 'mcq');
   const passages = exam.filter((q) => q.type === 'passage_mcq');

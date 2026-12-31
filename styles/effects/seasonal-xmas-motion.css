@@ -1196,19 +1196,13 @@ body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-page-backdrop[data-x
 }
 
 html.motion-reduced .xmas-page-backdrop * {
-  animation: none !important;
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .xmas-page-backdrop * {
-    animation: none !important;
+    animation: none;
   }
 }
 
-@media print {
-  .xmas-page-backdrop,
-  .xmas-page-backdrop * {
-    display: none !important;
-    animation: none !important;
-  }
-}
+

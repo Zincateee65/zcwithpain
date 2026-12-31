@@ -1,0 +1,489 @@
+/* ==========================================================================
+   Zincate Phase 3 UI & Mobile Polish
+   - Mobile Topbar Utilities Popover (<= 640px, >= 44px touch targets)
+   - 2-Tier Practice Filter (Quick Bar + Collapsible Advanced Drawer)
+   - Accessible non-nested ExamPdfModal radio action row
+   - React Engine view helpers (Essay / Math Proof / Objective)
+   ========================================================================== */
+
+/* Topbar theme group (stable wrapper for legacy effect injection) */
+.topbar-theme-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topbar-utilities-desktop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topbar-utilities-mobile {
+  display: none;
+  position: relative;
+}
+
+.mobile-utilities-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: var(--z-dropdown, 200);
+  width: 248px;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-util-section {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2px;
+}
+
+.mobile-util-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.mobile-util-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.mobile-util-row .btn,
+.mobile-util-item {
+  min-height: var(--touch-min, 44px);
+}
+
+.mobile-util-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobile-util-item:hover {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+@media (max-width: 640px) {
+  .topbar-utilities-desktop {
+    display: none;
+  }
+  .topbar-utilities-mobile {
+    display: inline-flex;
+    align-items: center;
+  }
+  .topbar .icon-btn,
+  .topbar #btnMobileUtilities,
+  .topbar #btnThemeToggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .lobby-masthead {
+    padding: var(--space-4);
+  }
+  .lobby-kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .kpi-pill {
+    padding: 8px;
+  }
+  .btn,
+  .seg-btn,
+  .option-btn,
+  .tf-choice-btn,
+  .toggle-chip,
+  .toggle-chip-btn,
+  .syllabus-expand-btn {
+    min-height: 44px;
+  }
+}
+
+/* Fixed ExamPdfModal non-nested reroll button row */
+.print-radio-card-with-action {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.print-radio-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.print-radio-card-with-action .print-reroll-btn {
+  align-self: flex-start;
+  margin-left: 26px;
+}
+
+/* 2-Tier Practice Filter */
+.practice-quick-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: end;
+  margin-top: var(--space-3);
+}
+
+.practice-advanced-wrap {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-3);
+}
+
+.practice-advanced-toggle {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.practice-advanced-toggle:hover {
+  border-color: var(--border-strong);
+}
+
+.filter-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  margin-left: 8px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.practice-advanced-drawer {
+  margin-top: var(--space-3);
+}
+
+@media (max-width: 640px) {
+  .practice-quick-bar {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* Lobby Lead */
+.lobby-lead {
+  margin: 8px 0 0;
+  max-width: 62ch;
+}
+
+/* Objective & Split-Reading helpers */
+.split-reading-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .split-reading-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.question-context-box {
+  background: var(--context-bg);
+  border: 1px solid var(--context-border);
+  border-left: 3.5px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.context-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.clause-ref-chip {
+  display: inline;
+  padding: 1px 6px;
+  margin: 0 2px;
+  border-radius: 4px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.92em;
+  cursor: pointer;
+}
+
+.clause-ref-chip.is-highlighted,
+.passage-clause-marker.is-highlighted {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning);
+}
+
+.passage-clause-marker {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--primary-text);
+  padding: 0 3px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.takeaway-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border-left: 3px solid var(--primary);
+}
+
+.misc-diagnosis-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.misc-diagnosis-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.matrix-mini-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.breakdown-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.breakdown-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Essay & Math Proof React Workspace helpers */
+.essay-toolbar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: var(--space-4);
+}
+
+.essay-toolbar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.essay-filter-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.essay-workspace-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .essay-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.essay-main-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.essay-figure-box {
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.essay-figure-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.essay-cloze-blank {
+  display: inline-block;
+  min-width: 54px;
+  padding: 1px 8px;
+  margin: 0 2px;
+  border-radius: 4px;
+  border: 1px dashed var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.essay-cloze-blank.is-revealed {
+  border-style: solid;
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+.essay-recall-gate {
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-2);
+  text-align: center;
+}
+
+.essay-mastery-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.essay-note-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.essay-exam-questions,
+.mp-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.mp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mp-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mp-solution-panel {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mp-pillar-tabs {
+  flex-wrap: wrap;
+}
+
+.toggle-chip-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle-chip-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}

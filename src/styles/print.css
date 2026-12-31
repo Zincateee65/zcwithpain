@@ -1,0 +1,367 @@
+/* ==========================================================================
+   Zincate Consolidated Print Stylesheet (Phase 3)
+   All @media print rules live exclusively in this file.
+   ========================================================================== */
+
+/* Extracted from styles/effects/atmosphere-base.css */
+@media print {
+  #atmoPageBackdrop,
+  #atmoAmbientCanvas,
+  #atmoHeroCanvas,
+  #atmoCelebCanvas,
+  #atmoRouteCanvas,
+  #atmoHeroContainer,
+  #atmoHeroPanorama,
+  #atmoToggleWrap,
+  #atmoThemeHint,
+  #atmoToggleBtn.has-theme-hint::after,
+  #atmoTopbarDecor,
+  #atmoFooterScene,
+  #atmoLogoOrnament,
+  #atmoProgressWidget {
+    display: none !important;
+  }
+
+  body.atmo-active {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  body.atmo-active #view-subjects .lobby-masthead-top {
+    display: block !important;
+  }
+}
+
+/* Extracted from styles/effects/atmosphere-base.css */
+@media print {
+  .atmo-logo-ornament,
+  .atmo-topbar-decor,
+  .atmo-card-rim,
+  .atmo-card-accent,
+  .atmo-progress-card,
+  .atmo-footer-scene,
+  .atmo-footer-diorama,
+  .atmo-theme-morph-veil,
+  body.atmo-active .section-header h2::before,
+  body.atmo-active .btn-primary::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  body.atmo-active .site-footer {
+    margin-top: 16px !important;
+    background: transparent !important;
+    color: #000000 !important;
+    border-top: 1px solid #cccccc !important;
+  }
+}
+
+/* Extracted from styles/effects/atmosphere-motion.css */
+@media print {
+  .atmo-page-backdrop,
+  .atmo-ambient-canvas,
+  .atmo-hero-canvas,
+  .atmo-celeb-canvas,
+  .atmo-hero-svg {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .atmo-hero-svg * {
+    animation: none !important;
+  }
+}
+
+/* Extracted from styles/effects/atmosphere-motion.css */
+@media print {
+  .atmo-pendant-sway,
+  .atmo-bokeh-1,
+  .atmo-bokeh-2,
+  .atmo-bokeh-3,
+  .atmo-lantern-glow,
+  .atmo-eclipse-corona,
+  .atmo-eclipse-nadir,
+  .atmo-orbit-pulse,
+  .atmo-radio-beacon,
+  .atmo-dome-star-pulse,
+  .atmo-sill-ripple,
+  .atmo-cat-breath,
+  .atmo-orrery-spin {
+    animation: none !important;
+  }
+}
+
+/* Extracted from styles/effects/motion.css */
+@media print {
+  .seg-indicator,
+  .topbar::before,
+  .subject-card::after,
+  .option-btn::after,
+  .tf-choice-btn::after {
+    display: none;
+  }
+}
+
+/* Extracted from styles/effects/seasonal-xmas-motion.css */
+@media print {
+  .xmas-page-backdrop,
+  .xmas-page-backdrop * {
+    display: none !important;
+    animation: none !important;
+  }
+}
+
+/* Extracted from styles/effects/seasonal-xmas.css */
+@media print {
+  #xmasPageBackdrop,
+  #xmasSnowCanvas,
+  #xmasAvalancheCanvas,
+  #xmasConfettiCanvas,
+  #xmasToggleWrap,
+  #xmasTopbarGarland,
+  #xmasStringLights,
+  #xmasHeroPanorama,
+  #xmasFooterScene,
+  #xmasProgressTree,
+  .xmas-logo-hat,
+  .xmas-card-snow,
+  .xmas-card-ornament,
+  .xmas-gift-overlay {
+    display: none !important;
+  }
+
+  body.theme-xmas {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+
+  body.xmas-study-snow #view-practice .panel,
+  body.xmas-study-snow #view-practice .question-card,
+  body.xmas-study-snow #view-exam .panel,
+  body.xmas-study-snow #view-exam .question-card,
+  body.xmas-study-snow #view-exam .exam-topbar {
+    background: #FFFFFF !important;
+  }
+
+  body.theme-xmas .lobby-masthead-top {
+    display: block !important;
+  }
+
+  body.theme-xmas .topbar::after,
+  body.theme-xmas .btn-primary::before,
+  body.theme-xmas .section-header h2::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  body.theme-xmas .site-footer {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border-top-color: #CCCCCC !important;
+    margin-top: 16px !important;
+  }
+}
+
+/* Extracted from styles/features/essay.css */
+@media print {
+  html,
+  body,
+  [data-theme="dark"] {
+    background: #ffffff !important;
+    color: #000000 !important;
+    color-scheme: light !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+
+  /* Completely remove web app chrome from print layout flow (fixes dark blank pages 2–3 & stray borders) */
+  body.is-printing-exam > :not(#essayPrintSheet) {
+    display: none !important;
+  }
+
+  body.is-printing-exam #essayPrintSheet {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: "Times New Roman", "Lora", Georgia, serif !important;
+    font-size: 12pt !important;
+    line-height: 1.42 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-header-grid {
+    display: grid !important;
+    grid-template-columns: 47% 53% !important;
+    align-items: start !important;
+    gap: 8pt !important;
+    text-align: center !important;
+    margin-bottom: 6pt !important;
+  }
+
+  .print-org {
+    width: 100% !important;
+  }
+  .print-org-top {
+    font-size: 10pt !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.01em;
+  }
+  .print-org-main {
+    font-weight: 700 !important;
+    font-size: 10.5pt !important;
+    white-space: nowrap !important;
+    margin-top: 1pt;
+  }
+  .print-org-sub {
+    font-weight: 700 !important;
+    font-size: 10.5pt !important;
+    margin-top: 1pt;
+  }
+  .print-org-line {
+    width: 44% !important;
+    height: 0 !important;
+    border-bottom: 1pt solid #000000 !important;
+    margin: 3pt auto 0 !important;
+  }
+
+  .print-exam-meta {
+    width: 100% !important;
+  }
+  .print-exam-title {
+    font-weight: 700 !important;
+    font-size: 12.5pt !important;
+    letter-spacing: 0.02em;
+  }
+  .print-exam-course {
+    font-weight: 700 !important;
+    font-size: 11pt !important;
+    margin-top: 2pt !important;
+  }
+  .print-exam-code {
+    font-size: 10pt !important;
+    margin-top: 2pt !important;
+  }
+  .print-exam-time {
+    font-size: 10pt !important;
+    margin-top: 2pt !important;
+  }
+
+  .print-rule {
+    border: 0 !important;
+    border-top: 1.2pt solid #000000 !important;
+    margin: 7pt 0 10pt !important;
+  }
+
+  .print-part-title {
+    font-weight: 700 !important;
+    margin: 10pt 0 5pt !important;
+    text-transform: uppercase !important;
+    font-size: 11.5pt !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .print-question {
+    margin-bottom: 7pt !important;
+    text-align: justify !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-q-statement {
+    margin-top: 4pt !important;
+    text-align: justify !important;
+  }
+
+  #essayPrintSheet .essay-figure-box {
+    max-width: 134mm !important;
+    margin: 7pt auto 2pt !important;
+    padding: 4pt 0 0 !important;
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-align: center !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  #essayPrintSheet .essay-figure-box img {
+    max-height: 54mm !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  #essayPrintSheet .essay-figure-box figcaption {
+    margin-top: 4pt !important;
+    font-size: 10.5pt !important;
+    line-height: 1.35 !important;
+    color: #222222 !important;
+    font-style: italic !important;
+  }
+
+  .print-footer-note {
+    margin-top: 12pt !important;
+    text-align: center !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .print-end-mark {
+    font-style: italic !important;
+    font-weight: 700 !important;
+    font-size: 11pt !important;
+    margin-bottom: 2pt !important;
+  }
+  .print-end-rule {
+    font-size: 10.5pt !important;
+    font-style: italic !important;
+  }
+}
+
+/* Extracted from styles/features/math-proof.css */
+@media print {
+  body.is-printing-mp,
+  html:has(body.is-printing-mp) {
+    background: #ffffff !important;
+    color: #000000 !important;
+    color-scheme: light !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  body.is-printing-mp > *:not(#mpPrintSheet) {
+    display: none !important;
+  }
+  body.is-printing-mp #mpPrintSheet {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: "Times New Roman", "Lora", Georgia, serif !important;
+    font-size: 12pt !important;
+    line-height: 1.48 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.is-printing-mp .mp-print-q {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}

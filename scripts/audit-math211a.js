@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { stripTypeScriptTypes } from 'node:module';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -126,11 +127,13 @@ const mergedMathData = Object.assign(
 sandbox.window.QUIZ_SUBJECTS = catalog.subjects;
 sandbox.window.QUIZ_DATA = { math211a: mergedMathData };
 
-loadScript('src/core/namespace.js', sandbox);
-loadScript('src/utils/dom.js', sandbox);
-loadScript('src/utils/format.js', sandbox);
-loadScript('src/utils/random.js', sandbox);
-loadScript('src/features/math-proof/math-proof-engine.js', sandbox);
+const mathLogicJs = stripTypeScriptTypes(fs.readFileSync(path.join(ROOT, 'src/engines/math-proof/math-proof-logic.ts'), 'utf8'), { mode: 'strip' })
+  .replace(/^\s*import\s+[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '')
+  .replace(/^\s*export\s+(?=(?:async\s+)?function\b|const\b|let\b|var\b|class\b)/gm, '');
+vm.runInContext(mathLogicJs, sandbox, { filename: 'src/engines/math-proof/math-proof-logic.ts' });
+sandbox.window.ZINCATE_MATH_PROOF = {
+  generateClcExam: (bank) => sandbox.generateClcExam(bank)
+};
 
 // 1. Check catalog.json registration
 const subjects = sandbox.window.QUIZ_SUBJECTS || [];

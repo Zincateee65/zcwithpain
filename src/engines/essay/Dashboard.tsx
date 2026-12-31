@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Zincate Essay Dashboard (React — Zero hardcoded subject code / count)
+   ========================================================================== */
+import React from 'react';
+import { useApp } from '../../app/AppContext';
+import { computeEssaySummary } from './essay-logic';
+import type { EssayBank, EssaySubjectState, SubjectMeta } from '../../types/schema';
+
+export interface EssayDashboardProps {
+  subject: SubjectMeta;
+  bank: EssayBank;
+  state: EssaySubjectState;
+  onOpenChapter: (chapter: number) => void;
+  onOpenQ4: () => void;
+}
+
+export const EssayDashboard: React.FC<EssayDashboardProps> = ({
+  subject,
+  bank,
+  state,
+  onOpenChapter,
+  onOpenQ4
+}) => {
+  const { navigateHash } = useApp();
+  const sum = computeEssaySummary(subject, bank, state);
+  const pct = sum.theoryTotal ? Math.round((sum.masteredCount / sum.theoryTotal) * 100) : 0;
+  const q4Pct = sum.q4Total ? Math.round((sum.q4DoneCount / sum.q4Total) * 100) : 0;
+
+  return (
+    <div id="essayDashboardRoot" className="essay-view-root">
+      <div className="hero-card">
+        <div className="hero-left">
+          <div className="hero-meta-row">
+            <div className="hero-eyebrow">{subject.eyebrow || `Học phần ${subject.code} • Tự luận`}</div>
+          </div>
+          <h1>{subject.heroTitle || subject.title}</h1>
+          <div className="hero-cta">
+            <button type="button" className="btn btn-primary btn-lg" onClick={() => navigateHash(`#/${subject.id}/exam`)}>
+              Thi thử đề chuẩn ({subject.examConfig?.durationMin || 90}p)
+            </button>
+            <button type="button" className="btn btn-secondary btn-lg" onClick={() => navigateHash(`#/${subject.id}/practice`)}>
+              Ôn {sum.theoryTotal} câu Lý thuyết
+            </button>
+            <button type="button" className="btn btn-outline btn-lg" onClick={onOpenQ4}>
+              Phòng luyện Câu 4 ({sum.q4DoneCount}/{sum.q4Total})
+            </button>
+          </div>
+        </div>
+        <div className="hero-stats" id="dashboardStats">
+          <div className="stat-tile">
+            <span className="stat-label">Lý thuyết đã vững</span>
+            <span className="stat-value">{sum.masteredCount} / {sum.theoryTotal}</span>
+            <span className="stat-sub">{pct}% nắm vững</span>
+          </div>
+          <div className="stat-tile">
+            <span className="stat-label">Đang nhớ khung</span>
+            <span className="stat-value">{sum.frameCount}</span>
+            <span className="stat-sub">Cần ôn thêm chi tiết</span>
+          </div>
+          <div className="stat-tile">
+            <span className="stat-label">Thực hành Câu 4</span>
+            <span className="stat-value">{sum.q4DoneCount} / {sum.q4Total}</span>
+            <span className="stat-sub">{q4Pct}% đã luyện</span>
+          </div>
+          <div className="stat-tile">
+            <span className="stat-label">Đánh dấu sao</span>
+            <span className="stat-value">{sum.starredCount}</span>
+            <span className="stat-sub">{state.examHistory.length} lượt thi thử</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="section-header">
+        <div>
+          <h2>Các Chương Lý thuyết &amp; Trọng tâm</h2>
+        </div>
+      </div>
+
+      <div className="topics-grid" data-count={bank.chapters.length}>
+        {bank.chapters.map((ch) => {
+          const qs = bank.theory.filter((q) => q.chapter === ch.id);
+          const mastered = qs.filter((q) => state.mastery[q.id] === 'mastered').length;
+          const chPct = qs.length ? Math.round((mastered / qs.length) * 100) : 0;
+          return (
+            <article key={ch.id} className="topic-card" style={{ '--topic-bar': `var(--ch${((Number(ch.id) - 1) % 6) + 1})` } as React.CSSProperties}>
+              <div className="topic-card-top">
+                <div className="topic-head-id">
+                  <span className="topic-index">0{ch.id}</span>
+                  <span className="topic-code">Chương {ch.id}</span>
+                </div>
+                <span className="pill pill-neutral">{qs.length} câu</span>
+              </div>
+              <h3 className="topic-title">{ch.title}</h3>
+              <div className="progress-meta-row">
+                <span className="progress-meta-label">Đã vững: {mastered}/{qs.length} ({chPct}%)</span>
+              </div>
+              <div className="progress-track">
+                <div className="progress-fill" style={{ width: `${chPct}%` }} />
+              </div>
+              <button type="button" className="btn btn-secondary btn-sm btn-block" onClick={() => onOpenChapter(Number(ch.id))}>
+                Ôn Chương {ch.id} →
+              </button>
+            </article>
+          );
+        })}
+      </div>
+
+      <div className="panel">
+        <div className="panel-header">
+          <h3>Kho đề thi thật tham khảo ({bank.pastExams.length} đề)</h3>
+        </div>
+        {bank.pastExams.length === 0 ? (
+          <p className="muted">Chưa có đề thi thật trong học phần này.</p>
+        ) : (
+          <div className="history-list">
+            {bank.pastExams.map((ex) => (
+              <div key={ex.id} className="history-row">
+                <strong>{ex.title}</strong>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => navigateHash(`#/${subject.id}/exam`)}>
+                  Mở trong phòng thi →
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

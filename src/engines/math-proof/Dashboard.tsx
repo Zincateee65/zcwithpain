@@ -1,0 +1,121 @@
+/* ==========================================================================
+   Zincate Math Proof Dashboard (React — 5 Pillars, dynamic chapters)
+   ========================================================================== */
+import React from 'react';
+import { useApp } from '../../app/AppContext';
+import { MathText } from '../../components/MathText';
+import { computeMathProofSummary } from './math-proof-logic';
+import type { MathProofBank, MathProofSubjectState, SubjectMeta } from '../../types/schema';
+
+export type PillarId = 'concepts' | 'algorithms' | 'examples' | 'calc' | 'proof';
+
+export const MathProofDashboard: React.FC<{
+  subject: SubjectMeta;
+  bank: MathProofBank;
+  state: MathProofSubjectState;
+  onOpenPillar: (pillar: PillarId, chapter?: number | 'all') => void;
+}> = ({ subject, bank, state, onOpenPillar }) => {
+  const { navigateHash } = useApp();
+  const sum = computeMathProofSummary(subject, bank, state);
+  const pct = sum.totalItems ? Math.round((sum.masteredTotal / sum.totalItems) * 100) : 0;
+
+  const pillars: Array<{ id: PillarId; title: string; count: number; done: number }> = [
+    { id: 'concepts', title: 'Khái niệm & Định lí', count: bank.concepts.length, done: Object.values(state.conceptStatus).filter((v) => v === 'mastered').length },
+    { id: 'algorithms', title: 'Thuật toán & Quy trình', count: bank.algorithms.length, done: Object.values(state.algoStatus).filter((v) => v === 'mastered').length },
+    { id: 'examples', title: 'Ví dụ & Phản ví dụ', count: bank.examples.length, done: Object.values(state.exampleStatus).filter((v) => v === 'mastered').length },
+    { id: 'calc', title: 'Bài tập Tính toán', count: bank.calcExercises.length, done: bank.calcExercises.filter((e) => state.exStatus[e.id] === 'mastered').length },
+    { id: 'proof', title: 'Bài tập Chứng minh', count: bank.proofExercises.length, done: bank.proofExercises.filter((e) => state.exStatus[e.id] === 'mastered').length }
+  ];
+
+  return (
+    <div id="essayDashboardRoot" className="mp-view-root">
+      <div className="hero-card">
+        <div className="hero-left">
+          <div className="hero-meta-row">
+            <div className="hero-eyebrow">{subject.eyebrow || `Học phần ${subject.code} • 5 Trụ cột`}</div>
+          </div>
+          <h1>{subject.heroTitle || subject.title}</h1>
+          <div className="hero-cta">
+            <button type="button" className="btn btn-primary btn-lg" onClick={() => navigateHash(`#/${subject.id}/exam`)}>
+              Thi thử đề chuẩn ({subject.examConfig?.durationMin || 120}p)
+            </button>
+            <button type="button" className="btn btn-secondary btn-lg" onClick={() => onOpenPillar('concepts', 'all')}>
+              Vào 5 Trụ cột ôn tập
+            </button>
+          </div>
+        </div>
+        <div className="hero-stats" id="dashboardStats">
+          <div className="stat-tile">
+            <span className="stat-label">Mục đã thành thạo</span>
+            <span className="stat-value">{sum.masteredTotal} / {sum.totalItems}</span>
+            <span className="stat-sub">{pct}% toàn bộ 5 trụ cột</span>
+          </div>
+          <div className="stat-tile">
+            <span className="stat-label">Bài CM &amp; Tính toán</span>
+            <span className="stat-value">{sum.masteredEx} / {sum.exTotal}</span>
+            <span className="stat-sub">Đã tự giải vững</span>
+          </div>
+          <div className="stat-tile">
+            <span className="stat-label">Kho đề thi thật</span>
+            <span className="stat-value">{bank.pastExams.length}</span>
+            <span className="stat-sub">{bank.examBank.length} câu thi lớn</span>
+          </div>
+          <div className="stat-tile">
+            <span className="stat-label">Đánh dấu sao</span>
+            <span className="stat-value">{sum.starredCount}</span>
+            <span className="stat-sub">{state.examHistory.length} lượt thi thử</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="section-header">
+        <h2>5 Trụ cột Học tập</h2>
+      </div>
+      <div className="topics-grid" data-count={5}>
+        {pillars.map((p, idx) => {
+          const pp = p.count ? Math.round((p.done / p.count) * 100) : 0;
+          return (
+            <article key={p.id} className="topic-card" style={{ '--topic-bar': `var(--ch${idx + 1})` } as React.CSSProperties}>
+              <div className="topic-card-top">
+                <span className="topic-index">0{idx + 1}</span>
+                <span className="pill pill-neutral">{p.count} mục</span>
+              </div>
+              <h3 className="topic-title">{p.title}</h3>
+              <div className="progress-meta-row">
+                <span className="progress-meta-label">Thành thạo: {p.done}/{p.count} ({pp}%)</span>
+              </div>
+              <div className="progress-track">
+                <div className="progress-fill" style={{ width: `${pp}%` }} />
+              </div>
+              <button type="button" className="btn btn-secondary btn-sm btn-block" onClick={() => onOpenPillar(p.id, 'all')}>
+                Mở {p.title} →
+              </button>
+            </article>
+          );
+        })}
+      </div>
+
+      <div className="section-header">
+        <h2>Phạm vi theo Chương ({subject.topics.length} chương)</h2>
+      </div>
+      <div className="topics-grid" data-count={subject.topics.length}>
+        {subject.topics.map((t) => {
+          const chNum = parseInt(String(t.id).replace(/\D/g, ''), 10) || 1;
+          return (
+            <article key={t.id} className="topic-card" style={{ '--topic-bar': t.colorVar || t.color || 'var(--primary)' } as React.CSSProperties}>
+              <div className="topic-card-top">
+                <span className="topic-index">{t.indexNum || `0${chNum}`}</span>
+                <span className="topic-code">{t.code}</span>
+              </div>
+              <h3 className="topic-title">{t.title}</h3>
+              {t.description ? <div className="muted"><MathText text={t.description} inline /></div> : null}
+              <button type="button" className="btn btn-outline btn-sm btn-block" onClick={() => onOpenPillar('proof', chNum)}>
+                Luyện {t.code} →
+              </button>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  );
+};

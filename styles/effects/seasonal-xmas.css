@@ -5,7 +5,7 @@
    - Strictly scoped to body.theme-xmas (turning off restores original Zincate)
    - 3-level mode: .xmas-mode-full / .xmas-mode-static / (off)
    - Study/Exam quiet mode: .xmas-study-quiet (no snow, no blinking lights)
-   - Zero !important animation overrides; full print/PDF safety
+   - Zero animation overrides; full print/PDF safety
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -181,7 +181,7 @@ body.theme-xmas {
 
   --xmas-text: #F7F3EA;
   --xmas-text-2: #DCE6F0;
-  --xmas-muted: #B0C3D6;
+  --xmas-muted: #c2d2e3;
   --xmas-hero-text: #FFFBF0;
   --xmas-hero-sub: #F6DFB0;
 
@@ -443,8 +443,8 @@ body:not(.theme-xmas) .xmas-page-backdrop,
 .xmas-page-backdrop[data-xmas-profile="study"] .xmas-frost-corner { opacity: 0.24; }
 .xmas-page-backdrop[data-xmas-profile="study"] .xmas-ice-refraction { opacity: 0.55; }
 
-@media (max-width: 767px) {
-  .xmas-frost-corner { display: none !important; }
+@media (max-width: 768px) {
+  .xmas-frost-corner { display: none; }
 }
 
 /* Ensure main content sits cleanly above background particle canvas (both Xmas & Academic modes) */
@@ -545,13 +545,13 @@ body.xmas-study-snow #view-exam .exam-topbar {
 }
 
 body.xmas-mode-static #xmasAvalancheCanvas {
-  display: none !important;
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   #xmasSnowCanvas,
   #xmasAvalancheCanvas {
-    display: none !important;
+    display: none;
   }
 }
 
@@ -1472,7 +1472,7 @@ body.theme-xmas .xmas-footer-corner.is-right {
 }
 
 /* --------------------------------------------------------------------------
-   10. ANIMATIONS — STRICTLY FULL MODE & NON-QUIET STUDY VIEWS (NO !important)
+   10. ANIMATIONS — STRICTLY FULL MODE & NON-QUIET STUDY VIEWS (NO)
    -------------------------------------------------------------------------- */
 @keyframes xmasLedTwinkle {
   0%, 100% { opacity: 0.42; }
@@ -1587,7 +1587,7 @@ body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-win-snow-fall.w2 {
 /* --------------------------------------------------------------------------
    11. RESPONSIVE (MOBILE <= 640px & 320px ZERO OVERFLOW)
    -------------------------------------------------------------------------- */
-@media (max-width: 1023px) {
+@media (max-width: 1024px) {
   body.theme-xmas .xmas-garland-strip {
     height: 14px;
   }
@@ -1716,7 +1716,7 @@ body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-win-snow-fall.w2 {
   }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 640px) {
   .xmas-hero-svg,
   html:not([data-theme="dark"]) .xmas-hero-svg.is-dark-scene,
   html[data-theme="dark"] .xmas-hero-svg.is-light-scene {
@@ -1738,56 +1738,7 @@ body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-win-snow-fall.w2 {
 /* --------------------------------------------------------------------------
    12. PRINT & A4 PDF SAFETY (100% CLEAN PAPER, ZERO DECORATIONS)
    -------------------------------------------------------------------------- */
-@media print {
-  #xmasPageBackdrop,
-  #xmasSnowCanvas,
-  #xmasAvalancheCanvas,
-  #xmasConfettiCanvas,
-  #xmasToggleWrap,
-  #xmasTopbarGarland,
-  #xmasStringLights,
-  #xmasHeroPanorama,
-  #xmasFooterScene,
-  #xmasProgressTree,
-  .xmas-logo-hat,
-  .xmas-card-snow,
-  .xmas-card-ornament,
-  .xmas-gift-overlay {
-    display: none !important;
-  }
 
-  body.theme-xmas {
-    background: #FFFFFF !important;
-    background-image: none !important;
-    color: #000000 !important;
-  }
-
-  body.xmas-study-snow #view-practice .panel,
-  body.xmas-study-snow #view-practice .question-card,
-  body.xmas-study-snow #view-exam .panel,
-  body.xmas-study-snow #view-exam .question-card,
-  body.xmas-study-snow #view-exam .exam-topbar {
-    background: #FFFFFF !important;
-  }
-
-  body.theme-xmas .lobby-masthead-top {
-    display: block !important;
-  }
-
-  body.theme-xmas .topbar::after,
-  body.theme-xmas .btn-primary::before,
-  body.theme-xmas .section-header h2::before {
-    display: none !important;
-    content: none !important;
-  }
-
-  body.theme-xmas .site-footer {
-    background: #FFFFFF !important;
-    color: #000000 !important;
-    border-top-color: #CCCCCC !important;
-    margin-top: 16px !important;
-  }
-}
 
 body.is-printing-mp #xmasPageBackdrop,
 body.is-printing-exam #xmasPageBackdrop,
@@ -1806,5 +1757,5 @@ body.is-printing-mp #xmasTopbarGarland,
 body.is-printing-exam #xmasTopbarGarland,
 body.is-printing-mp #xmasStringLights,
 body.is-printing-exam #xmasStringLights {
-  display: none !important;
+  display: none;
 }

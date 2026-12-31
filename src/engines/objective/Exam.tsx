@@ -1,0 +1,576 @@
+/* ==========================================================================
+   Zincate Objective Mock Exam View (React)
+   Setup, Active (countdown timer + sticky bar + Print PDF modal), Result.
+   Full keyboard shortcuts: 1-4 / A-D, ← / →, S, F
+   ========================================================================== */
+import React, { useEffect, useMemo, useState } from 'react';
+import { Palette, type PaletteSection } from '../../components/Palette';
+import { QuestionCard } from './QuestionCard';
+import { useApp } from '../../app/AppContext';
+import {
+  calcItemScore,
+  getItemCommandCount,
+  getItemCorrectCommandCount,
+  getItemMaxScore,
+  getSubjectBank,
+  isItemFullyAnswered,
+  isTrueFalseItem
+} from '../../services/data-service';
+import {
+  loadSubjectState,
+  recordQuestionAttempt,
+  saveSubjectState,
+  writeSubjectSessionRaw
+} from '../../services/storage-service';
+import { generateExamCode } from '../../services/pdf-export/format-helpers';
+import { registerTimerStopper } from '../../core/engine-registry';
+import {
+  LETTERS,
+  appendRecentExamIds,
+  assembleExamQuestions,
+  buildSessionItem,
+  computeExamResult,
+  createFreshSeed,
+  mulberry32,
+  type ExamResultSummary,
+  type ObjectiveSessionItem
+} from './objective-logic';
+import type { SubjectMeta } from '../../types/schema';
+
+const fmtScore = (val: number): string => Number(val || 0).toFixed(2).replace('.', ',');
+const fmtTime = (sec: number): string => {
+  const s = Math.max(0, Math.floor(sec || 0));
+  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+};
+
+export interface ExamSessionState {
+  status: 'setup' | 'active' | 'result';
+  examCode: string | null;
+  mixMode: string;
+  items: ObjectiveSessionItem[];
+  index: number;
+  answers: Record<string, unknown>;
+  flagged: Set<string>;
+  durationSec: number;
+  remainingSec: number;
+  result: ExamResultSummary | null;
+}
+
+export const ObjectiveExam: React.FC<{
+  subject: SubjectMeta;
+  session: ExamSessionState;
+  setSession: React.Dispatch<React.SetStateAction<ExamSessionState>>;
+}> = ({ subject, session, setSession }) => {
+  const {
+    readingLayout,
+    setReadingLayout,
+    showToast,
+    announceSR,
+    bumpStateVersion,
+    openConfirmModal,
+    openExamPdfModal
+  } = useApp();
+  const bank = getSubjectBank(subject.id);
+
+  const cfg = subject.examConfig;
+  const durOptions = Array.isArray(cfg.durationOptions) && cfg.durationOptions.length
+    ? cfg.durationOptions
+    : [45, 60, 75, 0];
+
+  const [durationMin, setDurationMin] = useState<number>(cfg.durationMin || 60);
+  const [mixMode, setMixMode] = useState<string>('matrix');
+  const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'flagged'>('all');
+
+  const finishExam = (cur: ExamSessionState) => {
+    const res = computeExamResult(subject, cur.items, cur.answers, {
+      durationSec: cur.durationSec,
+      remainingSec: cur.remainingSec,
+      mixMode: cur.mixMode,
+      examCode: cur.examCode,
+      getItemCommandCount,
+      getItemCorrectCommandCount,
+      calcItemScore,
+      getItemMaxScore
+    });
+    const st = loadSubjectState(subject.id);
+    cur.items.forEach((it) => {
+      if (isItemFullyAnswered(it, cur.answers[it.q.id])) {
+        recordQuestionAttempt(st, it, cur.answers[it.q.id]);
+      }
+    });
+    st.examHistory = [res.historyEntry, ...(st.examHistory || [])].slice(0, 60);
+    saveSubjectState(subject.id, st);
+    writeSubjectSessionRaw(subject.id, {});
+    bumpStateVersion();
+    setReviewFilter('all');
+    setSession((p) => ({ ...p, status: 'result', result: res }));
+    showToast(`Đã nộp bài: ${fmtScore(res.score)} / ${fmtScore(res.maxScore)}đ!`);
+  };
+
+  // Countdown timer
+  useEffect(() => {
+    if (session.status !== 'active' || session.durationSec <= 0) return;
+    const id = window.setInterval(() => {
+      setSession((prev) => {
+        if (prev.status !== 'active') return prev;
+        const nextRem = Math.max(0, prev.remainingSec - 1);
+        if (nextRem === 0) {
+          window.clearInterval(id);
+          window.setTimeout(() => finishExam({ ...prev, remainingSec: 0 }), 0);
+          return { ...prev, remainingSec: 0 };
+        }
+        return { ...prev, remainingSec: nextRem };
+      });
+    }, 1000);
+    const unregister = registerTimerStopper(() => window.clearInterval(id));
+    return () => {
+      window.clearInterval(id);
+      unregister();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session.status, session.durationSec]);
+
+  // Persist active exam draft
+  useEffect(() => {
+    if (session.status !== 'active') return;
+    writeSubjectSessionRaw(subject.id, {
+      exam: {
+        status: session.status,
+        examCode: session.examCode,
+        items: session.items,
+        index: session.index,
+        answers: session.answers,
+        flagged: Array.from(session.flagged),
+        durationSec: session.durationSec,
+        remainingSec: session.remainingSec
+      }
+    });
+  }, [session.status, session.index, session.answers, session.flagged, session.examCode, session.items, session.durationSec, session.remainingSec, subject.id]);
+
+  // Keyboard shortcuts during active exam
+  useEffect(() => {
+    if (session.status !== 'active') return;
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) return;
+      if (document.querySelector('.modal-backdrop')) return;
+      const key = e.key.toLowerCase();
+      const cur = session.items[session.index];
+      if (cur && !isTrueFalseItem(cur)) {
+        const idx = key === '1' || key === 'a' ? 0
+          : key === '2' || key === 'b' ? 1
+            : key === '3' || key === 'c' ? 2
+              : key === '4' || key === 'd' ? 3 : -1;
+        if (idx !== -1) {
+          e.preventDefault();
+          setSession((p) => ({ ...p, answers: { ...p.answers, [cur.q.id]: idx } }));
+          announceSR(`Đã chọn ${LETTERS[idx]}`);
+          return;
+        }
+      }
+      if (e.key === 'ArrowLeft' && session.index > 0) {
+        e.preventDefault();
+        setSession((p) => ({ ...p, index: Math.max(0, p.index - 1) }));
+      } else if (e.key === 'ArrowRight' && session.index < session.items.length - 1) {
+        e.preventDefault();
+        setSession((p) => ({ ...p, index: Math.min(p.items.length - 1, p.index + 1) }));
+      } else if (key === 's' && cur) {
+        e.preventDefault();
+        const st = loadSubjectState(subject.id);
+        const i = st.starred.indexOf(cur.q.id);
+        if (i >= 0) st.starred.splice(i, 1); else st.starred.push(cur.q.id);
+        saveSubjectState(subject.id, st);
+        bumpStateVersion();
+      } else if (key === 'f' && cur) {
+        e.preventDefault();
+        setSession((p) => {
+          const next = new Set(p.flagged);
+          if (next.has(cur.q.id)) next.delete(cur.q.id); else next.add(cur.q.id);
+          return { ...p, flagged: next };
+        });
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [announceSR, bumpStateVersion, session.index, session.items, session.status, setSession, subject.id]);
+
+  const buildFreshExamData = (excludeCode?: string | null): Record<string, unknown> | null => {
+    if (!bank) return null;
+    const st = loadSubjectState(subject.id);
+    const seed = createFreshSeed(true);
+    const qs = assembleExamQuestions(subject, bank, st, mixMode, seed);
+    if (!qs.length) return null;
+    const optRng = mulberry32((seed ^ 0xA5A5A5A5) >>> 0);
+    const items = qs.map((q) => buildSessionItem(q, true, optRng));
+    let code = generateExamCode();
+    if (excludeCode && code === excludeCode) code = generateExamCode();
+    return { examCode: code, durationMin: durationMin || cfg.durationMin || 60, items };
+  };
+
+  const openPrintDialog = () => {
+    openExamPdfModal({
+      subject,
+      hasActiveExam: session.status === 'active' && session.items.length > 0,
+      getCurrentExamData: () => ({
+        examCode: session.examCode || generateExamCode(),
+        durationMin: Math.round((session.durationSec || (cfg.durationMin || 60) * 60) / 60),
+        items: session.items
+      }),
+      generateNewExamData: (excludeCode) => buildFreshExamData(excludeCode)
+    });
+  };
+
+  const beginExam = () => {
+    if (!bank) return;
+    const st = loadSubjectState(subject.id);
+    const seed = createFreshSeed(true);
+    const qs = assembleExamQuestions(subject, bank, st, mixMode, seed);
+    if (!qs.length) {
+      showToast('Ngân hàng câu hỏi chưa đủ để tạo đề!', 'warning');
+      return;
+    }
+    const optRng = mulberry32((seed ^ 0xA5A5A5A5) >>> 0);
+    const items = qs.map((q) => buildSessionItem(q, true, optRng));
+    st.recentExamIds = appendRecentExamIds(st.recentExamIds, qs);
+    saveSubjectState(subject.id, st);
+
+    setSession({
+      status: 'active',
+      examCode: generateExamCode(),
+      mixMode,
+      items,
+      index: 0,
+      answers: {},
+      flagged: new Set(),
+      durationSec: durationMin * 60,
+      remainingSec: durationMin * 60,
+      result: null
+    });
+    showToast(`Bắt đầu đề thi thử ${items.length} câu (thang ${fmtScore(cfg.maxScore || 10)}đ)!`);
+  };
+
+  const requestSubmit = () => {
+    const unanswered = session.items.filter((it) => !isItemFullyAnswered(it, session.answers[it.q.id])).length;
+    openConfirmModal({
+      title: 'Kiểm tra trước khi nộp bài',
+      message: unanswered > 0
+        ? `Bạn còn ${unanswered} câu chưa trả lời đủ. Xác nhận nộp bài và chấm điểm ngay?`
+        : 'Bạn đã hoàn thành toàn bộ câu hỏi. Xác nhận nộp bài để xem điểm?',
+      confirmLabel: 'Xác nhận nộp bài',
+      onConfirm: () => finishExam(session)
+    });
+  };
+
+  const paletteSections = useMemo<PaletteSection[] | null>(() => {
+    const parts = cfg.parts || [];
+    if (parts.length <= 1) return null;
+    const out: PaletteSection[] = [];
+    let cursor = 0;
+    parts.forEach((part) => {
+      const len = part.type === 'passage_cluster'
+        ? (part.commandCount || part.count || 0)
+        : (part.count || 0);
+      if (len > 0 && cursor < session.items.length) {
+        const end = Math.min(session.items.length, cursor + len);
+        out.push({ title: part.shortLabel || part.label, start: cursor, end, points: part.points });
+        cursor = end;
+      }
+    });
+    return out.length > 1 ? out : null;
+  }, [cfg.parts, session.items.length]);
+
+  if (session.status === 'setup') {
+    const parts = cfg.parts || [];
+    return (
+      <div className="panel exam-setup-card" id="examSetupView">
+        <div className="exam-setup-top">
+          <div>
+            <span className="pill pill-accent">Đề thi thử ngẫu nhiên chuẩn Ma trận</span>
+            <h2>Thi thử {subject.code} (Thang {fmtScore(cfg.maxScore || 10)} điểm)</h2>
+            <p className="muted">{cfg.setupDescription || cfg.matrixTitle}</p>
+          </div>
+        </div>
+
+        <div className="exam-matrix-cards">
+          {parts.map((part) => (
+            <div key={part.id} className="matrix-mini-card">
+              <span className="pill pill-neutral">{part.shortLabel || part.label}</span>
+              <strong>{part.count} {part.type === 'true_false_group' ? 'câu Đ/S' : (part.type === 'passage_cluster' ? 'chùm' : 'câu')}</strong>
+              <span className="muted">{fmtScore(part.points)} điểm</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="exam-options-row">
+          <div className="field">
+            <label htmlFor="examDurationSelect">Thời gian làm bài</label>
+            <select id="examDurationSelect" value={durationMin} onChange={(e) => setDurationMin(Number(e.target.value))}>
+              {durOptions.map((d) => (
+                <option key={d} value={d}>{d === 0 ? 'Không giới hạn thời gian' : `${d} phút`}</option>
+              ))}
+            </select>
+          </div>
+          <div className="field">
+            <label htmlFor="examDifficultyMix">Phân tầng mức độ tư duy</label>
+            <select id="examDifficultyMix" value={mixMode} onChange={(e) => setMixMode(e.target.value)}>
+              <option value="matrix">Chuẩn ma trận mức độ tư duy</option>
+              <option value="random">Ngẫu nhiên toàn ngân hàng</option>
+              <option value="hard">Tập trung Thông hiểu &amp; Vận dụng</option>
+            </select>
+          </div>
+          <div className="field field-action">
+            <div className="exam-setup-actions">
+              <button type="button" className="btn btn-primary btn-lg" id="btnBeginExam" onClick={beginExam}>
+                Bắt đầu làm bài thi
+              </button>
+              <button type="button" className="btn btn-secondary btn-lg" id="btnExamSetupPrintPdf" onClick={openPrintDialog}>
+                In / Xuất PDF đề thi
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (session.status === 'result' && session.result) {
+    const res = session.result;
+    const filteredItems = session.items
+      .map((it, idx) => ({ it, idx }))
+      .filter(({ it }) => {
+        if (reviewFilter === 'wrong') {
+          return getItemCorrectCommandCount(it, session.answers[it.q.id]) < getItemCommandCount(it);
+        }
+        if (reviewFilter === 'flagged') return session.flagged.has(it.q.id);
+        return true;
+      });
+
+    return (
+      <div id="examResultView">
+        <div className="panel result-hero" id="examResultHero">
+          <div className="score-gauge">
+            <strong>{fmtScore(res.score)}</strong>
+            <span>/ {fmtScore(res.maxScore)}đ</span>
+          </div>
+          <div className="result-hero-copy">
+            <h2>Hoàn thành đề thi thử {subject.code}{res.examCode ? ` · Mã ${res.examCode}` : ''}</h2>
+            <p className="muted">
+              Đúng {res.correctUnits}/{res.totalUnits} {cfg.unitLabel} • Thời gian: {res.elapsedSec ? fmtTime(res.elapsedSec) : 'Tự do'}
+            </p>
+            <div className="hero-cta">
+              <button type="button" className="btn btn-primary" onClick={() => setSession((p) => ({ ...p, status: 'setup' }))}>
+                Làm đề mới
+              </button>
+              <button type="button" className="btn btn-secondary" onClick={openPrintDialog}>
+                In / Xuất PDF đề này
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="panel mt-16">
+          <div className="panel-header">
+            <h3>Phân tích kết quả theo Chương</h3>
+          </div>
+          <div className="breakdown-list">
+            {res.topicRows.map((row) => {
+              const pct = row.totalUnits ? Math.round((row.correctUnits / row.totalUnits) * 100) : 0;
+              return (
+                <div key={row.topicId} className="breakdown-row">
+                  <div className="breakdown-head">
+                    <strong>{row.code} — {row.shortTitle}</strong>
+                    <span>{row.correctUnits}/{row.totalUnits} ({pct}%) • {fmtScore(row.score)}/{fmtScore(row.maxScore)}đ</span>
+                  </div>
+                  <div className="progress-track">
+                    <div className="progress-fill" style={{ width: `${pct}%` }} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="panel mt-16">
+          <div className="panel-header wrap-gap">
+            <h3>Xem lại chi tiết bài thi &amp; Giải thích</h3>
+            <div className="segmented" role="group" aria-label="Lọc câu hỏi xem lại">
+              {([
+                { id: 'all' as const, label: `Tất cả (${session.items.length})` },
+                { id: 'wrong' as const, label: 'Câu sai / Bỏ trống' },
+                { id: 'flagged' as const, label: `Câu gắn cờ (${session.flagged.size})` }
+              ]).map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  className={`seg-btn${reviewFilter === f.id ? ' active' : ''}`}
+                  aria-pressed={reviewFilter === f.id}
+                  onClick={() => setReviewFilter(f.id)}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="review-stack">
+            {filteredItems.map(({ it, idx }) => (
+              <QuestionCard
+                key={`${it.q.id}-${idx}`}
+                items={session.items}
+                index={idx}
+                answers={session.answers}
+                instantMode={false}
+                submitted
+                subject={subject}
+                readingLayout="vertical"
+                onChangeReadingLayout={setReadingLayout}
+                onJump={(ti) => setSession((p) => ({ ...p, index: ti }))}
+                onChooseMcq={() => {}}
+                onChooseTF={() => {}}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ACTIVE EXAM
+  const total = session.items.length;
+  const currentItem = session.items[session.index];
+  const answeredCount = session.items.filter((it) => isItemFullyAnswered(it, session.answers[it.q.id])).length;
+  const pct = total ? Math.round((answeredCount / total) * 100) : 0;
+  const st = loadSubjectState(subject.id);
+  const isStarred = currentItem ? st.starred.includes(currentItem.q.id) : false;
+  const isFlagged = currentItem ? session.flagged.has(currentItem.q.id) : false;
+  const warning = session.durationSec > 0 && session.remainingSec <= 300;
+
+  return (
+    <div id="examActiveView" className="quiz-layout">
+      <div className="quiz-main">
+        <div className="exam-topbar" id="examStickyBar">
+          <div className="exam-topbar-row">
+            <div className={`exam-timer-box${warning ? ' warning' : ''}`} id="examTimerBox">
+              <span className="timer-label">Thời gian còn lại</span>
+              <strong className="timer-value" id="examTimerDisplay">
+                {session.durationSec > 0 ? fmtTime(session.remainingSec) : 'Tự do'}
+              </strong>
+            </div>
+            <div className="exam-progress-box">
+              <span className="timer-label">Tiến độ làm bài</span>
+              <strong className="progress-value">{answeredCount} / {total} câu</strong>
+            </div>
+            <div className="exam-top-actions">
+              <button type="button" className="btn btn-secondary" id="btnExamActivePrintPdf" onClick={openPrintDialog}>
+                In / Xuất PDF đề thi
+              </button>
+              <button type="button" className="btn btn-danger" id="btnSubmitExam" onClick={requestSubmit}>
+                Nộp bài chấm điểm
+              </button>
+            </div>
+          </div>
+          <div className="progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={answeredCount}>
+            <div className="progress-fill" style={{ width: `${pct}%` }} />
+          </div>
+        </div>
+
+        <div className="question-stage" id="examQuestionStage">
+          <QuestionCard
+            items={session.items}
+            index={session.index}
+            answers={session.answers}
+            instantMode={false}
+            submitted={false}
+            subject={subject}
+            readingLayout={readingLayout}
+            onChangeReadingLayout={setReadingLayout}
+            onJump={(idx) => setSession((p) => ({ ...p, index: idx }))}
+            onChooseMcq={(displayIdx, targetIdx) => {
+              const idx = typeof targetIdx === 'number' ? targetIdx : session.index;
+              const it = session.items[idx];
+              if (!it) return;
+              setSession((p) => ({ ...p, index: idx, answers: { ...p.answers, [it.q.id]: displayIdx } }));
+            }}
+            onChooseTF={(stKey, boolVal) => {
+              const it = session.items[session.index];
+              if (!it) return;
+              setSession((p) => {
+                const curMap = (p.answers[it.q.id] && typeof p.answers[it.q.id] === 'object')
+                  ? { ...(p.answers[it.q.id] as Record<string, boolean>) }
+                  : {};
+                curMap[stKey] = boolVal;
+                return { ...p, answers: { ...p.answers, [it.q.id]: curMap } };
+              });
+            }}
+          />
+        </div>
+
+        <div className="quiz-nav-footer">
+          <div className="footer-nav-pair">
+            <button type="button" className="btn btn-secondary" disabled={session.index === 0} onClick={() => setSession((p) => ({ ...p, index: Math.max(0, p.index - 1) }))}>
+              ← Câu trước
+            </button>
+            <button type="button" className="btn btn-primary" disabled={session.index === total - 1} onClick={() => setSession((p) => ({ ...p, index: Math.min(total - 1, p.index + 1) }))}>
+              Câu tiếp →
+            </button>
+          </div>
+          <div className="footer-mid">
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              aria-pressed={isStarred}
+              onClick={() => {
+                if (!currentItem) return;
+                const next = loadSubjectState(subject.id);
+                const i = next.starred.indexOf(currentItem.q.id);
+                if (i >= 0) next.starred.splice(i, 1); else next.starred.push(currentItem.q.id);
+                saveSubjectState(subject.id, next);
+                bumpStateVersion();
+              }}
+            >
+              {isStarred ? '★ Đã đánh dấu sao' : '☆ Đánh dấu sao'}
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              aria-pressed={isFlagged}
+              onClick={() => {
+                if (!currentItem) return;
+                setSession((p) => {
+                  const next = new Set(p.flagged);
+                  if (next.has(currentItem.q.id)) next.delete(currentItem.q.id); else next.add(currentItem.q.id);
+                  return { ...p, flagged: next };
+                });
+              }}
+            >
+              {isFlagged ? '⚑ Đã gắn cờ' : '⚑ Gắn cờ xem lại'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside className="quiz-sidebar" aria-label="Bảng điều hướng câu hỏi thi thử">
+        <div className="panel sticky-sidebar">
+          <div className="sidebar-head">
+            <h3>Bảng số câu</h3>
+            <span className="muted">{session.flagged.size} gắn cờ</span>
+          </div>
+          <Palette
+            items={session.items}
+            currentIndex={session.index}
+            answers={session.answers}
+            flagged={session.flagged}
+            instant={false}
+            submitted={false}
+            isExamGrid
+            sections={paletteSections}
+            onSelect={(i) => setSession((p) => ({ ...p, index: i }))}
+          />
+          <button type="button" className="btn btn-danger btn-block mt-12" onClick={requestSubmit}>
+            Nộp bài chấm điểm
+          </button>
+        </div>
+      </aside>
+    </div>
+  );
+};

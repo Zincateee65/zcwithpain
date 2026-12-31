@@ -47,7 +47,12 @@
     try {
       var v3 = window.localStorage.getItem(REDUCED_MOTION_KEY);
       if (v3 === '1' || v3 === '0') return v3 === '1';
-      return window.localStorage.getItem(LEGACY_REDUCED_MOTION_KEY) === '1';
+      var leg = window.localStorage.getItem(LEGACY_REDUCED_MOTION_KEY);
+      if (leg === '1' || leg === '0') return leg === '1';
+      if (typeof window.matchMedia === 'function') {
+        return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      }
+      return false;
     } catch (e) { return false; }
   }
 

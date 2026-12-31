@@ -1,6 +1,6 @@
 /* Zincate Responsive Breakpoints, Fluid Font Scaling & Scrollbar Polish */
 /* ==================== RESPONSIVE ==================== */
-@media (max-width: 1380px) and (min-width: 1121px) {
+@media (min-width: 1280px) {
   .brand-sub {
     max-width: 130px;
   }
@@ -26,7 +26,7 @@
   }
 }
 
-@media (max-width: 1120px) and (min-width: 769px) {
+@media (max-width: 1024px) {
   .topbar-inner {
     flex-wrap: wrap;
     row-gap: 4px;
@@ -118,7 +118,7 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .topbar-inner {
     padding: var(--space-2) var(--space-3);
     gap: var(--space-2);
@@ -149,7 +149,7 @@
   }
   .topics-grid[data-count="5"] > .topic-card,
   .exam-matrix-cards[data-count="5"] > .matrix-mini-card {
-    grid-column: auto !important;
+    grid-column: auto;
   }
   .hero-card,
   .panel,
@@ -226,7 +226,7 @@
 
 
 /* ==================== RESPONSIVE FOR SPLIT-READING & TRUE/FALSE ==================== */
-@media (max-width: 1080px) {
+@media (max-width: 1024px) {
   .subjects-grid {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   }
@@ -280,7 +280,7 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .lobby-masthead-top {
     padding: var(--space-4);
   }
@@ -347,64 +347,64 @@
 
 /* Universal Font Scaling across ALL 5 subjects (Objective MCQ, Reading Passages, True/False, Essay) */
 .passage-title {
-  font-size: calc(1.06rem * var(--quiz-font-scale, 1));
+  font-size: calc(1.06rem * var(--font-scale, 1));
 }
 .passage-source {
-  font-size: calc(0.88rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.88rem * var(--font-scale, 1));
 }
 .review-passage-box summary {
-  font-size: calc(0.92rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.92rem * var(--font-scale, 1));
 }
 .review-passage-box .passage-body {
-  font-size: calc(0.96rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.96rem * var(--font-scale, 1));
 }
 .tf-choice-btn {
-  font-size: calc(0.92rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.92rem * var(--font-scale, 1));
 }
 .tf-fb-correction {
-  font-size: calc(0.9rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.9rem * var(--font-scale, 1));
 }
 .tf-summary-title {
-  font-size: calc(1rem * var(--quiz-font-scale, 1));
+  font-size: calc(1rem * var(--font-scale, 1));
 }
 .tf-dossier-panel .data-table.compact td {
-  font-size: calc(0.86rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.86rem * var(--font-scale, 1));
 }
 
 /* Essay (PPDH1) comprehensive font scaling */
 .essay-study-card {
-  font-size: calc(1rem * var(--quiz-font-scale, 1));
+  font-size: calc(1rem * var(--font-scale, 1));
 }
 .essay-step-head strong,
 .essay-step-title {
-  font-size: calc(0.98rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.98rem * var(--font-scale, 1));
 }
 .essay-draft-text,
 .essay-textarea {
-  font-size: calc(0.96rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.96rem * var(--font-scale, 1));
 }
 .essay-rubric-row,
 .essay-rubric-ul,
 .essay-check-row {
-  font-size: calc(0.94rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.94rem * var(--font-scale, 1));
 }
 .essay-review-item h3 {
-  font-size: calc(1.06rem * var(--quiz-font-scale, 1));
+  font-size: calc(1.06rem * var(--font-scale, 1));
 }
 .essay-review-note,
 .essay-alt-note,
 .essay-step-locked-hint {
-  font-size: calc(0.9rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.9rem * var(--font-scale, 1));
 }
 .essay-figure-box figcaption {
-  font-size: calc(0.86rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.86rem * var(--font-scale, 1));
 }
 
 /* Gentle readable scaling on Dashboard & Subject Lobby descriptions */
 .topic-desc,
 .subject-desc,
 .hero-desc {
-  font-size: calc(0.93rem * (1 + (var(--quiz-font-scale, 1) - 1) * 0.55));
+  font-size: calc(0.93rem * (1 + (var(--font-scale, 1) - 1) * 0.55));
 }
 
 /* Filter bar: prevent dropdown text clipping on desktop & stack cleanly on mobile */
@@ -444,7 +444,7 @@
 }
 
 /* Wide Desktop Optimization (>= 1360px): maximize useful space without wasted side margins */
-@media (min-width: 1360px) {
+@media (min-width: 1280px) {
   .subjects-grid {
     grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
   }
@@ -462,7 +462,7 @@
 }
 
 /* Medium Desktop / Tablet Landscape (961px - 1359px) */
-@media (min-width: 961px) and (max-width: 1359px) {
+@media (min-width: 1280px) {
   .essay-workspace-grid {
     grid-template-columns: minmax(0, 1fr) 276px;
     gap: var(--space-4);
@@ -470,7 +470,7 @@
 }
 
 /* Tablet & Mobile (<= 960px): full-bleed fluid containers, zero dead space */
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   :root {
     --container-max: 100vw;
     --container-pad: 14px;
@@ -503,7 +503,7 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   :root {
     --container-pad: 10px;
   }
@@ -604,20 +604,20 @@
   gap: 6px;
   padding: 4px;
   max-height: min(72vh, 660px);
-  overflow-x: hidden;
+  /* overflow-x local scroll handled on .katex-display & .data-table-wrap */
   overflow-y: auto;
 }
 
 .palette-grid.exam-palette {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   max-height: min(74vh, 680px);
-  overflow-x: hidden;
+  /* overflow-x local scroll handled on .katex-display & .data-table-wrap */
   overflow-y: auto;
 }
 
 .palette-container {
   max-height: min(72vh, 660px);
-  overflow-x: hidden;
+  /* overflow-x local scroll handled on .katex-display & .data-table-wrap */
   overflow-y: auto;
   padding-right: 4px;
 }
@@ -629,7 +629,7 @@
 }
 
 .essay-palette-grid {
-  overflow-x: hidden;
+  /* overflow-x local scroll handled on .katex-display & .data-table-wrap */
 }
 
 .essay-pal-btn {
@@ -638,7 +638,7 @@
 }
 
 /* Give sidebar comfortable room on desktop so 5-column palette never cramps */
-@media (min-width: 1025px) {
+@media (min-width: 1280px) {
   .quiz-layout {
     grid-template-columns: minmax(0, 1fr) 316px;
   }
@@ -649,7 +649,7 @@
   .essay-side-col {
     max-height: calc(100vh - var(--topbar-offset) - 16px);
     overflow-y: auto;
-    overflow-x: hidden;
+  /* overflow-x local scroll handled on .katex-display & .data-table-wrap */
   }
 }
 
@@ -665,17 +665,17 @@
 }
 
 .modal-body {
-  overflow-x: hidden;
+  /* overflow-x local scroll handled on .katex-display & .data-table-wrap */
 }
 
 /* Comfortable touch targets on mobile/coarse pointers */
-@media (max-width: 768px), (pointer: coarse) {
+@media (max-width: 768px) {
   .pal-btn {
     min-height: 44px;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .palette-grid,
   .palette-grid.exam-palette {
     grid-template-columns: repeat(5, minmax(0, 1fr));

@@ -73,8 +73,8 @@ html.motion-reduced,
 body.atmo-route-busy .atmo-life-butterflies,
 body.atmo-route-busy .atmo-life-dragonfly,
 body.atmo-route-busy .atmo-life-ufo {
-  opacity: 0 !important;
-  visibility: hidden !important;
+  opacity: 0;
+  visibility: hidden;
 }
 
 /* Local user-space pivots (inside outer translate(x y) anchors) */
@@ -196,7 +196,7 @@ html.motion-reduced .atmo-pv-drop,
 html.motion-reduced .atmo-pv-aurora,
 html.motion-reduced .atmo-pv-snow,
 html.motion-reduced .atmo-page-backdrop * {
-  animation: none !important;
+  animation: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -629,7 +629,7 @@ body.atmo-active.atmo-mode-full:not(.atmo-study-quiet) .atmo-ufo-lights {
 [data-atmo-reduced="true"] .atmo-hero-svg *,
 body.atmo-study-quiet .atmo-hero-svg *,
 html.motion-reduced .atmo-hero-svg * {
-  animation: none !important;
+  animation: none;
 }
 
 [data-atmo-mode="static"] .atmo-life-butterfly,
@@ -643,7 +643,7 @@ html.motion-reduced .atmo-hero-svg * {
 [data-atmo-reduced="true"] .atmo-life-ufo,
 body.atmo-study-quiet .atmo-life-ufo,
 html.motion-reduced .atmo-life-ufo {
-  opacity: 1 !important;
+  opacity: 1;
 }
 
 /* Reset ONLY inner local motion wrappers (NEVER outer translate(x y) anchors!) */
@@ -682,15 +682,15 @@ html.motion-reduced .atmo-life-ufo {
 [data-atmo-reduced="true"] .atmo-df-shimmer-r,
 body.atmo-study-quiet .atmo-ufo-flight,
 html.motion-reduced .atmo-ufo-flight {
-  opacity: 1 !important;
-  transform: none !important;
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .atmo-ambient-canvas,
   .atmo-hero-canvas,
   .atmo-celeb-canvas {
-    display: none !important;
+    display: none;
   }
 
   .atmo-page-backdrop *,
@@ -698,18 +698,18 @@ html.motion-reduced .atmo-ufo-flight {
   .atmo-pv-aurora,
   .atmo-pv-snow,
   .atmo-hero-svg * {
-    animation: none !important;
+    animation: none;
   }
 
   .atmo-static-only-glass,
   .atmo-static-only-shoot {
-    opacity: 1 !important;
+    opacity: 1;
   }
 
   .atmo-life-butterfly,
   .atmo-life-dragonfly,
   .atmo-life-ufo {
-    opacity: 1 !important;
+    opacity: 1;
   }
 
   .atmo-bf-flight,
@@ -723,28 +723,15 @@ html.motion-reduced .atmo-ufo-flight {
   .atmo-wing-flap-r,
   .atmo-df-shimmer-l,
   .atmo-df-shimmer-r {
-    opacity: 1 !important;
-    transform: none !important;
+    opacity: 1;
+    transform: none;
   }
 }
 
 /* --------------------------------------------------------------------------
    PRINT / PDF SAFETY
    -------------------------------------------------------------------------- */
-@media print {
-  .atmo-page-backdrop,
-  .atmo-ambient-canvas,
-  .atmo-hero-canvas,
-  .atmo-celeb-canvas,
-  .atmo-hero-svg {
-    display: none !important;
-    animation: none !important;
-  }
 
-  .atmo-hero-svg * {
-    animation: none !important;
-  }
-}
 
 /* --------------------------------------------------------------------------
    PARITY 1:1 MICRO-LIFE & THEME MORPH MOTION (TRANSFORM & OPACITY ONLY)
@@ -802,8 +789,8 @@ body.atmo-active:not(.atmo-mode-static) .subject-card:focus-within .atmo-card-ch
 html.motion-reduced .subject-card:hover .atmo-card-charm,
 html.motion-reduced .subject-card:focus-within .atmo-card-charm,
 body.atmo-mode-static .subject-card:hover .atmo-card-charm {
-  animation: none !important;
-  transform: none !important;
+  animation: none;
+  transform: none;
 }
 
 body.atmo-active.atmo-mode-full .atmo-prog-halo {
@@ -823,7 +810,7 @@ html.motion-reduced .progress-fill::after,
 html.motion-reduced .atmo-logo-orbit,
 html.motion-reduced .atmo-prog-halo,
 html.motion-reduced .atmo-theme-morph-veil {
-  animation: none !important;
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -831,7 +818,7 @@ html.motion-reduced .atmo-theme-morph-veil {
   .atmo-logo-orbit,
   .atmo-prog-halo,
   .atmo-theme-morph-veil {
-    animation: none !important;
+    animation: none;
   }
 }
 
@@ -1016,8 +1003,8 @@ html.motion-reduced .atmo-dome-star-pulse,
 html.motion-reduced .atmo-sill-ripple,
 html.motion-reduced .atmo-cat-breath,
 html.motion-reduced .atmo-orrery-spin {
-  animation: none !important;
-  transform: none !important;
+  animation: none;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1034,28 +1021,12 @@ html.motion-reduced .atmo-orrery-spin {
   .atmo-sill-ripple,
   .atmo-cat-breath,
   .atmo-orrery-spin {
-    animation: none !important;
-    transform: none !important;
+    animation: none;
+    transform: none;
   }
 }
 
-@media print {
-  .atmo-pendant-sway,
-  .atmo-bokeh-1,
-  .atmo-bokeh-2,
-  .atmo-bokeh-3,
-  .atmo-lantern-glow,
-  .atmo-eclipse-corona,
-  .atmo-eclipse-nadir,
-  .atmo-orbit-pulse,
-  .atmo-radio-beacon,
-  .atmo-dome-star-pulse,
-  .atmo-sill-ripple,
-  .atmo-cat-breath,
-  .atmo-orrery-spin {
-    animation: none !important;
-  }
-}
+
 
 /* --------------------------------------------------------------------------
    ONE-TIME THEME HINT DOT PULSE
@@ -1070,11 +1041,11 @@ html:not(.motion-reduced) #atmoToggleBtn.has-theme-hint::after {
 }
 
 html.motion-reduced #atmoToggleBtn.has-theme-hint::after {
-  animation: none !important;
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   #atmoToggleBtn.has-theme-hint::after {
-    animation: none !important;
+    animation: none;
   }
 }

@@ -651,6 +651,10 @@
   white-space: nowrap;
 }
 
+[data-theme="dark"] .subject-spec-lbl {
+  color: var(--text-2);
+}
+
 .subject-draft-alert {
   display: flex;
   align-items: center;
@@ -1125,7 +1129,7 @@
   to { transform: rotate(360deg); }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .skeleton-hero-card {
     grid-template-columns: 1fr;
     gap: var(--space-5);

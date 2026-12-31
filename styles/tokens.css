@@ -102,11 +102,20 @@
   --shadow-lg: 0 18px 42px rgba(21, 23, 28, 0.16);
 
   /* Typography Tokens */
-  --quiz-font-scale: 1;
   --font-scale: 1;
   --font-serif: "Lora", Georgia, "Times New Roman", serif;
   --font-sans: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Z-Index Scale */
+  --z-base: 0;
+  --z-elevated: 10;
+  --z-sticky: 40;
+  --z-topbar: 100;
+  --z-dropdown: 200;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-transition: 600;
 }
 
 [data-theme="dark"] {
@@ -120,7 +129,7 @@
 
   --text: #f2efe9;
   --text-2: #d6d0c4;
-  --muted: #a39c90;
+  --muted: #b9b3a7;
 
   --border: #2c303a;
   --border-strong: #434957;

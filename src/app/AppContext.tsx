@@ -1,0 +1,583 @@
+/* ==========================================================================
+   Zincate React AppContext & Hash Router (Phase 3)
+   Manages catalog loading, lazy per-subject JSON fetching (with race guard),
+   theme/font/motion prefs, modals, toasts, SR announcements, and exposes a
+   lightweight bridge on `window.Zincate` for storage-service & effects.
+   ========================================================================== */
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState
+} from 'react';
+import {
+  ensureSubjectDataLoaded,
+  getSubjectById,
+  getSubjects,
+  isSubjectDataLoaded,
+  isSubjectReady,
+  loadCatalog,
+  loadPreviewSamples
+} from '../services/data-service';
+import {
+  GLOBAL_KEY,
+  clearAllData,
+  getReducedMotion,
+  initStorage,
+  saveGlobalSettings,
+  setReducedMotion as persistReducedMotion
+} from '../services/storage-service';
+import { engineRegistry, stopAllTimers } from '../core/engine-registry';
+import type { GlobalSettings, ReadingLayout, SubjectMeta, ThemeMode } from '../types/schema';
+import type { ToastItem } from '../components/ToastContainer';
+
+export type RouteView =
+  | 'subjects'
+  | 'dashboard'
+  | 'practice'
+  | 'exam'
+  | 'review'
+  | 'preview'
+  | 'loading';
+
+export interface ParsedRoute {
+  view: Exclude<RouteView, 'loading'>;
+  subjectId: string | null;
+}
+
+export interface ConfirmModalConfig {
+  title: string;
+  message: React.ReactNode;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  onConfirm: () => void;
+}
+
+export interface ExamPdfModalConfig {
+  subject: SubjectMeta;
+  hasActiveExam: boolean;
+  getCurrentExamData?: () => Record<string, unknown> | null;
+  generateNewExamData?: (excludeCode?: string | null) => Record<string, unknown> | null;
+}
+
+export interface AppContextValue {
+  subjects: SubjectMeta[];
+  catalogReady: boolean;
+  catalogError: string | null;
+  retryCatalog: () => void;
+
+  routeView: RouteView;
+  activeSubjectId: string | null;
+  activeSubject: SubjectMeta | null;
+  loadingSubject: SubjectMeta | null;
+  loadError: { title: string; message: string; retry: () => void; showBack: boolean } | null;
+
+  theme: ThemeMode;
+  fontScale: number;
+  readingLayout: ReadingLayout;
+  reducedMotion: boolean;
+  setTheme: (next: ThemeMode, animate?: boolean) => void;
+  toggleTheme: () => void;
+  setFontScale: (scale: number, showFeedback?: boolean) => void;
+  setReadingLayout: (layout: ReadingLayout) => void;
+  setReducedMotion: (enabled: boolean) => void;
+
+  stateVersion: number;
+  bumpStateVersion: () => void;
+
+  navigateHash: (hash: string) => void;
+  resetActiveSubjectProgress: () => void;
+  resetAllSubjectsProgress: () => void;
+
+  toasts: ToastItem[];
+  showToast: (message: string, tone?: ToastItem['tone']) => void;
+  announceSR: (message: string) => void;
+  srStatus: string;
+
+  backupOpen: boolean;
+  openBackupModal: () => void;
+  closeBackupModal: () => void;
+  shortcutsOpen: boolean;
+  openShortcutsModal: () => void;
+  closeShortcutsModal: () => void;
+  confirmConfig: ConfirmModalConfig | null;
+  openConfirmModal: (cfg: ConfirmModalConfig) => void;
+  closeConfirmModal: () => void;
+  examPdfConfig: ExamPdfModalConfig | null;
+  openExamPdfModal: (cfg: ExamPdfModalConfig) => void;
+  closeExamPdfModal: () => void;
+}
+
+const AppContext = createContext<AppContextValue | null>(null);
+
+export function useApp(): AppContextValue {
+  const ctx = useContext(AppContext);
+  if (!ctx) throw new Error('useApp must be used inside <AppProvider>');
+  return ctx;
+}
+
+function parseHashRoute(): ParsedRoute {
+  const raw = (typeof window !== 'undefined' ? window.location.hash : '') || '';
+  const cleaned = raw.replace(/^#\/?/, '').trim();
+  if (!cleaned) return { view: 'subjects', subjectId: null };
+  const parts = cleaned.split('/').filter(Boolean);
+  if (parts[0] === 'preview' && parts[1]) {
+    return { view: 'preview', subjectId: parts[1] };
+  }
+  const subjId = parts[0];
+  const sub = parts[1] || 'dashboard';
+  if (sub === 'practice' || sub === 'exam' || sub === 'review' || sub === 'dashboard') {
+    return { view: sub, subjectId: subjId };
+  }
+  return { view: 'subjects', subjectId: null };
+}
+
+function readInitialGlobal(): GlobalSettings {
+  try {
+    const raw = window.localStorage.getItem(GLOBAL_KEY) || window.localStorage.getItem('zincate_quiz_global_v1');
+    if (raw) {
+      const p = JSON.parse(raw) as Partial<GlobalSettings>;
+      return {
+        theme: p.theme === 'dark' ? 'dark' : 'light',
+        fontScale: typeof p.fontScale === 'number' ? Math.max(0.84, Math.min(1.4, p.fontScale)) : 1,
+        readingLayout: p.readingLayout === 'vertical' ? 'vertical' : 'split'
+      };
+    }
+  } catch { /* ignore */ }
+  return { theme: 'light', fontScale: 1, readingLayout: 'split' };
+}
+
+interface WindowBridge {
+  Zincate?: {
+    State?: Record<string, unknown>;
+    Core?: Record<string, unknown>;
+    Components?: Record<string, unknown>;
+    register?: (path: string, api: unknown) => unknown;
+  };
+  ZINCATE_THEME?: {
+    transitionTheme?: (cb: () => void, opts?: Record<string, unknown>) => void;
+  };
+  ZINCATE_MOTION?: {
+    isReducedMotion?: () => boolean;
+    setReducedMotion?: (enabled: boolean, persist: boolean) => void;
+    syncAllSegmentedIndicators?: (immediate?: boolean, force?: boolean) => void;
+    syncFocusMode?: (viewName: string) => void;
+  };
+  ZINCATE_REACT_OPEN_PDF_MODAL?: (cfg: ExamPdfModalConfig) => void;
+}
+
+export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const initialGlobal = useMemo(() => readInitialGlobal(), []);
+  const [subjects, setSubjects] = useState<SubjectMeta[]>([]);
+  const [catalogReady, setCatalogReady] = useState(false);
+  const [catalogError, setCatalogError] = useState<string | null>(null);
+
+  const [routeView, setRouteView] = useState<RouteView>('subjects');
+  const [activeSubjectId, setActiveSubjectId] = useState<string | null>(null);
+  const [loadingSubject, setLoadingSubject] = useState<SubjectMeta | null>(null);
+  const [loadError, setLoadError] = useState<AppContextValue['loadError']>(null);
+
+  const [theme, setThemeState] = useState<ThemeMode>(initialGlobal.theme);
+  const [fontScale, setFontScaleState] = useState<number>(initialGlobal.fontScale);
+  const [readingLayout, setReadingLayoutState] = useState<ReadingLayout>(initialGlobal.readingLayout);
+  const [reducedMotion, setReducedMotionState] = useState<boolean>(() => getReducedMotion());
+
+  const [stateVersion, setStateVersion] = useState(0);
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const [srStatus, setSrStatus] = useState('');
+
+  const [backupOpen, setBackupOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [confirmConfig, setConfirmConfig] = useState<ConfirmModalConfig | null>(null);
+  const [examPdfConfig, setExamPdfConfig] = useState<ExamPdfModalConfig | null>(null);
+
+  const routeSeqRef = useRef(0);
+  const toastIdRef = useRef(0);
+  const themeRef = useRef(theme);
+  const fontScaleRef = useRef(fontScale);
+  const readingLayoutRef = useRef(readingLayout);
+  const activeSubjectIdRef = useRef(activeSubjectId);
+
+  themeRef.current = theme;
+  fontScaleRef.current = fontScale;
+  readingLayoutRef.current = readingLayout;
+  activeSubjectIdRef.current = activeSubjectId;
+
+  const bumpStateVersion = useCallback(() => {
+    setStateVersion((v) => v + 1);
+  }, []);
+
+  const announceSR = useCallback((message: string) => {
+    setSrStatus('');
+    window.requestAnimationFrame(() => setSrStatus(message));
+  }, []);
+
+  const showToast = useCallback((message: string, tone: ToastItem['tone'] = 'default') => {
+    const id = ++toastIdRef.current;
+    setToasts((prev) => [...prev.slice(-3), { id, message, tone }]);
+    window.setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 3200);
+  }, []);
+
+  const syncGlobalToStorage = useCallback((next: GlobalSettings) => {
+    const gw = window as unknown as WindowBridge;
+    if (gw.Zincate?.State) {
+      gw.Zincate.State.globalSettings = { ...next };
+    }
+    try {
+      window.localStorage.setItem(GLOBAL_KEY, JSON.stringify(next));
+    } catch {
+      saveGlobalSettings();
+    }
+  }, []);
+
+  const setTheme = useCallback((next: ThemeMode, animate = false) => {
+    const isDark = next === 'dark';
+    const commit = () => {
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      setThemeState(isDark ? 'dark' : 'light');
+      syncGlobalToStorage({
+        theme: isDark ? 'dark' : 'light',
+        fontScale: fontScaleRef.current,
+        readingLayout: readingLayoutRef.current
+      });
+    };
+    const gw = window as unknown as WindowBridge;
+    if (animate && gw.ZINCATE_THEME?.transitionTheme) {
+      gw.ZINCATE_THEME.transitionTheme(commit, { animate: true, toTheme: next });
+    } else {
+      commit();
+    }
+  }, [syncGlobalToStorage]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme(themeRef.current === 'dark' ? 'light' : 'dark', true);
+  }, [setTheme]);
+
+  const setFontScale = useCallback((scale: number, showFeedback = false) => {
+    const clamped = Math.max(0.84, Math.min(1.4, Number(Number(scale || 1).toFixed(2))));
+    const pct = Math.round(clamped * 100);
+    document.documentElement.style.setProperty('--font-scale', String(clamped));
+    setFontScaleState(clamped);
+    syncGlobalToStorage({
+      theme: themeRef.current,
+      fontScale: clamped,
+      readingLayout: readingLayoutRef.current
+    });
+    announceSR(`Tỉ lệ cỡ chữ: ${pct}%`);
+    if (showFeedback) showToast(`Cỡ chữ: ${pct}%`, 'info');
+    const gw = window as unknown as WindowBridge;
+    if (gw.ZINCATE_MOTION?.syncAllSegmentedIndicators) {
+      window.requestAnimationFrame(() => gw.ZINCATE_MOTION?.syncAllSegmentedIndicators?.(true, true));
+    }
+  }, [announceSR, showToast, syncGlobalToStorage]);
+
+  const setReadingLayout = useCallback((layout: ReadingLayout) => {
+    setReadingLayoutState(layout);
+    syncGlobalToStorage({
+      theme: themeRef.current,
+      fontScale: fontScaleRef.current,
+      readingLayout: layout
+    });
+  }, [syncGlobalToStorage]);
+
+  const setReducedMotion = useCallback((enabled: boolean) => {
+    setReducedMotionState(enabled);
+    persistReducedMotion(enabled);
+    document.documentElement.classList.toggle('motion-reduced', enabled);
+    try {
+      window.dispatchEvent(new CustomEvent('zincate:motion-change', { detail: { reduced: enabled } }));
+    } catch { /* ignore */ }
+  }, []);
+
+  const navigateHash = useCallback((hash: string) => {
+    const target = hash.startsWith('#') ? hash : `#${hash}`;
+    if (window.location.hash === target) {
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    } else {
+      window.location.hash = target;
+    }
+  }, []);
+
+  const resolveRoute = useCallback(() => {
+    const seq = ++routeSeqRef.current;
+    const parsed = parseHashRoute();
+    setLoadError(null);
+
+    if (parsed.view === 'subjects' || !parsed.subjectId) {
+      stopAllTimers();
+      setActiveSubjectId(null);
+      setLoadingSubject(null);
+      setRouteView('subjects');
+      window.scrollTo({ top: 0 });
+      return;
+    }
+
+    const subj = getSubjectById(parsed.subjectId);
+    if (!subj) {
+      showToast('Không tìm thấy học phần yêu cầu.');
+      navigateHash('#/');
+      return;
+    }
+
+    if (parsed.view === 'preview') {
+      stopAllTimers();
+      setActiveSubjectId(subj.id);
+      setLoadingSubject(subj);
+      setRouteView('loading');
+      loadPreviewSamples()
+        .then(() => {
+          if (seq !== routeSeqRef.current) return;
+          setLoadingSubject(null);
+          setRouteView('preview');
+          window.scrollTo({ top: 0 });
+        })
+        .catch((err) => {
+          if (seq !== routeSeqRef.current) return;
+          setLoadingSubject(null);
+          setLoadError({
+            title: 'Không thể tải mẫu xem trước',
+            message: (err && err.message) || 'Lỗi mạng khi tải preview_samples.json.',
+            retry: () => resolveRoute(),
+            showBack: true
+          });
+          setRouteView('loading');
+        });
+      return;
+    }
+
+    if (!isSubjectReady(subj)) {
+      showToast(`Học phần ${subj.code} đang chờ nạp ngân hàng câu hỏi.`);
+      navigateHash('#/');
+      return;
+    }
+
+    if (activeSubjectIdRef.current !== subj.id) {
+      stopAllTimers();
+    }
+
+    if (isSubjectDataLoaded(subj.id)) {
+      setActiveSubjectId(subj.id);
+      setLoadingSubject(null);
+      setRouteView(parsed.view);
+      window.scrollTo({ top: 0 });
+      return;
+    }
+
+    setActiveSubjectId(subj.id);
+    setLoadingSubject(subj);
+    setRouteView('loading');
+    ensureSubjectDataLoaded(subj.id)
+      .then(() => {
+        if (seq !== routeSeqRef.current) return;
+        setLoadingSubject(null);
+        setRouteView(parsed.view);
+        bumpStateVersion();
+        window.scrollTo({ top: 0 });
+      })
+      .catch((err) => {
+        if (seq !== routeSeqRef.current) return;
+        setLoadingSubject(null);
+        setLoadError({
+          title: `Không thể tải ${subj.title}`,
+          message: (err && err.message) || 'Lỗi mạng khi nạp ngân hàng câu hỏi.',
+          retry: () => {
+            ensureSubjectDataLoaded(subj.id, { force: true })
+              .then(() => resolveRoute())
+              .catch(() => resolveRoute());
+          },
+          showBack: true
+        });
+        setRouteView('loading');
+      });
+  }, [bumpStateVersion, navigateHash, showToast]);
+
+  const loadCatalogSafe = useCallback((force = false) => {
+    setCatalogError(null);
+    loadCatalog({ force })
+      .then((list) => {
+        initStorage();
+        setSubjects(list.slice());
+        setCatalogReady(true);
+        if (!window.location.hash) {
+          window.location.hash = '#/';
+        }
+        resolveRoute();
+      })
+      .catch((err) => {
+        setCatalogError((err && err.message) || 'Không thể tải data/catalog.json.');
+      });
+  }, [resolveRoute]);
+
+  const resetActiveSubjectProgress = useCallback(() => {
+    if (!activeSubjectIdRef.current) return;
+    const subj = getSubjectById(activeSubjectIdRef.current);
+    if (!subj) return;
+    engineRegistry.getEngineForSubject(subj).resetState(subj.id, subj);
+    bumpStateVersion();
+    showToast(`Đã đặt lại tiến độ môn ${subj.code}.`);
+  }, [bumpStateVersion, showToast]);
+
+  const resetAllSubjectsProgress = useCallback(() => {
+    stopAllTimers();
+    clearAllData();
+    bumpStateVersion();
+    showToast('Đã đặt lại toàn bộ tiến độ tất cả các môn.');
+  }, [bumpStateVersion, showToast]);
+
+  // Apply initial DOM attributes & register lightweight window.Zincate bridge
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.setProperty('--font-scale', String(fontScale));
+    document.documentElement.classList.toggle('motion-reduced', reducedMotion);
+
+    const gw = window as unknown as WindowBridge;
+    if (gw.Zincate?.register) {
+      gw.Zincate.register('State', {
+        get globalSettings() {
+          return {
+            theme: themeRef.current,
+            fontScale: fontScaleRef.current,
+            readingLayout: readingLayoutRef.current
+          };
+        },
+        set globalSettings(v: GlobalSettings) {
+          if (v?.theme) setThemeState(v.theme);
+          if (typeof v?.fontScale === 'number') setFontScaleState(v.fontScale);
+          if (v?.readingLayout) setReadingLayoutState(v.readingLayout);
+        },
+        get activeSubjectId() { return activeSubjectIdRef.current; },
+        get activeSubject() { return activeSubjectIdRef.current ? getSubjectById(activeSubjectIdRef.current) || null : null; },
+        get currentRouteView() { return routeView; },
+        get isPreviewMode() { return routeView === 'preview'; },
+        defaultGlobalSettings: () => ({ theme: 'light', fontScale: 1, readingLayout: 'split' }),
+        defaultSubjectState: () => ({
+          version: 2,
+          settings: { instantFeedback: true, shufflePractice: true },
+          progress: {},
+          starred: [],
+          wrongPool: [],
+          examHistory: [],
+          examGenCounter: 0,
+          recentExamIds: []
+        }),
+        resetRuntimeSessions: () => {}
+      });
+      gw.Zincate.register('Components.toast', { showToast });
+      gw.Zincate.register('Core.app', {
+        applyTheme: (t: string) => setTheme(t === 'dark' ? 'dark' : 'light', false),
+        applyFontScale: (s: number) => setFontScale(s, false)
+      });
+      gw.Zincate.register('Core.router', {
+        handleHashChange: () => {
+          bumpStateVersion();
+          resolveRoute();
+        },
+        updateNavBadge: () => bumpStateVersion()
+      });
+    }
+    gw.ZINCATE_REACT_OPEN_PDF_MODAL = (cfg: ExamPdfModalConfig) => setExamPdfConfig(cfg);
+  }, [bumpStateVersion, fontScale, reducedMotion, resolveRoute, routeView, setFontScale, setTheme, showToast, theme]);
+
+  // Listen to OS prefers-reduced-motion changes when user hasn't set an explicit override
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handler = (e: MediaQueryListEvent) => {
+      try {
+        const explicit = window.localStorage.getItem('zincate_v3_reduced_motion');
+        if (explicit === null) {
+          setReducedMotionState(e.matches);
+          document.documentElement.classList.toggle('motion-reduced', e.matches);
+        }
+      } catch { /* ignore */ }
+    };
+    mql.addEventListener?.('change', handler);
+    return () => mql.removeEventListener?.('change', handler);
+  }, []);
+
+  // Load catalog on mount + hashchange listener
+  useEffect(() => {
+    loadCatalogSafe(false);
+  }, [loadCatalogSafe]);
+
+  useEffect(() => {
+    if (!catalogReady) return;
+    const onHash = () => resolveRoute();
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, [catalogReady, resolveRoute]);
+
+  useEffect(() => {
+    const gw = window as unknown as WindowBridge;
+    if (gw.ZINCATE_MOTION?.syncFocusMode) {
+      gw.ZINCATE_MOTION.syncFocusMode(routeView);
+    }
+  }, [routeView]);
+
+  // Refresh subjects metadata if needed
+  const currentSubjects = subjects.length ? subjects : getSubjects();
+  const activeSubject = activeSubjectId ? getSubjectById(activeSubjectId) || null : null;
+
+  const value = useMemo<AppContextValue>(() => ({
+    subjects: currentSubjects,
+    catalogReady,
+    catalogError,
+    retryCatalog: () => loadCatalogSafe(true),
+
+    routeView,
+    activeSubjectId,
+    activeSubject,
+    loadingSubject,
+    loadError,
+
+    theme,
+    fontScale,
+    readingLayout,
+    reducedMotion,
+    setTheme,
+    toggleTheme,
+    setFontScale,
+    setReadingLayout,
+    setReducedMotion,
+
+    stateVersion,
+    bumpStateVersion,
+
+    navigateHash,
+    resetActiveSubjectProgress,
+    resetAllSubjectsProgress,
+
+    toasts,
+    showToast,
+    announceSR,
+    srStatus,
+
+    backupOpen,
+    openBackupModal: () => setBackupOpen(true),
+    closeBackupModal: () => setBackupOpen(false),
+    shortcutsOpen,
+    openShortcutsModal: () => setShortcutsOpen(true),
+    closeShortcutsModal: () => setShortcutsOpen(false),
+    confirmConfig,
+    openConfirmModal: (cfg) => setConfirmConfig(cfg),
+    closeConfirmModal: () => setConfirmConfig(null),
+    examPdfConfig,
+    openExamPdfModal: (cfg) => setExamPdfConfig(cfg),
+    closeExamPdfModal: () => setExamPdfConfig(null)
+  }), [
+    currentSubjects, catalogReady, catalogError, loadCatalogSafe,
+    routeView, activeSubjectId, activeSubject, loadingSubject, loadError,
+    theme, fontScale, readingLayout, reducedMotion, setTheme, toggleTheme, setFontScale, setReadingLayout, setReducedMotion,
+    stateVersion, bumpStateVersion,
+    navigateHash, resetActiveSubjectProgress, resetAllSubjectsProgress,
+    toasts, showToast, announceSR, srStatus,
+    backupOpen, shortcutsOpen, confirmConfig, examPdfConfig
+  ]);
+
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+};

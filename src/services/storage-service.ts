@@ -405,6 +405,71 @@ export function clearSubjectData(subjectId: string): void {
   all.forEach((k) => safeRemoveItem(k));
 }
 
+export function clearAllData(): void {
+  getSubjects().forEach((s) => clearSubjectData(s.id));
+  try {
+    const keys: string[] = [];
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const k = window.localStorage.key(i);
+      if (k && (k.startsWith('zincate_v3_state_') || k.startsWith('zincate_v3_session_'))) {
+        keys.push(k);
+      }
+    }
+    keys.forEach((k) => safeRemoveItem(k));
+  } catch { /* ignore */ }
+}
+
+export function recordQuestionAttempt(
+  state: ObjectiveSubjectState,
+  item: SessionItem,
+  answerVal: unknown
+): void {
+  if (!item || !item.q) return;
+  const q = item.q;
+  const totalCmds = getItemCommandCount(item);
+  const correctCmds = getItemCorrectCommandCount(item, answerVal);
+  const isCorrect = correctCmds === totalCmds && totalCmds > 0;
+  const prev = state.progress[q.id];
+  const attempts = (prev?.attempts || 0) + 1;
+  const correctCount = (prev?.correctCount || 0) + (isCorrect ? 1 : 0);
+  const wrongCount = (prev?.wrongCount || 0) + (isCorrect ? 0 : 1);
+
+  if (q.type === 'true_false_group') {
+    state.progress[q.id] = {
+      type: 'true_false_group',
+      lastChoiceTF: (answerVal && typeof answerVal === 'object') ? { ...(answerVal as Record<string, boolean>) } : {},
+      correctCommands: correctCmds,
+      totalCommands: totalCmds,
+      isCorrect,
+      attempts,
+      correctCount,
+      wrongCount,
+      updatedAt: Date.now()
+    };
+  } else {
+    const di = typeof answerVal === 'number' ? answerVal : -1;
+    const origIdx = (Array.isArray(item.optOrder) && di >= 0) ? item.optOrder[di] : di;
+    state.progress[q.id] = {
+      type: 'mcq',
+      lastChoiceOrig: origIdx,
+      correctCommands: correctCmds,
+      totalCommands: totalCmds,
+      isCorrect,
+      attempts,
+      correctCount,
+      wrongCount,
+      updatedAt: Date.now()
+    };
+  }
+
+  const wrongIdx = state.wrongPool.indexOf(q.id);
+  if (isCorrect) {
+    if (wrongIdx >= 0) state.wrongPool.splice(wrongIdx, 1);
+  } else if (wrongIdx === -1) {
+    state.wrongPool.push(q.id);
+  }
+}
+
 export function loadGlobalSettings(): GlobalSettings {
   const base = getState().defaultGlobalSettings();
   const parsed = safeParseJson<Partial<GlobalSettings>>(safeGetItem(GLOBAL_KEY))
@@ -429,7 +494,11 @@ export function getReducedMotion(): boolean {
   const v3 = safeGetItem(REDUCED_MOTION_KEY);
   if (v3 === '1' || v3 === '0') return v3 === '1';
   const legacy = safeGetItem(LEGACY_REDUCED_MOTION_KEY);
-  return legacy === '1';
+  if (legacy === '1' || legacy === '0') return legacy === '1';
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  return false;
 }
 
 export function setReducedMotion(enabled: boolean): void {

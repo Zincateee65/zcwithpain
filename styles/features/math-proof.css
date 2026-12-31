@@ -378,8 +378,8 @@
   max-width: 100%;
   min-height: 297mm;
   margin: 0 auto;
-  background: #ffffff !important;
-  color: #111111 !important;
+  background: #ffffff;
+  color: #111111;
   padding: 16mm 17mm 18mm 19mm;
   border-radius: 6px;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32);
@@ -502,30 +502,30 @@
   display: grid;
   grid-template-columns: 24pt minmax(0, 1fr);
   gap: 4pt;
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 1pt 0 1pt 6pt !important;
-  box-shadow: none !important;
-  color: #000000 !important;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 1pt 0 1pt 6pt;
+  box-shadow: none;
+  color: #000000;
 }
 
 .mp-print-paper .mp-sublabel,
 .mp-print-sheet .mp-sublabel {
-  color: #000000 !important;
-  background: transparent !important;
-  border: none !important;
+  color: #000000;
+  background: transparent;
+  border: none;
   font-weight: 700;
-  padding: 0 !important;
+  padding: 0;
   text-align: left;
 }
 
 .mp-print-paper .mp-subbody,
 .mp-print-sheet .mp-subbody {
-  font-family: "Times New Roman", "Lora", Georgia, serif !important;
-  font-size: 12pt !important;
-  line-height: 1.48 !important;
-  color: #000000 !important;
+  font-family: "Times New Roman", "Lora", Georgia, serif;
+  font-size: 12pt;
+  line-height: 1.48;
+  color: #000000;
 }
 
 .mp-print-paper .mp-sol-lines,
@@ -535,20 +535,20 @@
 
 .mp-print-paper .mp-sol-line,
 .mp-print-sheet .mp-sol-line {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 1pt 0 !important;
-  color: #000000 !important;
-  font-size: 11.5pt !important;
-  line-height: 1.45 !important;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 1pt 0;
+  color: #000000;
+  font-size: 11.5pt;
+  line-height: 1.45;
 }
 
 .mp-print-paper .katex,
 .mp-print-sheet .katex {
-  font-size: 1.0em !important;
-  color: #000000 !important;
-  text-shadow: none !important;
+  font-size: 1.0em;
+  color: #000000;
+  text-shadow: none;
 }
 
 .mp-print-paper .mp-print-footer,
@@ -600,39 +600,7 @@
 }
 
 /* Isolated @media print for MATH211A (body.is-printing-mp — zero conflict with MATH352A body.is-printing-exam) */
-@media print {
-  body.is-printing-mp,
-  html:has(body.is-printing-mp) {
-    background: #ffffff !important;
-    color: #000000 !important;
-    color-scheme: light !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    height: auto !important;
-    overflow: visible !important;
-  }
-  body.is-printing-mp > *:not(#mpPrintSheet) {
-    display: none !important;
-  }
-  body.is-printing-mp #mpPrintSheet {
-    display: block !important;
-    position: static !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    color: #000000 !important;
-    font-family: "Times New Roman", "Lora", Georgia, serif !important;
-    font-size: 12pt !important;
-    line-height: 1.48 !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  body.is-printing-mp .mp-print-q {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-}
+
 
 @media (max-width: 640px) {
   .mp-subitem {
@@ -775,7 +743,7 @@
   border-color: var(--warning, #f59e0b);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
   .mp-five-tabs .seg-btn {
     flex: 1 1 calc(50% - 6px);
     font-size: 0.84rem;
@@ -942,7 +910,7 @@
   fill: var(--muted);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .mp-view-toggle {
     margin-left: 0;
   }
@@ -955,13 +923,13 @@
 .mp-ex-statement,
 .mp-subbody,
 .mp-callout {
-  font-size: calc(0.98rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.98rem * var(--font-scale, 1));
   line-height: 1.7;
   color: var(--text);
 }
 
 .mp-algo-title {
-  font-size: calc(1.24rem * var(--quiz-font-scale, 1));
+  font-size: calc(1.24rem * var(--font-scale, 1));
   line-height: 1.38;
 }
 
@@ -1002,7 +970,7 @@
   flex-wrap: wrap;
   text-transform: none;
   letter-spacing: 0.005em;
-  font-size: calc(0.96rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.96rem * var(--font-scale, 1));
   font-weight: 700;
   color: var(--text);
   margin-bottom: 10px;
@@ -1038,7 +1006,7 @@
 .mp-callout-title-text {
   color: var(--text);
   font-family: var(--font-serif);
-  font-size: calc(1.02rem * var(--quiz-font-scale, 1));
+  font-size: calc(1.02rem * var(--font-scale, 1));
   font-weight: 700;
 }
 

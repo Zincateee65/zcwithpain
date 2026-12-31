@@ -504,6 +504,29 @@ function bindModalEvents(): void {
 }
 
 export function openModal(context: PrintModalContext): void {
+  const reactOpen = (gw as unknown as {
+    ZINCATE_REACT_OPEN_PDF_MODAL?: (cfg: {
+      subject: SubjectMeta;
+      hasActiveExam: boolean;
+      getCurrentExamData?: () => Record<string, unknown> | null;
+      generateNewExamData?: (excludeCode?: string | null) => Record<string, unknown> | null;
+    }) => void;
+  }).ZINCATE_REACT_OPEN_PDF_MODAL;
+
+  if (typeof reactOpen === 'function' && context.subject) {
+    reactOpen({
+      subject: context.subject as SubjectMeta,
+      hasActiveExam: Boolean(context.hasActiveExam),
+      getCurrentExamData: context.getCurrentExamData
+        ? () => (context.getCurrentExamData?.() as Record<string, unknown> | null) || null
+        : undefined,
+      generateNewExamData: context.generateNewExamData
+        ? (exclude) => (context.generateNewExamData?.(exclude) as Record<string, unknown> | null) || null
+        : undefined
+    });
+    return;
+  }
+
   activeContext = context || {};
   bindModalEvents();
 

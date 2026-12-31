@@ -210,19 +210,19 @@ html[data-theme="dark"] #btnThemeToggle #iconSun {
 html.theme-switching *,
 html.theme-switching *::before,
 html.theme-switching *::after {
-  transition: none !important;
+  transition: none;
 }
 
 html.theme-switching .atmo-hero-svg,
 html.theme-switching .xmas-hero-svg {
-  transition: opacity var(--dur-theme) var(--ease-out) !important;
+  transition: opacity var(--dur-theme) var(--ease-out);
 }
 
 html.theme-switching #btnThemeToggle #iconMoon,
 html.theme-switching #btnThemeToggle #iconSun {
   transition:
     opacity 200ms var(--ease-out),
-    transform 200ms var(--ease-spring) !important;
+    transform 200ms var(--ease-spring);
 }
 
 /* --------------------------------------------------------------------------
@@ -656,7 +656,7 @@ html.motion-reduced {
 
 html.motion-reduced #atmoAmbientCanvas,
 html.motion-reduced #atmoRouteCanvas {
-  display: none !important;
+  display: none;
 }
 
 html.motion-reduced #atmoHeroPanorama {
@@ -736,7 +736,7 @@ html.motion-reduced .progress-fill.is-scaled {
 
 html.motion-reduced #btnThemeToggle #iconMoon,
 html.motion-reduced #btnThemeToggle #iconSun {
-  transform: none !important;
+  transform: none;
   transition: opacity 100ms linear;
 }
 
@@ -746,18 +746,10 @@ html.motion-reduced .seg-indicator {
 
 html.motion-reduced.theme-switching .atmo-hero-svg,
 html.motion-reduced .atmo-hero-svg {
-  transition: opacity 100ms linear !important;
+  transition: opacity 100ms linear;
 }
 
 /* --------------------------------------------------------------------------
    13. PRINT SAFETY
    -------------------------------------------------------------------------- */
-@media print {
-  .seg-indicator,
-  .topbar::before,
-  .subject-card::after,
-  .option-btn::after,
-  .tf-choice-btn::after {
-    display: none;
-  }
-}
+

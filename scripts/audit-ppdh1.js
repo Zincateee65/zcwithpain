@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { stripTypeScriptTypes } from 'node:module';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -39,48 +40,17 @@ const windowObj = {
 const sandbox = vm.createContext({
   window: windowObj,
   globalThis: null,
-  document: {
-    getElementById: () => null,
-    body: { classList: { toggle: () => {} } }
-  },
-  localStorage: {
-    getItem: () => null,
-    setItem: () => {},
-    removeItem: () => {}
-  },
-  console,
-  Math,
-  Date,
-  Set,
-  Map,
-  JSON,
-  Number,
-  String,
-  Array,
-  Object,
-  Boolean,
-  RegExp,
-  parseInt,
-  parseFloat,
-  isNaN,
-  setInterval,
-  clearInterval,
-  setTimeout,
-  clearTimeout
+  console, Math, Date, Set, Map, JSON, Number, String, Array, Object, Boolean, RegExp, parseInt, parseFloat, isNaN
 });
 sandbox.globalThis = sandbox;
-
-[
-  'src/core/namespace.js',
-  'src/utils/dom.js',
-  'src/utils/format.js',
-  'src/utils/random.js',
-  'src/features/essay/essay-engine.js'
-].forEach((rel) => {
-  vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8'), sandbox, { filename: rel });
-});
-
+const essayLogicJs = stripTypeScriptTypes(fs.readFileSync(path.join(root, 'src/engines/essay/essay-logic.ts'), 'utf8'), { mode: 'strip' })
+  .replace(/^\s*import\s+[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '')
+  .replace(/^\s*export\s+(?=(?:async\s+)?function\b|const\b|let\b|var\b|class\b)/gm, '');
+vm.runInContext(essayLogicJs, sandbox, { filename: 'src/engines/essay/essay-logic.ts' });
 const window = sandbox.window;
+window.ZINCATE_ESSAY = {
+  generateClcMatrixExam: (_id, mode) => sandbox.generateClcMatrixExam(windowObj.QUIZ_DATA.ppdh1, mode, 90)
+};
 
 const errors = [];
 const warnings = [];

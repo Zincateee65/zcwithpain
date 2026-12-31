@@ -14,7 +14,7 @@
 }
 
 .essay-view-root[hidden] {
-  display: none !important;
+  display: none;
 }
 
 .subject-status-pill.is-essay-pill {
@@ -336,7 +336,7 @@
 
 .essay-q-title {
   font-family: 'Lora', Georgia, serif;
-  font-size: calc(1.28rem * var(--quiz-font-scale, 1));
+  font-size: calc(1.28rem * var(--font-scale, 1));
   line-height: 1.4;
   margin: 0;
   color: var(--text);
@@ -358,7 +358,7 @@
   border-left: 4px solid var(--primary);
   border-radius: 10px;
   padding: 12px 14px;
-  font-size: calc(0.95rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.95rem * var(--font-scale, 1));
   line-height: 1.6;
 }
 
@@ -367,7 +367,7 @@
   border: 1px solid var(--border-strong);
   border-radius: 10px;
   padding: 14px 16px;
-  font-size: calc(1rem * var(--quiz-font-scale, 1));
+  font-size: calc(1rem * var(--font-scale, 1));
   line-height: 1.7;
 }
 
@@ -378,7 +378,7 @@
   border-radius: 10px;
   padding: 12px 14px;
   margin-top: var(--space-4);
-  font-size: calc(0.95rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.95rem * var(--font-scale, 1));
   line-height: 1.65;
 }
 
@@ -401,7 +401,7 @@
 
 .essay-answer-wrap {
   position: relative;
-  font-size: calc(0.98rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.98rem * var(--font-scale, 1));
   line-height: 1.72;
   color: var(--text);
 }
@@ -545,7 +545,7 @@
 
 .essay-step-body {
   line-height: 1.68;
-  font-size: calc(0.96rem * var(--quiz-font-scale, 1));
+  font-size: calc(0.96rem * var(--font-scale, 1));
 }
 
 .essay-step-locked-hint {
@@ -667,7 +667,7 @@
 
 .essay-exam-prompt {
   font-family: 'Lora', Georgia, serif;
-  font-size: calc(1.04rem * var(--quiz-font-scale, 1));
+  font-size: calc(1.04rem * var(--font-scale, 1));
   line-height: 1.65;
   margin: 10px 0 12px;
 }
@@ -794,7 +794,7 @@
   display: none;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .essay-workspace-grid,
   .essay-compare-grid {
     grid-template-columns: 1fr;
@@ -809,172 +809,7 @@
   margin: 14mm 15mm 14mm 18mm;
 }
 
-@media print {
-  html,
-  body,
-  [data-theme="dark"] {
-    background: #ffffff !important;
-    color: #000000 !important;
-    color-scheme: light !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    width: auto !important;
-    height: auto !important;
-    min-height: 0 !important;
-    overflow: visible !important;
-    box-shadow: none !important;
-  }
 
-  /* Completely remove web app chrome from print layout flow (fixes dark blank pages 2–3 & stray borders) */
-  body.is-printing-exam > :not(#essayPrintSheet) {
-    display: none !important;
-  }
-
-  body.is-printing-exam #essayPrintSheet {
-    display: block !important;
-    position: static !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    color: #000000 !important;
-    font-family: "Times New Roman", "Lora", Georgia, serif !important;
-    font-size: 12pt !important;
-    line-height: 1.42 !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  .print-header-grid {
-    display: grid !important;
-    grid-template-columns: 47% 53% !important;
-    align-items: start !important;
-    gap: 8pt !important;
-    text-align: center !important;
-    margin-bottom: 6pt !important;
-  }
-
-  .print-org {
-    width: 100% !important;
-  }
-  .print-org-top {
-    font-size: 10pt !important;
-    font-weight: 400 !important;
-    letter-spacing: 0.01em;
-  }
-  .print-org-main {
-    font-weight: 700 !important;
-    font-size: 10.5pt !important;
-    white-space: nowrap !important;
-    margin-top: 1pt;
-  }
-  .print-org-sub {
-    font-weight: 700 !important;
-    font-size: 10.5pt !important;
-    margin-top: 1pt;
-  }
-  .print-org-line {
-    width: 44% !important;
-    height: 0 !important;
-    border-bottom: 1pt solid #000000 !important;
-    margin: 3pt auto 0 !important;
-  }
-
-  .print-exam-meta {
-    width: 100% !important;
-  }
-  .print-exam-title {
-    font-weight: 700 !important;
-    font-size: 12.5pt !important;
-    letter-spacing: 0.02em;
-  }
-  .print-exam-course {
-    font-weight: 700 !important;
-    font-size: 11pt !important;
-    margin-top: 2pt !important;
-  }
-  .print-exam-code {
-    font-size: 10pt !important;
-    margin-top: 2pt !important;
-  }
-  .print-exam-time {
-    font-size: 10pt !important;
-    margin-top: 2pt !important;
-  }
-
-  .print-rule {
-    border: 0 !important;
-    border-top: 1.2pt solid #000000 !important;
-    margin: 7pt 0 10pt !important;
-  }
-
-  .print-part-title {
-    font-weight: 700 !important;
-    margin: 10pt 0 5pt !important;
-    text-transform: uppercase !important;
-    font-size: 11.5pt !important;
-    break-after: avoid !important;
-    page-break-after: avoid !important;
-  }
-
-  .print-question {
-    margin-bottom: 7pt !important;
-    text-align: justify !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-
-  .print-q-statement {
-    margin-top: 4pt !important;
-    text-align: justify !important;
-  }
-
-  #essayPrintSheet .essay-figure-box {
-    max-width: 134mm !important;
-    margin: 7pt auto 2pt !important;
-    padding: 4pt 0 0 !important;
-    background: #ffffff !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    text-align: center !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-
-  #essayPrintSheet .essay-figure-box img {
-    max-height: 54mm !important;
-    width: auto !important;
-    max-width: 100% !important;
-    margin: 0 auto !important;
-    display: block !important;
-  }
-
-  #essayPrintSheet .essay-figure-box figcaption {
-    margin-top: 4pt !important;
-    font-size: 10.5pt !important;
-    line-height: 1.35 !important;
-    color: #222222 !important;
-    font-style: italic !important;
-  }
-
-  .print-footer-note {
-    margin-top: 12pt !important;
-    text-align: center !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-  .print-end-mark {
-    font-style: italic !important;
-    font-weight: 700 !important;
-    font-size: 11pt !important;
-    margin-bottom: 2pt !important;
-  }
-  .print-end-rule {
-    font-size: 10.5pt !important;
-    font-style: italic !important;
-  }
-}
 
 
 /* Balanced 3 x 2 editorial grid for 6-chapter subjects (PPDH Toán 01) */
@@ -1156,7 +991,7 @@
   overflow-x: auto;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .essay-dlg-row {
     grid-template-columns: 36px minmax(0, 1fr);
     gap: 8px;
