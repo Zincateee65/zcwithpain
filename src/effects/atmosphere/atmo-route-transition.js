@@ -858,9 +858,9 @@
     var neb = makeOffscreen(w, h);
     var nx = neb.getContext('2d');
     var clouds = [
-      { x: 220, y: 180, rx: 240, ry: 120, rot: -0.28, rgb: '108, 92, 231', a: 0.28 },
+      { x: 220, y: 180, rx: 240, ry: 120, rot: -0.28, rgb: '54, 95, 117', a: 0.28 },
       { x: 580, y: 270, rx: 260, ry: 135, rot: 0.22, rgb: '40, 178, 164', a: 0.22 },
-      { x: 430, y: 390, rx: 220, ry: 95, rot: -0.14, rgb: '140, 108, 240', a: 0.20 },
+      { x: 430, y: 390, rx: 220, ry: 95, rot: -0.14, rgb: '78, 120, 144', a: 0.20 },
       { x: 700, y: 110, rx: 180, ry: 95, rot: -0.35, rgb: '56, 152, 224', a: 0.18 }
     ];
     for (i = 0; i < clouds.length; i++) {
@@ -889,16 +889,16 @@
     cx.save();
     cx.translate(128, 122);
     cx.rotate(-0.24);
-    cx.strokeStyle = 'rgba(196, 181, 253, 0.28)';
+    cx.strokeStyle = 'rgba(189, 210, 223, 0.28)';
     cx.lineWidth = 2.4;
     cx.beginPath(); cx.ellipse(0, 0, 34, 8.5, 0, 0, TWO_PI); cx.stroke();
     var satG = cx.createRadialGradient(-4, -4, 1, 0, 0, 15);
-    satG.addColorStop(0, '#c8d0ee');
-    satG.addColorStop(0.65, '#4c4f78');
-    satG.addColorStop(1, '#191a2e');
+    satG.addColorStop(0, '#b8cbd8');
+    satG.addColorStop(0.65, '#465e70');
+    satG.addColorStop(1, '#19232c');
     cx.fillStyle = satG;
     cx.beginPath(); cx.arc(0, 0, 13.5, 0, TWO_PI); cx.fill();
-    cx.strokeStyle = 'rgba(220, 226, 252, 0.34)';
+    cx.strokeStyle = 'rgba(210, 224, 234, 0.34)';
     cx.lineWidth = 1.6;
     cx.beginPath(); cx.ellipse(0, 0, 34, 8.5, 0, 0.05, Math.PI - 0.05); cx.stroke();
     cx.restore();
@@ -919,7 +919,7 @@
       { pts: [[518, 146], [576, 118], [626, 158], [602, 214], [542, 206]], reticle: 2 },
       { pts: [[364, 386], [428, 352], [492, 378], [552, 336]], reticle: 1 }
     ];
-    cx.strokeStyle = 'rgba(202, 208, 246, 0.24)';
+    cx.strokeStyle = 'rgba(192, 210, 222, 0.24)';
     cx.lineWidth = 0.9;
     cx.lineCap = 'round';
     for (i = 0; i < constellations.length; i++) {
@@ -931,20 +931,20 @@
       for (var q = 0; q < con.pts.length; q++) {
         var nxP = con.pts[q][0], nyP = con.pts[q][1];
         if (q === con.reticle) {
-          cx.strokeStyle = 'rgba(138, 242, 212, 0.34)';
+          cx.strokeStyle = 'rgba(142, 198, 176, 0.34)';
           cx.lineWidth = 0.85;
           cx.beginPath(); cx.arc(nxP, nyP, 8.5, 0, TWO_PI); cx.stroke();
-          cx.strokeStyle = 'rgba(202, 208, 246, 0.24)';
+          cx.strokeStyle = 'rgba(192, 210, 222, 0.24)';
           cx.lineWidth = 0.9;
         }
-        cx.fillStyle = q === con.reticle ? '#a7f3d0' : '#eef1fa';
+        cx.fillStyle = q === con.reticle ? '#a8d5c2' : '#e4e9ed';
         cx.beginPath(); cx.arc(nxP, nyP, q === con.reticle ? 2.4 : 1.7, 0, TWO_PI); cx.fill();
       }
     }
 
     // 4. ~190 deterministic multi-magnitude stars
     var rng = makeRng(9107);
-    var starPalette = ['#eef1fa', '#c4b5fd', '#8ef5d4', '#bae6fd'];
+    var starPalette = ['#e4e9ed', '#bdd2df', '#98cdb6', '#bae6fd'];
     for (i = 0; i < 190; i++) {
       var sx = rng() * w;
       var sy = rng() * h;
@@ -965,8 +965,8 @@
       var hx = heroes[i][0], hy = heroes[i][1], hSz = heroes[i][2];
       var hg = cx.createRadialGradient(hx, hy, 0, hx, hy, hSz * 1.45);
       hg.addColorStop(0, 'rgba(255,255,255,0.72)');
-      hg.addColorStop(0.4, i % 2 === 0 ? 'rgba(196,181,253,0.28)' : 'rgba(110,236,202,0.28)');
-      hg.addColorStop(1, 'rgba(108,92,231,0)');
+      hg.addColorStop(0.4, i % 2 === 0 ? 'rgba(189,210,223,0.28)' : 'rgba(124,194,164,0.28)');
+      hg.addColorStop(1, 'rgba(54,95,117,0)');
       cx.fillStyle = hg;
       cx.beginPath(); cx.arc(hx, hy, hSz * 1.45, 0, TWO_PI); cx.fill();
       cx.fillStyle = '#ffffff';
@@ -993,9 +993,9 @@
 
     // 3 sunlit sublimation gas-jet plumes erupting from active leading fissures
     var jets = [
-      { x0: 14, y0: -22, x1: 52, y1: -44, w: 7, c0: 'rgba(110, 240, 212, 0.78)', c1: 'rgba(164, 152, 248, 0.28)' },
-      { x0: -12, y0: -28, x1: -46, y1: -50, w: 6, c0: 'rgba(218, 236, 255, 0.68)', c1: 'rgba(110, 231, 192, 0.24)' },
-      { x0: 32, y0: -4, x1: 58, y1: -16, w: 5, c0: 'rgba(196, 181, 253, 0.62)', c1: 'rgba(56, 174, 236, 0.16)' }
+      { x0: 14, y0: -22, x1: 52, y1: -44, w: 7, c0: 'rgba(124, 194, 164, 0.78)', c1: 'rgba(127, 161, 179, 0.28)' },
+      { x0: -12, y0: -28, x1: -46, y1: -50, w: 6, c0: 'rgba(218, 236, 255, 0.68)', c1: 'rgba(124, 194, 162, 0.24)' },
+      { x0: 32, y0: -4, x1: 58, y1: -16, w: 5, c0: 'rgba(189, 210, 223, 0.62)', c1: 'rgba(104, 152, 176, 0.16)' }
     ];
     var i;
     for (i = 0; i < jets.length; i++) {
@@ -1006,7 +1006,7 @@
       var jg = cx.createLinearGradient(jt.x0, jt.y0, jt.x1, jt.y1);
       jg.addColorStop(0, jt.c0);
       jg.addColorStop(0.5, jt.c1);
-      jg.addColorStop(1, 'rgba(108, 92, 231, 0)');
+      jg.addColorStop(1, 'rgba(54, 95, 117, 0)');
       cx.fillStyle = jg;
       cx.beginPath();
       cx.moveTo(jt.x0 - pnx * 1.6, jt.y0 - pny * 1.6);
@@ -1026,33 +1026,33 @@
     cx.moveTo(outer[0][0], outer[0][1]);
     for (i = 1; i < outer.length; i++) cx.lineTo(outer[i][0], outer[i][1]);
     cx.closePath();
-    cx.fillStyle = '#0e0f1a';
+    cx.fillStyle = '#11171d';
     cx.fill();
 
     // 22 crystalline shading facets (sunlit upper silver -> lavender mid -> deep obsidian)
     var facets = [
-      { pts: [[-40,-14],[-30,-34],[-18,-18]], fill: '#8894c2' },
-      { pts: [[-30,-34],[-10,-44],[-12,-20],[-18,-18]], fill: '#c8d2f4' },
-      { pts: [[-10,-44],[12,-41],[6,-18],[-12,-20]], fill: '#eef2ff' },
-      { pts: [[12,-41],[29,-28],[18,-14],[6,-18]], fill: '#dce4fc' },
-      { pts: [[29,-28],[41,-10],[22,-4],[18,-14]], fill: '#aeb9e8' },
-      { pts: [[41,-10],[43,8],[26,6],[22,-4]], fill: '#6c74a6' },
-      { pts: [[-40,-14],[-18,-18],[-24,0],[-43,-2]], fill: '#575e8a' },
-      { pts: [[-18,-18],[-12,-20],[-4,-4],[-24,0]], fill: '#9ca6d8' },
-      { pts: [[-12,-20],[6,-18],[8,-2],[-4,-4]], fill: '#d2dcf8' },
-      { pts: [[6,-18],[18,-14],[22,-4],[8,-2]], fill: '#a5afe0' },
-      { pts: [[-43,-2],[-24,0],[-26,16],[-40,14]], fill: '#3a3d60' },
-      { pts: [[-24,0],[-4,-4],[-6,12],[-26,16]], fill: '#4e527b' },
-      { pts: [[-4,-4],[8,-2],[10,14],[-6,12]], fill: '#7c86ba' },
-      { pts: [[8,-2],[22,-4],[26,6],[10,14]], fill: '#646b9a' },
-      { pts: [[22,-4],[43,8],[34,26],[26,6]], fill: '#2c2f4a' },
-      { pts: [[26,6],[34,26],[18,24],[10,14]], fill: '#23253c' },
-      { pts: [[-40,14],[-26,16],[-26,31]], fill: '#24263e' },
-      { pts: [[-26,16],[-6,12],[-10,28],[-26,31]], fill: '#1a1c30' },
-      { pts: [[-6,12],[10,14],[4,30],[-10,28]], fill: '#1e2036' },
-      { pts: [[10,14],[18,24],[16,37],[4,30]], fill: '#151624' },
-      { pts: [[-26,31],[-10,28],[-4,41]], fill: '#11121e' },
-      { pts: [[-10,28],[4,30],[16,37],[-4,41]], fill: '#0e0f1a' }
+      { pts: [[-40,-14],[-30,-34],[-18,-18]], fill: '#728ea3' },
+      { pts: [[-30,-34],[-10,-44],[-12,-20],[-18,-18]], fill: '#bdd0de' },
+      { pts: [[-10,-44],[12,-41],[6,-18],[-12,-20]], fill: '#e8eff4' },
+      { pts: [[12,-41],[29,-28],[18,-14],[6,-18]], fill: '#d5e2eb' },
+      { pts: [[29,-28],[41,-10],[22,-4],[18,-14]], fill: '#93aec1' },
+      { pts: [[41,-10],[43,8],[26,6],[22,-4]], fill: '#5d788c' },
+      { pts: [[-40,-14],[-18,-18],[-24,0],[-43,-2]], fill: '#4e6678' },
+      { pts: [[-18,-18],[-12,-20],[-4,-4],[-24,0]], fill: '#819db2' },
+      { pts: [[-12,-20],[6,-18],[8,-2],[-4,-4]], fill: '#cbdbe5' },
+      { pts: [[6,-18],[18,-14],[22,-4],[8,-2]], fill: '#8aa6ba' },
+      { pts: [[-43,-2],[-24,0],[-26,16],[-40,14]], fill: '#394f60' },
+      { pts: [[-24,0],[-4,-4],[-6,12],[-26,16]], fill: '#496173' },
+      { pts: [[-4,-4],[8,-2],[10,14],[-6,12]], fill: '#69859a' },
+      { pts: [[8,-2],[22,-4],[26,6],[10,14]], fill: '#567084' },
+      { pts: [[22,-4],[43,8],[34,26],[26,6]], fill: '#2c3c4b' },
+      { pts: [[26,6],[34,26],[18,24],[10,14]], fill: '#253340' },
+      { pts: [[-40,14],[-26,16],[-26,31]], fill: '#263340' },
+      { pts: [[-26,16],[-6,12],[-10,28],[-26,31]], fill: '#1b252f' },
+      { pts: [[-6,12],[10,14],[4,30],[-10,28]], fill: '#212d39' },
+      { pts: [[10,14],[18,24],[16,37],[4,30]], fill: '#182129' },
+      { pts: [[-26,31],[-10,28],[-4,41]], fill: '#141b22' },
+      { pts: [[-10,28],[4,30],[16,37],[-4,41]], fill: '#11171d' }
     ];
     for (i = 0; i < facets.length; i++) {
       var fp = facets[i].pts;
@@ -1079,7 +1079,7 @@
       cx.beginPath();
       cx.ellipse(cObj[0], cObj[1], cObj[2], cObj[3], cObj[4], 0, TWO_PI);
       cx.fill();
-      cx.strokeStyle = 'rgba(226, 232, 255, 0.38)';
+      cx.strokeStyle = 'rgba(218, 230, 238, 0.38)';
       cx.lineWidth = 0.65;
       cx.beginPath();
       cx.ellipse(cObj[0] + 0.35, cObj[1] - 0.3, cObj[2] * 0.90, cObj[3] * 0.85, cObj[4], Math.PI * 0.92, Math.PI * 1.98);
@@ -1097,7 +1097,7 @@
     cx.stroke();
 
     // Branching emerald-mint & astral-violet luminous fracture veins + hot-spots
-    cx.strokeStyle = 'rgba(110, 238, 206, 0.78)';
+    cx.strokeStyle = 'rgba(124, 194, 164, 0.78)';
     cx.lineWidth = 1.05;
     cx.beginPath();
     cx.moveTo(-12, -20); cx.lineTo(-10, -42);
@@ -1105,7 +1105,7 @@
     cx.moveTo(6, -18); cx.lineTo(8, -2);
     cx.stroke();
 
-    cx.strokeStyle = 'rgba(196, 181, 253, 0.70)';
+    cx.strokeStyle = 'rgba(189, 210, 223, 0.70)';
     cx.lineWidth = 0.95;
     cx.beginPath();
     cx.moveTo(-4, -4); cx.lineTo(8, -2); cx.lineTo(10, 14);
@@ -1113,7 +1113,7 @@
     cx.moveTo(-12, -20); cx.lineTo(-18, -18);
     cx.stroke();
 
-    var hotspots = [[6, -18, 2.2, '#e6fff7'], [8, -2, 1.9, '#ede9fe'], [-12, -20, 1.8, '#a7f3d0']];
+    var hotspots = [[6, -18, 2.2, '#e8f3ee'], [8, -2, 1.9, '#e4edf3'], [-12, -20, 1.8, '#a8d5c2']];
     for (i = 0; i < hotspots.length; i++) {
       cx.fillStyle = hotspots[i][3];
       cx.beginPath(); cx.arc(hotspots[i][0], hotspots[i][1], hotspots[i][2], 0, TWO_PI); cx.fill();
@@ -1145,8 +1145,8 @@
     var cmg = cx.createRadialGradient(156, 140, 10, 200, 140, 210);
     cmg.addColorStop(0.00, 'rgba(255, 255, 255, 0.96)');
     cmg.addColorStop(0.18, 'rgba(130, 248, 218, 0.78)');
-    cmg.addColorStop(0.42, 'rgba(164, 152, 248, 0.42)');
-    cmg.addColorStop(0.74, 'rgba(66, 56, 128, 0.16)');
+    cmg.addColorStop(0.42, 'rgba(127, 161, 179, 0.42)');
+    cmg.addColorStop(0.74, 'rgba(48, 76, 96, 0.16)');
     cmg.addColorStop(1.00, 'rgba(9, 9, 15, 0)');
     cx.fillStyle = cmg;
     cx.fillRect(0, 0, 440, 280);
@@ -1156,8 +1156,8 @@
     var bowOuter = cx.createLinearGradient(74, 140, 390, 140);
     bowOuter.addColorStop(0.00, 'rgba(244, 255, 252, 0.92)');
     bowOuter.addColorStop(0.28, 'rgba(92, 236, 204, 0.56)');
-    bowOuter.addColorStop(0.66, 'rgba(148, 128, 246, 0.24)');
-    bowOuter.addColorStop(1.00, 'rgba(108, 92, 231, 0)');
+    bowOuter.addColorStop(0.66, 'rgba(96, 138, 162, 0.24)');
+    bowOuter.addColorStop(1.00, 'rgba(54, 95, 117, 0)');
     cx.strokeStyle = bowOuter;
     cx.lineWidth = 10;
     cx.lineCap = 'round';
@@ -1170,7 +1170,7 @@
     var bowInner = cx.createLinearGradient(96, 140, 326, 140);
     bowInner.addColorStop(0.00, 'rgba(255, 255, 255, 0.94)');
     bowInner.addColorStop(0.35, 'rgba(176, 252, 234, 0.62)');
-    bowInner.addColorStop(1.00, 'rgba(196, 181, 253, 0)');
+    bowInner.addColorStop(1.00, 'rgba(189, 210, 223, 0)');
     cx.strokeStyle = bowInner;
     cx.lineWidth = 3.2;
     cx.beginPath();
@@ -1212,7 +1212,7 @@
     cx.moveTo(pts[0][0], pts[0][1]);
     for (var i = 1; i < pts.length; i++) cx.lineTo(pts[i][0], pts[i][1]);
     cx.closePath();
-    cx.fillStyle = isMint ? '#b8f0e2' : (isSilver ? '#e4e8fa' : '#d2d8f8');
+    cx.fillStyle = isMint ? '#b8f0e2' : (isSilver ? '#dce6ed' : '#cad8e3');
     cx.fill();
     // Mid-facet plane
     cx.beginPath();
@@ -1229,7 +1229,7 @@
     cx.lineTo(pts[3][0], pts[3][1]);
     cx.lineTo(0, 1);
     cx.closePath();
-    cx.fillStyle = isMint ? '#27505c' : '#3a3868';
+    cx.fillStyle = isMint ? '#27505c' : '#364d5e';
     cx.fill();
     // Crisp bright ridge highlight
     cx.strokeStyle = 'rgba(250, 252, 255, 0.86)';
@@ -1251,7 +1251,7 @@
     var ribbons = [
       { cy: 0.44, amp: 34, cycles: 1.15, phase: 0.6, up: 120, dn: 44, rgb: '124, 92, 236', a: 0.46 },
       { cy: 0.56, amp: 38, cycles: 1.24, phase: 1.4, up: 138, dn: 52, rgb: '40, 218, 174', a: 0.52 },
-      { cy: 0.52, amp: 30, cycles: 1.08, phase: 2.2, up: 94,  dn: 34, rgb: '56, 174, 236', a: 0.44 },
+      { cy: 0.52, amp: 30, cycles: 1.08, phase: 2.2, up: 94,  dn: 34, rgb: '104, 152, 176', a: 0.44 },
       { cy: 0.58, amp: 26, cycles: 1.32, phase: 1.8, up: 46,  dn: 20, rgb: '186, 255, 234', a: 0.32 }
     ];
     var steps = 56;
@@ -1339,8 +1339,8 @@
     spDustPuff = makeOffscreen(128, 128);
     var dpCtx = spDustPuff.getContext('2d');
     var dpg = dpCtx.createRadialGradient(64, 64, 6, 64, 64, 62);
-    dpg.addColorStop(0, 'rgba(186, 178, 242, 0.42)');
-    dpg.addColorStop(0.42, 'rgba(68, 56, 124, 0.44)');
+    dpg.addColorStop(0, 'rgba(164, 190, 206, 0.42)');
+    dpg.addColorStop(0.42, 'rgba(50, 78, 98, 0.44)');
     dpg.addColorStop(0.76, 'rgba(20, 20, 38, 0.24)');
     dpg.addColorStop(1, 'rgba(7, 7, 13, 0)');
     dpCtx.fillStyle = dpg;
@@ -1352,15 +1352,15 @@
     ];
     spCosmicVeil = buildCosmicVeil();
     spAuroraSilk = buildAuroraSilkCurtain(760, 420);
-    spStarSparkleViolet = buildStarSparkleSprite('196, 181, 253');
-    spStarSparkleMint = buildStarSparkleSprite('110, 236, 202');
+    spStarSparkleViolet = buildStarSparkleSprite('189, 210, 223');
+    spStarSparkleMint = buildStarSparkleSprite('124, 194, 164');
 
     // Crisp emerald-cyan -> white shooting meteor inside clipped Shadow Veil (220x28)
     spMeteorShoot = makeOffscreen(220, 28);
     var ssCtx = spMeteorShoot.getContext('2d');
     var ssg = ssCtx.createLinearGradient(8, 14, 204, 14);
-    ssg.addColorStop(0.00, 'rgba(140, 108, 240, 0)');
-    ssg.addColorStop(0.38, 'rgba(56, 174, 236, 0.42)');
+    ssg.addColorStop(0.00, 'rgba(78, 120, 144, 0)');
+    ssg.addColorStop(0.38, 'rgba(104, 152, 176, 0.42)');
     ssg.addColorStop(0.84, 'rgba(64, 234, 182, 0.90)');
     ssg.addColorStop(1.00, 'rgba(255, 255, 255, 1)');
     ssCtx.strokeStyle = ssg;
@@ -1373,7 +1373,7 @@
     var shg = ssCtx.createRadialGradient(204, 14, 0, 204, 14, 13);
     shg.addColorStop(0, 'rgba(255, 255, 255, 1)');
     shg.addColorStop(0.36, 'rgba(130, 248, 218, 0.76)');
-    shg.addColorStop(1, 'rgba(140, 108, 240, 0)');
+    shg.addColorStop(1, 'rgba(78, 120, 144, 0)');
     ssCtx.fillStyle = shg;
     ssCtx.beginPath();
     ssCtx.arc(204, 14, 13, 0, TWO_PI);
@@ -2092,7 +2092,7 @@
       if (sk.y < -60) sk.y += h + 120;
       else if (sk.y > h + 60) sk.y -= h + 120;
       targetCtx.globalAlpha = speedAlpha;
-      targetCtx.strokeStyle = i % 3 === 0 ? '#c4b5fd' : '#e4e8f7';
+      targetCtx.strokeStyle = i % 3 === 0 ? '#bdd2df' : '#dce6ed';
       targetCtx.lineWidth = sk.layer === 0 ? 1.0 : 1.55;
       targetCtx.beginPath();
       targetCtx.moveTo(sk.x, sk.y);
@@ -2156,10 +2156,10 @@
     // 3. LAYER 2: Broad curved DUST TAIL ribbon (obsidian-lavender-silver smoke)
     buildCometRibbonPolygon(targetCtx, tl.headU, tl.tailEndU, dustTaperW, dir, w, h, -diag * 0.025 * dir, 0, 0);
     var dustGrad = targetCtx.createLinearGradient(ptTail.x, ptTail.y, ptHead.x, ptHead.y);
-    dustGrad.addColorStop(0.00, 'rgba(34, 32, 62, 0.0)');
-    dustGrad.addColorStop(0.24, 'rgba(62, 54, 114, 0.28)');
-    dustGrad.addColorStop(0.62, 'rgba(136, 126, 208, 0.44)');
-    dustGrad.addColorStop(0.90, 'rgba(196, 188, 246, 0.64)');
+    dustGrad.addColorStop(0.00, 'rgba(26, 36, 46, 0.0)');
+    dustGrad.addColorStop(0.24, 'rgba(44, 68, 86, 0.28)');
+    dustGrad.addColorStop(0.62, 'rgba(127, 161, 179, 0.44)');
+    dustGrad.addColorStop(0.90, 'rgba(184, 206, 220, 0.64)');
     dustGrad.addColorStop(1.00, 'rgba(236, 242, 255, 0.84)');
     targetCtx.globalAlpha = resA;
     targetCtx.fillStyle = dustGrad;
@@ -2200,14 +2200,14 @@
       var curveOff = diag * spc.bow * dir + diag * 0.04 * spc.offMult;
       var ig = targetCtx.createLinearGradient(ptTail.x, ptTail.y, ptHead.x, ptHead.y);
       if (spc.tint === 'emerald') {
-        ig.addColorStop(0.00, 'rgba(40, 214, 178, 0)');
-        ig.addColorStop(0.32, 'rgba(56, 174, 236, 0.28)');
+        ig.addColorStop(0.00, 'rgba(110, 174, 156, 0)');
+        ig.addColorStop(0.32, 'rgba(104, 152, 176, 0.28)');
         ig.addColorStop(0.72, 'rgba(110, 240, 208, 0.78)');
         ig.addColorStop(1.00, 'rgba(244, 255, 252, 0.98)');
       } else if (spc.tint === 'violet') {
-        ig.addColorStop(0.00, 'rgba(108, 92, 231, 0)');
-        ig.addColorStop(0.32, 'rgba(156, 138, 245, 0.28)');
-        ig.addColorStop(0.74, 'rgba(196, 181, 253, 0.72)');
+        ig.addColorStop(0.00, 'rgba(54, 95, 117, 0)');
+        ig.addColorStop(0.32, 'rgba(114, 152, 174, 0.28)');
+        ig.addColorStop(0.74, 'rgba(189, 210, 223, 0.72)');
         ig.addColorStop(1.00, 'rgba(248, 246, 255, 0.96)');
       } else if (spc.tint === 'cyan') {
         ig.addColorStop(0.00, 'rgba(56, 182, 236, 0)');
@@ -2215,8 +2215,8 @@
         ig.addColorStop(0.78, 'rgba(176, 236, 255, 0.76)');
         ig.addColorStop(1.00, 'rgba(248, 253, 255, 0.96)');
       } else {
-        ig.addColorStop(0.00, 'rgba(196, 204, 236, 0)');
-        ig.addColorStop(0.45, 'rgba(224, 230, 252, 0.38)');
+        ig.addColorStop(0.00, 'rgba(186, 204, 218, 0)');
+        ig.addColorStop(0.45, 'rgba(214, 226, 236, 0.38)');
         ig.addColorStop(0.86, 'rgba(246, 248, 255, 0.86)');
         ig.addColorStop(1.00, 'rgba(255, 255, 255, 1.0)');
       }
@@ -2261,7 +2261,7 @@
         targetCtx.drawImage(dm.kind === 0 ? spStarSparkleViolet : spStarSparkleMint, mx - spSz * 0.5, my - spSz * 0.5, spSz, spSz);
       } else {
         targetCtx.globalAlpha = dm.alpha * resA;
-        targetCtx.fillStyle = dm.kind === 2 ? '#c4b5fd' : (dm.kind === 3 ? '#6ee7c0' : '#eef0fa');
+        targetCtx.fillStyle = dm.kind === 2 ? '#bdd2df' : (dm.kind === 3 ? '#7cc2a4' : '#e4e9ed');
         targetCtx.beginPath();
         targetCtx.arc(mx, my, dm.r * (0.65 + 0.55 * Math.min(1, tl.flare)), 0, TWO_PI);
         targetCtx.fill();
@@ -2327,7 +2327,7 @@
       var tx = sx - ptTmp.ux * sh.trail * sScale;
       var ty = sy - ptTmp.uy * sh.trail * sScale;
       targetCtx.globalAlpha = a * 0.30;
-      targetCtx.strokeStyle = sh.spriteIdx % 2 === 0 ? '#a89eff' : '#6ee7c0';
+      targetCtx.strokeStyle = sh.spriteIdx % 2 === 0 ? '#7fa1b3' : '#7cc2a4';
       targetCtx.lineWidth = layerIdx === 2 ? 5.2 : 3.2;
       targetCtx.beginPath(); targetCtx.moveTo(sx, sy); targetCtx.lineTo(tx, ty); targetCtx.stroke();
 

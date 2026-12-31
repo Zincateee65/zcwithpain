@@ -131,18 +131,18 @@
       card.style.setProperty('--topic-bar', t.colorVar || t.color);
 
       const top = el('div', 'topic-card-top');
-      const left = el('div');
-      left.appendChild(el('div', 'topic-index', t.indexNum || ''));
-      const codeRow = el('div');
-      codeRow.appendChild(el('span', 'topic-code', t.code));
-      if (t.highDifficultyFocus) {
-        codeRow.appendChild(el('span', 'topic-focus-pill', `★ ${t.highDifficultyNote || 'Trọng tâm câu khó'}`));
-      }
-      left.appendChild(codeRow);
-      left.appendChild(el('h3', '', t.title));
-      top.appendChild(left);
+      const headId = el('div', 'topic-head-id');
+      headId.appendChild(el('div', 'topic-index', t.indexNum || ''));
+      headId.appendChild(el('span', 'topic-code', t.code));
+      top.appendChild(headId);
       top.appendChild(el('span', 'topic-weight', t.examRangeLabel || `${t.examCount} ${cfg.unitLabel} • ${formatScore(t.examPoints)}đ`));
       card.appendChild(top);
+      if (t.highDifficultyFocus) {
+        const focusRow = el('div', 'topic-focus-row');
+        focusRow.appendChild(el('span', 'topic-focus-pill', `★ ${t.highDifficultyNote || 'Trọng tâm câu khó'}`));
+        card.appendChild(focusRow);
+      }
+      card.appendChild(el('h3', 'topic-title', t.title));
 
       const progBox = el('div', 'topic-progress-box');
       const metrics = el('div', 'topic-metrics');

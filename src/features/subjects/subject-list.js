@@ -246,7 +246,7 @@
         track.setAttribute('aria-valuenow', String(essaySum.masteredCount));
         const fill = el('div', 'progress-fill');
         fill.style.width = `${pct}%`;
-        fill.style.background = subj.accentVar || subj.accent;
+        fill.style.setProperty('--progress-accent', subj.accentVar || subj.accent);
         track.appendChild(fill);
         progWrap.appendChild(track);
         card.appendChild(progWrap);
@@ -277,7 +277,7 @@
         track.setAttribute('aria-valuenow', String(mpSum.masteredEx));
         const fill = el('div', 'progress-fill');
         fill.style.width = `${pct}%`;
-        fill.style.background = subj.accentVar || subj.accent;
+        fill.style.setProperty('--progress-accent', subj.accentVar || subj.accent);
         track.appendChild(fill);
         progWrap.appendChild(track);
         card.appendChild(progWrap);
@@ -317,7 +317,7 @@
         track.setAttribute('aria-valuenow', String(done));
         const fill = el('div', 'progress-fill');
         fill.style.width = `${pct}%`;
-        fill.style.background = subj.accentVar || subj.accent;
+        fill.style.setProperty('--progress-accent', subj.accentVar || subj.accent);
         track.appendChild(fill);
         progWrap.appendChild(track);
         card.appendChild(progWrap);

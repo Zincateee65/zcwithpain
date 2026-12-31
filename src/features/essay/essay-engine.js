@@ -713,22 +713,20 @@
       return `
         <article class="topic-card" style="--topic-bar:${ch.colorVar || ch.color}">
           <div class="topic-card-top">
-            <div>
+            <div class="topic-head-id">
               <div class="topic-index">${escapeHtml(ch.indexNum || String(chNum).padStart(2, '0'))}</div>
-              <div>
-                <span class="topic-code">${escapeHtml(ch.code)}</span>
-              </div>
-              <h3>${escapeHtml(ch.title)}</h3>
+              <span class="topic-code">${escapeHtml(ch.code)}</span>
             </div>
             <span class="topic-weight">${escapeHtml(ch.weightLabel || `${chQs.length} câu`)}</span>
           </div>
+          <h3 class="topic-title">${escapeHtml(ch.title)}</h3>
           <div class="topic-progress-box">
             <div class="topic-metrics" style="margin-bottom:6px;">
               <span>Đã vững: ${chMast}/${chQs.length} (${pct}%)</span>
               <span>Nhớ khung: ${chFrame}</span>
             </div>
             <div class="progress-track" role="progressbar" aria-label="Tiến độ ${escapeHtml(ch.code)}" aria-valuemin="0" aria-valuemax="${chQs.length}" aria-valuenow="${chMast}">
-              <div class="progress-fill" style="width:${pct}%;background:${ch.colorVar || ch.color}"></div>
+              <div class="progress-fill" style="width:${pct}%"></div>
             </div>
           </div>
           <div class="topic-card-footer">

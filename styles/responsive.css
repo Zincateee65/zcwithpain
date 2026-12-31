@@ -1,13 +1,28 @@
 /* Zincate Responsive Breakpoints, Fluid Font Scaling & Scrollbar Polish */
 /* ==================== RESPONSIVE ==================== */
-@media (max-width: 1260px) and (min-width: 1121px) {
+@media (max-width: 1380px) and (min-width: 1121px) {
   .brand-sub {
-    max-width: 135px;
+    max-width: 130px;
+  }
+  .topbar-inner {
+    gap: 6px;
   }
   .nav-btn {
-    padding: var(--space-2) 8px;
-    font-size: 0.84rem;
+    padding: var(--space-2) 7px;
+    font-size: 0.82rem;
+    gap: 4px;
+  }
+  .topbar-actions {
     gap: 5px;
+  }
+  .topbar-actions .icon-btn {
+    min-width: 38px;
+    min-height: 38px;
+  }
+  .font-controls .icon-btn {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 3px 5px;
   }
 }
 
@@ -40,7 +55,7 @@
   }
   .topics-grid,
   .exam-matrix-cards {
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
   }
   .topics-grid[data-count="5"],
   .exam-matrix-cards[data-count="5"] {
@@ -138,6 +153,7 @@
   }
   .hero-card,
   .panel,
+  .topic-card,
   .question-card,
   .review-item-card {
     padding: var(--space-4);

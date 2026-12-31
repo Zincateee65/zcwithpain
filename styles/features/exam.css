@@ -31,6 +31,8 @@
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-left: 4px solid var(--topic-bar, var(--primary));
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .matrix-mini-card strong {

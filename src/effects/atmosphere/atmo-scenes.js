@@ -93,9 +93,9 @@
 
     // Low open stone parapet overlooking distant valley (y = 265..286)
     var parapet = svgEl('g', { 'class': 'atmo-parapet' }, g);
-    var coping = isDark ? '#262a3e' : '#89a3a3';
-    var copingHi = isDark ? '#a9a2d8' : '#d9e5e4';
-    var railBody = isDark ? '#141622' : '#6c8888';
+    var coping = isDark ? '#283644' : '#89a3a3';
+    var copingHi = isDark ? '#84a2b4' : '#d9e5e4';
+    var railBody = isDark ? '#172028' : '#6c8888';
 
     svgEl('rect', {
       x: '480', y: '279', width: '752', height: '8',
@@ -153,8 +153,8 @@
     } else {
       svgEl('ellipse', {
         cx: '965', cy: '326', rx: '275', ry: '34',
-        fill: '#10111c', 'fill-opacity': '0.42',
-        stroke: '#9b96c8', 'stroke-width': '1.3', opacity: '0.46'
+        fill: '#131a21', 'fill-opacity': '0.42',
+        stroke: '#7a98ab', 'stroke-width': '1.3', opacity: '0.46'
       }, floor);
       for (var d = 195; d <= 345; d += 15) {
         var rad = (d * Math.PI) / 180;
@@ -163,12 +163,12 @@
           y1: (326 + 32.8 * Math.sin(rad)).toFixed(1),
           x2: (965 + 275 * Math.cos(rad)).toFixed(1),
           y2: (326 + 34 * Math.sin(rad)).toFixed(1),
-          stroke: '#bfc6de',
+          stroke: '#a8bccb',
           'stroke-width': d % 45 === 0 ? '1.2' : '0.75',
           opacity: '0.48'
         }, floor);
       }
-      svgEl('ellipse', { cx: '945', cy: '322', rx: '140', ry: '16', fill: '#6c5ce7', opacity: '0.13' }, floor);
+      svgEl('ellipse', { cx: '945', cy: '322', rx: '140', ry: '16', fill: '#365f75', opacity: '0.13' }, floor);
       svgEl('ellipse', { cx: '742', cy: '326', rx: '78', ry: '12', fill: '#d99c4e', opacity: '0.15' }, floor);
       svgEl('ellipse', { cx: '1188', cy: '320', rx: '48', ry: '9', fill: '#d99c4e', opacity: '0.09' }, floor);
     }
@@ -202,11 +202,11 @@
       }, shutter);
       svgEl('path', {
         d: 'M 1030 -12 C 1108 18, 1178 68, 1236 148',
-        fill: 'none', stroke: '#9b96c8', 'stroke-width': '1.8', opacity: '0.68'
+        fill: 'none', stroke: '#7a98ab', 'stroke-width': '1.8', opacity: '0.68'
       }, shutter);
       svgEl('path', {
         d: 'M 1033 -12 C 1110 18, 1180 68, 1239 148',
-        fill: 'none', stroke: '#bfc6de', 'stroke-width': '0.9', opacity: '0.48'
+        fill: 'none', stroke: '#a8bccb', 'stroke-width': '0.9', opacity: '0.48'
       }, shutter);
       svgEl('path', {
         d: 'M 1110 -12 C 1164 20, 1212 62, 1256 124',
@@ -230,13 +230,13 @@
         d: 'M ' + topX.toFixed(1) + ' -14 Q ' + ((topX + pt[0]) * 0.5 - 8).toFixed(1) + ' ' +
            (pt[1] * 0.42).toFixed(1) + ' ' + pt[0].toFixed(1) + ' ' + pt[1].toFixed(1),
         fill: 'none',
-        stroke: isDark ? '#3a3e58' : '#587878',
+        stroke: isDark ? '#3a4e5e' : '#587878',
         'stroke-width': '2.0',
         opacity: isDark ? '0.62' : '0.56'
       }, ribs);
       svgEl('circle', {
         cx: pt[0].toFixed(1), cy: pt[1].toFixed(1), r: '2.6',
-        fill: isDark ? '#bfc6de' : '#dfe9e7',
+        fill: isDark ? '#a8bccb' : '#dfe9e7',
         stroke: isDark ? '#181a28' : '#426161', 'stroke-width': '0.9'
       }, ribs);
     }
@@ -245,20 +245,20 @@
     var arch = svgEl('g', { 'class': 'atmo-vault-arch' }, g);
     svgEl('path', {
       d: secondaryD, fill: 'none',
-      stroke: isDark ? '#1e2032' : '#6f8f8f', 'stroke-width': '3.5',
+      stroke: isDark ? '#212c38' : '#6f8f8f', 'stroke-width': '3.5',
       opacity: isDark ? '0.72' : '0.48'
     }, arch);
     svgEl('path', {
       d: primaryD, fill: 'none',
-      stroke: isDark ? '#0b0c14' : '#314f50', 'stroke-width': '11', 'stroke-linecap': 'round'
+      stroke: isDark ? '#0e141a' : '#314f50', 'stroke-width': '11', 'stroke-linecap': 'round'
     }, arch);
     svgEl('path', {
       d: primaryD, fill: 'none',
-      stroke: isDark ? '#262a3e' : '#4d7070', 'stroke-width': '7.2', 'stroke-linecap': 'round'
+      stroke: isDark ? '#283644' : '#4d7070', 'stroke-width': '7.2', 'stroke-linecap': 'round'
     }, arch);
     svgEl('path', {
       d: primaryD, fill: 'none',
-      stroke: isDark ? '#bfc6de' : '#e4eeec', 'stroke-width': '1.4',
+      stroke: isDark ? '#a8bccb' : '#e4eeec', 'stroke-width': '1.4',
       transform: 'translate(-1, -1.6)', opacity: isDark ? '0.72' : '0.78'
     }, arch);
 
@@ -266,7 +266,7 @@
     var pier = svgEl('g', { 'class': 'atmo-pier' }, g);
     svgEl('rect', {
       x: '1222', y: '140', width: '44', height: '224',
-      fill: isDark ? '#141522' : '#4a6869'
+      fill: isDark ? '#171f27' : '#4a6869'
     }, pier);
     svgEl('rect', {
       x: '1222', y: '140', width: '10', height: '224',
@@ -274,16 +274,16 @@
     }, pier);
     svgEl('line', {
       x1: '1222', y1: '140', x2: '1222', y2: '364',
-      stroke: isDark ? '#a99cf7' : '#d8e6e4', 'stroke-width': '1.1',
+      stroke: isDark ? '#7fa1b3' : '#d8e6e4', 'stroke-width': '1.1',
       opacity: isDark ? '0.46' : '0.68'
     }, pier);
     svgEl('polygon', {
       points: '1210,144 1264,144 1264,158 1222,158',
-      fill: isDark ? '#202234' : '#3a5758'
+      fill: isDark ? '#232f3b' : '#3a5758'
     }, pier);
     svgEl('line', {
       x1: '1210', y1: '145', x2: '1262', y2: '145',
-      stroke: isDark ? '#bfc6de' : '#c9dcdc', 'stroke-width': '1.1', opacity: '0.68'
+      stroke: isDark ? '#a8bccb' : '#c9dcdc', 'stroke-width': '1.1', opacity: '0.68'
     }, pier);
 
     // Crystal dewdrops along conservatory canopy arch rib (Light mode)
@@ -1095,16 +1095,16 @@
     var g = svgEl('g', { 'class': 'atmo-saturn', transform: 'translate(' + cx + ' ' + cy + ') rotate(-18)' }, parent);
     svgEl('path', {
       d: 'M ' + (-r * 2.2) + ' 0 A ' + (r * 2.2) + ' ' + (r * 0.56) + ' 0 0 1 ' + (r * 2.2) + ' 0',
-      fill: 'none', stroke: '#9b96c8', 'stroke-width': '1.8', opacity: '0.48'
+      fill: 'none', stroke: '#7a98ab', 'stroke-width': '1.8', opacity: '0.48'
     }, g);
-    svgEl('circle', { cx: '0', cy: '0', r: r, fill: '#b7adff' }, g);
+    svgEl('circle', { cx: '0', cy: '0', r: r, fill: '#8eb2c6' }, g);
     svgEl('path', {
       d: 'M ' + (-r * 0.9) + ' -1.5 Q 0 0.8 ' + (r * 0.9) + ' -1.5',
-      fill: 'none', stroke: '#7c6ee6', 'stroke-width': '1.1', opacity: '0.68'
+      fill: 'none', stroke: '#4a758d', 'stroke-width': '1.1', opacity: '0.68'
     }, g);
     svgEl('path', {
       d: 'M ' + (-r * 2.2) + ' 0 A ' + (r * 2.2) + ' ' + (r * 0.56) + ' 0 0 0 ' + (r * 2.2) + ' 0',
-      fill: 'none', stroke: '#e4e8f7', 'stroke-width': '2.0', opacity: '0.86'
+      fill: 'none', stroke: '#dce6ed', 'stroke-width': '2.0', opacity: '0.86'
     }, g);
     return g;
   }
@@ -1112,36 +1112,36 @@
   function appendBronzeArmillarySphere(parent, x, baseY, scale) {
     var g = svgEl('g', { 'class': 'atmo-armillary', transform: 'translate(' + x + ' ' + baseY + ') scale(' + scale + ')' }, parent);
     svgEl('ellipse', { cx: '0', cy: '1.5', rx: '19', ry: '3.5', fill: '#020205', opacity: '0.54' }, g);
-    svgEl('rect', { x: '-14', y: '-6', width: '28', height: '6', rx: '1.5', fill: '#191b29', stroke: '#a99cf7', 'stroke-width': '0.75' }, g);
-    svgEl('rect', { x: '-4', y: '-52', width: '8', height: '46', fill: '#222538' }, g);
-    svgEl('rect', { x: '-6.5', y: '-32', width: '13', height: '3', rx: '1', fill: '#a99cf7' }, g);
-    svgEl('path', { d: 'M -9 -52 L 9 -52 L 0 -61 Z', fill: '#8884b8' }, g);
+    svgEl('rect', { x: '-14', y: '-6', width: '28', height: '6', rx: '1.5', fill: '#1b242e', stroke: '#7fa1b3', 'stroke-width': '0.75' }, g);
+    svgEl('rect', { x: '-4', y: '-52', width: '8', height: '46', fill: '#24323f' }, g);
+    svgEl('rect', { x: '-6.5', y: '-32', width: '13', height: '3', rx: '1', fill: '#7fa1b3' }, g);
+    svgEl('path', { d: 'M -9 -52 L 9 -52 L 0 -61 Z', fill: '#6e899c' }, g);
     var sy = -76;
-    svgEl('circle', { cx: '0', cy: sy, r: '15.5', fill: 'none', stroke: '#bfc6de', 'stroke-width': '1.8', opacity: '0.90' }, g);
-    svgEl('ellipse', { cx: '0', cy: sy, rx: '15.5', ry: '5.6', transform: 'rotate(-24 0 ' + sy + ')', fill: 'none', stroke: '#e4e8f7', 'stroke-width': '1.2', opacity: '0.86' }, g);
-    svgEl('ellipse', { cx: '0', cy: sy, rx: '5.6', ry: '15.5', transform: 'rotate(-24 0 ' + sy + ')', fill: 'none', stroke: '#9b96c8', 'stroke-width': '1.0', opacity: '0.76' }, g);
-    svgEl('line', { x1: '-11', y1: sy + 13, x2: '11', y2: sy - 13, stroke: '#eef1fa', 'stroke-width': '0.9' }, g);
-    svgEl('circle', { cx: '0', cy: sy, r: '6.2', fill: '#262448', stroke: '#c4b5fd', 'stroke-width': '0.85' }, g);
+    svgEl('circle', { cx: '0', cy: sy, r: '15.5', fill: 'none', stroke: '#a8bccb', 'stroke-width': '1.8', opacity: '0.90' }, g);
+    svgEl('ellipse', { cx: '0', cy: sy, rx: '15.5', ry: '5.6', transform: 'rotate(-24 0 ' + sy + ')', fill: 'none', stroke: '#dce6ed', 'stroke-width': '1.2', opacity: '0.86' }, g);
+    svgEl('ellipse', { cx: '0', cy: sy, rx: '5.6', ry: '15.5', transform: 'rotate(-24 0 ' + sy + ')', fill: 'none', stroke: '#7a98ab', 'stroke-width': '1.0', opacity: '0.76' }, g);
+    svgEl('line', { x1: '-11', y1: sy + 13, x2: '11', y2: sy - 13, stroke: '#e4e9ed', 'stroke-width': '0.9' }, g);
+    svgEl('circle', { cx: '0', cy: sy, r: '6.2', fill: '#273644', stroke: '#bdd2df', 'stroke-width': '0.85' }, g);
     svgEl('circle', { cx: '-1.8', cy: sy - 1.8, r: '0.9', fill: '#ffffff' }, g);
-    svgEl('circle', { cx: '2.2', cy: sy + 1.2, r: '0.75', fill: '#6ee7c0' }, g);
+    svgEl('circle', { cx: '2.2', cy: sy + 1.2, r: '0.75', fill: '#7cc2a4' }, g);
     return g;
   }
 
   function appendAstronomerDesk(parent, x, baseY, scale, idP) {
     var g = svgEl('g', { 'class': 'atmo-desk', transform: 'translate(' + x + ' ' + baseY + ') scale(' + (scale || 1) + ')' }, parent);
     svgEl('ellipse', { cx: '0', cy: '1.5', rx: '36', ry: '5.8', fill: '#020205', opacity: '0.58' }, g);
-    svgEl('rect', { x: '-22', y: '-8', width: '44', height: '8', rx: '2', fill: '#191b29', stroke: '#9b96c8', 'stroke-width': '0.75' }, g);
-    svgEl('rect', { x: '-5', y: '-66', width: '10', height: '58', fill: '#202234' }, g);
-    svgEl('polygon', { points: '-36,-62 30,-74 38,-66 -28,-54', fill: '#191b29', stroke: '#9b96c8', 'stroke-width': '1.0' }, g);
-    svgEl('polygon', { points: '-29,-63 -2,-68 4,-62 -23,-57', fill: '#dfe2f0', opacity: '0.90' }, g);
-    svgEl('polygon', { points: '0,-68.5 25,-73 31,-67 6,-62.5', fill: '#2b264e', opacity: '0.92' }, g);
-    svgEl('ellipse', { cx: '15', cy: '-68', rx: '8', ry: '2.2', fill: 'none', stroke: '#c4b5fd', 'stroke-width': '0.7', opacity: '0.84' }, g);
+    svgEl('rect', { x: '-22', y: '-8', width: '44', height: '8', rx: '2', fill: '#1b242e', stroke: '#7a98ab', 'stroke-width': '0.75' }, g);
+    svgEl('rect', { x: '-5', y: '-66', width: '10', height: '58', fill: '#232f3b' }, g);
+    svgEl('polygon', { points: '-36,-62 30,-74 38,-66 -28,-54', fill: '#1b242e', stroke: '#7a98ab', 'stroke-width': '1.0' }, g);
+    svgEl('polygon', { points: '-29,-63 -2,-68 4,-62 -23,-57', fill: '#d7e2ea', opacity: '0.90' }, g);
+    svgEl('polygon', { points: '0,-68.5 25,-73 31,-67 6,-62.5', fill: '#2a3a48', opacity: '0.92' }, g);
+    svgEl('ellipse', { cx: '15', cy: '-68', rx: '8', ry: '2.2', fill: 'none', stroke: '#bdd2df', 'stroke-width': '0.7', opacity: '0.84' }, g);
 
     var lamp = svgEl('g', { 'class': 'atmo-desk-lamp' }, g);
     svgEl('polygon', { points: '16,-94 -38,-48 36,-48 22,-94', fill: 'url(#' + idP + 'lampCone)', opacity: '0.90' }, lamp);
     svgEl('ellipse', { cx: '0', cy: '-62', rx: '44', ry: '26', fill: 'url(#' + idP + 'deskHalo)' }, lamp);
-    svgEl('path', { d: 'M 24 -70 C 31 -84, 26 -96, 14 -94', fill: 'none', stroke: '#bfc6de', 'stroke-width': '2.1', 'stroke-linecap': 'round' }, lamp);
-    svgEl('path', { d: 'M 8 -95 L 22 -91 L 19 -86 L 10 -89 Z', fill: '#d0d6ea', stroke: '#4c4e6b', 'stroke-width': '0.6' }, lamp);
+    svgEl('path', { d: 'M 24 -70 C 31 -84, 26 -96, 14 -94', fill: 'none', stroke: '#a8bccb', 'stroke-width': '2.1', 'stroke-linecap': 'round' }, lamp);
+    svgEl('path', { d: 'M 8 -95 L 22 -91 L 19 -86 L 10 -89 Z', fill: '#c4d4df', stroke: '#4a5f70', 'stroke-width': '0.6' }, lamp);
     svgEl('circle', { cx: '14', cy: '-89', r: '3.0', fill: '#fff1cc' }, lamp);
     return g;
   }
@@ -1154,35 +1154,35 @@
     // Grounded mount & equatorial head
     var mount = svgEl('g', { 'class': 'atmo-tele-mount' }, g);
     svgEl('ellipse', { cx: baseX + 8, cy: baseY + 3, rx: '74', ry: '8.5', fill: '#020205', opacity: '0.62' }, mount);
-    svgEl('ellipse', { cx: baseX, cy: baseY + 1, rx: '62', ry: '6.5', fill: '#141622', stroke: '#4c4e6b', 'stroke-width': '0.85', opacity: '0.72' }, mount);
+    svgEl('ellipse', { cx: baseX, cy: baseY + 1, rx: '62', ry: '6.5', fill: '#172028', stroke: '#4a5f70', 'stroke-width': '0.85', opacity: '0.72' }, mount);
     svgEl('path', {
       d: 'M ' + (pivotX - 4) + ' ' + (pivotY + 18) + ' L ' + (baseX - 48) + ' ' + baseY +
          ' M ' + (pivotX + 4) + ' ' + (pivotY + 18) + ' L ' + (baseX + 52) + ' ' + baseY,
-      stroke: '#202234', 'stroke-width': '7.6', 'stroke-linecap': 'round'
+      stroke: '#232f3b', 'stroke-width': '7.6', 'stroke-linecap': 'round'
     }, mount);
     svgEl('path', {
       d: 'M ' + (pivotX - 4) + ' ' + (pivotY + 18) + ' L ' + (baseX - 48) + ' ' + baseY +
          ' M ' + (pivotX + 4) + ' ' + (pivotY + 18) + ' L ' + (baseX + 52) + ' ' + baseY,
-      stroke: '#8a86b5', 'stroke-width': '1.6', 'stroke-linecap': 'round', opacity: '0.65'
+      stroke: '#6f8a9d', 'stroke-width': '1.6', 'stroke-linecap': 'round', opacity: '0.65'
     }, mount);
-    svgEl('line', { x1: pivotX, y1: pivotY + 20, x2: baseX + 4, y2: baseY + 1, stroke: '#131520', 'stroke-width': '6.0', 'stroke-linecap': 'round' }, mount);
+    svgEl('line', { x1: pivotX, y1: pivotY + 20, x2: baseX + 4, y2: baseY + 1, stroke: '#161e26', 'stroke-width': '6.0', 'stroke-linecap': 'round' }, mount);
     svgEl('polygon', {
       points: (baseX - 28) + ',' + (baseY - 42) + ' ' + (baseX + 32) + ',' + (baseY - 42) + ' ' + (baseX + 26) + ',' + (baseY - 36) + ' ' + (baseX - 22) + ',' + (baseY - 36),
-      fill: '#1b1d2b', stroke: '#9b96c8', 'stroke-width': '0.8'
+      fill: '#1d2731', stroke: '#7a98ab', 'stroke-width': '0.8'
     }, mount);
     var feet = [baseX - 48, baseX + 4, baseX + 52];
     for (var f = 0; f < feet.length; f++) {
-      svgEl('rect', { x: feet[f] - 6, y: baseY - 4, width: '12', height: '4.5', rx: '1.5', fill: '#a99cf7' }, mount);
+      svgEl('rect', { x: feet[f] - 6, y: baseY - 4, width: '12', height: '4.5', rx: '1.5', fill: '#7fa1b3' }, mount);
     }
-    svgEl('circle', { cx: pivotX, cy: pivotY + 12, r: '14', fill: '#222436', stroke: '#bfc6de', 'stroke-width': '1.2' }, mount);
-    svgEl('circle', { cx: pivotX, cy: pivotY + 12, r: '8', fill: 'none', stroke: '#eef1fa', 'stroke-width': '0.7', opacity: '0.58' }, mount);
-    svgEl('line', { x1: pivotX, y1: pivotY + 14, x2: pivotX + 16, y2: pivotY + 46, stroke: '#9b96c8', 'stroke-width': '2.8', 'stroke-linecap': 'round' }, mount);
+    svgEl('circle', { cx: pivotX, cy: pivotY + 12, r: '14', fill: '#24313e', stroke: '#a8bccb', 'stroke-width': '1.2' }, mount);
+    svgEl('circle', { cx: pivotX, cy: pivotY + 12, r: '8', fill: 'none', stroke: '#e4e9ed', 'stroke-width': '0.7', opacity: '0.58' }, mount);
+    svgEl('line', { x1: pivotX, y1: pivotY + 14, x2: pivotX + 16, y2: pivotY + 46, stroke: '#7a98ab', 'stroke-width': '2.8', 'stroke-linecap': 'round' }, mount);
     svgEl('rect', {
       x: pivotX + 7, y: pivotY + 34, width: '15', height: '9', rx: '2',
       transform: 'rotate(-26 ' + (pivotX + 14.5) + ' ' + (pivotY + 38.5) + ')',
-      fill: '#262a3e', stroke: '#bfc6de', 'stroke-width': '0.8'
+      fill: '#283644', stroke: '#a8bccb', 'stroke-width': '0.8'
     }, mount);
-    svgEl('circle', { cx: pivotX, cy: pivotY, r: '9.5', fill: '#262a3e', stroke: '#bfc6de', 'stroke-width': '1.2' }, mount);
+    svgEl('circle', { cx: pivotX, cy: pivotY, r: '9.5', fill: '#283644', stroke: '#a8bccb', 'stroke-width': '1.2' }, mount);
 
     // Pivot wrapper for subtle Phase 4 slewing around exact axle
     var pivot = svgEl('g', {
@@ -1197,21 +1197,21 @@
       'class': 'atmo-tele-tube',
       transform: 'rotate(' + tubeAngleDeg + ')'
     }, slew);
-    svgEl('rect', { x: '-22', y: '-14', width: '44', height: '28', rx: '3', fill: '#222436', stroke: '#9b96c8', 'stroke-width': '0.8' }, tube);
-    svgEl('path', { d: 'M -86 -14.5 L 58 -10.5 L 58 10.5 L -86 14.5 Z', fill: 'url(#' + idP + 'teleTubeGrad)', stroke: '#2c3048', 'stroke-width': '0.8' }, tube);
-    svgEl('line', { x1: '-84', y1: '-8.2', x2: '56', y2: '-5.8', stroke: '#f0f1fa', 'stroke-width': '2.0', opacity: '0.78' }, tube);
-    svgEl('rect', { x: '-16', y: '-15', width: '6', height: '30', fill: '#a99cf7', stroke: '#4b4588', 'stroke-width': '0.55' }, tube);
-    svgEl('rect', { x: '16', y: '-14', width: '6', height: '28', fill: '#a99cf7', stroke: '#4b4588', 'stroke-width': '0.55' }, tube);
-    svgEl('rect', { x: '-110', y: '-17', width: '25', height: '34', rx: '2', fill: 'url(#' + idP + 'teleTubeGrad)', stroke: '#2c3048', 'stroke-width': '0.8' }, tube);
-    svgEl('rect', { x: '-112', y: '-17.5', width: '5.5', height: '35', rx: '1', fill: '#bfc6de', stroke: '#4c4e6b', 'stroke-width': '0.55' }, tube);
-    svgEl('ellipse', { cx: '-112', cy: '0', rx: '3.6', ry: '15.6', fill: '#08090f', stroke: '#c4b5fd', 'stroke-width': '0.9' }, tube);
-    svgEl('ellipse', { cx: '-112.5', cy: '-5', rx: '1.3', ry: '5.6', fill: '#c4b5fd', opacity: '0.46' }, tube);
-    svgEl('rect', { x: '12', y: '-22', width: '4', height: '10', fill: '#7a75ab' }, tube);
-    svgEl('rect', { x: '-10', y: '-25', width: '42', height: '5.5', rx: '1.8', fill: '#bfc6de', stroke: '#4c4e6b', 'stroke-width': '0.55' }, tube);
-    svgEl('rect', { x: '58', y: '-6.5', width: '16', height: '13', rx: '1.5', fill: '#9b96c8' }, tube);
-    svgEl('rect', { x: '74', y: '-4.2', width: '12', height: '8.4', rx: '1', fill: '#191b29' }, tube);
-    svgEl('rect', { x: '78', y: '-15', width: '7', height: '12', rx: '1.5', fill: '#12131f', stroke: '#a99cf7', 'stroke-width': '0.7' }, tube);
-    svgEl('circle', { cx: '66', cy: '9', r: '3.2', fill: '#e4e8f7', stroke: '#4c4e6b', 'stroke-width': '0.55' }, tube);
+    svgEl('rect', { x: '-22', y: '-14', width: '44', height: '28', rx: '3', fill: '#24313e', stroke: '#7a98ab', 'stroke-width': '0.8' }, tube);
+    svgEl('path', { d: 'M -86 -14.5 L 58 -10.5 L 58 10.5 L -86 14.5 Z', fill: 'url(#' + idP + 'teleTubeGrad)', stroke: '#2e3e4d', 'stroke-width': '0.8' }, tube);
+    svgEl('line', { x1: '-84', y1: '-8.2', x2: '56', y2: '-5.8', stroke: '#e6edf2', 'stroke-width': '2.0', opacity: '0.78' }, tube);
+    svgEl('rect', { x: '-16', y: '-15', width: '6', height: '30', fill: '#7fa1b3', stroke: '#35586d', 'stroke-width': '0.55' }, tube);
+    svgEl('rect', { x: '16', y: '-14', width: '6', height: '28', fill: '#7fa1b3', stroke: '#35586d', 'stroke-width': '0.55' }, tube);
+    svgEl('rect', { x: '-110', y: '-17', width: '25', height: '34', rx: '2', fill: 'url(#' + idP + 'teleTubeGrad)', stroke: '#2e3e4d', 'stroke-width': '0.8' }, tube);
+    svgEl('rect', { x: '-112', y: '-17.5', width: '5.5', height: '35', rx: '1', fill: '#a8bccb', stroke: '#4a5f70', 'stroke-width': '0.55' }, tube);
+    svgEl('ellipse', { cx: '-112', cy: '0', rx: '3.6', ry: '15.6', fill: '#0b1015', stroke: '#bdd2df', 'stroke-width': '0.9' }, tube);
+    svgEl('ellipse', { cx: '-112.5', cy: '-5', rx: '1.3', ry: '5.6', fill: '#bdd2df', opacity: '0.46' }, tube);
+    svgEl('rect', { x: '12', y: '-22', width: '4', height: '10', fill: '#627d91' }, tube);
+    svgEl('rect', { x: '-10', y: '-25', width: '42', height: '5.5', rx: '1.8', fill: '#a8bccb', stroke: '#4a5f70', 'stroke-width': '0.55' }, tube);
+    svgEl('rect', { x: '58', y: '-6.5', width: '16', height: '13', rx: '1.5', fill: '#7a98ab' }, tube);
+    svgEl('rect', { x: '74', y: '-4.2', width: '12', height: '8.4', rx: '1', fill: '#1b242e' }, tube);
+    svgEl('rect', { x: '78', y: '-15', width: '7', height: '12', rx: '1.5', fill: '#151d24', stroke: '#7fa1b3', 'stroke-width': '0.7' }, tube);
+    svgEl('circle', { cx: '66', cy: '9', r: '3.2', fill: '#dce6ed', stroke: '#4a5f70', 'stroke-width': '0.55' }, tube);
 
     return g;
   }
@@ -1233,34 +1233,34 @@
     var defs = svgEl('defs', {}, svg);
     if (p !== 'fg') {
       addLinGrad(defs, idP + 'sky', '0', '0', '0', '1', [
-        { offset: '0%', 'stop-color': '#05050a' },
-        { offset: '48%', 'stop-color': '#0c0d17' },
-        { offset: '84%', 'stop-color': '#141524' },
-        { offset: '100%', 'stop-color': '#1a1b2e' }
+        { offset: '0%', 'stop-color': '#080c10' },
+        { offset: '48%', 'stop-color': '#10151a' },
+        { offset: '84%', 'stop-color': '#182129' },
+        { offset: '100%', 'stop-color': '#1b252f' }
       ]);
       addLinGrad(defs, idP + 'horizonHaze', '0', '0', '0', '1', [
-        { offset: '0%', 'stop-color': '#423676', 'stop-opacity': '0' },
-        { offset: '62%', 'stop-color': '#524494', 'stop-opacity': '0.16' },
-        { offset: '100%', 'stop-color': '#1a1b2e', 'stop-opacity': '0' }
+        { offset: '0%', 'stop-color': '#2f4d5e', 'stop-opacity': '0' },
+        { offset: '62%', 'stop-color': '#365f75', 'stop-opacity': '0.16' },
+        { offset: '100%', 'stop-color': '#1b252f', 'stop-opacity': '0' }
       ]);
       addRadGrad(defs, idP + 'moonHalo', '50%', '50%', '50%', [
-        { offset: '0%', 'stop-color': '#edeff9', 'stop-opacity': '0.36' },
-        { offset: '48%', 'stop-color': '#a99cf7', 'stop-opacity': '0.12' },
-        { offset: '100%', 'stop-color': '#0c0d17', 'stop-opacity': '0' }
+        { offset: '0%', 'stop-color': '#e4edf3', 'stop-opacity': '0.36' },
+        { offset: '48%', 'stop-color': '#7fa1b3', 'stop-opacity': '0.12' },
+        { offset: '100%', 'stop-color': '#10151a', 'stop-opacity': '0' }
       ]);
       addRadGrad(defs, idP + 'nebPlum', '50%', '50%', '50%', [
-        { offset: '0%', 'stop-color': '#7c5ee0', 'stop-opacity': '0.32' },
-        { offset: '60%', 'stop-color': '#453288', 'stop-opacity': '0.14' },
-        { offset: '100%', 'stop-color': '#0c0d17', 'stop-opacity': '0' }
+        { offset: '0%', 'stop-color': '#467087', 'stop-opacity': '0.32' },
+        { offset: '60%', 'stop-color': '#2e5164', 'stop-opacity': '0.14' },
+        { offset: '100%', 'stop-color': '#10151a', 'stop-opacity': '0' }
       ]);
       addRadGrad(defs, idP + 'nebTeal', '50%', '50%', '50%', [
-        { offset: '0%', 'stop-color': '#2c9ca8', 'stop-opacity': '0.24' },
+        { offset: '0%', 'stop-color': '#4d8294', 'stop-opacity': '0.24' },
         { offset: '60%', 'stop-color': '#263868', 'stop-opacity': '0.12' },
-        { offset: '100%', 'stop-color': '#0c0d17', 'stop-opacity': '0' }
+        { offset: '100%', 'stop-color': '#10151a', 'stop-opacity': '0' }
       ]);
       addRadGrad(defs, idP + 'nebOchre', '50%', '50%', '50%', [
-        { offset: '0%', 'stop-color': '#28d8a4', 'stop-opacity': '0.12' },
-        { offset: '100%', 'stop-color': '#0c0d17', 'stop-opacity': '0' }
+        { offset: '0%', 'stop-color': '#7cc2a4', 'stop-opacity': '0.12' },
+        { offset: '100%', 'stop-color': '#10151a', 'stop-opacity': '0' }
       ]);
       addLinGrad(defs, idP + 'ufoHullGrad', '0', '0', '0', '1', [
         { offset: '0%', 'stop-color': '#c7d9ea' },
@@ -1277,22 +1277,22 @@
         { offset: '100%', 'stop-color': '#b8dcf5', 'stop-opacity': '0' }
       ]);
       addLinGrad(defs, idP + 'auroraTeal', '0', '0', '1', '0', [
-        { offset: '0%', 'stop-color': '#8a63f0', 'stop-opacity': '0' },
-        { offset: '34%', 'stop-color': '#22e5a0', 'stop-opacity': '0.26' },
-        { offset: '68%', 'stop-color': '#38b6ec', 'stop-opacity': '0.18' },
-        { offset: '100%', 'stop-color': '#8a63f0', 'stop-opacity': '0' }
+        { offset: '0%', 'stop-color': '#527e96', 'stop-opacity': '0' },
+        { offset: '34%', 'stop-color': '#7cc2a4', 'stop-opacity': '0.26' },
+        { offset: '68%', 'stop-color': '#6898b0', 'stop-opacity': '0.18' },
+        { offset: '100%', 'stop-color': '#527e96', 'stop-opacity': '0' }
       ]);
       addLinGrad(defs, idP + 'auroraBlue', '0', '0', '1', '0', [
-        { offset: '0%', 'stop-color': '#5641a8', 'stop-opacity': '0' },
-        { offset: '38%', 'stop-color': '#38b6ec', 'stop-opacity': '0.18' },
-        { offset: '74%', 'stop-color': '#22e5a0', 'stop-opacity': '0.14' },
-        { offset: '100%', 'stop-color': '#8a63f0', 'stop-opacity': '0' }
+        { offset: '0%', 'stop-color': '#345d73', 'stop-opacity': '0' },
+        { offset: '38%', 'stop-color': '#6898b0', 'stop-opacity': '0.18' },
+        { offset: '74%', 'stop-color': '#7cc2a4', 'stop-opacity': '0.14' },
+        { offset: '100%', 'stop-color': '#527e96', 'stop-opacity': '0' }
       ]);
       addLinGrad(defs, idP + 'auroraPlum', '0', '0', '1', '0', [
-        { offset: '0%', 'stop-color': '#5c3ec4', 'stop-opacity': '0' },
-        { offset: '42%', 'stop-color': '#8a63f0', 'stop-opacity': '0.20' },
-        { offset: '78%', 'stop-color': '#c4b5fd', 'stop-opacity': '0.12' },
-        { offset: '100%', 'stop-color': '#38b6ec', 'stop-opacity': '0' }
+        { offset: '0%', 'stop-color': '#365f75', 'stop-opacity': '0' },
+        { offset: '42%', 'stop-color': '#527e96', 'stop-opacity': '0.20' },
+        { offset: '78%', 'stop-color': '#bdd2df', 'stop-opacity': '0.12' },
+        { offset: '100%', 'stop-color': '#6898b0', 'stop-opacity': '0' }
       ]);
       addLinGrad(defs, idP + 'shootGrad', '0', '0', '1', '0', [
         { offset: '0%', 'stop-color': '#dceafa', 'stop-opacity': '0' },
@@ -1307,14 +1307,14 @@
     }
     if (p !== 'bg') {
       addLinGrad(defs, idP + 'floor', '0', '0', '0', '1', [
-        { offset: '0%', 'stop-color': '#141520' },
-        { offset: '46%', 'stop-color': '#0b0c14' },
-        { offset: '100%', 'stop-color': '#08090e' }
+        { offset: '0%', 'stop-color': '#161e26' },
+        { offset: '46%', 'stop-color': '#0e141a' },
+        { offset: '100%', 'stop-color': '#0b1015' }
       ]);
       addLinGrad(defs, idP + 'shutterWing', '0', '0', '1', '1', [
-        { offset: '0%', 'stop-color': '#10111c' },
-        { offset: '60%', 'stop-color': '#1d2033' },
-        { offset: '100%', 'stop-color': '#0e0f18' }
+        { offset: '0%', 'stop-color': '#131a21' },
+        { offset: '60%', 'stop-color': '#202b36' },
+        { offset: '100%', 'stop-color': '#11171d' }
       ]);
       addLinGrad(defs, idP + 'lampCone', '0', '0', '0', '1', [
         { offset: '0%', 'stop-color': '#f0c87d', 'stop-opacity': '0.44' },
@@ -1330,16 +1330,16 @@
         { offset: '100%', 'stop-color': '#d99c4e', 'stop-opacity': '0' }
       ]);
       addLinGrad(defs, idP + 'scrim', '0', '0', '1', '0', [
-        { offset: '0%', 'stop-color': '#08090e', 'stop-opacity': '0.97' },
-        { offset: '56%', 'stop-color': '#08090e', 'stop-opacity': '0.90' },
-        { offset: '82%', 'stop-color': '#08090e', 'stop-opacity': '0.38' },
-        { offset: '100%', 'stop-color': '#08090e', 'stop-opacity': '0' }
+        { offset: '0%', 'stop-color': '#0b1015', 'stop-opacity': '0.97' },
+        { offset: '56%', 'stop-color': '#0b1015', 'stop-opacity': '0.90' },
+        { offset: '82%', 'stop-color': '#0b1015', 'stop-opacity': '0.38' },
+        { offset: '100%', 'stop-color': '#0b1015', 'stop-opacity': '0' }
       ]);
       addLinGrad(defs, idP + 'teleTubeGrad', '0', '0', '0', '1', [
-        { offset: '0%', 'stop-color': '#eef0fa' },
-        { offset: '42%', 'stop-color': '#b8bed6' },
-        { offset: '82%', 'stop-color': '#6e7291' },
-        { offset: '100%', 'stop-color': '#3e4159' }
+        { offset: '0%', 'stop-color': '#e4e9ed' },
+        { offset: '42%', 'stop-color': '#9fb3c2' },
+        { offset: '82%', 'stop-color': '#5e7385' },
+        { offset: '100%', 'stop-color': '#3e5162' }
       ]);
     }
 
@@ -1373,17 +1373,17 @@
       var mtns = svgEl('g', { 'class': 'atmo-far-mountains' }, sky);
       svgEl('path', {
         d: 'M 0 224 L 180 200 L 340 218 L 520 192 L 660 212 L 775 184 L 885 204 L 1015 178 L 1135 202 L 1265 186 L 1265 290 L 0 290 Z',
-        fill: '#10111c', opacity: '0.90'
+        fill: '#131a21', opacity: '0.90'
       }, mtns);
       svgEl('path', {
         d: 'M 660 212 L 775 184 L 885 204 L 1015 178 L 1135 202 L 1240 190',
-        fill: 'none', stroke: '#8682b2', 'stroke-width': '1.0', opacity: '0.46'
+        fill: 'none', stroke: '#6d889c', 'stroke-width': '1.0', opacity: '0.46'
       }, mtns);
       svgEl('rect', { x: '480', y: '148', width: '784', height: '108', fill: 'url(#' + idP + 'horizonHaze)' }, mtns);
-      svgEl('rect', { x: '520', y: '216', width: '740', height: '48', fill: '#483b82', opacity: '0.12' }, mtns);
+      svgEl('rect', { x: '520', y: '216', width: '740', height: '48', fill: '#315266', opacity: '0.12' }, mtns);
       svgEl('path', {
         d: 'M 0 246 L 200 228 L 380 242 L 560 222 L 720 238 L 860 218 L 990 236 L 1120 218 L 1265 234 L 1265 292 L 0 292 Z',
-        fill: '#0a0b13', opacity: '0.96'
+        fill: '#0d1319', opacity: '0.96'
       }, mtns);
 
       var vLightsG = svgEl('g', { 'class': 'atmo-valley-lights' }, sky);
@@ -1436,8 +1436,8 @@
 
       // 8. Foreground terrace rail corner
       var fg = svgEl('g', { 'class': 'atmo-layer-foreground' }, svg);
-      svgEl('path', { d: 'M 1184 364 C 1200 342, 1228 328, 1264 326', fill: 'none', stroke: '#191b29', 'stroke-width': '4.5' }, fg);
-      svgEl('path', { d: 'M 1184 362 C 1200 340, 1228 326, 1264 324', fill: 'none', stroke: '#bfc6de', 'stroke-width': '1.2', opacity: '0.62' }, fg);
+      svgEl('path', { d: 'M 1184 364 C 1200 342, 1228 328, 1264 326', fill: 'none', stroke: '#1b242e', 'stroke-width': '4.5' }, fg);
+      svgEl('path', { d: 'M 1184 362 C 1200 340, 1228 326, 1264 324', fill: 'none', stroke: '#a8bccb', 'stroke-width': '1.2', opacity: '0.62' }, fg);
 
       // 9. Left text-safe scrim (sits cleanly above comet canvas!)
       svgEl('rect', {

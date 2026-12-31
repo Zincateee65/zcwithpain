@@ -2,6 +2,32 @@
 html {
   font-size: 16px;
   scroll-padding-top: var(--topbar-offset);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) var(--bg);
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+::selection {
+  background: var(--selection-bg, color-mix(in srgb, var(--primary) 24%, transparent));
+  color: var(--selection-text, var(--text));
 }
 
 html, body {
@@ -150,8 +176,8 @@ h3 .katex {
 
 /* Crisp dark-mode math contrast */
 [data-theme="dark"] .katex {
-  color: #f1f5f9;
-  text-shadow: 0 0 0.2px rgba(241, 245, 249, 0.35);
+  color: var(--text);
+  text-shadow: none;
 }
 
 /* Crisp bold markdown & scratchpad preview harmony */

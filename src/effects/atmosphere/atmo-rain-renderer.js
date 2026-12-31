@@ -211,12 +211,12 @@
       ? [0.24 * clampedSurge, 0.35 * clampedSurge, 0.47 * clampedSurge, 0.60 * clampedSurge]
       : [0.18 * clampedSurge, 0.27 * clampedSurge, 0.37 * clampedSurge, 0.46 * clampedSurge];
 
-    // Keep rain clearly visible & atmospheric during Practice & Exam (gentle 0.78x)
+    // Keep rain gentle & atmospheric during Practice, Exam, Review & Preview
     if (isStudy && !isHero) {
-      layerAlpha[0] *= 0.80;
-      layerAlpha[1] *= 0.78;
-      layerAlpha[2] *= 0.76;
-      layerAlpha[3] *= 0.74;
+      layerAlpha[0] *= 0.66;
+      layerAlpha[1] *= 0.65;
+      layerAlpha[2] *= 0.63;
+      layerAlpha[3] *= 0.62;
     }
 
     ctx.lineCap = 'round';
@@ -295,7 +295,7 @@
       }
       ctx.strokeStyle = layerColor[l];
       ctx.lineWidth = layerWidth[l];
-      ctx.globalAlpha = layerAlpha[l] * (isDesktopHero ? 0.34 : (isStudy ? 0.42 : 0.48));
+      ctx.globalAlpha = layerAlpha[l] * (isDesktopHero ? 0.34 : (isStudy ? 0.32 : 0.48));
       ctx.stroke();
     }
 
@@ -317,13 +317,13 @@
     }
     ctx.strokeStyle = '#f5fcfc';
     ctx.lineWidth = isHero ? 1.05 : 0.85;
-    ctx.globalAlpha = (isHero ? 0.58 : (isStudy ? 0.34 : 0.40)) * clampedSurge;
+    ctx.globalAlpha = (isHero ? 0.58 : (isStudy ? 0.24 : 0.40)) * clampedSurge;
     ctx.stroke();
 
     // Soft cool mist bokeh motes (active in margins on Lobby/Dashboard/Study)
     if (!isHero && pool.cMotes > 0) {
       ctx.fillStyle = '#eff9f9';
-      var moteScale = isStudy ? 0.65 : 1.0;
+      var moteScale = isStudy ? 0.50 : 1.0;
       for (i = 0; i < pool.cMotes; i++) {
         var m = pool.motes[i];
         m.x += (m.vx + Math.sin(elapsedSec * 0.52 + m.phase) * 5) * dt;

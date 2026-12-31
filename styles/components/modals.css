@@ -265,9 +265,9 @@ kbd {
 }
 
 [data-theme="dark"] .print-radio-card.is-selected {
-  border-color: var(--accent, #e2956b);
-  background: rgba(226, 149, 107, 0.12);
-  box-shadow: 0 0 0 1px var(--accent, #e2956b);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .print-radio-card.is-disabled {
@@ -327,9 +327,9 @@ kbd {
 }
 
 [data-theme="dark"] .print-code-badge.is-accent {
-  border-color: #e2956b;
-  color: #f3b896;
-  background: rgba(226, 149, 107, 0.14);
+  border-color: var(--accent-border);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .print-reroll-btn {

@@ -722,20 +722,20 @@
       return `
         <article class="topic-card" style="--topic-bar:${meta.colorVar}">
           <div class="topic-card-top">
-            <div>
+            <div class="topic-head-id">
               <div class="topic-index">${meta.indexNum}</div>
-              <div><span class="topic-code">${meta.code}</span></div>
-              <h3>${escapeHtml(meta.title)}</h3>
+              <span class="topic-code">${meta.code}</span>
             </div>
             <span class="topic-weight">${chConcepts.length} ĐL • ${chEx.length} BT</span>
           </div>
+          <h3 class="topic-title">${escapeHtml(meta.title)}</h3>
           <div class="topic-progress-box">
             <div class="topic-metrics" style="margin-bottom:6px;">
               <span>Bài tập vững: ${chExDone}/${chEx.length} (${pct}%)</span>
               <span>${chAlgos.length} thuật toán • ${chExms.length} ví dụ</span>
             </div>
             <div class="progress-track" role="progressbar" aria-label="Tiến độ ${meta.short}" aria-valuemin="0" aria-valuemax="${chEx.length}" aria-valuenow="${chExDone}">
-              <div class="progress-fill" style="width:${pct}%;background:${meta.colorVar}"></div>
+              <div class="progress-fill" style="width:${pct}%"></div>
             </div>
           </div>
           <div class="topic-card-footer">

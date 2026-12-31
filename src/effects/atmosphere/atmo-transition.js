@@ -42,7 +42,7 @@
     var s = cfg.state;
     var h = cfg.helpers;
     if (s.mode !== 'full') return false;
-    if (h.isReducedMotionActive() || h.isPrinting() || h.isQuietStudyView()) return false;
+    if (h.isReducedMotionActive() || h.isPrinting()) return false;
     if (document.visibilityState === 'hidden') return false;
     var rt = getRouteRt();
     if (rt && typeof rt.isRouteTransitionBusy === 'function' && rt.isRouteTransitionBusy()) return false;

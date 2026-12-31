@@ -156,7 +156,7 @@
   function getAmbientProfileForView(vid) {
     var v = vid || getActiveViewId();
     if (v === 'view-subjects' || v === 'view-dashboard') return 'full';
-    if (v === 'view-practice' || v === 'view-exam') return 'study';
+    if (v === 'view-practice' || v === 'view-exam' || v === 'view-review' || v === 'view-preview') return 'study';
     return 'off';
   }
 

@@ -39,9 +39,18 @@ body.atmo-route-busy {
   --ambient-play-state: paused;
 }
 
-/* Focus/Exam Mode belt-and-suspenders ambient dimming */
-body.motion-focus-mode #atmoAmbientCanvas {
+/* Ambient canvas visibility: keep softly visible during study views when atmo is active */
+#atmoAmbientCanvas {
+  opacity: 1;
+  transition: opacity 280ms ease;
+}
+
+body.motion-focus-mode:not(.atmo-study-ambient) #atmoAmbientCanvas {
   opacity: 0;
+}
+
+body.motion-focus-mode.atmo-active.atmo-mode-full.atmo-study-ambient #atmoAmbientCanvas {
+  opacity: var(--atmo-ambient-study-opacity, 0.52);
 }
 
 /* --------------------------------------------------------------------------

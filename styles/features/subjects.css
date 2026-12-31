@@ -170,9 +170,10 @@
 
 .topics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
   gap: var(--space-5);
   margin-bottom: var(--space-7);
+  align-items: stretch;
 }
 
 /* Balanced 3 + 2 bento layout for 5-chapter subjects (e.g. POLI204) */
@@ -211,9 +212,20 @@
 
 .topic-card-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: 8px var(--space-3);
+  min-width: 0;
+}
+
+.topic-head-id {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  flex: 0 0 auto;
 }
 
 .topic-index {
@@ -224,6 +236,11 @@
   color: var(--topic-bar, var(--primary));
   letter-spacing: -0.03em;
   margin-bottom: 6px;
+}
+
+.topic-head-id .topic-index,
+.topic-head-id .topic-code {
+  margin-bottom: 0;
 }
 
 .topic-code {
@@ -242,24 +259,41 @@
   white-space: nowrap;
 }
 
-.topic-card h3 {
+.topic-card h3,
+.topic-title {
   font-family: var(--font-serif);
   margin: 0;
-  font-size: 1.08rem;
-  line-height: 1.38;
+  width: 100%;
+  min-width: 0;
+  font-size: 1.07rem;
+  line-height: 1.42;
   color: var(--text);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.topic-focus-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
 }
 
 .topic-weight {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--text-2);
   background: var(--surface-2);
   border: 1px solid var(--border);
-  padding: 4px 8px;
+  padding: 4px 9px;
   border-radius: var(--radius-xs);
-  white-space: nowrap;
+  white-space: normal;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  line-height: 1.35;
+  flex: 0 1 auto;
   font-variant-numeric: tabular-nums;
 }
 
@@ -274,7 +308,7 @@
 .progress-fill {
   height: 100%;
   border-radius: 999px;
-  background: var(--topic-bar, var(--primary));
+  background: var(--progress-accent, var(--topic-bar, var(--primary)));
 }
 
 .session-progress-wrap {
@@ -497,9 +531,11 @@
 
 .subject-card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
+  min-width: 0;
 }
 
 .subject-head-left {
@@ -758,8 +794,8 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin-left: 6px;
-  padding: 2px 8px;
+  margin-left: 0;
+  padding: 3px 9px;
   border-radius: var(--radius-xs);
   font-size: 0.74rem;
   font-weight: 700;
@@ -767,7 +803,10 @@
   color: var(--accent);
   border: 1px solid var(--accent-border);
   vertical-align: middle;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  line-height: 1.35;
 }
 
 

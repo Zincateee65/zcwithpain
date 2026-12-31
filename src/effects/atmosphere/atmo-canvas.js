@@ -74,7 +74,20 @@
   var TIER_ORDER = ['high', 'mid', 'low'];
 
   var LIGHT_CELEB_COLORS = ['#3b7d72', '#b88f64', '#7aa4b8', '#c98e88', '#23504e', '#e6f4f2'];
-  var DARK_CELEB_COLORS = ['#b7adff', '#e4e8f7', '#6ee7c0', '#8b7cf6', '#c4d4f2', '#f7dfa4'];
+  var DARK_CELEB_COLORS_DEFAULT = ['#8eb2c6', '#e4e9ed', '#7cc2a4', '#c7a87e', '#bdd2df', '#ddb874'];
+
+  function getDarkCelebColors() {
+    if (!document.body || typeof global.getComputedStyle !== 'function') return DARK_CELEB_COLORS_DEFAULT;
+    var cs = global.getComputedStyle(document.body);
+    var c1 = (cs.getPropertyValue('--primary-text') || '').trim();
+    var c2 = (cs.getPropertyValue('--text') || '').trim();
+    var c3 = (cs.getPropertyValue('--success') || '').trim();
+    var c4 = (cs.getPropertyValue('--accent') || '').trim();
+    var c5 = (cs.getPropertyValue('--atmo-sky-star-2') || '').trim();
+    var c6 = (cs.getPropertyValue('--warning') || '').trim();
+    if (!c1 || !c2 || !c3 || !c4) return DARK_CELEB_COLORS_DEFAULT;
+    return [c1, c2, c3, c4, c5 || '#bdd2df', c6 || '#ddb874'];
+  }
 
   function getRenderers() {
     var ns = global.Zincate && global.Zincate.Effects && global.Zincate.Effects.atmosphere;
@@ -337,13 +350,13 @@
     var cfg = TIERS[state.qualityTier] || TIERS.mid;
     var isDesktop = state.viewportW > 1024;
     var isStudy = state.profile === 'study';
-    var rainScale = isStudy ? 0.70 : 1;
-    var starScale = isStudy ? 0.74 : 1;
+    var rainScale = isStudy ? 0.58 : 1;
+    var starScale = isStudy ? 0.62 : 1;
 
     if (R.rain && bgRainPool && heroRainPool) {
       R.rain.configure(
         bgRainPool, state.viewportW, state.viewportH,
-        Math.max(16, Math.round(cfg.bgRain * rainScale)), 0, isStudy ? Math.round(cfg.bgMotes * 0.5) : cfg.bgMotes,
+        Math.max(16, Math.round(cfg.bgRain * rainScale)), 0, isStudy ? Math.round(cfg.bgMotes * 0.40) : cfg.bgMotes,
         false, isDesktop
       );
       R.rain.configure(
@@ -654,7 +667,7 @@
     if (!state.celebCanvas) ensureCelebCanvas();
     var cfg = TIERS[state.qualityTier] || TIERS.mid;
     var n = cfg.celebCount;
-    var palette = state.theme === 'dark' ? DARK_CELEB_COLORS : LIGHT_CELEB_COLORS;
+    var palette = state.theme === 'dark' ? getDarkCelebColors() : LIGHT_CELEB_COLORS;
     var w = state.viewportW;
     var originX = w * 0.5;
     var originY = Math.max(120, Math.min(state.viewportH * 0.34, state.heroBottomPx * 0.65));
@@ -790,7 +803,14 @@
     if (!patch) { updateHeroBounds(); resizeHeroCanvas(); evaluateRunState(); return getMetrics(); }
     var needReconfig = false;
     if (patch.theme === 'dark' || patch.theme === 'light') {
-      if (patch.theme !== state.theme) { state.theme = patch.theme; needReconfig = true; }
+      if (patch.theme !== state.theme) {
+        state.theme = patch.theme;
+        needReconfig = true;
+        var Rtheme = getRenderers();
+        if (patch.theme === 'dark' && Rtheme.sky && typeof Rtheme.sky.refreshPalette === 'function') {
+          Rtheme.sky.refreshPalette();
+        }
+      }
     }
     if (patch.profile === 'full' || patch.profile === 'study' || patch.profile === 'off') {
       if (patch.profile !== state.profile) { state.profile = patch.profile; needReconfig = true; }

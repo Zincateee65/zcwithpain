@@ -23,7 +23,46 @@
   'use strict';
 
   var TWO_PI = Math.PI * 2;
-  var STAR_COLORS = ['#e6e8f6', '#ffffff', '#c4b5fd', '#b9a6f5', '#6ee7c0', '#f5e1a8'];
+  var STAR_COLORS = ['#e4edf3', '#bdd2df', '#e6d7bc', '#9bbcc9', '#c7d8e2', '#d9bf9a'];
+  var skyPal = {
+    star1: '#e4edf3',
+    star2: '#bdd2df',
+    star3: '#e6d7bc',
+    star4: '#9bbcc9',
+    aurora1: '127, 161, 179',
+    aurora2: '124, 194, 164',
+    meteorTail: '164, 198, 218',
+    meteorCore: '#f4f9fc',
+    sig: ''
+  };
+
+  function readSkyPalette() {
+    if (!document.body || typeof global.getComputedStyle !== 'function') return skyPal;
+    var cs = global.getComputedStyle(document.body);
+    var s1 = (cs.getPropertyValue('--atmo-sky-star-1') || '').trim() || '#e4edf3';
+    var s2 = (cs.getPropertyValue('--atmo-sky-star-2') || '').trim() || '#bdd2df';
+    var s3 = (cs.getPropertyValue('--atmo-sky-star-3') || '').trim() || '#e6d7bc';
+    var s4 = (cs.getPropertyValue('--atmo-sky-star-4') || '').trim() || '#9bbcc9';
+    var a1 = (cs.getPropertyValue('--atmo-sky-aurora-1') || '').trim() || '127, 161, 179';
+    var a2 = (cs.getPropertyValue('--atmo-sky-aurora-2') || '').trim() || '124, 194, 164';
+    var mt = (cs.getPropertyValue('--atmo-sky-meteor-tail') || '').trim() || '164, 198, 218';
+    var mc = (cs.getPropertyValue('--atmo-sky-meteor-core') || '').trim() || '#f4f9fc';
+    var sig = [s1, s2, s3, s4, a1, a2, mt, mc].join('|');
+    if (sig !== skyPal.sig) {
+      skyPal.star1 = s1;
+      skyPal.star2 = s2;
+      skyPal.star3 = s3;
+      skyPal.star4 = s4;
+      skyPal.aurora1 = a1;
+      skyPal.aurora2 = a2;
+      skyPal.meteorTail = mt;
+      skyPal.meteorCore = mc;
+      skyPal.sig = sig;
+      STAR_COLORS = [s1, '#f4f9fc', s2, s3, s4, '#d9bf9a'];
+      sprites.ready = false;
+    }
+    return skyPal;
+  }
 
   function makeRng(seed) {
     var s = seed >>> 0;
@@ -93,10 +132,10 @@
     var c = makeOffscreen(w, h);
     var cx = c.getContext('2d');
     var blobs = [
-      [0.24, 0.56, 0.24, 0.34, '24, 24, 38', 0.36],
-      [0.44, 0.48, 0.30, 0.40, '32, 30, 52', 0.42],
-      [0.64, 0.52, 0.26, 0.34, '28, 28, 46', 0.36],
-      [0.78, 0.60, 0.18, 0.26, '22, 22, 36', 0.28]
+      [0.24, 0.56, 0.24, 0.34, '22, 30, 38', 0.36],
+      [0.44, 0.48, 0.30, 0.40, '30, 41, 52', 0.42],
+      [0.64, 0.52, 0.26, 0.34, '26, 36, 46', 0.36],
+      [0.78, 0.60, 0.18, 0.26, '20, 28, 36', 0.28]
     ];
     for (var i = 0; i < blobs.length; i++) {
       var b = blobs[i];
@@ -133,12 +172,12 @@
     var c = makeOffscreen(w, h);
     var cx = c.getContext('2d');
     var puffs = [
-      [0.18, 0.70, 0.30, 0.32, '58, 48, 112', 0.20],
-      [0.38, 0.54, 0.32, 0.30, '108, 92, 214', 0.22],
-      [0.56, 0.40, 0.30, 0.28, '124, 92, 206', 0.22],
-      [0.74, 0.28, 0.26, 0.26, '44, 186, 178', 0.16],
-      [0.88, 0.18, 0.22, 0.22, '168, 158, 232', 0.16],
-      [0.48, 0.46, 0.18, 0.16, '196, 181, 253', 0.14]
+      [0.18, 0.70, 0.30, 0.32, '44, 64, 80', 0.18],
+      [0.38, 0.54, 0.32, 0.30, '72, 102, 122', 0.16],
+      [0.56, 0.40, 0.30, 0.28, '94, 128, 146', 0.15],
+      [0.74, 0.28, 0.26, 0.26, '92, 148, 134', 0.12],
+      [0.88, 0.18, 0.22, 0.22, '142, 178, 198', 0.12],
+      [0.48, 0.46, 0.18, 0.16, '189, 210, 223', 0.10]
     ];
     for (var i = 0; i < puffs.length; i++) {
       var pf = puffs[i];
@@ -159,19 +198,25 @@
   }
 
   function ensureSprites() {
+    readSkyPalette();
     if (sprites.ready) return;
-    sprites.starIce = buildStarGlow(36, 'rgba(255,255,255,0.98)', 'rgba(182,226,255,0.66)', 'rgba(92,168,240,0.16)');
-    sprites.starGold = buildStarGlow(36, 'rgba(255,252,238,0.98)', 'rgba(245,218,154,0.58)', 'rgba(186,162,118,0.12)');
-    sprites.starMoon = buildStarGlow(36, 'rgba(244,250,255,0.98)', 'rgba(148,196,246,0.64)', 'rgba(116,96,204,0.16)');
-    sprites.starBrass = buildStarGlow(36, 'rgba(242,250,255,0.98)', 'rgba(110,231,192,0.56)', 'rgba(56,174,236,0.14)');
-    sprites.fireflyWarm = buildStarGlow(32, 'rgba(255,250,218,0.98)', 'rgba(242,207,126,0.58)', 'rgba(196,168,118,0.12)');
-    sprites.fireflyGold = buildStarGlow(32, 'rgba(232,255,248,0.96)', 'rgba(110,231,192,0.56)', 'rgba(56,174,236,0.14)');
-    sprites.cometComa = buildCometComa(64, 'rgba(234,252,255,0.98)', 'rgba(72,224,188,0.60)', 'rgba(84,132,224,0.20)');
-    sprites.cometGold = buildCometComa(52, 'rgba(255,250,232,0.96)', 'rgba(156,212,255,0.56)', 'rgba(122,86,212,0.16)');
-    sprites.cometMoon = buildCometComa(52, 'rgba(236,248,255,0.96)', 'rgba(82,216,196,0.56)', 'rgba(104,116,216,0.18)');
+    sprites.starIce = buildStarGlow(36, 'rgba(244,249,252,0.96)', 'rgba(189,210,223,0.52)', 'rgba(127,161,179,0.12)');
+    sprites.starGold = buildStarGlow(36, 'rgba(252,248,238,0.96)', 'rgba(221,184,116,0.48)', 'rgba(199,168,126,0.10)');
+    sprites.starMoon = buildStarGlow(36, 'rgba(242,248,252,0.96)', 'rgba(155,188,201,0.52)', 'rgba(84,122,144,0.12)');
+    sprites.starBrass = buildStarGlow(36, 'rgba(242,250,248,0.96)', 'rgba(124,194,164,0.44)', 'rgba(90,146,138,0.10)');
+    sprites.fireflyWarm = buildStarGlow(32, 'rgba(252,246,222,0.94)', 'rgba(221,184,116,0.48)', 'rgba(199,168,126,0.10)');
+    sprites.fireflyGold = buildStarGlow(32, 'rgba(232,248,242,0.94)', 'rgba(124,194,164,0.44)', 'rgba(90,146,138,0.10)');
+    sprites.cometComa = buildCometComa(64, 'rgba(236,248,252,0.96)', 'rgba(142,178,198,0.48)', 'rgba(72,112,136,0.16)');
+    sprites.cometGold = buildCometComa(52, 'rgba(252,246,232,0.94)', 'rgba(217,191,154,0.46)', 'rgba(127,161,179,0.12)');
+    sprites.cometMoon = buildCometComa(52, 'rgba(236,248,252,0.94)', 'rgba(142,178,198,0.48)', 'rgba(72,112,136,0.14)');
     sprites.nebulaBand = buildNebulaBand(320, 140);
     sprites.cloudWisp = buildNocturnalCloudWisp(240, 64);
     sprites.ready = true;
+  }
+
+  function refreshPalette() {
+    readSkyPalette();
+    ensureSprites();
   }
 
   /* ----------------------------------------------------------------------
@@ -660,24 +705,24 @@
        continuous moonlight azure -> twilight sapphire -> midnight-indigo gradient
        with subtle warm antique starlight shimmer, tapering seamlessly to alpha 0. */
   var VOLUMETRIC_SHELLS_PRIMARY = [
-    { d: 1.15, u: 1.18, rgb: '86, 62, 168',   a: 0.088, fp: 0.0 },
-    { d: 0.94, u: 0.92, rgb: '122, 86, 212',  a: 0.106, fp: 0.45 },
-    { d: 0.74, u: 0.68, rgb: '82, 146, 224',  a: 0.122, fp: 0.90 },
-    { d: 0.56, u: 0.46, rgb: '56, 174, 236',  a: 0.132, fp: 1.35 },
-    { d: 0.40, u: 0.28, rgb: '40, 214, 178',  a: 0.136, fp: 1.80 },
-    { d: 0.26, u: 0.16, rgb: '28, 232, 160',  a: 0.120, fp: 2.25 },
-    { d: 0.14, u: 0.08, rgb: '150, 255, 222', a: 0.084, fp: 2.65 },
-    { d: 1.06, u: 0.50, rgb: '56, 174, 236',  a: 0.056, fp: 3.10 }
+    { d: 1.15, u: 1.18, rgb: '58, 88, 108',   a: 0.068, fp: 0.0 },
+    { d: 0.94, u: 0.92, rgb: '84, 122, 144',  a: 0.082, fp: 0.45 },
+    { d: 0.74, u: 0.68, rgb: '110, 148, 168', a: 0.092, fp: 0.90 },
+    { d: 0.56, u: 0.46, rgb: '127, 161, 179', a: 0.098, fp: 1.35 },
+    { d: 0.40, u: 0.28, rgb: '108, 168, 152', a: 0.092, fp: 1.80 },
+    { d: 0.26, u: 0.16, rgb: '124, 194, 164', a: 0.078, fp: 2.25 },
+    { d: 0.14, u: 0.08, rgb: '189, 214, 224', a: 0.056, fp: 2.65 },
+    { d: 1.06, u: 0.50, rgb: '127, 161, 179', a: 0.044, fp: 3.10 }
   ];
 
   var VOLUMETRIC_SHELLS_UPPER = [
-    { d: 1.12, u: 1.18, rgb: '86, 62, 168',   a: 0.090, fp: 0.30 },
-    { d: 0.88, u: 0.90, rgb: '122, 86, 212',  a: 0.110, fp: 0.75 },
-    { d: 0.68, u: 0.64, rgb: '82, 146, 224',  a: 0.118, fp: 1.20 },
-    { d: 0.50, u: 0.40, rgb: '56, 174, 236',  a: 0.116, fp: 1.65 },
-    { d: 0.34, u: 0.23, rgb: '40, 214, 178',  a: 0.104, fp: 2.10 },
-    { d: 0.20, u: 0.11, rgb: '28, 232, 160',  a: 0.082, fp: 2.50 },
-    { d: 1.02, u: 0.46, rgb: '122, 86, 212',  a: 0.050, fp: 2.95 }
+    { d: 1.12, u: 1.18, rgb: '58, 88, 108',   a: 0.064, fp: 0.30 },
+    { d: 0.88, u: 0.90, rgb: '84, 122, 144',  a: 0.076, fp: 0.75 },
+    { d: 0.68, u: 0.64, rgb: '110, 148, 168', a: 0.084, fp: 1.20 },
+    { d: 0.50, u: 0.40, rgb: '127, 161, 179', a: 0.082, fp: 1.65 },
+    { d: 0.34, u: 0.23, rgb: '108, 168, 152', a: 0.070, fp: 2.10 },
+    { d: 0.20, u: 0.11, rgb: '189, 210, 223', a: 0.052, fp: 2.50 },
+    { d: 1.02, u: 0.46, rgb: '94, 128, 146',  a: 0.036, fp: 2.95 }
   ];
 
   // Reusable scratch buffers for zero per-frame garbage pressure
@@ -795,13 +840,13 @@
       var xBase = isDesktopHero ? (w * 0.34) : -w * 0.04;
       var spanW = isDesktopHero ? (w * 0.70) : (w * 1.08);
 
-      // Soft cosmic emerald -> astral violet -> silver horizon airglow
+      // Soft Slate-Teal & muted sage horizon airglow
       var hg = ctx.createLinearGradient(0, h * 0.44, 0, h * 0.80);
-      hg.addColorStop(0, 'rgba(18, 16, 30, 0)');
-      hg.addColorStop(0.50, 'rgba(40, 214, 178, 0.048)');
-      hg.addColorStop(0.76, 'rgba(108, 92, 231, 0.068)');
-      hg.addColorStop(0.92, 'rgba(156, 138, 238, 0.042)');
-      hg.addColorStop(1, 'rgba(10, 10, 18, 0.01)');
+      hg.addColorStop(0, 'rgba(16, 21, 26, 0)');
+      hg.addColorStop(0.50, 'rgba(' + skyPal.aurora2 + ', 0.036)');
+      hg.addColorStop(0.76, 'rgba(' + skyPal.aurora1 + ', 0.052)');
+      hg.addColorStop(0.92, 'rgba(189, 210, 223, 0.030)');
+      hg.addColorStop(1, 'rgba(11, 16, 21, 0.01)');
       ctx.globalAlpha = 1;
       ctx.fillStyle = hg;
       ctx.fillRect(xBase - w * 0.04, h * 0.44, spanW + w * 0.08, h * 0.36);
@@ -839,7 +884,7 @@
     }
 
     // Full-page upper-sky (top 1/4 of screen, 110% width): strictly 2 long, thin volumetric ribbons
-    var studyMul = isStudy ? 0.55 : 1.0;
+    var studyMul = isStudy ? 0.32 : 1.0;
     var bgUp1 = Math.max(46, Math.min(54, h * 0.070));
     var bgUp2 = Math.max(54, Math.min(64, h * 0.086));
     ctx.save();
@@ -1114,24 +1159,24 @@
     var tailX = m.x - ux * m.len;
     var tailY = m.y - uy * m.len;
 
-    // Outer plasma glow
+    // Outer soft slate-teal meteor glow
     var glowGrad = ctx.createLinearGradient(tailX, tailY, m.x, m.y);
-    glowGrad.addColorStop(0, 'rgba(104, 198, 255, 0)');
-    glowGrad.addColorStop(0.62, m.colorMode === 1 ? 'rgba(242, 207, 126, 0.42)' : (m.colorMode === 2 ? 'rgba(139, 184, 224, 0.44)' : 'rgba(196, 221, 244, 0.38)'));
-    glowGrad.addColorStop(1, 'rgba(255, 255, 255, 0.85)');
-    ctx.globalAlpha = alpha * 0.9;
+    glowGrad.addColorStop(0, 'rgba(' + skyPal.meteorTail + ', 0)');
+    glowGrad.addColorStop(0.62, m.colorMode === 1 ? 'rgba(221, 184, 116, 0.32)' : (m.colorMode === 2 ? 'rgba(142, 178, 198, 0.36)' : 'rgba(189, 210, 223, 0.32)'));
+    glowGrad.addColorStop(1, 'rgba(244, 249, 252, 0.78)');
+    ctx.globalAlpha = alpha * 0.82;
     ctx.strokeStyle = glowGrad;
-    ctx.lineWidth = m.width * (m.tier === 2 ? 3.2 : 2.5);
+    ctx.lineWidth = m.width * (m.tier === 2 ? 2.6 : 2.1);
     ctx.beginPath();
     ctx.moveTo(tailX, tailY);
     ctx.lineTo(m.x, m.y);
     ctx.stroke();
 
-    // Hot incandescent core
+    // Hot silver core
     var grad = ctx.createLinearGradient(tailX, tailY, m.x, m.y);
-    grad.addColorStop(0, 'rgba(156, 224, 255, 0)');
-    grad.addColorStop(0.55, m.colorMode === 1 ? 'rgba(242, 207, 126, 0.74)' : (m.colorMode === 2 ? 'rgba(196, 221, 244, 0.76)' : 'rgba(186, 224, 248, 0.70)'));
-    grad.addColorStop(1, 'rgba(255, 255, 255, 1)');
+    grad.addColorStop(0, 'rgba(' + skyPal.meteorTail + ', 0)');
+    grad.addColorStop(0.55, m.colorMode === 1 ? 'rgba(230, 215, 188, 0.68)' : (m.colorMode === 2 ? 'rgba(189, 210, 223, 0.70)' : 'rgba(184, 206, 220, 0.64)'));
+    grad.addColorStop(1, skyPal.meteorCore);
     ctx.globalAlpha = alpha;
     ctx.strokeStyle = grad;
     ctx.lineWidth = m.width;
@@ -1260,22 +1305,30 @@
       }
     }
 
-    // 6. Grand Twin-Tailed Great Comet (Hero, Ambient & Practice/Exam!)
-    if (!pool.greatComet.active && elapsedSec >= pool.greatComet.nextSec) {
-      launchGreatComet(pool, isHero, isDesktopHero);
-      pool.greatComet.nextSec = elapsedSec + (isHero ? (13.0 + rng() * 6.0) : (16.0 + rng() * 8.0));
-    }
-    if (pool.greatComet.active) {
-      drawGreatComet(ctx, pool.greatComet, dt, pool, isHero, isStudy);
+    // 6. Grand Twin-Tailed Great Comet (overview only — disabled during study to keep reading calm)
+    if (!isStudy) {
+      if (!pool.greatComet.active && elapsedSec >= pool.greatComet.nextSec) {
+        launchGreatComet(pool, isHero, isDesktopHero);
+        pool.greatComet.nextSec = elapsedSec + (isHero ? (13.0 + rng() * 6.0) : (16.0 + rng() * 8.0));
+      }
+      if (pool.greatComet.active) {
+        drawGreatComet(ctx, pool.greatComet, dt, pool, isHero, false);
+      }
+    } else {
+      pool.greatComet.active = false;
     }
 
-    // 7. Orbiting Space Station / Satellite Pass with Iridium Flare
-    if (!pool.satellite.active && elapsedSec >= pool.satellite.nextPassSec) {
-      launchSatellite(pool, isHero, isDesktopHero);
-      pool.satellite.nextPassSec = elapsedSec + (isHero ? (11.0 + rng() * 5.0) : (14.0 + rng() * 7.0));
-    }
-    if (pool.satellite.active) {
-      drawSatellitePass(ctx, pool.satellite, dt, elapsedSec, isHero, isStudy);
+    // 7. Orbiting Space Station / Satellite Pass with Iridium Flare (overview only)
+    if (!isStudy) {
+      if (!pool.satellite.active && elapsedSec >= pool.satellite.nextPassSec) {
+        launchSatellite(pool, isHero, isDesktopHero);
+        pool.satellite.nextPassSec = elapsedSec + (isHero ? (11.0 + rng() * 5.0) : (14.0 + rng() * 7.0));
+      }
+      if (pool.satellite.active) {
+        drawSatellitePass(ctx, pool.satellite, dt, elapsedSec, isHero, false);
+      }
+    } else {
+      pool.satellite.active = false;
     }
 
     // 8. Persistent fading ionization smoke trails from Fireball Bolides
@@ -1309,11 +1362,11 @@
           launchMeteor(pool, 0, isHero, isDesktopHero, isStudy);
         }
         pool.nextMeteorSec = elapsedSec + (isHero
-          ? (1.9 + rng() * 2.2)
-          : (isStudy ? (2.6 + rng() * 2.6) : (2.2 + rng() * 2.4)));
+          ? (2.4 + rng() * 2.4)
+          : (isStudy ? (6.5 + rng() * 4.0) : (2.8 + rng() * 2.6)));
       }
-      if (elapsedSec >= pool.nextBolideSec) {
-        launchMeteor(pool, 2, isHero, isDesktopHero, isStudy);
+      if (!isStudy && elapsedSec >= pool.nextBolideSec) {
+        launchMeteor(pool, 2, isHero, isDesktopHero, false);
         pool.nextBolideSec = elapsedSec + (isHero ? (8.5 + rng() * 5.5) : (11.0 + rng() * 7.0));
       }
 
@@ -1349,7 +1402,7 @@
         }
 
         var env = prog < 0.14 ? (prog / 0.14) : (prog > 0.66 ? (1 - prog) / 0.34 : 1);
-        var mAlpha = Math.max(0, env) * (isHero ? 0.96 : (isStudy ? 0.80 : 0.86));
+        var mAlpha = Math.max(0, env) * (isHero ? 0.90 : (isStudy ? 0.58 : 0.78));
         if (isDesktopHero && m.x < w * 0.46) {
           mAlpha *= Math.max(0, (m.x - w * 0.32) / (w * 0.14));
         }
@@ -1373,7 +1426,7 @@
 
     // 10. Warm Bioluminescent Alpine Fireflies (organic figure-8 weaving flight)
     if (pool.cFireflies > 0) {
-      var ffMul = (isStudy && !isHero) ? 0.60 : 1.0;
+      var ffMul = (isStudy && !isHero) ? 0.38 : 1.0;
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
       for (i = 0; i < pool.cFireflies; i++) {
@@ -1406,6 +1459,7 @@
     createSkyPool: createSkyPool,
     configure: configure,
     render: render,
+    refreshPalette: refreshPalette,
     destroy: destroyPointer
   };
 
