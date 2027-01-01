@@ -11,6 +11,7 @@ import { QuestionPaletteSidebar } from '../../components/QuestionPaletteSidebar'
 import { QuestionCard } from './QuestionCard';
 import { useSessionAnnotations } from '../../hooks/useSessionAnnotations';
 import { useApp } from '../../app/AppContext';
+import { themeManager } from '../../themes/ThemeManager';
 import {
   calcItemScore,
   getItemCommandCount,
@@ -133,6 +134,17 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
       setFocusMode(false);
     }
   }, [session.active]);
+
+  // Sync user Focus Mode (key Z) with ThemeManager so ambient effects pause ONLY in Focus Mode
+  useEffect(() => {
+    themeManager.setFocusMode(focusMode);
+  }, [focusMode]);
+
+  useEffect(() => {
+    return () => {
+      themeManager.setFocusMode(false);
+    };
+  }, []);
 
   // Apply topic pre-filter from Dashboard
   useEffect(() => {

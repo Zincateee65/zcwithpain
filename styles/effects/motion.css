@@ -30,27 +30,25 @@
   --topbar-glass-scrolled: rgba(24, 26, 31, 0.96);
 }
 
-/* Pause ambient motion when tab is hidden, static mode, study/exam focus mode, or route transition */
+/* Pause ambient motion when tab is hidden, static mode, user Focus Mode, or route transition */
 html.motion-paused,
 body.atmo-mode-static,
 body.atmo-study-quiet,
-body.motion-focus-mode,
+body.zincate-focus-mode,
 body.atmo-route-busy {
   --ambient-play-state: paused;
 }
 
-/* Ambient canvas visibility: keep softly visible during study views when atmo is active */
+/* Ambient canvas visibility: full opacity across views; hidden ONLY in user Focus Mode */
 #atmoAmbientCanvas {
   opacity: 1;
   transition: opacity 280ms ease;
 }
 
-body.motion-focus-mode:not(.atmo-study-ambient) #atmoAmbientCanvas {
-  opacity: 0;
-}
-
-body.motion-focus-mode.atmo-active.atmo-mode-full.atmo-study-ambient #atmoAmbientCanvas {
-  opacity: var(--atmo-ambient-study-opacity, 0.52);
+body.zincate-focus-mode #atmoAmbientCanvas,
+body.zincate-focus-mode #xmasSnowCanvas,
+body.zincate-focus-mode #kyotoAmbientCanvas {
+  opacity: 0 !important;
 }
 
 /* --------------------------------------------------------------------------

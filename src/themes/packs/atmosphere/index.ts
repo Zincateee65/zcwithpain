@@ -18,12 +18,7 @@ import '../../../effects/atmosphere/atmo-route-transition.js';
 import '../../../effects/atmosphere/atmo-transition.js';
 import '../../../effects/atmosphere/atmo-widgets.js';
 
-import type {
-  RouteTransitionOptions,
-  ThemeHostContext,
-  ThemeHostSnapshot,
-  ThemeRuntimeModule
-} from '../../types';
+import { isAmbientPausedByFocus, type RouteTransitionOptions, type ThemeHostContext, type ThemeHostSnapshot, type ThemeRuntimeModule } from '../../types';
 
 interface AtmoNS {
   config: {
@@ -158,12 +153,8 @@ function removeAtmoDomAndClasses(): void {
   }
 }
 
-function getProfile(NS: AtmoNS, snap: ThemeHostSnapshot): string {
-  const viewId = snap.routeView ? `view-${snap.routeView}` : NS.config.helpers.getActiveViewId();
-  if (typeof NS.config.helpers.getAmbientProfileForView === 'function') {
-    return NS.config.helpers.getAmbientProfileForView(viewId);
-  }
-  return 'full';
+function getProfile(_NS: AtmoNS, snap: ThemeHostSnapshot): string {
+  return isAmbientPausedByFocus(snap) ? 'off' : 'full';
 }
 
 function applyBodyClasses(NS: AtmoNS, snap: ThemeHostSnapshot): { mode: 'full' | 'static'; profile: string; reduced: boolean } {

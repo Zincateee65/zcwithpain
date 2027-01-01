@@ -155,16 +155,19 @@
     return 'view-subjects';
   }
 
-  function isQuietStudyView() {
-    var vid = getActiveViewId();
-    return vid !== 'view-subjects' && vid !== 'view-dashboard';
+  function isUserFocusMode() {
+    if (global.ZINCATE_THEME && typeof global.ZINCATE_THEME.isFocusMode === 'function') {
+      return Boolean(global.ZINCATE_THEME.isFocusMode());
+    }
+    return Boolean(document.body && document.body.classList.contains('zincate-focus-mode'));
   }
 
-  function getAmbientProfileForView(vid) {
-    var v = vid || getActiveViewId();
-    if (v === 'view-subjects' || v === 'view-dashboard') return 'full';
-    if (v === 'view-practice' || v === 'view-exam' || v === 'view-review' || v === 'view-preview') return 'study';
-    return 'off';
+  function isQuietStudyView() {
+    return isUserFocusMode();
+  }
+
+  function getAmbientProfileForView() {
+    return isUserFocusMode() ? 'off' : 'full';
   }
 
   function detectInitialQualityTier() {

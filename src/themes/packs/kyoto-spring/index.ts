@@ -26,12 +26,7 @@ import {
 import { KyotoParticleEngine } from './particles';
 import { kyotoSprites } from './sprites';
 import { KyotoTransitionController } from './transitions';
-import type {
-  RouteTransitionOptions,
-  ThemeHostContext,
-  ThemeHostSnapshot,
-  ThemeRuntimeModule
-} from '../../types';
+import { isAmbientPausedByFocus, type RouteTransitionOptions, type ThemeHostContext, type ThemeHostSnapshot, type ThemeRuntimeModule } from '../../types';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -45,8 +40,8 @@ let browserPrinting = false;
 const particles = new KyotoParticleEngine();
 const transitions = new KyotoTransitionController();
 
-function isQuietRoute(routeView: string): boolean {
-  return routeView === 'practice' || routeView === 'exam' || routeView === 'review';
+function isQuietFocus(snap: ThemeHostSnapshot | null): boolean {
+  return isAmbientPausedByFocus(snap);
 }
 
 function syncHeroActiveScene(isDark: boolean): void {
@@ -258,7 +253,7 @@ function removeKyotoDomAndClasses(): void {
 
 function syncState(snap: ThemeHostSnapshot): void {
   const mode: 'full' | 'static' = snap.themeMode === 'static' ? 'static' : 'full';
-  const quiet = isQuietRoute(snap.routeView);
+  const quiet = isQuietFocus(snap);
   const isDark = snap.colorMode === 'dark';
 
   const rootStyle = document.documentElement?.style;
@@ -332,7 +327,7 @@ const kyotoSpringPack: ThemeRuntimeModule = {
     particles.init({
       isDark: currentSnap.colorMode === 'dark',
       mode,
-      quiet: isQuietRoute(currentSnap.routeView),
+      quiet: isQuietFocus(currentSnap),
       reducedMotion: currentSnap.reducedMotion,
       tabHidden: Boolean(document.hidden),
       printing: false
@@ -445,7 +440,7 @@ const kyotoSpringPack: ThemeRuntimeModule = {
           : true;
     const animate = opts?.animate !== false;
     const mode: 'full' | 'static' = snap?.themeMode === 'static' ? 'static' : 'full';
-    const quiet = snap ? isQuietRoute(snap.routeView) : false;
+    const quiet = isQuietFocus(snap);
     const reducedMotion = Boolean(snap?.reducedMotion);
 
     return transitions.transitionTheme({
@@ -462,7 +457,7 @@ const kyotoSpringPack: ThemeRuntimeModule = {
   runRouteTransition(opts: RouteTransitionOptions) {
     const snap = currentSnap;
     const mode: 'full' | 'static' = snap?.themeMode === 'static' ? 'static' : 'full';
-    const quiet = snap ? isQuietRoute(snap.routeView) : false;
+    const quiet = isQuietFocus(snap);
     return transitions.runRouteTransition({
       opts,
       isDark: Boolean(snap?.colorMode === 'dark'),

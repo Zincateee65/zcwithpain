@@ -15,12 +15,7 @@ import '../../../effects/seasonal/snowfall.js';
 import '../../../effects/seasonal/confetti.js';
 import '../../../effects/seasonal/xmas-widgets.js';
 
-import type {
-  RouteTransitionOptions,
-  ThemeHostContext,
-  ThemeHostSnapshot,
-  ThemeRuntimeModule
-} from '../../types';
+import { isAmbientPausedByFocus, type RouteTransitionOptions, type ThemeHostContext, type ThemeHostSnapshot, type ThemeRuntimeModule } from '../../types';
 
 interface XmasNS {
   state: Record<string, unknown>;
@@ -153,9 +148,8 @@ function syncXmasState(NS: XmasNS, snap: ThemeHostSnapshot): void {
   const H = NS.helpers;
 
   const mode = snap.themeMode === 'static' ? 'static' : 'full';
-  const viewId = snap.routeView ? `view-${snap.routeView}` : H.getActiveViewId();
-  const isQuiet = viewId !== 'view-subjects' && viewId !== 'view-dashboard';
-  const nextProfile = H.getSnowProfileForView(viewId);
+  const isQuiet = isAmbientPausedByFocus(snap);
+  const nextProfile = isQuiet ? 'off' : 'full';
   const reduced = snap.reducedMotion;
   const printing = H.isPrinting();
 
@@ -208,7 +202,7 @@ function syncXmasState(NS: XmasNS, snap: ThemeHostSnapshot): void {
     printing
   });
 
-  if (mode !== 'full' || reduced || document.hidden || printing) {
+  if (mode !== 'full' || reduced || document.hidden || printing || isQuiet) {
     NS.snowfall.stopSnow();
     NS.confetti.stopConfetti();
   } else {

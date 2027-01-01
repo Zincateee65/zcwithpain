@@ -176,15 +176,19 @@
     return seg;
   }
 
-  function isQuietStudyView() {
-    var vid = getActiveViewId();
-    return vid !== 'view-subjects' && vid !== 'view-dashboard';
+  function isUserFocusMode() {
+    if (window.ZINCATE_THEME && typeof window.ZINCATE_THEME.isFocusMode === 'function') {
+      return Boolean(window.ZINCATE_THEME.isFocusMode());
+    }
+    return Boolean(document.body && document.body.classList.contains('zincate-focus-mode'));
   }
 
-  function getSnowProfileForView(vid) {
-    if (vid === 'view-subjects' || vid === 'view-dashboard') return 'full';
-    if (vid === 'view-practice' || vid === 'view-exam') return 'study';
-    return 'off';
+  function isQuietStudyView() {
+    return isUserFocusMode();
+  }
+
+  function getSnowProfileForView() {
+    return isUserFocusMode() ? 'off' : 'full';
   }
 
   function getEffectTheme() {

@@ -17,6 +17,16 @@ export interface ThemeHostSnapshot {
   pageTransitions: boolean;
   stateVersion: number;
   catalogReady: boolean;
+  focusMode?: boolean;
+}
+
+/** Shared single-source-of-truth check: ambient effects pause ONLY in user Focus Mode (not by route). */
+export function isAmbientPausedByFocus(snap?: ThemeHostSnapshot | null): boolean {
+  if (snap?.focusMode) return true;
+  if (typeof document !== 'undefined' && document.body?.classList.contains('zincate-focus-mode')) {
+    return true;
+  }
+  return false;
 }
 
 export interface ThemeHostContext {

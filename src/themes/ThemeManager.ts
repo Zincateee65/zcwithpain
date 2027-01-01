@@ -41,7 +41,8 @@ class ZincateThemeManager {
       reducedMotion: false,
       pageTransitions: false,
       stateVersion: 0,
-      catalogReady: false
+      catalogReady: false,
+      focusMode: false
     };
 
     this.host = {
@@ -68,6 +69,8 @@ class ZincateThemeManager {
         this.applySelectionHandler?.(pack, mode, persist);
       },
       isRouteTransitionBusy: () => Boolean(this.activeRuntime?.isRouteTransitionBusy?.()),
+      isFocusMode: () => Boolean(this.snapshot.focusMode),
+      setFocusMode: (active: boolean) => this.setFocusMode(active),
       transitionTheme: (applyFn: () => void, opts?: Record<string, unknown>) =>
         this.transitionTheme(applyFn, opts)
     };
@@ -121,18 +124,45 @@ class ZincateThemeManager {
     return promise;
   }
 
+  isFocusMode(): boolean {
+    return Boolean(this.snapshot.focusMode);
+  }
+
+  setFocusMode(active: boolean): void {
+    const nextVal = Boolean(active);
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.classList.toggle('zincate-focus-mode', nextVal);
+    }
+    if (Boolean(this.snapshot.focusMode) === nextVal) return;
+    this.snapshot = { ...this.snapshot, focusMode: nextVal };
+    if (this.activeRuntime && this.activePackId !== 'clean') {
+      if (this.activeRuntime.update) {
+        this.activeRuntime.update(this.snapshot);
+      } else {
+        this.emitSnapshot();
+      }
+    }
+  }
+
   async sync(next: ThemeHostSnapshot): Promise<void> {
-    this.snapshot = next;
-    this.syncHtmlAttributes(next);
-    const shouldBeClean = next.themePack === 'clean' || next.themeMode === 'off';
-    const targetId: ThemePackId = shouldBeClean ? 'clean' : next.themePack;
+    const merged: ThemeHostSnapshot = {
+      ...next,
+      focusMode: next.focusMode ?? this.snapshot.focusMode ?? false
+    };
+    this.snapshot = merged;
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.classList.toggle('zincate-focus-mode', Boolean(merged.focusMode));
+    }
+    this.syncHtmlAttributes(merged);
+    const shouldBeClean = merged.themePack === 'clean' || merged.themeMode === 'off';
+    const targetId: ThemePackId = shouldBeClean ? 'clean' : merged.themePack;
 
     // Fast path: already mounted on target pack
     if (this.activePackId === targetId && this.activeRuntime) {
       if (targetId === 'clean') {
         purgeAllThemeDomArtifacts();
       } else if (this.activeRuntime.update) {
-        this.activeRuntime.update(next);
+        this.activeRuntime.update(merged);
       } else {
         this.emitSnapshot();
       }
