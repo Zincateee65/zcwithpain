@@ -97,19 +97,19 @@ body.theme-kyoto .brand-logo > svg {
 /* Brand Logo Ornament (#kyotoLogoOrnament) */
 body.theme-kyoto .kyoto-logo-ornament {
   position: absolute;
-  top: -11px;
+  top: -10px;
   left: -9px;
   width: 28px;
   height: 24px;
   pointer-events: none;
-  z-index: 4;
-  filter: drop-shadow(0 2px 3px rgba(72, 42, 24, 0.20));
+  z-index: 6;
+  filter: drop-shadow(0 2px 3px rgba(72, 42, 24, 0.24));
 }
 
 [data-theme="dark"] body.theme-kyoto .kyoto-logo-ornament {
-  top: -11px;
+  top: -10px;
   left: -8px;
-  filter: drop-shadow(0 2px 4px rgba(4, 8, 16, 0.48));
+  filter: drop-shadow(0 2px 5px rgba(4, 8, 16, 0.56));
 }
 
 body.theme-kyoto .kyoto-logo-svg {
@@ -122,13 +122,13 @@ body.theme-kyoto .kyoto-logo-svg.kyoto-decor-dark { display: none; }
 [data-theme="dark"] body.theme-kyoto .kyoto-logo-svg.kyoto-decor-light { display: none; }
 [data-theme="dark"] body.theme-kyoto .kyoto-logo-svg.kyoto-decor-dark { display: block; }
 
-/* Architectural Hairline Rules & Sleek Kumiko Corner Tracery */
+/* 5-Layer Environmental Kyoto Topbar Decor */
 body.theme-kyoto .kyoto-topbar-decor {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 2;
-  overflow: hidden;
+  overflow: visible;
   transition: opacity 260ms ease;
 }
 
@@ -136,7 +136,148 @@ body.theme-kyoto .kyoto-topbar-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  overflow: visible;
+}
+
+body.theme-kyoto .kyoto-topbar-layer.kyoto-decor-light { display: block; }
+body.theme-kyoto .kyoto-topbar-layer.kyoto-decor-dark { display: none; }
+[data-theme="dark"] body.theme-kyoto .kyoto-topbar-layer.kyoto-decor-light { display: none; }
+[data-theme="dark"] body.theme-kyoto .kyoto-topbar-layer.kyoto-decor-dark { display: block; }
+
+/* Layer 1: Continuous Top-Edge Sakura Canopy (masked cleanly above nav text) */
+body.theme-kyoto .kyoto-topbar-canopy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
   overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.96;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.94) 66%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.94) 66%, rgba(0, 0, 0, 0) 100%);
+}
+
+body.theme-kyoto .kyoto-topbar-canopy.is-dark {
+  height: 18px;
+  opacity: 0.98;
+}
+
+body.theme-kyoto .kyoto-topbar-canopy-svg {
+  display: block;
+  width: 100%;
+  height: 31px;
+  pointer-events: none;
+}
+
+/* Layer 2: Draped Festival Cord Below Topbar (Furin & Tanzaku / Mini Chochin) */
+body.theme-kyoto .kyoto-topbar-span {
+  position: absolute;
+  top: calc(100% - 2px);
+  left: 0;
+  right: 0;
+  height: 42px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 4;
+}
+
+body.theme-kyoto .kyoto-topbar-span-svg {
+  display: block;
+  width: 100%;
+  height: 44px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Layer 3: Sculpted Corner Hanging Lantern & Sakura Branch Pendants */
+body.theme-kyoto .kyoto-topbar-pendant {
+  position: absolute;
+  top: calc(100% - 5px);
+  width: 84px;
+  height: 108px;
+  display: block;
+  pointer-events: none;
+  z-index: 6;
+  overflow: visible;
+  filter: drop-shadow(0 5px 9px rgba(92, 46, 36, 0.22));
+}
+
+[data-theme="dark"] body.theme-kyoto .kyoto-topbar-pendant {
+  filter: drop-shadow(0 5px 12px rgba(4, 8, 18, 0.68));
+}
+
+body.theme-kyoto .kyoto-topbar-pendant.is-left { left: 2px; }
+body.theme-kyoto .kyoto-topbar-pendant.is-right { right: 2px; }
+
+/* GPU-only transform & opacity motion (stopped automatically under reduced-motion) */
+@keyframes kyotoTbSwayL {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.1deg); }
+}
+@keyframes kyotoTbSwayR {
+  0%, 100% { transform: rotate(2.1deg); }
+  50% { transform: rotate(-2.2deg); }
+}
+@keyframes kyotoTbCharmSway {
+  0%, 100% { transform: rotate(-3.0deg); }
+  50% { transform: rotate(3.0deg); }
+}
+@keyframes kyotoTbBreathe {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+@keyframes kyotoTbFirefly {
+  0%, 100% { opacity: 0.35; transform: translate(0px, 0px); }
+  50% { opacity: 1; transform: translate(2.5px, -3.5px); }
+}
+@keyframes kyotoTbPetalDrift {
+  0% { opacity: 0; transform: translate(0px, 0px) rotate(0deg); }
+  12% { opacity: 0.88; }
+  75% { opacity: 0.62; transform: translate(18px, 34px) rotate(38deg); }
+  100% { opacity: 0; transform: translate(26px, 46px) rotate(56deg); }
+}
+
+body.theme-kyoto .kyoto-pendant-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+body.theme-kyoto .kyoto-sway-left {
+  animation: kyotoTbSwayL 6.4s ease-in-out infinite;
+}
+body.theme-kyoto .kyoto-sway-right {
+  animation: kyotoTbSwayR 7.1s ease-in-out -1.8s infinite;
+}
+
+body.theme-kyoto .kyoto-tb-charm {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+body.theme-kyoto .kyoto-tb-sway-1 { animation: kyotoTbCharmSway 4.8s ease-in-out infinite; }
+body.theme-kyoto .kyoto-tb-sway-2 { animation: kyotoTbCharmSway 5.5s ease-in-out -1.6s infinite; }
+body.theme-kyoto .kyoto-tb-sway-3 { animation: kyotoTbCharmSway 6.1s ease-in-out -3.1s infinite; }
+
+body.theme-kyoto .kyoto-tb-breathe-1 { animation: kyotoTbBreathe 4.2s ease-in-out infinite; }
+body.theme-kyoto .kyoto-tb-breathe-2 { animation: kyotoTbBreathe 5.1s ease-in-out -1.4s infinite; }
+body.theme-kyoto .kyoto-tb-breathe-3 { animation: kyotoTbBreathe 4.6s ease-in-out -2.7s infinite; }
+
+body.theme-kyoto .kyoto-tb-firefly {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+body.theme-kyoto .kyoto-tb-ff-1 { animation: kyotoTbFirefly 3.8s ease-in-out infinite; }
+body.theme-kyoto .kyoto-tb-ff-2 { animation: kyotoTbFirefly 4.7s ease-in-out -1.5s infinite; }
+body.theme-kyoto .kyoto-tb-ff-3 { animation: kyotoTbFirefly 5.4s ease-in-out -2.9s infinite; }
+
+body.theme-kyoto .kyoto-tb-petal-drift {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kyotoTbPetalDrift 9.5s ease-in-out infinite;
+}
+body.theme-kyoto .kyoto-tb-petal-drift.is-b {
+  animation-duration: 11.2s;
+  animation-delay: -4.8s;
 }
 
 body.theme-kyoto .kyoto-topbar-line-top {
@@ -251,6 +392,60 @@ body.theme-kyoto .nav-btn.active::after {
 
 body.theme-kyoto .nav-btn.active .ui-icon {
   color: var(--primary-text);
+}
+
+/* Layer 5: Kyoto-crafted Topbar Buttons, Controls & Hairlines */
+body.theme-kyoto .topbar-back-btn {
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.92) 0%, rgba(246, 236, 224, 0.88) 100%);
+  border-color: rgba(185, 138, 70, 0.36);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(72, 46, 28, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+body.theme-kyoto .topbar-back-btn:hover {
+  border-color: rgba(185, 78, 62, 0.56);
+  color: var(--primary-text);
+  background: linear-gradient(180deg, #fffdf9 0%, #faeae3 100%);
+}
+[data-theme="dark"] body.theme-kyoto .topbar-back-btn {
+  background: linear-gradient(180deg, rgba(24, 34, 58, 0.88) 0%, rgba(16, 24, 43, 0.92) 100%);
+  border-color: rgba(199, 165, 108, 0.34);
+  color: var(--text);
+  box-shadow: 0 2px 6px rgba(3, 6, 14, 0.36), inset 0 1px 0 rgba(236, 212, 168, 0.12);
+}
+[data-theme="dark"] body.theme-kyoto .topbar-back-btn:hover {
+  border-color: rgba(232, 184, 104, 0.62);
+  color: #f7dba0;
+  background: linear-gradient(180deg, rgba(34, 46, 76, 0.94) 0%, rgba(22, 31, 54, 0.96) 100%);
+}
+
+body.theme-kyoto .font-controls {
+  background: rgba(245, 236, 224, 0.78);
+  border-color: rgba(185, 138, 70, 0.32);
+}
+[data-theme="dark"] body.theme-kyoto .font-controls {
+  background: rgba(15, 22, 40, 0.84);
+  border-color: rgba(199, 165, 108, 0.28);
+}
+
+body.theme-kyoto .topbar-actions .icon-btn:not(.font-controls .icon-btn) {
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.92) 0%, rgba(246, 237, 225, 0.86) 100%);
+  border-color: rgba(185, 138, 70, 0.34);
+  color: var(--text-2);
+}
+body.theme-kyoto .topbar-actions .icon-btn:hover {
+  border-color: rgba(185, 78, 62, 0.54);
+  color: var(--primary-text);
+  background: linear-gradient(180deg, #fffdf9 0%, #faeae3 100%);
+}
+[data-theme="dark"] body.theme-kyoto .topbar-actions .icon-btn:not(.font-controls .icon-btn) {
+  background: linear-gradient(180deg, rgba(24, 34, 58, 0.86) 0%, rgba(16, 24, 43, 0.90) 100%);
+  border-color: rgba(199, 165, 108, 0.30);
+  color: #d6deee;
+}
+[data-theme="dark"] body.theme-kyoto .topbar-actions .icon-btn:hover {
+  border-color: rgba(232, 184, 104, 0.62);
+  color: #f7dba0;
+  background: linear-gradient(180deg, rgba(36, 48, 78, 0.94) 0%, rgba(22, 32, 56, 0.96) 100%);
 }
 
 /* --------------------------------------------------------------------------

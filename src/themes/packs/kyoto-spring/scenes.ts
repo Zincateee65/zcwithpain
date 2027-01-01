@@ -340,43 +340,735 @@ export function createLogoOrnament(): HTMLSpanElement {
 }
 
 /* --------------------------------------------------------------------------
-   4. ARCHITECTURAL KUMIKO TOPBAR TRACERY (Kyoto Design System 2.0)
-   Sleek, restrained inside-topbar hairlines & geometric Kumiko corner joinery
-   that never hang down over the Hero panorama or crowd navigation controls.
+   4. KYOTO 5-LAYER ENVIRONMENTAL TOPBAR (Light: Sakura & Furin / Dark: Moonlit Festival)
+   - Layer 1: Continuous non-repeating 1920px procedural sakura canopy along top edge
+   - Layer 2: Draped festival cord below topbar with Furin wind chimes & Tanzaku (Light)
+              or glowing amber mini-Chochin lanterns & fireflies (Dark)
+   - Layer 3: Sculpted left/right corner hanging focal clusters (Paper lantern + branch)
+   - Layer 4: Brand logo ornament (#kyotoLogoOrnament)
+   - Layer 5: Themed topbar buttons, active tabs, dividers & hairline chrome (chrome.css)
    -------------------------------------------------------------------------- */
-function buildMinimalKumikoCorner(side: 'left' | 'right', isDark: boolean): SVGSVGElement {
+function createTopbarRng(seed: number): () => number {
+  let s = seed >>> 0;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+function appendTinySakura(
+  parent: SVGElement,
+  cx: number,
+  cy: number,
+  r: number,
+  rot: number,
+  fill: string,
+  innerFill: string,
+  stroke: string,
+  isDark: boolean
+): void {
+  const g = el('g', { transform: `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${rot.toFixed(1)})` });
+  for (let p = 0; p < 5; p++) {
+    const a = p * 72;
+    g.appendChild(
+      el('path', {
+        d: `M0 0 C${(-r * 0.42).toFixed(2)} ${(-r * 0.46).toFixed(2)}, ${(-r * 0.46).toFixed(2)} ${(-r * 0.94).toFixed(2)}, ${(-r * 0.14).toFixed(2)} ${(-r * 1.02).toFixed(2)} L0 ${(-r * 0.84).toFixed(2)} L${(r * 0.14).toFixed(2)} ${(-r * 1.02).toFixed(2)} C${(r * 0.46).toFixed(2)} ${(-r * 0.94).toFixed(2)}, ${(r * 0.42).toFixed(2)} ${(-r * 0.46).toFixed(2)}, 0 0 Z`,
+        fill,
+        stroke,
+        'stroke-width': isDark ? 0.52 : 0.42,
+        'stroke-opacity': isDark ? 0.85 : 0.65,
+        transform: `rotate(${a})`
+      })
+    );
+  }
+  g.appendChild(el('circle', { cx: 0, cy: 0, r: (r * 0.28).toFixed(2), fill: innerFill }));
+  if (isDark) {
+    g.appendChild(el('circle', { cx: 0, cy: 0, r: (r * 0.13).toFixed(2), fill: '#fff3c4' }));
+  }
+  parent.appendChild(g);
+}
+
+function appendBud(parent: SVGElement, x: number, y: number, ang: number, scale: number, isDark: boolean): void {
+  const g = el('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${scale.toFixed(2)})` });
+  g.appendChild(
+    el('path', {
+      d: 'M0 0 C-2.4 -1.8, -2.6 -6.2, 0 -8.2 C2.6 -6.2, 2.4 -1.8, 0 0 Z',
+      fill: isDark ? '#c6cfe4' : '#f29cb6',
+      stroke: isDark ? '#d4a853' : '#9c435d',
+      'stroke-width': 0.55
+    })
+  );
+  g.appendChild(
+    el('path', {
+      d: 'M-1.9 -1.2 Q0 1.4 1.9 -1.2',
+      fill: isDark ? '#2d3b5c' : '#4a7d5e'
+    })
+  );
+  parent.appendChild(g);
+}
+
+function appendSpringLeaf(parent: SVGElement, x: number, y: number, ang: number, scale: number, isDark: boolean): void {
+  const g = el('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${scale.toFixed(2)})` });
+  g.appendChild(
+    el('path', {
+      d: 'M0 0 C-2.8 -3.2, -2.4 -8.2, 0 -11.5 C2.4 -8.2, 2.8 -3.2, 0 0 Z',
+      fill: isDark ? '#2b3d5c' : '#5d9b76',
+      stroke: isDark ? '#c7a56c' : '#2c5c44',
+      'stroke-width': 0.5,
+      opacity: isDark ? 0.85 : 0.92
+    })
+  );
+  g.appendChild(
+    el('line', {
+      x1: 0,
+      y1: -1,
+      x2: 0,
+      y2: -9.5,
+      stroke: isDark ? '#e6c57a' : '#b7dec2',
+      'stroke-width': 0.45,
+      opacity: 0.72
+    })
+  );
+  parent.appendChild(g);
+}
+
+/** Layer 1: Continuous 1920px procedural sakura canopy along top edge (zero repeating seams). */
+function buildTopbarCanopySvg(isDark: boolean): SVGSVGElement {
+  const rng = createTopbarRng(isDark ? 20270119 : 20270107);
   const svg = el('svg', {
-    class: `kyoto-topbar-corner is-${side} ${isDark ? 'is-dark' : 'is-light'}`,
-    viewBox: '0 0 84 44',
-    preserveAspectRatio: side === 'left' ? 'xMinYMin meet' : 'xMaxYMin meet',
+    class: `kyoto-topbar-canopy-svg ${isDark ? 'is-dark' : 'is-light'}`,
+    viewBox: '0 0 1920 36',
+    preserveAspectRatio: 'xMidYMin slice',
+    fill: 'none',
     'aria-hidden': 'true',
     focusable: 'false'
   });
-  const strokeMain = isDark ? '#C7A56C' : '#B98A46';
-  const strokeAccent = isDark ? '#9EA8BF' : '#B96C56';
-  const g = el('g', side === 'right' ? { transform: 'translate(84 0) scale(-1 1)' } : undefined);
 
-  // Subtle stepped Kumiko framing lines tucked cleanly into upper corners
-  g.appendChild(el('path', {
-    d: 'M0 0 L72 0 L72 3 L10 3 L10 32 L0 32 Z',
-    fill: strokeMain,
-    opacity: isDark ? 0.08 : 0.07
-  }));
-  g.appendChild(el('path', {
-    d: 'M4 0 L4 36 M0 10 L64 10 M4 22 L28 3 M18 0 L4 16',
+  const defs = el('defs');
+  if (isDark) {
+    addLinearGrad(defs, 'kyTbCanopyWashD', '0%', '0%', '0%', '100%', [
+      ['0%', '#091020', 0.72],
+      ['65%', '#131d36', 0.28],
+      ['100%', '#131d36', 0]
+    ]);
+  } else {
+    addLinearGrad(defs, 'kyTbCanopyWashL', '0%', '0%', '0%', '100%', [
+      ['0%', '#f6d5e0', 0.62],
+      ['58%', '#fbe8ef', 0.22],
+      ['100%', '#fbe8ef', 0]
+    ]);
+  }
+  svg.appendChild(defs);
+
+  // Soft continuous top-edge botanical wash so the canopy reads thick & uninterrupted
+  svg.appendChild(
+    el('rect', {
+      x: 0,
+      y: 0,
+      width: 1920,
+      height: 15,
+      fill: isDark ? 'url(#kyTbCanopyWashD)' : 'url(#kyTbCanopyWashL)'
+    })
+  );
+
+  const gBack = el('g');
+  const gBranch = el('g');
+  const gFront = el('g');
+
+  // Continuous gnarled main cherrywood bough + secondary weaving twig across full 1920px
+  let mainD = 'M-10 3.2';
+  let subD = 'M-10 7.6';
+  let rimD = 'M-10 2.2';
+  for (let x = 0; x <= 1940; x += 56) {
+    const cy1 = 1.2 + rng() * 8.2;
+    const cy2 = 2.2 + rng() * 9.0;
+    const nx = x + 56;
+    const ny = 2.6 + rng() * 6.4;
+    mainD += ` C${x + 19} ${cy1.toFixed(1)}, ${x + 38} ${cy2.toFixed(1)}, ${nx} ${ny.toFixed(1)}`;
+    subD += ` C${x + 16} ${(cy2 + 2.6).toFixed(1)}, ${x + 40} ${(cy1 + 1.8).toFixed(1)}, ${nx} ${(ny + 2.6).toFixed(1)}`;
+    rimD += ` C${x + 19} ${(cy1 - 0.85).toFixed(1)}, ${x + 38} ${(cy2 - 0.85).toFixed(1)}, ${nx} ${(ny - 0.85).toFixed(1)}`;
+  }
+
+  gBranch.appendChild(
+    el('path', {
+      d: mainD,
+      stroke: isDark ? '#151e34' : '#4b2a21',
+      'stroke-width': isDark ? 3.8 : 4.0,
+      'stroke-linecap': 'round'
+    })
+  );
+  gBranch.appendChild(
+    el('path', {
+      d: subD,
+      stroke: isDark ? '#2c3d62' : '#734435',
+      'stroke-width': 2.1,
+      'stroke-linecap': 'round',
+      opacity: 0.94
+    })
+  );
+  gBranch.appendChild(
+    el('path', {
+      d: rimD,
+      stroke: isDark ? '#e2bc6d' : '#c68d72',
+      'stroke-width': isDark ? 1.15 : 0.95,
+      'stroke-linecap': 'round',
+      opacity: isDark ? 0.82 : 0.62
+    })
+  );
+
+  // Dense, organic, non-repeating clusters of twigs, spring leaves, buds & 3-tier sakura blossoms
+  const lightPalette = [
+    { fill: '#f6a8c0', inner: '#c94c6f', stroke: '#9b3d59' },
+    { fill: '#ffd4e3', inner: '#de6589', stroke: '#ab4a68' },
+    { fill: '#fff0f5', inner: '#e26f90', stroke: '#b35370' },
+    { fill: '#f9bed0', inner: '#d2567a', stroke: '#9e405d' }
+  ];
+  const darkPalette = [
+    { fill: '#b8c5e2', inner: '#e6ae4c', stroke: '#d6b064' },
+    { fill: '#dfe6f7', inner: '#f7c564', stroke: '#e8c474' },
+    { fill: '#97a6c8', inner: '#d99e44', stroke: '#c7a25c' }
+  ];
+
+  let x = 12;
+  while (x < 1912) {
+    const step = 21 + rng() * 17;
+    const yBase = 2.6 + rng() * 8.2;
+
+    // Offshoot twig
+    if (rng() > 0.28) {
+      const dir = rng() > 0.5 ? 1 : -1;
+      const tx = x + dir * (13 + rng() * 16);
+      const ty = Math.min(21, yBase + 6.5 + rng() * 6.5);
+      gBranch.appendChild(
+        el('path', {
+          d: `M${x.toFixed(1)} ${yBase.toFixed(1)} Q${((x + tx) * 0.5).toFixed(1)} ${(yBase + 4.2).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`,
+          stroke: isDark ? '#32456c' : '#6b3e30',
+          'stroke-width': 1.3,
+          'stroke-linecap': 'round'
+        })
+      );
+      if (isDark) {
+        gBranch.appendChild(
+          el('path', {
+            d: `M${x.toFixed(1)} ${(yBase - 0.6).toFixed(1)} Q${((x + tx) * 0.5).toFixed(1)} ${(yBase + 3.4).toFixed(1)} ${tx.toFixed(1)} ${(ty - 0.6).toFixed(1)}`,
+            stroke: '#deb868',
+            'stroke-width': 0.6,
+            opacity: 0.68
+          })
+        );
+      }
+      if (rng() > 0.36) {
+        appendBud(gFront, tx, ty, dir > 0 ? 126 + rng() * 28 : -126 - rng() * 28, 0.82 + rng() * 0.32, isDark);
+      }
+    }
+
+    // Back-layer matcha leaves (denser in Light for crisp spring contrast)
+    if (rng() > (isDark ? 0.42 : 0.22)) {
+      appendSpringLeaf(gBack, x + (rng() - 0.5) * 14, yBase + 2.2, (rng() - 0.5) * 120 + 180, 0.82 + rng() * 0.38, isDark);
+    }
+
+    // Back-layer blossom
+    const palB = isDark
+      ? darkPalette[Math.floor(rng() * darkPalette.length)]
+      : lightPalette[Math.floor(rng() * lightPalette.length)];
+    appendTinySakura(
+      gBack,
+      x + (rng() - 0.5) * 10,
+      yBase + (rng() - 0.3) * 4.5,
+      5.0 + rng() * 2.6,
+      rng() * 72,
+      palB.fill,
+      palB.inner,
+      palB.stroke,
+      isDark
+    );
+
+    // Front-layer focal blossom
+    if (rng() > 0.16) {
+      const palF = isDark
+        ? darkPalette[Math.floor(rng() * darkPalette.length)]
+        : lightPalette[Math.floor(rng() * lightPalette.length)];
+      const fx = x + (rng() - 0.5) * 16;
+      const fy = Math.min(19.5, yBase + 2.4 + rng() * 7.2);
+      appendTinySakura(
+        gFront,
+        fx,
+        fy,
+        5.8 + rng() * 3.2,
+        rng() * 72,
+        palF.fill,
+        palF.inner,
+        palF.stroke,
+        isDark
+      );
+    }
+
+    // Occasional floating golden firefly in Dark mode
+    if (isDark && rng() > 0.72) {
+      const ffx = x + (rng() - 0.5) * 20;
+      const ffy = 7 + rng() * 14;
+      const ff = el('g', { class: `kyoto-tb-firefly kyoto-tb-ff-${(Math.floor(rng() * 3) % 3) + 1}` });
+      ff.appendChild(el('circle', { cx: ffx.toFixed(1), cy: ffy.toFixed(1), r: 4.8, fill: '#f6c360', opacity: 0.30 }));
+      ff.appendChild(el('circle', { cx: ffx.toFixed(1), cy: ffy.toFixed(1), r: 1.5, fill: '#fff5cf' }));
+      gFront.appendChild(ff);
+    }
+
+    x += step;
+  }
+
+  svg.appendChild(gBack);
+  svg.appendChild(gBranch);
+  svg.appendChild(gFront);
+  return svg;
+}
+
+/** Layer 2: Draped festival cord below topbar — Furin & Tanzaku (Light) / Mini Chochin & Fireflies (Dark). */
+function buildTopbarSpanSvg(isDark: boolean): SVGSVGElement {
+  const rng = createTopbarRng(isDark ? 20270229 : 20270209);
+  const svg = el('svg', {
+    class: `kyoto-topbar-span-svg ${isDark ? 'is-dark' : 'is-light'}`,
+    viewBox: '0 0 1920 48',
+    preserveAspectRatio: 'xMidYMin slice',
     fill: 'none',
-    stroke: strokeMain,
-    'stroke-width': 0.85,
-    opacity: isDark ? 0.42 : 0.38
-  }));
-  // Tiny geometric accent diamond node
-  g.appendChild(el('path', {
-    d: 'M10 7.2 L12.8 10 L10 12.8 L7.2 10 Z',
-    fill: strokeAccent,
-    opacity: isDark ? 0.68 : 0.62
-  }));
+    'aria-hidden': 'true',
+    focusable: 'false'
+  });
 
-  svg.appendChild(g);
+  const defs = el('defs');
+  if (isDark) {
+    addLinearGrad(defs, 'kyTbUnderGlow', '0%', '0%', '0%', '100%', [
+      ['0%', '#f5ae4b', 0.22],
+      ['48%', '#d87828', 0.08],
+      ['100%', '#d87828', 0]
+    ]);
+    addRadialGrad(defs, 'kyTbMiniGlow', '50%', '50%', '50%', [
+      ['0%', '#fff2c2', 0.96],
+      ['38%', '#f29e3d', 0.54],
+      ['74%', '#c85a1c', 0.18],
+      ['100%', '#c85a1c', 0]
+    ]);
+    addRadialGrad(defs, 'kyTbMiniBody', '50%', '46%', '56%', [
+      ['0%', '#fff8dc', 1],
+      ['46%', '#f5b24e', 1],
+      ['86%', '#c85c22', 1],
+      ['100%', '#7a2f12', 1]
+    ]);
+  } else {
+    addLinearGrad(defs, 'kyTbFurinGlass', '15%', '0%', '85%', '100%', [
+      ['0%', '#ffffff', 0.96],
+      ['40%', '#c4ece6', 0.92],
+      ['80%', '#f5b8cd', 0.94],
+      ['100%', '#de8ea9', 0.96]
+    ]);
+    addLinearGrad(defs, 'kyTbTanzakuCream', '0%', '0%', '0%', '100%', [
+      ['0%', '#fffaf0', 0.98],
+      ['100%', '#f2d9be', 0.96]
+    ]);
+    addLinearGrad(defs, 'kyTbTanzakuPink', '0%', '0%', '0%', '100%', [
+      ['0%', '#ffe8f0', 0.98],
+      ['100%', '#f2b1c6', 0.96]
+    ]);
+    addLinearGrad(defs, 'kyTbTanzakuMatcha', '0%', '0%', '0%', '100%', [
+      ['0%', '#eef7ef', 0.98],
+      ['100%', '#c7e0ca', 0.96]
+    ]);
+  }
+  svg.appendChild(defs);
+
+  // Dark mode: subtle warm amber light reflection cast along underside of topbar
+  if (isDark) {
+    svg.appendChild(el('rect', { x: 0, y: 0, width: 1920, height: 11, fill: 'url(#kyTbUnderGlow)' }));
+  }
+
+  // Scalloped asymmetric festival cord across 1920px (12 organic swags, varying dip 11..15.5px)
+  const swagCount = 12;
+  const swagW = 1920 / swagCount;
+  const anchors: Array<{ x: number; y: number }> = [];
+  const dips: Array<{ x: number; y: number }> = [];
+  let cordD = 'M0 2';
+  let hiD = 'M0 1.2';
+
+  for (let i = 0; i < swagCount; i++) {
+    const x0 = i * swagW;
+    const x1 = (i + 1) * swagW;
+    const xm = (x0 + x1) * 0.5 + (rng() - 0.5) * 14;
+    const dip = 11.2 + rng() * 4.2;
+    cordD += ` Q${xm.toFixed(1)} ${(dip * 1.42).toFixed(1)} ${x1.toFixed(1)} 2`;
+    hiD += ` Q${xm.toFixed(1)} ${(dip * 1.42 - 0.9).toFixed(1)} ${x1.toFixed(1)} 1.2`;
+    anchors.push({ x: x0, y: 2 });
+    dips.push({ x: xm, y: dip * 0.76 });
+  }
+
+  if (isDark) {
+    svg.appendChild(
+      el('path', {
+        d: cordD,
+        stroke: '#f0a244',
+        'stroke-width': 6.5,
+        opacity: 0.11,
+        'stroke-linecap': 'round'
+      })
+    );
+  }
+
+  svg.appendChild(
+    el('path', {
+      d: cordD,
+      stroke: isDark ? '#2b395a' : '#b83c2e',
+      'stroke-width': isDark ? 2.0 : 2.1,
+      'stroke-linecap': 'round'
+    })
+  );
+  svg.appendChild(
+    el('path', {
+      d: hiD,
+      stroke: isDark ? '#e0b760' : '#f2bd90',
+      'stroke-width': 0.9,
+      'stroke-dasharray': isDark ? '5 4' : 'none',
+      opacity: isDark ? 0.78 : 0.72,
+      'stroke-linecap': 'round'
+    })
+  );
+
+  // Knot / resting sakura petals along the cord
+  for (let i = 1; i < anchors.length; i++) {
+    const a = anchors[i];
+    if (isDark) {
+      svg.appendChild(el('circle', { cx: a.x.toFixed(1), cy: 2.5, r: 2.3, fill: '#e0b760', stroke: '#1f2942', 'stroke-width': 0.65 }));
+    } else {
+      svg.appendChild(el('circle', { cx: a.x.toFixed(1), cy: 2.5, r: 2.5, fill: '#c84234', stroke: '#edd088', 'stroke-width': 0.75 }));
+      // Perched sakura petal on cord
+      const px = a.x + (i % 2 === 0 ? -18 : 14) + (rng() - 0.5) * 12;
+      const py = 5.2 + rng() * 3.8;
+      svg.appendChild(
+        el('path', {
+          d: `M${px.toFixed(1)} ${py.toFixed(1)} C${(px + 3.8).toFixed(1)} ${(py - 2.8).toFixed(1)}, ${(px + 7.6).toFixed(1)} ${(py - 1.4).toFixed(1)}, ${(px + 8.0).toFixed(1)} ${(py + 1.4).toFixed(1)} C${(px + 5.2).toFixed(1)} ${(py + 3.2).toFixed(1)}, ${(px + 2.0).toFixed(1)} ${(py + 2.5).toFixed(1)}, ${px.toFixed(1)} ${py.toFixed(1)} Z`,
+          fill: i % 2 === 0 ? '#ffd0e1' : '#fff0f6',
+          stroke: '#b85a77',
+          'stroke-width': 0.48
+        })
+      );
+    }
+  }
+
+  // Hanging charms at swag midpoints (skip extreme edges where corner pendants live)
+  for (let i = 0; i < dips.length; i++) {
+    const d = dips[i];
+    if (d.x < 96 || d.x > 1824) continue;
+    const phaseCls = `kyoto-tb-sway-${(i % 3) + 1}`;
+    const host = el('g', { transform: `translate(${d.x.toFixed(1)} ${d.y.toFixed(1)})` });
+    const swayG = el('g', { class: `kyoto-tb-charm ${phaseCls}` });
+
+    if (isDark) {
+      if (i % 2 === 0) {
+        // Miniature glowing amber Chochin lantern (enlarged ~1.18x for luminous presence)
+        const breathCls = `kyoto-tb-breathe-${(i % 3) + 1}`;
+        swayG.appendChild(el('line', { x1: 0, y1: 0, x2: 0, y2: 5.5, stroke: '#e0b760', 'stroke-width': 1.0 }));
+        swayG.appendChild(
+          el('circle', {
+            cx: 0,
+            cy: 13.5,
+            r: 17,
+            fill: 'url(#kyTbMiniGlow)',
+            class: breathCls
+          })
+        );
+        swayG.appendChild(el('rect', { x: -4.0, y: 5.2, width: 8.0, height: 2.0, rx: 0.7, fill: '#101626', stroke: '#e0b760', 'stroke-width': 0.55 }));
+        swayG.appendChild(
+          el('ellipse', {
+            cx: 0,
+            cy: 13.5,
+            rx: 6.3,
+            ry: 7.4,
+            fill: 'url(#kyTbMiniBody)',
+            stroke: '#f4cc7c',
+            'stroke-width': 0.65
+          })
+        );
+        swayG.appendChild(el('path', { d: 'M-5.7 10.6 Q0 12.2 5.7 10.6 M-6.1 13.8 Q0 15.4 6.1 13.8 M-5.4 16.9 Q0 18.2 5.4 16.9', stroke: '#6c2a10', 'stroke-width': 0.5, opacity: 0.58 }));
+        swayG.appendChild(el('rect', { x: -3.5, y: 20.2, width: 7.0, height: 1.8, rx: 0.6, fill: '#101626', stroke: '#e0b760', 'stroke-width': 0.55 }));
+        swayG.appendChild(el('line', { x1: 0, y1: 22.0, x2: 0, y2: 27.5, stroke: '#e2b154', 'stroke-width': 1.25, 'stroke-linecap': 'round' }));
+      } else {
+        // Antique-gold knot + silk tassel + orbiting firefly
+        swayG.appendChild(el('line', { x1: 0, y1: 0, x2: 0, y2: 6.5, stroke: '#d8b266', 'stroke-width': 0.95 }));
+        swayG.appendChild(el('circle', { cx: 0, cy: 7.8, r: 2.4, fill: '#ecc472', stroke: '#3a2c16', 'stroke-width': 0.5 }));
+        swayG.appendChild(el('path', { d: 'M-1.7 10 L0 19 L1.7 10 Z', fill: '#d29c46', opacity: 0.92 }));
+        const ff = el('g', { class: `kyoto-tb-firefly kyoto-tb-ff-${(i % 3) + 1}` });
+        ff.appendChild(el('circle', { cx: 12, cy: 11, r: 4.8, fill: '#f6c360', opacity: 0.34 }));
+        ff.appendChild(el('circle', { cx: 12, cy: 11, r: 1.5, fill: '#fff8d4' }));
+        swayG.appendChild(ff);
+      }
+    } else {
+      if (i % 2 === 0) {
+        // Enlarged glass Furin wind chime + vivid Tanzaku paper strip
+        swayG.appendChild(el('line', { x1: 0, y1: 0, x2: 0, y2: 4.6, stroke: '#b83c2e', 'stroke-width': 1.05 }));
+        swayG.appendChild(
+          el('path', {
+            d: 'M-7.4 13.2 C-7.4 6.8, -4.1 4.2, 0 4.2 C4.1 4.2, 7.4 6.8, 7.4 13.2 Q0 15.0 -7.4 13.2 Z',
+            fill: 'url(#kyTbFurinGlass)',
+            stroke: '#708e8c',
+            'stroke-width': 0.85
+          })
+        );
+        // Painted sakura motif inside glass + crisp specular arc
+        swayG.appendChild(el('circle', { cx: 2.0, cy: 9.6, r: 1.8, fill: '#e66c90', opacity: 0.82 }));
+        swayG.appendChild(el('circle', { cx: 3.4, cy: 10.6, r: 1.1, fill: '#f7a5bd', opacity: 0.85 }));
+        swayG.appendChild(el('path', { d: 'M-4.6 10.8 C-4.4 7.8, -2.6 6.2, -1.0 5.9', stroke: '#ffffff', 'stroke-width': 1.4, 'stroke-linecap': 'round', opacity: 0.95 }));
+        // Clapper string + colored Tanzaku paper strip
+        swayG.appendChild(el('line', { x1: 0, y1: 13.8, x2: 0, y2: 17.5, stroke: '#b83c2e', 'stroke-width': 0.85 }));
+        const tanzakuFill =
+          i % 6 === 0 ? 'url(#kyTbTanzakuCream)' : i % 6 === 2 ? 'url(#kyTbTanzakuPink)' : 'url(#kyTbTanzakuMatcha)';
+        swayG.appendChild(
+          el('rect', {
+            x: -3.2,
+            y: 17.2,
+            width: 6.4,
+            height: 14.5,
+            rx: 0.8,
+            fill: tanzakuFill,
+            stroke: '#a87c60',
+            'stroke-width': 0.65
+          })
+        );
+        // Delicate ink brushwork + vermilion hanko seal on tanzaku
+        swayG.appendChild(el('line', { x1: 0, y1: 19.6, x2: 0, y2: 26.8, stroke: '#5c4238', 'stroke-width': 0.72, 'stroke-dasharray': '2.0 1.4', opacity: 0.78 }));
+        swayG.appendChild(el('rect', { x: -1.4, y: 28.0, width: 2.8, height: 2.1, rx: 0.35, fill: '#c84234', opacity: 0.9 }));
+      } else {
+        // Hanging sakura cluster + vermilion mizuhiki knot + bud + occasional drifting petal
+        swayG.appendChild(el('line', { x1: 0, y1: 0, x2: 0, y2: 5.5, stroke: '#b83c2e', 'stroke-width': 0.95 }));
+        swayG.appendChild(el('circle', { cx: 0, cy: 5.8, r: 1.9, fill: '#c84234', stroke: '#edd088', 'stroke-width': 0.55 }));
+        appendSpringLeaf(swayG, -2.5, 11, -135, 0.72, false);
+        appendTinySakura(swayG, 0, 11.2, 6.2, i * 23, '#ffd2e2', '#d45276', '#9e3e5b', false);
+        appendTinySakura(swayG, 5.4, 15.8, 4.2, i * 37, '#fff2f7', '#e67494', '#b25270', false);
+        appendBud(swayG, -4.4, 17.5, -150, 0.85, false);
+        if (i === 3 || i === 9) {
+          const drift = el('path', {
+            class: i === 3 ? 'kyoto-tb-petal-drift is-a' : 'kyoto-tb-petal-drift is-b',
+            d: 'M-2.6 15 C0.8 12.2, 4.4 13.4, 4.6 16.4 C2.2 18.2, -0.8 17.4, -2.6 15 Z',
+            fill: '#ffc8dc',
+            stroke: '#b85a77',
+            'stroke-width': 0.42
+          });
+          swayG.appendChild(drift);
+        }
+      }
+    }
+
+    host.appendChild(swayG);
+    svg.appendChild(host);
+  }
+
+  return svg;
+}
+
+/** Layer 3: Sculpted Corner Hanging Focal Cluster (84x108) — Paper Lantern + Sakura Branch tucked cleanly in outer margin. */
+function buildTopbarCornerPendantSvg(side: 'left' | 'right', isDark: boolean): SVGSVGElement {
+  const isRight = side === 'right';
+  const uid = `kyTbP_${isDark ? 'd' : 'l'}_${side}_`;
+  const svg = el('svg', {
+    class: `kyoto-topbar-pendant is-${side} ${isDark ? 'is-dark' : 'is-light'}`,
+    viewBox: '0 0 84 108',
+    width: 84,
+    height: 108,
+    preserveAspectRatio: isRight ? 'xMaxYMin meet' : 'xMinYMin meet',
+    fill: 'none',
+    'aria-hidden': 'true',
+    focusable: 'false'
+  });
+
+  const defs = el('defs');
+  if (isDark) {
+    addRadialGrad(defs, uid + 'halo', '50%', '50%', '50%', [
+      ['0%', '#ffefba', 0.90],
+      ['36%', '#f29f3e', 0.48],
+      ['68%', '#c2521a', 0.18],
+      ['100%', '#c2521a', 0]
+    ]);
+    addRadialGrad(defs, uid + 'body', '50%', '46%', '56%', [
+      ['0%', '#fff9de', 1],
+      ['38%', '#fac460', 1],
+      ['76%', '#da7028', 1],
+      ['100%', '#782a10', 1]
+    ]);
+  } else {
+    addRadialGrad(defs, uid + 'halo', '50%', '50%', '50%', [
+      ['0%', '#fff6f2', 0.78],
+      ['52%', '#f9c2d6', 0.36],
+      ['100%', '#f9c2d6', 0]
+    ]);
+    addRadialGrad(defs, uid + 'body', '42%', '38%', '60%', [
+      ['0%', '#ffffff', 1],
+      ['40%', '#ffedf4', 1],
+      ['76%', '#f5b8cd', 1],
+      ['100%', '#d4849e', 1]
+    ]);
+  }
+  svg.appendChild(defs);
+
+  const sway = el('g', {
+    class: `kyoto-pendant-sway ${isRight ? 'kyoto-sway-right' : 'kyoto-sway-left'}`
+  });
+  const inner = el('g', isRight ? { transform: 'translate(84 0) scale(-1 1)' } : undefined);
+
+  // Curved cherrywood branch framing the corner & embracing the lantern (lantern centered at cx=33)
+  inner.appendChild(
+    el('path', {
+      d: 'M-4 3 C14 3, 28 9, 41 17 C53 24, 65 21, 76 12',
+      stroke: isDark ? '#182238' : '#4e2b22',
+      'stroke-width': 3.4,
+      'stroke-linecap': 'round'
+    })
+  );
+  inner.appendChild(
+    el('path', {
+      d: 'M10 7 C6 22, 8 39, 14 54 C17 62, 15 70, 11 76',
+      stroke: isDark ? '#2a3a5e' : '#6c4032',
+      'stroke-width': 2.1,
+      'stroke-linecap': 'round'
+    })
+  );
+  if (isDark) {
+    inner.appendChild(
+      el('path', {
+        d: 'M-4 2.2 C14 2.2, 28 8.2, 41 16.2 C53 23.2, 65 20.2, 76 11.2',
+        stroke: '#e2bc6d',
+        'stroke-width': 1.0,
+        opacity: 0.78,
+        'stroke-linecap': 'round'
+      })
+    );
+  }
+
+  // Hanging brass/vermilion silk cord & bail handle centered at cx=34
+  const cx = 34;
+  inner.appendChild(el('line', { x1: cx, y1: 0, x2: cx, y2: 19, stroke: isDark ? '#e0b760' : '#b83c2e', 'stroke-width': 1.7 }));
+  inner.appendChild(el('path', { d: `M${cx - 6.5} 23 A6.5 6.5 0 0 1 ${cx + 6.5} 23`, stroke: isDark ? '#ecc778' : '#c08c44', 'stroke-width': 1.4, fill: 'none' }));
+
+  // Ambient halo behind lantern
+  inner.appendChild(
+    el('circle', {
+      cx,
+      cy: 47,
+      r: isDark ? 32 : 26,
+      fill: `url(#${uid}halo)`,
+      class: isDark ? 'kyoto-tb-breathe-1' : undefined
+    })
+  );
+
+  // Top carved lacquer collar
+  inner.appendChild(
+    el('rect', {
+      x: cx - 11.5,
+      y: 22,
+      width: 23,
+      height: 5.0,
+      rx: 2.1,
+      fill: isDark ? '#0e1422' : '#7a2b22',
+      stroke: isDark ? '#e0b760' : '#dfb062',
+      'stroke-width': 1.0
+    })
+  );
+
+  // Sculpted Chochin lantern body
+  inner.appendChild(
+    el('ellipse', {
+      cx,
+      cy: 47,
+      rx: 17.5,
+      ry: 21.5,
+      fill: `url(#${uid}body)`,
+      stroke: isDark ? '#f4cc7c' : '#b8627d',
+      'stroke-width': 1.1
+    })
+  );
+
+  // Horizontal bamboo ribs following lantern curvature
+  const ribYs = [33, 40, 47, 54, 61];
+  for (let r = 0; r < ribYs.length; r++) {
+    const ry = ribYs[r];
+    const halfW = Math.sqrt(Math.max(0.05, 1 - Math.pow((ry - 47) / 21.5, 2))) * 17.2;
+    inner.appendChild(
+      el('path', {
+        d: `M${(cx - halfW).toFixed(1)} ${ry} Q${cx} ${(ry + 3.0).toFixed(1)} ${(cx + halfW).toFixed(1)} ${ry}`,
+        stroke: isDark ? '#6a280e' : '#aa5872',
+        'stroke-width': 0.85,
+        opacity: isDark ? 0.58 : 0.48
+      })
+    );
+  }
+
+  // Warm wick core (Dark) or painted sakura crest (Light)
+  if (isDark) {
+    inner.appendChild(el('ellipse', { cx, cy: 48, rx: 6.2, ry: 10.2, fill: '#fff8dc', opacity: 0.62, class: 'kyoto-tb-breathe-2' }));
+  } else {
+    appendTinySakura(inner, cx, 46.5, 5.4, 16, '#f49bb7', '#c24365', '#993a56', false);
+  }
+
+  // Bottom carved collar
+  inner.appendChild(
+    el('rect', {
+      x: cx - 10,
+      y: 66.5,
+      width: 20,
+      height: 4.8,
+      rx: 1.9,
+      fill: isDark ? '#0e1422' : '#7a2b22',
+      stroke: isDark ? '#e0b760' : '#dfb062',
+      'stroke-width': 1.0
+    })
+  );
+
+  // Silk tassel hanging below collar
+  inner.appendChild(el('circle', { cx, cy: 74.2, r: 2.6, fill: isDark ? '#ecc472' : '#c84234', stroke: isDark ? '#4a3214' : '#edd088', 'stroke-width': 0.75 }));
+  inner.appendChild(
+    el('path', {
+      d: `M${cx - 1.8} 76.6 L${cx - 3.6} 96 Q${cx} 99 ${cx + 3.6} 96 L${cx + 1.8} 76.6 Z`,
+      fill: isDark ? '#d09a42' : '#c23f32',
+      opacity: 0.94
+    })
+  );
+  inner.appendChild(
+    el('path', {
+      d: `M${cx - 0.6} 77.6 L${cx - 0.9} 95 M${cx + 0.7} 77.6 L${cx + 1.0} 95`,
+      stroke: isDark ? '#f8dc92' : '#f4be90',
+      'stroke-width': 0.65,
+      opacity: 0.80
+    })
+  );
+
+  // Embracing sakura blossoms, spring leaves & buds hugging the lantern
+  appendSpringLeaf(inner, 18, 14, -46, 0.96, isDark);
+  appendSpringLeaf(inner, 57, 21, 44, 0.88, isDark);
+  appendSpringLeaf(inner, 12, 42, -70, 0.86, isDark);
+
+  appendTinySakura(inner, 19, 20, 7.8, -14, isDark ? '#dfe6f7' : '#fff1f6', isDark ? '#f7c564' : '#de6387', isDark ? '#e6c070' : '#a84564', isDark);
+  appendTinySakura(inner, 11, 35, 6.4, 24, isDark ? '#b8c5e2' : '#fbc8da', isDark ? '#e6ae4c' : '#cf5277', isDark ? '#d4ae60' : '#9c3e5b', isDark);
+  appendTinySakura(inner, 58, 19, 6.8, 10, isDark ? '#dfe6f7' : '#ffd8e6', isDark ? '#f7c564' : '#de6387', isDark ? '#e6c070' : '#a84564', isDark);
+  appendTinySakura(inner, 49, 26, 4.6, -24, isDark ? '#b8c5e2' : '#fff2f7', isDark ? '#e6ae4c' : '#e67494', isDark ? '#d4ae60' : '#b25270', isDark);
+  appendBud(inner, 12, 66, 162, 0.94, isDark);
+  appendBud(inner, 66, 14, 70, 0.86, isDark);
+
+  if (isDark) {
+    const ffs = [
+      { x: 14, y: 56, c: 'kyoto-tb-ff-1' },
+      { x: 60, y: 45, c: 'kyoto-tb-ff-2' },
+      { x: 54, y: 76, c: 'kyoto-tb-ff-3' }
+    ];
+    for (const f of ffs) {
+      const g = el('g', { class: `kyoto-tb-firefly ${f.c}` });
+      g.appendChild(el('circle', { cx: f.x, cy: f.y, r: 5.5, fill: '#f6c360', opacity: 0.34 }));
+      g.appendChild(el('circle', { cx: f.x, cy: f.y, r: 1.65, fill: '#fff8d4' }));
+      inner.appendChild(g);
+    }
+  } else {
+    // Light mode: tiny gold temple bell charm tucked on the inner branch
+    inner.appendChild(el('line', { x1: 60, y1: 22, x2: 60, y2: 31, stroke: '#b83c2e', 'stroke-width': 0.9 }));
+    inner.appendChild(el('circle', { cx: 60, cy: 33.8, r: 3.3, fill: '#f4d07c', stroke: '#966824', 'stroke-width': 0.7 }));
+    inner.appendChild(el('line', { x1: 57.6, y1: 35.0, x2: 62.4, y2: 35.0, stroke: '#845618', 'stroke-width': 0.65 }));
+  }
+
+  sway.appendChild(inner);
+  svg.appendChild(sway);
   return svg;
 }
 
@@ -393,15 +1085,39 @@ export function createTopbarDecor(): HTMLDivElement {
   wrap.appendChild(lineTop);
   wrap.appendChild(lineBot);
 
+  // Light Mode Layer: Sakura canopy + Red cord with Furin & Tanzaku + 2 Paper Lantern corners
   const lightLayer = document.createElement('div');
   lightLayer.className = 'kyoto-topbar-layer kyoto-decor-light';
-  lightLayer.appendChild(buildMinimalKumikoCorner('left', false));
-  lightLayer.appendChild(buildMinimalKumikoCorner('right', false));
 
+  const ltCanopy = document.createElement('div');
+  ltCanopy.className = 'kyoto-topbar-canopy';
+  ltCanopy.appendChild(buildTopbarCanopySvg(false));
+  lightLayer.appendChild(ltCanopy);
+
+  const ltSpan = document.createElement('div');
+  ltSpan.className = 'kyoto-topbar-span';
+  ltSpan.appendChild(buildTopbarSpanSvg(false));
+  lightLayer.appendChild(ltSpan);
+
+  lightLayer.appendChild(buildTopbarCornerPendantSvg('left', false));
+  lightLayer.appendChild(buildTopbarCornerPendantSvg('right', false));
+
+  // Dark Mode Layer: Moonlit gold-rimmed sakura canopy + Glowing Chochin cord + 2 Festival Lantern corners
   const darkLayer = document.createElement('div');
   darkLayer.className = 'kyoto-topbar-layer kyoto-decor-dark';
-  darkLayer.appendChild(buildMinimalKumikoCorner('left', true));
-  darkLayer.appendChild(buildMinimalKumikoCorner('right', true));
+
+  const dkCanopy = document.createElement('div');
+  dkCanopy.className = 'kyoto-topbar-canopy is-dark';
+  dkCanopy.appendChild(buildTopbarCanopySvg(true));
+  darkLayer.appendChild(dkCanopy);
+
+  const dkSpan = document.createElement('div');
+  dkSpan.className = 'kyoto-topbar-span is-dark';
+  dkSpan.appendChild(buildTopbarSpanSvg(true));
+  darkLayer.appendChild(dkSpan);
+
+  darkLayer.appendChild(buildTopbarCornerPendantSvg('left', true));
+  darkLayer.appendChild(buildTopbarCornerPendantSvg('right', true));
 
   wrap.appendChild(lightLayer);
   wrap.appendChild(darkLayer);

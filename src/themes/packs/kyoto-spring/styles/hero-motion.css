@@ -824,10 +824,37 @@ body.is-printing-exam .kyoto-hero-washi-grain {
 /* --------------------------------------------------------------------------
    5. RESPONSIVE (<= 1024px, <= 768px & <= 640px — ZERO OVERFLOW)
    -------------------------------------------------------------------------- */
+@media (max-width: 1220px) {
+  body.theme-kyoto .kyoto-topbar-pendant {
+    width: 66px;
+    height: 84px;
+    top: calc(100% - 4px);
+  }
+  body.theme-kyoto .kyoto-topbar-span,
+  body.theme-kyoto .kyoto-topbar-span-svg {
+    height: 34px;
+  }
+}
+
 @media (max-width: 1024px) {
-  .kyoto-topbar-corner {
-    width: 60px;
-    height: 36px;
+  body.theme-kyoto .kyoto-topbar-canopy,
+  body.theme-kyoto .kyoto-topbar-canopy.is-dark {
+    height: 14px;
+  }
+  body.theme-kyoto .kyoto-topbar-pendant {
+    width: 48px;
+    height: 62px;
+    left: -2px;
+    top: calc(100% - 3px);
+  }
+  body.theme-kyoto .kyoto-topbar-pendant.is-right {
+    left: auto;
+    right: -2px;
+  }
+  body.theme-kyoto .kyoto-topbar-span,
+  body.theme-kyoto .kyoto-topbar-span-svg {
+    height: 28px;
+    opacity: 0.90;
   }
   .kyoto-footer-corner {
     width: 196px;
@@ -844,7 +871,19 @@ body.is-printing-exam .kyoto-hero-washi-grain {
 }
 
 @media (max-width: 768px) {
-  .kyoto-topbar-corner,
+  /* Progressive degradation on narrow screens: drop hanging cord items first, shrink corners, keep top canopy */
+  body.theme-kyoto .kyoto-topbar-span {
+    display: none !important;
+  }
+  body.theme-kyoto .kyoto-topbar-pendant {
+    width: 40px;
+    height: 52px;
+    opacity: 0.90;
+  }
+  body.theme-kyoto .kyoto-topbar-canopy,
+  body.theme-kyoto .kyoto-topbar-canopy.is-dark {
+    height: 15px;
+  }
   .kyoto-footer-corner {
     display: none !important;
   }
@@ -923,6 +962,15 @@ body.is-printing-exam .kyoto-hero-washi-grain {
 }
 
 @media (max-width: 640px) {
+  body.theme-kyoto .kyoto-topbar-pendant {
+    width: 34px;
+    height: 44px;
+    opacity: 0.82;
+  }
+  body.theme-kyoto .kyoto-topbar-canopy,
+  body.theme-kyoto .kyoto-topbar-canopy.is-dark {
+    height: 13px;
+  }
   /* Stacked mobile hero: zero overlap between art & copy */
   .kyoto-hero-panorama {
     aspect-ratio: auto;
