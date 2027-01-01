@@ -23,7 +23,9 @@
         if (rm === '1' || (rm === null && osReduce)) {
           document.documentElement.classList.add('motion-reduced');
         }
-        var pack = window.localStorage.getItem('zincate_v3_theme_pack') || window.localStorage.getItem('zincate_theme_pack_v1') || 'clean';
+        var validPacks = { clean: 1, atmosphere: 1, xmas: 1, 'kyoto-spring': 1 };
+        var rawPack = window.localStorage.getItem('zincate_v3_theme_pack') || window.localStorage.getItem('zincate_theme_pack_v1') || 'clean';
+        var pack = validPacks[rawPack] ? rawPack : 'clean';
         var effectLevel = window.localStorage.getItem('zincate_v3_theme_mode')
           || window.localStorage.getItem('zincate_atmosphere_mode_v1')
           || window.localStorage.getItem('zincate_xmas_mode_v2')
@@ -31,14 +33,23 @@
         if (effectLevel !== 'full' && effectLevel !== 'static' && effectLevel !== 'off') {
           effectLevel = osReduce ? 'static' : 'full';
         }
-        document.documentElement.setAttribute('data-theme-pack', effectLevel === 'off' ? 'clean' : pack);
+        var effectivePack = effectLevel === 'off' ? 'clean' : pack;
+        document.documentElement.setAttribute('data-theme-pack', effectivePack);
         document.documentElement.setAttribute('data-effect-level', effectLevel);
-        if (!raw) return;
-        var g = JSON.parse(raw);
-        if (!g || typeof g !== 'object') return;
-        if (g.theme === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'dark');
+        var isDark = false;
+        if (raw) {
+          var g = JSON.parse(raw);
+          if (g && typeof g === 'object') {
+            if (g.theme === 'dark') {
+              isDark = true;
+              document.documentElement.setAttribute('data-theme', 'dark');
+            }
+            if (typeof g.fontScale === 'number' && g.fontScale >= 0.84 && g.fontScale <= 1.40) {
+              document.documentElement.style.setProperty('--font-scale', String(g.fontScale));
+            }
+          }
         }
+        return;
         if (typeof g.fontScale === 'number' && g.fontScale >= 0.84 && g.fontScale <= 1.40) {
           document.documentElement.style.setProperty('--font-scale', String(g.fontScale));
         }

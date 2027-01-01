@@ -18,6 +18,7 @@
   #atmoTopbarDecor,
   #atmoFooterScene,
   #atmoLogoOrnament,
+  .subject-diorama-banner,
   #atmoProgressWidget {
     display: none !important;
   }
@@ -156,6 +157,50 @@
   }
 
   body.theme-xmas .site-footer {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border-top-color: #CCCCCC !important;
+    margin-top: 16px !important;
+  }
+}
+
+/* Kyoto Spring Theme Pack Print Cleanup */
+@media print {
+  #kyotoAmbientCanvas,
+  #kyotoHeroSkyCanvas,
+  #kyotoHeroWaterCanvas,
+  #kyotoRouteCanvas,
+  #kyotoThemeVeil,
+  #kyotoHeroContainer,
+  #kyotoHeroPanorama,
+  #kyotoPageBackdrop,
+  .kyoto-page-backdrop,
+  #kyotoTopbarDecor,
+  #kyotoFooterScene,
+  .kyoto-card-ornament,
+  .kyoto-footer-scene,
+  .kyoto-theme-veil {
+    display: none !important;
+  }
+
+  body.theme-kyoto {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+
+  body.theme-kyoto #view-subjects .lobby-masthead-top {
+    display: block !important;
+  }
+
+  body.theme-kyoto .topbar::after,
+  body.theme-kyoto .subject-card::before,
+  body.theme-kyoto .topic-card::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  body.theme-kyoto .site-footer {
     background: #FFFFFF !important;
     color: #000000 !important;
     border-top-color: #CCCCCC !important;

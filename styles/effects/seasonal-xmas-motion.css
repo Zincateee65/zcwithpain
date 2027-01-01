@@ -1206,3 +1206,99 @@ html.motion-reduced .xmas-page-backdrop * {
 }
 
 
+
+/* ---- Environmental World 2.0: Xmas Living Micro-Details ---- */
+@keyframes xmasCatEarTwitch {
+  0%, 84%, 100% { transform: rotate(0deg); }
+  88% { transform: rotate(-9deg); }
+  92% { transform: rotate(3deg); }
+}
+
+@keyframes xmasCatTailCurl {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(2.4deg); }
+}
+
+@keyframes xmasCottageWinGlow {
+  0%, 100% { opacity: 0.78; }
+  45% { opacity: 1; }
+  70% { opacity: 0.64; }
+}
+
+@keyframes xmasWinFrostGlint {
+  0%, 100% { opacity: 0.24; }
+  50% { opacity: 0.48; }
+}
+
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-cat-ear-twitch {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: xmasCatEarTwitch 11.3s ease-in-out -2.1s infinite;
+}
+
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-cat-tail-curl {
+  transform-box: fill-box;
+  transform-origin: 90% 50%;
+  animation: xmasCatTailCurl 7.9s ease-in-out -1.5s infinite;
+}
+
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-cottage-win-1 {
+  animation: xmasCottageWinGlow 5.3s ease-in-out infinite;
+}
+
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-cottage-win-2 {
+  animation: xmasCottageWinGlow 7.1s ease-in-out -2.4s infinite;
+}
+
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-win-frost-glint {
+  animation: xmasWinFrostGlint 8.9s ease-in-out -1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-xmas .xmas-cat-ear-twitch,
+  body.theme-xmas .xmas-cat-tail-curl,
+  body.theme-xmas .xmas-cottage-win-1,
+  body.theme-xmas .xmas-cottage-win-2,
+  body.theme-xmas .xmas-win-frost-glint {
+    animation: none !important;
+  }
+}
+
+html.motion-reduced body.theme-xmas .xmas-cat-ear-twitch,
+html.motion-reduced body.theme-xmas .xmas-cat-tail-curl,
+html.motion-reduced body.theme-xmas .xmas-cottage-win-1,
+html.motion-reduced body.theme-xmas .xmas-cottage-win-2,
+html.motion-reduced body.theme-xmas .xmas-win-frost-glint {
+  animation: none !important;
+}
+
+/* ---- Surface System 2.0: Subtle Hearth-Light & Frost Shimmer ---- */
+@keyframes xmasFairyRimPulse {
+  0%, 100% { opacity: 0.76; }
+  50% { opacity: 0.96; }
+}
+
+@keyframes xmasFrostBloomGlisten {
+  0%, 100% { opacity: 0.62; }
+  52% { opacity: 0.80; }
+}
+
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .resume-banner::before {
+  animation: xmasFairyRimPulse 7.3s ease-in-out infinite;
+}
+
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .hero-card::after {
+  animation: xmasFrostBloomGlisten 11.1s ease-in-out -2.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-xmas .resume-banner::before,
+  body.theme-xmas .hero-card::after {
+    animation: none !important;
+  }
+}
+
+html.motion-reduced body.theme-xmas .resume-banner::before,
+html.motion-reduced body.theme-xmas .hero-card::after {
+  animation: none !important;
+}

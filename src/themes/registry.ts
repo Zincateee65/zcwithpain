@@ -32,6 +32,15 @@ const registry: ThemePackDefinition[] = [
     author: 'Zincate',
     supportedModes: ['full', 'static'],
     load: () => import('./packs/xmas')
+  },
+  {
+    id: 'kyoto-spring',
+    name: 'Xuân Kyoto & Khai Bút',
+    lightTagline: 'Hiên trà Kyoto & khai bút',
+    darkTagline: 'Đền đèn lồng & hồ hoa đăng',
+    author: 'Zincate',
+    supportedModes: ['full', 'static'],
+    load: () => import('./packs/kyoto-spring')
   }
 ];
 

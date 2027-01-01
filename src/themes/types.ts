@@ -87,7 +87,20 @@ export function purgeAllThemeDomArtifacts(): void {
     'xmasHeroPanorama',
     'xmasProgressTree',
     'xmasFooterScene',
-    'xmasToggleWrap'
+    'xmasToggleWrap',
+    // Kyoto Spring
+    'kyotoPageBackdrop',
+    'kyotoAmbientCanvas',
+    'kyotoHeroSkyCanvas',
+    'kyotoHeroWaterCanvas',
+    'kyotoRouteCanvas',
+    'kyotoThemeVeil',
+    'kyotoThemeMorphVeil',
+    'kyotoHeroContainer',
+    'kyotoHeroPanorama',
+    'kyotoLogoOrnament',
+    'kyotoTopbarDecor',
+    'kyotoFooterScene'
   ];
 
   ids.forEach((id) => {
@@ -103,7 +116,11 @@ export function purgeAllThemeDomArtifacts(): void {
     '.xmas-logo-hat',
     '.xmas-card-snow',
     '.xmas-card-ornament',
-    '.xmas-gift-overlay'
+    '.xmas-gift-overlay',
+    '.kyoto-card-rim',
+    '.kyoto-card-ornament',
+    '.kyoto-card-hanko',
+    '.kyoto-theme-morph-veil'
   ];
   selectors.forEach((sel) => {
     document.querySelectorAll(sel).forEach((node) => {
@@ -126,7 +143,13 @@ export function purgeAllThemeDomArtifacts(): void {
       'xmas-study-quiet',
       'xmas-study-snow',
       'study-snow-off',
-      'xmas-avalanche-busy'
+      'xmas-avalanche-busy',
+      'theme-kyoto',
+      'kyoto-mode-full',
+      'kyoto-mode-static',
+      'kyoto-study-quiet',
+      'kyoto-route-busy',
+      'kyoto-theme-morphing'
     );
     [
       'data-atmo-motion-root',

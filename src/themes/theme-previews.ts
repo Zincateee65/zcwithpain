@@ -26,8 +26,14 @@ interface SceneWindow {
   };
 }
 
+interface KyotoScenesApi {
+  createKyotoLightHeroSvg: (opts?: { idPrefix?: string }) => SVGSVGElement;
+  createKyotoDarkHeroSvg: (opts?: { idPrefix?: string }) => SVGSVGElement;
+}
+
 let atmoScenesPromise: Promise<AtmoScenesApi | null> | null = null;
 let xmasScenesPromise: Promise<XmasScenesApi | null> | null = null;
+let kyotoScenesPromise: Promise<KyotoScenesApi | null> | null = null;
 
 function ensureAtmoScenes(): Promise<AtmoScenesApi | null> {
   if (!atmoScenesPromise) {
@@ -46,6 +52,18 @@ function ensureXmasScenes(): Promise<XmasScenesApi | null> {
       .catch(() => null);
   }
   return xmasScenesPromise;
+}
+
+function ensureKyotoScenes(): Promise<KyotoScenesApi | null> {
+  if (!kyotoScenesPromise) {
+    kyotoScenesPromise = import('./packs/kyoto-spring/scenes')
+      .then((mod) => ({
+        createKyotoLightHeroSvg: mod.createKyotoLightHeroSvg,
+        createKyotoDarkHeroSvg: mod.createKyotoDarkHeroSvg
+      }))
+      .catch(() => null);
+  }
+  return kyotoScenesPromise;
 }
 
 const URL_REF_ATTRS = ['fill', 'stroke', 'clip-path', 'filter', 'mask', 'marker-start', 'marker-mid', 'marker-end'];
@@ -111,9 +129,21 @@ function finalizePreviewSvg(svg: SVGSVGElement, viewBox: string, prefix: string)
 }
 
 export async function buildThemePreviewSvg(
-  packId: 'atmosphere' | 'xmas',
+  packId: 'atmosphere' | 'xmas' | 'kyoto-spring',
   colorMode: ThemeMode
 ): Promise<SVGSVGElement | null> {
+  if (packId === 'kyoto-spring') {
+    const api = await ensureKyotoScenes();
+    if (!api) return null;
+    const isDark = colorMode === 'dark';
+    const prefix = isDark ? 'tgPrevKyotoDk_' : 'tgPrevKyotoLt_';
+    const rawSvg = isDark
+      ? api.createKyotoDarkHeroSvg({ idPrefix: prefix })
+      : api.createKyotoLightHeroSvg({ idPrefix: prefix });
+    // Curated 16:10 crop (672x420) centered on the Kyoto temple/bridge/cat/desk composition
+    return finalizePreviewSvg(rawSvg, isDark ? '678 0 672 420' : '692 0 672 420', prefix);
+  }
+
   if (packId === 'atmosphere') {
     const api = await ensureAtmoScenes();
     if (!api) return null;

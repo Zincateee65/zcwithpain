@@ -1049,3 +1049,86 @@ html.motion-reduced #atmoToggleBtn.has-theme-hint::after {
     animation: none;
   }
 }
+
+/* ---- Environmental World 2.0: Atmo Living Micro-Details ---- */
+@keyframes atmoConstPulseTertiary {
+  0%, 100% { opacity: 0.24; }
+  48% { opacity: 0.54; }
+  76% { opacity: 0.30; }
+}
+
+@keyframes atmoArmillaryGlint {
+  0%, 72%, 100% { opacity: 0.35; transform: scale(0.92); }
+  84% { opacity: 0.95; transform: scale(1.22); }
+}
+
+[data-atmo-motion-root="true"][data-atmo-mode="full"]:not([data-atmo-quiet="true"]):not([data-atmo-reduced="true"]):not([data-atmo-tab-hidden="true"]) .atmo-const-tertiary,
+body.atmo-active.atmo-mode-full:not(.atmo-study-quiet) .atmo-const-tertiary {
+  animation: atmoConstPulseTertiary 9.7s ease-in-out -3.2s infinite;
+}
+
+[data-atmo-motion-root="true"][data-atmo-mode="full"]:not([data-atmo-quiet="true"]):not([data-atmo-reduced="true"]):not([data-atmo-tab-hidden="true"]) .atmo-armillary-glint,
+body.atmo-active.atmo-mode-full:not(.atmo-study-quiet) .atmo-armillary-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: atmoArmillaryGlint 8.3s ease-in-out -1.8s infinite;
+}
+
+[data-atmo-mode="static"] .atmo-const-tertiary,
+[data-atmo-quiet="true"] .atmo-const-tertiary,
+[data-atmo-reduced="true"] .atmo-const-tertiary,
+[data-atmo-mode="static"] .atmo-armillary-glint,
+[data-atmo-quiet="true"] .atmo-armillary-glint,
+[data-atmo-reduced="true"] .atmo-armillary-glint {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmo-const-tertiary,
+  .atmo-armillary-glint {
+    animation: none !important;
+  }
+}
+
+html.motion-reduced .atmo-const-tertiary,
+html.motion-reduced .atmo-armillary-glint {
+  animation: none !important;
+}
+
+/* ---- Surface System 2.0: Subtle Conservatory Dew & Celestial Starlight Pulse ---- */
+@keyframes atmoDewGlassBreathe {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 0.90; }
+}
+
+@keyframes atmoStarMapPulse {
+  0%, 100% { opacity: 0.74; }
+  46% { opacity: 0.96; }
+  74% { opacity: 0.80; }
+}
+
+[data-atmo-motion-root="true"][data-atmo-mode="full"]:not([data-atmo-quiet="true"]):not([data-atmo-reduced="true"]):not([data-atmo-tab-hidden="true"]) .resume-banner::before,
+body.atmo-active.atmo-mode-full:not(.atmo-study-quiet) .resume-banner::before {
+  animation: atmoDewGlassBreathe 8.7s ease-in-out infinite;
+}
+
+[data-theme="dark"] [data-atmo-motion-root="true"][data-atmo-mode="full"]:not([data-atmo-quiet="true"]):not([data-atmo-reduced="true"]):not([data-atmo-tab-hidden="true"]) .resume-banner::before,
+[data-theme="dark"] body.atmo-active.atmo-mode-full:not(.atmo-study-quiet) .resume-banner::before {
+  animation: atmoStarMapPulse 6.7s ease-in-out infinite;
+}
+
+[data-atmo-mode="static"] .resume-banner::before,
+[data-atmo-quiet="true"] .resume-banner::before,
+[data-atmo-reduced="true"] .resume-banner::before {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.atmo-active .resume-banner::before {
+    animation: none !important;
+  }
+}
+
+html.motion-reduced body.atmo-active .resume-banner::before {
+  animation: none !important;
+}

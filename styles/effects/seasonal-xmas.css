@@ -1813,3 +1813,329 @@ body.is-printing-mp #xmasStringLights,
 body.is-printing-exam #xmasStringLights {
   display: none;
 }
+
+/* ---- Environmental World 2.0: Xmas Section Header Decoration Parity ---- */
+body.theme-xmas .section-header h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+body.theme-xmas .section-header h2::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.8 L11.9 7.2 L17.6 7.5 L13.1 11.1 L14.7 16.6 L10 13.4 L5.3 16.6 L6.9 11.1 L2.4 7.5 L8.1 7.2 Z' fill='%23C8912E' stroke='%238A5C12' stroke-width='0.9' stroke-linejoin='round'/%3E%3Ccircle cx='10' cy='9.8' r='2.1' fill='%23FFF5D6'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] body.theme-xmas .section-header h2::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.8 L11.9 7.2 L17.6 7.5 L13.1 11.1 L14.7 16.6 L10 13.4 L5.3 16.6 L6.9 11.1 L2.4 7.5 L8.1 7.2 Z' fill='%23F2C45A' stroke='%23B88224' stroke-width='0.8' stroke-linejoin='round'/%3E%3Ccircle cx='10' cy='9.8' r='2.1' fill='%23FFFDF2'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   XMAS SURFACE SYSTEM 2.0 — Nordic Frosted Chalet Glass & Hearth-Light
+   - Original material craft (0% paper-folding grid, 0% L-brackets):
+     * Organic frosted-windowpane hoarfrost ferns + hanging icicle/fairy-light rim
+     * Dual-tone warm hearth-glow & crisp winter frost refraction
+     * Draping pine-bough & suspended star-bauble corner art on .hero-card
+     * Asymmetric hoarfrost fern blooms on .topic-card
+     * 6-point snowflake micro-emblems on .stat-tile / .kpi-cell
+   ========================================================================== */
+
+/* 1. Resume Banner & Featured Continue Tile (Frosted Windowpane + Hanging Icicle & Fairy-Light Rim) */
+body.theme-xmas .resume-banner {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(182, 42, 54, 0.24);
+  border-left: 1px solid rgba(182, 42, 54, 0.24) !important;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse 46% 120% at 8% 50%, rgba(255, 224, 178, 0.42), transparent 72%),
+    radial-gradient(ellipse 42% 110% at 94% 30%, rgba(206, 232, 252, 0.52), transparent 70%),
+    linear-gradient(108deg, rgba(255, 252, 248, 0.94) 0%, rgba(246, 250, 255, 0.90) 56%, rgba(238, 246, 254, 0.94) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(154, 190, 222, 0.34),
+    0 10px 24px rgba(18, 42, 74, 0.08);
+  -webkit-backdrop-filter: blur(12px) saturate(1.14);
+  backdrop-filter: blur(12px) saturate(1.14);
+  transition: border-color 240ms ease, box-shadow 260ms ease, transform 240ms ease;
+}
+
+[data-theme="dark"] body.theme-xmas .resume-banner {
+  border-color: rgba(186, 218, 246, 0.24);
+  border-left-color: rgba(186, 218, 246, 0.24) !important;
+  background:
+    radial-gradient(ellipse 44% 130% at 10% 50%, rgba(234, 166, 72, 0.16), transparent 70%),
+    radial-gradient(ellipse 46% 120% at 92% 24%, rgba(126, 184, 236, 0.15), transparent 68%),
+    linear-gradient(108deg, rgba(16, 30, 52, 0.90) 0%, rgba(12, 24, 44, 0.86) 54%, rgba(18, 34, 58, 0.92) 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 224, 152, 0.44),
+    inset 0 8px 18px rgba(242, 196, 90, 0.08),
+    0 14px 28px rgba(2, 8, 18, 0.46);
+}
+
+body.theme-xmas .resume-banner > *,
+body.theme-xmas .kpi-cell-action > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Organic Frosted Windowpane: Hanging Icicles + Pine/Berry Sprigs + Corner Hoarfrost Ferns */
+body.theme-xmas .resume-banner::before,
+body.theme-xmas .kpi-cell-action::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.72;
+  background-repeat: repeat-x, no-repeat, no-repeat;
+  background-position: top center, left bottom, right top;
+  background-size: 220px 34px, 118px 86px, 128px 86px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='34' viewBox='0 0 220 34'%3E%3Cpath d='M0 0 H220 V3 Q204 10 198 3 Q186 16 180 3 Q166 8 158 3 Q142 19 136 3 Q120 11 112 3 Q96 14 90 3 Q72 9 64 3 Q46 18 40 3 Q22 11 14 3 Q6 8 0 3 Z' fill='%23D6EAFA' opacity='0.58'/%3E%3Ccircle cx='43' cy='9' r='2.1' fill='%23C62834' opacity='0.55'/%3E%3Ccircle cx='139' cy='10' r='1.8' fill='%23D99B26' opacity='0.60'/%3E%3Ccircle cx='183' cy='8' r='2.0' fill='%23C62834' opacity='0.48'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='118' height='86' viewBox='0 0 118 86'%3E%3Cg fill='none' stroke='%2388B5D8' stroke-linecap='round' opacity='0.46'%3E%3Cpath d='M2 84 Q24 62 56 54 M16 74 Q22 56 36 44 M28 66 Q44 64 62 68 M6 80 Q8 54 22 36' stroke-width='1.1'/%3E%3Cpath d='M18 58 L26 52 M34 59 L43 52 M12 48 L19 42' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='86' viewBox='0 0 128 86'%3E%3Cg fill='none' stroke='%2388B5D8' stroke-linecap='round' opacity='0.52'%3E%3Cpath d='M126 2 Q100 22 72 30 M112 12 Q98 30 86 46 M102 18 Q86 16 68 12 M122 8 Q116 34 102 52' stroke-width='1.1'/%3E%3Cpath d='M94 24 L86 30 M108 32 L98 38 M116 20 L108 26' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] body.theme-xmas .resume-banner::before,
+[data-theme="dark"] body.theme-xmas .kpi-cell-action::before {
+  opacity: 0.82;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='34' viewBox='0 0 220 34'%3E%3Cpath d='M0 0 H220 V2.5 Q204 9 198 2.5 Q186 15 180 2.5 Q166 7 158 2.5 Q142 18 136 2.5 Q120 10 112 2.5 Q96 13 90 2.5 Q72 8 64 2.5 Q46 17 40 2.5 Q22 10 14 2.5 Q6 7 0 2.5 Z' fill='%23A8D2F5' opacity='0.26'/%3E%3Cpath d='M0 4 Q55 13 110 5 Q165 14 220 4' fill='none' stroke='%23F2C45A' stroke-width='0.75' opacity='0.40'/%3E%3Ccircle cx='34' cy='9' r='2.4' fill='%23FFD77A' opacity='0.78'/%3E%3Ccircle cx='34' cy='9' r='5.8' fill='%23FFD77A' opacity='0.18'/%3E%3Ccircle cx='96' cy='8' r='2.0' fill='%23A8D8FF' opacity='0.72'/%3E%3Ccircle cx='158' cy='10' r='2.5' fill='%23FFD77A' opacity='0.82'/%3E%3Ccircle cx='158' cy='10' r='6.2' fill='%23FFD77A' opacity='0.20'/%3E%3Ccircle cx='202' cy='7' r='1.9' fill='%23FF7A85' opacity='0.70'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='118' height='86' viewBox='0 0 118 86'%3E%3Cg fill='none' stroke='%23A8D2F5' stroke-linecap='round' opacity='0.30'%3E%3Cpath d='M2 84 Q24 62 56 54 M16 74 Q22 56 36 44 M28 66 Q44 64 62 68 M6 80 Q8 54 22 36' stroke-width='1.1'/%3E%3Cpath d='M18 58 L26 52 M34 59 L43 52 M12 48 L19 42' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='86' viewBox='0 0 128 86'%3E%3Cg fill='none' stroke='%23A8D2F5' stroke-linecap='round' opacity='0.34'%3E%3Cpath d='M126 2 Q100 22 72 30 M112 12 Q98 30 86 46 M102 18 Q86 16 68 12 M122 8 Q116 34 102 52' stroke-width='1.1'/%3E%3Cpath d='M94 24 L86 30 M108 32 L98 38 M116 20 L108 26' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Prismatic Aurora-Frost & Champagne-Gold Shimmer Sweep on Hover (::after) */
+body.theme-xmas .resume-banner::after,
+body.theme-xmas .kpi-cell-action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    112deg,
+    transparent 22%,
+    rgba(255, 255, 255, 0.44) 46%,
+    rgba(196, 228, 252, 0.24) 56%,
+    transparent 78%
+  );
+  background-size: 240% 100%;
+  background-position: 145% 0;
+  opacity: 0;
+  transition: background-position 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+}
+
+[data-theme="dark"] body.theme-xmas .resume-banner::after,
+[data-theme="dark"] body.theme-xmas .kpi-cell-action::after {
+  background: linear-gradient(
+    112deg,
+    transparent 20%,
+    rgba(168, 210, 245, 0.14) 44%,
+    rgba(255, 214, 122, 0.18) 54%,
+    transparent 78%
+  );
+  background-size: 240% 100%;
+  background-position: 145% 0;
+}
+
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .resume-banner:hover::after,
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .kpi-cell-action:hover::after {
+  opacity: 1;
+  background-position: -45% 0;
+}
+
+body.theme-xmas .kpi-cell-action {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(198, 40, 52, 0.22);
+}
+
+[data-theme="dark"] body.theme-xmas .kpi-cell-action {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 224, 152, 0.44),
+    inset 0 8px 16px rgba(242, 196, 90, 0.08);
+}
+
+/* 2. Dashboard Hero Card (.hero-card — Frosted Ice-Crust Ridge + Draping Pine Bough & Hanging Star Bauble) */
+body.theme-xmas .hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+body.theme-xmas .hero-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+body.theme-xmas .hero-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background:
+    radial-gradient(circle at 22% 50%, rgba(255, 255, 255, 0.95) 0 2px, transparent 5px),
+    radial-gradient(circle at 50% 45%, rgba(230, 180, 76, 0.65) 0 2.5px, transparent 8px),
+    radial-gradient(circle at 78% 50%, rgba(255, 255, 255, 0.95) 0 2px, transparent 5px),
+    linear-gradient(90deg, transparent 0%, rgba(210, 234, 252, 0.85) 18%, rgba(255, 255, 255, 0.95) 50%, rgba(210, 234, 252, 0.85) 82%, transparent 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+[data-theme="dark"] body.theme-xmas .hero-card::before {
+  background:
+    radial-gradient(circle at 24% 40%, rgba(255, 218, 128, 0.92) 0 2px, transparent 9px),
+    radial-gradient(circle at 50% 40%, rgba(168, 216, 255, 0.85) 0 2px, transparent 10px),
+    radial-gradient(circle at 76% 40%, rgba(255, 218, 128, 0.92) 0 2px, transparent 9px),
+    linear-gradient(90deg, transparent 0%, rgba(154, 204, 246, 0.34) 20%, rgba(255, 218, 130, 0.56) 50%, rgba(154, 204, 246, 0.34) 80%, transparent 100%);
+}
+
+body.theme-xmas .hero-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 132px;
+  height: 92px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.62;
+  background-repeat: no-repeat;
+  background-position: top right;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 92'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M132 4 Q96 10 66 28 M116 9 Q94 26 84 44 M102 15 Q82 14 66 10 M92 20 Q76 28 66 39' stroke='%232D6A4F' stroke-width='1.5' opacity='0.62'/%3E%3Cpath d='M124 8 L114 19 M110 14 L100 24 M94 18 L85 28 M82 22 L72 30' stroke='%234B8B6C' stroke-width='1.0' opacity='0.58'/%3E%3Cpath d='M104 14 V38' stroke='%23C8912E' stroke-width='0.95' opacity='0.82'/%3E%3C/g%3E%3Ccircle cx='104' cy='46' r='8.2' fill='%23C62834' fill-opacity='0.14' stroke='%23C62834' stroke-width='1.1' opacity='0.78'/%3E%3Cpath d='M104 41.2 L105.2 44.8 L108.8 46 L105.2 47.2 L104 50.8 L102.8 47.2 L99.2 46 L102.8 44.8 Z' fill='%23C8912E' opacity='0.85'/%3E%3Ccircle cx='86' cy='21' r='2.3' fill='%23C62834' opacity='0.78'/%3E%3Ccircle cx='91' cy='24' r='1.9' fill='%23C62834' opacity='0.72'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] body.theme-xmas .hero-card::after {
+  opacity: 0.70;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 92'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M132 4 Q96 10 66 28 M116 9 Q94 26 84 44 M102 15 Q82 14 66 10 M92 20 Q76 28 66 39' stroke='%238DC0E8' stroke-width='1.35' opacity='0.52'/%3E%3Cpath d='M124 8 L114 19 M110 14 L100 24 M94 18 L85 28 M82 22 L72 30' stroke='%23B8DCF8' stroke-width='0.95' opacity='0.46'/%3E%3Cpath d='M104 14 V38' stroke='%23F2C45A' stroke-width='0.95' opacity='0.85'/%3E%3C/g%3E%3Ccircle cx='104' cy='46' r='8.4' fill='%23F2C45A' fill-opacity='0.12' stroke='%23F2C45A' stroke-width='1.1' opacity='0.85'/%3E%3Cpath d='M104 41.2 L105.2 44.8 L108.8 46 L105.2 47.2 L104 50.8 L102.8 47.2 L99.2 46 L102.8 44.8 Z' fill='%23FFE08A' opacity='0.95'/%3E%3Ccircle cx='86' cy='21' r='2.3' fill='%23FF6B78' opacity='0.80'/%3E%3Ccircle cx='91' cy='24' r='1.9' fill='%23FFD77A' opacity='0.78'/%3E%3C/svg%3E");
+}
+
+/* 3. Topic / Chapter Cards (.topic-card — Frosted Glaze + Asymmetric Hoarfrost Fern Bloom) */
+body.theme-xmas .topic-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+body.theme-xmas .topic-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--topic-bar, #C62834) 0%,
+    rgba(255, 255, 255, 0.88) 54%,
+    rgba(176, 212, 242, 0.56) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-theme="dark"] body.theme-xmas .topic-card::before {
+  background: linear-gradient(
+    90deg,
+    var(--topic-bar, #E63946) 0%,
+    rgba(255, 216, 128, 0.68) 52%,
+    rgba(162, 206, 244, 0.36) 100%
+  );
+}
+
+body.theme-xmas .topic-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 64px;
+  height: 64px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.48;
+  background-repeat: no-repeat;
+  background-position: top right;
+  background-size: contain;
+  transition: opacity 260ms ease, transform 320ms ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%2388B5D8' stroke-linecap='round'%3E%3Cpath d='M62 2 Q44 12 28 28 M56 6 Q48 22 44 38 M52 10 Q36 10 22 14' stroke-width='1.05' opacity='0.78'/%3E%3Cpath d='M46 16 L39 14 M42 20 L40 28 M50 22 L43 26' stroke-width='0.8' opacity='0.68'/%3E%3C/g%3E%3Cpath d='M52 10 L53 13 L56 14 L53 15 L52 18 L51 15 L48 14 L51 13 Z' fill='%23C62834' opacity='0.72'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] body.theme-xmas .topic-card::after {
+  opacity: 0.56;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23A8D2F5' stroke-linecap='round'%3E%3Cpath d='M62 2 Q44 12 28 28 M56 6 Q48 22 44 38 M52 10 Q36 10 22 14' stroke-width='1.05' opacity='0.72'/%3E%3Cpath d='M46 16 L39 14 M42 20 L40 28 M50 22 L43 26' stroke-width='0.8' opacity='0.62'/%3E%3C/g%3E%3Cpath d='M52 10 L53 13 L56 14 L53 15 L52 18 L51 15 L48 14 L51 13 Z' fill='%23FFE08A' opacity='0.92'/%3E%3C/svg%3E");
+}
+
+body.theme-xmas .topic-card:hover::after {
+  opacity: 0.88;
+  transform: scale(1.04);
+}
+
+/* 4. Statistics & Data Ledger (.hero-stats, .stat-tile, #lobbyStats .kpi-cell — 6-Point Snowflake Micro-Emblem) */
+body.theme-xmas .hero-stats {
+  border-radius: 13px;
+  border: 1px solid rgba(154, 186, 214, 0.36);
+  overflow: hidden;
+}
+
+[data-theme="dark"] body.theme-xmas .hero-stats {
+  border-color: rgba(168, 208, 242, 0.22);
+}
+
+body.theme-xmas .stat-tile,
+body.theme-xmas #lobbyStats .kpi-cell:not(.kpi-cell-action) {
+  position: relative;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+[data-theme="dark"] body.theme-xmas .stat-tile,
+[data-theme="dark"] body.theme-xmas #lobbyStats .kpi-cell:not(.kpi-cell-action) {
+  box-shadow: inset 0 1px 0 rgba(196, 224, 248, 0.10);
+}
+
+body.theme-xmas .stat-tile::after,
+body.theme-xmas #lobbyStats .kpi-cell:not(.kpi-cell-action)::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  opacity: 0.45;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cg stroke='%2388B5D8' stroke-width='0.95' stroke-linecap='round'%3E%3Cpath d='M6 1 V11 M1.7 3.5 L10.3 8.5 M10.3 3.5 L1.7 8.5'/%3E%3C/g%3E%3Ccircle cx='6' cy='6' r='1.1' fill='%23C62834'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] body.theme-xmas .stat-tile::after,
+[data-theme="dark"] body.theme-xmas #lobbyStats .kpi-cell:not(.kpi-cell-action)::after {
+  opacity: 0.50;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cg stroke='%23A8D2F5' stroke-width='0.95' stroke-linecap='round'%3E%3Cpath d='M6 1 V11 M1.7 3.5 L10.3 8.5 M10.3 3.5 L1.7 8.5'/%3E%3C/g%3E%3Ccircle cx='6' cy='6' r='1.1' fill='%23F2C45A'/%3E%3C/svg%3E");
+}
+
+body.theme-xmas .stat-tile:hover {
+  background: rgba(240, 248, 255, 0.78);
+}
+
+[data-theme="dark"] body.theme-xmas .stat-tile:hover {
+  background: rgba(168, 210, 245, 0.08);
+}
+
+body.theme-xmas .kpi-value,
+body.theme-xmas .stat-tile .stat-value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}

@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Zincate Kyoto Design System 2.0 — 6-Strata Directional Background System
+   - Selected Light Composition (L2): Kozo Washi & Spring Mineral Wash
+     Directional peach-ivory morning light + sakura pigment diffusion +
+     celadon/turquoise lower-horizon breath + fine kozo paper fibers.
+   - Selected Dark Composition (D2):  Dual-Axis Moonlit Lacquer
+     Indigo lacquer base plane + cool moonlit blue-gray silk sheen +
+     muted violet depth + restrained warm amber architectural horizon.
+   - ZERO circular radial blobs or muddy heavy vignettes.
+   ========================================================================== */
+
+.kyoto-page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(158deg, #F6EFE3 0%, #F3EBDD 42%, #EFE8DC 76%, #E8ECE5 100%);
+}
+
+[data-theme="dark"] .kyoto-page-backdrop {
+  background: linear-gradient(160deg, #0C1322 0%, #141F38 44%, #1A2540 76%, #121A30 100%);
+}
+
+.kyoto-bg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.kyoto-bg-light { display: block; }
+.kyoto-bg-dark { display: none; }
+[data-theme="dark"] .kyoto-bg-light { display: none; }
+[data-theme="dark"] .kyoto-bg-dark { display: block; }
+
+/* Strata B: Broad Atmospheric Color Fields (linear directional planes, no circles) */
+.kyoto-bg-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.kyoto-bg-light .kyoto-bg-atmosphere {
+  background:
+    linear-gradient(128deg, rgba(240, 215, 201, 0.54) 0%, rgba(240, 215, 201, 0.16) 36%, transparent 66%),
+    linear-gradient(232deg, rgba(230, 185, 184, 0.28) 0%, rgba(230, 185, 184, 0.08) 32%, transparent 60%),
+    linear-gradient(0deg, rgba(184, 213, 206, 0.28) 0%, rgba(168, 189, 175, 0.14) 24%, transparent 56%);
+}
+
+.kyoto-bg-dark .kyoto-bg-atmosphere {
+  background:
+    linear-gradient(132deg, rgba(158, 168, 191, 0.11) 0%, rgba(74, 86, 110, 0.08) 34%, transparent 64%),
+    linear-gradient(218deg, rgba(55, 51, 78, 0.34) 0%, transparent 58%),
+    linear-gradient(338deg, rgba(216, 155, 87, 0.10) 0%, rgba(199, 165, 108, 0.04) 28%, transparent 58%);
+}
+
+/* Strata C: Directional Lighting & Soft Drift Veil */
+.kyoto-bg-directional {
+  position: absolute;
+  inset: -6%;
+  pointer-events: none;
+}
+
+.kyoto-bg-light .kyoto-bg-directional {
+  background:
+    linear-gradient(112deg, rgba(255, 250, 240, 0.38) 0%, transparent 44%, rgba(240, 215, 201, 0.16) 76%, transparent 100%);
+}
+
+.kyoto-bg-dark .kyoto-bg-directional {
+  background:
+    linear-gradient(116deg, rgba(158, 168, 191, 0.07) 0%, transparent 42%, rgba(216, 155, 87, 0.05) 78%, transparent 100%);
+}
+
+.kyoto-bg-shaft {
+  position: absolute;
+  pointer-events: none;
+  transform-origin: top center;
+}
+
+.kyoto-bg-shaft-1 {
+  top: -10vh;
+  right: 4vw;
+  width: 28vw;
+  height: 76vh;
+  background: linear-gradient(180deg, rgba(255, 248, 232, 0.24) 0%, rgba(240, 215, 201, 0.09) 48%, transparent 100%);
+  transform: skewX(-18deg);
+}
+
+.kyoto-bg-shaft-2 {
+  top: -8vh;
+  left: -3vw;
+  width: 22vw;
+  height: 62vh;
+  background: linear-gradient(180deg, rgba(255, 246, 238, 0.18) 0%, rgba(230, 185, 184, 0.07) 52%, transparent 100%);
+  transform: skewX(-16deg);
+}
+
+/* Strata D: Soft Environmental Horizon Mist */
+.kyoto-backdrop-mist {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44vh;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(239, 229, 214, 0.42) 0%, rgba(243, 235, 221, 0.14) 55%, transparent 100%);
+}
+
+[data-theme="dark"] .kyoto-backdrop-mist {
+  background: linear-gradient(0deg, rgba(11, 17, 32, 0.56) 0%, rgba(14, 22, 41, 0.18) 54%, transparent 100%);
+}
+
+/* Strata E: Fine Washi Fiber / Lacquer Grain */
+.kyoto-bg-grain {
+  position: absolute;
+  inset: 0;
+  background-image: var(--kyoto-washi-light-url, var(--kyoto-grain-url, none));
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  opacity: 0.64;
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .kyoto-bg-grain {
+  background-image: var(--kyoto-washi-dark-url, var(--kyoto-grain-url, none));
+  opacity: 0.30;
+  mix-blend-mode: screen;
+}
+
+/* Strata F: Ultra-Restrained Edge Framing (never creates a dark box) */
+.kyoto-bg-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.kyoto-bg-vignette-light {
+  background:
+    linear-gradient(90deg, rgba(128, 102, 78, 0.055) 0%, transparent 14%, transparent 86%, rgba(128, 102, 78, 0.055) 100%),
+    linear-gradient(180deg, rgba(128, 102, 78, 0.03) 0%, transparent 14%, transparent 86%, rgba(108, 92, 76, 0.05) 100%);
+}
+
+.kyoto-bg-vignette-dark {
+  background:
+    linear-gradient(90deg, rgba(4, 8, 16, 0.34) 0%, transparent 16%, transparent 84%, rgba(4, 8, 16, 0.34) 100%),
+    linear-gradient(180deg, rgba(4, 8, 16, 0.18) 0%, transparent 16%, transparent 86%, rgba(4, 8, 16, 0.28) 100%);
+}
+
+/* Subtle Distant Horizon Silhouette (attenuated behind card grids) */
+.kyoto-bg-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(96px, 19vh, 200px);
+  display: block;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+
+.kyoto-bg-horizon-light { opacity: 0.38; }
+.kyoto-bg-horizon-dark { opacity: 0.34; }
+
+.kyoto-bg-corner {
+  position: absolute;
+  top: 48px;
+  width: 170px;
+  height: 112px;
+  pointer-events: none;
+  opacity: 0.42;
+}
+
+.kyoto-bg-corner.is-left { left: 0; }
+.kyoto-bg-corner.is-right { right: 0; }
+
+.kyoto-page-backdrop[data-kyoto-quiet="true"] .kyoto-bg-shaft,
+.kyoto-page-backdrop[data-kyoto-quiet="true"] .kyoto-bg-corner,
+.kyoto-page-backdrop[data-kyoto-quiet="true"] .kyoto-bg-horizon {
+  opacity: 0.18;
+}
+
+@keyframes kyotoBackdropVeilDrift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(1.5%, 0.8%, 0); }
+}
+
+.kyoto-page-backdrop[data-kyoto-static="false"][data-kyoto-quiet="false"] .kyoto-bg-directional {
+  animation: kyotoBackdropVeilDrift 32s ease-in-out infinite;
+}
+
+/* Document Layering */
+body.theme-kyoto .main-container,
+body.theme-kyoto .shell {
+  position: relative;
+  z-index: 2;
+}
+
+body.theme-kyoto .site-footer {
+  position: relative;
+  z-index: 3;
+}

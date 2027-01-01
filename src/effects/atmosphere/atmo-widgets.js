@@ -2096,86 +2096,9 @@
   }
 
   function syncDashboardAtmoProgress() {
+    // Handled natively by React <SubjectProgressDiorama /> — clean up any legacy DOM node
     var existing = document.getElementById('atmoProgressWidget');
-    if (S.suspended || S.mode === 'off' || H.getActiveViewId() !== 'view-dashboard') {
-      if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
-      return;
-    }
-    var prog = readRealDashboardProgress();
-    if (!prog) return;
-
-    var essayRoot = document.getElementById('essayDashboardRoot');
-    var useEssay = essayRoot && !essayRoot.hidden;
-    var container = useEssay ? essayRoot : document.getElementById('view-dashboard');
-    var anchorHero = container ? container.querySelector('.hero-card') : null;
-    if (!container || !anchorHero) return;
-
-    var insertParent = anchorHero.parentNode || container;
-    var isDark = H.readThemeMode();
-    var sig = getActiveSubjectId() + ':' + prog.done + '/' + prog.total + ':' + S.mode + ':' + (isDark ? 'd' : 'l');
-    if (existing && existing.dataset.atmoProgSig === sig && existing.parentNode === insertParent && anchorHero.nextSibling === existing) {
-      return;
-    }
-
-    var card = existing || document.createElement('div');
-    card.id = 'atmoProgressWidget';
-    card.className = 'atmo-progress-card';
-    card.dataset.atmoProgSig = sig;
-    card.textContent = '';
-
-    var vis = document.createElement('div');
-    vis.className = 'atmo-prog-visual';
-    vis.appendChild(createTerrariumProgressSvg(prog.pct));
-    vis.appendChild(createConstellationProgressSvg(prog.pct));
-
-    var copy = document.createElement('div');
-    copy.className = 'atmo-prog-copy';
-
-    var eye = document.createElement('span');
-    eye.className = 'atmo-prog-eyebrow';
-    eye.textContent = isDark ? 'Bản đồ Chòm sao • Tiến độ học phần' : 'Bình kính Nhà kính • Tiến độ học phần';
-
-    var title = document.createElement('h3');
-    title.className = 'atmo-prog-title';
-    if (prog.pct >= 100) {
-      title.textContent = isDark
-        ? 'Hoàn thành 100% — Toàn bộ chòm sao & vòng cực quang đã bừng sáng!'
-        : 'Hoàn thành 100% — Cây nhà kính đã nở hoa rực rỡ!';
-    } else {
-      title.textContent = 'Đã hoàn thành ' + prog.pct + '% (' + prog.done + ' / ' + prog.total + ')';
-    }
-
-    var lit = Math.min(10, Math.floor(Math.max(0, prog.pct) / 10));
-    var meta = document.createElement('p');
-    meta.className = 'atmo-prog-meta';
-    meta.textContent = isDark
-      ? (prog.label + ' • Đã thắp sáng ' + lit + ' / 10 vì sao trên thiên cầu (mỗi 10% sáng thêm 1 sao, đạt 100% rực sáng vòng cực quang).')
-      : (prog.label + ' • Đã nuôi dưỡng ' + lit + ' / 10 tầng lá & nụ (mỗi 10% mọc thêm tầng mới, đạt 100% nở hoa đỉnh).');
-
-    var track = document.createElement('div');
-    track.className = 'progress-track';
-    track.setAttribute('role', 'progressbar');
-    track.setAttribute('aria-label', isDark ? 'Tiến độ thắp sáng chòm sao' : 'Tiến độ nuôi dưỡng cây nhà kính');
-    track.setAttribute('aria-valuemin', '0');
-    track.setAttribute('aria-valuemax', '100');
-    track.setAttribute('aria-valuenow', String(prog.pct));
-    var fill = document.createElement('div');
-    fill.className = 'progress-fill';
-    fill.style.width = prog.pct + '%';
-    track.appendChild(fill);
-
-    copy.appendChild(eye);
-    copy.appendChild(title);
-    copy.appendChild(meta);
-    copy.appendChild(track);
-
-    card.appendChild(vis);
-    card.appendChild(copy);
-
-    if (anchorHero.nextSibling !== card) {
-      if (anchorHero.nextSibling) insertParent.insertBefore(card, anchorHero.nextSibling);
-      else insertParent.appendChild(card);
-    }
+    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
   }
 
   /* ----------------------------------------------------------------------

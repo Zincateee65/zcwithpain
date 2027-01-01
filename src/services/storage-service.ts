@@ -572,7 +572,7 @@ function migratePreferences(): void {
   }
   if (!safeGetItem(THEME_PACK_KEY)) {
     const legacyPack = safeGetItem(LEGACY_THEME_PACK_KEY);
-    if (legacyPack === 'xmas' || legacyPack === 'atmosphere') {
+    if (legacyPack === 'xmas' || legacyPack === 'atmosphere' || legacyPack === 'kyoto-spring') {
       safeSetItem(THEME_PACK_KEY, legacyPack, { silent: true });
     }
   }
@@ -943,7 +943,7 @@ export function importBackupObject(parsed: Record<string, unknown>): boolean {
       };
       saveGlobalSettings();
 
-      const nextPack = (gl.themePack === 'clean' || gl.themePack === 'atmosphere' || gl.themePack === 'xmas') ? gl.themePack : null;
+      const nextPack = (gl.themePack === 'clean' || gl.themePack === 'atmosphere' || gl.themePack === 'xmas' || gl.themePack === 'kyoto-spring') ? gl.themePack : null;
       const nextMode = (gl.atmosphereMode === 'full' || gl.atmosphereMode === 'static' || gl.atmosphereMode === 'off')
         ? gl.atmosphereMode
         : null;

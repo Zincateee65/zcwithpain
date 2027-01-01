@@ -4,6 +4,7 @@
 import React from 'react';
 import { useApp } from '../../app/AppContext';
 import { MathText } from '../../components/MathText';
+import { SubjectProgressDiorama } from '../../components/SubjectProgressDiorama';
 import { computeMathProofSummary } from './math-proof-logic';
 import type { MathProofBank, MathProofSubjectState, SubjectMeta } from '../../types/schema';
 
@@ -67,6 +68,8 @@ export const MathProofDashboard: React.FC<{
           </div>
         </div>
       </div>
+
+      <SubjectProgressDiorama done={sum.masteredTotal} total={sum.totalItems} unit="mục" />
 
       <div className="section-header">
         <h2>5 Trụ cột Học tập</h2>

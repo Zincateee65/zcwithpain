@@ -50,7 +50,7 @@ const CleanMiniPreview: React.FC<{ colorMode: ThemeMode }> = ({ colorMode }) => 
 );
 
 const LiveScenePreview: React.FC<{
-  packId: 'atmosphere' | 'xmas';
+  packId: 'atmosphere' | 'xmas' | 'kyoto-spring';
   colorMode: ThemeMode;
   active: boolean;
 }> = ({ packId, colorMode, active }) => {
@@ -160,7 +160,7 @@ export const ThemeGalleryModal: React.FC = () => {
                   <CleanMiniPreview colorMode={theme} />
                 ) : (
                   <LiveScenePreview
-                    packId={pack.id as 'atmosphere' | 'xmas'}
+                    packId={pack.id as 'atmosphere' | 'xmas' | 'kyoto-spring'}
                     colorMode={theme}
                     active={themeGalleryOpen}
                   />

@@ -1,6 +1,22 @@
 /* Zincate Layout — Editorial Topbar, Main Container & Footer */
+/* ==================== APP SHELL (STICKY FOOTER) ==================== */
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+@media print {
+  #root {
+    min-height: 0;
+    display: block;
+  }
+}
+
 /* ==================== TOPBAR (EDITORIAL SINGLE-ROW) ==================== */
 .topbar {
+  flex-shrink: 0;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -292,6 +308,8 @@
 
 /* ==================== LAYOUT & COMMON ==================== */
 .main-container {
+  width: 100%;
+  flex: 1 0 auto;
   max-width: var(--container-max);
   margin: 0 auto;
   padding: var(--space-5) var(--container-pad) var(--space-10);
@@ -352,6 +370,7 @@
 }
 
 .site-footer {
+  flex-shrink: 0;
   border-top: 1px solid var(--border);
   background: var(--surface);
   margin-top: var(--space-8);

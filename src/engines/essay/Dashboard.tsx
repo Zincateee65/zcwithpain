@@ -3,6 +3,7 @@
    ========================================================================== */
 import React from 'react';
 import { useApp } from '../../app/AppContext';
+import { SubjectProgressDiorama } from '../../components/SubjectProgressDiorama';
 import { computeEssaySummary } from './essay-logic';
 import type { EssayBank, EssaySubjectState, SubjectMeta } from '../../types/schema';
 
@@ -69,6 +70,8 @@ export const EssayDashboard: React.FC<EssayDashboardProps> = ({
           </div>
         </div>
       </div>
+
+      <SubjectProgressDiorama done={sum.masteredCount} total={sum.theoryTotal} unit="câu" />
 
       <div className="section-header">
         <div>

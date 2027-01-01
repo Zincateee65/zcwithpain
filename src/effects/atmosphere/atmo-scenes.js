@@ -1125,6 +1125,7 @@
     svgEl('circle', { cx: '-1.8', cy: sy - 1.8, r: '0.9', fill: '#ffffff' }, g);
     svgEl('circle', { cx: '2.2', cy: sy + 1.2, r: '0.75', fill: '#58e0b2' }, g);
     return g;
+    svgEl('circle', { 'class': 'atmo-armillary-glint', cx: '0', cy: '-42', r: '2.4', fill: '#f2cf7e', opacity: '0.68' }, g);
   }
 
   function appendAstronomerDesk(parent, x, baseY, scale, idP) {
@@ -1400,6 +1401,7 @@
       appendMutedSaturn(starsG, 1112, 136, 6.2);
       appendConstellation(starsG, [[890, 128], [932, 108], [976, 124], [964, 158], [920, 162]], [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]], 0.48, 'atmo-const-primary');
       appendConstellation(starsG, [[696, 142], [728, 128], [756, 144]], [[0, 1], [1, 2]], 0.28, 'atmo-const-secondary');
+      appendConstellation(starsG, [[1052, 86], [1078, 102], [1106, 90], [1132, 108], [1156, 92]], [[0, 1], [1, 2], [2, 3], [3, 4]], 0.34, 'atmo-const-tertiary');
 
       var shootG = svgEl('g', { 'class': 'atmo-shooting-star atmo-static-only-shoot' }, starsG);
       var shoot1 = svgEl('g', { 'class': 'atmo-shoot-streak atmo-shoot-1' }, shootG);

@@ -303,78 +303,9 @@
   }
 
   function syncDashboardProgressTree() {
+    // Handled natively by React <SubjectProgressDiorama /> — clean up any legacy DOM node
     var existing = document.getElementById('xmasProgressTree');
-    if (getActiveViewId() !== 'view-dashboard' || S.mode === 'off') {
-      if (existing) existing.remove();
-      return;
-    }
-    var prog = readRealDashboardProgress();
-    if (!prog) return;
-
-    var essayRoot = document.getElementById('essayDashboardRoot');
-    var useEssay = essayRoot && !essayRoot.hidden;
-    var container = useEssay ? essayRoot : document.getElementById('view-dashboard');
-    var anchorHero = container ? container.querySelector('.hero-card') : null;
-    if (!container || !anchorHero) return;
-
-    var insertParent = anchorHero.parentNode || container;
-    var sig = getActiveSubjectId() + ':' + prog.done + '/' + prog.total + ':' + S.mode;
-    if (existing && existing.dataset.ptreeSig === sig && existing.parentNode === insertParent && anchorHero.nextSibling === existing) {
-      return;
-    }
-
-    var card = existing || document.createElement('div');
-    card.id = 'xmasProgressTree';
-    card.className = 'xmas-progress-tree-card';
-    card.dataset.ptreeSig = sig;
-    card.textContent = '';
-
-    var vis = document.createElement('div');
-    vis.className = 'xmas-ptree-visual';
-    vis.appendChild(createProgressTreeSvg(prog.pct));
-
-    var copy = document.createElement('div');
-    copy.className = 'xmas-ptree-copy';
-
-    var eye = document.createElement('span');
-    eye.className = 'xmas-ptree-eyebrow';
-    eye.textContent = 'Cây thông tiến độ ôn tập';
-
-    var title = document.createElement('h3');
-    title.className = 'xmas-ptree-title';
-    title.textContent = prog.pct >= 100
-      ? 'Hoàn thành 100% — Ngôi sao đỉnh đã sáng rực!'
-      : ('Đã hoàn thành ' + prog.pct + '% (' + prog.done + ' / ' + prog.total + ')');
-
-    var meta = document.createElement('p');
-    meta.className = 'xmas-ptree-meta';
-    var lit = Math.min(10, Math.floor(Math.max(0, prog.pct) / 10));
-    meta.textContent = prog.label + ' • Đã thắp sáng ' + lit + ' / 10 bóng đèn Giáng sinh (mỗi 10% sáng thêm 1 bóng, đạt 100% sáng ngôi sao).';
-
-    var track = document.createElement('div');
-    track.className = 'progress-track';
-    track.setAttribute('role', 'progressbar');
-    track.setAttribute('aria-label', 'Tiến độ thắp sáng cây thông');
-    track.setAttribute('aria-valuemin', '0');
-    track.setAttribute('aria-valuemax', '100');
-    track.setAttribute('aria-valuenow', String(prog.pct));
-    var fill = document.createElement('div');
-    fill.className = 'progress-fill';
-    fill.style.width = prog.pct + '%';
-    track.appendChild(fill);
-
-    copy.appendChild(eye);
-    copy.appendChild(title);
-    copy.appendChild(meta);
-    copy.appendChild(track);
-
-    card.appendChild(vis);
-    card.appendChild(copy);
-
-    if (anchorHero.nextSibling !== card) {
-      if (anchorHero.nextSibling) insertParent.insertBefore(card, anchorHero.nextSibling);
-      else insertParent.appendChild(card);
-    }
+    if (existing) existing.remove();
   }
 
   /* ----------------------------------------------------------------------

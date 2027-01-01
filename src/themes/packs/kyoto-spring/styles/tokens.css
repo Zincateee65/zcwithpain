@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Zincate Kyoto Design System 2.0 — Semantic Color, Material & Surface Tokens
+   - Light Theme: Kozo Washi & Spring Mineral (Ivory paper, soft peach, sakura
+     pigment, celadon/sage, misty turquoise, restrained vermilion mineral)
+   - Dark Theme:  Indigo Lacquer & Moonlit Ink (Deep indigo, sumi ink, lacquer
+     surfaces, blue-gray silk, antique gold, warm amber lantern illumination)
+   - Scoped strictly to `body.theme-kyoto` so unmount restores 100% clean UI.
+   - All foreground/background pairs maintain WCAG AA+ (>= 4.5:1) contrast.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. LIGHT MODE — Kozo Washi & Spring Mineral
+   -------------------------------------------------------------------------- */
+body.theme-kyoto {
+  /* Core Zincate semantic tokens */
+  --bg: #F3EBDD;
+  --surface: #FBF7F0;
+  --surface-2: #F4ECE0;
+  --surface-3: #EAE0CF;
+  --surface-subtle: rgba(44, 54, 48, 0.036);
+  --topbar-glass: rgba(246, 240, 229, 0.90);
+  --topbar-glass-scrolled: rgba(248, 243, 234, 0.97);
+
+  --text: #1E2522;
+  --text-2: #39443F;
+  --muted: #56625C;
+
+  --border: rgba(145, 126, 102, 0.24);
+  --border-strong: rgba(129, 108, 84, 0.42);
+
+  --primary: #B94E3E;
+  --primary-hover: #9E3E30;
+  --primary-text: #9C3C2E;
+  --on-primary: #FFFFFF;
+  --primary-soft: rgba(185, 78, 62, 0.09);
+  --focus-ring: #B94E3E;
+
+  --accent: #466959;
+  --accent-soft: rgba(129, 154, 136, 0.14);
+  --accent-border: rgba(108, 136, 118, 0.40);
+
+  --context-bg: #F8F2E7;
+  --context-border: rgba(145, 126, 102, 0.28);
+
+  --inline-code-bg: #EFE6D8;
+  --inline-code-border: rgba(145, 126, 102, 0.30);
+  --inline-code-text: #8C3427;
+
+  /* Kyoto Design System 2.0 Palette Tokens */
+  --ky-paper-base: #F3EBDD;
+  --ky-ivory: #F6F0E5;
+  --ky-peach: #F0D7C9;
+  --ky-sakura: #E6B9B8;
+  --ky-rose: #C98F98;
+  --ky-celadon: #A8BDAF;
+  --ky-sage: #819A88;
+  --ky-turquoise: #B8D5CE;
+  --ky-vermilion: #B96C56;
+  --ky-gold: #B98A46;
+
+  /* Material Surface Variants */
+  --ky-surface-paper: linear-gradient(170deg, #FDFBF7 0%, #F8F2E7 62%, #F3EBDD 100%);
+  --ky-surface-elevated: linear-gradient(172deg, #FFFDF9 0%, #FAF4EA 100%);
+  --ky-surface-nested: linear-gradient(180deg, rgba(243, 235, 221, 0.72) 0%, rgba(236, 226, 210, 0.56) 100%);
+  --ky-surface-featured: linear-gradient(135deg, rgba(240, 215, 201, 0.46) 0%, rgba(251, 247, 240, 0.96) 54%, rgba(184, 213, 206, 0.22) 100%);
+  --ky-surface-study: rgba(251, 247, 240, 0.94);
+
+  /* Edge, Hairline & Elevation System */
+  --ky-hairline: rgba(138, 118, 94, 0.20);
+  --ky-edge-highlight: rgba(255, 253, 248, 0.88);
+  --ky-edge-accent: rgba(185, 108, 86, 0.46);
+  --ky-shadow-rest: 0 1px 2px rgba(58, 45, 32, 0.05), 0 6px 18px rgba(68, 52, 36, 0.055), inset 0 1px 0 var(--ky-edge-highlight);
+  --ky-shadow-hover: 0 4px 10px rgba(58, 45, 32, 0.07), 0 14px 28px rgba(96, 62, 46, 0.095), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --ky-shadow-elevated: 0 12px 32px rgba(64, 48, 34, 0.09), 0 2px 6px rgba(58, 45, 32, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+
+  /* Chrome Surfaces (Topbar & Footer) */
+  --ky-topbar-bg: linear-gradient(90deg, rgba(246, 240, 229, 0.90) 0%, rgba(243, 235, 221, 0.88) 52%, rgba(246, 240, 229, 0.90) 100%);
+  --ky-topbar-bg-scrolled: linear-gradient(90deg, rgba(248, 243, 234, 0.97) 0%, rgba(244, 237, 225, 0.96) 52%, rgba(248, 243, 234, 0.97) 100%);
+  --ky-footer-bg: linear-gradient(180deg, #EFE5D6 0%, #E7DCCB 58%, #DFE0D5 100%);
+  --ky-footer-text: #1F2925;
+  --ky-footer-muted: #4A5751;
+  --ky-footer-accent: #9E4335;
+
+  /* Legacy ornament aliases (shared with Hero SVG/Canvas scripts) */
+  --kyoto-vermilion: #B94E3E;
+  --kyoto-vermilion-deep: #8C3427;
+  --kyoto-matcha: #4E7261;
+  --kyoto-matcha-cup: #4E6257;
+  --kyoto-sakura: #D98F9E;
+  --kyoto-sakura-soft: #F3DADB;
+  --kyoto-sakura-stroke: #B87180;
+  --kyoto-gold: #B98A46;
+  --kyoto-branch: #63463B;
+  --kyoto-lantern-fill: #D47056;
+  --kyoto-lantern-stroke: #9C3C2E;
+  --kyoto-lantern-rib: rgba(110, 42, 30, 0.30);
+  --kyoto-ema-wood: #EFE1CA;
+  --kyoto-ema-stroke: #B5956A;
+  --kyoto-card-glow: linear-gradient(90deg, transparent 4%, rgba(185, 108, 86, 0.42) 38%, rgba(185, 138, 70, 0.38) 68%, transparent 96%);
+  --kyoto-card-bg: var(--ky-surface-paper);
+  --kyoto-card-shadow: var(--ky-shadow-rest);
+  --kyoto-card-hover-shadow: var(--ky-shadow-hover);
+  --kyoto-study-card-bg: var(--ky-surface-study);
+  --kyoto-footer-bg: linear-gradient(180deg, #EFE5D6 0%, #E7DCCB 58%, #DFE0D5 100%);
+  --kyoto-footer-text: #1F2925;
+  --kyoto-footer-muted: #4A5751;
+  --kyoto-footer-accent: #9E4335;
+
+  min-height: 100vh;
+  background-color: var(--bg);
+}
+
+/* --------------------------------------------------------------------------
+   2. DARK MODE — Indigo Lacquer & Moonlit Ink
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] body.theme-kyoto {
+  /* Core Zincate semantic tokens */
+  --bg: #0C1322;
+  --surface: #131D34;
+  --surface-2: #1A2642;
+  --surface-3: #223050;
+  --surface-subtle: rgba(158, 168, 191, 0.06);
+  --topbar-glass: rgba(12, 19, 34, 0.90);
+  --topbar-glass-scrolled: rgba(11, 17, 31, 0.97);
+
+  --text: #F2ECE2;
+  --text-2: #D4D7DF;
+  --muted: #A2ACC2;
+
+  --border: rgba(158, 168, 191, 0.16);
+  --border-strong: rgba(199, 165, 108, 0.34);
+
+  --primary: #D89B57;
+  --primary-hover: #E5AC6A;
+  --primary-text: #E6B778;
+  --on-primary: #0E1526;
+  --primary-soft: rgba(216, 155, 87, 0.14);
+  --focus-ring: #D89B57;
+
+  --accent: #C7A56C;
+  --accent-soft: rgba(199, 165, 108, 0.13);
+  --accent-border: rgba(199, 165, 108, 0.36);
+
+  --context-bg: #152039;
+  --context-border: rgba(199, 165, 108, 0.22);
+
+  --inline-code-bg: #1B2744;
+  --inline-code-border: rgba(199, 165, 108, 0.24);
+  --inline-code-text: #ECC88E;
+
+  /* Kyoto Design System 2.0 Palette Tokens */
+  --ky-deep: #0C1322;
+  --ky-indigo: #141F38;
+  --ky-ink: #202D4B;
+  --ky-violet: #37334E;
+  --ky-silk: #4A566E;
+  --ky-amber: #D89B57;
+  --ky-gold: #C7A56C;
+  --ky-moon: #9EA8BF;
+
+  /* Material Surface Variants */
+  --ky-surface-lacquer: linear-gradient(168deg, #16223D 0%, #111A30 62%, #0E1629 100%);
+  --ky-surface-elevated: linear-gradient(168deg, #1B2846 0%, #141F38 100%);
+  --ky-surface-nested: linear-gradient(180deg, rgba(12, 19, 34, 0.56) 0%, rgba(20, 31, 56, 0.42) 100%);
+  --ky-surface-featured: linear-gradient(135deg, rgba(216, 155, 87, 0.14) 0%, rgba(22, 34, 61, 0.96) 52%, rgba(55, 51, 78, 0.38) 100%);
+  --ky-surface-study: rgba(17, 26, 46, 0.92);
+
+  /* Edge, Hairline & Elevation System */
+  --ky-hairline: rgba(158, 168, 191, 0.15);
+  --ky-edge-highlight: rgba(218, 224, 240, 0.085);
+  --ky-edge-accent: rgba(199, 165, 108, 0.44);
+  --ky-shadow-rest: 0 2px 6px rgba(4, 8, 16, 0.36), 0 10px 26px rgba(4, 8, 16, 0.38), inset 0 1px 0 var(--ky-edge-highlight);
+  --ky-shadow-hover: 0 6px 14px rgba(3, 6, 14, 0.48), 0 16px 34px rgba(4, 8, 18, 0.54), 0 0 0 1px rgba(199, 165, 108, 0.34), inset 0 1px 0 rgba(236, 212, 168, 0.16);
+  --ky-shadow-elevated: 0 16px 40px rgba(3, 6, 14, 0.54), 0 4px 10px rgba(3, 6, 14, 0.34), inset 0 1px 0 rgba(218, 224, 240, 0.10);
+
+  /* Chrome Surfaces (Topbar & Footer) */
+  --ky-topbar-bg: linear-gradient(90deg, rgba(12, 19, 34, 0.90) 0%, rgba(18, 28, 50, 0.88) 52%, rgba(12, 19, 34, 0.90) 100%);
+  --ky-topbar-bg-scrolled: linear-gradient(90deg, rgba(11, 17, 31, 0.97) 0%, rgba(17, 26, 47, 0.96) 52%, rgba(11, 17, 31, 0.97) 100%);
+  --ky-footer-bg: linear-gradient(180deg, #0E1629 0%, #0B1120 58%, #080D18 100%);
+  --ky-footer-text: #F2ECE2;
+  --ky-footer-muted: #9EA8BF;
+  --ky-footer-accent: #C7A56C;
+
+  /* Legacy ornament aliases */
+  --kyoto-vermilion: #D47A6F;
+  --kyoto-vermilion-deep: #964A42;
+  --kyoto-matcha: #7BA692;
+  --kyoto-matcha-cup: #32443E;
+  --kyoto-sakura: #D59BAE;
+  --kyoto-sakura-soft: rgba(213, 155, 174, 0.22);
+  --kyoto-sakura-stroke: #B87F95;
+  --kyoto-gold: #C7A56C;
+  --kyoto-branch: #856A64;
+  --kyoto-lantern-fill: #D89B57;
+  --kyoto-lantern-stroke: #B86E5C;
+  --kyoto-lantern-rib: rgba(84, 42, 26, 0.38);
+  --kyoto-ema-wood: #2D2A28;
+  --kyoto-ema-stroke: rgba(199, 165, 108, 0.48);
+  --kyoto-card-glow: linear-gradient(90deg, transparent 4%, rgba(216, 155, 87, 0.46) 36%, rgba(199, 165, 108, 0.34) 68%, transparent 96%);
+  --kyoto-card-bg: var(--ky-surface-lacquer);
+  --kyoto-card-shadow: var(--ky-shadow-rest);
+  --kyoto-card-hover-shadow: var(--ky-shadow-hover);
+  --kyoto-study-card-bg: var(--ky-surface-study);
+  --kyoto-footer-bg: linear-gradient(180deg, #0E1629 0%, #0B1120 58%, #080D18 100%);
+  --kyoto-footer-text: #F2ECE2;
+  --kyoto-footer-muted: #9EA8BF;
+  --kyoto-footer-accent: #C7A56C;
+
+  background-color: var(--bg);
+}
+
+html:has(> body.theme-kyoto) {
+  background-color: #F3EBDD;
+}
+
+[data-theme="dark"]:has(> body.theme-kyoto) {
+  background-color: #0C1322;
+}
+
+body.theme-kyoto .kyoto-decor-light { display: block; }
+body.theme-kyoto .kyoto-decor-dark { display: none; }
+[data-theme="dark"] body.theme-kyoto .kyoto-decor-light { display: none; }
+[data-theme="dark"] body.theme-kyoto .kyoto-decor-dark { display: block; }

@@ -186,6 +186,14 @@
   --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.62);
 }
 
+/* Instant anti-FOUC background for lazy-loaded Kyoto Spring pack */
+html[data-theme-pack="kyoto-spring"] {
+  background-color: #faf6ee;
+}
+html[data-theme="dark"][data-theme-pack="kyoto-spring"] {
+  background-color: #0c111c;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }

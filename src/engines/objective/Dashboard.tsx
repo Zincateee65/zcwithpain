@@ -14,6 +14,7 @@ import {
   loadActiveExamSession,
   loadActivePracticeSession
 } from '../../services/active-session-store';
+import { SubjectProgressDiorama } from '../../components/SubjectProgressDiorama';
 import type { SubjectMeta } from '../../types/schema';
 
 const fmtScore = (val: number): string => Number(val || 0).toFixed(2).replace('.', ',');
@@ -181,6 +182,8 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
           </div>
         </div>
       </div>
+
+      <SubjectProgressDiorama done={data.done} total={data.total} unit="câu" />
 
       <div className="section-header">
         <div>

@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Zincate Lazy Theme Pack: Xuân Kyoto & Khai Bút (`kyoto-spring`)
+   Kyoto Design System 2.0 — Modular Stylesheet Entry
+   - Light Mode: Kozo Washi & Spring Mineral
+   - Dark Mode:  Indigo Lacquer & Moonlit Ink
+   ========================================================================== */
+@import './styles/tokens.css';
+@import './styles/background.css';
+@import './styles/surfaces.css';
+@import './styles/chrome.css';
+@import './styles/hero-motion.css';

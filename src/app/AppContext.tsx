@@ -343,7 +343,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const label =
       pack === 'clean' ? 'Tối giản' :
       pack === 'atmosphere' ? 'Khí quyển' :
-      pack === 'xmas' ? 'Giáng sinh' : pack;
+      pack === 'xmas' ? 'Giáng sinh' :
+      pack === 'kyoto-spring' ? 'Xuân Kyoto & Khai Bút' : pack;
     announceSR(`Chủ đề giao diện: ${label}`);
   }, [announceSR]);
 
