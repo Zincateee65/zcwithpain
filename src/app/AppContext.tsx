@@ -158,7 +158,8 @@ export interface AppContextValue {
   resetAllSubjectsProgress: () => void;
 
   toasts: ToastItem[];
-  showToast: (message: string, tone?: ToastItem['tone']) => void;
+  /** `opts.key`: toasts sharing a key replace each other (no stacking) and restart their timer. */
+  showToast: (message: string, tone?: ToastItem['tone'], opts?: { key?: string }) => void;
   announceSR: (message: string) => void;
   srStatus: string;
 
@@ -299,9 +300,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     window.requestAnimationFrame(() => setSrStatus(message));
   }, []);
 
-  const showToast = useCallback((message: string, tone: ToastItem['tone'] = 'default') => {
+  const showToast = useCallback((message: string, tone: ToastItem['tone'] = 'default', opts?: { key?: string }) => {
     const id = ++toastIdRef.current;
-    setToasts((prev) => [...prev.slice(-3), { id, message, tone }]);
+    const key = opts?.key;
+    setToasts((prev) => {
+      const rest = key ? prev.filter((t) => t.key !== key) : prev;
+      return [...rest.slice(-3), { id, message, tone, key }];
+    });
     window.setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
     }, 3200);

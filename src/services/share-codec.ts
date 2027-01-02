@@ -619,19 +619,26 @@ export async function copyToClipboard(text: string): Promise<boolean> {
     } catch { /* fallback below */ }
   }
   if (typeof document === 'undefined') return false;
+  // Legacy fallback; restore focus afterwards so keyboard/screen-reader users stay on the button.
+  const prevFocus = document.activeElement as HTMLElement | null;
   try {
     const ta = document.createElement('textarea');
     ta.value = text;
     ta.setAttribute('readonly', '');
+    ta.setAttribute('aria-hidden', 'true');
     ta.style.position = 'fixed';
     ta.style.top = '-9999px';
     document.body.appendChild(ta);
     ta.select();
-    const ok = document.execCommand('copy');
-    ta.remove();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } finally { ta.remove(); }
     return ok;
   } catch {
     return false;
+  } finally {
+    if (prevFocus && typeof prevFocus.focus === 'function' && document.activeElement !== prevFocus && document.body.contains(prevFocus)) {
+      try { prevFocus.focus({ preventScroll: true }); } catch { /* ignore */ }
+    }
   }
 }
 

@@ -21,6 +21,7 @@ import {
   isTrueFalseRevealed
 } from '../../services/data-service';
 import { copyQuestionText, formatObjectiveQuestionForReport } from '../../utils/copy-question';
+import { ShareButton, type ShareLinkResult } from '../../components/ShareButton';
 import type { ReadingLayout, SubjectMeta, TrueFalseTaskItem } from '../../types/schema';
 import { LETTERS, getSessionItemKey, type ObjectiveSessionItem } from './objective-logic';
 
@@ -137,7 +138,8 @@ export interface QuestionCardProps {
   onClearAnnotations?: (target?: AnnotationTarget) => void;
   onToggleStar?: () => void;
   onToggleFlag?: () => void;
-  onShareQuestion?: () => void;
+  /** Builds the share link for this question; renders the shared ShareButton when provided. */
+  getShareLink?: () => ShareLinkResult;
   onToggleEliminate?: (displayIdx: number) => void;
   onRequeueWrong?: () => void;
   onChangeReadingLayout: (layout: ReadingLayout) => void;
@@ -167,7 +169,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
   onClearAnnotations,
   onToggleStar,
   onToggleFlag,
-  onShareQuestion,
+  getShareLink,
   onToggleEliminate,
   onRequeueWrong,
   onChangeReadingLayout,
@@ -372,22 +374,14 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
             )}
           </button>
         ) : null}
-        {onShareQuestion && (!isExamMode || submitted) ? (
-          <button
-            type="button"
+        {getShareLink && (!isExamMode || submitted) ? (
+          <ShareButton
+            key={q.id}
             className="q-icon-btn q-share-btn"
-            aria-label="Chia sẻ câu hỏi này"
+            ariaLabel="Chia sẻ câu hỏi này"
             title="Chia sẻ câu hỏi này"
-            onClick={onShareQuestion}
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="18" cy="5" r="3" />
-              <circle cx="6" cy="12" r="3" />
-              <circle cx="18" cy="19" r="3" />
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-            </svg>
-          </button>
+            getShareLink={getShareLink}
+          />
         ) : null}
         {onToggleStar ? (
           <button

@@ -303,3 +303,64 @@
   color: var(--danger);
   border: 1px solid var(--danger-border);
 }
+
+/* ==================== SHARE BUTTON FEEDBACK (components/ShareButton.tsx) ==================== */
+/* Icon slot has a fixed box so share <-> tick never changes the button size. */
+.share-btn .share-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+/* All label variants sit in one grid cell: the button always reserves the
+   width of the widest label, so switching to "Đã sao chép" never shifts layout. */
+.share-btn .share-btn-labels {
+  display: inline-grid;
+  justify-items: center;
+  align-items: center;
+}
+
+.share-btn .share-btn-label {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.share-btn .share-btn-label[data-visible="false"] {
+  visibility: hidden;
+}
+
+/* Success accent uses theme tokens so it adapts to light/dark and every theme pack. */
+.btn.share-btn.is-share-done .share-btn-icon {
+  color: var(--success);
+}
+
+.q-icon-btn.share-btn.is-share-done,
+.q-icon-btn.share-btn.is-share-done:hover {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+.share-btn.is-share-done .share-btn-check {
+  animation: shareBtnTickIn var(--dur-fast, 180ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+@keyframes shareBtnTickIn {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-btn.is-share-done .share-btn-check { animation: none; }
+}
+
+html.motion-reduced .share-btn.is-share-done .share-btn-check {
+  animation: none;
+}
+
+.share-fallback-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+}

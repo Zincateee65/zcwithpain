@@ -52,10 +52,9 @@ import {
 } from './objective-logic';
 import {
   buildSharedExamPayload,
-  buildSharedQuestionPayload,
-  encodeSharePayload,
-  shareOrCopyUrl
+  encodeSharePayload
 } from '../../services/share-codec';
+import { ShareButton, buildQuestionShareLink, type ShareLinkResult } from '../../components/ShareButton';
 import type { NormalizedObjectiveQuestion, SubjectMeta } from '../../types/schema';
 
 const fmtScore = (val: number): string => Number(val || 0).toFixed(2).replace('.', ',');
@@ -438,14 +437,14 @@ export const ObjectiveExam: React.FC<{
   const quickSpec10 = useMemo(() => getQuickExamTargetSpec(subject, 10), [subject]);
   const quickSpec15 = useMemo(() => getQuickExamTargetSpec(subject, 15), [subject]);
 
-  const shareExamLink = useCallback(async (target: {
+  const buildExamShare = useCallback((target: {
     items: ObjectiveSessionItem[];
     durationSec: number;
     mixMode: string;
     isQuickExam?: boolean;
     quickDurationMin?: number;
     examCode?: string | null;
-  }) => {
+  }): ShareLinkResult => {
     const payload = buildSharedExamPayload({
       subjectId: subject.id,
       durationSec: target.durationSec,
@@ -457,54 +456,38 @@ export const ObjectiveExam: React.FC<{
     });
     const enc = encodeSharePayload(payload);
     if (!enc.ok) {
-      showToast(`Đề quá lớn để nén vào link (${enc.length}/${enc.maxLength} ký tự). Hãy dùng Thi nhanh hoặc In PDF.`, 'warning');
-      return;
+      return { error: `Đề quá lớn để nén vào link (${enc.length}/${enc.maxLength} ký tự). Hãy dùng Thi nhanh hoặc In PDF.` };
     }
-    const outcome = await shareOrCopyUrl({
+    return {
       url: enc.url,
       title: `Đề thi thử ${subject.code}${target.examCode ? ` · Mã ${target.examCode}` : ''}`,
       text: `Làm cùng đề thi ${subject.title} (${target.items.length} câu).`
-    });
-    if (outcome === 'copied') showToast(`Đã sao chép link đề thi${target.examCode ? ` (Mã ${target.examCode})` : ''}!`);
-    else if (outcome === 'shared') showToast('Đã mở chia sẻ link đề thi.');
-    else if (outcome === 'failed') showToast('Không thể sao chép tự động — hãy thử lại.', 'warning');
-  }, [showToast, subject.code, subject.id, subject.title]);
+    };
+  }, [subject.code, subject.id, subject.title]);
 
-  const createAndShareFreshExam = useCallback(async () => {
-    if (!bank) return;
+  const buildFreshExamShare = useCallback((): ShareLinkResult => {
+    if (!bank) return null;
     const st = loadSubjectState(subject.id);
     const seed = createFreshSeed(true);
     const qs = assembleExamQuestions(subject, bank, st, mixMode, seed);
     if (!qs.length) {
-      showToast('Ngân hàng câu hỏi chưa đủ để tạo đề!', 'warning');
-      return;
+      return { error: 'Ngân hàng câu hỏi chưa đủ để tạo đề!' };
     }
     const optRng = mulberry32((seed ^ 0xA5A5A5A5) >>> 0);
     const items = qs.map((q) => buildSessionItem(q, true, optRng));
     const code = generateExamCode();
-    await shareExamLink({
+    return buildExamShare({
       items,
       durationSec: durationMin * 60,
       mixMode,
       examCode: code
     });
-  }, [bank, durationMin, mixMode, shareExamLink, showToast, subject]);
+  }, [bank, durationMin, mixMode, buildExamShare, subject]);
 
-  const shareSingleQuestion = useCallback(async (qid: string) => {
-    const enc = encodeSharePayload(buildSharedQuestionPayload(subject.id, qid));
-    if (!enc.ok) {
-      showToast('Không thể tạo liên kết cho câu hỏi này.', 'warning');
-      return;
-    }
-    const outcome = await shareOrCopyUrl({
-      url: enc.url,
-      title: `Câu hỏi ${subject.code} · ${qid}`,
-      text: `Thử sức với câu hỏi ${qid} môn ${subject.title}!`
-    });
-    if (outcome === 'copied') showToast(`Đã sao chép link câu hỏi ${qid}!`);
-    else if (outcome === 'shared') showToast('Đã chia sẻ câu hỏi.');
-    else if (outcome === 'failed') showToast('Không thể sao chép liên kết.', 'warning');
-  }, [showToast, subject.code, subject.id, subject.title]);
+  const buildQuestionShare = useCallback(
+    (qid: string): ShareLinkResult => buildQuestionShareLink(subject, qid),
+    [subject]
+  );
 
   const { unansweredIndices, flaggedIndices } = useMemo(() => {
     const u: number[] = [];
@@ -689,9 +672,12 @@ export const ObjectiveExam: React.FC<{
               <button type="button" className="btn btn-secondary btn-lg" id="btnQuickExam15" onClick={() => startQuickExamWithGuard(15)}>
                 Thi nhanh 15p ({quickSpec15.label})
               </button>
-              <button type="button" className="btn btn-outline btn-lg" id="btnExamSetupShare" onClick={() => void createAndShareFreshExam()}>
-                Tạo &amp; Chia sẻ link đề
-              </button>
+              <ShareButton
+                className="btn btn-outline btn-lg"
+                id="btnExamSetupShare"
+                label={<>Tạo &amp; Chia sẻ link đề</>}
+                getShareLink={buildFreshExamShare}
+              />
               <button type="button" className="btn btn-outline btn-lg" id="btnExamSetupPrintPdf" onClick={openPrintDialog}>
                 In / Xuất PDF đề thi
               </button>
@@ -741,10 +727,10 @@ export const ObjectiveExam: React.FC<{
                   Luyện lại câu sai &amp; bỏ trống ({resultStats.missedQuestions.length})
                 </button>
               ) : null}
-              <button
-                type="button"
+              <ShareButton
                 className="btn btn-secondary"
-                onClick={() => void shareExamLink({
+                label="Chia sẻ link đề này"
+                getShareLink={() => buildExamShare({
                   items: session.items,
                   durationSec: session.durationSec,
                   mixMode: session.mixMode,
@@ -752,9 +738,7 @@ export const ObjectiveExam: React.FC<{
                   quickDurationMin: session.quickDurationMin,
                   examCode: session.examCode
                 })}
-              >
-                Chia sẻ link đề này
-              </button>
+              />
               <button type="button" className="btn btn-outline" onClick={openPrintDialog}>
                 In / Xuất PDF đề này
               </button>
@@ -826,7 +810,7 @@ export const ObjectiveExam: React.FC<{
                   isExamMode
                   isStarred={subjectSt.starred.includes(it.q.id)}
                   onToggleStar={() => toggleStarById(it.q.id)}
-                  onShareQuestion={() => void shareSingleQuestion(it.q.id)}
+                  getShareLink={() => buildQuestionShare(it.q.id)}
                   subject={subject}
                   readingLayout="vertical"
                   annotations={sessionAnn.getAnnotations(it.q.id)}
@@ -910,11 +894,11 @@ export const ObjectiveExam: React.FC<{
               >
                 Tạm thoát
               </button>
-              <button
-                type="button"
+              <ShareButton
                 className="btn btn-secondary btn-sm"
                 id="btnExamActiveShare"
-                onClick={() => void shareExamLink({
+                label="Chia sẻ đề"
+                getShareLink={() => buildExamShare({
                   items: session.items,
                   durationSec: session.durationSec,
                   mixMode: session.mixMode,
@@ -922,9 +906,7 @@ export const ObjectiveExam: React.FC<{
                   quickDurationMin: session.quickDurationMin,
                   examCode: session.examCode
                 })}
-              >
-                Chia sẻ đề
-              </button>
+              />
               <button type="button" className="btn btn-secondary" id="btnExamActivePrintPdf" onClick={openPrintDialog}>
                 In / Xuất PDF
               </button>

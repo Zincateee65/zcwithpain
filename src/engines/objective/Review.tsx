@@ -14,10 +14,9 @@ import { loadSubjectState, saveSubjectState } from '../../services/storage-servi
 import { buildSessionItem, matchesSearchQuery, stripVietnamese } from './objective-logic';
 import {
   buildSharedPracticeListPayload,
-  buildSharedQuestionPayload,
-  encodeSharePayload,
-  shareOrCopyUrl
+  encodeSharePayload
 } from '../../services/share-codec';
+import { ShareButton, buildQuestionShareLink, type ShareLinkResult } from '../../components/ShareButton';
 import type { NormalizedObjectiveQuestion, SubjectMeta } from '../../types/schema';
 
 export interface ObjectiveReviewProps {
@@ -93,33 +92,20 @@ export const ObjectiveReview: React.FC<ObjectiveReviewProps> = ({
     bumpStateVersion();
   };
 
-  const shareQuestion = async (qid: string) => {
-    const enc = encodeSharePayload(buildSharedQuestionPayload(subject.id, qid));
-    if (!enc.ok) return;
-    const outcome = await shareOrCopyUrl({
-      url: enc.url,
-      title: `Câu hỏi ${subject.code} · ${qid}`,
-      text: `Thử sức với câu hỏi ${qid} môn ${subject.title}!`
-    });
-    if (outcome === 'copied') showToast(`Đã sao chép link câu hỏi ${qid}!`);
-    else if (outcome === 'shared') showToast('Đã chia sẻ câu hỏi.');
-  };
+  const buildQuestionShare = (qid: string): ShareLinkResult => buildQuestionShareLink(subject, qid);
 
-  const shareList = async () => {
-    if (!items.length) return;
+  const buildListShare = (): ShareLinkResult => {
+    if (!items.length) return null;
     const title = activeTab === 'wrong' ? `Câu làm sai · ${subject.code}` : `Đánh dấu sao · ${subject.code}`;
     const enc = encodeSharePayload(buildSharedPracticeListPayload(subject.id, title, items.map((q) => q.id)));
     if (!enc.ok) {
-      showToast(`Danh sách quá lớn (${items.length} câu, tối đa ~${enc.maxApproxItems} câu/link). Hãy lọc theo chương trước khi chia sẻ.`, 'warning');
-      return;
+      return { error: `Danh sách quá lớn (${items.length} câu, tối đa ~${enc.maxApproxItems} câu/link). Hãy lọc theo chương trước khi chia sẻ.` };
     }
-    const outcome = await shareOrCopyUrl({
+    return {
       url: enc.url,
       title,
       text: `Luyện tập cùng ${items.length} câu hỏi.`
-    });
-    if (outcome === 'copied') showToast(`Đã sao chép link ${items.length} câu!`);
-    else if (outcome === 'shared') showToast('Đã chia sẻ danh sách.');
+    };
   };
 
   const clearCurrent = () => {
@@ -207,14 +193,12 @@ export const ObjectiveReview: React.FC<ObjectiveReviewProps> = ({
           >
             Luyện lại ({items.length})
           </button>
-          <button
-            type="button"
+          <ShareButton
             className="btn btn-secondary btn-sm"
             disabled={!items.length}
-            onClick={() => void shareList()}
-          >
-            Chia sẻ ({items.length})
-          </button>
+            label={`Chia sẻ (${items.length})`}
+            getShareLink={buildListShare}
+          />
           <button
             type="button"
             className="btn btn-outline btn-sm"
@@ -282,7 +266,7 @@ export const ObjectiveReview: React.FC<ObjectiveReviewProps> = ({
                     submitted={isRevealed}
                     isStarred={isStar}
                     onToggleStar={() => toggleStar(qid)}
-                    onShareQuestion={() => void shareQuestion(qid)}
+                    getShareLink={() => buildQuestionShare(qid)}
                     subject={subject}
                     readingLayout="vertical"
                     onChangeReadingLayout={setReadingLayout}

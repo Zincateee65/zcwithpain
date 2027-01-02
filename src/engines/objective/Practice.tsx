@@ -49,10 +49,9 @@ import {
 import {
   buildSharedPracticeFilterPayload,
   buildSharedPracticeListPayload,
-  buildSharedQuestionPayload,
-  encodeSharePayload,
-  shareOrCopyUrl
+  encodeSharePayload
 } from '../../services/share-codec';
+import { ShareButton, buildQuestionShareLink, type ShareLinkResult } from '../../components/ShareButton';
 import type { NormalizedObjectiveQuestion, SubjectMeta } from '../../types/schema';
 
 const fmtScore = (val: number): string => Number(val || 0).toFixed(2).replace('.', ',');
@@ -718,23 +717,12 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     setSession((p) => ({ ...p, index: i }));
   }, [setSession]);
 
-  const handleShareSingleQuestion = useCallback(async (qid: string) => {
-    const enc = encodeSharePayload(buildSharedQuestionPayload(subject.id, qid));
-    if (!enc.ok) {
-      showToast('Không thể tạo liên kết cho câu hỏi này.', 'warning');
-      return;
-    }
-    const outcome = await shareOrCopyUrl({
-      url: enc.url,
-      title: `Câu hỏi ${subject.code} · ${qid}`,
-      text: `Thử sức với câu hỏi ${qid} môn ${subject.title}!`
-    });
-    if (outcome === 'copied') showToast(`Đã sao chép link câu hỏi ${qid}!`);
-    else if (outcome === 'shared') showToast('Đã chia sẻ câu hỏi.');
-    else if (outcome === 'failed') showToast('Không thể sao chép liên kết.', 'warning');
-  }, [showToast, subject.code, subject.id, subject.title]);
+  const buildSingleQuestionShare = useCallback(
+    (qid: string): ShareLinkResult => buildQuestionShareLink(subject, qid),
+    [subject]
+  );
 
-  const handleShareFilterSet = useCallback(async () => {
+  const buildFilterSetShare = useCallback((): ShareLinkResult => {
     const topicObj = bank?.topicMap.get(filters.topic);
     const title = topicObj ? `${topicObj.code} — ${topicObj.shortTitle}` : `Luyện tập ${subject.code}`;
     // If personal status filter is active, encode explicit matched IDs so recipient gets exact same questions
@@ -742,43 +730,32 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     if (useExplicit && matched.length > 0) {
       const enc = encodeSharePayload(buildSharedPracticeListPayload(subject.id, title, matched.map((q) => q.id)));
       if (enc.ok) {
-        const outcome = await shareOrCopyUrl({ url: enc.url, title: `Phần luyện ${subject.code}`, text: `${title} (${matched.length} câu)` });
-        if (outcome === 'copied') showToast(`Đã sao chép link bộ ${matched.length} câu!`);
-        else if (outcome === 'shared') showToast('Đã chia sẻ phần luyện.');
-        return;
+        return { url: enc.url, title: `Phần luyện ${subject.code}`, text: `${title} (${matched.length} câu)` };
       }
       if (filters.status !== 'all') {
-        showToast(`Danh sách quá lớn (${matched.length} câu, tối đa ~${enc.maxApproxItems} câu/link). Hãy lọc bớt theo chương trước khi chia sẻ.`, 'warning');
-        return;
+        return { error: `Danh sách quá lớn (${matched.length} câu, tối đa ~${enc.maxApproxItems} câu/link). Hãy lọc bớt theo chương trước khi chia sẻ.` };
       }
     }
     const encFilter = encodeSharePayload(buildSharedPracticeFilterPayload(subject.id, title, filters, limit));
     if (!encFilter.ok) {
-      showToast('Bộ lọc quá dài để nén vào liên kết.', 'warning');
-      return;
+      return { error: 'Bộ lọc quá dài để nén vào liên kết.' };
     }
-    const outcome = await shareOrCopyUrl({ url: encFilter.url, title: `Phần luyện ${subject.code}`, text: title });
-    if (outcome === 'copied') showToast('Đã sao chép link bộ lọc luyện tập!');
-    else if (outcome === 'shared') showToast('Đã chia sẻ bộ lọc luyện tập.');
-  }, [bank, filters, limit, matched, showToast, subject.code, subject.id]);
+    return { url: encFilter.url, title: `Phần luyện ${subject.code}`, text: title };
+  }, [bank, filters, limit, matched, subject.code, subject.id]);
 
-  const handleShareActiveSession = useCallback(async () => {
+  const buildActiveSessionShare = useCallback((): ShareLinkResult => {
     const uniqueIds = session.items.filter((it) => !it.isRequeued).map((it) => it.q.id);
-    if (!uniqueIds.length) return;
+    if (!uniqueIds.length) return null;
     const enc = encodeSharePayload(buildSharedPracticeListPayload(subject.id, session.title, uniqueIds));
     if (!enc.ok) {
-      showToast(`Bộ câu quá lớn để nén vào liên kết (${uniqueIds.length} câu, tối đa ~${enc.maxApproxItems} câu/link).`, 'warning');
-      return;
+      return { error: `Bộ câu quá lớn để nén vào liên kết (${uniqueIds.length} câu, tối đa ~${enc.maxApproxItems} câu/link).` };
     }
-    const outcome = await shareOrCopyUrl({
+    return {
       url: enc.url,
       title: `Phần luyện ${subject.code}: ${session.title}`,
       text: `Luyện tập cùng bộ ${uniqueIds.length} câu.`
-    });
-    if (outcome === 'copied') showToast(`Đã sao chép link bộ ${uniqueIds.length} câu luyện tập!`);
-    else if (outcome === 'shared') showToast('Đã chia sẻ bộ câu luyện tập.');
-    else if (outcome === 'failed') showToast('Không thể sao chép liên kết.', 'warning');
-  }, [session.items, session.title, showToast, subject.code, subject.id]);
+    };
+  }, [session.items, session.title, subject.code, subject.id]);
 
   if (!session.active) {
     const qTypes = Array.isArray(subject.questionTypes) ? subject.questionTypes : ['mcq'];
@@ -888,14 +865,12 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
               >
                 Bắt đầu phiên luyện
               </button>
-              <button
-                type="button"
+              <ShareButton
                 className="btn btn-outline btn-sm btn-block"
                 disabled={!matched.length}
-                onClick={() => void handleShareFilterSet()}
-              >
-                Chia sẻ bộ câu ({matched.length})
-              </button>
+                label={`Chia sẻ bộ câu (${matched.length})`}
+                getShareLink={buildFilterSetShare}
+              />
             </div>
           </div>
         </div>
@@ -1092,13 +1067,11 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
             </button>
           ) : null}
 
-          <button
-            type="button"
+          <ShareButton
             className="btn btn-outline btn-sm"
-            onClick={() => void handleShareActiveSession()}
-          >
-            Chia sẻ bộ câu
-          </button>
+            label="Chia sẻ bộ câu"
+            getShareLink={buildActiveSessionShare}
+          />
 
           <button
             type="button"
@@ -1146,7 +1119,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
               onClearAnnotations={(t) => { if (currentItem) sessionAnn.clearAnnotations(currentItem.q.id, t); }}
               onToggleStar={toggleStar}
               onToggleFlag={toggleFlag}
-              onShareQuestion={currentItem ? () => void handleShareSingleQuestion(currentItem.q.id) : undefined}
+              getShareLink={currentItem ? () => buildSingleQuestionShare(currentItem.q.id) : undefined}
               onToggleEliminate={handleToggleEliminate}
               onRequeueWrong={handleRequeueWrong}
               onChangeReadingLayout={setReadingLayout}
