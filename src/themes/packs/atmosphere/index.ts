@@ -72,6 +72,7 @@ interface AtmoNS {
     injectTopbarDecor: () => void;
     injectFooterScene: () => void;
     decorateSubjectCards: () => void;
+    decorateDashboardBlocks?: () => void;
     syncDashboardAtmoProgress: () => void;
     syncDecorVisibility: () => void;
   };
@@ -110,10 +111,13 @@ function removeAtmoDomAndClasses(): void {
     if (el && el.parentNode) el.parentNode.removeChild(el);
   });
   document
-    .querySelectorAll('.atmo-card-rim, .atmo-card-accent, .atmo-card-ornament, .atmo-theme-morph-veil')
+    .querySelectorAll('.atmo-card-rim, .atmo-card-accent, .atmo-card-ornament, .atmo-block-art, .atmo-subject-scene, .atmo-theme-morph-veil')
     .forEach((node) => {
       if (node.parentNode) node.parentNode.removeChild(node);
     });
+  if (document.documentElement?.style) {
+    document.documentElement.style.removeProperty('--atmo-grain-url');
+  }
 
   if (document.body) {
     document.body.classList.remove(
@@ -225,6 +229,7 @@ function syncDecorations(NS: AtmoNS, snap: ThemeHostSnapshot): void {
     W.injectHeroPanorama();
     W.decorateSubjectCards();
   }
+  W.decorateDashboardBlocks?.();
   W.injectFooterScene();
   W.syncHeroCopy();
   W.syncDecorVisibility();
@@ -281,6 +286,7 @@ const atmospherePack: ThemeRuntimeModule = {
         W.injectHeroPanorama();
         W.decorateSubjectCards();
       }
+      W.decorateDashboardBlocks?.();
       W.injectFooterScene();
       W.syncHeroCopy();
       W.syncDecorVisibility();

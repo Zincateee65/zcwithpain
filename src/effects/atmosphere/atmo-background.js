@@ -132,6 +132,9 @@
     var grainUrl = buildGrainDataUrl();
     if (grainUrl) {
       root.style.setProperty('--atmo-grain-url', 'url("' + grainUrl + '")');
+      if (document.documentElement && document.documentElement.style) {
+        document.documentElement.style.setProperty('--atmo-grain-url', 'url("' + grainUrl + '")');
+      }
     }
 
     // Light Theme — Misty Conservatory Atmospheric Layers
@@ -186,6 +189,9 @@
   function destroy() {
     if (state.el && state.el.parentNode) {
       state.el.parentNode.removeChild(state.el);
+    }
+    if (document.documentElement && document.documentElement.style) {
+      document.documentElement.style.removeProperty('--atmo-grain-url');
     }
     state.el = null;
     state.initialized = false;

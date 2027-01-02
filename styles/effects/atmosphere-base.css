@@ -1445,20 +1445,20 @@ body.atmo-active .subject-card {
 }
 
 [data-theme="dark"] body.atmo-active .subject-card {
-  background-color: #0b162a;
+  background-color: #171e25;
   background-image:
-    radial-gradient(ellipse 68% 52% at 10% 10%, rgba(139, 184, 224, 0.16), transparent 68%),
-    radial-gradient(ellipse 62% 52% at 94% 92%, rgba(207, 181, 130, 0.15), transparent 72%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 156 116'%3E%3Cg fill='none'%3E%3Ccircle cx='144' cy='108' r='92' stroke='%238BB8E0' stroke-width='0.75' opacity='0.24'/%3E%3Ccircle cx='144' cy='108' r='68' stroke='%23CFB582' stroke-width='0.75' stroke-dasharray='3 4' opacity='0.34'/%3E%3Cpath d='M74 96 L102 74 L132 82' stroke='%238BB8E0' stroke-width='0.6' opacity='0.26'/%3E%3C/g%3E%3Cg fill='%23F2CF7E'%3E%3Cpath d='M102 68 L103.3 72.7 L108 74 L103.3 75.3 L102 80 L100.7 75.3 L96 74 L100.7 72.7 Z' opacity='0.68'/%3E%3Ccircle cx='74' cy='96' r='1.6' opacity='0.52'/%3E%3Ccircle cx='132' cy='82' r='1.8' opacity='0.60'/%3E%3C/g%3E%3Ccircle cx='120' cy='50' r='1.2' fill='%23C4DDF4' opacity='0.52'/%3E%3C/svg%3E"),
-    linear-gradient(168deg, rgba(16, 30, 56, 0.96) 0%, rgba(10, 20, 40, 0.96) 62%, rgba(8, 16, 32, 0.98) 100%);
-  background-size: 100% 100%, 100% 100%, 156px 116px, 100% 100%;
-  background-position: top left, bottom right, right bottom, center;
-  background-repeat: no-repeat;
+    radial-gradient(ellipse 68% 52% at 10% 10%, rgba(127, 161, 179, 0.12), transparent 68%),
+    radial-gradient(ellipse 62% 52% at 94% 92%, rgba(199, 168, 126, 0.10), transparent 72%),
+    var(--atmo-grain-url, none),
+    linear-gradient(168deg, rgba(28, 37, 46, 0.96) 0%, rgba(23, 30, 37, 0.96) 62%, rgba(17, 23, 29, 0.98) 100%);
+  background-size: 100% 100%, 100% 100%, 128px 128px, 100% 100%;
+  background-position: top left, bottom right, center, center;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
   background-clip: padding-box;
-  border: 1px solid rgba(139, 184, 224, 0.26);
+  border: 1px solid rgba(127, 161, 179, 0.24);
   box-shadow:
-    inset 0 1px 0 rgba(196, 221, 244, 0.16),
-    0 10px 26px rgba(2, 6, 16, 0.46);
+    inset 0 1px 0 rgba(214, 232, 245, 0.12),
+    0 10px 26px rgba(4, 8, 12, 0.44);
 }
 
 /* Sunbeam prism sweep (Light) / Comet moonlight sweep (Dark) on .subject-card hover */
@@ -1486,8 +1486,8 @@ body.atmo-active .subject-card::after {
   background: linear-gradient(
     116deg,
     transparent 24%,
-    rgba(139, 184, 224, 0.16) 44%,
-    rgba(242, 207, 126, 0.16) 54%,
+    rgba(127, 161, 179, 0.14) 44%,
+    rgba(199, 168, 126, 0.14) 54%,
     transparent 76%
   );
   background-size: 240% 100%;
@@ -1508,10 +1508,108 @@ body.atmo-active .subject-card:hover {
 }
 
 [data-theme="dark"] body.atmo-active .subject-card:hover {
-  border-color: rgba(207, 181, 130, 0.44);
+  border-color: rgba(199, 168, 126, 0.40);
   box-shadow:
-    inset 0 1px 0 rgba(242, 207, 126, 0.22),
-    0 16px 34px rgba(2, 6, 16, 0.56);
+    inset 0 1px 0 rgba(214, 232, 245, 0.18),
+    0 16px 34px rgba(4, 8, 12, 0.54);
+}
+
+/* Live Conservatory & Observatory Card Art Layers */
+body.atmo-active .atmo-block-art,
+body.atmo-active .atmo-subject-scene {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+body.atmo-active .atmo-card-scene-svg.is-hero {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0.40;
+  -webkit-mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.28) 34%, rgba(0, 0, 0, 0.88) 70%, #000 100%);
+  mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.28) 34%, rgba(0, 0, 0, 0.88) 70%, #000 100%);
+  pointer-events: none;
+}
+
+[data-theme="dark"] body.atmo-active .atmo-card-scene-svg.is-hero {
+  opacity: 0.48;
+  -webkit-mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.36) 36%, rgba(0, 0, 0, 0.92) 72%, #000 100%);
+  mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.36) 36%, rgba(0, 0, 0, 0.92) 72%, #000 100%);
+}
+
+body.atmo-active .atmo-hero-art .atmo-art-fg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 240px;
+  height: 160px;
+  pointer-events: none;
+}
+
+body.atmo-active .atmo-resume-art .atmo-resume-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+body.atmo-active .atmo-topic-art .atmo-topic-svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 112px;
+  height: 112px;
+  opacity: 0.72;
+  transition: opacity 260ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+body.atmo-active .topic-card:hover .atmo-topic-art .atmo-topic-svg {
+  opacity: 0.96;
+  transform: scale(1.05);
+}
+
+body.atmo-active .atmo-subject-scene-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 120px;
+  pointer-events: none;
+}
+
+body.atmo-active .subject-card > :not(.atmo-subject-scene):not(.atmo-card-rim):not(.atmo-card-accent) {
+  position: relative;
+  z-index: 3;
+}
+
+body.atmo-active .topic-card > :not(.atmo-block-art),
+body.atmo-active .hero-card > :not(.atmo-block-art),
+body.atmo-active .resume-banner > :not(.atmo-block-art),
+body.atmo-active .resume-session-banner > :not(.atmo-block-art) {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 640px) {
+  body.atmo-active .atmo-hero-art .atmo-art-fg {
+    width: 170px;
+    height: 114px;
+    opacity: 0.78;
+  }
+  body.atmo-active .atmo-topic-art .atmo-topic-svg {
+    width: 88px;
+    height: 88px;
+    opacity: 0.62;
+  }
 }
 
 body.atmo-active .atmo-card-rim {
@@ -2563,16 +2661,16 @@ body.atmo-active .section-header h2::before {
 }
 
 [data-theme="dark"] body.atmo-active .section-header h2::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7.4' fill='none' stroke='%238BB8E0' stroke-width='0.85' stroke-dasharray='2 2.2' opacity='0.72'/%3E%3Cpath d='M10 2.2 L11.4 8.6 L17.8 10 L11.4 11.4 L10 17.8 L8.6 11.4 L2.2 10 L8.6 8.6 Z' fill='%23CFB582' stroke='%238C7248' stroke-width='0.6'/%3E%3Ccircle cx='10' cy='10' r='1.7' fill='%23F2CF7E'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7.4' fill='none' stroke='%238eb2c6' stroke-width='0.85' stroke-dasharray='2 2.2' opacity='0.72'/%3E%3Cpath d='M10 2.2 L11.4 8.6 L17.8 10 L11.4 11.4 L10 17.8 L8.6 11.4 L2.2 10 L8.6 8.6 Z' fill='%23c7a87e' stroke='%238c7248' stroke-width='0.6'/%3E%3Ccircle cx='10' cy='10' r='1.7' fill='%23f2cf7e'/%3E%3C/svg%3E");
 }
 
 /* ==========================================================================
-   ATMO SURFACE SYSTEM 2.0 — Bespoke Botanical Rain-Glass & Celestial Observatory
-   - Zero paper-folding grids, zero L-brackets:
-     * Light: Raindrops on Victorian conservatory glass, watercolor fern canopies,
-              sunbeam-through-rain prism sweep, curved glasshouse dome buttons
-     * Dark:  Midnight velvet nebula, sweeping elliptical brass orbital paths,
-              connected star-constellation map & crescent moon (0% emerald, 0% snow!)
+   ATMO SURFACE SYSTEM 3.0 — Harmonized Conservatory Glass & Alpine Observatory
+   - Light: Raindrops on Victorian conservatory glass, Morning Glory vines,
+            cropped veranda scene inside .hero-card, 6 herbarium chapter vignettes
+   - Dark:  100% harmonized Alpine Obsidian Slate (#10151a / #171e25 / #1f2831),
+            silver moonlight (#8eb2c6), antique brass (#c7a87e), polar aurora
+            (#3ab2d6 / #7cc2a4), cropped observatory scene (0% royal-indigo navy!)
    ========================================================================== */
 
 /* 1. Resume Banner, Resume Session Banner & Featured Continue Tile */
@@ -2585,7 +2683,8 @@ body.atmo-active .resume-session-banner {
   border-radius: 14px;
   background:
     radial-gradient(ellipse 46% 140% at 8% 18%, rgba(255, 255, 255, 0.84), transparent 66%),
-    radial-gradient(ellipse 48% 125% at 92% 84%, rgba(144, 206, 184, 0.38), transparent 70%),
+    radial-gradient(ellipse 48% 125% at 92% 84%, rgba(144, 206, 184, 0.36), transparent 70%),
+    var(--atmo-grain-url, none),
     linear-gradient(112deg, rgba(244, 252, 248, 0.94) 0%, rgba(230, 247, 239, 0.88) 54%, rgba(241, 251, 246, 0.94) 100%);
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.94),
@@ -2599,19 +2698,23 @@ body.atmo-active .resume-session-banner {
 
 [data-theme="dark"] body.atmo-active .resume-banner,
 [data-theme="dark"] body.atmo-active .resume-session-banner {
-  border-color: rgba(139, 184, 224, 0.30);
-  border-left-color: rgba(139, 184, 224, 0.30) !important;
-  background:
-    radial-gradient(ellipse 46% 145% at 12% 24%, rgba(139, 184, 224, 0.18), transparent 66%),
-    radial-gradient(ellipse 44% 130% at 88% 72%, rgba(207, 181, 130, 0.16), transparent 68%),
-    linear-gradient(112deg, rgba(8, 19, 39, 0.94) 0%, rgba(14, 30, 60, 0.89) 52%, rgba(9, 21, 42, 0.95) 100%);
+  background-color: #171e25;
+  border-color: rgba(127, 161, 179, 0.28);
+  border-left-color: rgba(127, 161, 179, 0.28) !important;
+  background-image:
+    radial-gradient(ellipse 46% 145% at 12% 24%, rgba(127, 161, 179, 0.14), transparent 66%),
+    radial-gradient(ellipse 44% 130% at 88% 72%, rgba(199, 168, 126, 0.12), transparent 68%),
+    var(--atmo-grain-url, none),
+    linear-gradient(112deg, rgba(23, 30, 37, 0.95) 0%, rgba(28, 37, 46, 0.92) 52%, rgba(20, 26, 33, 0.96) 100%);
+  background-size: 100% 100%, 100% 100%, 128px 128px, 100% 100%;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
   box-shadow:
-    inset 0 1.5px 0 rgba(196, 221, 244, 0.38),
-    inset 0 12px 24px rgba(139, 184, 224, 0.10),
-    inset 0 -1px 0 rgba(207, 181, 130, 0.12),
-    0 16px 32px rgba(2, 6, 16, 0.52);
-  -webkit-backdrop-filter: blur(14px) saturate(1.14);
-  backdrop-filter: blur(14px) saturate(1.14);
+    inset 0 1.5px 0 rgba(214, 232, 245, 0.20),
+    inset 0 10px 22px rgba(58, 178, 214, 0.05),
+    inset 0 -1px 0 rgba(199, 168, 126, 0.12),
+    0 14px 28px rgba(4, 8, 12, 0.48);
+  -webkit-backdrop-filter: blur(14px) saturate(1.10);
+  backdrop-filter: blur(14px) saturate(1.10);
 }
 
 body.atmo-active .resume-banner > *,
@@ -2621,38 +2724,40 @@ body.atmo-active .kpi-cell-action > * {
   z-index: 2;
 }
 
-/* Light: Raindrops clinging to frosted glass + Conservatory arch rib + Dual-corner Eucalyptus/Fern sprays (::before) */
+/* Legacy static ::before hidden on banners now powered by live .atmo-resume-art */
 body.atmo-active .resume-banner::before,
 body.atmo-active .resume-session-banner::before,
+[data-theme="dark"] body.atmo-active .resume-banner::before,
+[data-theme="dark"] body.atmo-active .resume-session-banner::before {
+  content: none;
+  display: none;
+}
+
+/* Keep .kpi-cell-action::before rich & harmonized with slate-obsidian dark palette */
 body.atmo-active .kpi-cell-action::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.86;
-  background-repeat: repeat-x, no-repeat, no-repeat, no-repeat;
-  background-position: center, center top, left bottom, right top;
-  background-size: 260px 92px, 100% 100%, 154px 96px, 164px 104px;
+  opacity: 0.82;
+  background-repeat: repeat-x, no-repeat;
+  background-position: center, right top;
+  background-size: 220px 84px, 148px 92px;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='92' viewBox='0 0 260 92'%3E%3Cg opacity='0.58'%3E%3Cpath d='M36 4 V24 M114 2 V19 M192 6 V28 M238 4 V17' stroke='%2368A690' stroke-width='0.75' stroke-linecap='round' opacity='0.48'/%3E%3Cellipse cx='36' cy='28' rx='3.2' ry='4.3' fill='%23FFFFFF' fill-opacity='0.72' stroke='%234A8B74' stroke-width='0.7'/%3E%3Ccircle cx='35' cy='26.5' r='1.0' fill='%23FFFFFF'/%3E%3Cellipse cx='78' cy='58' rx='2.5' ry='3.2' fill='%23FFFFFF' fill-opacity='0.66' stroke='%234A8B74' stroke-width='0.65'/%3E%3Cellipse cx='114' cy='23' rx='2.9' ry='3.8' fill='%23FFFFFF' fill-opacity='0.68' stroke='%234A8B74' stroke-width='0.65'/%3E%3Ccircle cx='113' cy='21.8' r='0.9' fill='%23FFFFFF'/%3E%3Cellipse cx='158' cy='66' rx='3.5' ry='4.6' fill='%23FFFFFF' fill-opacity='0.64' stroke='%234A8B74' stroke-width='0.65'/%3E%3Ccircle cx='156.8' cy='64.5' r='1.1' fill='%23FFFFFF'/%3E%3Cellipse cx='192' cy='32' rx='2.7' ry='3.5' fill='%23FFFFFF' fill-opacity='0.64' stroke='%234A8B74' stroke-width='0.6'/%3E%3Cellipse cx='238' cy='21' rx='2.2' ry='2.9' fill='%23FFFFFF' fill-opacity='0.58' stroke='%234A8B74' stroke-width='0.6'/%3E%3C/g%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 110' preserveAspectRatio='none'%3E%3Cpath d='M0 108 Q360 -28 720 108' fill='none' stroke='%234A8B74' stroke-width='0.9' opacity='0.18'/%3E%3Cpath d='M120 110 Q360 12 600 110' fill='none' stroke='%23FFFFFF' stroke-width='1.1' opacity='0.44'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='154' height='96' viewBox='0 0 154 96'%3E%3Cg opacity='0.34' fill='%232D725B'%3E%3Cpath d='M-4 96 Q28 56 80 42' fill='none' stroke='%232D725B' stroke-width='1.3'/%3E%3Cpath d='M16 78 C14 62 24 52 34 54 C30 65 23 74 16 78 Z'/%3E%3Cpath d='M36 64 C36 50 49 43 58 46 C51 56 44 62 36 64 Z'/%3E%3Cpath d='M58 52 C59 42 70 36 78 39 C72 47 65 51 58 52 Z'/%3E%3Cpath d='M26 78 C40 72 54 76 62 86 C48 89 35 86 26 78 Z'/%3E%3Ccircle cx='48' cy='72' r='2.1' fill='%23FFFFFF' stroke='%233C836B' stroke-width='0.6'/%3E%3C/g%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='164' height='104' viewBox='0 0 164 104'%3E%3Cg opacity='0.38' fill='%232D725B'%3E%3Cpath d='M166 -2 Q126 32 82 52' fill='none' stroke='%232D725B' stroke-width='1.3'/%3E%3Cpath d='M140 16 C126 14 114 23 111 33 C123 30 133 24 140 16 Z'/%3E%3Cpath d='M118 32 C104 30 92 40 89 50 C102 47 111 41 118 32 Z'/%3E%3Cpath d='M138 26 C145 40 140 54 130 62 C125 49 128 36 138 26 Z'/%3E%3Cpath d='M120 46 C126 58 122 72 112 78 C108 66 111 54 120 46 Z'/%3E%3C/g%3E%3Cellipse cx='88' cy='60' rx='2.4' ry='3.3' fill='%23FFFFFF' stroke='%233C836B' stroke-width='0.7' opacity='0.72'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='84' viewBox='0 0 220 84'%3E%3Cg opacity='0.52'%3E%3Cellipse cx='42' cy='28' rx='2.8' ry='3.8' fill='%23FFFFFF' fill-opacity='0.7' stroke='%234A8B74' stroke-width='0.65'/%3E%3Cellipse cx='128' cy='52' rx='2.4' ry='3.2' fill='%23FFFFFF' fill-opacity='0.65' stroke='%234A8B74' stroke-width='0.6'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='148' height='92' viewBox='0 0 148 92'%3E%3Cg opacity='0.34' fill='%232D725B'%3E%3Cpath d='M150 -2 Q114 28 74 46' fill='none' stroke='%232D725B' stroke-width='1.3'/%3E%3Cpath d='M126 16 C112 14 100 23 98 33 C110 30 120 24 126 16 Z'/%3E%3Cpath d='M124 26 C132 40 128 54 118 62 C113 49 116 36 124 26 Z'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Dark: Panoramic Sweeping Brass Orbital Rings + Degree Ticks + Zodiac Star-Constellation + Crescent Moon (0% emerald, 0% snow!) */
-[data-theme="dark"] body.atmo-active .resume-banner::before,
-[data-theme="dark"] body.atmo-active .resume-session-banner::before,
 [data-theme="dark"] body.atmo-active .kpi-cell-action::before {
-  opacity: 0.92;
+  opacity: 0.88;
   background-repeat: no-repeat;
   background-position: center;
   background-size: 100% 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 110' preserveAspectRatio='none'%3E%3Cg fill='none'%3E%3Cellipse cx='360' cy='124' rx='400' ry='100' stroke='%238BB8E0' stroke-width='0.8' opacity='0.30'/%3E%3Cellipse cx='420' cy='-18' rx='350' ry='92' stroke='%23CFB582' stroke-width='0.75' stroke-dasharray='3 5' opacity='0.40'/%3E%3Cpath d='M180 62 L180 66 M260 44 L260 49 M340 34 L340 39 M420 34 L420 39 M500 44 L500 49 M580 62 L580 66' stroke='%23CFB582' stroke-width='0.7' opacity='0.36'/%3E%3Cpath d='M48 80 L96 44 L152 58 L206 24 L252 38 M474 28 L532 54 L584 30 L638 62' stroke='%238BB8E0' stroke-width='0.7' opacity='0.34'/%3E%3C/g%3E%3Cg fill='%23F2CF7E'%3E%3Cpath d='M206 18 L207.4 22.6 L212 24 L207.4 25.4 L206 30 L204.6 25.4 L200 24 L204.6 22.6 Z' opacity='0.92'/%3E%3Cpath d='M584 24 L585.4 28.6 L590 30 L585.4 31.4 L584 36 L582.6 31.4 L578 30 L582.6 28.6 Z' opacity='0.94'/%3E%3Cpath d='M358 14 L359 17.2 L362 18 L359 18.8 L358 22 L357 18.8 L354 18 L357 17.2 Z' opacity='0.64'/%3E%3Ccircle cx='96' cy='44' r='2.0' opacity='0.82'/%3E%3Ccircle cx='152' cy='58' r='1.7' opacity='0.72'/%3E%3Ccircle cx='252' cy='38' r='1.5' opacity='0.66'/%3E%3Ccircle cx='474' cy='28' r='1.8' opacity='0.78'/%3E%3Ccircle cx='532' cy='54' r='1.7' opacity='0.74'/%3E%3Ccircle cx='638' cy='62' r='2.0' opacity='0.86'/%3E%3C/g%3E%3Cg fill='%23C4DDF4'%3E%3Ccircle cx='48' cy='80' r='1.5' opacity='0.70'/%3E%3Ccircle cx='294' cy='18' r='1.2' opacity='0.56'/%3E%3Ccircle cx='356' cy='84' r='1.3' opacity='0.54'/%3E%3Ccircle cx='424' cy='16' r='1.2' opacity='0.58'/%3E%3Ccircle cx='612' cy='82' r='1.1' opacity='0.48'/%3E%3Cpath d='M674 20 A12 12 0 1 0 687 36 A9.5 9.5 0 1 1 674 20 Z' opacity='0.56'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 110' preserveAspectRatio='none'%3E%3Cellipse cx='180' cy='124' rx='210' ry='92' fill='none' stroke='%237fa1b3' stroke-width='0.8' opacity='0.28'/%3E%3Cellipse cx='240' cy='-16' rx='190' ry='78' fill='none' stroke='%23c7a87e' stroke-width='0.75' stroke-dasharray='3 5' opacity='0.36'/%3E%3Cpath d='M254 22 L255.2 25.8 L259 27 L255.2 28.2 L254 32 L252.8 28.2 L249 27 L252.8 25.8 Z' fill='%23c7a87e' opacity='0.88'/%3E%3Cpath d='M316 20 A11 11 0 1 0 328 34 A8.8 8.8 0 1 1 316 20 Z' fill='%238eb2c6' opacity='0.58'/%3E%3Ccircle cx='122' cy='38' r='1.5' fill='%237cc2a4' opacity='0.64'/%3E%3C/svg%3E");
 }
 
-/* Light: Sunbeam-Through-Rain Prism Sweep / Dark: Comet-Tail Moonlight & Brass Sweep (::after) */
+/* Light: Sunbeam-Through-Rain Prism Sweep / Dark: Moonlight & Brass Sweep (::after) */
 body.atmo-active .resume-banner::after,
 body.atmo-active .resume-session-banner::after,
 body.atmo-active .kpi-cell-action::after {
@@ -2680,8 +2785,8 @@ body.atmo-active .kpi-cell-action::after {
   background: linear-gradient(
     114deg,
     transparent 20%,
-    rgba(139, 184, 224, 0.18) 44%,
-    rgba(242, 207, 126, 0.20) 54%,
+    rgba(127, 161, 179, 0.14) 44%,
+    rgba(199, 168, 126, 0.16) 54%,
     transparent 78%
   );
   background-size: 240% 100%;
@@ -2704,12 +2809,13 @@ body.atmo-active .kpi-cell-action {
 }
 
 [data-theme="dark"] body.atmo-active .kpi-cell-action {
+  background-color: #1a232b;
   box-shadow:
-    inset 0 1.5px 0 rgba(196, 221, 244, 0.34),
-    inset 0 8px 18px rgba(139, 184, 224, 0.08);
+    inset 0 1.5px 0 rgba(214, 232, 245, 0.22),
+    inset 0 8px 18px rgba(58, 178, 214, 0.06);
 }
 
-/* 2. Dashboard Hero Card (.hero-card — Rain-Beaded Conservatory Light / Astrolabe Orrery Observatory Dark) */
+/* 2. Dashboard Hero Card (.hero-card — Conservatory Veranda Light / Obsidian Alpine Observatory Dark) */
 body.atmo-active .hero-card {
   position: relative;
   overflow: hidden;
@@ -2717,11 +2823,11 @@ body.atmo-active .hero-card {
   background-color: #f4faf7;
   background-image:
     radial-gradient(ellipse 52% 68% at 6% 4%, rgba(255, 255, 255, 0.88), transparent 68%),
-    radial-gradient(ellipse 46% 62% at 96% 90%, rgba(146, 208, 186, 0.34), transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 920 260' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%232D725B'%3E%3Cpath d='M-20 260 Q460 -40 940 260' stroke-width='1.0' opacity='0.14'/%3E%3Cpath d='M160 260 Q460 12 760 260' stroke-width='0.9' opacity='0.12'/%3E%3Cpath d='M460 0 V260' stroke-width='0.7' opacity='0.08'/%3E%3C/g%3E%3Cg fill='%232D725B' opacity='0.14'%3E%3Cpath d='M-10 260 Q36 206 108 192 Q66 232 22 260 Z'/%3E%3Cpath d='M48 260 Q98 220 162 214 Q118 244 82 260 Z'/%3E%3C/g%3E%3Cg fill='%23FFFFFF' stroke='%234A8B74' stroke-width='0.6' opacity='0.52'%3E%3Cellipse cx='120' cy='58' rx='2.6' ry='3.5'/%3E%3Cellipse cx='298' cy='38' rx='2.2' ry='2.9'/%3E%3Cellipse cx='612' cy='46' rx='2.5' ry='3.3'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(168deg, rgba(248, 254, 251, 0.94) 0%, rgba(232, 246, 240, 0.90) 100%);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+    radial-gradient(ellipse 46% 62% at 96% 90%, rgba(146, 208, 186, 0.30), transparent 70%),
+    var(--atmo-grain-url, none),
+    linear-gradient(168deg, rgba(248, 254, 251, 0.95) 0%, rgba(232, 246, 240, 0.92) 100%);
+  background-size: 100% 100%, 100% 100%, 128px 128px, 100% 100%;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
   border: 1px solid rgba(45, 114, 91, 0.28);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
@@ -2731,25 +2837,20 @@ body.atmo-active .hero-card {
 }
 
 [data-theme="dark"] body.atmo-active .hero-card {
-  background-color: #091529;
+  background-color: #171e25;
   background-image:
-    radial-gradient(ellipse 52% 68% at 8% 8%, rgba(139, 184, 224, 0.19), transparent 66%),
-    radial-gradient(ellipse 46% 62% at 94% 88%, rgba(207, 181, 130, 0.16), transparent 68%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 920 260' preserveAspectRatio='none'%3E%3Cg fill='none'%3E%3Cellipse cx='460' cy='272' rx='460' ry='184' stroke='%238BB8E0' stroke-width='0.8' opacity='0.18'/%3E%3Cellipse cx='460' cy='272' rx='320' ry='132' stroke='%23CFB582' stroke-width='0.7' stroke-dasharray='4 6' opacity='0.22'/%3E%3Cpath d='M86 184 L142 152 L204 166 L264 128' stroke='%238BB8E0' stroke-width='0.6' opacity='0.22'/%3E%3C/g%3E%3Cg fill='%23F2CF7E'%3E%3Ccircle cx='142' cy='152' r='1.7' opacity='0.68'/%3E%3Ccircle cx='204' cy='166' r='1.5' opacity='0.62'/%3E%3Ccircle cx='264' cy='128' r='2.0' opacity='0.74'/%3E%3Ccircle cx='540' cy='38' r='1.3' opacity='0.52'/%3E%3Ccircle cx='660' cy='62' r='1.1' opacity='0.44'/%3E%3C/g%3E%3Cg fill='%23C4DDF4' opacity='0.46'%3E%3Ccircle cx='86' cy='184' r='1.4'/%3E%3Ccircle cx='356' cy='28' r='1.2'/%3E%3Ccircle cx='440' cy='76' r='1.0'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(168deg, rgba(16, 31, 58, 0.94) 0%, rgba(8, 17, 34, 0.96) 100%);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  border: 1px solid rgba(139, 184, 224, 0.28);
+    radial-gradient(ellipse 52% 68% at 8% 8%, rgba(58, 178, 214, 0.10), transparent 66%),
+    radial-gradient(ellipse 46% 62% at 94% 88%, rgba(199, 168, 126, 0.10), transparent 68%),
+    var(--atmo-grain-url, none),
+    linear-gradient(168deg, rgba(26, 35, 44, 0.95) 0%, rgba(16, 21, 26, 0.97) 100%);
+  background-size: 100% 100%, 100% 100%, 128px 128px, 100% 100%;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  border: 1px solid rgba(127, 161, 179, 0.26);
   box-shadow:
-    inset 0 1.5px 0 rgba(196, 221, 244, 0.24),
-    0 16px 36px rgba(2, 6, 16, 0.52);
-  -webkit-backdrop-filter: blur(14px) saturate(1.14);
-  backdrop-filter: blur(14px) saturate(1.14);
-}
-
-body.atmo-active .hero-card > * {
-  position: relative;
-  z-index: 2;
+    inset 0 1.5px 0 rgba(214, 232, 245, 0.16),
+    0 16px 36px rgba(4, 8, 12, 0.50);
+  -webkit-backdrop-filter: blur(14px) saturate(1.10);
+  backdrop-filter: blur(14px) saturate(1.10);
 }
 
 body.atmo-active .hero-card::before {
@@ -2770,34 +2871,18 @@ body.atmo-active .hero-card::before {
 
 [data-theme="dark"] body.atmo-active .hero-card::before {
   background:
-    radial-gradient(ellipse 22% 130% at 50% 0%, rgba(242, 207, 126, 0.88), transparent 72%),
-    linear-gradient(90deg, transparent 0%, rgba(139, 184, 224, 0.52) 22%, rgba(207, 181, 130, 0.74) 50%, rgba(139, 184, 224, 0.52) 78%, transparent 100%);
+    radial-gradient(ellipse 22% 130% at 50% 0%, rgba(199, 168, 126, 0.72), transparent 72%),
+    linear-gradient(90deg, transparent 0%, rgba(127, 161, 179, 0.42) 22%, rgba(199, 168, 126, 0.62) 50%, rgba(127, 161, 179, 0.42) 78%, transparent 100%);
 }
 
-body.atmo-active .hero-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 184px;
-  height: 132px;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.64;
-  background-repeat: no-repeat;
-  background-position: top right;
-  background-size: contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 184 132'%3E%3Cpath d='M184 2 Q132 22 86 64 M164 8 Q138 40 124 84 M142 18 Q108 16 80 28' fill='none' stroke='%232D725B' stroke-width='1.35' opacity='0.64'/%3E%3Cg fill='%232D725B' opacity='0.46'%3E%3Cpath d='M152 16 C134 12 120 22 115 35 C131 32 145 26 152 16 Z'/%3E%3Cpath d='M124 38 C106 36 92 48 88 61 C104 57 116 49 124 38 Z'/%3E%3Cpath d='M150 32 C160 47 156 64 144 74 C136 59 139 43 150 32 Z'/%3E%3Cpath d='M134 58 C142 73 138 89 126 96 C119 82 122 67 134 58 Z'/%3E%3Cpath d='M104 54 C92 52 80 60 76 70 C88 68 98 62 104 54 Z'/%3E%3C/g%3E%3Cg fill='%233C836B' opacity='0.28'%3E%3Cpath d='M174 44 C156 42 142 56 138 72 C154 68 168 58 174 44 Z'/%3E%3C/g%3E%3Cpath d='M86 64 V82' stroke='%234A8B74' stroke-width='0.75' opacity='0.58'/%3E%3Cg fill='%23FFFFFF' stroke='%233C836B' stroke-width='0.8'%3E%3Cellipse cx='86' cy='87' rx='3.2' ry='4.5' opacity='0.88'/%3E%3Cellipse cx='124' cy='98' rx='2.4' ry='3.4' opacity='0.82'/%3E%3Cellipse cx='158' cy='78' rx='2.1' ry='2.9' opacity='0.76'/%3E%3C/g%3E%3C/svg%3E");
-}
-
+/* Legacy static corner SVG replaced by live cropped .atmo-hero-art */
+body.atmo-active .hero-card::after,
 [data-theme="dark"] body.atmo-active .hero-card::after {
-  width: 200px;
-  height: 148px;
-  opacity: 0.78;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 148'%3E%3Cg fill='none'%3E%3Ccircle cx='192' cy='8' r='116' stroke='%238BB8E0' stroke-width='0.9' opacity='0.34'/%3E%3Ccircle cx='192' cy='8' r='92' stroke='%23CFB582' stroke-width='0.9' stroke-dasharray='3.5 5' opacity='0.52'/%3E%3Ccircle cx='192' cy='8' r='68' stroke='%238BB8E0' stroke-width='0.8' opacity='0.38'/%3E%3Ccircle cx='192' cy='8' r='44' stroke='%23CFB582' stroke-width='0.75' opacity='0.44'/%3E%3Cellipse cx='164' cy='38' rx='46' ry='18' transform='rotate(-32 164 38)' stroke='%23CFB582' stroke-width='0.85' opacity='0.52'/%3E%3Cpath d='M100 32 L106 36 M114 60 L120 62 M138 84 L142 88 M168 96 L170 102' stroke='%23CFB582' stroke-width='0.8' opacity='0.52'/%3E%3Cpath d='M92 46 L128 62 L154 36 L176 74' stroke='%238BB8E0' stroke-width='0.75' opacity='0.48'/%3E%3C/g%3E%3Cpath d='M154 27 L155.8 34.2 L163 36 L155.8 37.8 L154 45 L152.2 37.8 L145 36 L152.2 34.2 Z' fill='%23F2CF7E' opacity='0.95'/%3E%3Ccircle cx='154' cy='36' r='12' fill='%23F2CF7E' opacity='0.14'/%3E%3Ccircle cx='128' cy='62' r='2.5' fill='%23C4DDF4' opacity='0.90'/%3E%3Ccircle cx='92' cy='46' r='2.0' fill='%23F2CF7E' opacity='0.84'/%3E%3Ccircle cx='176' cy='74' r='1.9' fill='%23C4DDF4' opacity='0.82'/%3E%3Cpath d='M168 82 A10 10 0 1 0 179 95 A8 8 0 1 1 168 82 Z' fill='%23CFB582' opacity='0.84'/%3E%3C/svg%3E");
+  content: none;
+  display: none;
 }
 
-/* 3. Topic / Chapter Cards (.topic-card — Herbarium Glass Light / Mini Planetary Orrery Dark) */
+/* 3. Topic / Chapter Cards (.topic-card — 6 Herbarium & Observatory Vignettes) */
 body.atmo-active .topic-card {
   position: relative;
   overflow: hidden;
@@ -2806,10 +2891,10 @@ body.atmo-active .topic-card {
   background-image:
     radial-gradient(ellipse 72% 60% at 0% 0%, color-mix(in srgb, var(--topic-bar, #2D725B) 10%, transparent), transparent 72%),
     radial-gradient(ellipse 56% 52% at 100% 100%, rgba(162, 214, 194, 0.24), transparent 72%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 140' preserveAspectRatio='none'%3E%3Cpath d='M-20 140 Q140 -10 300 140' fill='none' stroke='%232D725B' stroke-width='0.75' opacity='0.09'/%3E%3C/svg%3E"),
+    var(--atmo-grain-url, none),
     linear-gradient(168deg, rgba(250, 254, 252, 0.96) 0%, rgba(235, 247, 242, 0.93) 100%);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+  background-size: 100% 100%, 100% 100%, 128px 128px, 100% 100%;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
   border: 1px solid rgba(45, 114, 91, 0.24);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.92),
@@ -2817,18 +2902,18 @@ body.atmo-active .topic-card {
 }
 
 [data-theme="dark"] body.atmo-active .topic-card {
-  background-color: #0b162a;
+  background-color: #171e25;
   background-image:
-    radial-gradient(ellipse 74% 60% at 0% 0%, color-mix(in srgb, var(--topic-bar, #8BB8E0) 15%, transparent), transparent 72%),
-    radial-gradient(ellipse 56% 52% at 100% 100%, rgba(207, 181, 130, 0.12), transparent 72%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 140' preserveAspectRatio='none'%3E%3Cellipse cx='260' cy='20' rx='180' ry='78' fill='none' stroke='%238BB8E0' stroke-width='0.7' stroke-dasharray='3 5' opacity='0.14'/%3E%3C/svg%3E"),
-    linear-gradient(168deg, rgba(16, 30, 56, 0.96) 0%, rgba(9, 18, 36, 0.96) 100%);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  border-color: rgba(139, 184, 224, 0.24);
+    radial-gradient(ellipse 74% 60% at 0% 0%, color-mix(in srgb, var(--topic-bar, #8eb2c6) 14%, transparent), transparent 72%),
+    radial-gradient(ellipse 56% 52% at 100% 100%, rgba(199, 168, 126, 0.10), transparent 72%),
+    var(--atmo-grain-url, none),
+    linear-gradient(168deg, rgba(26, 35, 44, 0.96) 0%, rgba(18, 24, 31, 0.96) 100%);
+  background-size: 100% 100%, 100% 100%, 128px 128px, 100% 100%;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  border-color: rgba(127, 161, 179, 0.24);
   box-shadow:
-    inset 0 1px 0 rgba(196, 221, 244, 0.14),
-    0 8px 20px rgba(2, 6, 16, 0.42);
+    inset 0 1px 0 rgba(214, 232, 245, 0.10),
+    0 8px 20px rgba(4, 8, 12, 0.42);
 }
 
 body.atmo-active .topic-card::before {
@@ -2851,42 +2936,20 @@ body.atmo-active .topic-card::before {
 [data-theme="dark"] body.atmo-active .topic-card::before {
   background: linear-gradient(
     90deg,
-    var(--topic-bar, #8BB8E0) 0%,
-    rgba(207, 181, 130, 0.78) 58%,
+    var(--topic-bar, #8eb2c6) 0%,
+    rgba(199, 168, 126, 0.68) 58%,
     transparent 100%
   );
 }
 
-body.atmo-active .topic-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 90px;
-  height: 90px;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.56;
-  background-repeat: no-repeat;
-  background-position: top right;
-  background-size: contain;
-  transition: opacity 260ms ease, transform 320ms ease;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90'%3E%3Cpath d='M88 2 Q62 20 42 48' fill='none' stroke='%232D725B' stroke-width='1.15' opacity='0.64'/%3E%3Cpath d='M70 16 C56 14 46 23 44 33 C55 31 65 25 70 16 Z' fill='%232D725B' opacity='0.44'/%3E%3Cpath d='M66 28 C74 39 70 52 60 58 C56 46 58 36 66 28 Z' fill='%232D725B' opacity='0.38'/%3E%3Cpath d='M52 34 C42 33 34 40 32 48 C41 46 48 41 52 34 Z' fill='%233C836B' opacity='0.34'/%3E%3Cpath d='M42 48 V58' stroke='%234A8B74' stroke-width='0.7' opacity='0.52'/%3E%3Cellipse cx='42' cy='62' rx='2.6' ry='3.6' fill='%23FFFFFF' stroke='%233C836B' stroke-width='0.75' opacity='0.88'/%3E%3Cellipse cx='64' cy='62' rx='1.9' ry='2.6' fill='%23FFFFFF' stroke='%233C836B' stroke-width='0.65' opacity='0.78'/%3E%3C/svg%3E");
-}
-
+/* Legacy static corner SVG replaced by live 6-vignette .atmo-topic-art */
+body.atmo-active .topic-card::after,
 [data-theme="dark"] body.atmo-active .topic-card::after {
-  width: 92px;
-  height: 92px;
-  opacity: 0.68;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'%3E%3Cg fill='none'%3E%3Ccircle cx='86' cy='6' r='50' stroke='%238BB8E0' stroke-width='0.85' opacity='0.42'/%3E%3Ccircle cx='86' cy='6' r='34' stroke='%23CFB582' stroke-width='0.85' stroke-dasharray='2.5 3.5' opacity='0.58'/%3E%3Cellipse cx='66' cy='26' rx='22' ry='9' transform='rotate(-34 66 26)' stroke='%23CFB582' stroke-width='0.75' opacity='0.52'/%3E%3C/g%3E%3Cpath d='M64 20 L65.4 24.6 L70 26 L65.4 27.4 L64 32 L62.6 27.4 L58 26 L62.6 24.6 Z' fill='%23F2CF7E' opacity='0.94'/%3E%3Ccircle cx='64' cy='26' r='9' fill='%23F2CF7E' opacity='0.14'/%3E%3Ccircle cx='46' cy='30' r='2.3' fill='%23C4DDF4' opacity='0.84'/%3E%3Ccircle cx='78' cy='46' r='1.7' fill='%23F2CF7E' opacity='0.78'/%3E%3C/svg%3E");
+  content: none;
+  display: none;
 }
 
-body.atmo-active .topic-card:hover::after {
-  opacity: 0.92;
-  transform: scale(1.04);
-}
-
-/* 4. Statistics & Data Ledger (.hero-stats, .stat-tile, #lobbyStats .kpi-cell — Frosted Glass Light / Smoked Observatory Dark) */
+/* 4. Statistics & Data Ledger (.hero-stats, .stat-tile, #lobbyStats .kpi-cell) */
 body.atmo-active .hero-stats {
   border-radius: 13px;
   border: 1px solid rgba(45, 114, 91, 0.26);
@@ -2894,31 +2957,33 @@ body.atmo-active .hero-stats {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.80),
     0 6px 16px rgba(20, 56, 48, 0.06);
+  backdrop-filter: blur(10px) saturate(1.08);
+  -webkit-backdrop-filter: blur(10px) saturate(1.08);
   overflow: hidden;
 }
 
 [data-theme="dark"] body.atmo-active .hero-stats {
-  border-color: rgba(139, 184, 224, 0.26);
-  background: rgba(139, 184, 224, 0.12);
+  border-color: rgba(127, 161, 179, 0.24);
+  background: rgba(37, 49, 60, 0.42);
   box-shadow:
-    inset 0 1px 0 rgba(196, 221, 244, 0.14),
-    0 8px 20px rgba(2, 6, 16, 0.38);
+    inset 0 1px 0 rgba(214, 232, 245, 0.10),
+    0 8px 20px rgba(4, 8, 12, 0.36);
 }
 
 body.atmo-active .stat-tile,
 body.atmo-active #lobbyStats .kpi-cell:not(.kpi-cell-action) {
   position: relative;
-  background-color: rgba(247, 253, 250, 0.86);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, transparent 46%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  background-color: rgba(247, 253, 250, 0.78);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, transparent 46%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86);
   transition: background-color 180ms ease;
 }
 
 [data-theme="dark"] body.atmo-active .stat-tile,
 [data-theme="dark"] body.atmo-active #lobbyStats .kpi-cell:not(.kpi-cell-action) {
-  background-color: rgba(11, 22, 44, 0.82);
-  background-image: linear-gradient(180deg, rgba(139, 184, 224, 0.08) 0%, transparent 48%);
-  box-shadow: inset 0 1px 0 rgba(196, 221, 244, 0.12);
+  background-color: rgba(23, 30, 37, 0.74);
+  background-image: linear-gradient(180deg, rgba(127, 161, 179, 0.08) 0%, transparent 48%);
+  box-shadow: inset 0 1px 0 rgba(214, 232, 245, 0.08);
 }
 
 body.atmo-active .stat-tile::after,
@@ -2939,15 +3004,15 @@ body.atmo-active #lobbyStats .kpi-cell:not(.kpi-cell-action)::after {
 [data-theme="dark"] body.atmo-active .stat-tile::after,
 [data-theme="dark"] body.atmo-active #lobbyStats .kpi-cell:not(.kpi-cell-action)::after {
   opacity: 0.68;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='4.6' fill='none' stroke='%238BB8E0' stroke-width='0.6' stroke-dasharray='1.5 1.8' opacity='0.58'/%3E%3Cpath d='M6 1.2 L7 4.8 L10.8 6 L7 7.2 L6 10.8 L5 7.2 L1.2 6 L5 4.8 Z' fill='%23F2CF7E'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='4.6' fill='none' stroke='%238eb2c6' stroke-width='0.6' stroke-dasharray='1.5 1.8' opacity='0.58'/%3E%3Cpath d='M6 1.2 L7 4.8 L10.8 6 L7 7.2 L6 10.8 L5 7.2 L1.2 6 L5 4.8 Z' fill='%23c7a87e'/%3E%3C/svg%3E");
 }
 
 body.atmo-active .stat-tile:hover {
-  background-color: rgba(226, 246, 238, 0.90);
+  background-color: rgba(226, 246, 238, 0.88);
 }
 
 [data-theme="dark"] body.atmo-active .stat-tile:hover {
-  background-color: rgba(24, 44, 78, 0.88);
+  background-color: rgba(31, 40, 49, 0.86);
 }
 
 body.atmo-active .kpi-value,

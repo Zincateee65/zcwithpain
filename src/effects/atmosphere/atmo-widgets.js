@@ -1856,6 +1856,341 @@
     return svg;
   }
 
+  var _atmoBlockSeq = 0;
+  function nextAtmoBlockUid(prefix) {
+    return prefix + (++_atmoBlockSeq) + '_';
+  }
+
+  function prepCardSceneSvg(svg, prefix, cls, viewBox, par) {
+    if (!svg) return null;
+    namespaceSvgIds(svg, prefix, true);
+    svg.setAttribute('class', cls);
+    svg.setAttribute('viewBox', viewBox);
+    svg.setAttribute('preserveAspectRatio', par || 'xMaxYMid slice');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    // Remove heavy duplicate flying actors / scrims from cropped background card slice
+    var drop = svg.querySelectorAll('.atmo-desktop-scrim, .atmo-life-butterfly, .atmo-life-dragonfly, .atmo-life-ufo, .atmo-shoot-streak');
+    for (var i = 0; i < drop.length; i++) {
+      if (drop[i].parentNode) drop[i].parentNode.removeChild(drop[i]);
+    }
+    return svg;
+  }
+
+  function createHeroCardArt() {
+    var uid = nextAtmoBlockUid('atmoHc_');
+    var wrap = document.createElement('div');
+    wrap.className = 'atmo-block-art atmo-hero-art';
+    wrap.setAttribute('aria-hidden', 'true');
+
+    var sc = NS.scenes || (global.Zincate && global.Zincate.Effects &&
+      global.Zincate.Effects.atmosphere && global.Zincate.Effects.atmosphere.scenes);
+    if (sc && typeof sc.createLightHeroSvg === 'function' && typeof sc.createDarkHeroSvg === 'function') {
+      var ltScene = prepCardSceneSvg(
+        sc.createLightHeroSvg({ idPrefix: uid + 'srcLt_' }),
+        uid + 'lt_',
+        'atmo-decor-light atmo-card-scene-svg is-hero',
+        '560 0 800 380',
+        'xMaxYMax slice'
+      );
+      if (ltScene) wrap.appendChild(ltScene);
+
+      var dkScene = prepCardSceneSvg(
+        sc.createDarkHeroSvg({ idPrefix: uid + 'srcDk_' }),
+        uid + 'dk_',
+        'atmo-decor-dark atmo-card-scene-svg is-hero',
+        '540 0 820 380',
+        'xMaxYMax slice'
+      );
+      if (dkScene) wrap.appendChild(dkScene);
+    }
+
+    // Crisp foreground corner craft matching Light (Morning Glory vine + dew) & Dark (Obsidian/Brass Astrolabe)
+    var fg = H.svgEl('svg', {
+      'class': 'atmo-art-fg',
+      viewBox: '0 0 240 160',
+      preserveAspectRatio: 'xMaxYMin meet',
+      'aria-hidden': 'true',
+      focusable: 'false'
+    });
+    var defs = H.svgEl('defs', {}, fg);
+    addRadialGrad(defs, uid + 'glowIce', '50%', '50%', '50%', [
+      ['0%', '#e4e9ed', 0.42],
+      ['48%', '#7fa1b3', 0.16],
+      ['100%', '#365f75', 0]
+    ]);
+    var lt = H.svgEl('g', { 'class': 'atmo-decor-light' }, fg);
+    H.svgEl('path', {
+      d: 'M240 4 Q182 18 124 60 M214 10 Q176 40 156 84',
+      fill: 'none', stroke: '#235a4c', 'stroke-width': '1.6', 'stroke-linecap': 'round', opacity: '0.72'
+    }, lt);
+    addMorningGloryLeaf(lt, 212, 18, -32, 0.72, '#235a4c', '#bfe3d0');
+    addMorningGloryLeaf(lt, 178, 30, -48, 0.64, '#388169', '#cdebe0');
+    addMorningGloryLeaf(lt, 190, 48, 36, 0.58, '#2d725b', '#bfe3d0');
+    addMorningGloryBloom(lt, 162, 44, -18, 0.78, 'blue');
+    addMorningGloryBloom(lt, 200, 62, 18, 0.68, 'violet');
+    addMorningGloryBud(lt, 138, 60, -28, 0.70, 'blue');
+    H.svgEl('line', { x1: '124', y1: '60', x2: '124', y2: '78', stroke: '#4e8a84', 'stroke-width': '0.8', opacity: '0.68' }, lt);
+    H.svgEl('path', { d: 'M124 76 C127.5 81 128 85 124 87 C120 85 120.5 81 124 76 Z', fill: '#f4fcfb', stroke: '#4d827e', 'stroke-width': '0.75' }, lt);
+
+    var dk = H.svgEl('g', { 'class': 'atmo-decor-dark' }, fg);
+    H.svgEl('circle', { cx: '234', cy: '6', r: '116', fill: 'none', stroke: '#7fa1b3', 'stroke-width': '0.85', opacity: '0.32' }, dk);
+    H.svgEl('circle', { cx: '234', cy: '6', r: '88', fill: 'none', stroke: '#c7a87e', 'stroke-width': '0.85', 'stroke-dasharray': '3.5 5', opacity: '0.50' }, dk);
+    H.svgEl('circle', { cx: '234', cy: '6', r: '60', fill: 'none', stroke: '#8eb2c6', 'stroke-width': '0.75', opacity: '0.34' }, dk);
+    H.svgEl('ellipse', { cx: '198', cy: '38', rx: '44', ry: '15', transform: 'rotate(-28 198 38)', fill: 'none', stroke: '#c7a87e', 'stroke-width': '0.8', opacity: '0.48' }, dk);
+    H.svgEl('path', { d: 'M126 42 L162 56 L192 32 L218 68', fill: 'none', stroke: '#8eb2c6', 'stroke-width': '0.7', opacity: '0.40' }, dk);
+    H.svgEl('circle', { cx: '192', cy: '32', r: '18', fill: 'url(#' + uid + 'glowIce)', 'class': 'atmo-card-twinkle' }, dk);
+    addStar4(dk, 192, 32, 7.6, 1.5, '#e4e9ed', { stroke: '#7fa1b3', 'stroke-width': '0.4', 'class': 'atmo-card-twinkle' });
+    H.svgEl('circle', { cx: '192', cy: '32', r: '1.5', fill: '#f0d8a8' }, dk);
+    H.svgEl('circle', { cx: '162', cy: '56', r: '2.2', fill: '#8eb2c6', opacity: '0.84' }, dk);
+    H.svgEl('circle', { cx: '126', cy: '42', r: '1.8', fill: '#c7a87e', opacity: '0.78' }, dk);
+    H.svgEl('circle', { cx: '218', cy: '68', r: '1.9', fill: '#7cc2a4', opacity: '0.76' }, dk);
+    H.svgEl('path', { d: 'M208 82 A9 9 0 1 0 218 93 A7.2 7.2 0 1 1 208 82 Z', fill: '#c7a87e', opacity: '0.78' }, dk);
+    wrap.appendChild(fg);
+    return wrap;
+  }
+
+  function createResumeBannerArt() {
+    var uid = nextAtmoBlockUid('atmoRs_');
+    var wrap = document.createElement('div');
+    wrap.className = 'atmo-block-art atmo-resume-art';
+    wrap.setAttribute('aria-hidden', 'true');
+
+    var svg = H.svgEl('svg', {
+      'class': 'atmo-resume-svg',
+      viewBox: '0 0 720 100',
+      preserveAspectRatio: 'xMidYMid slice',
+      'aria-hidden': 'true',
+      focusable: 'false'
+    });
+    var defs = H.svgEl('defs', {}, svg);
+    addRadialGrad(defs, uid + 'aurCyan', '50%', '50%', '50%', [
+      ['0%', 'rgba(58, 178, 214, 0.22)', 1],
+      ['60%', 'rgba(54, 95, 117, 0.08)', 1],
+      ['100%', 'rgba(23, 30, 37, 0)', 1]
+    ]);
+    addRadialGrad(defs, uid + 'aurTeal', '50%', '50%', '50%', [
+      ['0%', 'rgba(124, 194, 164, 0.16)', 1],
+      ['65%', 'rgba(31, 40, 49, 0.04)', 1],
+      ['100%', 'rgba(23, 30, 37, 0)', 1]
+    ]);
+
+    // Light: Conservatory glasshouse arch + Morning Glory flowering vine + dewdrops
+    var lt = H.svgEl('g', { 'class': 'atmo-decor-light' }, svg);
+    H.svgEl('path', { d: 'M0 100 Q360 -26 720 100', fill: 'none', stroke: '#4a8b74', 'stroke-width': '0.9', opacity: '0.20' }, lt);
+    H.svgEl('path', { d: 'M140 100 Q360 12 580 100', fill: 'none', stroke: '#ffffff', 'stroke-width': '1.2', opacity: '0.46' }, lt);
+    H.svgEl('path', { d: 'M720 8 Q640 24 560 54 M662 14 Q628 42 610 74', fill: 'none', stroke: '#235a4c', 'stroke-width': '1.4', 'stroke-linecap': 'round', opacity: '0.58' }, lt);
+    addMorningGloryLeaf(lt, 676, 20, -34, 0.62, '#235a4c', '#bfe3d0');
+    addMorningGloryLeaf(lt, 636, 30, -48, 0.56, '#388169', '#cdebe0');
+    addMorningGloryLeaf(lt, 624, 58, 36, 0.50, '#2d725b', '#bfe3d0');
+    addMorningGloryBloom(lt, 594, 42, -16, 0.72, 'blue');
+    addMorningGloryBloom(lt, 650, 56, 18, 0.62, 'violet');
+    addMorningGloryBud(lt, 562, 56, -24, 0.58, 'blue');
+    // Left bottom fern tuck
+    H.svgEl('path', { d: 'M0 96 Q48 64 98 52', fill: 'none', stroke: '#2d725b', 'stroke-width': '1.1', opacity: '0.36' }, lt);
+    addMorningGloryLeaf(lt, 34, 78, -28, 0.44, '#3a826c', '#cdebe0');
+    addMorningGloryLeaf(lt, 68, 62, 24, 0.38, '#2d725b', '#bfe3d0');
+    // Crystal dewdrops along center glass
+    var drops = [[218, 22, 2.8], [326, 62, 2.4], [438, 28, 3.0], [504, 74, 2.2]];
+    for (var di = 0; di < drops.length; di++) {
+      var dr = drops[di];
+      H.svgEl('ellipse', { cx: dr[0], cy: dr[1], rx: dr[2], ry: (dr[2] * 1.25).toFixed(1), fill: '#ffffff', 'fill-opacity': '0.68', stroke: '#4a8b74', 'stroke-width': '0.65' }, lt);
+      H.svgEl('circle', { cx: dr[0] - 0.8, cy: dr[1] - 1, r: '0.8', fill: '#ffffff' }, lt);
+    }
+
+    // Dark: Harmonized Alpine Obsidian Slate Aurora + 5-Phase Lunar Progression + Constellation
+    var dk = H.svgEl('g', { 'class': 'atmo-decor-dark' }, svg);
+    H.svgEl('ellipse', { cx: '580', cy: '38', rx: '210', ry: '68', fill: 'url(#' + uid + 'aurCyan)', 'class': 'atmo-card-aurora-breath' }, dk);
+    H.svgEl('ellipse', { cx: '180', cy: '86', rx: '190', ry: '58', fill: 'url(#' + uid + 'aurTeal)', 'class': 'atmo-card-aurora-breath' }, dk);
+    // Faint orbital meridian arcs
+    H.svgEl('ellipse', { cx: '360', cy: '132', rx: '400', ry: '98', fill: 'none', stroke: '#7fa1b3', 'stroke-width': '0.75', opacity: '0.26' }, dk);
+    H.svgEl('ellipse', { cx: '420', cy: '-26', rx: '340', ry: '86', fill: 'none', stroke: '#c7a87e', 'stroke-width': '0.7', 'stroke-dasharray': '3 5', opacity: '0.36' }, dk);
+    // 5-phase lunar progression arc on right
+    H.svgEl('path', { d: 'M514 68 Q604 18 692 52', fill: 'none', stroke: '#7fa1b3', 'stroke-width': '0.7', 'stroke-dasharray': '2 3.5', opacity: '0.42' }, dk);
+    var phases = [[526, 62, 5.0, 0], [566, 42, 5.5, 1], [608, 34, 6.2, 2], [648, 38, 5.5, 3], [684, 50, 5.8, 4]];
+    for (var pi = 0; pi < phases.length; pi++) {
+      addMoonPhase(dk, phases[pi][0], phases[pi][1], phases[pi][2], phases[pi][3], '#8eb2c6');
+    }
+    // Left constellation line + Polaris star
+    H.svgEl('path', { d: 'M24 78 L78 48 L138 60 L194 26 L248 42', fill: 'none', stroke: '#7fa1b3', 'stroke-width': '0.65', opacity: '0.34' }, dk);
+    addStar4(dk, 194, 26, 5.6, 1.15, '#e4e9ed', { 'class': 'atmo-card-twinkle' });
+    H.svgEl('circle', { cx: '194', cy: '26', r: '1.2', fill: '#c7a87e' }, dk);
+    H.svgEl('circle', { cx: '78', cy: '48', r: '1.7', fill: '#8eb2c6', opacity: '0.76' }, dk);
+    H.svgEl('circle', { cx: '138', cy: '60', r: '1.4', fill: '#7cc2a4', opacity: '0.68' }, dk);
+    H.svgEl('circle', { cx: '248', cy: '42', r: '1.6', fill: '#c7a87e', opacity: '0.74' }, dk);
+    addStar4(dk, 456, 24, 4.4, 0.9, '#c7a87e', { 'class': 'atmo-card-twinkle' });
+
+    wrap.appendChild(svg);
+    return wrap;
+  }
+
+  function createTopicCardArt(idx) {
+    var variant = ((idx % 6) + 6) % 6;
+    var uid = nextAtmoBlockUid('atmoTp_');
+    var wrap = document.createElement('div');
+    wrap.className = 'atmo-block-art atmo-topic-art';
+    wrap.setAttribute('data-vignette', String(variant));
+    wrap.setAttribute('aria-hidden', 'true');
+
+    var svg = H.svgEl('svg', {
+      'class': 'atmo-topic-svg',
+      viewBox: '0 0 112 112',
+      preserveAspectRatio: 'xMaxYMin meet',
+      'aria-hidden': 'true',
+      focusable: 'false'
+    });
+    var defs = H.svgEl('defs', {}, svg);
+    addRadialGrad(defs, uid + 'glowAmber', '50%', '50%', '50%', [['0%', '#fff4c8', 0.85], ['50%', '#e8b454', 0.25], ['100%', '#e8b454', 0]]);
+    addRadialGrad(defs, uid + 'glowIce', '50%', '50%', '50%', [['0%', '#e4e9ed', 0.44], ['52%', '#7fa1b3', 0.16], ['100%', '#25313c', 0]]);
+
+    var lt = H.svgEl('g', { 'class': 'atmo-decor-light' }, svg);
+    var dk = H.svgEl('g', { 'class': 'atmo-decor-dark' }, svg);
+
+    if (variant === 0) {
+      // Light: Monstera leaf & crystal dewdrop / Dark: Lunar phases & silver crescent
+      H.svgEl('path', { d: 'M108 6 Q76 16 56 44', fill: 'none', stroke: '#235a4c', 'stroke-width': '1.2', opacity: '0.58' }, lt);
+      H.svgEl('path', { d: 'M60 44 C46 32 48 16 66 12 C84 10 96 24 88 40 C80 54 68 52 60 44 Z', fill: '#2d725b', 'fill-opacity': '0.32', stroke: '#1d4f3f', 'stroke-width': '0.8' }, lt);
+      H.svgEl('path', { d: 'M64 42 Q74 28 84 16 M68 32 L60 24 M74 28 L82 32', fill: 'none', stroke: '#bfe3d4', 'stroke-width': '0.85' }, lt);
+      H.svgEl('path', { d: 'M48 56 C52 62 52 66 48 68 C44 66 44 62 48 56 Z', fill: '#ffffff', stroke: '#3c836b', 'stroke-width': '0.75' }, lt);
+
+      H.svgEl('circle', { cx: '78', cy: '32', r: '26', fill: 'url(#' + uid + 'glowIce)' }, dk);
+      H.svgEl('path', { d: 'M42 44 A42 42 0 0 1 98 16', fill: 'none', stroke: '#7fa1b3', 'stroke-width': '0.75', 'stroke-dasharray': '2.5 3.5', opacity: '0.45' }, dk);
+      H.svgEl('path', { d: 'M78 14 A18 18 0 1 0 88 44 A14 14 0 1 1 78 14 Z', fill: '#e4e9ed', stroke: '#5c8198', 'stroke-width': '0.7', opacity: '0.88' }, dk);
+      addMoonPhase(dk, 50, 34, 4.4, 1, '#8eb2c6');
+      addMoonPhase(dk, 62, 54, 3.8, 3, '#c7a87e');
+      addStar4(dk, 86, 30, 4.6, 0.9, '#c7a87e', { 'class': 'atmo-card-twinkle' });
+    } else if (variant === 1) {
+      // Light: Morning Glory trumpet cluster / Dark: Brass-silver armillary sphere
+      H.svgEl('path', { d: 'M110 8 Q78 24 52 50', fill: 'none', stroke: '#235a4c', 'stroke-width': '1.2', opacity: '0.60' }, lt);
+      addMorningGloryLeaf(lt, 86, 20, -34, 0.56, '#235a4c', '#bfe3d0');
+      addMorningGloryBloom(lt, 68, 36, -16, 0.78, 'blue');
+      addMorningGloryBloom(lt, 88, 48, 22, 0.62, 'violet');
+
+      H.svgEl('circle', { cx: '78', cy: '36', r: '24', fill: 'url(#' + uid + 'glowIce)', opacity: '0.55' }, dk);
+      H.svgEl('circle', { cx: '78', cy: '36', r: '20', fill: 'none', stroke: '#8eb2c6', 'stroke-width': '1.2', opacity: '0.72' }, dk);
+      H.svgEl('ellipse', { cx: '78', cy: '36', rx: '20', ry: '7', transform: 'rotate(-28 78 36)', fill: 'none', stroke: '#c7a87e', 'stroke-width': '1.05', opacity: '0.78' }, dk);
+      H.svgEl('ellipse', { cx: '78', cy: '36', rx: '20', ry: '7', transform: 'rotate(28 78 36)', fill: 'none', stroke: '#7fa1b3', 'stroke-width': '0.9', opacity: '0.58' }, dk);
+      H.svgEl('circle', { cx: '78', cy: '36', r: '4.5', fill: '#171e25', stroke: '#c7a87e', 'stroke-width': '1.0' }, dk);
+      addStar4(dk, 78, 36, 3.8, 0.8, '#e4e9ed', {});
+    } else if (variant === 2) {
+      // Light: Mini glass cloche terrarium sprout / Dark: Ringed Saturn & orbital arc
+      H.svgEl('path', { d: 'M62 56 V36 C62 20 70 14 78 14 C86 14 94 20 94 36 V56 Z', fill: '#e6f6f3', 'fill-opacity': '0.68', stroke: '#4d827e', 'stroke-width': '1.0' }, lt);
+      H.svgEl('circle', { cx: '78', cy: '11', r: '2.5', fill: '#ffffff', stroke: '#4d827e', 'stroke-width': '0.8' }, lt);
+      H.svgEl('rect', { x: '58', y: '55', width: '40', height: '5', rx: '2.5', fill: '#8c6240' }, lt);
+      H.svgEl('path', { d: 'M78 52 V34', stroke: '#235a4c', 'stroke-width': '1.4' }, lt);
+      addMorningGloryLeaf(lt, 70, 42, -32, 0.34, '#2d725b', '#bfe3d0');
+      addMorningGloryLeaf(lt, 86, 40, 32, 0.34, '#3d8a72', '#cdebe0');
+
+      H.svgEl('circle', { cx: '78', cy: '36', r: '22', fill: 'url(#' + uid + 'glowIce)', opacity: '0.45' }, dk);
+      H.svgEl('ellipse', { cx: '78', cy: '36', rx: '26', ry: '7.5', transform: 'rotate(-20 78 36)', fill: 'none', stroke: '#7fa1b3', 'stroke-width': '1.4', opacity: '0.48' }, dk);
+      H.svgEl('circle', { cx: '78', cy: '36', r: '12', fill: '#2c414f', stroke: '#8eb2c6', 'stroke-width': '0.9' }, dk);
+      H.svgEl('path', { d: 'M67 34 Q78 38 89 33', fill: 'none', stroke: '#c7a87e', 'stroke-width': '0.9', opacity: '0.62' }, dk);
+      H.svgEl('path', { d: 'M53 41 A26 7.5 0 0 0 103 31', transform: 'rotate(-20 78 36)', fill: 'none', stroke: '#e4e9ed', 'stroke-width': '1.5', opacity: '0.86' }, dk);
+      H.svgEl('circle', { cx: '96', cy: '22', r: '1.8', fill: '#7cc2a4' }, dk);
+    } else if (variant === 3) {
+      // Light: Botanical fern & delicate butterfly / Dark: Constellation chart & Polaris star
+      H.svgEl('path', { d: 'M106 10 Q80 30 62 62', fill: 'none', stroke: '#2d725b', 'stroke-width': '1.1', opacity: '0.58' }, lt);
+      addMorningGloryLeaf(lt, 90, 22, -26, 0.44, '#388169', '#cdebe0');
+      addMorningGloryLeaf(lt, 76, 42, 34, 0.40, '#2d725b', '#bfe3d0');
+      H.svgEl('path', { d: 'M64 26 C52 16 46 28 58 34 C50 38 56 48 64 38 C72 48 78 38 70 34 C82 28 76 16 64 26 Z', fill: '#7fa8d4', 'fill-opacity': '0.72', stroke: '#3f5f82', 'stroke-width': '0.6' }, lt);
+
+      H.svgEl('circle', { cx: '92', cy: '18', r: '44', fill: 'none', stroke: '#364756', 'stroke-width': '0.8', 'stroke-dasharray': '2.5 3' }, dk);
+      H.svgEl('path', { d: 'M48 36 L68 24 L84 42 L98 22', fill: 'none', stroke: '#8eb2c6', 'stroke-width': '0.9', opacity: '0.62' }, dk);
+      addStar4(dk, 68, 24, 6.2, 1.3, '#e4e9ed', { 'class': 'atmo-card-twinkle' });
+      addStar4(dk, 98, 22, 4.6, 0.9, '#c7a87e', {});
+      H.svgEl('circle', { cx: '84', cy: '42', r: '2.2', fill: '#7cc2a4', opacity: '0.86' }, dk);
+      H.svgEl('circle', { cx: '48', cy: '36', r: '1.8', fill: '#8eb2c6', opacity: '0.78' }, dk);
+    } else if (variant === 4) {
+      // Light: Antique brass greenhouse storm lantern / Dark: Refractor telescope & horizon arc
+      H.svgEl('circle', { cx: '78', cy: '38', r: '18', fill: 'url(#' + uid + 'glowAmber)', opacity: '0.62' }, lt);
+      H.svgEl('path', { d: 'M68 26 L78 18 L88 26 Z', fill: '#b88d48', stroke: '#6c4d1e', 'stroke-width': '0.8' }, lt);
+      H.svgEl('rect', { x: '69', y: '26', width: '18', height: '22', rx: '3', fill: '#fff5d4', stroke: '#9c7232', 'stroke-width': '1.0' }, lt);
+      H.svgEl('path', { d: 'M78 32 C81 36 81 40 78 42 C75 40 75 36 78 32 Z', fill: '#f5a623' }, lt);
+      H.svgEl('rect', { x: '66', y: '47', width: '24', height: '5', rx: '2', fill: '#b88d48' }, lt);
+
+      H.svgEl('path', { d: 'M46 58 Q78 44 108 58', fill: 'none', stroke: '#7fa1b3', 'stroke-width': '0.85', opacity: '0.46' }, dk);
+      H.svgEl('line', { x1: '76', y1: '40', x2: '68', y2: '56', stroke: '#c7a87e', 'stroke-width': '1.2' }, dk);
+      H.svgEl('line', { x1: '76', y1: '40', x2: '84', y2: '56', stroke: '#c7a87e', 'stroke-width': '1.2' }, dk);
+      H.svgEl('rect', { x: '58', y: '30', width: '34', height: '7', rx: '2.5', transform: 'rotate(-26 75 34)', fill: '#e4e9ed', stroke: '#365f75', 'stroke-width': '0.8' }, dk);
+      H.svgEl('rect', { x: '86', y: '21', width: '6', height: '10', rx: '1', transform: 'rotate(-26 89 26)', fill: '#c7a87e' }, dk);
+      addStar4(dk, 98, 14, 4.4, 0.9, '#c7a87e', { 'class': 'atmo-card-twinkle' });
+    } else {
+      // Light: Eucalyptus & crystal rain-chime prism / Dark: Total solar eclipse silver corona
+      H.svgEl('line', { x1: '78', y1: '4', x2: '78', y2: '28', stroke: '#4d827e', 'stroke-width': '0.9' }, lt);
+      addMorningGloryLeaf(lt, 66, 20, -34, 0.44, '#388169', '#cdebe0');
+      addMorningGloryLeaf(lt, 90, 22, 34, 0.42, '#2d725b', '#bfe3d0');
+      H.svgEl('path', { d: 'M78 28 C86 38 87 48 78 54 C69 48 70 38 78 28 Z', fill: '#d6f2f0', stroke: '#3f767c', 'stroke-width': '0.95' }, lt);
+      H.svgEl('circle', { cx: '75', cy: '41', r: '1.8', fill: '#ffffff' }, lt);
+
+      H.svgEl('circle', { cx: '78', cy: '36', r: '24', fill: 'url(#' + uid + 'glowIce)', opacity: '0.68' }, dk);
+      for (var ri = 0; ri < 8; ri++) {
+        H.svgEl('polygon', {
+          points: '78,16 80.5,27 75.5,27',
+          transform: 'rotate(' + (ri * 45) + ' 78 36)',
+          fill: ri % 2 === 0 ? '#e4e9ed' : '#7fa1b3',
+          opacity: '0.78'
+        }, dk);
+      }
+      H.svgEl('circle', { cx: '78', cy: '36', r: '11', fill: '#10151a', stroke: '#e4e9ed', 'stroke-width': '1.4' }, dk);
+      addStar4(dk, 86, 28, 5.4, 1.0, '#ffffff', { 'class': 'atmo-card-twinkle' });
+    }
+
+    svg.appendChild(lt);
+    svg.appendChild(dk);
+    wrap.appendChild(svg);
+    return wrap;
+  }
+
+  function createSubjectScene(idx) {
+    var variant = ((idx % 6) + 6) % 6;
+    var uid = nextAtmoBlockUid('atmoSs_');
+    var wrap = document.createElement('div');
+    wrap.className = 'atmo-subject-scene';
+    wrap.setAttribute('aria-hidden', 'true');
+
+    var svg = H.svgEl('svg', {
+      'class': 'atmo-subject-scene-svg',
+      viewBox: '0 0 320 120',
+      preserveAspectRatio: 'xMidYMax slice',
+      'aria-hidden': 'true',
+      focusable: 'false'
+    });
+    var defs = H.svgEl('defs', {}, svg);
+    addRadialGrad(defs, uid + 'aur', '50%', '50%', '50%', [
+      ['0%', 'rgba(58, 178, 214, 0.14)', 1],
+      ['58%', 'rgba(124, 194, 164, 0.06)', 1],
+      ['100%', 'rgba(23, 30, 37, 0)', 1]
+    ]);
+
+    // Light: Conservatory glass mullions, raindrops & botanical lower-right silhouette
+    var lt = H.svgEl('g', { 'class': 'atmo-decor-light' }, svg);
+    H.svgEl('path', { d: 'M-20 120 Q160 12 340 120', fill: 'none', stroke: '#3a7a6a', 'stroke-width': '0.9', opacity: '0.14' }, lt);
+    H.svgEl('path', { d: 'M320 116 Q256 76 196 98 M304 120 Q272 64 252 34', fill: 'none', stroke: '#2d725b', 'stroke-width': '1.2', opacity: '0.24' }, lt);
+    addMorningGloryLeaf(lt, 274, 72, -32, 0.56, '#2d725b', '#cdebe0');
+    addMorningGloryLeaf(lt, 232, 92, -46, 0.48, '#3d8a72', '#d8f2e4');
+    H.svgEl('ellipse', { cx: String(92 + variant * 28), cy: '78', rx: '2.4', ry: '3.2', fill: '#ffffff', 'fill-opacity': '0.68', stroke: '#4a8b74', 'stroke-width': '0.6' }, lt);
+
+    // Dark: Harmonized Alpine Obsidian Slate horizon, aurora mist & meridian curve
+    var dk = H.svgEl('g', { 'class': 'atmo-decor-dark' }, svg);
+    H.svgEl('ellipse', { cx: String(110 + variant * 32), cy: '68', rx: '140', ry: '44', fill: 'url(#' + uid + 'aur)' }, dk);
+    H.svgEl('path', {
+      d: 'M0 102 L48 84 L96 96 L154 74 L214 92 L268 78 L320 90 L320 120 L0 120 Z',
+      fill: '#10151a', opacity: '0.54'
+    }, dk);
+    H.svgEl('path', {
+      d: 'M0 102 L48 84 L96 96 L154 74 L214 92 L268 78 L320 90',
+      fill: 'none', stroke: '#7fa1b3', 'stroke-width': '0.85', opacity: '0.26'
+    }, dk);
+    H.svgEl('circle', { cx: '286', cy: '108', r: '64', fill: 'none', stroke: '#c7a87e', 'stroke-width': '0.75', 'stroke-dasharray': '3 4', opacity: '0.28' }, dk);
+    H.svgEl('circle', { cx: String(56 + variant * 36), cy: '52', r: '1.3', fill: '#e4e9ed', opacity: '0.56' }, dk);
+    H.svgEl('circle', { cx: '264', cy: '48', r: '1.6', fill: '#c7a87e', opacity: '0.62' }, dk);
+
+    svg.appendChild(lt);
+    svg.appendChild(dk);
+    wrap.appendChild(svg);
+    return wrap;
+  }
+
   function decorateSubjectCards() {
     if (S.suspended || S.mode === 'off') return;
     var grid = document.getElementById('subjectsGrid');
@@ -1863,11 +2198,36 @@
     var cards = grid.querySelectorAll('.subject-card');
     for (var i = 0; i < cards.length; i++) {
       var card = cards[i];
+      if (!card.querySelector(':scope > .atmo-subject-scene')) {
+        card.insertBefore(createSubjectScene(i), card.firstChild);
+      }
       if (!card.querySelector('.atmo-card-rim')) {
         card.insertBefore(createCardRimSvg(), card.firstChild);
       }
       if (!card.querySelector('.atmo-card-accent')) {
         card.insertBefore(createCardCharmSvg(i), card.firstChild);
+      }
+    }
+  }
+
+  function decorateDashboardBlocks() {
+    if (S.suspended || S.mode === 'off') return;
+    var heroes = document.querySelectorAll('.hero-card');
+    for (var h = 0; h < heroes.length; h++) {
+      if (!heroes[h].querySelector(':scope > .atmo-block-art')) {
+        heroes[h].insertBefore(createHeroCardArt(), heroes[h].firstChild);
+      }
+    }
+    var resumes = document.querySelectorAll('.resume-banner, .resume-session-banner');
+    for (var r = 0; r < resumes.length; r++) {
+      if (!resumes[r].querySelector(':scope > .atmo-block-art')) {
+        resumes[r].insertBefore(createResumeBannerArt(), resumes[r].firstChild);
+      }
+    }
+    var topics = document.querySelectorAll('.topic-card');
+    for (var t = 0; t < topics.length; t++) {
+      if (!topics[t].querySelector(':scope > .atmo-block-art')) {
+        topics[t].insertBefore(createTopicCardArt(t), topics[t].firstChild);
       }
     }
   }
@@ -2803,6 +3163,7 @@
     if (S.footerSceneEl) S.footerSceneEl.hidden = hide;
     if (!hide) {
       decorateSubjectCards();
+      decorateDashboardBlocks();
     }
     syncDashboardAtmoProgress();
   }
@@ -2820,6 +3181,7 @@
     injectLogoOrnament: injectLogoOrnament,
     injectTopbarDecor: injectTopbarDecor,
     decorateSubjectCards: decorateSubjectCards,
+    decorateDashboardBlocks: decorateDashboardBlocks,
     syncDashboardAtmoProgress: syncDashboardAtmoProgress,
     injectFooterScene: injectFooterScene,
     syncDecorVisibility: syncDecorVisibility
