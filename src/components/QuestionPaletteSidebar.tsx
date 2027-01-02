@@ -21,6 +21,7 @@ export interface QuestionPaletteSidebarProps {
   timerActive: boolean;
   onPeriodicFlush?: () => void;
   onSelect: (index: number) => void;
+  footerAction?: React.ReactNode;
 }
 
 export const QuestionPaletteSidebar: React.FC<QuestionPaletteSidebarProps> = React.memo(({
@@ -34,7 +35,8 @@ export const QuestionPaletteSidebar: React.FC<QuestionPaletteSidebarProps> = Rea
   elapsedRef,
   timerActive,
   onPeriodicFlush,
-  onSelect
+  onSelect,
+  footerAction
 }) => {
   const [filterMode, setFilterMode] = useState<PaletteFilterMode>('all');
 
@@ -162,6 +164,8 @@ export const QuestionPaletteSidebar: React.FC<QuestionPaletteSidebarProps> = Rea
             Gắn cờ
           </span>
         </div>
+
+        {footerAction}
       </div>
     </aside>
   );

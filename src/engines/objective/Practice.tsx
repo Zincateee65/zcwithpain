@@ -206,6 +206,13 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
   const flushPracticeSnapshot = useCallback(() => {
     const cur = snapshotRef.current;
     if (!cur.session.items.length || cur.session.submitted) return;
+    if (
+      cur.session.instant &&
+      cur.session.items.every((it) => isItemFullyAnswered(it, cur.session.answers[getSessionItemKey(it)]))
+    ) {
+      clearActivePracticeSession(subject.id);
+      return;
+    }
     const { questionIds, itemRefs } = serializeObjectiveItems(cur.session.items);
     if (!questionIds.length) return;
     saveActivePracticeSession({
@@ -239,6 +246,14 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
       return;
     }
     if (!session.items.length) return;
+    if (
+      session.instant &&
+      session.items.every((it) => isItemFullyAnswered(it, session.answers[getSessionItemKey(it)]))
+    ) {
+      clearActivePracticeSession(subject.id);
+      React.startTransition(() => bumpStateVersion());
+      return;
+    }
     flushPracticeSnapshot();
   }, [
     session.items,
@@ -841,13 +856,6 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     };
   }, [session.active, session.items, session.answers, session.instant, session.submitted, subject]);
 
-  // Auto-complete instant-feedback practice sessions once every question is answered
-  useEffect(() => {
-    if (session.active && session.instant && !session.submitted && allAnswered) {
-      completePracticeNow('Hoàn thành toàn bộ câu hỏi trong phiên luyện tập!');
-    }
-  }, [session.active, session.instant, session.submitted, allAnswered, completePracticeNow]);
-
   const handleSelectPaletteIndex = useCallback((i: number) => {
     setSession((p) => ({ ...p, index: i }));
   }, [setSession]);
@@ -1254,34 +1262,6 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
             <span>Tập trung <kbd className="inline-kbd">Z</kbd></span>
           </button>
 
-          {!session.submitted && !session.instant ? (
-            <button id="btnSubmitPractice" type="button" className="btn btn-primary btn-sm" onClick={submitBatch}>
-              {allAnswered ? `Nộp bài (${total}/${total})` : 'Nộp bài'}
-            </button>
-          ) : null}
-
-          {!session.submitted && session.instant ? (
-            <button
-              id="btnFinishPractice"
-              type="button"
-              className={`btn ${allAnswered ? 'btn-primary' : 'btn-outline'} btn-sm`}
-              onClick={finishPracticeSession}
-            >
-              Kết thúc phiên
-            </button>
-          ) : null}
-
-          {session.submitted ? (
-            <button
-              id="btnNewPracticeSession"
-              type="button"
-              className="btn btn-primary btn-sm"
-              onClick={startNewSessionSetup}
-            >
-              Phiên mới
-            </button>
-          ) : null}
-
           <ShareButton
             className="btn btn-outline btn-sm"
             label="Chia sẻ bộ câu"
@@ -1380,14 +1360,45 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
               <span><kbd>Z</kbd> Tập trung</span>
             </div>
 
-            <button
-              type="button"
-              className="btn btn-primary qf-next-btn"
-              disabled={session.index === total - 1}
-              onClick={() => setSession((p) => ({ ...p, index: Math.min(total - 1, p.index + 1) }))}
-            >
-              Câu tiếp →
-            </button>
+            {!session.submitted && allAnswered ? (
+              session.instant ? (
+                <button
+                  id="btnFooterFinishPractice"
+                  type="button"
+                  className="btn btn-primary qf-next-btn"
+                  onClick={finishPracticeSession}
+                >
+                  Kết thúc phiên ✓
+                </button>
+              ) : (
+                <button
+                  id="btnFooterSubmitPractice"
+                  type="button"
+                  className="btn btn-primary qf-next-btn"
+                  onClick={submitBatch}
+                >
+                  Nộp bài ✓
+                </button>
+              )
+            ) : (session.submitted && session.index === total - 1 ? (
+              <button
+                id="btnFooterNewPractice"
+                type="button"
+                className="btn btn-primary qf-next-btn"
+                onClick={startNewSessionSetup}
+              >
+                Phiên mới →
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-primary qf-next-btn"
+                disabled={session.index === total - 1}
+                onClick={() => setSession((p) => ({ ...p, index: Math.min(total - 1, p.index + 1) }))}
+              >
+                Câu tiếp →
+              </button>
+            ))}
           </div>
         </div>
 
@@ -1402,9 +1413,41 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
             submitted={session.instant ? false : session.submitted}
             initialElapsedSec={initialElapsedSec}
             elapsedRef={elapsedSecRef}
-            timerActive={session.active && !session.submitted}
+            timerActive={session.active && !session.submitted && !(session.instant && allAnswered)}
             onPeriodicFlush={flushPracticeSnapshot}
             onSelect={handleSelectPaletteIndex}
+            footerAction={
+              !session.submitted ? (
+                !session.instant ? (
+                  <button
+                    id="btnSubmitPractice"
+                    type="button"
+                    className="btn btn-primary btn-block mt-12"
+                    onClick={submitBatch}
+                  >
+                    {allAnswered ? `Nộp bài chấm điểm (${total}/${total})` : 'Nộp bài chấm điểm'}
+                  </button>
+                ) : (
+                  <button
+                    id="btnFinishPractice"
+                    type="button"
+                    className={`btn ${allAnswered ? 'btn-primary' : 'btn-outline'} btn-block mt-12`}
+                    onClick={finishPracticeSession}
+                  >
+                    Kết thúc phiên luyện tập
+                  </button>
+                )
+              ) : (
+                <button
+                  id="btnNewPracticeSession"
+                  type="button"
+                  className="btn btn-primary btn-block mt-12"
+                  onClick={startNewSessionSetup}
+                >
+                  Luyện phiên mới
+                </button>
+              )
+            }
           />
         ) : null}
       </div>
