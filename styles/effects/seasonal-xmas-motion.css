@@ -1283,6 +1283,45 @@ html.motion-reduced body.theme-xmas .xmas-win-frost-glint {
   52% { opacity: 0.88; }
 }
 
+@keyframes xmasBulbTwinkle {
+  0%, 100% { opacity: 0.66; }
+  50% { opacity: 1; }
+}
+
+@keyframes xmasStarGlint {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 1; }
+}
+
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-bulb-twinkle {
+  animation: xmasBulbTwinkle 3.2s ease-in-out infinite;
+}
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-bulb-twinkle.f2 { animation-duration: 4.1s; animation-delay: -1.4s; }
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-bulb-twinkle.f3 { animation-duration: 4.9s; animation-delay: -2.6s; }
+
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .xmas-star-glint {
+  animation: xmasStarGlint 4.2s ease-in-out infinite;
+}
+
+body.theme-xmas.xmas-mode-static .xmas-bulb-twinkle,
+body.theme-xmas.xmas-mode-static .xmas-star-glint,
+body.theme-xmas.xmas-study-quiet .xmas-bulb-twinkle,
+body.theme-xmas.xmas-study-quiet .xmas-star-glint {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-xmas .xmas-bulb-twinkle,
+  body.theme-xmas .xmas-star-glint {
+    animation: none !important;
+  }
+}
+
+html.motion-reduced body.theme-xmas .xmas-bulb-twinkle,
+html.motion-reduced body.theme-xmas .xmas-star-glint {
+  animation: none !important;
+}
+
 body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .resume-banner::before,
 body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .resume-session-banner::before {
   animation: xmasFairyRimPulse 7.3s ease-in-out infinite;

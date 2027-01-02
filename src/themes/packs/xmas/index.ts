@@ -70,6 +70,7 @@ interface XmasNS {
   widgets: {
     injectHeroPanorama: () => void;
     decorateSubjectCards: () => void;
+    decorateDashboardBlocks?: () => void;
     syncDashboardProgressTree: () => void;
     attachGiftRevealIfNeeded: () => void;
   };
@@ -106,7 +107,7 @@ function removeXmasDomAndClasses(): void {
   });
 
   document
-    .querySelectorAll('.xmas-logo-hat, .xmas-card-snow, .xmas-card-ornament, .xmas-gift-overlay')
+    .querySelectorAll('.xmas-logo-hat, .xmas-card-snow, .xmas-card-ornament, .xmas-block-art, .xmas-subject-scene, .xmas-gift-overlay')
     .forEach((node) => {
       if (node.parentNode) node.parentNode.removeChild(node);
     });
@@ -175,6 +176,7 @@ function syncXmasState(NS: XmasNS, snap: ThemeHostSnapshot): void {
     NS.widgets.injectHeroPanorama();
     NS.widgets.decorateSubjectCards();
   }
+  NS.widgets.decorateDashboardBlocks?.();
   NS.scenes.syncHeroViewBox();
 
   if (snap.routeView === 'dashboard') {
