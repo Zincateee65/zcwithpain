@@ -20,6 +20,7 @@ import {
   isTrueFalseItem,
   isTrueFalseRevealed
 } from '../../services/data-service';
+import { copyQuestionText, formatObjectiveQuestionForReport } from '../../utils/copy-question';
 import type { ReadingLayout, SubjectMeta, TrueFalseTaskItem } from '../../types/schema';
 import { LETTERS, getSessionItemKey, type ObjectiveSessionItem } from './objective-logic';
 
@@ -257,6 +258,17 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
   const canAnnotate = Boolean(onAddAnnotation);
   const hasAnyAnns = annotations.length > 0;
 
+  const [copiedReport, setCopiedReport] = useState(false);
+
+  const handleCopyReport = async () => {
+    const txt = formatObjectiveQuestionForReport(subject, item, revealed);
+    const ok = await copyQuestionText(txt);
+    if (ok) {
+      setCopiedReport(true);
+      window.setTimeout(() => setCopiedReport(false), 1800);
+    }
+  };
+
   const renderMetaHeader = () => (
     <div className="q-meta-row" data-no-annotate="true">
       <div className="q-meta-left">
@@ -339,6 +351,26 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
               </button>
             ) : null}
           </div>
+        ) : null}
+        {(!isExamMode || submitted) ? (
+          <button
+            type="button"
+            className={`q-icon-btn q-copy-btn${copiedReport ? ' is-active' : ''}`}
+            aria-label="Sao chép câu hỏi kèm mã câu để báo lỗi"
+            title={copiedReport ? 'Đã sao chép câu hỏi & mã câu!' : `Sao chép câu hỏi & mã ${q.id} (báo lỗi đề)`}
+            onClick={() => void handleCopyReport()}
+          >
+            {copiedReport ? (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            ) : (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+            )}
+          </button>
         ) : null}
         {onShareQuestion && (!isExamMode || submitted) ? (
           <button
@@ -635,7 +667,16 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                     <strong className="diag-source-label">Nguồn:</strong>
                     <span>{sourceText || `${subject.code} — ${subject.title}`}</span>
                   </span>
-                  {q.id ? <code className="diag-qid-code">{q.id}</code> : null}
+                  <span className="diag-source-right">
+                    {q.id ? <code className="diag-qid-code">{q.id}</code> : null}
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm diag-copy-report-btn"
+                      onClick={() => void handleCopyReport()}
+                    >
+                      {copiedReport ? '✓ Đã sao chép' : 'Sao chép báo lỗi đề'}
+                    </button>
+                  </span>
                 </div>
               ) : null}
             </div>
@@ -980,7 +1021,16 @@ export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
                     <strong className="diag-source-label">Nguồn:</strong>
                     <span>{q.source || `${subject.code} — ${subject.title}`}</span>
                   </span>
-                  {q.id ? <code className="diag-qid-code">{q.id}</code> : null}
+                  <span className="diag-source-right">
+                    {q.id ? <code className="diag-qid-code">{q.id}</code> : null}
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm diag-copy-report-btn"
+                      onClick={() => void handleCopyReport()}
+                    >
+                      {copiedReport ? '✓ Đã sao chép' : 'Sao chép báo lỗi đề'}
+                    </button>
+                  </span>
                 </div>
               ) : null}
             </div>

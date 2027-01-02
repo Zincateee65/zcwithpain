@@ -5,9 +5,12 @@
    ========================================================================== */
 import React, { useEffect, useMemo, useState } from 'react';
 import { MathText, SafeStructuredContent } from '../../components/MathText';
-import type { EssayBank, EssaySubjectState } from '../../types/schema';
+import { useApp } from '../../app/AppContext';
+import { copyQuestionText, formatEssayTheoryForReport } from '../../utils/copy-question';
+import type { EssayBank, EssaySubjectState, SubjectMeta } from '../../types/schema';
 
 export interface TheoryViewProps {
+  subject?: SubjectMeta;
   bank: EssayBank;
   state: EssaySubjectState;
   initialChapter: number | 'all';
@@ -18,6 +21,7 @@ export interface TheoryViewProps {
 }
 
 export const TheoryView: React.FC<TheoryViewProps> = ({
+  subject,
   bank,
   state,
   initialChapter,
@@ -26,6 +30,7 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
   onUpdateState,
   onSwitchToQ4
 }) => {
+  const { showToast } = useApp();
   const [chapterFilter, setChapterFilter] = useState<number | 'all'>(initialChapter);
   const [masteryFilter, setMasteryFilter] = useState<'all' | 'none' | 'frame' | 'mastered' | 'starred'>('all');
   const [search, setSearch] = useState('');
@@ -229,9 +234,24 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
                 <span className="pill pill-neutral">{current.id}</span>
                 <span className="pill pill-tag">{current.examSlot === 'q1' ? 'Câu 1 (2đ)' : 'Câu 2–3 (3đ)'}</span>
               </div>
-              <button type="button" className="btn btn-ghost btn-sm" aria-pressed={curStarred} onClick={toggleStar}>
-                {curStarred ? '★ Đã gắn sao' : '☆ Gắn sao'}
-              </button>
+              <div className="q-meta-right">
+                {subject ? (
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => {
+                      void copyQuestionText(formatEssayTheoryForReport(subject, current)).then((ok) => {
+                        if (ok) showToast(`Đã sao chép mã câu ${current.id}!`);
+                      });
+                    }}
+                  >
+                    Sao chép mã
+                  </button>
+                ) : null}
+                <button type="button" className="btn btn-ghost btn-sm" aria-pressed={curStarred} onClick={toggleStar}>
+                  {curStarred ? '★ Đã gắn sao' : '☆ Gắn sao'}
+                </button>
+              </div>
             </div>
 
             <h2 className="essay-q-title">

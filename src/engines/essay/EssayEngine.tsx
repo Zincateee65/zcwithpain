@@ -63,6 +63,7 @@ export const EssayEngine: React.FC<{
   if (view === 'practice') {
     return practiceTab === 'q4' ? (
       <PracticalQ4View
+        subject={subject}
         bank={bank}
         state={state}
         onUpdateState={updateState}
@@ -70,6 +71,7 @@ export const EssayEngine: React.FC<{
       />
     ) : (
       <TheoryView
+        subject={subject}
         bank={bank}
         state={state}
         initialChapter={chapterFilter}

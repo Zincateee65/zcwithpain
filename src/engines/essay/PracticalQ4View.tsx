@@ -3,9 +3,12 @@
    ========================================================================== */
 import React, { useMemo, useState } from 'react';
 import { MathText, SafeStructuredContent } from '../../components/MathText';
-import type { EssayBank, EssaySubjectState } from '../../types/schema';
+import { useApp } from '../../app/AppContext';
+import { copyQuestionText, formatEssayQ4ForReport } from '../../utils/copy-question';
+import type { EssayBank, EssaySubjectState, SubjectMeta } from '../../types/schema';
 
 export interface PracticalQ4ViewProps {
+  subject?: SubjectMeta;
   bank: EssayBank;
   state: EssaySubjectState;
   onUpdateState: (updater: (prev: EssaySubjectState) => EssaySubjectState) => void;
@@ -13,11 +16,13 @@ export interface PracticalQ4ViewProps {
 }
 
 export const PracticalQ4View: React.FC<PracticalQ4ViewProps> = ({
+  subject,
   bank,
   state,
   onUpdateState,
   onSwitchToTheory
 }) => {
+  const { showToast } = useApp();
   const [typeFilter, setTypeFilter] = useState<'all' | 'polya' | 'intellectual'>('all');
   const [activeIdx, setActiveIdx] = useState(0);
 
@@ -78,16 +83,31 @@ export const PracticalQ4View: React.FC<PracticalQ4ViewProps> = ({
                 <span className="pill pill-tag">{current.type === 'polya' ? 'G. Polya (4 bước)' : 'Hoạt động trí tuệ'}</span>
                 <span className="pill pill-neutral">{current.difficulty === 'advanced' ? 'Nâng cao' : 'Mức vừa'}</span>
               </div>
-              <button
-                type="button"
-                className={`btn btn-sm ${done ? 'btn-primary' : 'btn-secondary'}`}
-                onClick={() => onUpdateState((prev) => ({
-                  ...prev,
-                  practicalDone: { ...prev.practicalDone, [current.id]: !done }
-                }))}
-              >
-                {done ? '✓ Đã luyện xong' : 'Đánh dấu đã luyện'}
-              </button>
+              <div className="q-meta-right">
+                {subject ? (
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => {
+                      void copyQuestionText(formatEssayQ4ForReport(subject, current)).then((ok) => {
+                        if (ok) showToast(`Đã sao chép mã bài ${current.id}!`);
+                      });
+                    }}
+                  >
+                    Sao chép mã
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className={`btn btn-sm ${done ? 'btn-primary' : 'btn-secondary'}`}
+                  onClick={() => onUpdateState((prev) => ({
+                    ...prev,
+                    practicalDone: { ...prev.practicalDone, [current.id]: !done }
+                  }))}
+                >
+                  {done ? '✓ Đã luyện xong' : 'Đánh dấu đã luyện'}
+                </button>
+              </div>
             </div>
 
             {current.title ? <h2 className="essay-q-title"><MathText text={String(current.title)} inline /></h2> : null}

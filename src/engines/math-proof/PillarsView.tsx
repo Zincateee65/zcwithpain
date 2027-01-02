@@ -3,7 +3,9 @@
    ========================================================================== */
 import React, { useMemo, useState } from 'react';
 import { MathText } from '../../components/MathText';
+import { useApp } from '../../app/AppContext';
 import { useProgressiveList } from '../../hooks/useProgressiveList';
+import { copyQuestionText, formatMathProofForReport } from '../../utils/copy-question';
 import type { PillarId } from './Dashboard';
 import type { MathExerciseItem, MathProofBank, MathProofSubjectState, SubjectMeta } from '../../types/schema';
 
@@ -26,6 +28,7 @@ export const MathProofPillarsView: React.FC<{
   setChapterFilter,
   onUpdateState
 }) => {
+  const { showToast } = useApp();
   const [search, setSearch] = useState('');
   const [openSolutions, setOpenSolutions] = useState<Set<string>>(() => new Set());
 
@@ -139,9 +142,22 @@ export const MathProofPillarsView: React.FC<{
                   <span className="pill pill-neutral">{ex.id}</span>
                   <span className="pill pill-tag">{ex.difficulty}</span>
                 </div>
-                <button type="button" className="btn btn-ghost btn-sm" aria-pressed={starred} onClick={() => toggleStar(ex.id)}>
-                  {starred ? '★' : '☆'}
-                </button>
+                <div className="q-meta-right">
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => {
+                      void copyQuestionText(formatMathProofForReport(subject, ex)).then((ok) => {
+                        if (ok) showToast(`Đã sao chép mã ${ex.id}!`);
+                      });
+                    }}
+                  >
+                    Sao chép mã
+                  </button>
+                  <button type="button" className="btn btn-ghost btn-sm" aria-pressed={starred} onClick={() => toggleStar(ex.id)}>
+                    {starred ? '★' : '☆'}
+                  </button>
+                </div>
               </div>
               {ex.title ? <h3 className="mp-card-title"><MathText text={String(ex.title)} inline /></h3> : null}
               <div className="mp-ex-statement"><MathText text={ex.statement} /></div>
