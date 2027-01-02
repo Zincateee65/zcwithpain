@@ -383,19 +383,18 @@ export function formatMathSubpartsBlock(input: unknown, opts?: { splitLines?: bo
 }
 
 export function formatRubricLine(r: unknown): string {
-  const fn = gw.Zincate?.Utils?.format?.formatRubricLine;
-  if (fn) return fn(r);
   if (r && typeof r === 'object') {
-    const obj = r as { pts?: number; desc?: string; text?: string };
-    const desc = obj.desc || obj.text || '';
-    const pts = obj.pts !== undefined ? `${formatScore(obj.pts)} điểm` : '';
-    if (!pts) return escapeHtml(desc);
-    return `<span class="mp-rubric-desc">${escapeHtml(desc)}</span><span class="mp-rubric-pts">${escapeHtml(pts)}</span>`;
+    const obj = r as { part?: string; pts?: number; criteria?: string; desc?: string; text?: string };
+    const partHtml = obj.part ? `<strong>${escapeHtml(String(obj.part).trim())}:</strong> ` : '';
+    const descHtml = formatPrintText(obj.criteria || obj.desc || obj.text || '');
+    const pts = obj.pts !== undefined && obj.pts !== null ? `${formatScore(obj.pts)} điểm` : '';
+    if (!pts) return `${partHtml}${descHtml}`;
+    return `<span class="mp-rubric-desc">${partHtml}${descHtml}</span> <span class="mp-rubric-pts">(${escapeHtml(pts)})</span>`;
   }
   const raw = String(r || '');
   const m = raw.match(/^(.*?)\s*\(([^()]*\bđiểm\b[^()]*)\)\s*\.?\s*$/i);
-  if (!m) return escapeHtml(raw);
-  return `<span class="mp-rubric-desc">${escapeHtml(m[1].trim())}</span><span class="mp-rubric-pts">${escapeHtml(m[2].trim())}</span>`;
+  if (!m) return formatPrintText(raw);
+  return `<span class="mp-rubric-desc">${formatPrintText(m[1].trim())}</span> <span class="mp-rubric-pts">(${escapeHtml(m[2].trim())})</span>`;
 }
 
 export function resolveStimulusTaskItem(t: unknown, i: number, tf: unknown) {

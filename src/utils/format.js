@@ -51,6 +51,14 @@
 
   function formatRubricLine(r) {
     const esc = (domUtils() && domUtils().escapeHtml) ? domUtils().escapeHtml : fallbackEscapeHtml;
+    if (r && typeof r === 'object') {
+      const part = r.part ? `${String(r.part).trim()}: ` : '';
+      const desc = String(r.criteria || r.desc || r.text || '').trim();
+      const body = `${part}${desc}`;
+      const pts = r.pts !== undefined && r.pts !== null ? `${formatScore(r.pts)} điểm` : '';
+      if (!pts) return esc(body);
+      return `<span class="mp-rubric-desc">${esc(body)}</span><span class="mp-rubric-pts">${esc(pts)}</span>`;
+    }
     const raw = String(r || '');
     const m = raw.match(/^(.*?)\s*\(([^()]*\bđiểm\b[^()]*)\)\s*\.?\s*$/i);
     if (!m) return esc(raw);
