@@ -104,8 +104,11 @@
   function syncVisibilityPause() {
     var hidden = Boolean(document.hidden);
     document.documentElement.classList.toggle('motion-paused', hidden);
-    if (hidden && document.documentElement.classList.contains('theme-switching')) {
-      clearThemeSwitching();
+    if (hidden) {
+      resetHeroParallax(true);
+      if (document.documentElement.classList.contains('theme-switching')) {
+        clearThemeSwitching();
+      }
     }
   }
 
@@ -120,6 +123,10 @@
   }
 
   function getActiveHeroEl() {
+    if (document.body && document.body.classList.contains('theme-kyoto')) {
+      var kh = document.getElementById('kyotoHeroPanorama');
+      if (kh) return kh;
+    }
     if (document.body && document.body.classList.contains('theme-xmas')) {
       var xh = document.getElementById('xmasHeroPanorama');
       if (xh && !xh.hidden) return xh;
@@ -128,7 +135,7 @@
       var ah = document.getElementById('atmoHeroPanorama');
       if (ah) return ah;
     }
-    return document.getElementById('atmoHeroPanorama') || document.getElementById('xmasHeroPanorama') || document.querySelector('[data-zincate-hero]');
+    return document.getElementById('kyotoHeroPanorama') || document.getElementById('atmoHeroPanorama') || document.getElementById('xmasHeroPanorama') || document.querySelector('[data-zincate-hero]');
   }
 
   function getScrollThreshold() {
@@ -297,8 +304,22 @@
     window.addEventListener('zincate:route-change', function () {
       if (segMutRaf !== null) return;
       segMutRaf = window.requestAnimationFrame(function () {
-        segMutRaf = null;
-        syncAllSegmentedIndicators(true, true);
+        segMutRaf = window.requestAnimationFrame(function () {
+          segMutRaf = null;
+          syncAllSegmentedIndicators(true, true);
+        });
+      });
+    });
+
+    document.addEventListener('click', function (ev) {
+      var target = ev.target;
+      if (!target || typeof target.closest !== 'function') return;
+      var btn = target.closest('.seg-btn');
+      if (!btn) return;
+      var group = btn.closest('.segmented, .seg-control');
+      if (!group) return;
+      window.requestAnimationFrame(function () {
+        syncSegmentedIndicator(group, { instant: false });
       });
     });
   }
@@ -648,10 +669,6 @@
     heroEl.addEventListener('pointerleave', function () {
       resetHeroParallax(false);
     }, { passive: true });
-
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) resetHeroParallax(true);
-    });
   }
 
   /* ----------------------------------------------------------------------
