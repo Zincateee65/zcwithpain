@@ -151,9 +151,9 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
       <div className="hero-card" id="subjectHeroCard">
         <div className="hero-left">
           <div className="hero-meta-row">
-            <div className="hero-eyebrow">{subject.eyebrow || `Học phần ${subject.code} • Thang 10,0 điểm`}</div>
+            <div className="hero-eyebrow">{`${subject.code} • ${cfg.totalItems} câu • ${cfg.durationMin} phút`}</div>
           </div>
-          <h1>{subject.heroTitle || subject.title}</h1>
+          <h1>{subject.title}</h1>
           <div className="hero-cta">
             <button type="button" className="btn btn-primary btn-lg" onClick={() => navigateHash(`#/${subject.id}/exam`)}>
               Thi thử đề chuẩn ({cfg.durationMin}p)

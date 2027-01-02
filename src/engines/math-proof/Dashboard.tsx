@@ -49,9 +49,9 @@ export const MathProofDashboard: React.FC<{
       <div className="hero-card">
         <div className="hero-left">
           <div className="hero-meta-row">
-            <div className="hero-eyebrow">{subject.eyebrow || `Học phần ${subject.code} • 5 Trụ cột`}</div>
+            <div className="hero-eyebrow">{`${subject.code} • Chứng minh • ${subject.examConfig?.durationMin || 120} phút`}</div>
           </div>
-          <h1>{subject.heroTitle || subject.title}</h1>
+          <h1>{subject.title}</h1>
           <div className="hero-cta">
             <button type="button" className="btn btn-primary btn-lg" onClick={() => navigateHash(`#/${subject.id}/exam`)}>
               Thi thử đề chuẩn ({subject.examConfig?.durationMin || 120}p)

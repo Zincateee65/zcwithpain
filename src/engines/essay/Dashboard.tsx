@@ -48,9 +48,9 @@ export const EssayDashboard: React.FC<EssayDashboardProps> = ({
       <div className="hero-card">
         <div className="hero-left">
           <div className="hero-meta-row">
-            <div className="hero-eyebrow">{subject.eyebrow || `Học phần ${subject.code} • Tự luận`}</div>
+            <div className="hero-eyebrow">{`${subject.code} • Tự luận • ${subject.examConfig?.durationMin || 90} phút`}</div>
           </div>
-          <h1>{subject.heroTitle || subject.title}</h1>
+          <h1>{subject.title}</h1>
           <div className="hero-cta">
             <button type="button" className="btn btn-primary btn-lg" onClick={() => navigateHash(`#/${subject.id}/exam`)}>
               Thi thử đề chuẩn ({subject.examConfig?.durationMin || 90}p)
