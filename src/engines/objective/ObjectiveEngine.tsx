@@ -123,6 +123,7 @@ export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view 
   const [initialTopic, setInitialTopic] = useState<string | null>(null);
   const [reviewTab, setReviewTab] = useState<'wrong' | 'starred'>('wrong');
   const [customSet, setCustomSet] = useState<{ questions: NormalizedObjectiveQuestion[]; title: string } | null>(null);
+  const [pendingQuickMin, setPendingQuickMin] = useState<10 | 15 | null>(null);
 
   if (view === 'dashboard') {
     return (
@@ -149,6 +150,10 @@ export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view 
             title: `Ôn câu sai · ${topic.code}`
           });
           navigateHash(`#/${subject.id}/practice`);
+        }}
+        onStartQuickExam={(minutes) => {
+          setPendingQuickMin(minutes);
+          navigateHash(`#/${subject.id}/exam`);
         }}
         onOpenReviewTab={(tab) => {
           setReviewTab(tab);
@@ -180,6 +185,8 @@ export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view 
         subject={subject}
         session={examSession}
         setSession={setExamSession}
+        pendingQuickExamMin={pendingQuickMin}
+        onConsumeQuickExam={() => setPendingQuickMin(null)}
         onPracticeMissed={(qs, title) => {
           setCustomSet({ questions: qs, title });
           navigateHash(`#/${subject.id}/practice`);

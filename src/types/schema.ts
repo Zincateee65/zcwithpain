@@ -480,6 +480,10 @@ export interface ObjectiveExamHistoryItem {
   id?: string;
   score: number;
   maxScore?: number;
+  rawScore?: number;
+  rawMaxScore?: number;
+  isQuickExam?: boolean;
+  quickDurationMin?: number;
   correct?: number;
   total?: number;
   durationSec?: number;

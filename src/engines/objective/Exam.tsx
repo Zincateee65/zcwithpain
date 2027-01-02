@@ -41,9 +41,11 @@ import {
   LETTERS,
   appendRecentExamIds,
   assembleExamQuestions,
+  assembleQuickExamQuestions,
   buildSessionItem,
   computeExamResult,
   createFreshSeed,
+  getQuickExamTargetSpec,
   mulberry32,
   type ExamResultSummary,
   type ObjectiveSessionItem
@@ -78,8 +80,10 @@ export const ObjectiveExam: React.FC<{
   subject: SubjectMeta;
   session: ExamSessionState;
   setSession: React.Dispatch<React.SetStateAction<ExamSessionState>>;
+  pendingQuickExamMin?: 10 | 15 | null;
+  onConsumeQuickExam?: () => void;
   onPracticeMissed?: (questions: NormalizedObjectiveQuestion[], title: string) => void;
-}> = ({ subject, session, setSession, onPracticeMissed }) => {
+}> = ({ subject, session, setSession, pendingQuickExamMin, onConsumeQuickExam, onPracticeMissed }) => {
   const {
     readingLayout,
     setReadingLayout,
@@ -144,6 +148,8 @@ export const ObjectiveExam: React.FC<{
       remainingSec: derivedRemaining,
       mixMode: cur.mixMode,
       examCode: cur.examCode,
+      isQuickExam: cur.isQuickExam,
+      quickDurationMin: cur.quickDurationMin,
       getItemCommandCount,
       getItemCorrectCommandCount,
       calcItemScore,
@@ -368,6 +374,64 @@ export const ObjectiveExam: React.FC<{
     showToast(`Bắt đầu đề thi thử ${items.length} câu (thang ${fmtScore(cfg.maxScore || 10)}đ)!`);
   };
 
+  const launchQuickExam = useCallback((quickMinutes: 10 | 15) => {
+    if (!bank) return;
+    const st = loadSubjectState(subject.id);
+    const seed = createFreshSeed(true);
+    const qs = assembleQuickExamQuestions(subject, bank, st, mixMode, quickMinutes, seed);
+    if (!qs.length) {
+      showToast('Ngân hàng câu hỏi chưa đủ để tạo đề thi nhanh!', 'warning');
+      return;
+    }
+    const optRng = mulberry32((seed ^ 0x5A5A5A5A) >>> 0);
+    const items = qs.map((q) => buildSessionItem(q, true, optRng));
+    setEliminatedMap({});
+    sessionAnn.resetAllAnnotations();
+    const durSec = quickMinutes * 60;
+    const clock = createExamClock(durSec);
+    setSession({
+      status: 'active',
+      examInstanceId: createExamInstanceId(`${subject.id}_q${quickMinutes}`),
+      examCode: generateExamCode(),
+      mixMode,
+      isQuickExam: true,
+      quickDurationMin: quickMinutes,
+      items,
+      index: 0,
+      answers: {},
+      flagged: new Set(),
+      durationSec: durSec,
+      remainingSec: durSec,
+      startedAtMs: clock.startedAtMs,
+      endsAtMs: clock.endsAtMs,
+      result: null
+    });
+    showToast(`Bắt đầu Thi nhanh ${quickMinutes} phút (${items.length} câu, quy thang ${fmtScore(cfg.maxScore || 10)}đ)!`);
+  }, [bank, cfg.maxScore, mixMode, sessionAnn, setSession, showToast, subject]);
+
+  const startQuickExamWithGuard = useCallback((quickMinutes: 10 | 15) => {
+    if (examSnapRef.current.session.status === 'active' && examSnapRef.current.session.items.length > 0) {
+      openConfirmModal({
+        title: `Bắt đầu Thi nhanh ${quickMinutes} phút?`,
+        message: 'Bạn đang có một bài thi chưa nộp. Bắt đầu đề thi nhanh mới sẽ thay thế bài đang làm dở.',
+        confirmLabel: 'Thay bằng đề thi nhanh',
+        onConfirm: () => launchQuickExam(quickMinutes)
+      });
+      return;
+    }
+    launchQuickExam(quickMinutes);
+  }, [launchQuickExam, openConfirmModal]);
+
+  useEffect(() => {
+    if (!pendingQuickExamMin) return;
+    const mins = pendingQuickExamMin;
+    onConsumeQuickExam?.();
+    startQuickExamWithGuard(mins);
+  }, [pendingQuickExamMin, onConsumeQuickExam, startQuickExamWithGuard]);
+
+  const quickSpec10 = useMemo(() => getQuickExamTargetSpec(subject, 10), [subject]);
+  const quickSpec15 = useMemo(() => getQuickExamTargetSpec(subject, 15), [subject]);
+
   const requestSubmit = () => {
     const unanswered = session.items.filter((it) => !isItemFullyAnswered(it, session.answers[it.q.id])).length;
     openConfirmModal({
@@ -506,7 +570,13 @@ export const ObjectiveExam: React.FC<{
               <button type="button" className="btn btn-primary btn-lg" id="btnBeginExam" onClick={beginExam}>
                 Bắt đầu làm bài thi
               </button>
-              <button type="button" className="btn btn-secondary btn-lg" id="btnExamSetupPrintPdf" onClick={openPrintDialog}>
+              <button type="button" className="btn btn-secondary btn-lg" id="btnQuickExam10" onClick={() => startQuickExamWithGuard(10)}>
+                Thi nhanh 10p ({quickSpec10.label})
+              </button>
+              <button type="button" className="btn btn-secondary btn-lg" id="btnQuickExam15" onClick={() => startQuickExamWithGuard(15)}>
+                Thi nhanh 15p ({quickSpec15.label})
+              </button>
+              <button type="button" className="btn btn-outline btn-lg" id="btnExamSetupPrintPdf" onClick={openPrintDialog}>
                 In / Xuất PDF đề thi
               </button>
             </div>
@@ -527,7 +597,15 @@ export const ObjectiveExam: React.FC<{
             <span>/ {fmtScore(res.maxScore)}đ</span>
           </div>
           <div className="result-hero-copy">
-            <h2>Hoàn thành đề thi thử {subject.code}{res.examCode ? ` · Mã ${res.examCode}` : ''}</h2>
+            <h2>
+              {res.isQuickExam ? `Hoàn thành Thi nhanh ${res.quickDurationMin || 10} phút ` : 'Hoàn thành đề thi thử '}
+              {subject.code}{res.examCode ? ` · Mã ${res.examCode}` : ''}
+            </h2>
+            {res.isQuickExam ? (
+              <div className="mb-8">
+                <span className="pill pill-accent">Thi nhanh {res.quickDurationMin || 10}p · Không tính vào Điểm cao nhất đề đầy đủ</span>
+              </div>
+            ) : null}
             <p className="muted">
               Đúng {res.correctUnits}/{res.totalUnits} {cfg.unitLabel} • Sai {resultStats.wrongCount} • Bỏ trống {resultStats.blankCount} • Thời gian: {res.elapsedSec ? fmtTime(res.elapsedSec) : 'Tự do'}
             </p>

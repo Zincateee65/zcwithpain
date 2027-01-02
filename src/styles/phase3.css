@@ -575,3 +575,13 @@
   height: 18px;
   flex-shrink: 0;
 }
+
+.quick-exam-btn-group {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mb-8 {
+  margin-bottom: 8px;
+}

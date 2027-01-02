@@ -28,6 +28,7 @@ export interface DashboardProps {
   subject: SubjectMeta;
   onStartTopicPractice: (topicId: string) => void;
   onStartTopicWrongPractice?: (topicId: string) => void;
+  onStartQuickExam?: (minutes: 10 | 15) => void;
   onOpenReviewTab: (tab: 'wrong' | 'starred') => void;
 }
 
@@ -35,6 +36,7 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
   subject,
   onStartTopicPractice,
   onStartTopicWrongPractice,
+  onStartQuickExam,
   onOpenReviewTab
 }) => {
   const { navigateHash, stateVersion, bumpStateVersion, openConfirmModal } = useApp();
@@ -49,8 +51,9 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
     const pct = total ? Math.round((done / total) * 100) : 0;
     const correct = doneIds.filter((id) => st.progress[id]?.isCorrect).length;
     const acc = done ? Math.round((correct / done) * 100) : 0;
-    const bestScore = st.examHistory.length
-      ? Math.max(...st.examHistory.map((h) => Number(h.score) || 0))
+    const fullHistory = st.examHistory.filter((h) => !h.isQuickExam);
+    const bestScore = fullHistory.length
+      ? Math.max(...fullHistory.map((h) => Number(h.score) || 0))
       : null;
 
     // Prefer v3 active-session-store, fallback to legacy session raw
@@ -155,6 +158,16 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
             <button type="button" className="btn btn-primary btn-lg" onClick={() => navigateHash(`#/${subject.id}/exam`)}>
               Thi thử đề chuẩn ({cfg.durationMin}p)
             </button>
+            {onStartQuickExam ? (
+              <div className="quick-exam-btn-group" role="group" aria-label="Thi thử nhanh">
+                <button type="button" className="btn btn-secondary btn-lg" onClick={() => onStartQuickExam(10)}>
+                  Thi nhanh 10p
+                </button>
+                <button type="button" className="btn btn-secondary btn-lg" onClick={() => onStartQuickExam(15)}>
+                  Thi nhanh 15p
+                </button>
+              </div>
+            ) : null}
             <button type="button" className="btn btn-secondary btn-lg" onClick={() => navigateHash(`#/${subject.id}/practice`)}>
               Luyện tập theo Chương
             </button>
@@ -177,7 +190,12 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
           <div className="stat-tile">
             <span className="stat-label">Điểm cao nhất</span>
             <span className="stat-value">{data.bestScore !== null ? `${fmtScore(data.bestScore)}đ` : '—'}</span>
-            <span className="stat-sub">{data.st.examHistory.length} lượt thi thử</span>
+            <span className="stat-sub">
+              {data.st.examHistory.filter((h) => !h.isQuickExam).length} đề chuẩn
+              {data.st.examHistory.some((h) => h.isQuickExam)
+                ? ` · ${data.st.examHistory.filter((h) => h.isQuickExam).length} thi nhanh`
+                : ''}
+            </span>
           </div>
           <div className="stat-tile">
             <span className="stat-label">Đánh dấu sao</span>
@@ -330,6 +348,9 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
                   <div>
                     <strong>{fmtScore(Number(h.score) || 0)} / {fmtScore(Number(h.maxScore || cfg.maxScore))}đ</strong>
                     <span className="muted"> • {h.correct ?? 0}/{h.total ?? cfg.totalCommands} {cfg.unitLabel}</span>
+                    {h.isQuickExam ? (
+                      <span className="pill pill-accent">Thi nhanh{h.quickDurationMin ? ` ${h.quickDurationMin}p` : ''}</span>
+                    ) : null}
                     {h.examCode ? <span className="pill pill-neutral">Mã {h.examCode}</span> : null}
                   </div>
                   <span className="muted">

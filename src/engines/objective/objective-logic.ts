@@ -752,9 +752,200 @@ export interface TopicBreakdownRow {
   maxScore: number;
 }
 
+export interface QuickExamTargetSpec {
+  quickMinutes: 10 | 15;
+  mcqCount: number;
+  tfCount: number;
+  clusterCount: number;
+  estimatedTotalItems: number;
+  label: string;
+}
+
+function allocateLargestRemainder(weights: number[], total: number): number[] {
+  if (!weights.length || total <= 0) return weights.map(() => 0);
+  const sumW = weights.reduce((s, w) => s + Math.max(0, w), 0);
+  if (sumW <= 0) {
+    const base = Math.floor(total / weights.length);
+    const out = weights.map(() => base);
+    for (let i = 0; i < total - base * weights.length; i++) out[i]++;
+    return out;
+  }
+  const exact = weights.map((w) => (Math.max(0, w) / sumW) * total);
+  const floors = exact.map((x) => Math.floor(x));
+  let rem = total - floors.reduce((s, x) => s + x, 0);
+  const order = exact
+    .map((x, idx) => ({ idx, frac: x - floors[idx], weight: weights[idx] }))
+    .sort((a, b) => (b.frac - a.frac) || (b.weight - a.weight));
+  for (let i = 0; i < rem && order.length > 0; i++) {
+    floors[order[i % order.length].idx]++;
+  }
+  return floors;
+}
+
+export function getQuickExamTargetSpec(
+  subject: SubjectMeta,
+  quickMinutes: 10 | 15
+): QuickExamTargetSpec {
+  const cfg = subject.examConfig;
+  const fullMin = Math.max(15, cfg.durationMin || 60);
+  const ratio = quickMinutes / fullMin;
+  const parts = Array.isArray(cfg.parts) ? cfg.parts : [];
+  const tfPart = parts.find((p) => p.type === 'true_false_group');
+  const clusterParts = parts.filter((p) => p.type === 'passage_cluster');
+  const mcqPart = parts.find((p) => p.type === 'mcq');
+
+  if (tfPart && mcqPart) {
+    const tfCount = Math.max(1, Math.min(tfPart.count, Math.round(tfPart.count * ratio)));
+    const mcqCount = Math.max(4, Math.min(mcqPart.count, Math.round(mcqPart.count * ratio)));
+    return {
+      quickMinutes,
+      mcqCount,
+      tfCount,
+      clusterCount: 0,
+      estimatedTotalItems: mcqCount + tfCount,
+      label: `${mcqCount} MCQ + ${tfCount} Đ/S`
+    };
+  }
+
+  if (clusterParts.length > 0 && mcqPart) {
+    const totalFullItems = cfg.totalItems || 40;
+    const perCluster = Math.max(
+      1,
+      Math.round((clusterParts[0].commandCount || clusterParts[0].count || 4) / (clusterParts[0].clusterCount || 1))
+    );
+    const targetTotal = Math.max(perCluster + 4, Math.round(totalFullItems * ratio));
+    const clusterCount = 1; // Always keep 1 intact passage cluster, never split
+    const mcqCount = Math.max(4, targetTotal - clusterCount * perCluster);
+    return {
+      quickMinutes,
+      mcqCount,
+      tfCount: 0,
+      clusterCount,
+      estimatedTotalItems: mcqCount + clusterCount * perCluster,
+      label: `${mcqCount} MCQ + ${clusterCount} chùm (${perCluster} câu)`
+    };
+  }
+
+  const fullItems = cfg.totalItems || 50;
+  const mcqCount = Math.max(5, Math.min(fullItems, Math.round(fullItems * ratio)));
+  return {
+    quickMinutes,
+    mcqCount,
+    tfCount: 0,
+    clusterCount: 0,
+    estimatedTotalItems: mcqCount,
+    label: `${mcqCount} câu`
+  };
+}
+
+export function assembleQuickExamQuestions(
+  subject: SubjectMeta,
+  bank: NormalizedObjectiveBank,
+  state: ObjectiveSubjectState,
+  mixMode: string,
+  quickMinutes: 10 | 15,
+  seed?: number
+): NormalizedObjectiveQuestion[] {
+  const spec = getQuickExamTargetSpec(subject, quickMinutes);
+  const cfg = subject.examConfig;
+  const usedIds = new Set<string>();
+  const usedSeed = typeof seed === 'number' ? (seed >>> 0) : createFreshSeed(true);
+  const rng = mulberry32(usedSeed);
+  const examCtx = buildExamSelectionContext(subject, bank, state, rng);
+  const dm = (cfg as { dynamicMatrix?: DynamicMatrixConfig }).dynamicMatrix || null;
+  const noVdSet = new Set(dm && Array.isArray(dm.noVdTopics) ? dm.noVdTopics : []);
+
+  const assembled: NormalizedObjectiveQuestion[] = [];
+
+  // 1. Proportional MCQ selection across chapters & difficulty levels
+  if (spec.mcqCount > 0) {
+    const topicWeights = bank.topics.map((t) => (
+      typeof t.examMcqCount === 'number' ? t.examMcqCount : (t.examCount || 1)
+    ));
+    const topicQuotas = allocateLargestRemainder(topicWeights, spec.mcqCount);
+    const quotasMap = cfg.diffQuotas as Record<string, Record<string, Record<string | number, number>>> | undefined;
+    let mcqPicked: NormalizedObjectiveQuestion[] = [];
+
+    bank.topics.forEach((t, ti) => {
+      const target = topicQuotas[ti] || 0;
+      if (target <= 0) return;
+      const pool = t.questions.filter((q) => q.type === 'mcq' && !usedIds.has(q.id));
+      if (!pool.length) return;
+      const disallowVd = noVdSet.has(t.id);
+      const avail = disallowVd ? pool.filter((q) => q.difficulty !== 3) : pool;
+      if (!avail.length) return;
+
+      if (mixMode === 'random') {
+        const picked = pickRoundRobinBySub(avail, Object.keys(t.subs || {}), target, usedIds, examCtx);
+        mcqPicked.push(...picked);
+        return;
+      }
+
+      const qm = quotasMap?.[mixMode]?.[t.id];
+      const w1 = qm ? (qm[1] ?? qm['1'] ?? 0) : (mixMode === 'hard' ? 0 : 0.3);
+      const w2 = qm ? (qm[2] ?? qm['2'] ?? 0) : 0.5;
+      const w3 = disallowVd ? 0 : (qm ? (qm[3] ?? qm['3'] ?? 0) : (mixMode === 'hard' ? 0.5 : 0.2));
+      const [n1, n2, n3] = allocateLargestRemainder([w1, w2, w3], target);
+
+      const chosen = [
+        ...pickRoundRobinBySub(avail.filter((q) => q.difficulty === 1), Object.keys(t.subs || {}), n1, usedIds, examCtx),
+        ...pickRoundRobinBySub(avail.filter((q) => q.difficulty === 2), Object.keys(t.subs || {}), n2, usedIds, examCtx),
+        ...pickRoundRobinBySub(avail.filter((q) => q.difficulty === 3), Object.keys(t.subs || {}), n3, usedIds, examCtx)
+      ];
+      if (chosen.length < target) {
+        chosen.push(...pickRoundRobinBySub(avail, Object.keys(t.subs || {}), target - chosen.length, usedIds, examCtx));
+      }
+      mcqPicked.push(...chosen);
+    });
+
+    if (mcqPicked.length < spec.mcqCount) {
+      const rest = bank.allQuestions.filter(
+        (q) => q.type === 'mcq' && !usedIds.has(q.id) && !(noVdSet.has(q.topic) && q.difficulty === 3)
+      );
+      weightedSampleWithoutReplacement(rest, spec.mcqCount - mcqPicked.length, examCtx.getQuestionWeight, rng).forEach((q) => {
+        usedIds.add(q.id);
+        mcqPicked.push(q);
+      });
+    }
+    assembled.push(...shuffle(mcqPicked.slice(0, spec.mcqCount), rng));
+  }
+
+  // 2. True/False group items
+  if (spec.tfCount > 0) {
+    const tfPool = bank.allQuestions.filter((q) => q.type === 'true_false_group' && !usedIds.has(q.id));
+    weightedSampleWithoutReplacement(tfPool, spec.tfCount, examCtx.getQuestionWeight, rng).forEach((q) => {
+      usedIds.add(q.id);
+      assembled.push(q);
+    });
+  }
+
+  // 3. Passage clusters (ALWAYS whole intact clusters, never split)
+  if (spec.clusterCount > 0) {
+    const allowedTopics = dm && Array.isArray(dm.allowedClusterTopics) ? new Set(dm.allowedClusterTopics) : null;
+    const clusters = Array.from(bank.clusterMap.values()).filter(
+      (cl) => !usedIds.has(cl.id) && (!allowedTopics || allowedTopics.has(cl.topic))
+    );
+    const chosenClusters = weightedSampleWithoutReplacement(clusters, spec.clusterCount, examCtx.getClusterWeight, rng);
+    chosenClusters.forEach((cl) => {
+      usedIds.add(cl.id);
+      const clQs = bank.allQuestions
+        .filter((q) => q.clusterId === cl.id)
+        .sort((a, b) => (a.clusterIndex || 0) - (b.clusterIndex || 0));
+      clQs.forEach((q) => usedIds.add(q.id));
+      assembled.push(...clQs);
+    });
+  }
+
+  return assembled;
+}
+
 export interface ExamResultSummary {
   score: number;
   maxScore: number;
+  rawScore?: number;
+  rawMaxScore?: number;
+  isQuickExam?: boolean;
+  quickDurationMin?: number;
   correctUnits: number;
   totalUnits: number;
   elapsedSec: number;
@@ -773,6 +964,8 @@ export function computeExamResult(
     remainingSec: number;
     mixMode: string;
     examCode: string | null;
+    isQuickExam?: boolean;
+    quickDurationMin?: number;
     getItemCommandCount: (it: ObjectiveSessionItem) => number;
     getItemCorrectCommandCount: (it: ObjectiveSessionItem, ans: unknown) => number;
     calcItemScore: (it: ObjectiveSessionItem, ans: unknown, subj: SubjectMeta) => number;
@@ -819,13 +1012,23 @@ export function computeExamResult(
     }
   });
 
-  score = Math.round(score * 100) / 100;
-  maxScore = Math.round(maxScore * 100) / 100;
+  const rawScore = Math.round(score * 100) / 100;
+  const rawMaxScore = Math.round(maxScore * 100) / 100;
+  const isQuick = Boolean(opts.isQuickExam);
+  const subjectMax = Number(subject.examConfig?.maxScore) || 10;
+  const finalScore = isQuick && rawMaxScore > 0
+    ? Math.round((rawScore / rawMaxScore) * subjectMax * 100) / 100
+    : rawScore;
+  const finalMaxScore = isQuick ? subjectMax : rawMaxScore;
   const elapsedSec = opts.durationSec > 0 ? Math.max(1, opts.durationSec - Math.max(0, opts.remainingSec)) : 0;
 
   return {
-    score,
-    maxScore,
+    score: finalScore,
+    maxScore: finalMaxScore,
+    rawScore,
+    rawMaxScore,
+    isQuickExam: isQuick,
+    quickDurationMin: isQuick ? opts.quickDurationMin : undefined,
     correctUnits,
     totalUnits,
     elapsedSec,
@@ -834,13 +1037,17 @@ export function computeExamResult(
     topicRows: Array.from(topicMap.values()).filter((r) => r.totalItems > 0),
     historyEntry: {
       completedAt: new Date().toISOString(),
-      score,
-      maxScore,
+      score: finalScore,
+      maxScore: finalMaxScore,
+      rawScore,
+      rawMaxScore,
+      isQuickExam: isQuick || undefined,
+      quickDurationMin: isQuick ? opts.quickDurationMin : undefined,
       correct: correctUnits,
       total: totalUnits,
       durationSec: elapsedSec,
       elapsedSec,
-      mode: opts.mixMode,
+      mode: isQuick ? `quick-${opts.quickDurationMin || 10}` : opts.mixMode,
       examCode: opts.examCode || undefined
     }
   };

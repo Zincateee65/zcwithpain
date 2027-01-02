@@ -187,8 +187,9 @@ const objectiveEngine: SubjectEngine = {
       ? Object.keys(st.progress).filter((id) => bank.qMap.has(id)).length
       : Math.min(totalItems, Object.keys(st.progress || {}).length);
     const pct = totalItems ? Math.round((completedItems / totalItems) * 100) : 0;
-    const bestExam = st.examHistory.length
-      ? Math.max(...st.examHistory.map((h) => Number(h.score) || 0))
+    const fullHistory = st.examHistory.filter((h) => !h.isQuickExam);
+    const bestExam = fullHistory.length
+      ? Math.max(...fullHistory.map((h) => Number(h.score) || 0))
       : null;
     return {
       totalItems,
