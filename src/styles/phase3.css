@@ -208,6 +208,19 @@
   max-width: 62ch;
 }
 
+/* Reserve desktop hero banner height for lazy-loaded themed packs to prevent CLS */
+@media (min-width: 769px) {
+  html[data-theme-pack="atmosphere"]:not([data-effect-level="off"]) #view-subjects .lobby-masthead-top,
+  html[data-theme-pack="xmas"]:not([data-effect-level="off"]) #view-subjects .lobby-masthead-top,
+  html[data-theme-pack="kyoto-spring"]:not([data-effect-level="off"]) #view-subjects .lobby-masthead-top {
+    aspect-ratio: 3.5 / 1;
+    min-height: 280px;
+    max-height: 368px;
+    display: flex;
+    align-items: center;
+  }
+}
+
 /* Objective & Split-Reading helpers */
 .split-reading-grid {
   display: grid;
