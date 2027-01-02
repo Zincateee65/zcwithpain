@@ -16,7 +16,7 @@
       "accentVar": "var(--ch1)",
       "eyebrow": "Học phần COMM004 • 50 câu • 60 phút • Thang 10,0 điểm",
       "heroTitle": "Ôn luyện Phát triển chương trình nhà trường bám sát Ma trận chuẩn",
-      "heroLead": "Ngân hàng 300 câu hỏi chuẩn mực theo Chương trình GDPT 2018, văn bản quy phạm Bộ GD&ĐT và các mô hình phát triển chương trình nhà trường.",
+      "heroLead": "Ngân hàng 345 câu hỏi chuẩn mực bám sát 4 tài liệu gốc học phần COMM004 — Phát triển chương trình nhà trường (ĐHSP Hà Nội).",
       "legacyStorageKey": "ptctnt_comm004_quiz_state_v1",
       "legacySessionKey": "ptctnt_comm004_quiz_sessions_v1",
       "navLabels": {
@@ -25,17 +25,14 @@
         "review": "Câu sai & Sao"
       },
       "bankSummary": {
-        "totalQuestions": 300
+        "totalQuestions": 345
       },
       "questionTypes": [
         "mcq"
       ],
       "tagLabels": {
         "ly-thuyet": "Lý thuyết nền tảng",
-        "cv-5512": "CV 5512/BGDĐT",
-        "tt-32": "TT 32/2018 & TT 32/2020",
-        "hdtn-hn": "HĐTN, Hướng nghiệp",
-        "gddp": "GDĐP",
+        "cv-5512": "KHGD Tổ CM (CV 5512 & CV 2345)",
         "tinh-huong": "Tình huống sư phạm"
       },
       "examConfig": {
@@ -114,51 +111,52 @@
           "examPoints": 3,
           "color": "#1b365d",
           "colorVar": "var(--ch1)",
-          "description": "Khái niệm CTGD/CTNT/PTCTNT; 4 cấp độ chương trình; vai trò các bên liên quan (TT 32/2020); mô hình Tyler, Taba, Oliva, Wentling, CIPP và các cách tiếp cận PTCTNT.",
+          "description": "Khái niệm CTGD, PTCTGD, CTNT & PTCTNT (10 tiên đề, Oliva 2006, Brady 1992, SBM); phân cấp CT quốc gia – địa phương; hình thức, mô hình & luận cứ Marsh et al. (1990); mô hình Tyler, Taba, Saylor–Alexander–Lewis, Oliva và 9 cách tiếp cận PTCTGD.",
           "subs": {
-            "khai-niem": "Khái niệm CTGD, CTNT & PTCTNT",
-            "cap-do": "Các cấp độ CTGD & CTGDPT 2018",
-            "ben-lien-quan": "Các bên liên quan & Điều lệ trường",
-            "mo-hinh": "Mô hình PTCT & Cấu trúc CTNT",
-            "cach-tiep-can": "Các cách tiếp cận PTCTNT"
+            "khai-niem": "Khái niệm CTGD, CTNT & PTCTNT (1.1)",
+            "cap-do": "Phân cấp CTGD & Luận cứ PTCTNT (1.2, 1.5)",
+            "ben-lien-quan": "Hình thức & Mô hình chủ thể PTCTNT (1.6.1–1.6.2)",
+            "mo-hinh": "Mô hình PTCT & Quan hệ CT – dạy học (1.4, 1.6.3)",
+            "cach-tiep-can": "Các cách tiếp cận PTCTGD (1.3)"
           }
         },
         {
           "id": "chuong2",
           "indexNum": "02",
           "code": "Chương 2",
-          "title": "Quy trình PTCTNT & Các bước xây dựng kế hoạch giáo dục nhà trường",
-          "shortTitle": "Quy trình & Các bước XD KHGD",
-          "focusArea": "Chu trình PTCT, KHGD môn học, HĐTN-HN & GDĐP",
+          "title": "Quy trình phát triển chương trình giáo dục",
+          "shortTitle": "Quy trình phát triển CTGD",
+          "focusArea": "Phân tích nhu cầu, CĐR/mục tiêu, thiết kế, thực thi & đánh giá CTGD",
           "examCount": 20,
           "examPoints": 4,
           "color": "#1e5d57",
           "colorVar": "var(--ch2)",
-          "description": "Chu trình 5 bước PTCTNT; quy trình xây dựng KHGD nhà trường và tổ chuyên môn (CV 5512, CV 2345); các bước lập kế hoạch HĐTN-HN và nội dung GDĐP (CV 1106, CV 3536, TT 33/2020).",
+          "description": "Chu trình 5 bước (Tim Wentling 1993, Sơ đồ 1.3); phân tích nhu cầu; triết lí, mục đích, mục tiêu, chuẩn đầu ra và năng lực; thiết kế nội dung, PPDH, công nghệ, KTĐG; thực thi qua môn học; đánh giá CTGD (6 tiêu chí, Stufflebeam, 4 chuẩn mực cải tiến).",
           "subs": {
-            "quy-trinh-ptctnt": "Quy trình PTCTNT tổng quát",
-            "buoc-khgd-mon-hoc": "Các bước XD KHGD nhà trường & môn học",
-            "buoc-kh-hdtn-hn": "Các bước XD KH HĐTN, Hướng nghiệp",
-            "buoc-kh-gddp": "Các bước XD KH Giáo dục địa phương"
+            "ptnc-khai-niem": "Khái niệm & Phân tích nhu cầu (2.1–2.2.1)",
+            "muc-tieu-cdr": "CĐR, Mục đích & Mục tiêu (2.2.2)",
+            "thiet-ke-ctgd": "Thiết kế CTGD (2.2.3)",
+            "thuc-thi-mon-hoc": "Thực thi qua môn học (2.2.4)",
+            "danh-gia-ctgd": "Đánh giá CTGD (2.2.5)"
           }
         },
         {
           "id": "chuong3",
           "indexNum": "03",
           "code": "Chương 3",
-          "title": "Yêu cầu, yếu tố và thành phần của các kế hoạch giáo dục nhà trường",
-          "shortTitle": "Yêu cầu, yếu tố & Thành phần KHGD",
-          "focusArea": "Nguyên tắc, yếu tố tác động, cấu trúc Phụ lục & KTĐG",
+          "title": "Thực hành phát triển chương trình nhà trường",
+          "shortTitle": "Thực hành PTCTNT & KHGD Tổ CM",
+          "focusArea": "Hệ thống KHGD, 4 yêu cầu, vai trò GV, Bảng 2.1–2.2 & Quy trình 5 bước",
           "examCount": 15,
           "examPoints": 3,
           "color": "#9a4a22",
           "colorVar": "var(--ch3)",
-          "description": "Nguyên tắc, yêu cầu và yếu tố ảnh hưởng khi xây dựng KHGD; cấu trúc chi tiết Phụ lục 1–2–3–4 (CV 5512); thành phần, thời lượng & đánh giá HĐTN-HN (105 tiết) và NDGDĐP (35 tiết).",
+          "description": "Hệ thống KHGD nhà trường và Sơ đồ PTB–HNUE; khái niệm và ý nghĩa KHGD tổ CM; 4 yêu cầu (pháp lí, khả thi, logic, linh hoạt); vai trò GV; cấu trúc Bảng 2.1–2.2 (CV 5512) & vận dụng Tiểu học (CV 2345); quy trình 5 bước Hình 3.1 (gồm Bước 5 theo dõi, đánh giá và điều chỉnh).",
           "subs": {
-            "yeu-cau-kh": "Nguyên tắc & Yêu cầu XD kế hoạch",
-            "yeu-to-anh-huong": "Cơ sở & Yếu tố ảnh hưởng, tích hợp mới",
-            "thanh-phan-khgd-nt-mon": "Thành phần KHGD nhà trường, môn học & KHBD",
-            "thanh-phan-hdtn-gddp": "Thành phần KH HĐTN-HN & NDGDĐP"
+            "he-thong-khgd": "Hệ thống KHGD, Khái niệm & Ý nghĩa (3.1–3.1.1)",
+            "yeu-cau-vai-tro": "4 Yêu cầu & Vai trò GV (3.1.2–3.1.3)",
+            "cau-truc-tieu-hoc": "Cấu trúc Bảng 2.1–2.2 & Tiểu học (3.1.4)",
+            "quy-trinh-5-buoc": "Quy trình 5 bước Hình 3.1 (3.1.5)"
           }
         }
       ],
