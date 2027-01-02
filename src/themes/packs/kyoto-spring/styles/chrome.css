@@ -128,7 +128,8 @@ body.theme-kyoto .kyoto-topbar-decor {
   inset: 0;
   pointer-events: none;
   z-index: 2;
-  overflow: visible;
+  overflow-x: clip;
+  overflow-y: visible;
   transition: opacity 260ms ease;
 }
 
@@ -136,7 +137,8 @@ body.theme-kyoto .kyoto-topbar-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  overflow: visible;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 body.theme-kyoto .kyoto-topbar-layer.kyoto-decor-light { display: block; }
