@@ -10,11 +10,17 @@
      in practice, exam, and review views.
    ========================================================================== */
 import './kyoto-spring.css';
+import kyotoHeroLightUrl from './assets/kyoto-hero-light.webp';
+import kyotoHeroDarkUrl from './assets/kyoto-hero-dark.webp';
 
 import {
   createFooterDiorama,
   createKyotoDarkHeroLayers,
+  createKyotoHeroCardArt,
   createKyotoLightHeroLayers,
+  createKyotoResumeArt,
+  createKyotoSubjectScene,
+  createKyotoTopicArt,
   createLogoOrnament,
   createPageBackdrop,
   createSubjectCardHanko,
@@ -187,6 +193,9 @@ function injectTopbarDecor(): void {
 function decorateSubjectCards(): void {
   const cards = document.querySelectorAll('#subjectsGrid .subject-card');
   cards.forEach((card, idx) => {
+    if (!card.querySelector(':scope > .kyoto-subject-scene')) {
+      card.insertBefore(createKyotoSubjectScene(idx), card.firstChild);
+    }
     if (!card.querySelector('.kyoto-card-rim')) {
       card.insertBefore(createSubjectCardRim(), card.firstChild);
     }
@@ -197,6 +206,24 @@ function decorateSubjectCards(): void {
     }
     if (!card.querySelector('.kyoto-card-hanko')) {
       card.appendChild(createSubjectCardHanko(idx));
+    }
+  });
+}
+
+function decorateDashboardBlocks(): void {
+  document.querySelectorAll('.hero-card').forEach((card) => {
+    if (!card.querySelector(':scope > .kyoto-block-art')) {
+      card.insertBefore(createKyotoHeroCardArt(), card.firstChild);
+    }
+  });
+  document.querySelectorAll('.resume-banner, .resume-session-banner').forEach((banner) => {
+    if (!banner.querySelector(':scope > .kyoto-block-art')) {
+      banner.insertBefore(createKyotoResumeArt(), banner.firstChild);
+    }
+  });
+  document.querySelectorAll('.topic-card').forEach((card, idx) => {
+    if (!card.querySelector(':scope > .kyoto-block-art')) {
+      card.insertBefore(createKyotoTopicArt(idx), card.firstChild);
     }
   });
 }
@@ -228,7 +255,7 @@ function removeKyotoDomAndClasses(): void {
     if (el && el.parentNode) el.parentNode.removeChild(el);
   });
 
-  document.querySelectorAll('.kyoto-card-rim, .kyoto-card-ornament, .kyoto-card-hanko, .kyoto-theme-morph-veil').forEach((node) => {
+  document.querySelectorAll('.kyoto-card-rim, .kyoto-card-ornament, .kyoto-card-hanko, .kyoto-block-art, .kyoto-subject-scene, .kyoto-theme-morph-veil').forEach((node) => {
     if (node.parentNode) node.parentNode.removeChild(node);
   });
 
@@ -236,6 +263,8 @@ function removeKyotoDomAndClasses(): void {
   if (rootStyle) {
     rootStyle.removeProperty('--kyoto-washi-light-url');
     rootStyle.removeProperty('--kyoto-washi-dark-url');
+    rootStyle.removeProperty('--kyoto-art-light-url');
+    rootStyle.removeProperty('--kyoto-art-dark-url');
   }
 
   if (document.body) {
@@ -279,6 +308,7 @@ function syncState(snap: ThemeHostSnapshot): void {
     syncHeroActiveScene(isDark);
     particles.attachHero(null);
   }
+  decorateDashboardBlocks();
 
   particles.syncState({
     isDark,
@@ -315,6 +345,8 @@ const kyotoSpringPack: ThemeRuntimeModule = {
     if (document.documentElement?.style) {
       if (ltWashi) document.documentElement.style.setProperty('--kyoto-washi-light-url', `url("${ltWashi}")`);
       if (dkWashi) document.documentElement.style.setProperty('--kyoto-washi-dark-url', `url("${dkWashi}")`);
+      document.documentElement.style.setProperty('--kyoto-art-light-url', `url("${kyotoHeroLightUrl}")`);
+      document.documentElement.style.setProperty('--kyoto-art-dark-url', `url("${kyotoHeroDarkUrl}")`);
     }
 
     const mode: 'full' | 'static' = currentSnap.themeMode === 'static' ? 'static' : 'full';

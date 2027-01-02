@@ -754,6 +754,33 @@ html.motion-reduced body.theme-kyoto .progress-fill::after {
   display: none;
 }
 
+@keyframes kyotoTasselSway {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50% { transform: rotate(3.8deg); }
+}
+
+@keyframes kyotoEmberFloat {
+  0%, 100% { opacity: 0.56; transform: translateY(0px); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+
+@keyframes kyotoPetalDrift {
+  0%, 100% { opacity: 0.68; transform: translate(0px, 0px); }
+  50% { opacity: 0.96; transform: translate(-3px, 2px); }
+}
+
+html:not(.motion-reduced) body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet) .kyoto-tassel-sway {
+  animation: kyotoTasselSway 4.8s ease-in-out infinite;
+}
+
+html:not(.motion-reduced) body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet) .kyoto-ember-float {
+  animation: kyotoEmberFloat 5.6s ease-in-out infinite;
+}
+
+html:not(.motion-reduced) body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet) .kyoto-petal-drift {
+  animation: kyotoPetalDrift 6.8s ease-in-out infinite;
+}
+
 html.motion-reduced body.theme-kyoto *,
 body.theme-kyoto.kyoto-mode-static *,
 body.theme-kyoto.kyoto-study-quiet * {
@@ -781,7 +808,9 @@ body.theme-kyoto.kyoto-study-quiet * {
   .kyoto-hero-washi-grain,
   .kyoto-card-rim,
   .kyoto-card-ornament,
-  .kyoto-card-hanko {
+  .kyoto-card-hanko,
+  .kyoto-block-art,
+  .kyoto-subject-scene {
     display: none !important;
   }
 }
@@ -817,7 +846,11 @@ body.is-printing-exam .kyoto-card-ornament,
 body.is-printing-mp .kyoto-card-hanko,
 body.is-printing-exam .kyoto-card-hanko,
 body.is-printing-mp .kyoto-hero-washi-grain,
-body.is-printing-exam .kyoto-hero-washi-grain {
+body.is-printing-exam .kyoto-hero-washi-grain,
+body.is-printing-mp .kyoto-block-art,
+body.is-printing-exam .kyoto-block-art,
+body.is-printing-mp .kyoto-subject-scene,
+body.is-printing-exam .kyoto-subject-scene {
   display: none !important;
 }
 

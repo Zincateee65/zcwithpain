@@ -119,6 +119,158 @@ body.theme-kyoto .subject-card::after {
   transition: background-position 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
 }
 
+/* --------------------------------------------------------------------------
+   KYOTO PAINTERLY BLOCK ART & SUBJECT SCENES (Harnesses real WebP scenes!)
+   -------------------------------------------------------------------------- */
+body.theme-kyoto .kyoto-block-art,
+body.theme-kyoto .kyoto-subject-scene {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+body.theme-kyoto .kyoto-art-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: var(--kyoto-art-light-url, none);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: right bottom;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+[data-theme="dark"] body.theme-kyoto .kyoto-art-backdrop {
+  background-image: var(--kyoto-art-dark-url, none);
+  opacity: 0.50;
+}
+
+body.theme-kyoto .kyoto-art-backdrop.is-hero {
+  background-position: right 82%;
+  -webkit-mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.24) 30%, rgba(0, 0, 0, 0.86) 66%, #000 100%);
+  mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.24) 30%, rgba(0, 0, 0, 0.86) 66%, #000 100%);
+}
+
+[data-theme="dark"] body.theme-kyoto .kyoto-art-backdrop.is-hero {
+  opacity: 0.56;
+  -webkit-mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.34) 32%, rgba(0, 0, 0, 0.90) 68%, #000 100%);
+  mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.34) 32%, rgba(0, 0, 0, 0.90) 68%, #000 100%);
+}
+
+body.theme-kyoto .kyoto-art-backdrop.is-resume {
+  background-size: cover;
+  background-position: 86% 64%;
+  opacity: 0.34;
+  -webkit-mask-image: linear-gradient(90deg, transparent 18%, rgba(0, 0, 0, 0.28) 54%, rgba(0, 0, 0, 0.92) 100%);
+  mask-image: linear-gradient(90deg, transparent 18%, rgba(0, 0, 0, 0.28) 54%, rgba(0, 0, 0, 0.92) 100%);
+}
+
+[data-theme="dark"] body.theme-kyoto .kyoto-art-backdrop.is-resume {
+  opacity: 0.44;
+}
+
+body.theme-kyoto .kyoto-art-backdrop.is-subject {
+  top: auto;
+  height: 52%;
+  background-size: 210% auto;
+  opacity: 0.20;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.45) 56%, rgba(0, 0, 0, 0.92) 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.45) 56%, rgba(0, 0, 0, 0.92) 100%);
+}
+
+[data-theme="dark"] body.theme-kyoto .kyoto-art-backdrop.is-subject {
+  opacity: 0.26;
+}
+
+body.theme-kyoto .kyoto-art-backdrop.is-subject[data-slice="0"] { background-position: 88% 82%; }
+body.theme-kyoto .kyoto-art-backdrop.is-subject[data-slice="1"] { background-position: 72% 74%; }
+body.theme-kyoto .kyoto-art-backdrop.is-subject[data-slice="2"] { background-position: 96% 68%; }
+body.theme-kyoto .kyoto-art-backdrop.is-subject[data-slice="3"] { background-position: 64% 86%; }
+body.theme-kyoto .kyoto-art-backdrop.is-subject[data-slice="4"] { background-position: 80% 56%; }
+body.theme-kyoto .kyoto-art-backdrop.is-subject[data-slice="5"] { background-position: 92% 94%; }
+
+body.theme-kyoto .kyoto-hero-art .kyoto-art-fg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 260px;
+  height: 180px;
+  pointer-events: none;
+}
+
+body.theme-kyoto .kyoto-resume-art .kyoto-art-fg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 240px;
+  max-width: 65%;
+  pointer-events: none;
+}
+
+body.theme-kyoto .kyoto-topic-art .kyoto-topic-svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 108px;
+  height: 108px;
+  opacity: 0.72;
+  transition: opacity 260ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+body.theme-kyoto .topic-card:hover .kyoto-topic-art .kyoto-topic-svg {
+  opacity: 0.96;
+  transform: scale(1.05);
+}
+
+body.theme-kyoto .kyoto-subject-scene-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 96px;
+  pointer-events: none;
+}
+
+body.theme-kyoto .topic-card > :not(.kyoto-block-art),
+body.theme-kyoto .hero-card > :not(.kyoto-block-art),
+body.theme-kyoto .resume-banner > :not(.kyoto-block-art),
+body.theme-kyoto .resume-session-banner > :not(.kyoto-block-art) {
+  position: relative;
+  z-index: 2;
+}
+
+body.theme-kyoto .hero-stats {
+  backdrop-filter: blur(10px) saturate(1.08);
+  -webkit-backdrop-filter: blur(10px) saturate(1.08);
+}
+
+body.theme-kyoto .stat-tile {
+  background-color: rgba(252, 247, 238, 0.78);
+}
+
+[data-theme="dark"] body.theme-kyoto .stat-tile {
+  background-color: rgba(16, 25, 45, 0.72);
+}
+
+@media (max-width: 640px) {
+  body.theme-kyoto .kyoto-hero-art .kyoto-art-fg {
+    width: 180px;
+    height: 124px;
+    opacity: 0.78;
+  }
+  body.theme-kyoto .kyoto-topic-art .kyoto-topic-svg {
+    width: 88px;
+    height: 88px;
+    opacity: 0.62;
+  }
+}
+
 [data-theme="dark"] body.theme-kyoto .subject-card::after {
   background: linear-gradient(
     118deg,
@@ -388,27 +540,15 @@ body.theme-kyoto .topic-card::before {
   z-index: 2;
 }
 
-/* Enlarged top-right Kumiko corner joinery with sakura sprig (Light) / star-diamond filigree (Dark) */
+/* Legacy static corner SVG replaced by live 6-vignette .kyoto-topic-art */
 body.theme-kyoto .topic-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 84px;
-  height: 84px;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.54;
-  background-repeat: no-repeat;
-  background-position: top right;
-  background-size: contain;
-  transition: opacity 240ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23B98A46'%3E%3Cpath d='M16 5 H79 V68' stroke-width='0.95' opacity='0.78'/%3E%3Cpath d='M30 10 H74 V54' stroke-width='0.6' opacity='0.52'/%3E%3Cpath d='M42 5 L79 42 M58 5 L79 26' stroke-width='0.65' opacity='0.44'/%3E%3C/g%3E%3Cpath d='M82 14 Q62 24 44 42' fill='none' stroke='%237D5B47' stroke-width='1.05' stroke-linecap='round' opacity='0.55'/%3E%3Cg fill='%23E8A4AF'%3E%3Ccircle cx='66' cy='21' r='4.2' opacity='0.82'/%3E%3Ccircle cx='71' cy='25' r='3.6' opacity='0.74'/%3E%3Ccircle cx='61' cy='25' r='3.4' opacity='0.76'/%3E%3Ccircle cx='66' cy='28' r='3.2' opacity='0.70'/%3E%3Ccircle cx='50' cy='35' r='2.8' opacity='0.68'/%3E%3C/g%3E%3Ccircle cx='66' cy='24.5' r='1.7' fill='%23C9783E' opacity='0.85'/%3E%3Cellipse cx='42' cy='49' rx='2.6' ry='1.4' transform='rotate(-26 42 49)' fill='%23F2BAC4' opacity='0.78'/%3E%3Cpath d='M71 10 L74 13 L71 16 L68 13 Z' fill='%23B94E3E' opacity='0.74'/%3E%3C/svg%3E");
+  content: none;
+  display: none;
 }
 
 [data-theme="dark"] body.theme-kyoto .topic-card::after {
-  opacity: 0.62;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23C7A56C'%3E%3Cpath d='M16 5 H79 V68' stroke-width='0.95' opacity='0.78'/%3E%3Cpath d='M30 10 H74 V54' stroke-width='0.65' opacity='0.54'/%3E%3Cpath d='M42 5 L79 42 M58 5 L79 26' stroke-width='0.65' opacity='0.44'/%3E%3C/g%3E%3Cpath d='M62 18 L64.2 23.8 L70 26 L64.2 28.2 L62 34 L59.8 28.2 L54 26 L59.8 23.8 Z' fill='%23ECC27A' opacity='0.82'/%3E%3Ccircle cx='62' cy='26' r='9' fill='%23D89B57' opacity='0.14'/%3E%3Cpath d='M45 14 L46.2 17 L49.2 18.2 L46.2 19.4 L45 22.4 L43.8 19.4 L40.8 18.2 L43.8 17 Z' fill='%23C7A56C' opacity='0.72'/%3E%3Ccircle cx='71' cy='46' r='1.8' fill='%23F4D492' opacity='0.78'/%3E%3Ccircle cx='52' cy='38' r='1.2' fill='%23ECC27A' opacity='0.60'/%3E%3C/svg%3E");
+  content: none;
+  display: none;
 }
 
 body.theme-kyoto .topic-card:hover {
@@ -840,25 +980,11 @@ body.theme-kyoto .hero-card::before {
   z-index: 3;
 }
 
-body.theme-kyoto .hero-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 148px;
-  height: 112px;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.64;
-  background-repeat: no-repeat;
-  background-position: top right;
-  background-size: contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 148 112'%3E%3Cg fill='none' stroke='%23B98A46'%3E%3Cpath d='M18 7 H141 V98' stroke-width='1.15' opacity='0.82'/%3E%3Cpath d='M36 13 H135 V82' stroke-width='0.7' opacity='0.52'/%3E%3Cpath d='M58 7 L141 90 M84 7 L141 64 M110 7 L141 38' stroke-width='0.7' opacity='0.44'/%3E%3C/g%3E%3Cpath d='M146 22 Q112 34 78 62 M116 36 Q104 56 96 76' fill='none' stroke='%237A5542' stroke-width='1.3' stroke-linecap='round' opacity='0.54'/%3E%3Cg fill='%23E79AA8'%3E%3Ccircle cx='120' cy='28' r='5.6' opacity='0.84'/%3E%3Ccircle cx='127' cy='33' r='4.8' opacity='0.74'/%3E%3Ccircle cx='113' cy='34' r='4.4' opacity='0.78'/%3E%3Ccircle cx='120' cy='38' r='4.2' opacity='0.70'/%3E%3Ccircle cx='96' cy='46' r='4.2' opacity='0.74'/%3E%3Ccircle cx='102' cy='51' r='3.6' opacity='0.66'/%3E%3Ccircle cx='98' cy='68' r='3.2' opacity='0.68'/%3E%3C/g%3E%3Ccircle cx='120' cy='33' r='2.1' fill='%23C9783E' opacity='0.88'/%3E%3Cellipse cx='72' cy='72' rx='3.1' ry='1.6' transform='rotate(-26 72 72)' fill='%23F1BAC4' opacity='0.82'/%3E%3Cpath d='M129 14 L133 18 L129 22 L125 18 Z' fill='%23B94E3E' opacity='0.80'/%3E%3C/svg%3E");
-}
-
+/* Legacy static corner SVG replaced by live painterly .kyoto-hero-art */
+body.theme-kyoto .hero-card::after,
 [data-theme="dark"] body.theme-kyoto .hero-card::after {
-  opacity: 0.72;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 148 112'%3E%3Cg fill='none' stroke='%23C7A56C'%3E%3Cpath d='M18 7 H141 V98' stroke-width='1.15' opacity='0.82'/%3E%3Cpath d='M36 13 H135 V82' stroke-width='0.7' opacity='0.52'/%3E%3Cpath d='M58 7 L141 90 M84 7 L141 64 M110 7 L141 38' stroke-width='0.7' opacity='0.44'/%3E%3Cpath d='M114 7 V28' stroke-width='1.0' opacity='0.85'/%3E%3C/g%3E%3Ccircle cx='114' cy='46' r='24' fill='%23D89B57' opacity='0.16'/%3E%3Cellipse cx='114' cy='46' rx='10.5' ry='14' fill='%23F4B464' fill-opacity='0.82' stroke='%23C97236' stroke-width='1'/%3E%3Cpath d='M104 41 H124 M103 46 H125 M105 51 H123' stroke='%239A4A20' stroke-width='0.65' opacity='0.58'/%3E%3Crect x='109' y='29' width='10' height='3.2' rx='1' fill='%234A2D1C'/%3E%3Crect x='109' y='59.5' width='10' height='3.2' rx='1' fill='%234A2D1C'/%3E%3Cpath d='M114 63 V76' stroke='%23D89B57' stroke-width='1.2' opacity='0.84'/%3E%3Cpath d='M129 14 L133 18 L129 22 L125 18 Z' fill='%23F2CF86' opacity='0.88'/%3E%3Cpath d='M86 20 L87.8 24.2 L92 26 L87.8 27.8 L86 32 L84.2 27.8 L80 26 L84.2 24.2 Z' fill='%23ECC27A' opacity='0.78'/%3E%3Ccircle cx='78' cy='58' r='1.7' fill='%23F6D690' opacity='0.72'/%3E%3Ccircle cx='132' cy='76' r='1.5' fill='%23F6D690' opacity='0.68'/%3E%3C/svg%3E");
+  content: none;
+  display: none;
 }
 
 body.theme-kyoto .hero-card > * {
