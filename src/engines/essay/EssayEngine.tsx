@@ -30,6 +30,7 @@ export const EssayEngine: React.FC<{
   });
   const [practiceTab, setPracticeTab] = useState<'theory' | 'q4'>('theory');
   const [chapterFilter, setChapterFilter] = useState<number | 'all'>('all');
+  const [focusTheoryId, setFocusTheoryId] = useState<string | null>(null);
 
   const updateState = useCallback((updater: (prev: EssaySubjectState) => EssaySubjectState) => {
     setState((prev) => {
@@ -72,6 +73,8 @@ export const EssayEngine: React.FC<{
         bank={bank}
         state={state}
         initialChapter={chapterFilter}
+        initialItemId={focusTheoryId}
+        onConsumeInitialItem={() => setFocusTheoryId(null)}
         onUpdateState={updateState}
         onSwitchToQ4={() => setPracticeTab('q4')}
       />
@@ -82,7 +85,23 @@ export const EssayEngine: React.FC<{
     return <EssayExamView subject={subject} bank={bank} state={state} onUpdateState={updateState} />;
   }
 
-  return <EssayReviewView bank={bank} state={state} onUpdateState={updateState} />;
+  return (
+    <EssayReviewView
+      bank={bank}
+      state={state}
+      onUpdateState={updateState}
+      onOpenTheory={(ch, id) => {
+        setChapterFilter(ch);
+        setFocusTheoryId(id);
+        setPracticeTab('theory');
+        navigateHash(`#/${subject.id}/practice`);
+      }}
+      onOpenQ4={() => {
+        setPracticeTab('q4');
+        navigateHash(`#/${subject.id}/practice`);
+      }}
+    />
+  );
 };
 
 export default EssayEngine;

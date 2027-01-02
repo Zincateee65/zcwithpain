@@ -11,6 +11,8 @@ export interface TheoryViewProps {
   bank: EssayBank;
   state: EssaySubjectState;
   initialChapter: number | 'all';
+  initialItemId?: string | null;
+  onConsumeInitialItem?: () => void;
   onUpdateState: (updater: (prev: EssaySubjectState) => EssaySubjectState) => void;
   onSwitchToQ4: () => void;
 }
@@ -19,6 +21,8 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
   bank,
   state,
   initialChapter,
+  initialItemId,
+  onConsumeInitialItem,
   onUpdateState,
   onSwitchToQ4
 }) => {
@@ -30,8 +34,20 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
 
   useEffect(() => {
     setChapterFilter(initialChapter);
-    setActiveIdx(0);
-  }, [initialChapter]);
+    if (!initialItemId) setActiveIdx(0);
+  }, [initialChapter, initialItemId]);
+
+  useEffect(() => {
+    if (!initialItemId) return;
+    const pool = initialChapter === 'all' ? bank.theory : bank.theory.filter((it) => it.chapter === initialChapter);
+    const idx = pool.findIndex((it) => it.id === initialItemId);
+    if (idx >= 0) {
+      setMasteryFilter('all');
+      setSearch('');
+      setActiveIdx(idx);
+    }
+    onConsumeInitialItem?.();
+  }, [initialItemId, initialChapter, bank.theory, onConsumeInitialItem]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();

@@ -5,7 +5,7 @@ import React from 'react';
 import { useApp } from '../../app/AppContext';
 import { MathText } from '../../components/MathText';
 import { SubjectProgressDiorama } from '../../components/SubjectProgressDiorama';
-import { readSubjectSessionRaw } from '../../services/storage-service';
+import { readSubjectSessionRaw, writeSubjectStateRaw } from '../../services/storage-service';
 import { computeMathProofSummary, type MathProofExamDraft } from './math-proof-logic';
 import type { MathProofBank, MathProofSubjectState, SubjectMeta } from '../../types/schema';
 
@@ -17,7 +17,7 @@ export const MathProofDashboard: React.FC<{
   state: MathProofSubjectState;
   onOpenPillar: (pillar: PillarId, chapter?: number | 'all') => void;
 }> = ({ subject, bank, state, onOpenPillar }) => {
-  const { navigateHash, stateVersion } = useApp();
+  const { navigateHash, stateVersion, openConfirmModal, bumpStateVersion } = useApp();
   void stateVersion;
   const draft = readSubjectSessionRaw(subject.id) as MathProofExamDraft | null;
   const sum = computeMathProofSummary(subject, bank, state, draft);
@@ -134,6 +134,47 @@ export const MathProofDashboard: React.FC<{
             </article>
           );
         })}
+      </div>
+
+      <div className="panel mt-16">
+        <div className="panel-header">
+          <h3>Lịch sử Thi thử gần đây</h3>
+          {state.examHistory.length > 0 ? (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => openConfirmModal({
+                title: 'Xóa lịch sử thi thử',
+                message: `Xóa toàn bộ lịch sử thi thử của môn ${subject.code}?`,
+                confirmLabel: 'Xóa lịch sử',
+                onConfirm: () => {
+                  writeSubjectStateRaw(subject.id, { ...state, examHistory: [] }, { allowPreview: true });
+                  bumpStateVersion();
+                }
+              })}
+            >
+              Xóa lịch sử
+            </button>
+          ) : null}
+        </div>
+        {state.examHistory.length === 0 ? (
+          <p className="muted">Chưa có lượt thi thử nào.</p>
+        ) : (
+          <div className="history-list">
+            {state.examHistory.slice(0, 10).map((h, i) => {
+              const rec = h as { title?: string; score?: number; examCode?: string };
+              return (
+                <div key={i} className="history-row">
+                  <div>
+                    <strong>{typeof rec.score === 'number' ? `${rec.score.toFixed(2).replace('.', ',')} / 10,00đ` : 'Đã hoàn thành'}</strong>
+                    <span className="muted"> • {rec.title || 'Đề thi thử'}</span>
+                    {rec.examCode ? <span className="pill pill-neutral">Mã {rec.examCode}</span> : null}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );

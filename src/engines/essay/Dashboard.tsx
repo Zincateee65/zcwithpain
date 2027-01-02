@@ -4,7 +4,7 @@
 import React from 'react';
 import { useApp } from '../../app/AppContext';
 import { SubjectProgressDiorama } from '../../components/SubjectProgressDiorama';
-import { readSubjectSessionRaw } from '../../services/storage-service';
+import { readSubjectSessionRaw, writeSubjectStateRaw } from '../../services/storage-service';
 import { computeEssaySummary, type EssayExamDraft } from './essay-logic';
 import type { EssayBank, EssaySubjectState, SubjectMeta } from '../../types/schema';
 
@@ -23,7 +23,7 @@ export const EssayDashboard: React.FC<EssayDashboardProps> = ({
   onOpenChapter,
   onOpenQ4
 }) => {
-  const { navigateHash, stateVersion } = useApp();
+  const { navigateHash, stateVersion, openConfirmModal, bumpStateVersion } = useApp();
   void stateVersion;
   const draft = readSubjectSessionRaw(subject.id) as EssayExamDraft | null;
   const sum = computeEssaySummary(subject, bank, state, draft);
@@ -124,24 +124,67 @@ export const EssayDashboard: React.FC<EssayDashboardProps> = ({
         })}
       </div>
 
-      <div className="panel">
-        <div className="panel-header">
-          <h3>Kho đề thi thật tham khảo ({bank.pastExams.length} đề)</h3>
-        </div>
-        {bank.pastExams.length === 0 ? (
-          <p className="muted">Chưa có đề thi thật trong học phần này.</p>
-        ) : (
-          <div className="history-list">
-            {bank.pastExams.map((ex) => (
-              <div key={ex.id} className="history-row">
-                <strong>{ex.title}</strong>
-                <button type="button" className="btn btn-ghost btn-sm" onClick={() => navigateHash(`#/${subject.id}/exam`)}>
-                  Mở trong phòng thi →
-                </button>
-              </div>
-            ))}
+      <div className="dashboard-bottom mt-16">
+        <div className="panel">
+          <div className="panel-header">
+            <h3>Lịch sử Thi thử gần đây</h3>
+            {state.examHistory.length > 0 ? (
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => openConfirmModal({
+                  title: 'Xóa lịch sử thi thử',
+                  message: `Xóa toàn bộ lịch sử thi thử của môn ${subject.code}?`,
+                  confirmLabel: 'Xóa lịch sử',
+                  onConfirm: () => {
+                    writeSubjectStateRaw(subject.id, { ...state, examHistory: [] }, { allowPreview: true });
+                    bumpStateVersion();
+                  }
+                })}
+              >
+                Xóa lịch sử
+              </button>
+            ) : null}
           </div>
-        )}
+          {state.examHistory.length === 0 ? (
+            <p className="muted">Chưa có lượt thi thử tự luận nào.</p>
+          ) : (
+            <div className="history-list">
+              {state.examHistory.slice(0, 10).map((h, i) => {
+                const rec = h as { title?: string; score?: number; examCode?: string; durationSec?: number };
+                return (
+                  <div key={i} className="history-row">
+                    <div>
+                      <strong>{typeof rec.score === 'number' ? `${rec.score.toFixed(2).replace('.', ',')} / 10,00đ` : 'Đã hoàn thành'}</strong>
+                      <span className="muted"> • {rec.title || 'Đề tự luận'}</span>
+                      {rec.examCode ? <span className="pill pill-neutral">Mã {rec.examCode}</span> : null}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <div className="panel">
+          <div className="panel-header">
+            <h3>Kho đề thi thật tham khảo ({bank.pastExams.length} đề)</h3>
+          </div>
+          {bank.pastExams.length === 0 ? (
+            <p className="muted">Chưa có đề thi thật trong học phần này.</p>
+          ) : (
+            <div className="history-list">
+              {bank.pastExams.map((ex) => (
+                <div key={ex.id} className="history-row">
+                  <strong>{ex.title}</strong>
+                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => navigateHash(`#/${subject.id}/exam`)}>
+                    Mở trong phòng thi →
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -77,7 +77,19 @@ export const MathProofEngine: React.FC<{
     return <MathProofExamView subject={subject} bank={bank} state={state} onUpdateState={updateState} />;
   }
 
-  return <MathProofReviewView bank={bank} state={state} />;
+  return (
+    <MathProofReviewView
+      subject={subject}
+      bank={bank}
+      state={state}
+      onUpdateState={updateState}
+      onOpenItem={(pillar, ch) => {
+        setActivePillar(pillar);
+        setChapterFilter(ch);
+        navigateHash(`#/${subject.id}/practice`);
+      }}
+    />
+  );
 };
 
 export default MathProofEngine;
