@@ -2947,8 +2947,8 @@ body.theme-kyoto {
   }
 
   .topbar-actions {
-    width: auto;
-    flex-shrink: 0;
+    width: 100%;
+    justify-content: space-between;
     gap: 4px;
   }
 
