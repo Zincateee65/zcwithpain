@@ -149,7 +149,7 @@ function syncXmasState(NS: XmasNS, snap: ThemeHostSnapshot): void {
 
   const mode = snap.themeMode === 'static' ? 'static' : 'full';
   const isQuiet = isAmbientPausedByFocus(snap);
-  const nextProfile = isQuiet ? 'off' : 'full';
+  const nextProfile = (isQuiet ? 'off' : 'full') as 'full' | 'study' | 'off';
   const reduced = snap.reducedMotion;
   const printing = H.isPrinting();
 
