@@ -5,19 +5,119 @@
      per card, or toggle "Hiện tất cả đáp án")
    - Star toggle & clear empty-state actions
    ========================================================================== */
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { QuestionCard } from './QuestionCard';
 import { useApp } from '../../app/AppContext';
 import { useProgressiveList } from '../../hooks/useProgressiveList';
 import { getSubjectBank } from '../../services/data-service';
 import { loadSubjectState, saveSubjectState } from '../../services/storage-service';
-import { buildSessionItem, matchesSearchQuery, stripVietnamese } from './objective-logic';
+import { buildSessionItem, matchesSearchQuery, stripVietnamese, type ObjectiveSessionItem } from './objective-logic';
 import {
   buildSharedPracticeListPayload,
   encodeSharePayload
 } from '../../services/share-codec';
 import { ShareButton, buildQuestionShareLink, type ShareLinkResult } from '../../components/ShareButton';
-import type { NormalizedObjectiveQuestion, SubjectMeta } from '../../types/schema';
+import type { NormalizedObjectiveQuestion, ReadingLayout, SubjectMeta } from '../../types/schema';
+
+const EMPTY_ANSWERS: Record<string, unknown> = {};
+const NOOP = () => {};
+
+interface ReviewCardRowProps {
+  sessionItems: ObjectiveSessionItem[];
+  index: number;
+  qid: string;
+  currentAns: unknown;
+  isRevealed: boolean;
+  showRevealBar: boolean;
+  hasTrialAns: boolean;
+  isStarred: boolean;
+  subject: SubjectMeta;
+  onChangeReadingLayout: (layout: ReadingLayout) => void;
+  onToggleStar: (qid: string) => void;
+  onGetShareLink: (qid: string) => ShareLinkResult;
+  onToggleReveal: (qid: string) => void;
+  onResetTrial: (qid: string) => void;
+  onChooseMcq: (qid: string, di: number) => void;
+  onChooseTF: (qid: string, stKey: string, boolVal: boolean) => void;
+}
+
+const ReviewCardRow: React.FC<ReviewCardRowProps> = React.memo(({
+  sessionItems,
+  index,
+  qid,
+  currentAns,
+  isRevealed,
+  showRevealBar,
+  hasTrialAns,
+  isStarred,
+  subject,
+  onChangeReadingLayout,
+  onToggleStar,
+  onGetShareLink,
+  onToggleReveal,
+  onResetTrial,
+  onChooseMcq,
+  onChooseTF
+}) => {
+  const answersObj = useMemo<Record<string, unknown>>(
+    () => (currentAns !== undefined ? { [qid]: currentAns } : EMPTY_ANSWERS),
+    [qid, currentAns]
+  );
+
+  const handleToggleStar = useCallback(() => onToggleStar(qid), [onToggleStar, qid]);
+  const handleShare = useCallback(() => onGetShareLink(qid), [onGetShareLink, qid]);
+  const handleChooseMcq = useCallback((di: number) => {
+    if (isRevealed) return;
+    onChooseMcq(qid, di);
+  }, [isRevealed, onChooseMcq, qid]);
+  const handleChooseTF = useCallback((stKey: string, boolVal: boolean) => {
+    if (isRevealed) return;
+    onChooseTF(qid, stKey, boolVal);
+  }, [isRevealed, onChooseTF, qid]);
+
+  return (
+    <div className="review-card-shell">
+      <QuestionCard
+        items={sessionItems}
+        index={index}
+        answers={answersObj}
+        instantMode={!isRevealed}
+        submitted={isRevealed}
+        isStarred={isStarred}
+        onToggleStar={handleToggleStar}
+        getShareLink={handleShare}
+        subject={subject}
+        readingLayout="vertical"
+        onChangeReadingLayout={onChangeReadingLayout}
+        onJump={NOOP}
+        onChooseMcq={handleChooseMcq}
+        onChooseTF={handleChooseTF}
+      />
+      {showRevealBar ? (
+        <div className="review-card-reveal-bar">
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            aria-expanded={isRevealed}
+            onClick={() => onToggleReveal(qid)}
+          >
+            {isRevealed ? 'Ẩn đáp án & giải thích' : 'Hiện đáp án & giải thích'}
+          </button>
+          {hasTrialAns ? (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => onResetTrial(qid)}
+            >
+              Làm lại câu này
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+});
+ReviewCardRow.displayName = 'ReviewCardRow';
 
 export interface ObjectiveReviewProps {
   subject: SubjectMeta;
@@ -74,25 +174,57 @@ export const ObjectiveReview: React.FC<ObjectiveReviewProps> = ({
     `${subject.id}:${activeTab}:${topicFilter}:${search}`
   );
 
-  const toggleRevealCard = (qid: string) => {
+  const toggleRevealCard = useCallback((qid: string) => {
     setRevealedIds((prev) => {
       const next = new Set(prev);
       if (next.has(qid)) next.delete(qid);
       else next.add(qid);
       return next;
     });
-  };
+  }, []);
 
-  const toggleStar = (qid: string) => {
+  const resetTrialCard = useCallback((qid: string) => {
+    setTrialAnswers((prev) => {
+      if (!(qid in prev)) return prev;
+      const next = { ...prev };
+      delete next[qid];
+      return next;
+    });
+    setRevealedIds((prev) => {
+      if (!prev.has(qid)) return prev;
+      const next = new Set(prev);
+      next.delete(qid);
+      return next;
+    });
+  }, []);
+
+  const toggleStar = useCallback((qid: string) => {
     const next = loadSubjectState(subject.id);
     const i = next.starred.indexOf(qid);
     if (i >= 0) next.starred.splice(i, 1);
     else next.starred.push(qid);
     saveSubjectState(subject.id, next);
     bumpStateVersion();
-  };
+  }, [bumpStateVersion, subject.id]);
 
-  const buildQuestionShare = (qid: string): ShareLinkResult => buildQuestionShareLink(subject, qid);
+  const buildQuestionShare = useCallback(
+    (qid: string): ShareLinkResult => buildQuestionShareLink(subject, qid),
+    [subject]
+  );
+
+  const handleChooseMcq = useCallback((qid: string, di: number) => {
+    setTrialAnswers((prev) => ({ ...prev, [qid]: di }));
+  }, []);
+
+  const handleChooseTF = useCallback((qid: string, stKey: string, boolVal: boolean) => {
+    setTrialAnswers((prev) => {
+      const curMap = (prev[qid] && typeof prev[qid] === 'object')
+        ? { ...(prev[qid] as Record<string, boolean>) }
+        : {};
+      curMap[stKey] = boolVal;
+      return { ...prev, [qid]: curMap };
+    });
+  }, []);
 
   const buildListShare = (): ShareLinkResult => {
     if (!items.length) return null;
@@ -251,74 +383,32 @@ export const ObjectiveReview: React.FC<ObjectiveReviewProps> = ({
               const isRevealed = revealAll || revealedIds.has(qid);
               const prog = st.progress[qid];
               const savedAns = prog?.type === 'true_false_group' ? prog.lastChoiceTF : prog?.lastChoiceOrig;
-              const currentAns = trialAnswers[qid] !== undefined
+              const hasTrialAns = trialAnswers[qid] !== undefined;
+              const currentAns = hasTrialAns
                 ? trialAnswers[qid]
                 : (isRevealed ? savedAns : undefined);
               const isStar = st.starred.includes(qid);
 
               return (
-                <div key={qid} className="review-card-shell">
-                  <QuestionCard
-                    items={sessionItems}
-                    index={idx}
-                    answers={currentAns !== undefined ? { [qid]: currentAns } : {}}
-                    instantMode={!isRevealed}
-                    submitted={isRevealed}
-                    isStarred={isStar}
-                    onToggleStar={() => toggleStar(qid)}
-                    getShareLink={() => buildQuestionShare(qid)}
-                    subject={subject}
-                    readingLayout="vertical"
-                    onChangeReadingLayout={setReadingLayout}
-                    onJump={() => {}}
-                    onChooseMcq={(di) => {
-                      if (isRevealed) return;
-                      setTrialAnswers((prev) => ({ ...prev, [qid]: di }));
-                    }}
-                    onChooseTF={(stKey, boolVal) => {
-                      if (isRevealed) return;
-                      setTrialAnswers((prev) => {
-                        const curMap = (prev[qid] && typeof prev[qid] === 'object')
-                          ? { ...(prev[qid] as Record<string, boolean>) }
-                          : {};
-                        curMap[stKey] = boolVal;
-                        return { ...prev, [qid]: curMap };
-                      });
-                    }}
-                  />
-                  {!revealAll ? (
-                    <div className="review-card-reveal-bar">
-                      <button
-                        type="button"
-                        className="btn btn-secondary btn-sm"
-                        aria-expanded={isRevealed}
-                        onClick={() => toggleRevealCard(qid)}
-                      >
-                        {isRevealed ? 'Ẩn đáp án & giải thích' : 'Hiện đáp án & giải thích'}
-                      </button>
-                      {trialAnswers[qid] !== undefined ? (
-                        <button
-                          type="button"
-                          className="btn btn-ghost btn-sm"
-                          onClick={() => {
-                            setTrialAnswers((prev) => {
-                              const next = { ...prev };
-                              delete next[qid];
-                              return next;
-                            });
-                            setRevealedIds((prev) => {
-                              const next = new Set(prev);
-                              next.delete(qid);
-                              return next;
-                            });
-                          }}
-                        >
-                          Làm lại câu này
-                        </button>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </div>
+                <ReviewCardRow
+                  key={qid}
+                  sessionItems={sessionItems}
+                  index={idx}
+                  qid={qid}
+                  currentAns={currentAns}
+                  isRevealed={isRevealed}
+                  showRevealBar={!revealAll}
+                  hasTrialAns={hasTrialAns}
+                  isStarred={isStar}
+                  subject={subject}
+                  onChangeReadingLayout={setReadingLayout}
+                  onToggleStar={toggleStar}
+                  onGetShareLink={buildQuestionShare}
+                  onToggleReveal={toggleRevealCard}
+                  onResetTrial={resetTrialCard}
+                  onChooseMcq={handleChooseMcq}
+                  onChooseTF={handleChooseTF}
+                />
               );
             })}
           </div>

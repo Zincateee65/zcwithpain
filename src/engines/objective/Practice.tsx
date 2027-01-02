@@ -53,6 +53,10 @@ import {
 } from '../../services/share-codec';
 import { ShareButton, buildQuestionShareLink, type ShareLinkResult } from '../../components/ShareButton';
 import type { NormalizedObjectiveQuestion, SubjectMeta } from '../../types/schema';
+import type { AnnotationTarget, TextAnnotation } from '../../utils/annotations';
+
+const EMPTY_NUM_ARR: number[] = [];
+const EMPTY_ANN_ARR: TextAnnotation[] = [];
 
 const fmtScore = (val: number): string => Number(val || 0).toFixed(2).replace('.', ',');
 
@@ -722,6 +726,34 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     [subject]
   );
 
+  const currentQidRef = useRef<string | null>(null);
+  currentQidRef.current = session.items[session.index]?.q.id ?? null;
+
+  const handleAddAnnotation = useCallback((input: Omit<TextAnnotation, 'id'>) => {
+    const qid = currentQidRef.current;
+    if (qid) sessionAnn.addAnnotation(qid, input);
+  }, [sessionAnn.addAnnotation]);
+  const handleUpdateAnnotation = useCallback((id: string, patch: Partial<Pick<TextAnnotation, 'color' | 'style'>>) => {
+    const qid = currentQidRef.current;
+    if (qid) sessionAnn.updateAnnotation(qid, id, patch);
+  }, [sessionAnn.updateAnnotation]);
+  const handleRemoveAnnotation = useCallback((id: string) => {
+    const qid = currentQidRef.current;
+    if (qid) sessionAnn.removeAnnotation(qid, id);
+  }, [sessionAnn.removeAnnotation]);
+  const handleRemoveAnnotationsInRange = useCallback((t: AnnotationTarget, st: number, en: number) => {
+    const qid = currentQidRef.current;
+    if (qid) sessionAnn.removeInRange(qid, t, st, en);
+  }, [sessionAnn.removeInRange]);
+  const handleClearAnnotations = useCallback((t?: AnnotationTarget) => {
+    const qid = currentQidRef.current;
+    if (qid) sessionAnn.clearAnnotations(qid, t);
+  }, [sessionAnn.clearAnnotations]);
+  const handleShareCurrentQuestion = useCallback((): ShareLinkResult => {
+    const qid = currentQidRef.current;
+    return qid ? buildSingleQuestionShare(qid) : null;
+  }, [buildSingleQuestionShare]);
+
   const buildFilterSetShare = useCallback((): ShareLinkResult => {
     const topicObj = bank?.topicMap.get(filters.topic);
     const title = topicObj ? `${topicObj.code} — ${topicObj.shortTitle}` : `Luyện tập ${subject.code}`;
@@ -1109,21 +1141,21 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
               isExamMode={false}
               isStarred={isStarred}
               isFlagged={isFlagged}
-              eliminatedIndices={eliminatedMap[currentKey] || []}
+              eliminatedIndices={eliminatedMap[currentKey] || EMPTY_NUM_ARR}
               isRequeuedDone={requeuedKeys.has(currentKey)}
-              annotations={currentItem ? sessionAnn.getAnnotations(currentItem.q.id) : []}
-              onAddAnnotation={(input) => { if (currentItem) sessionAnn.addAnnotation(currentItem.q.id, input); }}
-              onUpdateAnnotation={(id, patch) => { if (currentItem) sessionAnn.updateAnnotation(currentItem.q.id, id, patch); }}
-              onRemoveAnnotation={(id) => { if (currentItem) sessionAnn.removeAnnotation(currentItem.q.id, id); }}
-              onRemoveAnnotationsInRange={(t, st, en) => { if (currentItem) sessionAnn.removeInRange(currentItem.q.id, t, st, en); }}
-              onClearAnnotations={(t) => { if (currentItem) sessionAnn.clearAnnotations(currentItem.q.id, t); }}
+              annotations={currentItem ? sessionAnn.getAnnotations(currentItem.q.id) : EMPTY_ANN_ARR}
+              onAddAnnotation={handleAddAnnotation}
+              onUpdateAnnotation={handleUpdateAnnotation}
+              onRemoveAnnotation={handleRemoveAnnotation}
+              onRemoveAnnotationsInRange={handleRemoveAnnotationsInRange}
+              onClearAnnotations={handleClearAnnotations}
               onToggleStar={toggleStar}
               onToggleFlag={toggleFlag}
-              getShareLink={currentItem ? () => buildSingleQuestionShare(currentItem.q.id) : undefined}
+              getShareLink={currentItem ? handleShareCurrentQuestion : undefined}
               onToggleEliminate={handleToggleEliminate}
               onRequeueWrong={handleRequeueWrong}
               onChangeReadingLayout={setReadingLayout}
-              onJump={(idx) => setSession((p) => ({ ...p, index: idx }))}
+              onJump={handleSelectPaletteIndex}
               onChooseMcq={handleChooseMcq}
               onChooseTF={handleChooseTF}
             />
