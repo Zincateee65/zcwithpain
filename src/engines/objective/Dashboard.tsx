@@ -5,8 +5,9 @@
      2-line clamped summary + sub-topic chips, accuracy & wrong-count telemetry,
      chapter-colored progress bar, and primary + quick wrong-drill CTAs.
    ========================================================================== */
-import React, { useMemo } from 'react';
+import React, { useLayoutEffect, useMemo } from 'react';
 import { useApp } from '../../app/AppContext';
+import { themeManager } from '../../themes/ThemeManager';
 import { getSubjectBank } from '../../services/data-service';
 import { loadSubjectSessionRaw, loadSubjectState, saveSubjectState } from '../../services/storage-service';
 import {
@@ -42,7 +43,7 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
   onStartQuickExam,
   onOpenReviewTab
 }) => {
-  const { navigateHash, stateVersion, bumpStateVersion, openConfirmModal } = useApp();
+  const { navigateHash, stateVersion, bumpStateVersion, openConfirmModal, themePack, themeMode, theme } = useApp();
   const bank = getSubjectBank(subject.id);
 
   const data = useMemo(() => {
@@ -139,6 +140,10 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
   const cfg = subject.examConfig;
   const totalExamCount = topics.reduce((s, t) => s + (t.examCount || 0), 0) || cfg.totalItems;
   const wrongPoolSet = useMemo(() => new Set(data.st.wrongPool), [data.st.wrongPool]);
+
+  useLayoutEffect(() => {
+    themeManager.reconcileDom();
+  }, [subject.id, data.draftBanner?.hash, topics.length, themePack, themeMode, theme]);
 
   return (
     <>

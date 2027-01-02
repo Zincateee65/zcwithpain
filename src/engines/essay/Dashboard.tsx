@@ -1,8 +1,9 @@
 /* ==========================================================================
    Zincate Essay Dashboard (React — Zero hardcoded subject code / count)
    ========================================================================== */
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 import { useApp } from '../../app/AppContext';
+import { themeManager } from '../../themes/ThemeManager';
 import { SubjectProgressDiorama } from '../../components/SubjectProgressDiorama';
 import { readSubjectSessionRaw, writeSubjectStateRaw } from '../../services/storage-service';
 import { computeEssaySummary, type EssayExamDraft } from './essay-logic';
@@ -23,12 +24,16 @@ export const EssayDashboard: React.FC<EssayDashboardProps> = ({
   onOpenChapter,
   onOpenQ4
 }) => {
-  const { navigateHash, stateVersion, openConfirmModal, bumpStateVersion } = useApp();
+  const { navigateHash, stateVersion, openConfirmModal, bumpStateVersion, themePack, themeMode, theme } = useApp();
   void stateVersion;
   const draft = readSubjectSessionRaw(subject.id) as EssayExamDraft | null;
   const sum = computeEssaySummary(subject, bank, state, draft);
   const pct = sum.theoryTotal ? Math.round((sum.masteredCount / sum.theoryTotal) * 100) : 0;
   const q4Pct = sum.q4Total ? Math.round((sum.q4DoneCount / sum.q4Total) * 100) : 0;
+
+  useLayoutEffect(() => {
+    themeManager.reconcileDom();
+  }, [subject.id, bank.chapters.length, sum.draftLabel, themePack, themeMode, theme]);
 
   return (
     <div id="essayDashboardRoot" className="essay-view-root">

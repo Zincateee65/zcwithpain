@@ -234,6 +234,12 @@
     -webkit-backdrop-filter: none !important;
   }
 
+  .kyoto-block-art,
+  .kyoto-subject-scene,
+  .atmo-block-art,
+  .atmo-subject-scene,
+  .xmas-block-art,
+  .xmas-subject-scene,
   body.theme-kyoto .hero-card::before,
   body.theme-kyoto .hero-card::after,
   body.theme-kyoto .resume-banner::before,

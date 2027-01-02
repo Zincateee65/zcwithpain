@@ -122,14 +122,20 @@ export function purgeAllThemeDomArtifacts(): void {
     '.atmo-card-rim',
     '.atmo-card-accent',
     '.atmo-card-ornament',
+    '.atmo-block-art',
+    '.atmo-subject-scene',
     '.atmo-theme-morph-veil',
     '.xmas-logo-hat',
     '.xmas-card-snow',
     '.xmas-card-ornament',
+    '.xmas-block-art',
+    '.xmas-subject-scene',
     '.xmas-gift-overlay',
     '.kyoto-card-rim',
     '.kyoto-card-ornament',
     '.kyoto-card-hanko',
+    '.kyoto-block-art',
+    '.kyoto-subject-scene',
     '.kyoto-theme-morph-veil'
   ];
   selectors.forEach((sel) => {

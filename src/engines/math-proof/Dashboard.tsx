@@ -1,8 +1,9 @@
 /* ==========================================================================
    Zincate Math Proof Dashboard (React — 5 Pillars, dynamic chapters)
    ========================================================================== */
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 import { useApp } from '../../app/AppContext';
+import { themeManager } from '../../themes/ThemeManager';
 import { MathText } from '../../components/MathText';
 import { SubjectProgressDiorama } from '../../components/SubjectProgressDiorama';
 import { readSubjectSessionRaw, writeSubjectStateRaw } from '../../services/storage-service';
@@ -17,11 +18,15 @@ export const MathProofDashboard: React.FC<{
   state: MathProofSubjectState;
   onOpenPillar: (pillar: PillarId, chapter?: number | 'all') => void;
 }> = ({ subject, bank, state, onOpenPillar }) => {
-  const { navigateHash, stateVersion, openConfirmModal, bumpStateVersion } = useApp();
+  const { navigateHash, stateVersion, openConfirmModal, bumpStateVersion, themePack, themeMode, theme } = useApp();
   void stateVersion;
   const draft = readSubjectSessionRaw(subject.id) as MathProofExamDraft | null;
   const sum = computeMathProofSummary(subject, bank, state, draft);
   const pct = sum.totalItems ? Math.round((sum.masteredTotal / sum.totalItems) * 100) : 0;
+
+  useLayoutEffect(() => {
+    themeManager.reconcileDom();
+  }, [subject.id, subject.topics.length, sum.draftLabel, themePack, themeMode, theme]);
 
   const pillars: Array<{ id: PillarId; title: string; count: number; done: number }> = [
     { id: 'concepts', title: 'Khái niệm & Định lí', count: bank.concepts.length, done: Object.values(state.conceptStatus).filter((v) => v === 'mastered').length },

@@ -5,7 +5,7 @@
    - Keyboard-First Footer & Shortcuts (1-4, Shift+1-4, ←/→, Enter, S, F, Z)
    - QuestionPaletteSidebar (Timer, 3 Mini Scorecards, 1-click Filter, 5-col Grid)
    ========================================================================== */
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { getSessionItemStatus } from '../../components/Palette';
 import { QuestionPaletteSidebar } from '../../components/QuestionPaletteSidebar';
 import { QuestionCard } from './QuestionCard';
@@ -102,7 +102,13 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
   externalCustomSet,
   onConsumeCustomSet
 }) => {
-  const { readingLayout, setReadingLayout, showToast, announceSR, stateVersion, bumpStateVersion, openConfirmModal, navigateHash } = useApp();
+  const { readingLayout, setReadingLayout, showToast, announceSR, stateVersion, bumpStateVersion, openConfirmModal, navigateHash, themePack, themeMode, theme } = useApp();
+
+  useLayoutEffect(() => {
+    if (!session.active) {
+      themeManager.reconcileDom();
+    }
+  }, [subject.id, session.active, stateVersion, themePack, themeMode, theme]);
   const bank = getSubjectBank(subject.id);
 
   const hydratedOnMount = useMemo(() => loadHydratedPracticeSession(subject.id), [subject.id]);
