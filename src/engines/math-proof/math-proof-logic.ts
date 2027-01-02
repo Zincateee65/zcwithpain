@@ -9,6 +9,7 @@ import type {
   MathRubricItem,
   SubjectMeta
 } from '../../types/schema';
+import { computeRemainingSec } from '../../utils/exam-timer';
 
 export interface MathProofExamQuestion {
   number: number;
@@ -38,7 +39,10 @@ export interface MathProofExamBlueprint {
 
 export interface MathProofExamDraft {
   status: 'active' | 'grading' | string;
+  examInstanceId?: string;
   remainingSec: number;
+  startedAtMs?: number | null;
+  endsAtMs?: number | null;
   exam: MathProofExamBlueprint;
   rubricChecks?: Record<string, boolean>;
   notes?: Record<string, string>;
@@ -111,7 +115,7 @@ export function computeMathProofSummary(
   let draftLabel: string | null = null;
   let draftAnswered = 0;
   const draftTotal = draft?.exam?.questions?.length || 0;
-  if (draft && draft.status === 'active' && draftTotal > 0) {
+  if (draft && (draft.status === 'active' || draft.status === 'grading') && draftTotal > 0) {
     const noteKeys = Object.entries(draft.notes || {})
       .filter(([, v]) => String(v || '').trim().length > 0)
       .map(([k]) => k);
@@ -119,11 +123,14 @@ export function computeMathProofSummary(
       .filter(([, v]) => Boolean(v))
       .map(([k]) => k.split(':')[0]);
     const answeredSet = new Set([...noteKeys, ...rubricKeys]);
-    if (answeredSet.size > 0) {
-      draftAnswered = Math.min(draftTotal, answeredSet.size);
-      const mins = Math.max(0, Math.floor((draft.remainingSec || 0) / 60));
-      draftLabel = `Đang thi thử dở • Còn ${mins} phút`;
-    }
+    draftAnswered = Math.min(draftTotal, answeredSet.size);
+    const rem = typeof draft.endsAtMs === 'number'
+      ? computeRemainingSec(draft.endsAtMs)
+      : (draft.remainingSec || 0);
+    const mins = Math.max(0, Math.floor(rem / 60));
+    draftLabel = draft.status === 'grading'
+      ? `Có bài thi chờ tự chấm (${draft.exam.title})`
+      : `Đang thi thử dở: ${draftAnswered}/${draftTotal} câu${draft.exam.durationMin > 0 ? ` • Còn ${mins} phút` : ''}`;
   }
 
   return {

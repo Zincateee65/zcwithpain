@@ -9,6 +9,7 @@ import type {
   EssayTheoryItem,
   SubjectMeta
 } from '../../types/schema';
+import { computeRemainingSec } from '../../utils/exam-timer';
 
 export interface EssayExamQuestion {
   number: number;
@@ -37,9 +38,12 @@ export interface EssayExamBlueprint {
 
 export interface EssayExamDraft {
   status: 'active' | 'grading' | string;
+  examInstanceId?: string;
   title: string;
   durationSec: number;
   remainingSec: number;
+  startedAtMs?: number | null;
+  endsAtMs?: number | null;
   questions: EssayExamQuestion[];
   drafts: Record<string, string>;
   scores?: Record<string, number>;
@@ -165,10 +169,11 @@ export function computeEssaySummary(
   const draftTotal = draft && Array.isArray(draft.questions) ? draft.questions.length : 0;
   if (draft && draft.status === 'active' && draftTotal > 0) {
     const filled = Object.values(draft.drafts || {}).filter((v) => String(v || '').trim().length > 0).length;
-    if (filled > 0) {
-      draftAnswered = filled;
-      draftLabel = `Đang thi tự luận dở: ${filled}/${draftTotal} câu${draft.durationSec > 0 ? ` • Còn ${formatEssayTimer(draft.remainingSec)}` : ''}`;
-    }
+    draftAnswered = filled;
+    const rem = typeof draft.endsAtMs === 'number'
+      ? computeRemainingSec(draft.endsAtMs)
+      : draft.remainingSec;
+    draftLabel = `Đang thi tự luận dở: ${filled}/${draftTotal} câu${draft.durationSec > 0 ? ` • Còn ${formatEssayTimer(rem)}` : ''}`;
   } else if (draft && draft.status === 'grading' && draftTotal > 0) {
     draftAnswered = draftTotal;
     draftLabel = `Có bài thi tự luận chờ tự chấm điểm (${draft.title})`;

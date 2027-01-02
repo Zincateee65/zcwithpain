@@ -4,7 +4,8 @@
 import React from 'react';
 import { useApp } from '../../app/AppContext';
 import { SubjectProgressDiorama } from '../../components/SubjectProgressDiorama';
-import { computeEssaySummary } from './essay-logic';
+import { readSubjectSessionRaw } from '../../services/storage-service';
+import { computeEssaySummary, type EssayExamDraft } from './essay-logic';
 import type { EssayBank, EssaySubjectState, SubjectMeta } from '../../types/schema';
 
 export interface EssayDashboardProps {
@@ -22,13 +23,28 @@ export const EssayDashboard: React.FC<EssayDashboardProps> = ({
   onOpenChapter,
   onOpenQ4
 }) => {
-  const { navigateHash } = useApp();
-  const sum = computeEssaySummary(subject, bank, state);
+  const { navigateHash, stateVersion } = useApp();
+  void stateVersion;
+  const draft = readSubjectSessionRaw(subject.id) as EssayExamDraft | null;
+  const sum = computeEssaySummary(subject, bank, state, draft);
   const pct = sum.theoryTotal ? Math.round((sum.masteredCount / sum.theoryTotal) * 100) : 0;
   const q4Pct = sum.q4Total ? Math.round((sum.q4DoneCount / sum.q4Total) * 100) : 0;
 
   return (
     <div id="essayDashboardRoot" className="essay-view-root">
+      {sum.draftLabel ? (
+        <div className="resume-banner" id="resumeSessionBanner">
+          <div className="resume-banner-info">
+            <strong>{sum.draftLabel}</strong>
+            <span className="muted">Dàn ý bài thi đã được tự động lưu nháp.</span>
+          </div>
+          <div className="resume-banner-actions">
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => navigateHash(`#/${subject.id}/exam`)}>
+              Tiếp tục ngay →
+            </button>
+          </div>
+        </div>
+      ) : null}
       <div className="hero-card">
         <div className="hero-left">
           <div className="hero-meta-row">

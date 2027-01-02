@@ -295,7 +295,7 @@ const essayEngine: SubjectEngine = {
       metaLabel: sum.bestScore !== null
         ? `Cao nhất: ${fmtScore(sum.bestScore)}đ`
         : `${sum.starredCount} sao • ${sum.frameCount} nhớ khung`,
-      draft: isSubjectReady(subject) && sum.draftLabel && sum.draftAnswered > 0
+      draft: isSubjectReady(subject) && sum.draftLabel && sum.draftTotal > 0
         ? {
           kind: 'exam',
           route: `#/${subject.id}/exam`,
@@ -391,7 +391,7 @@ const mathProofEngine: SubjectEngine = {
       progressPct: pct,
       progressLabel: `Bài CM vững: ${sum.masteredEx}/${sum.exTotal} • Định lí: ${sum.masteredConcepts}/${sum.conceptTotal}`,
       metaLabel: sum.bestScore !== null ? `Cao nhất: ${fmtScore(sum.bestScore)}đ` : `${sum.starredCount} sao`,
-      draft: isSubjectReady(subject) && sum.draftLabel && sum.draftAnswered > 0
+      draft: isSubjectReady(subject) && sum.draftLabel && sum.draftTotal > 0
         ? {
           kind: 'exam',
           route: `#/${subject.id}/exam`,

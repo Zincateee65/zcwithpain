@@ -1,17 +1,32 @@
 /* ==========================================================================
    Zincate Essay Mock Exam View (CLC Matrix / Past Exams / Custom + PDF)
+   Persists drafts automatically with wall-clock deadline (`endsAtMs`) so
+   reloading or closing the tab never loses typed answers or pauses the clock.
    ========================================================================== */
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { MathText, SafeStructuredContent } from '../../components/MathText';
 import { useApp } from '../../app/AppContext';
 import { registerTimerStopper } from '../../core/engine-registry';
 import { generateExamCode } from '../../services/pdf-export/format-helpers';
 import {
+  clearSubjectSession,
+  readSubjectSessionRaw,
+  writeSubjectSessionRaw
+} from '../../services/storage-service';
+import {
+  computeElapsedSec,
+  computeRemainingSec,
+  createExamClock,
+  createExamInstanceId,
+  hydrateExamClock
+} from '../../utils/exam-timer';
+import {
   enrichEssayExamForPrint,
   formatEssayTimer,
   generateClcMatrixExam,
   generateCustomEssayExam,
-  type EssayExamBlueprint
+  type EssayExamBlueprint,
+  type EssayExamDraft
 } from './essay-logic';
 import type { EssayBank, EssaySubjectState, SubjectMeta } from '../../types/schema';
 
@@ -22,38 +37,178 @@ export interface EssayExamViewProps {
   onUpdateState: (updater: (prev: EssaySubjectState) => EssaySubjectState) => void;
 }
 
-export const EssayExamView: React.FC<EssayExamViewProps> = ({ subject, bank, onUpdateState }) => {
-  const { openExamPdfModal, showToast } = useApp();
-  const [sourceFilter, setSourceFilter] = useState<'clc-moderate' | 'clc' | 'realworld' | 'all'>('clc-moderate');
-  const [activeExam, setActiveExam] = useState<EssayExamBlueprint | null>(null);
-  const [phase, setPhase] = useState<'setup' | 'active' | 'grading'>('setup');
-  const [remainingSec, setRemainingSec] = useState(5400);
-  const [drafts, setDrafts] = useState<Record<number, string>>({});
-  const [scores, setScores] = useState<Record<number, number>>({});
+interface HydratedEssayState {
+  activeExam: EssayExamBlueprint | null;
+  phase: 'setup' | 'active' | 'grading';
+  examInstanceId: string;
+  startedAtMs: number | null;
+  endsAtMs: number | null;
+  remainingSec: number;
+  drafts: Record<number, string>;
+  scores: Record<number, number>;
+}
 
+function hydrateEssayExam(subjectId: string): HydratedEssayState {
+  const raw = readSubjectSessionRaw(subjectId) as EssayExamDraft | null;
+  if (raw && (raw.status === 'active' || raw.status === 'grading') && Array.isArray(raw.questions) && raw.questions.length > 0) {
+    const bp: EssayExamBlueprint = raw.exam || {
+      id: raw.examInstanceId || `restored-${Date.now()}`,
+      mode: 'restored',
+      title: raw.title || 'Đề thi tự luận',
+      durationSec: Number(raw.durationSec) || 0,
+      questions: raw.questions
+    };
+    const clock = hydrateExamClock({
+      durationSec: Number(raw.durationSec) || bp.durationSec || 0,
+      remainingSec: Number(raw.remainingSec) || 0,
+      startedAtMs: raw.startedAtMs,
+      endsAtMs: raw.endsAtMs
+    });
+    const drafts: Record<number, string> = {};
+    if (raw.drafts && typeof raw.drafts === 'object') {
+      Object.entries(raw.drafts).forEach(([k, v]) => { drafts[Number(k)] = String(v ?? ''); });
+    }
+    const scores: Record<number, number> = {};
+    if (raw.scores && typeof raw.scores === 'object') {
+      Object.entries(raw.scores).forEach(([k, v]) => { scores[Number(k)] = Number(v) || 0; });
+    }
+    const phase: 'active' | 'grading' = raw.status === 'grading' || clock.isExpired ? 'grading' : 'active';
+    return {
+      activeExam: bp,
+      phase,
+      examInstanceId: raw.examInstanceId || createExamInstanceId(subjectId),
+      startedAtMs: clock.startedAtMs,
+      endsAtMs: clock.endsAtMs,
+      remainingSec: clock.remainingSec,
+      drafts,
+      scores
+    };
+  }
+  return {
+    activeExam: null,
+    phase: 'setup',
+    examInstanceId: '',
+    startedAtMs: null,
+    endsAtMs: null,
+    remainingSec: 5400,
+    drafts: {},
+    scores: {}
+  };
+}
+
+export const EssayExamView: React.FC<EssayExamViewProps> = ({ subject, bank, onUpdateState }) => {
+  const { openExamPdfModal, openConfirmModal, showToast, navigateHash, bumpStateVersion } = useApp();
+  const [sourceFilter, setSourceFilter] = useState<'clc-moderate' | 'clc' | 'realworld' | 'all'>('clc-moderate');
+
+  const init = useRef<HydratedEssayState | null>(null);
+  if (init.current === null) init.current = hydrateEssayExam(subject.id);
+
+  const [activeExam, setActiveExam] = useState<EssayExamBlueprint | null>(init.current.activeExam);
+  const [phase, setPhase] = useState<'setup' | 'active' | 'grading'>(init.current.phase);
+  const [examInstanceId, setExamInstanceId] = useState<string>(init.current.examInstanceId);
+  const [startedAtMs, setStartedAtMs] = useState<number | null>(init.current.startedAtMs);
+  const [endsAtMs, setEndsAtMs] = useState<number | null>(init.current.endsAtMs);
+  const [remainingSec, setRemainingSec] = useState<number>(init.current.remainingSec);
+  const [drafts, setDrafts] = useState<Record<number, string>>(init.current.drafts);
+  const [scores, setScores] = useState<Record<number, number>>(init.current.scores);
+  const savedInstanceRef = useRef<Set<string>>(new Set());
+
+  const snapRef = useRef({ activeExam, phase, examInstanceId, startedAtMs, endsAtMs, remainingSec, drafts, scores });
+  snapRef.current = { activeExam, phase, examInstanceId, startedAtMs, endsAtMs, remainingSec, drafts, scores };
+
+  const flushDraft = useCallback(() => {
+    const s = snapRef.current;
+    if ((s.phase !== 'active' && s.phase !== 'grading') || !s.activeExam) return;
+    if (savedInstanceRef.current.has(s.examInstanceId)) return;
+    const stringDrafts: Record<string, string> = {};
+    Object.entries(s.drafts).forEach(([k, v]) => { stringDrafts[String(k)] = v; });
+    const numScores: Record<string, number> = {};
+    Object.entries(s.scores).forEach(([k, v]) => { numScores[String(k)] = v; });
+    const liveRem = s.activeExam.durationSec > 0
+      ? (s.endsAtMs ? computeRemainingSec(s.endsAtMs) : s.remainingSec)
+      : 0;
+    const payload: EssayExamDraft = {
+      status: s.phase,
+      examInstanceId: s.examInstanceId,
+      title: s.activeExam.title,
+      durationSec: s.activeExam.durationSec,
+      remainingSec: liveRem,
+      startedAtMs: s.startedAtMs,
+      endsAtMs: s.endsAtMs,
+      questions: s.activeExam.questions,
+      drafts: stringDrafts,
+      scores: numScores,
+      exam: s.activeExam
+    };
+    writeSubjectSessionRaw(subject.id, payload, { allowPreview: true });
+  }, [subject.id]);
+
+  // Auto-save whenever draft state changes
   useEffect(() => {
-    if (phase !== 'active' || !activeExam || activeExam.durationSec <= 0) return;
+    if (phase === 'active' || phase === 'grading') {
+      flushDraft();
+    }
+  }, [phase, activeExam, drafts, scores, examInstanceId, startedAtMs, endsAtMs, flushDraft]);
+
+  // Flush on pagehide / visibilitychange / beforeunload / unmount
+  useEffect(() => {
+    const onFlush = () => flushDraft();
+    const onVis = () => {
+      if (document.visibilityState === 'hidden') flushDraft();
+    };
+    window.addEventListener('beforeunload', onFlush);
+    window.addEventListener('pagehide', onFlush);
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      window.removeEventListener('beforeunload', onFlush);
+      window.removeEventListener('pagehide', onFlush);
+      document.removeEventListener('visibilitychange', onVis);
+      flushDraft();
+    };
+  }, [flushDraft]);
+
+  // Wall-clock countdown timer
+  useEffect(() => {
+    if (phase !== 'active' || !activeExam || activeExam.durationSec <= 0 || !endsAtMs) return;
+    const syncClock = () => {
+      const rem = computeRemainingSec(endsAtMs);
+      setRemainingSec((prev) => (prev === rem ? prev : rem));
+      if (rem <= 0) {
+        setPhase('grading');
+        showToast('Hết giờ làm bài! Chuyển sang chế độ tự chấm điểm.');
+        return true;
+      }
+      return false;
+    };
+    if (syncClock()) return;
     const id = window.setInterval(() => {
-      setRemainingSec((r) => {
-        if (r <= 1) {
-          window.clearInterval(id);
-          setPhase('grading');
-          return 0;
-        }
-        return r - 1;
-      });
+      if (syncClock()) window.clearInterval(id);
     }, 1000);
+    const onVis = () => { if (document.visibilityState === 'visible') syncClock(); };
+    const onFocus = () => syncClock();
+    document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('focus', onFocus);
     const unreg = registerTimerStopper(() => window.clearInterval(id));
-    return () => { window.clearInterval(id); unreg(); };
-  }, [phase, activeExam]);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('focus', onFocus);
+      unreg();
+    };
+  }, [phase, activeExam, endsAtMs, showToast]);
 
   const startExam = (bp: EssayExamBlueprint) => {
     const withCode: EssayExamBlueprint = { ...bp, examCode: generateExamCode() };
+    const clock = createExamClock(withCode.durationSec);
     setActiveExam(withCode);
+    setExamInstanceId(createExamInstanceId(subject.id));
+    setStartedAtMs(clock.startedAtMs);
+    setEndsAtMs(clock.endsAtMs);
     setRemainingSec(withCode.durationSec);
     setDrafts({});
     setScores({});
     setPhase('active');
+    bumpStateVersion();
     showToast(`Bắt đầu ${withCode.title}`);
   };
 
@@ -75,18 +230,47 @@ export const EssayExamView: React.FC<EssayExamViewProps> = ({ subject, bank, onU
   };
 
   const saveGraded = () => {
-    if (!activeExam) return;
+    if (!activeExam || savedInstanceRef.current.has(examInstanceId)) return;
+    savedInstanceRef.current.add(examInstanceId);
     const total = Object.values(scores).reduce((s, v) => s + Number(v || 0), 0);
+    const elapsedSec = computeElapsedSec(activeExam.durationSec, startedAtMs, remainingSec);
     onUpdateState((prev) => ({
       ...prev,
       examHistory: [
-        { date: new Date().toISOString(), title: activeExam.title, score: Math.round(total * 100) / 100 },
+        {
+          date: new Date().toISOString(),
+          title: activeExam.title,
+          examCode: activeExam.examCode,
+          score: Math.round(total * 100) / 100,
+          durationSec: elapsedSec
+        },
         ...(prev.examHistory || [])
       ].slice(0, 60)
     }));
+    clearSubjectSession(subject.id);
+    bumpStateVersion();
     showToast(`Đã lưu điểm tự chấm: ${total.toFixed(2).replace('.', ',')}đ`);
     setPhase('setup');
     setActiveExam(null);
+    setEndsAtMs(null);
+    setStartedAtMs(null);
+  };
+
+  const discardDraft = () => {
+    openConfirmModal({
+      title: 'Hủy bài thi đang làm?',
+      message: 'Toàn bộ dàn ý đang nhập cho đề này sẽ bị xóa.',
+      confirmLabel: 'Hủy đề này',
+      onConfirm: () => {
+        savedInstanceRef.current.add(examInstanceId);
+        clearSubjectSession(subject.id);
+        bumpStateVersion();
+        setPhase('setup');
+        setActiveExam(null);
+        setEndsAtMs(null);
+        setStartedAtMs(null);
+      }
+    });
   };
 
   if (phase === 'setup' || !activeExam) {
@@ -160,11 +344,30 @@ export const EssayExamView: React.FC<EssayExamViewProps> = ({ subject, bank, onU
     <div id="essayExamRoot" className="essay-view-root">
       <div className="exam-topbar">
         <div className="exam-topbar-row">
-          <div className="exam-timer-box">
+          <div className={`exam-timer-box${phase === 'active' && activeExam.durationSec > 0 && remainingSec <= 300 ? ' warning' : ''}`}>
             <span className="timer-label">{phase === 'active' ? 'Thời gian còn lại' : 'Chế độ tự chấm'}</span>
             <strong className="timer-value">{activeExam.durationSec > 0 ? formatEssayTimer(remainingSec) : 'Tự do'}</strong>
           </div>
           <div className="exam-top-actions">
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => {
+                flushDraft();
+                bumpStateVersion();
+                showToast(
+                  phase === 'active' && activeExam.durationSec > 0
+                    ? 'Đã lưu nháp. Lưu ý: đồng hồ thi vẫn tiếp tục chạy.'
+                    : 'Đã lưu nháp bài thi tự luận.'
+                );
+                navigateHash(`#/${subject.id}`);
+              }}
+            >
+              Tạm thoát
+            </button>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={discardDraft}>
+              Hủy đề
+            </button>
             <button type="button" className="btn btn-secondary" onClick={() => openPrint(activeExam)}>In / Xuất PDF</button>
             {phase === 'active' ? (
               <button type="button" className="btn btn-danger" onClick={() => setPhase('grading')}>Hoàn thành &amp; Tự chấm</button>

@@ -5,7 +5,8 @@ import React from 'react';
 import { useApp } from '../../app/AppContext';
 import { MathText } from '../../components/MathText';
 import { SubjectProgressDiorama } from '../../components/SubjectProgressDiorama';
-import { computeMathProofSummary } from './math-proof-logic';
+import { readSubjectSessionRaw } from '../../services/storage-service';
+import { computeMathProofSummary, type MathProofExamDraft } from './math-proof-logic';
 import type { MathProofBank, MathProofSubjectState, SubjectMeta } from '../../types/schema';
 
 export type PillarId = 'concepts' | 'algorithms' | 'examples' | 'calc' | 'proof';
@@ -16,8 +17,10 @@ export const MathProofDashboard: React.FC<{
   state: MathProofSubjectState;
   onOpenPillar: (pillar: PillarId, chapter?: number | 'all') => void;
 }> = ({ subject, bank, state, onOpenPillar }) => {
-  const { navigateHash } = useApp();
-  const sum = computeMathProofSummary(subject, bank, state);
+  const { navigateHash, stateVersion } = useApp();
+  void stateVersion;
+  const draft = readSubjectSessionRaw(subject.id) as MathProofExamDraft | null;
+  const sum = computeMathProofSummary(subject, bank, state, draft);
   const pct = sum.totalItems ? Math.round((sum.masteredTotal / sum.totalItems) * 100) : 0;
 
   const pillars: Array<{ id: PillarId; title: string; count: number; done: number }> = [
@@ -30,6 +33,19 @@ export const MathProofDashboard: React.FC<{
 
   return (
     <div id="essayDashboardRoot" className="mp-view-root">
+      {sum.draftLabel ? (
+        <div className="resume-banner" id="resumeSessionBanner">
+          <div className="resume-banner-info">
+            <strong>{sum.draftLabel}</strong>
+            <span className="muted">Nháp bài thi và Rubric đã được tự động lưu.</span>
+          </div>
+          <div className="resume-banner-actions">
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => navigateHash(`#/${subject.id}/exam`)}>
+              Tiếp tục ngay →
+            </button>
+          </div>
+        </div>
+      ) : null}
       <div className="hero-card">
         <div className="hero-left">
           <div className="hero-meta-row">
