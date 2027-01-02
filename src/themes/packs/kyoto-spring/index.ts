@@ -16,11 +16,9 @@ import kyotoHeroDarkUrl from './assets/kyoto-hero-dark.webp';
 import {
   createFooterDiorama,
   createKyotoDarkHeroLayers,
-  createKyotoHeroCardArt,
   createKyotoLightHeroLayers,
   createKyotoResumeArt,
   createKyotoSubjectScene,
-  createKyotoTopicArt,
   createLogoOrnament,
   createPageBackdrop,
   createSubjectCardHanko,
@@ -211,19 +209,9 @@ function decorateSubjectCards(): void {
 }
 
 function decorateDashboardBlocks(): void {
-  document.querySelectorAll('.hero-card').forEach((card) => {
-    if (!card.querySelector(':scope > .kyoto-block-art')) {
-      card.insertBefore(createKyotoHeroCardArt(), card.firstChild);
-    }
-  });
-  document.querySelectorAll('.resume-banner, .resume-session-banner').forEach((banner) => {
+  document.querySelectorAll('#view-practice .resume-session-banner').forEach((banner) => {
     if (!banner.querySelector(':scope > .kyoto-block-art')) {
       banner.insertBefore(createKyotoResumeArt(), banner.firstChild);
-    }
-  });
-  document.querySelectorAll('.topic-card').forEach((card, idx) => {
-    if (!card.querySelector(':scope > .kyoto-block-art')) {
-      card.insertBefore(createKyotoTopicArt(idx), card.firstChild);
     }
   });
 }

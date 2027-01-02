@@ -1,0 +1,849 @@
+/* ==========================================================================
+   Zincate Overview Decorative Layer System (Rich 5-Layer Architecture v2)
+   - Scope: ONLY #view-dashboard under xmas, atmo, kyoto (Light & Dark).
+   - Zero layout/grid/flex/padding mutations. Zero `!important`.
+   - Zero `transition: all`. Zero `background-color` transitions on surfaces.
+   - Zero `overflow: hidden` on main cards (clipping happens on ::before / ::after).
+   - Every decorative pseudo-element enforces `pointer-events: none; user-select: none;`.
+   - 5 Layers:
+       1. Surface Layer (multi-stop gradient + refraction + controlled glass)
+       2. Texture / Pattern Layer (visible fine SVG motif + grain + bottom horizon)
+       3. Lighting & Rim Layer (sculpted repeating top crown + inner bevel + shadows)
+       4. Border & Ornament Layer (multi-zone visible SVG focal art + 3 rotating
+          topic-card vignettes + panel heading crests + Tier 3 micro-emblems)
+       5. Content Protection Layer (children z-index: 2 + subtle left readability scrim)
+   ========================================================================== */
+
+@keyframes ovTier1Breath {
+  0%, 100% { opacity: var(--ov-breath-min, 0.86); }
+  50% { opacity: var(--ov-breath-max, 1); }
+}
+
+/* --------------------------------------------------------------------------
+   BASE DEFAULTS (Overridden per theme × mode in xmas/atmo/kyoto overview CSS)
+   -------------------------------------------------------------------------- */
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard {
+  --ov-glass-blur: 10px;
+  --ov-breath-min: 0.86;
+  --ov-breath-max: 1;
+
+  --ov-text: var(--text);
+  --ov-text-2: var(--text-2);
+  --ov-muted: var(--muted);
+  --ov-eyebrow: var(--primary-text);
+  --ov-accent: var(--primary);
+  --ov-accent-2: var(--accent);
+
+  --ov-t1-color: var(--surface);
+  --ov-t1-scrim: linear-gradient(96deg, rgba(255, 255, 255, 0.55) 0%, transparent 62%);
+  --ov-hero-bg: none;
+  --ov-resume-bg: none;
+  --ov-diorama-bg: none;
+  --ov-t1-border: var(--border);
+  --ov-t1-border-hover: var(--border-strong);
+  --ov-t1-shadow: var(--shadow-card);
+  --ov-t1-shadow-hover: var(--shadow-card);
+
+  /* Tier 1 sculpted crown, bottom horizon & repeating texture */
+  --ov-t1-crown: none;
+  --ov-t1-crown-size: 220px 18px;
+  --ov-t1-horizon: none;
+  --ov-t1-horizon-h: 54px;
+  --ov-t1-texture: none;
+  --ov-t1-texture-size: 96px 96px;
+  --ov-t1-texture-opacity: 1;
+
+  /* Tier 1 multi-zone focal art (placed in OPEN areas away from .hero-stats & CTA) */
+  --ov-hero-ornament: none, none;
+  --ov-hero-ornament-size: 200px 118px, 240px 84px;
+  --ov-hero-ornament-pos: 55% top, left bottom;
+  --ov-resume-ornament: none, none;
+  --ov-resume-ornament-size: 190px 76px, 140px 52px;
+  --ov-resume-ornament-pos: 72% center, left bottom;
+  --ov-diorama-ornament: none, none;
+  --ov-diorama-ornament-size: 190px 88px, 150px 88px;
+  --ov-diorama-ornament-pos: right top, left bottom;
+  --ov-t1-ornament-opacity: 0.92;
+
+  /* Tier 2 — Topic Cards & Panels */
+  --ov-t2-color: var(--surface);
+  --ov-t2-bg: none;
+  --ov-t2-border: var(--border);
+  --ov-t2-border-hover: var(--border-strong);
+  --ov-t2-shadow: var(--shadow-card);
+  --ov-t2-shadow-hover: var(--shadow-card);
+  --ov-t2-crown: none;
+  --ov-t2-crown-size: 220px 12px;
+  --ov-panel-crown: var(--ov-t2-crown);
+  --ov-panel-crown-size: 220px 12px;
+  --ov-t2-texture: none;
+  --ov-t2-texture-size: 72px 72px;
+  --ov-t2-bar-mid: var(--ov-accent);
+  --ov-t2-bar-end: transparent;
+
+  /* 3 Rotating CSS-only Topic-Card Vignettes + subtle lower edge motif */
+  --ov-t2-ornament-a: none;
+  --ov-t2-ornament-b: none;
+  --ov-t2-ornament-c: none;
+  --ov-t2-horizon: none;
+  --ov-t2-ornament-size: 96px 84px;
+  --ov-t2-ornament-pos: right 8px top 44%;
+  --ov-t2-ornament-opacity: 0.72;
+  --ov-t2-ornament-hover-opacity: 0.95;
+
+  --ov-panel-ornament: none, none;
+  --ov-panel-ornament-size: 120px 62px, 110px 56px;
+  --ov-panel-ornament-pos: right top, left bottom;
+  --ov-panel-ornament-opacity: 0.62;
+  --ov-panel-emblem: none;
+  --ov-heading-rule: linear-gradient(90deg, var(--ov-accent) 0%, var(--ov-accent-2) 60%, transparent 100%);
+
+  /* Tier 3 — Ledger, Stat Tile, Progress Panel, Rows & Matrix Table */
+  --ov-ledger-bg: var(--border);
+  --ov-ledger-border: var(--border);
+  --ov-ledger-shadow: none;
+
+  --ov-t3-color: var(--surface-2);
+  --ov-t3-bg: none;
+  --ov-t3-hover-bg: var(--surface);
+  --ov-t3-border: var(--border);
+  --ov-t3-border-hover: var(--border-strong);
+  --ov-t3-shadow: none;
+  --ov-t3-top-highlight: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  --ov-t3-emblem: none;
+  --ov-t3-emblem-size: 18px 18px;
+  --ov-t3-emblem-opacity: 0.78;
+  --ov-nested-emblem: none;
+  --ov-nested-emblem-size: 14px 14px;
+  --ov-nested-emblem-opacity: 0.62;
+
+  --ov-progress-panel-bg: var(--ov-t3-color);
+  --ov-progress-panel-border: var(--ov-t3-border);
+  --ov-progress-panel-shadow: none;
+  --ov-progress-rail: rgba(128, 128, 128, 0.22);
+
+  --ov-row-bg: var(--ov-t3-color);
+  --ov-row-hover-bg: var(--ov-t3-hover-bg);
+  --ov-row-border: var(--ov-t3-border);
+  --ov-row-accent: var(--ov-accent);
+
+  --ov-table-wrap-bg: var(--ov-t3-color);
+  --ov-table-wrap-border: var(--ov-t3-border);
+  --ov-table-accent-top: var(--ov-accent);
+  --ov-table-head-bg: var(--surface-2);
+  --ov-table-head-text: var(--text);
+  --ov-table-head-rule: var(--ov-accent);
+  --ov-table-foot-bg: var(--surface-2);
+  --ov-table-row-hover: var(--surface);
+  --ov-table-border: var(--border);
+
+  --ov-chip-bg: var(--surface-2);
+  --ov-chip-border: var(--border);
+  --ov-chip-text: var(--text-2);
+
+  --ov-badge-bg: var(--primary-soft);
+  --ov-badge-border: var(--border-strong);
+  --ov-badge-text: var(--primary-text);
+
+  --ov-cta-inset: inset 0 1px 0 rgba(255, 255, 255, 0.56);
+  --ov-focus-ring: var(--focus-ring);
+}
+
+/* --------------------------------------------------------------------------
+   CONTENT PROTECTION & SHARED PSEUDO-ELEMENT HYGIENE
+   -------------------------------------------------------------------------- */
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel {
+  position: relative;
+  overflow: visible;
+  background-clip: padding-box;
+  isolation: isolate;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner::before,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card::before,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner::before,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card::before,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel::before,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .stat-tile::before,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .stat-tile::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-progress-panel::before,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-progress-panel::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .history-row::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .misc-diagnosis-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner > *,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card > *,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner > *,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card > *,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Guarantee tooltips inside SubjectProgressDiorama always render above siblings */
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner .diorama-main {
+  position: relative;
+  z-index: 3;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner .diorama-node:hover,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner .diorama-node:focus-visible {
+  z-index: 20;
+}
+
+/* --------------------------------------------------------------------------
+   TIER 1 — .resume-banner, .hero-card, .subject-diorama-banner
+   -------------------------------------------------------------------------- */
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner {
+  border-color: var(--ov-t1-border);
+  box-shadow: var(--ov-t1-shadow);
+  color: var(--ov-text);
+  -webkit-backdrop-filter: blur(var(--ov-glass-blur)) saturate(1.14);
+  backdrop-filter: blur(var(--ov-glass-blur)) saturate(1.14);
+  transition: border-color 220ms ease, box-shadow 240ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner {
+  border-radius: 14px;
+  border-width: 1px;
+  border-style: solid;
+  border-left-width: 1px;
+  background-color: var(--ov-t1-color);
+  background-image: var(--ov-t1-scrim), var(--ov-resume-bg);
+  background-size: 100% 100%, 100% 100%;
+  background-repeat: no-repeat, no-repeat;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card {
+  border-radius: 16px;
+  border-width: 1px;
+  border-style: solid;
+  border-top-width: 1px;
+  border-left-width: 1px;
+  background-color: var(--ov-t1-color);
+  background-image: var(--ov-t1-scrim), var(--ov-hero-bg);
+  background-size: 100% 100%, 100% 100%;
+  background-repeat: no-repeat, no-repeat;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner {
+  border-radius: 16px;
+  border-width: 1px;
+  border-style: solid;
+  background-color: var(--ov-t1-color);
+  background-image: var(--ov-t1-scrim), var(--ov-diorama-bg);
+  background-size: 100% 100%, 100% 100%;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* Tier 1 Layer 2 + 3: Sculpted Repeating Top Crown + Horizon + Texture */
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner::before,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card::before,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner::before {
+  z-index: 0;
+  opacity: var(--ov-t1-texture-opacity);
+  background-image: var(--ov-t1-crown), var(--ov-t1-horizon), var(--ov-t1-texture);
+  background-repeat: repeat-x, no-repeat, repeat;
+  background-position: top left, bottom center, center;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card::before {
+  background-size: 220px 18px, 100% var(--ov-t1-horizon-h, 54px), var(--ov-t1-texture-size);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner::before {
+  background-size: 220px 14px, 100% 42px, var(--ov-t1-texture-size);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner::before {
+  background-size: 220px 11px, 100% 28px, var(--ov-t1-texture-size);
+}
+
+/* Tier 1 Layer 4: Multi-Zone Signature Focal Art in OPEN visible zones */
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner::after {
+  z-index: 1;
+  opacity: var(--ov-t1-ornament-opacity);
+  background-repeat: no-repeat, no-repeat;
+  transition: opacity 260ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card::after {
+  background-image: var(--ov-hero-ornament);
+  background-size: var(--ov-hero-ornament-size);
+  background-position: var(--ov-hero-ornament-pos);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner::after {
+  background-image: var(--ov-resume-ornament);
+  background-size: var(--ov-resume-ornament-size);
+  background-position: var(--ov-resume-ornament-pos);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner::after {
+  background-image: var(--ov-diorama-ornament);
+  background-size: var(--ov-diorama-ornament-size);
+  background-position: var(--ov-diorama-ornament-pos);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner:hover,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card:hover,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner:hover {
+  border-color: var(--ov-t1-border-hover);
+  box-shadow: var(--ov-t1-shadow-hover);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-eyebrow {
+  color: var(--ov-eyebrow);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner-info .muted {
+  color: var(--ov-text-2);
+}
+
+/* --------------------------------------------------------------------------
+   TIER 2 — .topic-card (.topic-card-v2) & .panel (.dashboard-bottom, psychometrics)
+   -------------------------------------------------------------------------- */
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card.topic-card-v2,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel.psychometrics-panel {
+  border-radius: 14px;
+  border: 1px solid var(--ov-t2-border);
+  background-color: var(--ov-t2-color);
+  background-image: var(--ov-t2-bg);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: var(--ov-t2-shadow);
+  color: var(--ov-text);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 220ms ease;
+}
+
+/* Override quiz-workspace.css 110px ::before clash on .topic-card-v2 cleanly */
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card::before,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card.topic-card-v2::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: auto;
+  z-index: 0;
+  opacity: 1;
+  background-image:
+    linear-gradient(90deg, var(--topic-bar, var(--ov-accent)) 0%, var(--ov-t2-bar-mid) 56%, var(--ov-t2-bar-end) 100%),
+    var(--ov-t2-crown),
+    radial-gradient(ellipse 70% 42% at 12% 0%, color-mix(in srgb, var(--topic-bar, var(--ov-accent)) 14%, transparent), transparent 74%),
+    var(--ov-t2-texture);
+  background-size: 100% 3px, var(--ov-t2-crown-size), 100% 100%, var(--ov-t2-texture-size);
+  background-position: top left, top left, top left, center;
+  background-repeat: no-repeat, repeat-x, no-repeat, repeat;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel::before,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel.psychometrics-panel::before {
+  z-index: 0;
+  opacity: 1;
+  background-image:
+    var(--ov-panel-crown),
+    var(--ov-t2-texture);
+  background-size: var(--ov-panel-crown-size), var(--ov-t2-texture-size);
+  background-position: top left, center;
+  background-repeat: repeat-x, repeat;
+}
+
+/* Tier 2 Layer 4: 3 Rotating Vignettes in Open Right Mid-Zone + Bottom Horizon */
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card.topic-card-v2::after {
+  z-index: 1;
+  opacity: var(--ov-t2-ornament-opacity);
+  background-image: var(--ov-t2-ornament-a), var(--ov-t2-horizon);
+  background-size: var(--ov-t2-ornament-size), 100% 34px;
+  background-position: var(--ov-t2-ornament-pos), left bottom;
+  background-repeat: no-repeat, no-repeat;
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card:nth-child(3n+2)::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card.topic-card-v2:nth-child(3n+2)::after {
+  background-image: var(--ov-t2-ornament-b), var(--ov-t2-horizon);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card:nth-child(3n+3)::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card.topic-card-v2:nth-child(3n+3)::after {
+  background-image: var(--ov-t2-ornament-c), var(--ov-t2-horizon);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel.psychometrics-panel::after {
+  z-index: 1;
+  opacity: var(--ov-panel-ornament-opacity);
+  background-image: var(--ov-panel-ornament);
+  background-size: var(--ov-panel-ornament-size);
+  background-position: var(--ov-panel-ornament-pos);
+  background-repeat: no-repeat, no-repeat;
+  transition: opacity 220ms ease;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card:hover,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card.topic-card-v2:hover {
+  transform: translateY(-2px);
+  border-color: var(--ov-t2-border-hover);
+  box-shadow: var(--ov-t2-shadow-hover);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card:hover::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card.topic-card-v2:hover::after {
+  opacity: var(--ov-t2-ornament-hover-opacity);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel:hover,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel.psychometrics-panel:hover {
+  border-color: var(--ov-t2-border-hover);
+  box-shadow: var(--ov-t2-shadow-hover);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel:hover::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel.psychometrics-panel:hover::after {
+  opacity: 0.88;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel-header {
+  border-bottom-color: var(--ov-table-border);
+}
+
+/* Themed micro-crest beside every panel title & subtle rule after section h2 */
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel-header h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel-header h3::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  background-image: var(--ov-panel-emblem);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .section-header h2::after {
+  content: "";
+  display: inline-block;
+  width: 42px;
+  height: 2px;
+  margin-left: 2px;
+  border-radius: 999px;
+  background: var(--ov-heading-rule);
+  opacity: 0.72;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   TIER 3 & NESTED — .hero-stats, .stat-tile, .topic-progress-panel, rows, table
+   -------------------------------------------------------------------------- */
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-stats#dashboardStats {
+  border-radius: 13px;
+  border: 1px solid var(--ov-ledger-border);
+  background: var(--ov-ledger-bg);
+  box-shadow: var(--ov-ledger-shadow);
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(8px) saturate(1.08);
+  backdrop-filter: blur(8px) saturate(1.08);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .stat-tile {
+  position: relative;
+  background-color: var(--ov-t3-color);
+  background-image: var(--ov-t3-bg);
+  box-shadow: var(--ov-t3-shadow);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .stat-tile::before {
+  top: 0;
+  bottom: auto;
+  height: 2px;
+  z-index: 1;
+  background: var(--ov-t3-top-highlight);
+  opacity: 0.72;
+  transition: opacity 180ms ease;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .stat-tile::after {
+  top: auto;
+  left: auto;
+  right: 8px;
+  bottom: 8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 0;
+  z-index: 1;
+  opacity: var(--ov-t3-emblem-opacity);
+  background-image: var(--ov-t3-emblem);
+  background-size: var(--ov-t3-emblem-size);
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .stat-tile:hover {
+  background-color: var(--ov-t3-hover-bg);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .stat-tile:hover::before {
+  opacity: 1;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .stat-tile:hover::after {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .stat-tile > * {
+  position: relative;
+  z-index: 2;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .stat-tile .stat-label {
+  color: var(--ov-text-2);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .stat-tile .stat-value {
+  color: var(--ov-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .stat-tile .stat-sub {
+  color: var(--ov-muted);
+}
+
+/* Nested .topic-progress-panel */
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-progress-panel {
+  position: relative;
+  background: var(--ov-progress-panel-bg);
+  border: 1px solid var(--ov-progress-panel-border);
+  box-shadow: var(--ov-progress-panel-shadow);
+  border-radius: 12px;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-progress-panel::before {
+  top: 0;
+  bottom: auto;
+  height: 1.5px;
+  z-index: 0;
+  background: var(--ov-t3-top-highlight);
+  opacity: 0.80;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-progress-panel::after {
+  top: auto;
+  left: auto;
+  right: 6px;
+  bottom: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  z-index: 0;
+  opacity: var(--ov-nested-emblem-opacity);
+  background-image: var(--ov-nested-emblem);
+  background-size: var(--ov-nested-emblem-size);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-progress-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-progress-track {
+  background: var(--ov-progress-rail);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-done-stat {
+  color: var(--ov-text-2);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-done-stat strong {
+  color: var(--ov-text);
+}
+
+/* Nested .history-row & .misc-diagnosis-row */
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .history-row,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .misc-diagnosis-row {
+  position: relative;
+  background: var(--ov-row-bg);
+  border: 1px solid var(--ov-row-border);
+  border-left: 3.5px solid var(--ov-row-accent);
+  border-radius: 10px;
+  color: var(--ov-text);
+  box-shadow: var(--ov-t3-shadow);
+  transition: border-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .history-row::after,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .misc-diagnosis-row::after {
+  top: auto;
+  left: auto;
+  right: 6px;
+  bottom: 5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  z-index: 0;
+  opacity: var(--ov-nested-emblem-opacity);
+  background-image: var(--ov-nested-emblem);
+  background-size: var(--ov-nested-emblem-size);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .history-row > *,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .misc-diagnosis-row > * {
+  position: relative;
+  z-index: 1;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .history-row:hover,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .misc-diagnosis-row:hover {
+  background: var(--ov-row-hover-bg);
+  border-color: var(--ov-t3-border-hover);
+  border-left-color: var(--ov-row-accent);
+  transform: translateX(2px);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .history-row .muted {
+  color: var(--ov-text-2);
+}
+
+/* Nested .data-table-wrap & table.data-table */
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .data-table-wrap {
+  background: var(--ov-table-wrap-bg);
+  border: 1px solid var(--ov-table-wrap-border);
+  border-top: 2.5px solid var(--ov-table-accent-top);
+  border-radius: 11px;
+  box-shadow: var(--ov-t3-shadow);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .data-table th,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .data-table td {
+  border-bottom-color: var(--ov-table-border);
+  color: var(--ov-text);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .data-table thead th {
+  background: var(--ov-table-head-bg);
+  color: var(--ov-table-head-text);
+  border-bottom: 1.5px solid var(--ov-table-head-rule);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .data-table tbody tr {
+  transition: opacity 160ms ease;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .data-table tbody tr:hover {
+  background: var(--ov-table-row-hover);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .data-table tfoot th {
+  background: var(--ov-table-foot-bg);
+  color: var(--ov-text);
+  border-bottom: none;
+  border-top: 2px solid var(--ov-table-head-rule);
+}
+
+/* --------------------------------------------------------------------------
+   SYNCED MICRO-ELEMENTS (badges, chips, pills, topic buttons, section title)
+   -------------------------------------------------------------------------- */
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-code,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-index,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-sub-chip,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .pill.pill-neutral,
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .misc-tag-pill {
+  background: var(--ov-chip-bg);
+  border: 1px solid var(--ov-chip-border);
+  color: var(--ov-chip-text);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-exam-badge {
+  background: var(--ov-badge-bg);
+  border: 1px solid var(--ov-badge-border);
+  color: var(--ov-badge-text);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-cta-primary {
+  box-shadow: var(--ov-cta-inset);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-cta-wrong {
+  background: var(--ov-chip-bg);
+  border-color: var(--ov-t3-border-hover);
+  color: var(--ov-text);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-cta-wrong:hover {
+  background: var(--ov-t3-hover-bg);
+  border-color: var(--ov-accent);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-acc-pill.is-idle {
+  background: var(--ov-chip-bg);
+  border-color: var(--ov-chip-border);
+  color: var(--ov-muted);
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .progress-track {
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .section-header h2 {
+  color: var(--ov-text);
+}
+
+/* --------------------------------------------------------------------------
+   AMBIENT TIER 1 MOTION (Transform / Opacity ONLY — full mode & non-quiet)
+   -------------------------------------------------------------------------- */
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet):not(.zincate-focus-mode) #view-dashboard .hero-card::after,
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet):not(.zincate-focus-mode) #view-dashboard .resume-banner::after,
+body.atmo-active.atmo-mode-full:not(.atmo-study-quiet):not(.zincate-focus-mode) #view-dashboard .hero-card::after,
+body.atmo-active.atmo-mode-full:not(.atmo-study-quiet):not(.zincate-focus-mode) #view-dashboard .resume-banner::after,
+body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet):not(.zincate-focus-mode) #view-dashboard .hero-card::after,
+body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet):not(.zincate-focus-mode) #view-dashboard .resume-banner::after {
+  animation: ovTier1Breath 9.4s ease-in-out infinite;
+}
+
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet):not(.zincate-focus-mode) #view-dashboard .subject-diorama-banner::after,
+body.atmo-active.atmo-mode-full:not(.atmo-study-quiet):not(.zincate-focus-mode) #view-dashboard .subject-diorama-banner::after,
+body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet):not(.zincate-focus-mode) #view-dashboard .subject-diorama-banner::after {
+  animation: ovTier1Breath 11.2s ease-in-out -3.1s infinite;
+}
+
+/* Freeze animations under static, quiet, focus, or reduced-motion */
+body:is(.xmas-mode-static, .atmo-mode-static, .kyoto-mode-static, .xmas-study-quiet, .atmo-study-quiet, .kyoto-study-quiet, .zincate-focus-mode) #view-dashboard .hero-card::after,
+body:is(.xmas-mode-static, .atmo-mode-static, .kyoto-mode-static, .xmas-study-quiet, .atmo-study-quiet, .kyoto-study-quiet, .zincate-focus-mode) #view-dashboard .resume-banner::after,
+body:is(.xmas-mode-static, .atmo-mode-static, .kyoto-mode-static, .xmas-study-quiet, .atmo-study-quiet, .kyoto-study-quiet, .zincate-focus-mode) #view-dashboard .subject-diorama-banner::after,
+html.motion-reduced body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card::after,
+html.motion-reduced body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner::after,
+html.motion-reduced body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner::after {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card::after,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner::after,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner::after {
+    animation: none;
+  }
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .stat-tile,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .history-row,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .misc-diagnosis-row {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE PERFORMANCE & CLEARANCE
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-stats#dashboardStats {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (max-width: 640px) {
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card::before {
+    background-size: 180px 13px, 100% 34px, var(--ov-t1-texture-size);
+  }
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card::before,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card.topic-card-v2::before {
+    background-size: 100% 3px, 180px 9px, 100% 100%, var(--ov-t2-texture-size);
+  }
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card::after {
+    opacity: 0.42;
+    background-size: 120px 72px, 132px 48px;
+    background-position: right top, left bottom;
+  }
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner::after,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner::after {
+    opacity: 0.42;
+    background-size: 112px 58px, 100px 48px;
+  }
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card::after,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card.topic-card-v2::after {
+    background-image: var(--ov-t2-horizon);
+    background-size: 100% 24px;
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    opacity: 0.52;
+  }
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel::after {
+    display: none;
+  }
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .section-header h2::after {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PRINT SAFETY
+   -------------------------------------------------------------------------- */
+@media print {
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner::before,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .resume-banner::after,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card::before,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .hero-card::after,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner::before,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .subject-diorama-banner::after,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card::before,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-card::after,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel::before,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel::after,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .stat-tile::before,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .stat-tile::after,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-progress-panel::before,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .topic-progress-panel::after,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .history-row::after,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .misc-diagnosis-row::after,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .panel-header h3::before,
+  body:is(.theme-xmas, .atmo-active, .theme-kyoto) #view-dashboard .section-header h2::after {
+    display: none;
+  }
+}

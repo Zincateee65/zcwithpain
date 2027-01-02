@@ -200,56 +200,6 @@
     return prefix + (++_xmasBlockSeq) + '_';
   }
 
-  function namespaceXmasSvgIds(svg, prefix, stripFilters) {
-    if (!svg) return svg;
-    svg.removeAttribute('id');
-    var idNodes = svg.querySelectorAll('[id]');
-    var map = {};
-    for (var i = 0; i < idNodes.length; i++) {
-      var oldId = idNodes[i].getAttribute('id');
-      if (oldId) {
-        var newId = prefix + oldId;
-        map[oldId] = newId;
-        idNodes[i].setAttribute('id', newId);
-      }
-    }
-    var urlAttrs = ['fill', 'stroke', 'clip-path', 'mask', 'filter'];
-    var all = svg.querySelectorAll('*');
-    for (var j = 0; j < all.length; j++) {
-      var el = all[j];
-      for (var k = 0; k < urlAttrs.length; k++) {
-        var attr = urlAttrs[k];
-        var val = el.getAttribute(attr);
-        if (!val || val.indexOf('url(#') === -1) continue;
-        if (stripFilters && attr === 'filter') {
-          el.removeAttribute('filter');
-          continue;
-        }
-        var next = val.replace(/url\(#([^)]+)\)/g, function (m, ref) {
-          return map[ref] ? ('url(#' + map[ref] + ')') : m;
-        });
-        if (next !== val) el.setAttribute(attr, next);
-      }
-    }
-    return svg;
-  }
-
-  function prepXmasCardSceneSvg(svg, prefix, cls, viewBox) {
-    if (!svg) return null;
-    namespaceXmasSvgIds(svg, prefix, true);
-    svg.setAttribute('class', cls);
-    svg.setAttribute('viewBox', viewBox);
-    svg.setAttribute('preserveAspectRatio', 'xMaxYMax slice');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('focusable', 'false');
-    // Remove heavy animated sky actors from cropped card backdrop
-    var drop = svg.querySelectorAll('.xmas-sleigh-route, .xmas-bird-flock, .xmas-snow-shed');
-    for (var i = 0; i < drop.length; i++) {
-      if (drop[i].parentNode) drop[i].parentNode.removeChild(drop[i]);
-    }
-    return svg;
-  }
-
   function addXmasStar(parent, cx, cy, r, fill, cls) {
     var ir = r * 0.28;
     var attrs = {
@@ -279,86 +229,6 @@
       }));
     }
     parent.appendChild(g);
-  }
-
-  function createHeroCardArt() {
-    var uid = nextXmasBlockUid('xmasHc_');
-    var wrap = document.createElement('div');
-    wrap.className = 'xmas-block-art xmas-hero-art';
-    wrap.setAttribute('aria-hidden', 'true');
-
-    if (NS.scenes && typeof NS.scenes.createLightHeroSvg === 'function' && typeof NS.scenes.createDarkHeroSvg === 'function') {
-      try {
-        var ltScene = prepXmasCardSceneSvg(
-          NS.scenes.createLightHeroSvg(),
-          uid + 'lt_',
-          'xmas-decor-light xmas-card-scene-svg is-hero',
-          '560 12 720 340'
-        );
-        if (ltScene) wrap.appendChild(ltScene);
-      } catch (e) { /* keep fg art */ }
-      try {
-        var dkScene = prepXmasCardSceneSvg(
-          NS.scenes.createDarkHeroSvg(),
-          uid + 'dk_',
-          'xmas-decor-dark xmas-card-scene-svg is-hero',
-          '480 10 760 340'
-        );
-        if (dkScene) wrap.appendChild(dkScene);
-      } catch (e) { /* keep fg art */ }
-    }
-
-    // Crisp foreground festive bough + bauble (Light) & twinkling fairy-light garland (Dark)
-    var fg = svgEl('svg', {
-      'class': 'xmas-art-fg',
-      viewBox: '0 0 260 150',
-      preserveAspectRatio: 'xMaxYMin meet',
-      'aria-hidden': 'true',
-      focusable: 'false'
-    });
-    var defs = svgEl('defs');
-    var gGold = svgEl('radialGradient', { id: uid + 'bGold', cx: '50%', cy: '50%', r: '50%' });
-    gGold.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#fff3c4', 'stop-opacity': '0.96' }));
-    gGold.appendChild(svgEl('stop', { offset: '45%', 'stop-color': '#ffd166', 'stop-opacity': '0.36' }));
-    gGold.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#ffd166', 'stop-opacity': '0' }));
-    defs.appendChild(gGold);
-    fg.appendChild(defs);
-
-    var lt = svgEl('g', { 'class': 'xmas-decor-light' });
-    lt.appendChild(svgEl('path', { d: 'M260 4 Q196 14 134 48 M224 12 Q184 40 162 72 M198 20 Q160 18 128 12', fill: 'none', stroke: '#14563b', 'stroke-width': '2.1', 'stroke-linecap': 'round', opacity: '0.72' }));
-    lt.appendChild(svgEl('path', { d: 'M240 12 L222 30 M214 20 L196 38 M188 28 L170 46 M162 34 L144 50', fill: 'none', stroke: '#2d7a58', 'stroke-width': '1.3', 'stroke-linecap': 'round', opacity: '0.68' }));
-    // Gold ribbon bow + suspended ruby ornament
-    lt.appendChild(svgEl('path', { d: 'M198 18 C186 8 180 18 194 22 M198 18 C210 8 216 18 202 22', fill: '#d9a441', stroke: '#8c6216', 'stroke-width': '0.7' }));
-    lt.appendChild(svgEl('line', { x1: '198', y1: '22', x2: '198', y2: '56', stroke: '#c8912e', 'stroke-width': '1.1' }));
-    lt.appendChild(svgEl('circle', { cx: '198', cy: '68', r: '13', fill: '#c82534', stroke: '#780d18', 'stroke-width': '1.1', opacity: '0.92' }));
-    lt.appendChild(svgEl('circle', { cx: '194', cy: '63', r: '3.2', fill: '#ffd1d6', opacity: '0.68' }));
-    addXmasStar(lt, 198, 68, 5.4, '#f4ce74');
-    // Holly berry trio
-    lt.appendChild(svgEl('circle', { cx: '164', cy: '32', r: '3.4', fill: '#c82534' }));
-    lt.appendChild(svgEl('circle', { cx: '170', cy: '37', r: '2.9', fill: '#de3542' }));
-    lt.appendChild(svgEl('circle', { cx: '161', cy: '39', r: '2.7', fill: '#a81e2a' }));
-    addMiniSnowflake(lt, 118, 28, 7, '#88b5d8', 0.48);
-    fg.appendChild(lt);
-
-    var dk = svgEl('g', { 'class': 'xmas-decor-dark' });
-    dk.appendChild(svgEl('path', { d: 'M260 4 Q196 14 134 48 M224 12 Q184 40 162 72', fill: 'none', stroke: '#8dc0e8', 'stroke-width': '1.7', 'stroke-linecap': 'round', opacity: '0.56' }));
-    // Draped golden fairy-light garland
-    dk.appendChild(svgEl('path', { d: 'M88 4 Q138 30 184 12 Q222 34 260 12', fill: 'none', stroke: '#f2c45a', 'stroke-width': '1.0', opacity: '0.64' }));
-    var bulbs = [[116, 17, '#ffd166', 'f1'], [148, 21, '#ff7a85', 'f2'], [184, 12, '#ffd166', 'f3'], [216, 22, '#76f2b4', 'f1'], [246, 17, '#ffd166', 'f2']];
-    for (var bi = 0; bi < bulbs.length; bi++) {
-      var b = bulbs[bi];
-      dk.appendChild(svgEl('circle', { cx: b[0], cy: b[1], r: '9.5', fill: 'url(#' + uid + 'bGold)', 'class': 'xmas-bulb-twinkle ' + b[3] }));
-      dk.appendChild(svgEl('circle', { cx: b[0], cy: b[1], r: '2.8', fill: b[2], 'class': 'xmas-bulb-twinkle ' + b[3] }));
-    }
-    dk.appendChild(svgEl('line', { x1: '198', y1: '18', x2: '198', y2: '54', stroke: '#f2c45a', 'stroke-width': '1.1' }));
-    dk.appendChild(svgEl('circle', { cx: '198', cy: '66', r: '20', fill: 'url(#' + uid + 'bGold)', opacity: '0.52' }));
-    dk.appendChild(svgEl('circle', { cx: '198', cy: '66', r: '12.5', fill: '#9e1b24', stroke: '#f2c45a', 'stroke-width': '1.2' }));
-    addXmasStar(dk, 198, 66, 6.2, '#ffe49c', 'xmas-star-glint');
-    addMiniSnowflake(dk, 128, 64, 7.5, '#b8dcf8', 0.42);
-    fg.appendChild(dk);
-
-    wrap.appendChild(fg);
-    return wrap;
   }
 
   function createResumeBannerArt() {
@@ -413,77 +283,6 @@
     addXmasStar(dk, 676, 46, 7.0, '#ffe49c', 'xmas-star-glint');
     addXmasStar(dk, 636, 62, 4.4, '#ffd166');
     svg.appendChild(dk);
-
-    wrap.appendChild(svg);
-    return wrap;
-  }
-
-  function createTopicCardArt(idx) {
-    var variant = ((idx % 6) + 6) % 6;
-    var uid = nextXmasBlockUid('xmasTp_');
-    var wrap = document.createElement('div');
-    wrap.className = 'xmas-block-art xmas-topic-art';
-    wrap.setAttribute('data-vignette', String(variant));
-    wrap.setAttribute('aria-hidden', 'true');
-
-    var svg = svgEl('svg', {
-      'class': 'xmas-topic-svg',
-      viewBox: '0 0 110 110',
-      preserveAspectRatio: 'xMaxYMin meet',
-      'aria-hidden': 'true',
-      focusable: 'false'
-    });
-    var defs = svgEl('defs');
-    var gGlow = svgEl('radialGradient', { id: uid + 'gl', cx: '50%', cy: '50%', r: '50%' });
-    gGlow.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#fff4c8', 'stop-opacity': '0.9' }));
-    gGlow.appendChild(svgEl('stop', { offset: '50%', 'stop-color': '#ffd166', 'stop-opacity': '0.28' }));
-    gGlow.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#ffd166', 'stop-opacity': '0' }));
-    defs.appendChild(gGlow);
-    svg.appendChild(defs);
-
-    if (variant === 0) {
-      // 0: Evergreen Holly & Golden Bell
-      svg.appendChild(svgEl('path', { d: 'M76 26 C64 14 52 20 56 30 C64 30 70 28 76 26 Z', fill: '#14563b', opacity: '0.84' }));
-      svg.appendChild(svgEl('path', { d: 'M76 26 C88 14 100 20 96 30 C88 30 82 28 76 26 Z', fill: '#1e6e4d', opacity: '0.84' }));
-      svg.appendChild(svgEl('circle', { cx: '76', cy: '26', r: '3.2', fill: '#c82534' }));
-      svg.appendChild(svgEl('path', { d: 'M76 30 C65 30 62 42 60 52 H92 C90 42 87 30 76 30 Z', fill: '#e8b84f', stroke: '#8f6112', 'stroke-width': '1.0' }));
-      svg.appendChild(svgEl('circle', { cx: '76', cy: '55', r: '3.2', fill: '#9e1b24' }));
-    } else if (variant === 1) {
-      // 1: Snow-Capped Alpine Pines & Guiding Star
-      svg.appendChild(svgEl('circle', { cx: '76', cy: '18', r: '12', fill: 'url(#' + uid + 'gl)', 'class': 'xmas-star-glint' }));
-      addXmasStar(svg, 76, 18, 6.2, '#f2bf4a', 'xmas-star-glint');
-      svg.appendChild(svgEl('polygon', { points: '76,26 56,56 96,56', fill: '#14563b', opacity: '0.86' }));
-      svg.appendChild(svgEl('polygon', { points: '76,26 66,41 86,41', fill: '#f4f9ff', opacity: '0.88' }));
-      svg.appendChild(svgEl('polygon', { points: '92,36 78,60 106,60', fill: '#1a6b49', opacity: '0.72' }));
-    } else if (variant === 2) {
-      // 2: Ribbon-Wrapped Holiday Gift Box & Sparkles
-      svg.appendChild(svgEl('rect', { x: '62', y: '34', width: '28', height: '24', rx: '3', fill: '#c82534', stroke: '#780d18', 'stroke-width': '0.9' }));
-      svg.appendChild(svgEl('rect', { x: '73', y: '34', width: '6', height: '24', fill: '#f4ce74' }));
-      svg.appendChild(svgEl('rect', { x: '62', y: '43', width: '28', height: '5.5', fill: '#f4ce74' }));
-      svg.appendChild(svgEl('rect', { x: '59', y: '29', width: '34', height: '7', rx: '2', fill: '#de3542', stroke: '#780d18', 'stroke-width': '0.8' }));
-      svg.appendChild(svgEl('path', { d: 'M76 29 C68 20 62 24 72 29 M76 29 C84 20 90 24 80 29', fill: 'none', stroke: '#f4ce74', 'stroke-width': '2.4', 'stroke-linecap': 'round' }));
-      addXmasStar(svg, 52, 24, 4.4, '#f4ce74', 'xmas-star-glint');
-    } else if (variant === 3) {
-      // 3: Nordic 6-Point Frost Snowflake & Icicle
-      svg.appendChild(svgEl('circle', { cx: '76', cy: '36', r: '18', fill: 'url(#' + uid + 'gl)', opacity: '0.28' }));
-      addMiniSnowflake(svg, 76, 36, 17, '#9ec4e8', 0.88);
-      addMiniSnowflake(svg, 52, 22, 7.5, '#b8dcf8', 0.68);
-      svg.appendChild(svgEl('circle', { cx: '76', cy: '36', r: '3.0', fill: '#c82534' }));
-    } else if (variant === 4) {
-      // 4: Striped Candy Cane & Pine Sprig Bow
-      svg.appendChild(svgEl('path', { d: 'M68 32 C68 20 82 20 82 30 V58', fill: 'none', stroke: '#ffffff', 'stroke-width': '8', 'stroke-linecap': 'round' }));
-      svg.appendChild(svgEl('path', { d: 'M68 32 C68 20 82 20 82 30 V58', fill: 'none', stroke: '#9ab2c9', 'stroke-width': '9', 'stroke-linecap': 'round', opacity: '0.28' }));
-      svg.appendChild(svgEl('path', { d: 'M68 32 C68 20 82 20 82 30 V58', fill: 'none', stroke: '#ffffff', 'stroke-width': '7.6', 'stroke-linecap': 'round' }));
-      svg.appendChild(svgEl('path', { d: 'M66 28 L72 24 M74 21 L80 26 M78 34 L86 30 M78 44 L86 40 M78 53 L86 49', stroke: '#c82534', 'stroke-width': '3.0', 'stroke-linecap': 'round' }));
-      svg.appendChild(svgEl('path', { d: 'M75 23 C68 17 64 21 71 25 M75 23 C82 17 86 21 79 25', fill: '#14563b' }));
-    } else {
-      // 5: Cozy Holiday Storm Lantern with Warm Candlelight
-      svg.appendChild(svgEl('circle', { cx: '76', cy: '40', r: '20', fill: 'url(#' + uid + 'gl)', opacity: '0.78' }));
-      svg.appendChild(svgEl('path', { d: 'M66 26 L76 18 L86 26 Z', fill: '#c8912e', stroke: '#7c5814', 'stroke-width': '0.9' }));
-      svg.appendChild(svgEl('rect', { x: '67', y: '26', width: '18', height: '24', rx: '3', fill: '#fff5d4', stroke: '#9e6f1c', 'stroke-width': '1.0' }));
-      svg.appendChild(svgEl('path', { d: 'M76 32 C79.5 37 79.5 41 76 44 C72.5 41 72.5 37 76 32 Z', fill: '#f59e0b' }));
-      svg.appendChild(svgEl('rect', { x: '64', y: '49', width: '24', height: '5.5', rx: '2', fill: '#c8912e' }));
-    }
 
     wrap.appendChild(svg);
     return wrap;
@@ -547,22 +346,10 @@
   }
 
   function decorateDashboardBlocks() {
-    var heroes = document.querySelectorAll('.hero-card');
-    for (var h = 0; h < heroes.length; h++) {
-      if (!heroes[h].querySelector(':scope > .xmas-block-art')) {
-        heroes[h].insertBefore(createHeroCardArt(), heroes[h].firstChild);
-      }
-    }
-    var resumes = document.querySelectorAll('.resume-banner, .resume-session-banner');
+    var resumes = document.querySelectorAll('#view-practice .resume-session-banner');
     for (var r = 0; r < resumes.length; r++) {
       if (!resumes[r].querySelector(':scope > .xmas-block-art')) {
         resumes[r].insertBefore(createResumeBannerArt(), resumes[r].firstChild);
-      }
-    }
-    var topics = document.querySelectorAll('.topic-card');
-    for (var t = 0; t < topics.length; t++) {
-      if (!topics[t].querySelector(':scope > .xmas-block-art')) {
-        topics[t].insertBefore(createTopicCardArt(t), topics[t].firstChild);
       }
     }
   }

@@ -1153,45 +1153,28 @@ html.motion-reduced body.atmo-active .atmo-card-aurora-breath {
   animation: none !important;
 }
 
-[data-atmo-motion-root="true"][data-atmo-mode="full"]:not([data-atmo-quiet="true"]):not([data-atmo-reduced="true"]):not([data-atmo-tab-hidden="true"]) .resume-banner::before,
 [data-atmo-motion-root="true"][data-atmo-mode="full"]:not([data-atmo-quiet="true"]):not([data-atmo-reduced="true"]):not([data-atmo-tab-hidden="true"]) .resume-session-banner::before,
-body.atmo-active.atmo-mode-full:not(.atmo-study-quiet) .resume-banner::before,
 body.atmo-active.atmo-mode-full:not(.atmo-study-quiet) .resume-session-banner::before {
   animation: atmoDewGlassBreathe 8.7s ease-in-out infinite;
 }
 
-[data-theme="dark"] [data-atmo-motion-root="true"][data-atmo-mode="full"]:not([data-atmo-quiet="true"]):not([data-atmo-reduced="true"]):not([data-atmo-tab-hidden="true"]) .resume-banner::before,
 [data-theme="dark"] [data-atmo-motion-root="true"][data-atmo-mode="full"]:not([data-atmo-quiet="true"]):not([data-atmo-reduced="true"]):not([data-atmo-tab-hidden="true"]) .resume-session-banner::before,
-[data-theme="dark"] body.atmo-active.atmo-mode-full:not(.atmo-study-quiet) .resume-banner::before,
 [data-theme="dark"] body.atmo-active.atmo-mode-full:not(.atmo-study-quiet) .resume-session-banner::before {
   animation: atmoStarMapPulse 6.7s ease-in-out infinite;
 }
 
-body.atmo-active.atmo-mode-full:not(.atmo-study-quiet) .hero-card::after {
-  animation: atmoSurfaceGlow 10.2s ease-in-out -1.8s infinite;
-}
-
-[data-atmo-mode="static"] .resume-banner::before,
-[data-atmo-quiet="true"] .resume-banner::before,
-[data-atmo-reduced="true"] .resume-banner::before,
 [data-atmo-mode="static"] .resume-session-banner::before,
 [data-atmo-quiet="true"] .resume-session-banner::before,
-[data-atmo-reduced="true"] .resume-session-banner::before,
-body.atmo-mode-static .hero-card::after,
-body.atmo-study-quiet .hero-card::after {
+[data-atmo-reduced="true"] .resume-session-banner::before {
   animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.atmo-active .resume-banner::before,
-  body.atmo-active .resume-session-banner::before,
-  body.atmo-active .hero-card::after {
+  body.atmo-active .resume-session-banner::before {
     animation: none !important;
   }
 }
 
-html.motion-reduced body.atmo-active .resume-banner::before,
-html.motion-reduced body.atmo-active .resume-session-banner::before,
-html.motion-reduced body.atmo-active .hero-card::after {
+html.motion-reduced body.atmo-active .resume-session-banner::before {
   animation: none !important;
 }

@@ -6,6 +6,8 @@
    ========================================================================== */
 import '../../../../styles/effects/seasonal-xmas.css';
 import '../../../../styles/effects/seasonal-xmas-motion.css';
+import '../../../../styles/effects/overview-decor-base.css';
+import '../../../../styles/effects/xmas-overview.css';
 
 import '../../../effects/seasonal/xmas-config.js';
 import '../../../effects/seasonal/xmas-scenes.js';

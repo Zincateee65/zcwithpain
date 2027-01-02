@@ -1539,54 +1539,12 @@ body.atmo-active .atmo-subject-scene {
   z-index: 1;
 }
 
-body.atmo-active .atmo-card-scene-svg.is-hero {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.40;
-  -webkit-mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.28) 34%, rgba(0, 0, 0, 0.88) 70%, #000 100%);
-  mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.28) 34%, rgba(0, 0, 0, 0.88) 70%, #000 100%);
-  pointer-events: none;
-}
-
-[data-theme="dark"] body.atmo-active .atmo-card-scene-svg.is-hero {
-  opacity: 0.48;
-  -webkit-mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.36) 36%, rgba(0, 0, 0, 0.92) 72%, #000 100%);
-  mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.36) 36%, rgba(0, 0, 0, 0.92) 72%, #000 100%);
-}
-
-body.atmo-active .atmo-hero-art .atmo-art-fg {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 240px;
-  height: 160px;
-  pointer-events: none;
-}
-
 body.atmo-active .atmo-resume-art .atmo-resume-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-
-body.atmo-active .atmo-topic-art .atmo-topic-svg {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 112px;
-  height: 112px;
-  opacity: 0.72;
-  transition: opacity 260ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-body.atmo-active .topic-card:hover .atmo-topic-art .atmo-topic-svg {
-  opacity: 0.96;
-  transform: scale(1.05);
 }
 
 body.atmo-active .atmo-subject-scene-svg {
@@ -1604,25 +1562,9 @@ body.atmo-active .subject-card > :not(.atmo-subject-scene):not(.atmo-card-rim):n
   z-index: 3;
 }
 
-body.atmo-active .topic-card > :not(.atmo-block-art),
-body.atmo-active .hero-card > :not(.atmo-block-art),
-body.atmo-active .resume-banner > :not(.atmo-block-art),
 body.atmo-active .resume-session-banner > :not(.atmo-block-art) {
   position: relative;
   z-index: 2;
-}
-
-@media (max-width: 640px) {
-  body.atmo-active .atmo-hero-art .atmo-art-fg {
-    width: 170px;
-    height: 114px;
-    opacity: 0.78;
-  }
-  body.atmo-active .atmo-topic-art .atmo-topic-svg {
-    width: 88px;
-    height: 88px;
-    opacity: 0.62;
-  }
 }
 
 body.atmo-active .atmo-card-rim {
@@ -2686,8 +2628,7 @@ body.atmo-active .section-header h2::before {
             (#3ab2d6 / #7cc2a4), cropped observatory scene (0% royal-indigo navy!)
    ========================================================================== */
 
-/* 1. Resume Banner, Resume Session Banner & Featured Continue Tile */
-body.atmo-active .resume-banner,
+/* 1. Resume Session Banner (Practice) & Featured Continue Tile (Lobby) */
 body.atmo-active .resume-session-banner {
   position: relative;
   overflow: hidden;
@@ -2709,7 +2650,6 @@ body.atmo-active .resume-session-banner {
   transition: border-color 240ms ease, box-shadow 260ms ease, transform 240ms ease;
 }
 
-[data-theme="dark"] body.atmo-active .resume-banner,
 [data-theme="dark"] body.atmo-active .resume-session-banner {
   background-color: #171e25;
   border-color: rgba(127, 161, 179, 0.28);
@@ -2736,9 +2676,7 @@ body.atmo-active .kpi-cell-action > * {
 }
 
 /* Legacy static ::before hidden on banners now powered by live .atmo-resume-art */
-body.atmo-active .resume-banner::before,
 body.atmo-active .resume-session-banner::before,
-[data-theme="dark"] body.atmo-active .resume-banner::before,
 [data-theme="dark"] body.atmo-active .resume-session-banner::before {
   content: none;
   display: none;
@@ -2769,7 +2707,6 @@ body.atmo-active .kpi-cell-action::before {
 }
 
 /* Light: Sunbeam-Through-Rain Prism Sweep / Dark: Moonlight & Brass Sweep (::after) */
-body.atmo-active .resume-banner::after,
 body.atmo-active .resume-session-banner::after,
 body.atmo-active .kpi-cell-action::after {
   content: "";
@@ -2790,7 +2727,6 @@ body.atmo-active .kpi-cell-action::after {
   transition: background-position 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
 }
 
-[data-theme="dark"] body.atmo-active .resume-banner::after,
 [data-theme="dark"] body.atmo-active .resume-session-banner::after,
 [data-theme="dark"] body.atmo-active .kpi-cell-action::after {
   background: linear-gradient(
@@ -2804,7 +2740,6 @@ body.atmo-active .kpi-cell-action::after {
   background-position: 145% 0;
 }
 
-body.atmo-active.atmo-mode-full:not(.atmo-study-quiet) .resume-banner:hover::after,
 body.atmo-active.atmo-mode-full:not(.atmo-study-quiet) .resume-session-banner:hover::after,
 body.atmo-active.atmo-mode-full:not(.atmo-study-quiet) .kpi-cell-action:hover::after {
   opacity: 1;
@@ -2826,162 +2761,7 @@ body.atmo-active .kpi-cell-action {
     inset 0 8px 18px rgba(58, 178, 214, 0.06);
 }
 
-/* 2. Dashboard Hero Card (.hero-card — Conservatory Veranda Light / Obsidian Alpine Observatory Dark) */
-body.atmo-active .hero-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 16px;
-  background-color: #f4faf7;
-  background-image:
-    radial-gradient(ellipse 52% 68% at 6% 4%, rgba(255, 255, 255, 0.88), transparent 68%),
-    radial-gradient(ellipse 46% 62% at 96% 90%, rgba(146, 208, 186, 0.30), transparent 70%),
-    var(--atmo-grain-url, none),
-    linear-gradient(168deg, rgba(248, 254, 251, 0.95) 0%, rgba(232, 246, 240, 0.92) 100%);
-  background-size: 100% 100%, 100% 100%, 128px 128px, 100% 100%;
-  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
-  border: 1px solid rgba(45, 114, 91, 0.28);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
-    0 12px 30px rgba(20, 56, 48, 0.09);
-  -webkit-backdrop-filter: blur(14px) saturate(1.16);
-  backdrop-filter: blur(14px) saturate(1.16);
-}
-
-[data-theme="dark"] body.atmo-active .hero-card {
-  background-color: #171e25;
-  background-image:
-    radial-gradient(ellipse 52% 68% at 8% 8%, rgba(58, 178, 214, 0.10), transparent 66%),
-    radial-gradient(ellipse 46% 62% at 94% 88%, rgba(199, 168, 126, 0.10), transparent 68%),
-    var(--atmo-grain-url, none),
-    linear-gradient(168deg, rgba(26, 35, 44, 0.95) 0%, rgba(16, 21, 26, 0.97) 100%);
-  background-size: 100% 100%, 100% 100%, 128px 128px, 100% 100%;
-  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
-  border: 1px solid rgba(127, 161, 179, 0.26);
-  box-shadow:
-    inset 0 1.5px 0 rgba(214, 232, 245, 0.16),
-    0 16px 36px rgba(4, 8, 12, 0.50);
-  -webkit-backdrop-filter: blur(14px) saturate(1.10);
-  backdrop-filter: blur(14px) saturate(1.10);
-}
-
-body.atmo-active .hero-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background:
-    radial-gradient(circle at 22% 50%, rgba(255, 255, 255, 0.96) 0 2.2px, transparent 6px),
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.94) 0 2px, transparent 6px),
-    radial-gradient(circle at 78% 50%, rgba(255, 255, 255, 0.94) 0 2px, transparent 5px),
-    linear-gradient(90deg, transparent 0%, rgba(45, 114, 91, 0.50) 20%, rgba(138, 198, 174, 0.76) 52%, rgba(45, 114, 91, 0.44) 82%, transparent 100%);
-  pointer-events: none;
-  z-index: 3;
-}
-
-[data-theme="dark"] body.atmo-active .hero-card::before {
-  background:
-    radial-gradient(ellipse 22% 130% at 50% 0%, rgba(199, 168, 126, 0.72), transparent 72%),
-    linear-gradient(90deg, transparent 0%, rgba(127, 161, 179, 0.42) 22%, rgba(199, 168, 126, 0.62) 50%, rgba(127, 161, 179, 0.42) 78%, transparent 100%);
-}
-
-/* Legacy static corner SVG replaced by live cropped .atmo-hero-art */
-body.atmo-active .hero-card::after,
-[data-theme="dark"] body.atmo-active .hero-card::after {
-  content: none;
-  display: none;
-}
-
-/* 3. Topic / Chapter Cards (.topic-card — 6 Herbarium & Observatory Vignettes) */
-body.atmo-active .topic-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 14px;
-  background-color: #f4faf7;
-  background-image:
-    radial-gradient(ellipse 72% 60% at 0% 0%, color-mix(in srgb, var(--topic-bar, #2D725B) 10%, transparent), transparent 72%),
-    radial-gradient(ellipse 56% 52% at 100% 100%, rgba(162, 214, 194, 0.24), transparent 72%),
-    var(--atmo-grain-url, none),
-    linear-gradient(168deg, rgba(250, 254, 252, 0.96) 0%, rgba(235, 247, 242, 0.93) 100%);
-  background-size: 100% 100%, 100% 100%, 128px 128px, 100% 100%;
-  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
-  border: 1px solid rgba(45, 114, 91, 0.24);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 6px 16px rgba(20, 56, 48, 0.07);
-}
-
-[data-theme="dark"] body.atmo-active .topic-card {
-  background-color: #171e25;
-  background-image:
-    radial-gradient(ellipse 74% 60% at 0% 0%, color-mix(in srgb, var(--topic-bar, #8eb2c6) 14%, transparent), transparent 72%),
-    radial-gradient(ellipse 56% 52% at 100% 100%, rgba(199, 168, 126, 0.10), transparent 72%),
-    var(--atmo-grain-url, none),
-    linear-gradient(168deg, rgba(26, 35, 44, 0.96) 0%, rgba(18, 24, 31, 0.96) 100%);
-  background-size: 100% 100%, 100% 100%, 128px 128px, 100% 100%;
-  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
-  border-color: rgba(127, 161, 179, 0.24);
-  box-shadow:
-    inset 0 1px 0 rgba(214, 232, 245, 0.10),
-    0 8px 20px rgba(4, 8, 12, 0.42);
-}
-
-body.atmo-active .topic-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--topic-bar, #2D725B) 0%,
-    rgba(138, 198, 174, 0.78) 56%,
-    rgba(255, 255, 255, 0.72) 100%
-  );
-  pointer-events: none;
-  z-index: 2;
-}
-
-[data-theme="dark"] body.atmo-active .topic-card::before {
-  background: linear-gradient(
-    90deg,
-    var(--topic-bar, #8eb2c6) 0%,
-    rgba(199, 168, 126, 0.68) 58%,
-    transparent 100%
-  );
-}
-
-/* Legacy static corner SVG replaced by live 6-vignette .atmo-topic-art */
-body.atmo-active .topic-card::after,
-[data-theme="dark"] body.atmo-active .topic-card::after {
-  content: none;
-  display: none;
-}
-
-/* 4. Statistics & Data Ledger (.hero-stats, .stat-tile, #lobbyStats .kpi-cell) */
-body.atmo-active .hero-stats {
-  border-radius: 13px;
-  border: 1px solid rgba(45, 114, 91, 0.26);
-  background: rgba(45, 114, 91, 0.12);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.80),
-    0 6px 16px rgba(20, 56, 48, 0.06);
-  backdrop-filter: blur(10px) saturate(1.08);
-  -webkit-backdrop-filter: blur(10px) saturate(1.08);
-  overflow: hidden;
-}
-
-[data-theme="dark"] body.atmo-active .hero-stats {
-  border-color: rgba(127, 161, 179, 0.24);
-  background: rgba(37, 49, 60, 0.42);
-  box-shadow:
-    inset 0 1px 0 rgba(214, 232, 245, 0.10),
-    0 8px 20px rgba(4, 8, 12, 0.36);
-}
-
-body.atmo-active .stat-tile,
+/* 2. Lobby KPI Cells (#lobbyStats .kpi-cell — Overview cards live in atmo-overview.css) */
 body.atmo-active #lobbyStats .kpi-cell:not(.kpi-cell-action) {
   position: relative;
   background-color: rgba(247, 253, 250, 0.78);
@@ -2990,14 +2770,12 @@ body.atmo-active #lobbyStats .kpi-cell:not(.kpi-cell-action) {
   transition: background-color 180ms ease;
 }
 
-[data-theme="dark"] body.atmo-active .stat-tile,
 [data-theme="dark"] body.atmo-active #lobbyStats .kpi-cell:not(.kpi-cell-action) {
   background-color: rgba(23, 30, 37, 0.74);
   background-image: linear-gradient(180deg, rgba(127, 161, 179, 0.08) 0%, transparent 48%);
   box-shadow: inset 0 1px 0 rgba(214, 232, 245, 0.08);
 }
 
-body.atmo-active .stat-tile::after,
 body.atmo-active #lobbyStats .kpi-cell:not(.kpi-cell-action)::after {
   content: "";
   position: absolute;
@@ -3012,22 +2790,12 @@ body.atmo-active #lobbyStats .kpi-cell:not(.kpi-cell-action)::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1.2 C8.5 4.8 9.4 6.6 9.4 8.2 C9.4 10 7.9 11 6 11 C4.1 11 2.6 10 2.6 8.2 C2.6 6.6 3.5 4.8 6 1.2 Z' fill='%23FFFFFF' fill-opacity='0.78' stroke='%232D725B' stroke-width='0.9'/%3E%3Ccircle cx='4.9' cy='7.4' r='0.9' fill='%23FFFFFF'/%3E%3C/svg%3E");
 }
 
-[data-theme="dark"] body.atmo-active .stat-tile::after,
 [data-theme="dark"] body.atmo-active #lobbyStats .kpi-cell:not(.kpi-cell-action)::after {
   opacity: 0.68;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='4.6' fill='none' stroke='%238eb2c6' stroke-width='0.6' stroke-dasharray='1.5 1.8' opacity='0.58'/%3E%3Cpath d='M6 1.2 L7 4.8 L10.8 6 L7 7.2 L6 10.8 L5 7.2 L1.2 6 L5 4.8 Z' fill='%23c7a87e'/%3E%3C/svg%3E");
 }
 
-body.atmo-active .stat-tile:hover {
-  background-color: rgba(226, 246, 238, 0.88);
-}
-
-[data-theme="dark"] body.atmo-active .stat-tile:hover {
-  background-color: rgba(31, 40, 49, 0.86);
-}
-
-body.atmo-active .kpi-value,
-body.atmo-active .stat-tile .stat-value {
+body.atmo-active .kpi-value {
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }

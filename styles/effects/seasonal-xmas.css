@@ -1116,52 +1116,12 @@ body.theme-xmas .xmas-subject-scene {
   z-index: 1;
 }
 
-body.theme-xmas .xmas-card-scene-svg.is-hero {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.34;
-  -webkit-mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.24) 34%, rgba(0, 0, 0, 0.86) 72%, #000 100%);
-  mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.24) 34%, rgba(0, 0, 0, 0.86) 72%, #000 100%);
-  pointer-events: none;
-}
-
-[data-theme="dark"] body.theme-xmas .xmas-card-scene-svg.is-hero {
-  opacity: 0.44;
-}
-
-body.theme-xmas .xmas-hero-art .xmas-art-fg {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 260px;
-  height: 150px;
-  pointer-events: none;
-}
-
 body.theme-xmas .xmas-resume-art .xmas-resume-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-
-body.theme-xmas .xmas-topic-art .xmas-topic-svg {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 110px;
-  height: 110px;
-  opacity: 0.72;
-  transition: opacity 260ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-body.theme-xmas .topic-card:hover .xmas-topic-art .xmas-topic-svg {
-  opacity: 0.96;
-  transform: scale(1.05);
 }
 
 body.theme-xmas .xmas-subject-scene-svg {
@@ -1179,25 +1139,9 @@ body.theme-xmas .subject-card > :not(.xmas-subject-scene):not(.xmas-card-snow):n
   z-index: 3;
 }
 
-body.theme-xmas .topic-card > :not(.xmas-block-art),
-body.theme-xmas .hero-card > :not(.xmas-block-art),
-body.theme-xmas .resume-banner > :not(.xmas-block-art),
 body.theme-xmas .resume-session-banner > :not(.xmas-block-art) {
   position: relative;
   z-index: 2;
-}
-
-@media (max-width: 640px) {
-  body.theme-xmas .xmas-hero-art .xmas-art-fg {
-    width: 176px;
-    height: 102px;
-    opacity: 0.78;
-  }
-  body.theme-xmas .xmas-topic-art .xmas-topic-svg {
-    width: 86px;
-    height: 86px;
-    opacity: 0.62;
-  }
 }
 
 body.theme-xmas .subject-card-head {
@@ -1442,9 +1386,7 @@ body.theme-xmas .seg-btn:hover:not(.active) {
 /* Clean frosted readable surfaces for questions, panels, modals (cross-pollinated from Atmosphere) */
 body.theme-xmas .question-card,
 body.theme-xmas .panel,
-body.theme-xmas .modal-card,
-body.theme-xmas .hero-card,
-body.theme-xmas .topic-card {
+body.theme-xmas .modal-card {
   background: var(--xmas-surface);
   border-color: var(--xmas-border);
   box-shadow: var(--xmas-shadow-card);
@@ -1458,13 +1400,6 @@ body.theme-xmas #view-exam .exam-topbar {
   background: var(--xmas-study-card-bg);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-}
-
-body.theme-xmas .hero-card {
-  border-top-color: var(--xmas-hero-bg);
-}
-[data-theme="dark"] body.theme-xmas .hero-card {
-  border-top-color: var(--xmas-accent);
 }
 
 body.theme-xmas input:focus-visible,
@@ -2010,8 +1945,7 @@ body.theme-xmas .section-header h2::before {
      * 6-point snowflake micro-emblems on .stat-tile / .kpi-cell
    ========================================================================== */
 
-/* 1. Resume Banner, Resume Session Banner & Featured Continue Tile (Frosted Windowpane + Hanging Icicle & Fairy-Light Rim) */
-body.theme-xmas .resume-banner,
+/* 1. Resume Session Banner (Practice) & Featured Continue Tile (Lobby) */
 body.theme-xmas .resume-session-banner {
   position: relative;
   overflow: hidden;
@@ -2031,7 +1965,6 @@ body.theme-xmas .resume-session-banner {
   transition: border-color 240ms ease, box-shadow 260ms ease, transform 240ms ease;
 }
 
-[data-theme="dark"] body.theme-xmas .resume-banner,
 [data-theme="dark"] body.theme-xmas .resume-session-banner {
   border-color: rgba(186, 218, 246, 0.28);
   border-left-color: rgba(186, 218, 246, 0.28) !important;
@@ -2053,9 +1986,7 @@ body.theme-xmas .kpi-cell-action > * {
 }
 
 /* Legacy static ::before hidden on banners powered by live .xmas-resume-art */
-body.theme-xmas .resume-banner::before,
 body.theme-xmas .resume-session-banner::before,
-[data-theme="dark"] body.theme-xmas .resume-banner::before,
 [data-theme="dark"] body.theme-xmas .resume-session-banner::before {
   content: none;
   display: none;
@@ -2085,7 +2016,6 @@ body.theme-xmas .kpi-cell-action::before {
 }
 
 /* Prismatic Aurora-Frost & Champagne-Gold Shimmer Sweep on Hover (::after) */
-body.theme-xmas .resume-banner::after,
 body.theme-xmas .resume-session-banner::after,
 body.theme-xmas .kpi-cell-action::after {
   content: "";
@@ -2106,7 +2036,6 @@ body.theme-xmas .kpi-cell-action::after {
   transition: background-position 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
 }
 
-[data-theme="dark"] body.theme-xmas .resume-banner::after,
 [data-theme="dark"] body.theme-xmas .resume-session-banner::after,
 [data-theme="dark"] body.theme-xmas .kpi-cell-action::after {
   background: linear-gradient(
@@ -2120,7 +2049,6 @@ body.theme-xmas .kpi-cell-action::after {
   background-position: 145% 0;
 }
 
-body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .resume-banner:hover::after,
 body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .resume-session-banner:hover::after,
 body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .kpi-cell-action:hover::after {
   opacity: 1;
@@ -2141,167 +2069,7 @@ body.theme-xmas .kpi-cell-action {
     inset 0 8px 16px rgba(242, 196, 90, 0.08);
 }
 
-/* 2. Dashboard Hero Card (.hero-card — Nordic Dawn Frost Light / Cozy Hearth Fairy Night Dark) */
-body.theme-xmas .hero-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 16px;
-  background-color: #fbf7f0;
-  background-image:
-    radial-gradient(ellipse 52% 66% at 6% 6%, rgba(255, 224, 174, 0.46), transparent 68%),
-    radial-gradient(ellipse 48% 62% at 96% 90%, rgba(196, 226, 252, 0.42), transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 920 260' preserveAspectRatio='xMaxYMax slice'%3E%3Cpath d='M0 260 L0 212 Q180 184 360 208 T740 186 T920 198 L920 260 Z' fill='%23D6E8F6' opacity='0.34'/%3E%3Cpath d='M0 260 L0 228 Q220 208 460 224 T920 212 L920 260 Z' fill='%23FFFFFF' opacity='0.48'/%3E%3Cg stroke='%2388B5D8' stroke-width='0.9' stroke-linecap='round' opacity='0.28'%3E%3Cpath d='M160 58 V74 M153.1 62 L166.9 70 M166.9 62 L153.1 70'/%3E%3Cpath d='M548 36 V48 M542.8 39 L553.2 45 M553.2 39 L542.8 45'/%3E%3Cpath d='M712 132 V146 M705.9 135.5 L718.1 142.5 M718.1 135.5 L705.9 142.5'/%3E%3C/g%3E%3Ccircle cx='340' cy='54' r='14' fill='%23FFE4B4' opacity='0.20'/%3E%3C/svg%3E"),
-    linear-gradient(168deg, rgba(255, 253, 249, 0.96) 0%, rgba(244, 249, 255, 0.93) 100%);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  border: 1px solid rgba(154, 186, 214, 0.42);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
-    inset 0 -1px 0 rgba(200, 145, 46, 0.14),
-    0 12px 30px rgba(18, 42, 74, 0.09);
-  -webkit-backdrop-filter: blur(14px) saturate(1.16);
-  backdrop-filter: blur(14px) saturate(1.16);
-}
-
-[data-theme="dark"] body.theme-xmas .hero-card {
-  background-color: #0e1e36;
-  background-image:
-    radial-gradient(ellipse 52% 66% at 6% 8%, rgba(234, 166, 72, 0.22), transparent 66%),
-    radial-gradient(ellipse 48% 62% at 94% 12%, rgba(126, 184, 236, 0.22), transparent 68%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 920 260' preserveAspectRatio='xMaxYMax slice'%3E%3Cpath d='M0 260 L0 214 Q180 186 380 210 T760 188 T920 198 L920 260 Z' fill='%231E3A5F' opacity='0.38'/%3E%3Ccircle cx='146' cy='58' r='22' fill='%23FFD77A' opacity='0.10'/%3E%3Ccircle cx='390' cy='42' r='16' fill='%23A8D8FF' opacity='0.09'/%3E%3Ccircle cx='612' cy='76' r='26' fill='%23FFD77A' opacity='0.11'/%3E%3Cg stroke='%23CBE6FC' stroke-width='0.85' stroke-linecap='round' opacity='0.28'%3E%3Cpath d='M240 120 V132 M234.8 123 L245.2 129 M245.2 123 L234.8 129'/%3E%3Cpath d='M732 142 V156 M725.9 145.5 L738.1 152.5 M738.1 145.5 L725.9 152.5'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(168deg, rgba(18, 36, 62, 0.94) 0%, rgba(10, 22, 42, 0.96) 100%);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  border-color: rgba(186, 218, 246, 0.28);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 224, 152, 0.30),
-    0 16px 36px rgba(2, 8, 18, 0.54);
-  -webkit-backdrop-filter: blur(14px) saturate(1.14);
-  backdrop-filter: blur(14px) saturate(1.14);
-}
-
-body.theme-xmas .hero-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background:
-    radial-gradient(circle at 22% 50%, rgba(255, 255, 255, 0.96) 0 2.2px, transparent 6px),
-    radial-gradient(circle at 50% 45%, rgba(230, 180, 76, 0.78) 0 2.8px, transparent 9px),
-    radial-gradient(circle at 78% 50%, rgba(255, 255, 255, 0.96) 0 2.2px, transparent 6px),
-    linear-gradient(90deg, transparent 0%, rgba(210, 234, 252, 0.90) 18%, rgba(255, 255, 255, 0.96) 50%, rgba(210, 234, 252, 0.90) 82%, transparent 100%);
-  pointer-events: none;
-  z-index: 3;
-}
-
-[data-theme="dark"] body.theme-xmas .hero-card::before {
-  background:
-    radial-gradient(circle at 22% 40%, rgba(255, 218, 128, 0.94) 0 2.2px, transparent 10px),
-    radial-gradient(circle at 50% 40%, rgba(168, 216, 255, 0.90) 0 2.2px, transparent 11px),
-    radial-gradient(circle at 78% 40%, rgba(255, 218, 128, 0.94) 0 2.2px, transparent 10px),
-    linear-gradient(90deg, transparent 0%, rgba(154, 204, 246, 0.42) 20%, rgba(255, 218, 130, 0.68) 50%, rgba(154, 204, 246, 0.42) 80%, transparent 100%);
-}
-
-/* Legacy static corner SVG replaced by live village/hearth .xmas-hero-art */
-body.theme-xmas .hero-card::after,
-[data-theme="dark"] body.theme-xmas .hero-card::after {
-  content: none;
-  display: none;
-}
-
-/* 3. Topic / Chapter Cards (.topic-card — Frosted Glaze + Asymmetric Hoarfrost Fern & Star Crest) */
-body.theme-xmas .topic-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 14px;
-  background-color: #fbf8f2;
-  background-image:
-    radial-gradient(ellipse 72% 58% at 0% 0%, color-mix(in srgb, var(--topic-bar, #C62834) 9%, transparent), transparent 72%),
-    radial-gradient(ellipse 56% 52% at 100% 100%, rgba(196, 228, 252, 0.28), transparent 72%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg stroke='%2388B5D8' stroke-width='0.8' stroke-linecap='round' opacity='0.26'%3E%3Cpath d='M16 40 V54 M9.9 43.5 L22.1 50.5 M22.1 43.5 L9.9 50.5'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(170deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 249, 255, 0.94) 100%);
-  background-size: 100% 100%, 100% 100%, 64px 64px, 100% 100%;
-  background-position: top left, bottom right, bottom left, center;
-  background-repeat: no-repeat;
-  border: 1px solid rgba(154, 186, 214, 0.36);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.94),
-    0 6px 16px rgba(18, 42, 74, 0.07);
-}
-
-[data-theme="dark"] body.theme-xmas .topic-card {
-  background-color: #0f2038;
-  background-image:
-    radial-gradient(ellipse 74% 58% at 0% 0%, color-mix(in srgb, var(--topic-bar, #E63946) 14%, transparent), transparent 72%),
-    radial-gradient(ellipse 56% 52% at 100% 100%, rgba(255, 214, 122, 0.12), transparent 72%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg stroke='%23A8D2F5' stroke-width='0.8' stroke-linecap='round' opacity='0.22'%3E%3Cpath d='M16 40 V54 M9.9 43.5 L22.1 50.5 M22.1 43.5 L9.9 50.5'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(170deg, rgba(20, 42, 68, 0.95) 0%, rgba(11, 24, 44, 0.96) 100%);
-  background-size: 100% 100%, 100% 100%, 64px 64px, 100% 100%;
-  background-position: top left, bottom right, bottom left, center;
-  background-repeat: no-repeat;
-  border-color: rgba(168, 208, 242, 0.24);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 224, 152, 0.14),
-    0 8px 20px rgba(2, 8, 18, 0.44);
-}
-
-body.theme-xmas .topic-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--topic-bar, #C62834) 0%,
-    rgba(255, 255, 255, 0.92) 54%,
-    rgba(176, 212, 242, 0.64) 100%
-  );
-  pointer-events: none;
-  z-index: 2;
-}
-
-[data-theme="dark"] body.theme-xmas .topic-card::before {
-  background: linear-gradient(
-    90deg,
-    var(--topic-bar, #E63946) 0%,
-    rgba(255, 216, 128, 0.76) 52%,
-    rgba(162, 206, 244, 0.44) 100%
-  );
-}
-
-/* Legacy static corner SVG replaced by live 6-vignette .xmas-topic-art */
-body.theme-xmas .topic-card::after,
-[data-theme="dark"] body.theme-xmas .topic-card::after {
-  content: none;
-  display: none;
-}
-
-/* 4. Statistics & Data Ledger (.hero-stats, .stat-tile, #lobbyStats .kpi-cell — Frosted Ivory & Midnight Chalet Glass) */
-body.theme-xmas .hero-stats {
-  border-radius: 13px;
-  border: 1px solid rgba(154, 186, 214, 0.42);
-  background: rgba(154, 186, 214, 0.16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.86),
-    0 6px 16px rgba(18, 42, 74, 0.06);
-  backdrop-filter: blur(10px) saturate(1.08);
-  -webkit-backdrop-filter: blur(10px) saturate(1.08);
-  overflow: hidden;
-}
-
-[data-theme="dark"] body.theme-xmas .hero-stats {
-  border-color: rgba(168, 208, 242, 0.28);
-  background: rgba(168, 208, 242, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 224, 152, 0.14),
-    0 8px 20px rgba(2, 8, 18, 0.40);
-}
-
-body.theme-xmas .stat-tile,
+/* 2. Lobby KPI Cells (#lobbyStats .kpi-cell — Overview cards live in xmas-overview.css) */
 body.theme-xmas #lobbyStats .kpi-cell:not(.kpi-cell-action) {
   position: relative;
   background-color: rgba(252, 249, 243, 0.78);
@@ -2310,14 +2078,12 @@ body.theme-xmas #lobbyStats .kpi-cell:not(.kpi-cell-action) {
   transition: background-color 180ms ease;
 }
 
-[data-theme="dark"] body.theme-xmas .stat-tile,
 [data-theme="dark"] body.theme-xmas #lobbyStats .kpi-cell:not(.kpi-cell-action) {
   background-color: rgba(14, 28, 48, 0.72);
   background-image: linear-gradient(180deg, rgba(168, 210, 245, 0.09) 0%, transparent 48%);
   box-shadow: inset 0 1px 0 rgba(255, 224, 152, 0.12);
 }
 
-body.theme-xmas .stat-tile::after,
 body.theme-xmas #lobbyStats .kpi-cell:not(.kpi-cell-action)::after {
   content: "";
   position: absolute;
@@ -2332,22 +2098,12 @@ body.theme-xmas #lobbyStats .kpi-cell:not(.kpi-cell-action)::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cg stroke='%2388B5D8' stroke-width='0.95' stroke-linecap='round'%3E%3Cpath d='M6 1 V11 M1.7 3.5 L10.3 8.5 M10.3 3.5 L1.7 8.5'/%3E%3C/g%3E%3Ccircle cx='6' cy='6' r='1.2' fill='%23C62834'/%3E%3C/svg%3E");
 }
 
-[data-theme="dark"] body.theme-xmas .stat-tile::after,
 [data-theme="dark"] body.theme-xmas #lobbyStats .kpi-cell:not(.kpi-cell-action)::after {
   opacity: 0.64;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cg stroke='%23A8D2F5' stroke-width='0.95' stroke-linecap='round'%3E%3Cpath d='M6 1 V11 M1.7 3.5 L10.3 8.5 M10.3 3.5 L1.7 8.5'/%3E%3C/g%3E%3Ccircle cx='6' cy='6' r='1.2' fill='%23FFE49C'/%3E%3C/svg%3E");
 }
 
-body.theme-xmas .stat-tile:hover {
-  background-color: rgba(238, 248, 255, 0.92);
-}
-
-[data-theme="dark"] body.theme-xmas .stat-tile:hover {
-  background-color: rgba(24, 48, 78, 0.88);
-}
-
-body.theme-xmas .kpi-value,
-body.theme-xmas .stat-tile .stat-value {
+body.theme-xmas .kpi-value {
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }

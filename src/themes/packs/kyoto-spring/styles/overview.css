@@ -1,0 +1,437 @@
+/* ==========================================================================
+   Zincate Overview Theme — KYOTO (Rich Washi Byōbu & Sumi Kintsugi Pavilion)
+   - Light: Kumiko wooden lattice cornice, Asanoha weave, Uji hills & Seigaiha
+            waves, sakura blossom sprigs, Sensu fan & vermilion Torii gate!
+   - Dark:  Gilded Kintsugi cornice, Chōchin paper lanterns, moonlit pagoda
+            horizon, golden Seigaiha waves & floating lotus lantern (Tōrō)!
+   - Pure CSS + inline SVG data-URIs (ZERO .webp raster backdrops).
+   ========================================================================== */
+
+body.theme-kyoto #view-dashboard {
+  --ov-glass-blur: 8px;
+  --ov-breath-min: 0.88;
+  --ov-breath-max: 1;
+
+  /* Typography & Semantic Contrast (WCAG AA+) */
+  --ov-text: #281e18;
+  --ov-text-2: #4b3b30;
+  --ov-muted: #645044;
+  --ov-eyebrow: #9e3d30;
+  --ov-accent: #b94e3e;
+  --ov-accent-2: #b98a46;
+
+  /* Tier 1 — Light: Kozo Washi Ivory, Sand & Hinoki + Double Shoji Frame */
+  --ov-t1-color: #f6ecdc;
+  --ov-t1-scrim: linear-gradient(96deg, rgba(253, 249, 241, 0.72) 0%, rgba(246, 236, 220, 0.24) 58%, transparent 100%);
+  --ov-hero-bg:
+    radial-gradient(ellipse 52% 68% at 6% 8%, rgba(232, 174, 152, 0.28), transparent 68%),
+    radial-gradient(ellipse 46% 62% at 94% 88%, rgba(185, 138, 70, 0.18), transparent 72%),
+    linear-gradient(158deg, #fdf9f1 0%, #f6ecdc 56%, #eee0ca 100%);
+  --ov-resume-bg:
+    radial-gradient(ellipse 46% 120% at 8% 20%, rgba(232, 174, 152, 0.30), transparent 70%),
+    radial-gradient(ellipse 44% 120% at 92% 84%, rgba(185, 138, 70, 0.18), transparent 72%),
+    linear-gradient(108deg, #fdf9f1 0%, #f6ecdc 56%, #eee0ca 100%);
+  --ov-diorama-bg:
+    radial-gradient(ellipse 44% 86% at 14% 52%, rgba(232, 172, 186, 0.26), transparent 70%),
+    radial-gradient(ellipse 46% 82% at 92% 84%, rgba(185, 138, 70, 0.18), transparent 72%),
+    linear-gradient(128deg, #fdf9f1 0%, #f6ecdc 56%, #eee0ca 100%);
+  --ov-t1-border: rgba(154, 118, 76, 0.48);
+  --ov-t1-border-hover: rgba(185, 78, 62, 0.56);
+  --ov-t1-shadow:
+    inset 0 1.5px 0 rgba(255, 253, 248, 0.96),
+    inset 0 0 0 3px rgba(248, 241, 229, 0.78),
+    inset 0 0 0 4px rgba(154, 118, 76, 0.22),
+    0 3px 8px rgba(68, 48, 30, 0.07),
+    0 14px 30px rgba(68, 48, 30, 0.10);
+  --ov-t1-shadow-hover:
+    inset 0 1.5px 0 rgba(255, 253, 248, 0.98),
+    inset 0 0 0 3px rgba(248, 241, 229, 0.84),
+    inset 0 0 0 4px rgba(185, 78, 62, 0.28),
+    0 5px 12px rgba(68, 48, 30, 0.10),
+    0 18px 36px rgba(68, 48, 30, 0.13);
+
+  /* Kumiko Wooden Lattice Frieze Crown with Seigaiha & Vermilion Diamond Inlays */
+  --ov-t1-crown: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='16' viewBox='0 0 220 16'%3E%3Crect width='220' height='12' fill='%23f3e5cf' fill-opacity='0.86'/%3E%3Cpath d='M0 12 H220' stroke='%23b98a46' stroke-width='1.0'/%3E%3Cpath d='M0 12 A24 10 0 0 1 48 12 M44 12 A24 10 0 0 1 92 12 M88 12 A24 10 0 0 1 136 12 M132 12 A24 10 0 0 1 180 12 M176 12 A24 10 0 0 1 224 12' fill='none' stroke='%23b98a46' stroke-width='0.85' opacity='0.64'/%3E%3Cpath d='M55 2 L60 7 L55 12 L50 7 Z M165 2 L170 7 L165 12 L160 7 Z' fill='%23b94e3e' opacity='0.84'/%3E%3Cpath d='M110 2 L115 7 L110 12 L105 7 Z' fill='%23b98a46' stroke='%23fdf9f1' stroke-width='0.8'/%3E%3C/svg%3E");
+  --ov-t2-crown: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='12' viewBox='0 0 220 12'%3E%3Crect y='3' width='220' height='6.5' fill='%23f2e4ce' fill-opacity='0.82'/%3E%3Cpath d='M0 9.5 H220' stroke='%23b98a46' stroke-width='0.85'/%3E%3Cpath d='M18 9.5 A18 6.5 0 0 1 54 9.5 M92 9.5 A18 6.5 0 0 1 128 9.5 M166 9.5 A18 6.5 0 0 1 202 9.5' fill='none' stroke='%23b98a46' stroke-width='0.7' opacity='0.62'/%3E%3Cpath d='M110 3 L113.5 6.5 L110 10 L106.5 6.5 Z' fill='%23b94e3e' opacity='0.82'/%3E%3C/svg%3E");
+  --ov-panel-crown: var(--ov-t2-crown);
+
+  /* Bottom Horizon: Misty Uji Hills & Golden Seigaiha Wave Band */
+  --ov-t1-horizon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='54' viewBox='0 0 900 54' preserveAspectRatio='none'%3E%3Cpath d='M0 54 L0 36 Q160 18 340 32 T700 22 T900 32 L900 54 Z' fill='%23c89e74' fill-opacity='0.22'/%3E%3Cg fill='none' stroke='%23b98a46' stroke-width='0.9' opacity='0.34'%3E%3Cpath d='M20 54 A48 34 0 0 1 116 54 M34 54 A34 24 0 0 1 102 54'/%3E%3Cpath d='M390 54 A54 36 0 0 1 498 54 M406 54 A38 26 0 0 1 482 54'/%3E%3Cpath d='M760 54 A52 36 0 0 1 864 54 M776 54 A36 26 0 0 1 848 54'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Crisp Asanoha Geometric Weave */
+  --ov-t1-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 0 L48 24 L24 48 L0 24 Z M24 0 L24 48 M0 24 L48 24' fill='none' stroke='%239c794e' stroke-width='0.65' opacity='0.16'/%3E%3C/svg%3E");
+  --ov-t1-texture-size: 48px 48px;
+  --ov-t1-texture-opacity: 0.94;
+
+  /* Multi-zone OPEN-area Kyoto Focal Art */
+  --ov-hero-ornament:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='124' viewBox='0 0 210 124'%3E%3Cpath d='M86 10 H202 V96' fill='none' stroke='%23b98a46' stroke-width='1.1' opacity='0.68'/%3E%3Cpath d='M108 16 H196 V76' fill='none' stroke='%23785a44' stroke-width='0.7' opacity='0.34'/%3E%3Cpath d='M202 18 Q154 30 104 62' fill='none' stroke='%236e483c' stroke-width='2.1' stroke-linecap='round' opacity='0.82'/%3E%3Cg transform='translate(160,36) rotate(-14)' fill='%23f2a4b8'%3E%3Cellipse cx='0' cy='-6.5' rx='3.6' ry='5.6'/%3E%3Cellipse cx='0' cy='-6.5' rx='3.6' ry='5.6' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-6.5' rx='3.6' ry='5.6' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-6.5' rx='3.6' ry='5.6' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-6.5' rx='3.6' ry='5.6' transform='rotate(288)'/%3E%3Ccircle cx='0' cy='0' r='2.4' fill='%23b94e3e'/%3E%3C/g%3E%3Cg transform='translate(128,54) rotate(22)' fill='%23ffdce6'%3E%3Cellipse cx='0' cy='-5' rx='2.8' ry='4.5'/%3E%3Cellipse cx='0' cy='-5' rx='2.8' ry='4.5' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-5' rx='2.8' ry='4.5' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-5' rx='2.8' ry='4.5' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-5' rx='2.8' ry='4.5' transform='rotate(288)'/%3E%3Ccircle cx='0' cy='0' r='1.8' fill='%23b94e3e'/%3E%3C/g%3E%3Cellipse cx='112' cy='80' rx='5.2' ry='2.5' transform='rotate(-26 112 80)' fill='%23e8a4b6' opacity='0.84'/%3E%3Cpath d='M192 16 L198 22 L192 28 L186 22 Z' fill='%23b94e3e'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='78' viewBox='0 0 240 78'%3E%3Cpath d='M18 28 H68 L64 32 H22 Z M24 36 H62 V40 H24 Z' fill='%23b94e3e' opacity='0.44'/%3E%3Crect x='28' y='32' width='4.5' height='40' fill='%23b94e3e' opacity='0.44'/%3E%3Crect x='53' y='32' width='4.5' height='40' fill='%23b94e3e' opacity='0.44'/%3E%3Crect x='41' y='32' width='3.6' height='8' fill='%23b98a46' opacity='0.58'/%3E%3Cellipse cx='106' cy='46' rx='4.4' ry='2.1' transform='rotate(20 106 46)' fill='%23e8a4b6' opacity='0.72'/%3E%3C/svg%3E");
+  --ov-hero-ornament-size: 210px 124px, 240px 78px;
+  --ov-hero-ornament-pos: 55% top, left bottom;
+
+  --ov-resume-ornament:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='196' height='76' viewBox='0 0 196 76'%3E%3Cpath d='M188 12 Q142 26 96 50' fill='none' stroke='%236e483c' stroke-width='1.8' stroke-linecap='round' opacity='0.76'/%3E%3Cg transform='translate(148,26)' fill='%23f2a4b8'%3E%3Cellipse cx='0' cy='-5.5' rx='3' ry='4.8'/%3E%3Cellipse cx='0' cy='-5.5' rx='3' ry='4.8' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-5.5' rx='3' ry='4.8' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-5.5' rx='3' ry='4.8' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-5.5' rx='3' ry='4.8' transform='rotate(288)'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23b94e3e'/%3E%3C/g%3E%3Cpath d='M174 40 C162 32 156 44 168 48 C180 52 186 38 174 40 Z' fill='none' stroke='%23b94e3e' stroke-width='1.5'/%3E%3Cellipse cx='110' cy='50' rx='4.6' ry='2.2' transform='rotate(-22 110 50)' fill='%23e8a4b6' opacity='0.82'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='52' viewBox='0 0 140 52'%3E%3Cg fill='none' stroke='%23b98a46' stroke-width='0.9' opacity='0.44'%3E%3Cpath d='M-6 52 A32 24 0 0 1 58 52 M4 52 A22 16 0 0 1 48 52'/%3E%3C/g%3E%3C/svg%3E");
+  --ov-resume-ornament-size: 196px 76px, 140px 52px;
+  --ov-resume-ornament-pos: 72% center, left bottom;
+
+  --ov-diorama-ornament:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='196' height='88' viewBox='0 0 196 88'%3E%3Cpath d='M104 8 H188 V66' fill='none' stroke='%23b98a46' stroke-width='1.0' opacity='0.64'/%3E%3Cg transform='translate(154,32)' fill='%23f2a4b8'%3E%3Cellipse cx='0' cy='-5.5' rx='3' ry='4.8'/%3E%3Cellipse cx='0' cy='-5.5' rx='3' ry='4.8' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-5.5' rx='3' ry='4.8' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-5.5' rx='3' ry='4.8' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-5.5' rx='3' ry='4.8' transform='rotate(288)'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23b94e3e'/%3E%3C/g%3E%3Cellipse cx='120' cy='50' rx='4.4' ry='2.1' transform='rotate(24 120 50)' fill='%23e8a4b6' opacity='0.80'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='146' height='92' viewBox='0 0 146 92'%3E%3Cg fill='none' stroke='%23b98a46' stroke-width='0.9' opacity='0.36'%3E%3Cpath d='M-10 92 A42 32 0 0 1 74 92 M4 92 A28 22 0 0 1 60 92'/%3E%3C/g%3E%3C/svg%3E");
+  --ov-diorama-ornament-size: 196px 88px, 146px 92px;
+  --ov-diorama-ornament-pos: right top, left bottom;
+
+  /* Tier 2 — Topic Cards & Panels */
+  --ov-t2-color: #faf4e8;
+  --ov-t2-bg:
+    radial-gradient(ellipse 64% 56% at 100% 100%, rgba(232, 174, 152, 0.24), transparent 72%),
+    linear-gradient(168deg, #fdf9f1 0%, #f6ecdc 64%, #eee0ca 100%);
+  --ov-t2-border: rgba(154, 118, 76, 0.44);
+  --ov-t2-border-hover: rgba(185, 78, 62, 0.56);
+  --ov-t2-shadow:
+    inset 0 1.5px 0 rgba(255, 253, 248, 0.96),
+    inset 0 -1px 0 rgba(185, 138, 70, 0.14),
+    0 3px 7px rgba(68, 48, 30, 0.06),
+    0 12px 24px rgba(68, 48, 30, 0.08);
+  --ov-t2-shadow-hover:
+    inset 0 1.5px 0 rgba(255, 253, 248, 0.98),
+    inset 0 -1px 0 rgba(185, 78, 62, 0.22),
+    0 5px 12px rgba(68, 48, 30, 0.09),
+    0 16px 32px rgba(68, 48, 30, 0.13);
+  --ov-t2-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='36' viewBox='0 0 64 36'%3E%3Cg fill='none' stroke='%23b98a46' stroke-width='0.7' opacity='0.18'%3E%3Cpath d='M-16 36 A32 28 0 0 1 48 36 M-4 36 A20 17 0 0 1 36 36'/%3E%3Cpath d='M16 36 A32 28 0 0 1 80 36 M28 36 A20 17 0 0 1 68 36'/%3E%3C/g%3E%3C/svg%3E");
+  --ov-t2-texture-size: 64px 36px;
+  --ov-t2-bar-mid: rgba(185, 138, 70, 0.84);
+  --ov-t2-bar-end: rgba(185, 78, 62, 0.34);
+
+  /* 3 Rotating Traditional Kyoto Vignettes */
+  --ov-t2-ornament-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='84' viewBox='0 0 96 84'%3E%3Cpath d='M22 10 H88 V70' fill='none' stroke='%23b98a46' stroke-width='1.0' opacity='0.62'/%3E%3Cpath d='M92 16 Q62 28 34 58' fill='none' stroke='%236e483c' stroke-width='1.9' stroke-linecap='round'/%3E%3Cg transform='translate(68,28) rotate(-14)' fill='%23f2a4b8'%3E%3Cellipse cx='0' cy='-6.5' rx='3.6' ry='5.6'/%3E%3Cellipse cx='0' cy='-6.5' rx='3.6' ry='5.6' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-6.5' rx='3.6' ry='5.6' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-6.5' rx='3.6' ry='5.6' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-6.5' rx='3.6' ry='5.6' transform='rotate(288)'/%3E%3Ccircle cx='0' cy='0' r='2.3' fill='%23b94e3e'/%3E%3C/g%3E%3Cg transform='translate(46,44) rotate(24)' fill='%23ffdce6'%3E%3Cellipse cx='0' cy='-5' rx='2.8' ry='4.5'/%3E%3Cellipse cx='0' cy='-5' rx='2.8' ry='4.5' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-5' rx='2.8' ry='4.5' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-5' rx='2.8' ry='4.5' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-5' rx='2.8' ry='4.5' transform='rotate(288)'/%3E%3Ccircle cx='0' cy='0' r='1.8' fill='%23b94e3e'/%3E%3C/g%3E%3Cellipse cx='30' cy='66' rx='4.4' ry='2.1' transform='rotate(-26 30 66)' fill='%23e8a4b6' opacity='0.82'/%3E%3C/svg%3E");
+  --ov-t2-ornament-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='84' viewBox='0 0 96 84'%3E%3Cpath d='M58 68 L22 36 A42 42 0 0 1 88 30 Z' fill='%23f6e4ca' stroke='%23b98a46' stroke-width='1.1'/%3E%3Cpath d='M36 48 A26 26 0 0 1 78 42' fill='none' stroke='%23b94e3e' stroke-width='1.3' opacity='0.82'/%3E%3Cpath d='M44 54 A16 16 0 0 1 68 50' fill='none' stroke='%23466959' stroke-width='1.1' opacity='0.80'/%3E%3Cline x1='58' y1='68' x2='38' y2='36' stroke='%239b7028' stroke-width='0.7' opacity='0.60'/%3E%3Cline x1='58' y1='68' x2='54' y2='26' stroke='%239b7028' stroke-width='0.7' opacity='0.60'/%3E%3Cline x1='58' y1='68' x2='72' y2='26' stroke='%239b7028' stroke-width='0.7' opacity='0.60'/%3E%3C/svg%3E");
+  --ov-t2-ornament-c: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='84' viewBox='0 0 96 84'%3E%3Cpath d='M30 24 H86 L82 30 H34 Z M38 36 H80 V41 H38 Z' fill='%23b94e3e' opacity='0.86'/%3E%3Crect x='42' y='30' width='5.5' height='40' fill='%23b94e3e' opacity='0.86'/%3E%3Crect x='70.5' y='30' width='5.5' height='40' fill='%23b94e3e' opacity='0.86'/%3E%3Crect x='56.5' y='30' width='4.8' height='11' fill='%23b98a46'/%3E%3Cpath d='M22 68 Q48 54 78 66' fill='%235b8270' opacity='0.44'/%3E%3Cpath d='M26 24 L31 29 L26 34 L21 29 Z' fill='%23b98a46'/%3E%3C/svg%3E");
+  --ov-t2-horizon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='34' viewBox='0 0 360 34' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23b98a46' stroke-width='0.85' opacity='0.34'%3E%3Cpath d='M0 34 A36 24 0 0 1 72 34 M12 34 A24 16 0 0 1 60 34'/%3E%3Cpath d='M72 34 A36 24 0 0 1 144 34 M84 34 A24 16 0 0 1 132 34'/%3E%3Cpath d='M144 34 A36 24 0 0 1 216 34 M156 34 A24 16 0 0 1 204 34'/%3E%3Cpath d='M216 34 A36 24 0 0 1 288 34 M228 34 A24 16 0 0 1 276 34'/%3E%3Cpath d='M288 34 A36 24 0 0 1 360 34 M300 34 A24 16 0 0 1 348 34'/%3E%3C/g%3E%3C/svg%3E");
+  --ov-t2-ornament-opacity: 0.72;
+  --ov-t2-ornament-hover-opacity: 0.96;
+
+  --ov-panel-ornament:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='126' height='62' viewBox='0 0 126 62'%3E%3Cpath d='M62 8 H118 V48' fill='none' stroke='%23b98a46' stroke-width='1.0' opacity='0.60'/%3E%3Cg transform='translate(88,28)' fill='%23f2a4b8'%3E%3Cellipse cx='0' cy='-5' rx='2.8' ry='4.4'/%3E%3Cellipse cx='0' cy='-5' rx='2.8' ry='4.4' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-5' rx='2.8' ry='4.4' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-5' rx='2.8' ry='4.4' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-5' rx='2.8' ry='4.4' transform='rotate(288)'/%3E%3Ccircle cx='0' cy='0' r='1.8' fill='%23b94e3e'/%3E%3C/g%3E%3Cpath d='M108 14 L112 18 L108 22 L104 18 Z' fill='%23b94e3e'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='56' viewBox='0 0 110 56'%3E%3Cg fill='none' stroke='%23b98a46' stroke-width='0.85' opacity='0.34'%3E%3Cpath d='M-8 56 A38 28 0 0 1 68 56 M4 56 A26 19 0 0 1 56 56'/%3E%3C/g%3E%3C/svg%3E");
+  --ov-panel-ornament-size: 126px 62px, 110px 56px;
+  --ov-panel-ornament-pos: right top, left bottom;
+  --ov-panel-ornament-opacity: 0.64;
+
+  --ov-panel-emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.4 L14.6 8 L8 14.6 L1.4 8 Z' fill='none' stroke='%23b94e3e' stroke-width='1.35'/%3E%3Cpath d='M8 4.8 L11.2 8 L8 11.2 L4.8 8 Z' fill='%23b98a46'/%3E%3C/svg%3E");
+  --ov-heading-rule: linear-gradient(90deg, #b94e3e 0%, #b98a46 58%, transparent 100%);
+
+  /* Tier 3 — Ledger, Stat Tile, Progress Panel, Rows & Matrix Table */
+  --ov-ledger-bg: rgba(185, 138, 70, 0.30);
+  --ov-ledger-border: rgba(154, 118, 76, 0.44);
+  --ov-ledger-shadow:
+    inset 0 1px 0 rgba(255, 253, 248, 0.88),
+    0 6px 18px rgba(68, 48, 30, 0.08);
+  --ov-t3-color: rgba(253, 249, 241, 0.92);
+  --ov-t3-bg:
+    radial-gradient(circle at 92% 90%, rgba(232, 174, 152, 0.18), transparent 58%),
+    linear-gradient(180deg, rgba(255, 253, 248, 0.82) 0%, rgba(242, 232, 215, 0.60) 100%);
+  --ov-t3-hover-bg: #f5ebdc;
+  --ov-t3-border: rgba(154, 118, 76, 0.38);
+  --ov-t3-border-hover: rgba(185, 78, 62, 0.54);
+  --ov-t3-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.92);
+  --ov-t3-top-highlight: linear-gradient(90deg, transparent, #b94e3e 28%, #b98a46 52%, #e8a4b6 78%, transparent);
+  --ov-t3-emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.5 14.5 H14.5 V3.5' fill='none' stroke='%23b98a46' stroke-width='1.3'/%3E%3Cpath d='M6.5 14.5 V8 H14.5' fill='none' stroke='%23b98a46' stroke-width='0.75' opacity='0.52'/%3E%3Cpath d='M10.5 7 L13.5 10 L10.5 13 L7.5 10 Z' fill='%23b94e3e'/%3E%3C/svg%3E");
+  --ov-t3-emblem-opacity: 0.82;
+  --ov-nested-emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 11.5 H11.5 V2.5' fill='none' stroke='%23b98a46' stroke-width='1.15'/%3E%3Ccircle cx='8.2' cy='8.2' r='2.0' fill='%23b94e3e'/%3E%3C/svg%3E");
+  --ov-nested-emblem-opacity: 0.72;
+
+  --ov-progress-panel-bg:
+    radial-gradient(ellipse 68% 80% at 100% 100%, rgba(232, 174, 152, 0.16), transparent 70%),
+    linear-gradient(168deg, rgba(246, 236, 220, 0.94) 0%, rgba(253, 249, 241, 0.92) 100%);
+  --ov-progress-panel-border: rgba(154, 118, 76, 0.40);
+  --ov-progress-panel-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.94);
+  --ov-progress-rail: rgba(154, 118, 76, 0.22);
+
+  --ov-row-bg: rgba(252, 246, 236, 0.92);
+  --ov-row-hover-bg: #f4e8d6;
+  --ov-row-border: rgba(154, 118, 76, 0.36);
+  --ov-row-accent: #b94e3e;
+
+  --ov-table-wrap-bg: rgba(253, 249, 241, 0.94);
+  --ov-table-wrap-border: rgba(154, 118, 76, 0.40);
+  --ov-table-accent-top: #b94e3e;
+  --ov-table-head-bg: #efe3cf;
+  --ov-table-head-text: #281e18;
+  --ov-table-head-rule: rgba(185, 138, 70, 0.56);
+  --ov-table-foot-bg: #f3e8d5;
+  --ov-table-row-hover: rgba(185, 138, 70, 0.14);
+  --ov-table-border: rgba(154, 118, 76, 0.26);
+
+  --ov-chip-bg: rgba(242, 232, 215, 0.90);
+  --ov-chip-border: rgba(154, 118, 76, 0.36);
+  --ov-chip-text: #3a2d24;
+
+  --ov-badge-bg: rgba(185, 78, 62, 0.12);
+  --ov-badge-border: rgba(185, 78, 62, 0.34);
+  --ov-badge-text: #8c3024;
+
+  --ov-cta-inset: inset 0 1px 0 rgba(255, 253, 248, 0.78);
+  --ov-focus-ring: #b94e3e;
+}
+
+/* Sync SubjectProgressDiorama tokens — Kyoto Light */
+body.theme-kyoto #view-dashboard .subject-diorama-banner.is-kyoto-light {
+  --diorama-bg: var(--ov-diorama-bg);
+  --diorama-border: rgba(154, 118, 76, 0.48);
+  --diorama-shadow: var(--ov-t1-shadow);
+  --diorama-glow: radial-gradient(circle, rgba(229, 134, 162, 0.28) 0%, rgba(185, 138, 70, 0.14) 50%, rgba(229, 134, 162, 0) 72%);
+  --diorama-eyebrow: #9e3d30;
+  --diorama-pct: #281e18;
+  --diorama-pill-bg: rgba(185, 78, 62, 0.12);
+  --diorama-pill-border: rgba(185, 78, 62, 0.32);
+  --diorama-pill-text: #8c3024;
+  --diorama-rail: rgba(154, 118, 76, 0.20);
+  --diorama-fill-bg: linear-gradient(90deg, #b94e3e 0%, #d87a8c 58%, #b98a46 100%);
+  --diorama-fill-glow: 0 0 10px rgba(185, 138, 70, 0.38);
+  --diorama-node-bg: #fdf9f1;
+  --diorama-node-border: rgba(154, 118, 76, 0.40);
+  --diorama-node-dim: #9e8878;
+  --diorama-node-lit: #b94e3e;
+  --diorama-node-lit-bg: #fbece7;
+  --diorama-node-lit-glow: 0 0 10px rgba(185, 78, 62, 0.34);
+  --diorama-tip-bg: #32241c;
+  --diorama-tip-text: #fdfaf4;
+}
+
+/* --------------------------------------------------------------------------
+   KYOTO DARK — Kyoto đêm đèn lồng (Sumi-Ink, Chōchin & Kintsugi Lacquer)
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] body.theme-kyoto #view-dashboard {
+  --ov-breath-min: 0.82;
+  --ov-breath-max: 1;
+
+  --ov-text: #f5efe2;
+  --ov-text-2: #d2c8b6;
+  --ov-muted: #a69c8c;
+  --ov-eyebrow: #e6bf78;
+  --ov-accent: #c9a66b;
+  --ov-accent-2: #d87a5e;
+
+  --ov-t1-color: #101520;
+  --ov-t1-scrim: linear-gradient(96deg, rgba(15, 20, 32, 0.72) 0%, rgba(15, 20, 32, 0.22) 58%, transparent 100%);
+  --ov-hero-bg:
+    radial-gradient(ellipse 52% 72% at 6% 8%, rgba(216, 138, 72, 0.22), transparent 68%),
+    radial-gradient(ellipse 46% 64% at 94% 90%, rgba(185, 78, 62, 0.16), transparent 72%),
+    linear-gradient(158deg, #0f1420 0%, #161d2e 56%, #0e131e 100%);
+  --ov-resume-bg:
+    radial-gradient(ellipse 46% 128% at 10% 24%, rgba(216, 138, 72, 0.20), transparent 68%),
+    radial-gradient(ellipse 44% 120% at 90% 78%, rgba(185, 78, 62, 0.14), transparent 70%),
+    linear-gradient(108deg, #0f1420 0%, #161d2e 56%, #0e131e 100%);
+  --ov-diorama-bg:
+    radial-gradient(ellipse 44% 86% at 14% 52%, rgba(216, 138, 72, 0.22), transparent 68%),
+    radial-gradient(ellipse 46% 82% at 92% 84%, rgba(185, 78, 62, 0.14), transparent 72%),
+    linear-gradient(128deg, #0f1420 0%, #161d2e 56%, #0e131e 100%);
+  --ov-t1-border: rgba(201, 166, 107, 0.40);
+  --ov-t1-border-hover: rgba(201, 166, 107, 0.64);
+  --ov-t1-shadow:
+    inset 0 1.5px 0 rgba(232, 206, 158, 0.30),
+    inset 0 0 0 3px rgba(15, 20, 32, 0.72),
+    inset 0 0 0 4px rgba(201, 166, 107, 0.20),
+    0 4px 10px rgba(3, 5, 10, 0.44),
+    0 16px 34px rgba(3, 5, 10, 0.56);
+  --ov-t1-shadow-hover:
+    inset 0 1.5px 0 rgba(242, 218, 174, 0.42),
+    inset 0 0 0 3px rgba(15, 20, 32, 0.78),
+    inset 0 0 0 4px rgba(201, 166, 107, 0.30),
+    0 6px 14px rgba(3, 5, 10, 0.50),
+    0 20px 40px rgba(3, 5, 10, 0.62);
+
+  /* Gilded Kintsugi / Kumiko Lacquer Cornice with Glowing Chōchin Amber Beads */
+  --ov-t1-crown: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='16' viewBox='0 0 220 16'%3E%3Crect width='220' height='12' fill='%231c2335' fill-opacity='0.94'/%3E%3Cpath d='M0 12 H220' stroke='%23c9a66b' stroke-width='1.0'/%3E%3Cpath d='M0 12 A24 10 0 0 1 48 12 M44 12 A24 10 0 0 1 92 12 M88 12 A24 10 0 0 1 136 12 M132 12 A24 10 0 0 1 180 12 M176 12 A24 10 0 0 1 224 12' fill='none' stroke='%23c9a66b' stroke-width='0.8' opacity='0.64'/%3E%3Ccircle cx='55' cy='7' r='5.5' fill='%23d88a48' opacity='0.24'/%3E%3Ccircle cx='55' cy='7' r='2.1' fill='%23f5c470'/%3E%3Ccircle cx='165' cy='7' r='5.5' fill='%23d88a48' opacity='0.24'/%3E%3Ccircle cx='165' cy='7' r='2.1' fill='%23f5c470'/%3E%3Cpath d='M110 2 L115 7 L110 12 L105 7 Z' fill='%23e6bf78' stroke='%23121722' stroke-width='0.75'/%3E%3C/svg%3E");
+  --ov-t2-crown: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='12' viewBox='0 0 220 12'%3E%3Crect y='3' width='220' height='6.5' fill='%231c2438' fill-opacity='0.88'/%3E%3Cpath d='M0 9.5 H220' stroke='%23c9a66b' stroke-width='0.8'/%3E%3Ccircle cx='52' cy='6.5' r='1.8' fill='%23f0b864'/%3E%3Ccircle cx='168' cy='6.5' r='1.8' fill='%23f0b864'/%3E%3Cpath d='M110 3 L113.5 6.5 L110 10 L106.5 6.5 Z' fill='%23e6bf78'/%3E%3C/svg%3E");
+  --ov-panel-crown: var(--ov-t2-crown);
+
+  /* Moonlit Dark Pagoda & Golden Seigaiha Lacquer Waves */
+  --ov-t1-horizon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='54' viewBox='0 0 900 54' preserveAspectRatio='none'%3E%3Cpath d='M0 54 L0 36 Q160 20 340 34 T700 24 T900 32 L900 54 Z' fill='%23090d16' fill-opacity='0.64'/%3E%3Cg fill='none' stroke='%23c9a66b' stroke-width='0.85' opacity='0.34'%3E%3Cpath d='M20 54 A48 34 0 0 1 116 54 M34 54 A34 24 0 0 1 102 54'/%3E%3Cpath d='M390 54 A54 36 0 0 1 498 54 M406 54 A38 26 0 0 1 482 54'/%3E%3Cpath d='M760 54 A52 36 0 0 1 864 54 M776 54 A36 26 0 0 1 848 54'/%3E%3C/g%3E%3Cg transform='translate(796,8)' fill='%230d1220' stroke='%23c9a66b' stroke-width='0.6' opacity='0.78'%3E%3Cpath d='M12 0 L15 8 H9 Z M6 8 H18 L20 13 H4 Z M7 13 H17 L19 20 H5 Z M5 20 H19 L22 26 H2 Z'/%3E%3C/g%3E%3C/svg%3E");
+
+  --ov-t1-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='36' viewBox='0 0 64 36'%3E%3Cg fill='none' stroke='%23c9a66b' stroke-width='0.7' opacity='0.18'%3E%3Cpath d='M-16 36 A32 28 0 0 1 48 36 M-4 36 A20 17 0 0 1 36 36'/%3E%3Cpath d='M16 36 A32 28 0 0 1 80 36 M28 36 A20 17 0 0 1 68 36'/%3E%3C/g%3E%3C/svg%3E");
+  --ov-t1-texture-size: 64px 36px;
+
+  --ov-hero-ornament:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='124' viewBox='0 0 210 124'%3E%3Cpath d='M86 10 H202 V96' fill='none' stroke='%23c9a66b' stroke-width='1.1' opacity='0.64'/%3E%3Cpath d='M108 16 H196 V76' fill='none' stroke='%23c9a66b' stroke-width='0.65' opacity='0.34'/%3E%3Ccircle cx='164' cy='46' r='28' fill='%23d88a48' opacity='0.20'/%3E%3Cpath d='M164 10 V28' stroke='%23c9a66b' stroke-width='1.1'/%3E%3Cellipse cx='164' cy='46' rx='11' ry='14' fill='%23eb9c56' stroke='%2378301e' stroke-width='0.95'/%3E%3Cpath d='M154 41 H174 M153 46 H175 M154 51 H174' stroke='%2378301e' stroke-width='0.65' opacity='0.58'/%3E%3Crect x='158' y='29' width='12' height='3.5' rx='1' fill='%232c1b15' stroke='%23c9a66b' stroke-width='0.6'/%3E%3Crect x='158' y='58' width='12' height='3.5' rx='1' fill='%232c1b15' stroke='%23c9a66b' stroke-width='0.6'/%3E%3Cpath d='M164 62 V78' stroke='%23c9a66b' stroke-width='1.2'/%3E%3Cpath d='M118 28 A12 12 0 1 0 130 42 A9.5 9.5 0 1 1 118 28 Z' fill='%23f4dca6'/%3E%3Ccircle cx='138' cy='76' r='2.0' fill='%23f6d690'/%3E%3Ccircle cx='106' cy='58' r='1.7' fill='%23f6d690' opacity='0.78'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='78' viewBox='0 0 240 78'%3E%3Cpath d='M12 78 Q88 38 188 18' fill='none' stroke='%23c9a66b' stroke-width='1.2' opacity='0.44'/%3E%3Cellipse cx='62' cy='58' rx='26' ry='7' fill='none' stroke='%23c9a66b' stroke-width='0.8' opacity='0.48'/%3E%3Cpath d='M48 56 Q62 34 76 56 Q62 62 48 56 Z' fill='%23f0b2b8' opacity='0.82'/%3E%3Cpath d='M62 34 C65 40 65 45 62 48 C59 45 59 40 62 34 Z' fill='%23ffe69c'/%3E%3C/svg%3E");
+  --ov-hero-ornament-size: 210px 124px, 240px 78px;
+  --ov-hero-ornament-pos: 55% top, left bottom;
+
+  --ov-resume-ornament:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='196' height='76' viewBox='0 0 196 76'%3E%3Ccircle cx='148' cy='38' r='22' fill='%23d88a48' opacity='0.18'/%3E%3Cpath d='M148 8 V24' stroke='%23c9a66b' stroke-width='1.0'/%3E%3Cellipse cx='148' cy='38' rx='9' ry='12' fill='%23eb9c56' stroke='%2378301e' stroke-width='0.85'/%3E%3Cpath d='M148 50 V62' stroke='%23c9a66b' stroke-width='1.1'/%3E%3Cpath d='M110 24 A9 9 0 1 0 119 34 A7.2 7.2 0 1 1 110 24 Z' fill='%23f4dca6'/%3E%3Ccircle cx='178' cy='26' r='1.8' fill='%23f6d690'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='52' viewBox='0 0 140 52'%3E%3Cg fill='none' stroke='%23c9a66b' stroke-width='0.85' opacity='0.40'%3E%3Cpath d='M-6 52 A32 24 0 0 1 58 52 M4 52 A22 16 0 0 1 48 52'/%3E%3C/g%3E%3C/svg%3E");
+  --ov-resume-ornament-size: 196px 76px, 140px 52px;
+  --ov-resume-ornament-pos: 72% center, left bottom;
+
+  --ov-diorama-ornament:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='196' height='88' viewBox='0 0 196 88'%3E%3Cpath d='M104 8 H188 V66' fill='none' stroke='%23c9a66b' stroke-width='1.0' opacity='0.58'/%3E%3Ccircle cx='152' cy='38' r='22' fill='%23d88a48' opacity='0.18'/%3E%3Cpath d='M152 24 L154 34 L164 38 L154 42 L152 52 L150 42 L140 38 L150 34 Z' fill='%23f4dca6'/%3E%3Ccircle cx='120' cy='28' r='1.8' fill='%23d88a48'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='146' height='92' viewBox='0 0 146 92'%3E%3Cg fill='none' stroke='%23c9a66b' stroke-width='0.85' opacity='0.34'%3E%3Cpath d='M-10 92 A42 32 0 0 1 74 92 M4 92 A28 22 0 0 1 60 92'/%3E%3C/g%3E%3C/svg%3E");
+  --ov-diorama-ornament-size: 196px 88px, 146px 92px;
+  --ov-diorama-ornament-pos: right top, left bottom;
+
+  --ov-t2-color: #131926;
+  --ov-t2-bg:
+    radial-gradient(ellipse 64% 56% at 100% 100%, rgba(201, 166, 107, 0.14), transparent 72%),
+    linear-gradient(168deg, #182132 0%, #131926 64%, #0f1420 100%);
+  --ov-t2-border: rgba(201, 166, 107, 0.34);
+  --ov-t2-border-hover: rgba(201, 166, 107, 0.60);
+  --ov-t2-shadow:
+    inset 0 1.5px 0 rgba(232, 206, 158, 0.18),
+    0 3px 8px rgba(3, 5, 10, 0.38),
+    0 12px 24px rgba(3, 5, 10, 0.46);
+  --ov-t2-shadow-hover:
+    inset 0 1.5px 0 rgba(242, 218, 174, 0.30),
+    0 6px 14px rgba(3, 5, 10, 0.46),
+    0 16px 32px rgba(3, 5, 10, 0.56);
+  --ov-t2-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='36' viewBox='0 0 64 36'%3E%3Cg fill='none' stroke='%23c9a66b' stroke-width='0.65' opacity='0.16'%3E%3Cpath d='M-16 36 A32 28 0 0 1 48 36 M-4 36 A20 17 0 0 1 36 36'/%3E%3Cpath d='M16 36 A32 28 0 0 1 80 36 M28 36 A20 17 0 0 1 68 36'/%3E%3C/g%3E%3C/svg%3E");
+  --ov-t2-texture-size: 64px 36px;
+  --ov-t2-bar-mid: rgba(201, 166, 107, 0.84);
+  --ov-t2-bar-end: rgba(185, 78, 62, 0.38);
+
+  /* 3 Rotating Kyoto Night Vignettes */
+  --ov-t2-ornament-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='84' viewBox='0 0 96 84'%3E%3Ccircle cx='58' cy='42' r='26' fill='%23d88a48' opacity='0.22'/%3E%3Cpath d='M58 6 V22' stroke='%23c9a66b' stroke-width='1.1'/%3E%3Cellipse cx='58' cy='40' rx='12' ry='16' fill='%23e89652' stroke='%236c2818' stroke-width='0.95'/%3E%3Cpath d='M47 34 H69 M46 40 H70 M47 46 H69' stroke='%236c2818' stroke-width='0.65' opacity='0.58'/%3E%3Crect x='52' y='21' width='12' height='3.5' rx='1' fill='%232a1a14'/%3E%3Crect x='52' y='55' width='12' height='3.5' rx='1' fill='%232a1a14'/%3E%3Cpath d='M58 58 V72' stroke='%23c9a66b' stroke-width='1.2'/%3E%3Ccircle cx='30' cy='28' r='1.8' fill='%23f6d690'/%3E%3C/svg%3E");
+  --ov-t2-ornament-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='84' viewBox='0 0 96 84'%3E%3Ccircle cx='58' cy='38' r='24' fill='%23e6bf78' opacity='0.14'/%3E%3Cpath d='M52 20 A16 16 0 1 0 68 42 A12.5 12.5 0 1 1 52 20 Z' fill='%23f4dca6'/%3E%3Cpath d='M70 36 L71.4 41.6 L77 43 L71.4 44.4 L70 50 L68.6 44.4 L63 43 L68.6 41.6 Z' fill='%23ffe69c'/%3E%3Cg fill='none' stroke='%23c9a66b' stroke-width='0.8' opacity='0.44'%3E%3Cellipse cx='54' cy='62' rx='28' ry='7'/%3E%3Cellipse cx='54' cy='62' rx='18' ry='4.5'/%3E%3C/g%3E%3C/svg%3E");
+  --ov-t2-ornament-c: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='84' viewBox='0 0 96 84'%3E%3Cpath d='M16 74 Q48 44 88 18' fill='none' stroke='%23c9a66b' stroke-width='1.3' opacity='0.64'/%3E%3Ccircle cx='58' cy='48' r='22' fill='%23d88a48' opacity='0.20'/%3E%3Cellipse cx='58' cy='62' rx='24' ry='6' fill='none' stroke='%23c9a66b' stroke-width='0.8' opacity='0.52'/%3E%3Cpath d='M40 58 Q48 36 58 48 Q68 36 76 58 Q58 66 40 58 Z' fill='%23f0b2b8' opacity='0.84'/%3E%3Cpath d='M58 30 C61 36 61 42 58 45 C55 42 55 36 58 30 Z' fill='%23fff0b2'/%3E%3C/svg%3E");
+  --ov-t2-horizon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='34' viewBox='0 0 360 34' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23c9a66b' stroke-width='0.85' opacity='0.34'%3E%3Cpath d='M0 34 A36 24 0 0 1 72 34 M12 34 A24 16 0 0 1 60 34'/%3E%3Cpath d='M72 34 A36 24 0 0 1 144 34 M84 34 A24 16 0 0 1 132 34'/%3E%3Cpath d='M144 34 A36 24 0 0 1 216 34 M156 34 A24 16 0 0 1 204 34'/%3E%3Cpath d='M216 34 A36 24 0 0 1 288 34 M228 34 A24 16 0 0 1 276 34'/%3E%3Cpath d='M288 34 A36 24 0 0 1 360 34 M300 34 A24 16 0 0 1 348 34'/%3E%3C/g%3E%3C/svg%3E");
+  --ov-t2-ornament-opacity: 0.74;
+  --ov-t2-ornament-hover-opacity: 0.96;
+
+  --ov-panel-ornament:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='126' height='62' viewBox='0 0 126 62'%3E%3Cpath d='M62 8 H118 V48' fill='none' stroke='%23c9a66b' stroke-width='1.0' opacity='0.58'/%3E%3Ccircle cx='94' cy='28' r='16' fill='%23d88a48' opacity='0.16'/%3E%3Cellipse cx='94' cy='28' rx='6.5' ry='8.5' fill='%23eb9c56' stroke='%2378301e' stroke-width='0.8'/%3E%3Cpath d='M108 14 L112 18 L108 22 L104 18 Z' fill='%23e6bf78'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='56' viewBox='0 0 110 56'%3E%3Cg fill='none' stroke='%23c9a66b' stroke-width='0.85' opacity='0.34'%3E%3Cpath d='M-8 56 A38 28 0 0 1 68 56 M4 56 A26 19 0 0 1 56 56'/%3E%3C/g%3E%3C/svg%3E");
+  --ov-panel-ornament-size: 126px 62px, 110px 56px;
+  --ov-panel-ornament-pos: right top, left bottom;
+  --ov-panel-ornament-opacity: 0.64;
+
+  --ov-panel-emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.4 L14.6 8 L8 14.6 L1.4 8 Z' fill='none' stroke='%23c9a66b' stroke-width='1.35'/%3E%3Cpath d='M8 4.8 L11.2 8 L8 11.2 L4.8 8 Z' fill='%23d88a48'/%3E%3C/svg%3E");
+  --ov-heading-rule: linear-gradient(90deg, #c9a66b 0%, #d87a5e 58%, transparent 100%);
+
+  --ov-ledger-bg: rgba(201, 166, 107, 0.18);
+  --ov-ledger-border: rgba(201, 166, 107, 0.36);
+  --ov-ledger-shadow:
+    inset 0 1px 0 rgba(232, 206, 158, 0.16),
+    0 8px 20px rgba(3, 5, 10, 0.44);
+  --ov-t3-color: rgba(16, 22, 34, 0.92);
+  --ov-t3-bg:
+    radial-gradient(circle at 92% 90%, rgba(216, 138, 72, 0.14), transparent 58%),
+    linear-gradient(180deg, rgba(201, 166, 107, 0.10) 0%, transparent 56%);
+  --ov-t3-hover-bg: #1c2436;
+  --ov-t3-border: rgba(201, 166, 107, 0.28);
+  --ov-t3-border-hover: rgba(201, 166, 107, 0.56);
+  --ov-t3-shadow: inset 0 1px 0 rgba(232, 206, 158, 0.12);
+  --ov-t3-top-highlight: linear-gradient(90deg, transparent, #b94e3e 28%, #e6bf78 52%, #c9a66b 78%, transparent);
+  --ov-t3-emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.5 14.5 H14.5 V3.5' fill='none' stroke='%23c9a66b' stroke-width='1.3'/%3E%3Cpath d='M6.5 14.5 V8 H14.5' fill='none' stroke='%23c9a66b' stroke-width='0.75' opacity='0.52'/%3E%3Cpath d='M10.5 7 L13.5 10 L10.5 13 L7.5 10 Z' fill='%23d88a48'/%3E%3C/svg%3E");
+  --ov-t3-emblem-opacity: 0.86;
+  --ov-nested-emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 11.5 H11.5 V2.5' fill='none' stroke='%23c9a66b' stroke-width='1.15'/%3E%3Cpath d='M8.5 6 L11 8.5 L8.5 11 L6 8.5 Z' fill='%23d88a48'/%3E%3C/svg%3E");
+  --ov-nested-emblem-opacity: 0.76;
+
+  --ov-progress-panel-bg:
+    radial-gradient(ellipse 68% 80% at 100% 100%, rgba(216, 138, 72, 0.12), transparent 70%),
+    linear-gradient(168deg, rgba(22, 28, 42, 0.94) 0%, rgba(15, 20, 32, 0.96) 100%);
+  --ov-progress-panel-border: rgba(201, 166, 107, 0.30);
+  --ov-progress-panel-shadow: inset 0 1px 0 rgba(232, 206, 158, 0.10);
+  --ov-progress-rail: rgba(201, 166, 107, 0.22);
+
+  --ov-row-bg: rgba(18, 24, 36, 0.92);
+  --ov-row-hover-bg: #1e273a;
+  --ov-row-border: rgba(201, 166, 107, 0.26);
+  --ov-row-accent: #c9a66b;
+
+  --ov-table-wrap-bg: rgba(16, 21, 31, 0.94);
+  --ov-table-wrap-border: rgba(201, 166, 107, 0.30);
+  --ov-table-accent-top: #c9a66b;
+  --ov-table-head-bg: #1b2232;
+  --ov-table-head-text: #f5efe2;
+  --ov-table-head-rule: rgba(201, 166, 107, 0.52);
+  --ov-table-foot-bg: #1a212e;
+  --ov-table-row-hover: rgba(201, 166, 107, 0.12);
+  --ov-table-border: rgba(201, 166, 107, 0.20);
+
+  --ov-chip-bg: rgba(26, 34, 50, 0.88);
+  --ov-chip-border: rgba(201, 166, 107, 0.30);
+  --ov-chip-text: #e6decd;
+
+  --ov-badge-bg: rgba(201, 166, 107, 0.16);
+  --ov-badge-border: rgba(201, 166, 107, 0.40);
+  --ov-badge-text: #f2daa6;
+
+  --ov-cta-inset: inset 0 1px 0 rgba(242, 218, 174, 0.30);
+  --ov-focus-ring: #c9a66b;
+}
+
+/* Subtle procedural Washi fiber texture layered over Tier 1 & Tier 2 via ::before */
+body.theme-kyoto #view-dashboard .resume-banner::before,
+body.theme-kyoto #view-dashboard .hero-card::before,
+body.theme-kyoto #view-dashboard .subject-diorama-banner::before {
+  background-image: var(--ov-t1-crown), var(--ov-t1-horizon), var(--ov-t1-texture), var(--kyoto-washi-light-url, none);
+  background-repeat: repeat-x, no-repeat, repeat, repeat;
+  background-position: top left, bottom center, center, center;
+}
+
+body.theme-kyoto #view-dashboard .hero-card::before {
+  background-size: 220px 16px, 100% var(--ov-t1-horizon-h, 54px), var(--ov-t1-texture-size), 256px 256px;
+}
+
+body.theme-kyoto #view-dashboard .subject-diorama-banner::before {
+  background-size: 220px 14px, 100% 42px, var(--ov-t1-texture-size), 256px 256px;
+}
+
+body.theme-kyoto #view-dashboard .resume-banner::before {
+  background-size: 220px 11px, 100% 28px, var(--ov-t1-texture-size), 256px 256px;
+}
+
+[data-theme="dark"] body.theme-kyoto #view-dashboard .resume-banner::before,
+[data-theme="dark"] body.theme-kyoto #view-dashboard .hero-card::before,
+[data-theme="dark"] body.theme-kyoto #view-dashboard .subject-diorama-banner::before {
+  background-image: var(--ov-t1-crown), var(--ov-t1-horizon), var(--ov-t1-texture), var(--kyoto-washi-dark-url, none);
+}
+
+body.theme-kyoto #view-dashboard .topic-card::before,
+body.theme-kyoto #view-dashboard .topic-card.topic-card-v2::before {
+  background-image:
+    linear-gradient(90deg, var(--topic-bar, var(--ov-accent)) 0%, var(--ov-t2-bar-mid) 56%, var(--ov-t2-bar-end) 100%),
+    var(--ov-t2-crown),
+    radial-gradient(ellipse 70% 42% at 12% 0%, color-mix(in srgb, var(--topic-bar, var(--ov-accent)) 14%, transparent), transparent 74%),
+    var(--ov-t2-texture),
+    var(--kyoto-washi-light-url, none);
+  background-size: 100% 3px, var(--ov-t2-crown-size), 100% 100%, var(--ov-t2-texture-size), 256px 256px;
+  background-position: top left, top left, top left, center, center;
+  background-repeat: no-repeat, repeat-x, no-repeat, repeat, repeat;
+}
+
+[data-theme="dark"] body.theme-kyoto #view-dashboard .topic-card::before,
+[data-theme="dark"] body.theme-kyoto #view-dashboard .topic-card.topic-card-v2::before {
+  background-image:
+    linear-gradient(90deg, var(--topic-bar, var(--ov-accent)) 0%, var(--ov-t2-bar-mid) 56%, var(--ov-t2-bar-end) 100%),
+    var(--ov-t2-crown),
+    radial-gradient(ellipse 70% 42% at 12% 0%, color-mix(in srgb, var(--topic-bar, var(--ov-accent)) 16%, transparent), transparent 74%),
+    var(--ov-t2-texture),
+    var(--kyoto-washi-dark-url, none);
+}
+
+/* Sync SubjectProgressDiorama tokens — Kyoto Dark */
+[data-theme="dark"] body.theme-kyoto #view-dashboard .subject-diorama-banner.is-kyoto-dark {
+  --diorama-bg: var(--ov-diorama-bg);
+  --diorama-border: rgba(201, 166, 107, 0.40);
+  --diorama-shadow: var(--ov-t1-shadow);
+  --diorama-glow: radial-gradient(circle, rgba(216, 138, 72, 0.28) 0%, rgba(185, 78, 62, 0.12) 52%, rgba(216, 138, 72, 0) 72%);
+  --diorama-eyebrow: #e6bf78;
+  --diorama-pct: #f5f0e6;
+  --diorama-pill-bg: rgba(201, 166, 107, 0.16);
+  --diorama-pill-border: rgba(201, 166, 107, 0.38);
+  --diorama-pill-text: #f2d9a2;
+  --diorama-rail: rgba(201, 166, 107, 0.20);
+  --diorama-fill-bg: linear-gradient(90deg, #b94e3e 0%, #d89a56 62%, #f0d598 100%);
+  --diorama-fill-glow: 0 0 12px rgba(216, 154, 86, 0.46);
+  --diorama-node-bg: #141a26;
+  --diorama-node-border: rgba(201, 166, 107, 0.36);
+  --diorama-node-dim: #7b797c;
+  --diorama-node-lit: #e0b974;
+  --diorama-node-lit-bg: #2a241b;
+  --diorama-node-lit-glow: 0 0 12px rgba(216, 154, 86, 0.52);
+  --diorama-tip-bg: #0c1018;
+  --diorama-tip-text: #f5f0e6;
+}

@@ -6,6 +6,8 @@
    ========================================================================== */
 import '../../../../styles/effects/atmosphere-base.css';
 import '../../../../styles/effects/atmosphere-motion.css';
+import '../../../../styles/effects/overview-decor-base.css';
+import '../../../../styles/effects/atmo-overview.css';
 
 import '../../../effects/atmosphere/atmo-config.js';
 import '../../../effects/atmosphere/atmo-scenes.js';
