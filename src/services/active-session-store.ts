@@ -8,10 +8,10 @@
    - Never clobbers exam when saving practice or vice versa; never affects
      cumulative subject progress (`zincate_v3_state_<subjectId>`).
    ========================================================================== */
-import { getSubjectBank } from './data-service';
+import { getSubjectBank, isItemFullyAnswered } from './data-service';
 import { safeGetItem, safeRemoveItem, safeSetItem } from './storage-service';
 import type { NormalizedObjectiveBank } from '../types/schema';
-import type { ObjectiveSessionItem, PracticeFilterCriteria } from '../engines/objective/objective-logic';
+import { getSessionItemKey, type ObjectiveSessionItem, type PracticeFilterCriteria } from '../engines/objective/objective-logic';
 import type { TextAnnotation } from '../utils/annotations';
 
 export type ActiveSessionMode = 'practice' | 'exam';
@@ -180,8 +180,18 @@ export function loadActivePracticeSession(subjectId: string): PersistedPracticeS
   );
   if (!parsed || parsed.mode !== 'practice') return null;
   if (parsed.status !== 'in_progress') return null;
+  if (parsed.submitted === true) return null;
   if (!Array.isArray(parsed.questionIds) || parsed.questionIds.length === 0) return null;
   return parsed;
+}
+
+export function isPracticeDraftFullyAnswered(
+  persisted: PersistedPracticeSession,
+  items: readonly ObjectiveSessionItem[]
+): boolean {
+  if (!items.length) return false;
+  const answers = persisted.answers || {};
+  return items.every((it) => isItemFullyAnswered(it, answers[getSessionItemKey(it)]));
 }
 
 export function clearActivePracticeSession(subjectId: string): void {
@@ -229,6 +239,10 @@ export function loadHydratedPracticeSession(subjectId: string): {
   const bank = getSubjectBank(subjectId);
   const items = rehydrateObjectiveItems(persisted.itemRefs, persisted.questionIds, bank);
   if (!items.length) return null;
+  if (persisted.instant && isPracticeDraftFullyAnswered(persisted, items)) {
+    clearActivePracticeSession(subjectId);
+    return null;
+  }
   const index = Math.min(Math.max(0, Number(persisted.currentIndex) || 0), items.length - 1);
   return { persisted, items, index };
 }

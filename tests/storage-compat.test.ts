@@ -14,7 +14,11 @@ const {
 const {
   loadActiveExamSession,
   saveActiveExamSession,
-  clearActiveExamSession
+  clearActiveExamSession,
+  loadActivePracticeSession,
+  saveActivePracticeSession,
+  clearActivePracticeSession,
+  isPracticeDraftFullyAnswered
 } = await import('../src/services/active-session-store.ts');
 const { hydrateExamClock } = await import('../src/utils/exam-timer.ts');
 
@@ -102,4 +106,61 @@ test('importBackupObject rejects invalid payload and accepts legacy v1 ptctnt pa
   assert.equal(ok, true);
   const norm = normalizeSubjectStateObj(readSubjectStateRaw('ptctnt'));
   assert.equal(norm.wrongPool[0], 'c1-005');
+});
+
+test('loadActivePracticeSession ignores submitted drafts and checks full completion accurately', () => {
+  env.store.clear();
+  const baseDraft = {
+    version: 3 as const,
+    subjectId: 'ptctnt',
+    mode: 'practice' as const,
+    status: 'in_progress' as const,
+    title: 'Test practice',
+    questionIds: ['q1', 'q2'],
+    itemRefs: [{ id: 'q1', optOrder: [0, 1, 2, 3] }, { id: 'q2' }],
+    currentIndex: 1,
+    answers: { q1: 1, q2: { a: true, b: false } },
+    elapsedSeconds: 30,
+    instant: true,
+    submitted: true,
+    filters: { topic: 'all', sub: 'all', diff: 'all', type: 'all', status: 'all' },
+    limit: '20',
+    flaggedIds: [],
+    eliminatedByQuestion: {},
+    annotationsByQuestion: {},
+    requeuedKeys: [],
+    updatedAt: Date.now()
+  };
+  saveActivePracticeSession(baseDraft);
+  assert.equal(loadActivePracticeSession('ptctnt'), null);
+
+  const mcqItem = {
+    q: { id: 'q1', topic: 'c1', type: 'mcq', prompt: 'Q1', options: ['A', 'B', 'C', 'D'], answer: 1 },
+    optOrder: [0, 1, 2, 3],
+    displayOptions: ['A', 'B', 'C', 'D'],
+    correctIdx: 1
+  };
+  const tfItem = {
+    q: {
+      id: 'q2',
+      topic: 'c1',
+      type: 'true_false_group',
+      prompt: 'Q2',
+      statements: [
+        { key: 'a', text: 'A', answer: true },
+        { key: 'b', text: 'B', answer: false },
+        { key: 'c', text: 'C', answer: true },
+        { key: 'd', text: 'D', answer: false }
+      ]
+    }
+  };
+  // Partial true_false_group must NOT be treated as fully answered
+  assert.equal(isPracticeDraftFullyAnswered(baseDraft, [mcqItem as any, tfItem as any]), false);
+  // Full answers across both MCQ and 4-statement TF must return true
+  const doneDraft = { ...baseDraft, submitted: false, answers: { q1: 1, q2: { a: true, b: false, c: true, d: false } } };
+  saveActivePracticeSession(doneDraft);
+  assert.ok(loadActivePracticeSession('ptctnt'));
+  assert.equal(isPracticeDraftFullyAnswered(doneDraft, [mcqItem as any, tfItem as any]), true);
+  clearActivePracticeSession('ptctnt');
+  assert.equal(loadActivePracticeSession('ptctnt'), null);
 });

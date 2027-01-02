@@ -9,9 +9,12 @@ import {
   isSubjectReady
 } from '../services/data-service';
 import {
+  clearActivePracticeSession,
   countSessionAnswered,
+  isPracticeDraftFullyAnswered,
   loadActiveExamSession,
-  loadActivePracticeSession
+  loadActivePracticeSession,
+  rehydrateObjectiveItems
 } from '../services/active-session-store';
 import { computeRemainingSec } from '../utils/exam-timer';
 import {
@@ -108,6 +111,12 @@ function getObjectiveDraftSummary(subject: SubjectMeta): SubjectDraftSummary | n
 
   const activePrac = loadActivePracticeSession(subject.id);
   if (activePrac && !activePrac.submitted && activePrac.questionIds.length > 0) {
+    const bank = getSubjectBank(subject.id);
+    const rehydrated = bank ? rehydrateObjectiveItems(activePrac.itemRefs, activePrac.questionIds, bank) : [];
+    if (activePrac.instant && rehydrated.length > 0 && isPracticeDraftFullyAnswered(activePrac, rehydrated)) {
+      clearActivePracticeSession(subject.id);
+      return null;
+    }
     const answered = countSessionAnswered(activePrac.answers);
     const total = activePrac.questionIds.length;
     return {

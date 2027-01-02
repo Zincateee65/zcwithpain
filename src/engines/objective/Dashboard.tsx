@@ -10,9 +10,12 @@ import { useApp } from '../../app/AppContext';
 import { getSubjectBank } from '../../services/data-service';
 import { loadSubjectSessionRaw, loadSubjectState, saveSubjectState } from '../../services/storage-service';
 import {
+  clearActivePracticeSession,
   countSessionAnswered,
+  isPracticeDraftFullyAnswered,
   loadActiveExamSession,
-  loadActivePracticeSession
+  loadActivePracticeSession,
+  rehydrateObjectiveItems
 } from '../../services/active-session-store';
 import { computeRemainingSec } from '../../utils/exam-timer';
 import { SubjectProgressDiorama } from '../../components/SubjectProgressDiorama';
@@ -70,11 +73,16 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
         hash: `#/${subject.id}/exam`
       };
     } else if (v3Prac && !v3Prac.submitted && v3Prac.questionIds.length > 0) {
-      const answered = countSessionAnswered(v3Prac.answers);
-      draftBanner = {
-        label: `Đang luyện tập dở: ${v3Prac.title} (Câu ${v3Prac.currentIndex + 1}/${v3Prac.questionIds.length} · đã làm ${answered} câu)`,
-        hash: `#/${subject.id}/practice`
-      };
+      const rehydrated = bank ? rehydrateObjectiveItems(v3Prac.itemRefs, v3Prac.questionIds, bank) : [];
+      if (v3Prac.instant && rehydrated.length > 0 && isPracticeDraftFullyAnswered(v3Prac, rehydrated)) {
+        clearActivePracticeSession(subject.id);
+      } else {
+        const answered = countSessionAnswered(v3Prac.answers);
+        draftBanner = {
+          label: `Đang luyện tập dở: ${v3Prac.title} (Câu ${v3Prac.currentIndex + 1}/${v3Prac.questionIds.length} · đã làm ${answered} câu)`,
+          hash: `#/${subject.id}/practice`
+        };
+      }
     } else {
       const sess = loadSubjectSessionRaw(subject.id) as {
         exam?: { status?: string; items?: unknown[]; answers?: Record<string, unknown>; remainingSec?: number; durationSec?: number };

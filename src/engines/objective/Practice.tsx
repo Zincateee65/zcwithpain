@@ -576,6 +576,34 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     });
   };
 
+  const startNewSessionSetup = useCallback(() => {
+    clearActivePracticeSession(subject.id);
+    elapsedSecRef.current = 0;
+    setInitialElapsedSec(0);
+    setEliminatedMap({});
+    setRequeuedKeys(new Set());
+    sessionAnn.resetAllAnnotations();
+    setSession({
+      active: false,
+      items: [],
+      index: 0,
+      answers: {},
+      flagged: new Set(),
+      instant: instantFeedback,
+      submitted: false,
+      title: 'Luyện tập'
+    });
+    bumpStateVersion();
+  }, [bumpStateVersion, instantFeedback, sessionAnn.resetAllAnnotations, setSession, subject.id]);
+
+  const completePracticeNow = useCallback((toastMsg: string) => {
+    clearActivePracticeSession(subject.id);
+    setSession((prev) => (prev.submitted ? prev : { ...prev, submitted: true }));
+    React.startTransition(() => bumpStateVersion());
+    showToast(toastMsg);
+    announceSR('Đã kết thúc phiên luyện tập');
+  }, [announceSR, bumpStateVersion, setSession, showToast, subject.id]);
+
   const submitBatch = () => {
     openConfirmModal({
       title: 'Nộp bài phiên luyện tập',
@@ -588,9 +616,52 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
             commitQuestionProgress(it, session.answers[k]);
           }
         });
-        setSession((prev) => ({ ...prev, submitted: true }));
+        completePracticeNow('Đã nộp bài và lưu kết quả phiên luyện tập!');
       }
     });
+  };
+
+  const finishPracticeSession = () => {
+    if (allAnswered) {
+      completePracticeNow('Đã hoàn thành phiên luyện tập!');
+      return;
+    }
+    const unanswered = Math.max(0, session.items.length - answeredItemCount);
+    openConfirmModal({
+      title: 'Kết thúc phiên luyện tập?',
+      message: `Bạn đã trả lời ${answeredItemCount}/${session.items.length} câu (còn ${unanswered} câu chưa làm). Kết quả các câu đã trả lời đã được lưu.`,
+      confirmLabel: 'Kết thúc phiên',
+      onConfirm: () => completePracticeNow('Đã kết thúc phiên luyện tập.')
+    });
+  };
+
+  const retryWrongFromSession = () => {
+    if (!wrongSessionQuestions.length) return;
+    const st = loadSubjectState(subject.id);
+    const items = buildPracticeSessionItems(wrongSessionQuestions, st, {
+      statusVal: 'all',
+      limitVal: 'all',
+      shouldShuffle: shufflePractice,
+      isCustomSet: true
+    });
+    clearActivePracticeSession(subject.id);
+    elapsedSecRef.current = 0;
+    setInitialElapsedSec(0);
+    setEliminatedMap({});
+    setRequeuedKeys(new Set());
+    sessionAnn.resetAllAnnotations();
+    setSession({
+      active: true,
+      items,
+      index: 0,
+      answers: {},
+      flagged: new Set(),
+      instant: instantFeedback,
+      submitted: false,
+      title: `Ôn lại ${wrongSessionQuestions.length} câu sai`
+    });
+    bumpStateVersion();
+    showToast(`Bắt đầu ôn lại ${wrongSessionQuestions.length} câu sai!`);
   };
 
   const keyHandlersRef = useRef({
@@ -767,6 +838,13 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
       wrongSessionQuestions: wrongQs
     };
   }, [session.active, session.items, session.answers, session.instant, session.submitted, subject]);
+
+  // Auto-complete instant-feedback practice sessions once every question is answered
+  useEffect(() => {
+    if (session.active && session.instant && !session.submitted && allAnswered) {
+      completePracticeNow('Hoàn thành toàn bộ câu hỏi trong phiên luyện tập!');
+    }
+  }, [session.active, session.instant, session.submitted, allAnswered, completePracticeNow]);
 
   const handleSelectPaletteIndex = useCallback((i: number) => {
     setSession((p) => ({ ...p, index: i }));
@@ -1174,9 +1252,31 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
             <span>Tập trung <kbd className="inline-kbd">Z</kbd></span>
           </button>
 
-          {!session.instant && !session.submitted ? (
-            <button type="button" className="btn btn-primary btn-sm" onClick={submitBatch}>
-              Nộp bài
+          {!session.submitted && !session.instant ? (
+            <button id="btnSubmitPractice" type="button" className="btn btn-primary btn-sm" onClick={submitBatch}>
+              {allAnswered ? `Nộp bài (${total}/${total})` : 'Nộp bài'}
+            </button>
+          ) : null}
+
+          {!session.submitted && session.instant ? (
+            <button
+              id="btnFinishPractice"
+              type="button"
+              className={`btn ${allAnswered ? 'btn-primary' : 'btn-outline'} btn-sm`}
+              onClick={finishPracticeSession}
+            >
+              Kết thúc phiên
+            </button>
+          ) : null}
+
+          {session.submitted ? (
+            <button
+              id="btnNewPracticeSession"
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={startNewSessionSetup}
+            >
+              Phiên mới
             </button>
           ) : null}
 
@@ -1190,6 +1290,10 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
             type="button"
             className="btn btn-secondary btn-sm"
             onClick={() => {
+              if (session.submitted) {
+                startNewSessionSetup();
+                return;
+              }
               flushPracticeSnapshot();
               bumpStateVersion();
               setSession((p) => ({ ...p, active: false }));
@@ -1203,10 +1307,23 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
       <div className={`quiz-layout${focusMode ? ' is-focus-layout' : ''}`}>
         <div className="quiz-main">
           {batchSummary ? (
-            <div className="result-banner">
+            <div className="result-banner" role="status">
               <strong>
-                Kết quả phiên luyện: {batchSummary.right}/{batchSummary.cmds} {subject.examConfig.unitLabel} đúng ({fmtScore(batchSummary.score)} / {fmtScore(batchSummary.maxScore)}đ)
+                Kết quả phiên luyện: {batchSummary.right}/{batchSummary.cmds} {subject.examConfig.unitLabel} đúng ({fmtScore(batchSummary.score)} / {fmtScore(batchSummary.maxScore)}đ{accuracyPct !== null ? ` · ${accuracyPct}%` : ''})
               </strong>
+              <div className="result-banner-actions">
+                <button type="button" className="btn btn-primary btn-sm" onClick={startNewSessionSetup}>
+                  Luyện phiên mới
+                </button>
+                {wrongSessionQuestions.length > 0 ? (
+                  <button type="button" className="btn btn-secondary btn-sm" onClick={retryWrongFromSession}>
+                    Ôn lại {wrongSessionQuestions.length} câu sai
+                  </button>
+                ) : null}
+                <button type="button" className="btn btn-outline btn-sm" onClick={() => navigateHash(`#/${subject.id}`)}>
+                  Về tổng quan
+                </button>
+              </div>
             </div>
           ) : null}
 
@@ -1234,7 +1351,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
               onToggleFlag={toggleFlag}
               getShareLink={currentItem ? handleShareCurrentQuestion : undefined}
               onToggleEliminate={handleToggleEliminate}
-              onRequeueWrong={handleRequeueWrong}
+              onRequeueWrong={session.submitted ? undefined : handleRequeueWrong}
               onChangeReadingLayout={setReadingLayout}
               onJump={handleSelectPaletteIndex}
               onChooseMcq={handleChooseMcq}
