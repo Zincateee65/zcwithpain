@@ -71,12 +71,65 @@ function normalizeSubjectMeta(raw: SubjectMeta): SubjectMeta {
   };
 }
 
-export async function fetchJson<T>(relativePath: string): Promise<T> {
-  const res = await fetch(relativePath, { cache: 'no-cache' });
-  if (!res.ok) {
-    throw new Error(`Không thể tải "${relativePath}" (HTTP ${res.status})`);
+const OFFLINE_CACHE_NAME = 'zincate-data-v1';
+const OFFLINE_SUBJECTS_KEY = 'zincate_v3_offline_cached_subjects';
+
+function readOfflineSubjectIds(): Set<string> {
+  try {
+    const raw = typeof window !== 'undefined' ? window.localStorage.getItem(OFFLINE_SUBJECTS_KEY) : null;
+    if (!raw) return new Set();
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? new Set(arr.filter((x): x is string => typeof x === 'string')) : new Set();
+  } catch {
+    return new Set();
   }
-  return (await res.json()) as T;
+}
+
+function markSubjectOfflineCached(subjectId: string): void {
+  try {
+    if (typeof window === 'undefined') return;
+    const set = readOfflineSubjectIds();
+    if (set.has(subjectId)) return;
+    set.add(subjectId);
+    window.localStorage.setItem(OFFLINE_SUBJECTS_KEY, JSON.stringify(Array.from(set)));
+  } catch { /* ignore */ }
+}
+
+export function isSubjectOfflineCached(subjectId: string): boolean {
+  if (!subjectId) return false;
+  if (LOADED_SUBJECTS.has(subjectId)) return true;
+  return readOfflineSubjectIds().has(subjectId);
+}
+
+export async function fetchJson<T>(relativePath: string): Promise<T> {
+  const canCache = typeof caches !== 'undefined';
+  const reqUrl = typeof window !== 'undefined' && window.location
+    ? new URL(relativePath, window.location.href).href
+    : relativePath;
+
+  try {
+    const res = await fetch(relativePath, { cache: 'no-cache' });
+    if (!res.ok) {
+      throw new Error(`Không thể tải "${relativePath}" (HTTP ${res.status})`);
+    }
+    if (canCache) {
+      try {
+        const clone = res.clone();
+        caches.open(OFFLINE_CACHE_NAME).then((c) => c.put(reqUrl, clone)).catch(() => undefined);
+      } catch { /* ignore */ }
+    }
+    return (await res.json()) as T;
+  } catch (err) {
+    if (canCache) {
+      try {
+        const cached = (await caches.match(reqUrl)) || (await caches.match(relativePath));
+        if (cached) {
+          return (await cached.json()) as T;
+        }
+      } catch { /* ignore */ }
+    }
+    throw err;
+  }
 }
 
 export function loadCatalog(opts?: { force?: boolean }): Promise<SubjectMeta[]> {
@@ -216,6 +269,7 @@ export function ensureSubjectDataLoaded(subjectId: string, opts?: { force?: bool
         bucket[subjectId] = mergedObj;
       }
       LOADED_SUBJECTS.add(subjectId);
+      markSubjectOfflineCached(subjectId);
       BANK_CACHE.delete(subjectId);
       SUBJECT_LOAD_PROMISES.delete(subjectId);
       return true;

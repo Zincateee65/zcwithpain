@@ -49,3 +49,15 @@ if (rootEl) {
     </React.StrictMode>
   );
 }
+
+if (
+  typeof window !== 'undefined' &&
+  'serviceWorker' in navigator &&
+  window.location.protocol !== 'file:'
+) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      // Service Worker unavailable (e.g., restricted origin) — Cache Storage fallback still active
+    });
+  });
+}

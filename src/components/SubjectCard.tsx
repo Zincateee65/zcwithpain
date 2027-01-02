@@ -3,7 +3,7 @@
    Compact, balanced heights, single-row header, flat syllabus & clean CTA.
    ========================================================================== */
 import React from 'react';
-import { hasPreviewSamples, isSubjectReady } from '../services/data-service';
+import { hasPreviewSamples, isSubjectOfflineCached, isSubjectReady } from '../services/data-service';
 import { engineRegistry } from '../core/engine-registry';
 import type { SubjectMeta } from '../types/schema';
 
@@ -104,6 +104,9 @@ export const SubjectCard: React.FC<SubjectCardProps> = ({ subject, onOpen }) => 
     ? `Tiếp tục (${summary.draft!.answeredCount}/${summary.draft!.totalCount}) →`
     : 'Vào ôn tập →';
 
+  const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+  const offlineReady = isSubjectOfflineCached(subject.id);
+
   return (
     <article
       className={`subject-card${ready ? ' is-ready' : ' is-planned'}`}
@@ -118,7 +121,11 @@ export const SubjectCard: React.FC<SubjectCardProps> = ({ subject, onOpen }) => 
           <span className="subject-code-pill">{subject.code}</span>
           <span className={`subject-status-indicator ${ready ? 'is-ready' : 'is-soon'}`}>
             <span className="subject-status-dot" aria-hidden="true" />
-            <span>{ready ? 'Sẵn sàng' : 'Chờ dữ liệu'}</span>
+            <span>
+              {ready
+                ? (isOffline ? (offlineReady ? 'Sẵn sàng ngoại tuyến' : 'Cần mạng lần đầu') : 'Sẵn sàng')
+                : 'Chờ dữ liệu'}
+            </span>
           </span>
         </div>
       </div>

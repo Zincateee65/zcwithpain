@@ -560,9 +560,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       .catch((err) => {
         if (seq !== routeSeqRef.current) return;
         setLoadingSubject(null);
+        const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
         setLoadError({
-          title: `Không thể tải ${subj.title}`,
-          message: (err && err.message) || 'Lỗi mạng khi nạp ngân hàng câu hỏi.',
+          title: offline ? `Đang mất mạng — chưa tải được ${subj.code}` : `Không thể tải ${subj.title}`,
+          message: offline
+            ? `Môn ${subj.title} chưa được lưu ngoại tuyến trên thiết bị này. Hãy kết nối mạng để tải lần đầu, hoặc quay lại các môn bạn đã từng mở.`
+            : ((err && err.message) || 'Lỗi mạng khi nạp ngân hàng câu hỏi.'),
           retry: () => {
             ensureSubjectDataLoaded(subj.id, { force: true })
               .then(() => resolveRoute())
