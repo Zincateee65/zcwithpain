@@ -506,14 +506,53 @@ export const ObjectiveExam: React.FC<{
     else if (outcome === 'failed') showToast('Không thể sao chép liên kết.', 'warning');
   }, [showToast, subject.code, subject.id, subject.title]);
 
+  const { unansweredIndices, flaggedIndices } = useMemo(() => {
+    const u: number[] = [];
+    const f: number[] = [];
+    session.items.forEach((it, idx) => {
+      if (!isItemFullyAnswered(it, session.answers[it.q.id])) u.push(idx);
+      if (session.flagged.has(it.q.id)) f.push(idx);
+    });
+    return { unansweredIndices: u, flaggedIndices: f };
+  }, [session.items, session.answers, session.flagged]);
+
+  const jumpToNextUnanswered = useCallback(() => {
+    if (!unansweredIndices.length) return;
+    const next = unansweredIndices.find((idx) => idx > session.index) ?? unansweredIndices[0];
+    setSession((p) => ({ ...p, index: next }));
+    announceSR(`Chuyển tới câu chưa làm số ${next + 1}`);
+  }, [unansweredIndices, session.index, setSession, announceSR]);
+
+  const jumpToNextFlagged = useCallback(() => {
+    if (!flaggedIndices.length) return;
+    const next = flaggedIndices.find((idx) => idx > session.index) ?? flaggedIndices[0];
+    setSession((p) => ({ ...p, index: next }));
+    announceSR(`Chuyển tới câu gắn cờ số ${next + 1}`);
+  }, [flaggedIndices, session.index, setSession, announceSR]);
+
   const requestSubmit = () => {
-    const unanswered = session.items.filter((it) => !isItemFullyAnswered(it, session.answers[it.q.id])).length;
+    const unanswered = unansweredIndices.length;
+    const flaggedCount = flaggedIndices.length;
+    const extraFlag = flaggedCount > 0 ? ` và ${flaggedCount} câu đang gắn cờ` : '';
     openConfirmModal({
       title: 'Kiểm tra trước khi nộp bài',
       message: unanswered > 0
-        ? `Bạn còn ${unanswered} câu chưa trả lời đủ. Xác nhận nộp bài và chấm điểm ngay?`
-        : 'Bạn đã hoàn thành toàn bộ câu hỏi. Xác nhận nộp bài để xem điểm?',
+        ? `Bạn còn ${unanswered} câu chưa trả lời đủ${extraFlag}. Xác nhận nộp bài và chấm điểm ngay?`
+        : (flaggedCount > 0
+          ? `Bạn đã trả lời đủ nhưng còn ${flaggedCount} câu đang gắn cờ. Xác nhận nộp bài ngay?`
+          : 'Bạn đã hoàn thành toàn bộ câu hỏi. Xác nhận nộp bài để xem điểm?'),
       confirmLabel: 'Xác nhận nộp bài',
+      secondaryAction: unanswered > 0
+        ? {
+          label: `Xem câu chưa làm đầu tiên (Câu ${unansweredIndices[0] + 1})`,
+          onClick: () => setSession((p) => ({ ...p, index: unansweredIndices[0] }))
+        }
+        : (flaggedCount > 0
+          ? {
+            label: `Xem câu gắn cờ đầu tiên (Câu ${flaggedIndices[0] + 1})`,
+            onClick: () => setSession((p) => ({ ...p, index: flaggedIndices[0] }))
+          }
+          : undefined),
       onConfirm: () => finishExam(undefined, 'manual')
     });
   };
@@ -835,6 +874,25 @@ export const ObjectiveExam: React.FC<{
               <strong className="progress-value">{answeredCount} / {total} câu</strong>
             </div>
             <div className="exam-top-actions">
+              {unansweredIndices.length > 0 ? (
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  id="btnJumpNextUnanswered"
+                  onClick={jumpToNextUnanswered}
+                >
+                  Chưa làm ({unansweredIndices.length}) →
+                </button>
+              ) : (flaggedIndices.length > 0 ? (
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  id="btnJumpNextFlagged"
+                  onClick={jumpToNextFlagged}
+                >
+                  Gắn cờ ({flaggedIndices.length}) →
+                </button>
+              ) : null)}
               <button
                 type="button"
                 className="btn btn-ghost btn-sm"

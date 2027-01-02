@@ -27,6 +27,20 @@ export const ConfirmModal: React.FC = () => {
           >
             {confirmConfig.cancelLabel || 'Hủy'}
           </button>
+          {confirmConfig.secondaryAction ? (
+            <button
+              type="button"
+              className="btn btn-outline"
+              id="btnAppConfirmSecondary"
+              onClick={() => {
+                const fn = confirmConfig.secondaryAction!.onClick;
+                closeConfirmModal();
+                fn();
+              }}
+            >
+              {confirmConfig.secondaryAction.label}
+            </button>
+          ) : null}
           <button
             type="button"
             className="btn btn-danger"
