@@ -215,7 +215,26 @@
   align-items: start;
 }
 
-@media (max-width: 1024px) {
+@media (min-width: 901px) {
+  .question-card.is-split-layout .split-reading-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .question-card.is-split-layout .passage-panel,
+  .question-card.is-split-layout .question-context-box {
+    position: sticky;
+    top: calc(var(--topbar-offset) + 12px);
+    max-height: calc(100vh - var(--topbar-offset) - 36px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 900px) {
   .split-reading-grid {
     grid-template-columns: 1fr;
   }

@@ -196,17 +196,20 @@ export const Palette: React.FC<PaletteProps> = React.memo(({
   if (sections && sections.length > 1) {
     return (
       <div className="palette-container" id={id}>
-        {sections.map((sec, si) => (
-          <div key={si} className="palette-section">
-            <div className="palette-section-title">
-              <span>{sec.title}</span>
-              {typeof sec.points === 'number' ? (
-                <span className="palette-section-pts">{sec.points.toFixed(1).replace('.', ',')}đ</span>
-              ) : null}
+        {sections.map((sec, si) => {
+          const alreadyHasPts = /\d+[.,]?\d*\s*đ\b/i.test(sec.title);
+          return (
+            <div key={si} className="palette-section">
+              <div className="palette-section-title">
+                <span>{sec.title}</span>
+                {typeof sec.points === 'number' && !alreadyHasPts ? (
+                  <span className="palette-section-pts">{sec.points.toFixed(1).replace('.', ',')}đ</span>
+                ) : null}
+              </div>
+              {renderSlice(sec.start, sec.end)}
             </div>
-            {renderSlice(sec.start, sec.end)}
-          </div>
-        ))}
+          );
+        })}
       </div>
     );
   }

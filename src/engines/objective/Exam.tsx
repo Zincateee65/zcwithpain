@@ -48,7 +48,7 @@ import {
   type ExamResultSummary,
   type ObjectiveSessionItem
 } from './objective-logic';
-import type { SubjectMeta } from '../../types/schema';
+import type { NormalizedObjectiveQuestion, SubjectMeta } from '../../types/schema';
 
 const fmtScore = (val: number): string => Number(val || 0).toFixed(2).replace('.', ',');
 const fmtTime = (sec: number): string => {
@@ -78,7 +78,8 @@ export const ObjectiveExam: React.FC<{
   subject: SubjectMeta;
   session: ExamSessionState;
   setSession: React.Dispatch<React.SetStateAction<ExamSessionState>>;
-}> = ({ subject, session, setSession }) => {
+  onPracticeMissed?: (questions: NormalizedObjectiveQuestion[], title: string) => void;
+}> = ({ subject, session, setSession, onPracticeMissed }) => {
   const {
     readingLayout,
     setReadingLayout,
@@ -88,7 +89,8 @@ export const ObjectiveExam: React.FC<{
     bumpStateVersion,
     openConfirmModal,
     closeConfirmModal,
-    openExamPdfModal
+    openExamPdfModal,
+    navigateHash
   } = useApp();
   const bank = getSubjectBank(subject.id);
 
@@ -100,7 +102,7 @@ export const ObjectiveExam: React.FC<{
   const [durationMin, setDurationMin] = useState<number>(cfg.durationMin || 60);
   const [mixMode, setMixMode] = useState<string>('matrix');
   const hydratedExam = useMemo(() => loadHydratedExamSession(subject.id), [subject.id]);
-  const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'flagged'>('all');
+  const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'blank' | 'flagged'>('all');
   const [eliminatedMap, setEliminatedMap] = useState<Record<string, number[]>>(
     () => (hydratedExam?.persisted.eliminatedByQuestion ? { ...hydratedExam.persisted.eliminatedByQuestion } : {})
   );
@@ -378,6 +380,64 @@ export const ObjectiveExam: React.FC<{
     });
   };
 
+  const answeredCount = useMemo(
+    () => session.items.filter((it) => isItemFullyAnswered(it, session.answers[it.q.id])).length,
+    [session.items, session.answers]
+  );
+
+  const resultStats = useMemo(() => {
+    if (session.status !== 'result') {
+      return { wrongCount: 0, blankCount: 0, missedQuestions: [] as NormalizedObjectiveQuestion[] };
+    }
+    let wrongCount = 0;
+    let blankCount = 0;
+    const missedQuestions: NormalizedObjectiveQuestion[] = [];
+    session.items.forEach((it) => {
+      const ans = session.answers[it.q.id];
+      const answered = isItemFullyAnswered(it, ans);
+      const isRight = getItemCorrectCommandCount(it, ans) === getItemCommandCount(it);
+      if (!answered) {
+        blankCount++;
+        missedQuestions.push(it.q);
+      } else if (!isRight) {
+        wrongCount++;
+        missedQuestions.push(it.q);
+      }
+    });
+    return { wrongCount, blankCount, missedQuestions };
+  }, [session.status, session.items, session.answers]);
+
+  const filteredResultItems = useMemo(() => {
+    if (session.status !== 'result') return [];
+    return session.items
+      .map((it, idx) => ({ it, idx }))
+      .filter(({ it }) => {
+        const ans = session.answers[it.q.id];
+        if (reviewFilter === 'blank') return !isItemFullyAnswered(it, ans);
+        if (reviewFilter === 'wrong') {
+          return isItemFullyAnswered(it, ans) && getItemCorrectCommandCount(it, ans) < getItemCommandCount(it);
+        }
+        if (reviewFilter === 'flagged') return session.flagged.has(it.q.id);
+        return true;
+      });
+  }, [session.status, session.items, session.answers, session.flagged, reviewFilter]);
+
+  const progressiveResult = useProgressiveList(
+    filteredResultItems,
+    20,
+    20,
+    `${session.examCode || ''}:${reviewFilter}`
+  );
+
+  const toggleStarById = useCallback((qid: string) => {
+    const next = loadSubjectState(subject.id);
+    const i = next.starred.indexOf(qid);
+    if (i >= 0) next.starred.splice(i, 1);
+    else next.starred.push(qid);
+    saveSubjectState(subject.id, next);
+    bumpStateVersion();
+  }, [subject.id, bumpStateVersion]);
+
   const paletteSections = useMemo<PaletteSection[] | null>(() => {
     const parts = cfg.parts || [];
     if (parts.length <= 1) return null;
@@ -412,7 +472,13 @@ export const ObjectiveExam: React.FC<{
           {parts.map((part) => (
             <div key={part.id} className="matrix-mini-card">
               <span className="pill pill-neutral">{part.shortLabel || part.label}</span>
-              <strong>{part.count} {part.type === 'true_false_group' ? 'câu Đ/S' : (part.type === 'passage_cluster' ? 'chùm' : 'câu')}</strong>
+              <strong>
+                {part.type === 'true_false_group'
+                  ? `${part.count} câu Đ/S`
+                  : (part.type === 'passage_cluster'
+                    ? `${part.clusterCount || 1} chùm · ${part.count} câu`
+                    : `${part.count} câu`)}
+              </strong>
               <span className="muted">{fmtScore(part.points)} điểm</span>
             </div>
           ))}
@@ -450,26 +516,6 @@ export const ObjectiveExam: React.FC<{
     );
   }
 
-  const filteredResultItems = useMemo(() => {
-    if (session.status !== 'result') return [];
-    return session.items
-      .map((it, idx) => ({ it, idx }))
-      .filter(({ it }) => {
-        if (reviewFilter === 'wrong') {
-          return getItemCorrectCommandCount(it, session.answers[it.q.id]) < getItemCommandCount(it);
-        }
-        if (reviewFilter === 'flagged') return session.flagged.has(it.q.id);
-        return true;
-      });
-  }, [session.status, session.items, session.answers, session.flagged, reviewFilter]);
-
-  const progressiveResult = useProgressiveList(
-    filteredResultItems,
-    20,
-    20,
-    `${session.examCode || ''}:${reviewFilter}`
-  );
-
   if (session.status === 'result' && session.result) {
     const res = session.result;
 
@@ -483,13 +529,25 @@ export const ObjectiveExam: React.FC<{
           <div className="result-hero-copy">
             <h2>Hoàn thành đề thi thử {subject.code}{res.examCode ? ` · Mã ${res.examCode}` : ''}</h2>
             <p className="muted">
-              Đúng {res.correctUnits}/{res.totalUnits} {cfg.unitLabel} • Thời gian: {res.elapsedSec ? fmtTime(res.elapsedSec) : 'Tự do'}
+              Đúng {res.correctUnits}/{res.totalUnits} {cfg.unitLabel} • Sai {resultStats.wrongCount} • Bỏ trống {resultStats.blankCount} • Thời gian: {res.elapsedSec ? fmtTime(res.elapsedSec) : 'Tự do'}
             </p>
             <div className="hero-cta">
               <button type="button" className="btn btn-primary" onClick={() => setSession((p) => ({ ...p, status: 'setup' }))}>
                 Làm đề mới
               </button>
-              <button type="button" className="btn btn-secondary" onClick={openPrintDialog}>
+              {resultStats.missedQuestions.length > 0 && onPracticeMissed ? (
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => onPracticeMissed(
+                    resultStats.missedQuestions,
+                    `Luyện lại câu sai/bỏ trống · Đề ${res.examCode || subject.code}`
+                  )}
+                >
+                  Luyện lại câu sai &amp; bỏ trống ({resultStats.missedQuestions.length})
+                </button>
+              ) : null}
+              <button type="button" className="btn btn-outline" onClick={openPrintDialog}>
                 In / Xuất PDF đề này
               </button>
             </div>
@@ -524,8 +582,9 @@ export const ObjectiveExam: React.FC<{
             <div className="segmented" role="group" aria-label="Lọc câu hỏi xem lại">
               {([
                 { id: 'all' as const, label: `Tất cả (${session.items.length})` },
-                { id: 'wrong' as const, label: 'Câu sai / Bỏ trống' },
-                { id: 'flagged' as const, label: `Câu gắn cờ (${session.flagged.size})` }
+                { id: 'wrong' as const, label: `Câu sai (${resultStats.wrongCount})` },
+                { id: 'blank' as const, label: `Bỏ trống (${resultStats.blankCount})` },
+                { id: 'flagged' as const, label: `Gắn cờ (${session.flagged.size})` }
               ]).map((f) => (
                 <button
                   key={f.id}
@@ -539,26 +598,37 @@ export const ObjectiveExam: React.FC<{
               ))}
             </div>
           </div>
-          <div className="review-stack">
-            {progressiveResult.visibleItems.map(({ it, idx }) => (
-              <QuestionCard
-                key={`${it.q.id}-${idx}`}
-                items={session.items}
-                index={idx}
-                answers={session.answers}
-                instantMode={false}
-                submitted
-                isExamMode
-                subject={subject}
-                readingLayout="vertical"
-                annotations={sessionAnn.getAnnotations(it.q.id)}
-                onChangeReadingLayout={setReadingLayout}
-                onJump={(ti) => setSession((p) => ({ ...p, index: ti }))}
-                onChooseMcq={() => {}}
-                onChooseTF={() => {}}
-              />
-            ))}
-          </div>
+          {progressiveResult.visibleItems.length === 0 ? (
+            <div className="empty-state-box">
+              <p className="muted">Không có câu hỏi nào trong bộ lọc này.</p>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setReviewFilter('all')}>
+                Xem tất cả ({session.items.length})
+              </button>
+            </div>
+          ) : (
+            <div className="review-stack">
+              {progressiveResult.visibleItems.map(({ it, idx }) => (
+                <QuestionCard
+                  key={`${it.q.id}-${idx}`}
+                  items={session.items}
+                  index={idx}
+                  answers={session.answers}
+                  instantMode={false}
+                  submitted
+                  isExamMode
+                  isStarred={subjectSt.starred.includes(it.q.id)}
+                  onToggleStar={() => toggleStarById(it.q.id)}
+                  subject={subject}
+                  readingLayout="vertical"
+                  annotations={sessionAnn.getAnnotations(it.q.id)}
+                  onChangeReadingLayout={setReadingLayout}
+                  onJump={(ti) => setSession((p) => ({ ...p, index: ti }))}
+                  onChooseMcq={() => {}}
+                  onChooseTF={() => {}}
+                />
+              ))}
+            </div>
+          )}
           {progressiveResult.hasMore ? (
             <div className="progressive-load-more" ref={progressiveResult.sentinelRef}>
               <button type="button" className="btn btn-secondary" onClick={progressiveResult.loadMore}>
@@ -574,10 +644,6 @@ export const ObjectiveExam: React.FC<{
   // ACTIVE EXAM
   const total = session.items.length;
   const currentItem = session.items[session.index];
-  const answeredCount = useMemo(
-    () => session.items.filter((it) => isItemFullyAnswered(it, session.answers[it.q.id])).length,
-    [session.items, session.answers]
-  );
   const pct = total ? Math.round((answeredCount / total) * 100) : 0;
   const isStarred = currentItem ? subjectSt.starred.includes(currentItem.q.id) : false;
   const isFlagged = currentItem ? session.flagged.has(currentItem.q.id) : false;
@@ -599,8 +665,25 @@ export const ObjectiveExam: React.FC<{
               <strong className="progress-value">{answeredCount} / {total} câu</strong>
             </div>
             <div className="exam-top-actions">
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                id="btnExamTempExit"
+                onClick={() => {
+                  flushExamSnapshot();
+                  bumpStateVersion();
+                  showToast(
+                    session.durationSec > 0
+                      ? 'Đã lưu nháp bài thi. Lưu ý: đồng hồ thi vẫn tiếp tục chạy.'
+                      : 'Đã lưu nháp bài thi.'
+                  );
+                  navigateHash(`#/${subject.id}`);
+                }}
+              >
+                Tạm thoát
+              </button>
               <button type="button" className="btn btn-secondary" id="btnExamActivePrintPdf" onClick={openPrintDialog}>
-                In / Xuất PDF đề thi
+                In / Xuất PDF
               </button>
               <button type="button" className="btn btn-danger" id="btnSubmitExam" onClick={requestSubmit}>
                 Nộp bài chấm điểm

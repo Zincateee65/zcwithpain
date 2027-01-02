@@ -180,6 +180,10 @@ export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view 
         subject={subject}
         session={examSession}
         setSession={setExamSession}
+        onPracticeMissed={(qs, title) => {
+          setCustomSet({ questions: qs, title });
+          navigateHash(`#/${subject.id}/practice`);
+        }}
       />
     );
   }
