@@ -69,6 +69,7 @@
 
 .telemetry-center {
   min-width: 0;
+  max-width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -78,8 +79,69 @@
   display: flex;
   align-items: center;
   gap: 3px;
+  min-width: 0;
   width: 100%;
   max-width: 520px;
+}
+
+.telemetry-segments.is-dense {
+  gap: 2px;
+}
+
+.telemetry-segments.is-dense .telemetry-seg {
+  min-width: 3px;
+}
+
+.telemetry-compact-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  width: 100%;
+  max-width: 420px;
+}
+
+.tcp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tcp-track {
+  display: flex;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-3);
+}
+
+.tcp-seg {
+  display: block;
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+.tcp-seg.is-correct {
+  background: var(--success-solid);
+}
+
+.tcp-seg.is-partial {
+  background: var(--warning-solid);
+}
+
+.tcp-seg.is-wrong {
+  background: var(--danger-solid);
+}
+
+.tcp-seg.is-answered {
+  background: var(--primary);
 }
 
 .telemetry-seg {
@@ -3004,7 +3066,8 @@ body.theme-kyoto {
     justify-content: flex-start;
   }
 
-  .telemetry-segments {
+  .telemetry-segments,
+  .telemetry-compact-progress {
     display: none;
   }
 

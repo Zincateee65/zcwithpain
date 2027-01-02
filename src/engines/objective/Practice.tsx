@@ -57,6 +57,7 @@ import type { AnnotationTarget, TextAnnotation } from '../../utils/annotations';
 
 const EMPTY_NUM_ARR: number[] = [];
 const EMPTY_ANN_ARR: TextAnnotation[] = [];
+const COMPACT_SEGMENTS_THRESHOLD = 40;
 
 const fmtScore = (val: number): string => Number(val || 0).toFixed(2).replace('.', ',');
 
@@ -685,20 +686,59 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
   }, [session.active, setSession]);
 
   // Accuracy & per-item telemetry statuses (memoized — MUST run before early return)
-  const { itemStatuses, accuracyPct, batchSummary } = useMemo(() => {
+  const {
+    itemStatuses,
+    accuracyPct,
+    batchSummary,
+    answeredItemCount,
+    correctItemCount,
+    wrongItemCount,
+    partialItemCount,
+    pendingAnsweredCount,
+    allAnswered,
+    wrongSessionQuestions
+  } = useMemo(() => {
     if (!session.active) {
-      return { itemStatuses: [] as ReturnType<typeof getSessionItemStatus>[], accuracyPct: null as number | null, batchSummary: null as { score: number; maxScore: number; right: number; cmds: number } | null };
+      return {
+        itemStatuses: [] as ReturnType<typeof getSessionItemStatus>[],
+        accuracyPct: null as number | null,
+        batchSummary: null as { score: number; maxScore: number; right: number; cmds: number } | null,
+        answeredItemCount: 0,
+        correctItemCount: 0,
+        wrongItemCount: 0,
+        partialItemCount: 0,
+        pendingAnsweredCount: 0,
+        allAnswered: false,
+        wrongSessionQuestions: [] as NormalizedObjectiveQuestion[]
+      };
     }
     const statuses = session.items.map((it) =>
       getSessionItemStatus(it, session.items, session.answers, session.instant, session.submitted)
     );
     let gradedCommands = 0;
     let correctCommands = 0;
+    let answeredCnt = 0;
+    let correctCnt = 0;
+    let wrongCnt = 0;
+    let partialCnt = 0;
+    let pendingCnt = 0;
+    const wrongSeen = new Set<string>();
+    const wrongQs: NormalizedObjectiveQuestion[] = [];
     session.items.forEach((it, idx) => {
+      const k = getSessionItemKey(it);
+      if (isItemFullyAnswered(it, session.answers[k])) answeredCnt++;
       const st = statuses[idx];
+      if (st === 'correct') correctCnt++;
+      else if (st === 'wrong') wrongCnt++;
+      else if (st === 'partial') partialCnt++;
+      else if (st === 'answered') pendingCnt++;
+      if ((st === 'wrong' || st === 'partial') && !wrongSeen.has(it.q.id)) {
+        wrongSeen.add(it.q.id);
+        wrongQs.push(it.q);
+      }
       if (st === 'correct' || st === 'wrong' || st === 'partial') {
         gradedCommands += getItemCommandCount(it);
-        correctCommands += getItemCorrectCommandCount(it, session.answers[getSessionItemKey(it)]);
+        correctCommands += getItemCorrectCommandCount(it, session.answers[k]);
       }
     });
     const acc = gradedCommands > 0 ? Math.round((correctCommands / gradedCommands) * 100) : null;
@@ -714,7 +754,18 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
       });
       summary = { score, maxScore, right, cmds };
     }
-    return { itemStatuses: statuses, accuracyPct: acc, batchSummary: summary };
+    return {
+      itemStatuses: statuses,
+      accuracyPct: acc,
+      batchSummary: summary,
+      answeredItemCount: answeredCnt,
+      correctItemCount: correctCnt,
+      wrongItemCount: wrongCnt,
+      partialItemCount: partialCnt,
+      pendingAnsweredCount: pendingCnt,
+      allAnswered: session.items.length > 0 && answeredCnt === session.items.length,
+      wrongSessionQuestions: wrongQs
+    };
   }, [session.active, session.items, session.answers, session.instant, session.submitted, subject]);
 
   const handleSelectPaletteIndex = useCallback((i: number) => {
@@ -1047,28 +1098,58 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
               />
             </div>
           </div>
-          <div className="telemetry-segments">
-            {session.items.map((it, idx) => {
-              const st = itemStatuses[idx];
-              const isCur = idx === session.index;
-              const segCls = [
-                'telemetry-seg',
-                `seg-${st}`,
-                isCur ? 'is-current' : ''
-              ].filter(Boolean).join(' ');
-              return (
-                <button
-                  key={`${getSessionItemKey(it)}-${idx}`}
-                  type="button"
-                  className={segCls}
-                  aria-label={`Chuyển đến câu ${idx + 1}`}
-                  aria-current={isCur ? 'step' : undefined}
-                  title={`Câu ${idx + 1}`}
-                  onClick={() => setSession((p) => ({ ...p, index: idx }))}
-                />
-              );
-            })}
-          </div>
+          {session.items.length > COMPACT_SEGMENTS_THRESHOLD ? (
+            <div className="telemetry-compact-progress">
+              <div className="tcp-meta">
+                <span>Câu {session.index + 1} / {total}</span>
+                <span>{allAnswered ? `Hoàn thành ${total}/${total}` : `Đã làm ${answeredItemCount}/${total}`}</span>
+              </div>
+              <div
+                className="tcp-track"
+                role="progressbar"
+                aria-label="Tiến độ phiên luyện tập"
+                aria-valuemin={0}
+                aria-valuemax={total}
+                aria-valuenow={answeredItemCount}
+              >
+                {correctItemCount > 0 ? (
+                  <span className="tcp-seg is-correct" style={{ width: `${(correctItemCount / total) * 100}%` }} />
+                ) : null}
+                {partialItemCount > 0 ? (
+                  <span className="tcp-seg is-partial" style={{ width: `${(partialItemCount / total) * 100}%` }} />
+                ) : null}
+                {wrongItemCount > 0 ? (
+                  <span className="tcp-seg is-wrong" style={{ width: `${(wrongItemCount / total) * 100}%` }} />
+                ) : null}
+                {pendingAnsweredCount > 0 ? (
+                  <span className="tcp-seg is-answered" style={{ width: `${(pendingAnsweredCount / total) * 100}%` }} />
+                ) : null}
+              </div>
+            </div>
+          ) : (
+            <div className={`telemetry-segments${session.items.length > 25 ? ' is-dense' : ''}`}>
+              {session.items.map((it, idx) => {
+                const st = itemStatuses[idx];
+                const isCur = idx === session.index;
+                const segCls = [
+                  'telemetry-seg',
+                  `seg-${st}`,
+                  isCur ? 'is-current' : ''
+                ].filter(Boolean).join(' ');
+                return (
+                  <button
+                    key={`${getSessionItemKey(it)}-${idx}`}
+                    type="button"
+                    className={segCls}
+                    aria-label={`Chuyển đến câu ${idx + 1}`}
+                    aria-current={isCur ? 'step' : undefined}
+                    title={`Câu ${idx + 1}`}
+                    onClick={() => setSession((p) => ({ ...p, index: idx }))}
+                  />
+                );
+              })}
+            </div>
+          )}
         </div>
 
         <div className="telemetry-right">
