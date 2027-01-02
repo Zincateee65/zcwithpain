@@ -264,7 +264,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [stateVersion, setStateVersion] = useState(0);
   const [resetSeq, setResetSeq] = useState(0);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
-  const [srStatus, setSrStatus] = useState('');
+  const srRafRef = useRef<number | null>(null);
 
   const [backupOpen, setBackupOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
@@ -296,8 +296,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const announceSR = useCallback((message: string) => {
-    setSrStatus('');
-    window.requestAnimationFrame(() => setSrStatus(message));
+    if (typeof document === 'undefined') return;
+    const el = document.getElementById('srStatus');
+    if (el) el.textContent = '';
+    if (srRafRef.current !== null) {
+      window.cancelAnimationFrame(srRafRef.current);
+    }
+    srRafRef.current = window.requestAnimationFrame(() => {
+      srRafRef.current = null;
+      const node = document.getElementById('srStatus');
+      if (node) node.textContent = message;
+    });
+  }, []);
+
+  useEffect(() => () => {
+    if (srRafRef.current !== null) {
+      window.cancelAnimationFrame(srRafRef.current);
+      srRafRef.current = null;
+    }
   }, []);
 
   const showToast = useCallback((message: string, tone: ToastItem['tone'] = 'default', opts?: { key?: string }) => {
@@ -813,7 +829,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     toasts,
     showToast,
     announceSR,
-    srStatus,
+    srStatus: '',
 
     backupOpen,
     openBackupModal: () => setBackupOpen(true),
@@ -834,7 +850,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setTheme, toggleTheme, setFontScale, setReadingLayout, setReducedMotion, selectThemePack, setThemeMode, setPageTransitions,
     stateVersion, resetSeq, bumpStateVersion,
     navigateHash, resetActiveSubjectProgress, resetAllSubjectsProgress,
-    toasts, showToast, announceSR, srStatus,
+    toasts, showToast, announceSR,
     backupOpen, shortcutsOpen, confirmConfig, examPdfConfig
   ]);
 

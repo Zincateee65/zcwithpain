@@ -450,7 +450,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     const st = loadSubjectState(subject.id);
     recordQuestionAttempt(st, item, ansVal);
     saveSubjectState(subject.id, st);
-    bumpStateVersion();
+    React.startTransition(() => bumpStateVersion());
   };
 
   const handleChooseMcq = (displayIdx: number, targetIndex?: number) => {
