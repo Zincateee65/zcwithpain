@@ -13,6 +13,7 @@ import {
   loadActiveExamSession,
   loadActivePracticeSession
 } from '../services/active-session-store';
+import { computeRemainingSec } from '../utils/exam-timer';
 import {
   clearSubjectData,
   loadSubjectSessionRaw,
@@ -92,7 +93,9 @@ function getObjectiveDraftSummary(subject: SubjectMeta): SubjectDraftSummary | n
   if (activeExam && activeExam.questionIds.length > 0) {
     const answered = countSessionAnswered(activeExam.answers);
     const total = activeExam.questionIds.length;
-    const rem = typeof activeExam.remainingSec === 'number' ? activeExam.remainingSec : 0;
+    const rem = typeof activeExam.endsAtMs === 'number'
+      ? computeRemainingSec(activeExam.endsAtMs)
+      : (typeof activeExam.remainingSec === 'number' ? activeExam.remainingSec : 0);
     const dur = Number(activeExam.durationSec) || 0;
     return {
       kind: 'exam',

@@ -16,6 +16,7 @@ import {
   loadHydratedExamSession,
   loadHydratedPracticeSession
 } from '../../services/active-session-store';
+import { createExamInstanceId, hydrateExamClock } from '../../utils/exam-timer';
 import type { NormalizedObjectiveQuestion, SubjectMeta } from '../../types/schema';
 
 export interface ObjectiveEngineProps {
@@ -52,29 +53,45 @@ function buildInitialPracticeSession(subjectId: string): PracticeSessionState {
 function buildInitialExamSession(subject: SubjectMeta): ExamSessionState {
   const hydrated = loadHydratedExamSession(subject.id);
   if (hydrated) {
+    const clock = hydrateExamClock({
+      durationSec: hydrated.persisted.durationSec,
+      remainingSec: hydrated.persisted.remainingSec,
+      startedAtMs: hydrated.persisted.startedAtMs,
+      endsAtMs: hydrated.persisted.endsAtMs,
+      updatedAt: hydrated.persisted.updatedAt
+    });
     return {
       status: 'active',
+      examInstanceId: hydrated.persisted.examInstanceId || createExamInstanceId(subject.id),
       examCode: hydrated.persisted.examCode,
       mixMode: hydrated.persisted.mixMode || 'matrix',
+      isQuickExam: Boolean(hydrated.persisted.isQuickExam),
+      quickDurationMin: hydrated.persisted.quickDurationMin,
       items: hydrated.items,
       index: hydrated.index,
       answers: { ...(hydrated.persisted.answers || {}) },
       flagged: new Set(hydrated.persisted.flaggedIds || []),
       durationSec: hydrated.persisted.durationSec,
-      remainingSec: hydrated.persisted.remainingSec,
+      remainingSec: clock.remainingSec,
+      startedAtMs: clock.startedAtMs,
+      endsAtMs: clock.endsAtMs,
       result: null
     };
   }
+  const dur = (subject.examConfig?.durationMin || 60) * 60;
   return {
     status: 'setup',
+    examInstanceId: '',
     examCode: null,
     mixMode: 'matrix',
     items: [],
     index: 0,
     answers: {},
     flagged: new Set(),
-    durationSec: (subject.examConfig?.durationMin || 60) * 60,
-    remainingSec: (subject.examConfig?.durationMin || 60) * 60,
+    durationSec: dur,
+    remainingSec: dur,
+    startedAtMs: null,
+    endsAtMs: null,
     result: null
   };
 }

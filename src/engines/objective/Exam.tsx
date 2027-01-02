@@ -31,6 +31,12 @@ import {
 import { generateExamCode } from '../../services/pdf-export/format-helpers';
 import { registerTimerStopper } from '../../core/engine-registry';
 import {
+  computeElapsedSec,
+  computeRemainingSec,
+  createExamClock,
+  createExamInstanceId
+} from '../../utils/exam-timer';
+import {
   LETTERS,
   appendRecentExamIds,
   assembleExamQuestions,
@@ -51,14 +57,19 @@ const fmtTime = (sec: number): string => {
 
 export interface ExamSessionState {
   status: 'setup' | 'active' | 'result';
+  examInstanceId: string;
   examCode: string | null;
   mixMode: string;
+  isQuickExam?: boolean;
+  quickDurationMin?: number;
   items: ObjectiveSessionItem[];
   index: number;
   answers: Record<string, unknown>;
   flagged: Set<string>;
   durationSec: number;
   remainingSec: number;
+  startedAtMs: number | null;
+  endsAtMs: number | null;
   result: ExamResultSummary | null;
 }
 
@@ -74,6 +85,7 @@ export const ObjectiveExam: React.FC<{
     announceSR,
     bumpStateVersion,
     openConfirmModal,
+    closeConfirmModal,
     openExamPdfModal
   } = useApp();
   const bank = getSubjectBank(subject.id);
@@ -91,11 +103,39 @@ export const ObjectiveExam: React.FC<{
     () => (hydratedExam?.persisted.eliminatedByQuestion ? { ...hydratedExam.persisted.eliminatedByQuestion } : {})
   );
   const sessionAnn = useSessionAnnotations(session.items, hydratedExam?.persisted.annotationsByQuestion);
+  const submittedIdsRef = useRef<Set<string>>(new Set());
 
-  const finishExam = (cur: ExamSessionState) => {
+  const examSnapRef = useRef({
+    session,
+    eliminatedMap,
+    annotationsByQ: sessionAnn.annotationsByQ
+  });
+  examSnapRef.current = {
+    session,
+    eliminatedMap,
+    annotationsByQ: sessionAnn.annotationsByQ
+  };
+
+  const finishExam = useCallback((override?: ExamSessionState, reason?: 'timeout' | 'manual') => {
+    const cur = override || examSnapRef.current.session;
+    if (!cur || cur.status !== 'active' || !cur.items.length) return;
+    const instanceId = cur.examInstanceId || cur.examCode || 'legacy';
+    if (submittedIdsRef.current.has(instanceId)) return;
+    submittedIdsRef.current.add(instanceId);
+    closeConfirmModal();
+
+    const nowMs = Date.now();
+    const liveRemaining = cur.durationSec > 0
+      ? (cur.endsAtMs ? computeRemainingSec(cur.endsAtMs, nowMs) : Math.max(0, cur.remainingSec))
+      : 0;
+    const liveElapsed = computeElapsedSec(cur.durationSec, cur.startedAtMs, liveRemaining, nowMs);
+    const derivedRemaining = cur.durationSec > 0
+      ? Math.max(0, cur.durationSec - liveElapsed)
+      : 0;
+
     const res = computeExamResult(subject, cur.items, cur.answers, {
       durationSec: cur.durationSec,
-      remainingSec: cur.remainingSec,
+      remainingSec: derivedRemaining,
       mixMode: cur.mixMode,
       examCode: cur.examCode,
       getItemCommandCount,
@@ -114,70 +154,90 @@ export const ObjectiveExam: React.FC<{
     clearActiveExamSession(subject.id);
     bumpStateVersion();
     setReviewFilter('all');
-    setSession((p) => ({ ...p, status: 'result', result: res }));
-    showToast(`Đã nộp bài: ${fmtScore(res.score)} / ${fmtScore(res.maxScore)}đ!`);
-  };
+    setSession((p) => (p.status === 'active' && (p.examInstanceId || p.examCode || 'legacy') === instanceId
+      ? { ...p, status: 'result', remainingSec: liveRemaining, result: res }
+      : p));
+    showToast(
+      reason === 'timeout'
+        ? `Hết giờ làm bài! Đã tự động nộp bài: ${fmtScore(res.score)} / ${fmtScore(res.maxScore)}đ.`
+        : `Đã nộp bài: ${fmtScore(res.score)} / ${fmtScore(res.maxScore)}đ!`
+    );
+  }, [bumpStateVersion, closeConfirmModal, setSession, showToast, subject]);
 
-  // Countdown timer
+  // Wall-clock countdown timer (handles tab close, phone lock & background throttling)
   useEffect(() => {
-    if (session.status !== 'active' || session.durationSec <= 0) return;
-    const id = window.setInterval(() => {
+    if (session.status !== 'active' || session.durationSec <= 0 || !session.endsAtMs) return;
+    const endsAt = session.endsAtMs;
+    const syncClock = () => {
+      const nextRem = computeRemainingSec(endsAt);
+      if (nextRem <= 0) {
+        finishExam(examSnapRef.current.session, 'timeout');
+        return true;
+      }
       setSession((prev) => {
-        if (prev.status !== 'active') return prev;
-        const nextRem = Math.max(0, prev.remainingSec - 1);
-        if (nextRem === 0) {
-          window.clearInterval(id);
-          window.setTimeout(() => finishExam({ ...prev, remainingSec: 0 }), 0);
-          return { ...prev, remainingSec: 0 };
-        }
+        if (prev.status !== 'active' || prev.remainingSec === nextRem) return prev;
         return { ...prev, remainingSec: nextRem };
       });
+      return false;
+    };
+
+    if (syncClock()) return;
+
+    const id = window.setInterval(() => {
+      if (syncClock()) window.clearInterval(id);
     }, 1000);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') syncClock();
+    };
+    const onFocus = () => syncClock();
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', onFocus);
     const unregister = registerTimerStopper(() => window.clearInterval(id));
     return () => {
       window.clearInterval(id);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', onFocus);
       unregister();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session.status, session.durationSec]);
-
-  const examSnapRef = useRef({
-    session,
-    eliminatedMap,
-    annotationsByQ: sessionAnn.annotationsByQ
-  });
-  examSnapRef.current = {
-    session,
-    eliminatedMap,
-    annotationsByQ: sessionAnn.annotationsByQ
-  };
+  }, [session.status, session.durationSec, session.endsAtMs, finishExam, setSession]);
 
   const flushExamSnapshot = useCallback(() => {
     const cur = examSnapRef.current;
     if (cur.session.status !== 'active' || !cur.session.items.length) return;
+    const instanceId = cur.session.examInstanceId || cur.session.examCode || 'legacy';
+    if (submittedIdsRef.current.has(instanceId)) return;
     const { questionIds, itemRefs } = serializeObjectiveItems(cur.session.items);
     if (!questionIds.length) return;
-    const elapsed = cur.session.durationSec > 0
-      ? Math.max(0, cur.session.durationSec - cur.session.remainingSec)
+    const nowMs = Date.now();
+    const liveRem = cur.session.durationSec > 0
+      ? (cur.session.endsAtMs ? computeRemainingSec(cur.session.endsAtMs, nowMs) : cur.session.remainingSec)
       : 0;
+    const elapsed = cur.session.durationSec > 0
+      ? Math.max(0, cur.session.durationSec - liveRem)
+      : computeElapsedSec(0, cur.session.startedAtMs, 0, nowMs);
     saveActiveExamSession({
       version: 3,
       subjectId: subject.id,
       mode: 'exam',
       status: 'in_progress',
+      examInstanceId: cur.session.examInstanceId,
       examCode: cur.session.examCode,
       mixMode: cur.session.mixMode,
+      isQuickExam: cur.session.isQuickExam,
+      quickDurationMin: cur.session.quickDurationMin,
       questionIds,
       itemRefs,
       currentIndex: cur.session.index,
       answers: cur.session.answers,
       durationSec: cur.session.durationSec,
-      remainingSec: cur.session.remainingSec,
+      remainingSec: liveRem,
+      startedAtMs: cur.session.startedAtMs,
+      endsAtMs: cur.session.endsAtMs,
       elapsedSeconds: elapsed,
       flaggedIds: Array.from(cur.session.flagged),
       eliminatedByQuestion: cur.eliminatedMap,
       annotationsByQuestion: cur.annotationsByQ,
-      updatedAt: Date.now()
+      updatedAt: nowMs
     });
   }, [subject.id]);
 
@@ -204,12 +264,19 @@ export const ObjectiveExam: React.FC<{
     flushExamSnapshot();
   }, [session.status, session.durationSec, session.remainingSec, flushExamSnapshot]);
 
-  // Flush exam snapshot on beforeunload / unmount
+  // Flush exam snapshot on beforeunload / pagehide / visibilitychange / unmount
   useEffect(() => {
-    const onBeforeUnload = () => flushExamSnapshot();
-    window.addEventListener('beforeunload', onBeforeUnload);
+    const onFlush = () => flushExamSnapshot();
+    const onVis = () => {
+      if (document.visibilityState === 'hidden') flushExamSnapshot();
+    };
+    window.addEventListener('beforeunload', onFlush);
+    window.addEventListener('pagehide', onFlush);
+    document.addEventListener('visibilitychange', onVis);
     return () => {
-      window.removeEventListener('beforeunload', onBeforeUnload);
+      window.removeEventListener('beforeunload', onFlush);
+      window.removeEventListener('pagehide', onFlush);
+      document.removeEventListener('visibilitychange', onVis);
       flushExamSnapshot();
     };
   }, [flushExamSnapshot]);
@@ -304,16 +371,23 @@ export const ObjectiveExam: React.FC<{
 
     setEliminatedMap({});
     sessionAnn.resetAllAnnotations();
+    const durSec = durationMin * 60;
+    const clock = createExamClock(durSec);
     setSession({
       status: 'active',
+      examInstanceId: createExamInstanceId(subject.id),
       examCode: generateExamCode(),
       mixMode,
+      isQuickExam: false,
+      quickDurationMin: undefined,
       items,
       index: 0,
       answers: {},
       flagged: new Set(),
-      durationSec: durationMin * 60,
-      remainingSec: durationMin * 60,
+      durationSec: durSec,
+      remainingSec: durSec,
+      startedAtMs: clock.startedAtMs,
+      endsAtMs: clock.endsAtMs,
       result: null
     });
     showToast(`Bắt đầu đề thi thử ${items.length} câu (thang ${fmtScore(cfg.maxScore || 10)}đ)!`);
@@ -327,7 +401,7 @@ export const ObjectiveExam: React.FC<{
         ? `Bạn còn ${unanswered} câu chưa trả lời đủ. Xác nhận nộp bài và chấm điểm ngay?`
         : 'Bạn đã hoàn thành toàn bộ câu hỏi. Xác nhận nộp bài để xem điểm?',
       confirmLabel: 'Xác nhận nộp bài',
-      onConfirm: () => finishExam(session)
+      onConfirm: () => finishExam(undefined, 'manual')
     });
   };
 

@@ -14,6 +14,7 @@ import {
   loadActiveExamSession,
   loadActivePracticeSession
 } from '../../services/active-session-store';
+import { computeRemainingSec } from '../../utils/exam-timer';
 import { SubjectProgressDiorama } from '../../components/SubjectProgressDiorama';
 import type { SubjectMeta } from '../../types/schema';
 
@@ -58,8 +59,11 @@ export const ObjectiveDashboard: React.FC<DashboardProps> = ({
     const v3Prac = loadActivePracticeSession(subject.id);
     if (v3Exam && v3Exam.questionIds.length > 0) {
       const answered = countSessionAnswered(v3Exam.answers);
+      const rem = typeof v3Exam.endsAtMs === 'number'
+        ? computeRemainingSec(v3Exam.endsAtMs)
+        : (v3Exam.remainingSec || 0);
       draftBanner = {
-        label: `Đang thi thử dở: ${answered}/${v3Exam.questionIds.length} câu${v3Exam.durationSec ? ` • Còn ${fmtTime(v3Exam.remainingSec || 0)}` : ''}`,
+        label: `Đang thi thử dở: ${answered}/${v3Exam.questionIds.length} câu${v3Exam.durationSec ? ` • Còn ${fmtTime(rem)}` : ''}`,
         hash: `#/${subject.id}/exam`
       };
     } else if (v3Prac && !v3Prac.submitted && v3Prac.questionIds.length > 0) {
