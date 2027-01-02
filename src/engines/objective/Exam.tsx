@@ -8,6 +8,7 @@ import { Palette, type PaletteSection } from '../../components/Palette';
 import { ExamCountdownDisplay } from '../../components/SessionTimer';
 import { QuestionCard } from './QuestionCard';
 import { useSessionAnnotations } from '../../hooks/useSessionAnnotations';
+import { useProgressiveList } from '../../hooks/useProgressiveList';
 import { useApp } from '../../app/AppContext';
 import {
   calcItemScore,
@@ -449,9 +450,9 @@ export const ObjectiveExam: React.FC<{
     );
   }
 
-  if (session.status === 'result' && session.result) {
-    const res = session.result;
-    const filteredItems = session.items
+  const filteredResultItems = useMemo(() => {
+    if (session.status !== 'result') return [];
+    return session.items
       .map((it, idx) => ({ it, idx }))
       .filter(({ it }) => {
         if (reviewFilter === 'wrong') {
@@ -460,6 +461,17 @@ export const ObjectiveExam: React.FC<{
         if (reviewFilter === 'flagged') return session.flagged.has(it.q.id);
         return true;
       });
+  }, [session.status, session.items, session.answers, session.flagged, reviewFilter]);
+
+  const progressiveResult = useProgressiveList(
+    filteredResultItems,
+    20,
+    20,
+    `${session.examCode || ''}:${reviewFilter}`
+  );
+
+  if (session.status === 'result' && session.result) {
+    const res = session.result;
 
     return (
       <div id="examResultView">
@@ -528,7 +540,7 @@ export const ObjectiveExam: React.FC<{
             </div>
           </div>
           <div className="review-stack">
-            {filteredItems.map(({ it, idx }) => (
+            {progressiveResult.visibleItems.map(({ it, idx }) => (
               <QuestionCard
                 key={`${it.q.id}-${idx}`}
                 items={session.items}
@@ -547,6 +559,13 @@ export const ObjectiveExam: React.FC<{
               />
             ))}
           </div>
+          {progressiveResult.hasMore ? (
+            <div className="progressive-load-more" ref={progressiveResult.sentinelRef}>
+              <button type="button" className="btn btn-secondary" onClick={progressiveResult.loadMore}>
+                Tải thêm ({progressiveResult.totalCount - progressiveResult.visibleCount} câu còn lại)
+              </button>
+            </div>
+          ) : null}
         </div>
       </div>
     );

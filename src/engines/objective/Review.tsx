@@ -1,9 +1,14 @@
 /* ==========================================================================
    Zincate Objective Review View (Wrong & Starred Pool)
+   - Progressive loading (20 cards per batch via IntersectionObserver)
+   - Hidden-by-default answers for active recall (click to self-test, reveal
+     per card, or toggle "Hiện tất cả đáp án")
+   - Star toggle & clear empty-state actions
    ========================================================================== */
 import React, { useMemo, useState } from 'react';
 import { QuestionCard } from './QuestionCard';
 import { useApp } from '../../app/AppContext';
+import { useProgressiveList } from '../../hooks/useProgressiveList';
 import { getSubjectBank } from '../../services/data-service';
 import { loadSubjectState, saveSubjectState } from '../../services/storage-service';
 import { buildSessionItem, matchesSearchQuery, stripVietnamese } from './objective-logic';
@@ -22,10 +27,21 @@ export const ObjectiveReview: React.FC<ObjectiveReviewProps> = ({
   setActiveTab,
   onPracticeSet
 }) => {
-  const { readingLayout, setReadingLayout, stateVersion, bumpStateVersion, openConfirmModal, showToast } = useApp();
+  const {
+    readingLayout,
+    setReadingLayout,
+    stateVersion,
+    bumpStateVersion,
+    openConfirmModal,
+    showToast,
+    navigateHash
+  } = useApp();
   const bank = getSubjectBank(subject.id);
   const [topicFilter, setTopicFilter] = useState('all');
   const [search, setSearch] = useState('');
+  const [revealAll, setRevealAll] = useState(false);
+  const [revealedIds, setRevealedIds] = useState<Set<string>>(() => new Set());
+  const [trialAnswers, setTrialAnswers] = useState<Record<string, unknown>>({});
 
   const { st, wrongCount, starCount, items } = useMemo(() => {
     void stateVersion;
@@ -46,6 +62,30 @@ export const ObjectiveReview: React.FC<ObjectiveReviewProps> = ({
   }, [activeTab, bank, search, subject.id, topicFilter, stateVersion]);
 
   const sessionItems = useMemo(() => items.map((q) => buildSessionItem(q, false)), [items]);
+  const progressive = useProgressiveList(
+    sessionItems,
+    20,
+    20,
+    `${subject.id}:${activeTab}:${topicFilter}:${search}`
+  );
+
+  const toggleRevealCard = (qid: string) => {
+    setRevealedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(qid)) next.delete(qid);
+      else next.add(qid);
+      return next;
+    });
+  };
+
+  const toggleStar = (qid: string) => {
+    const next = loadSubjectState(subject.id);
+    const i = next.starred.indexOf(qid);
+    if (i >= 0) next.starred.splice(i, 1);
+    else next.starred.push(qid);
+    saveSubjectState(subject.id, next);
+    bumpStateVersion();
+  };
 
   const clearCurrent = () => {
     if (!items.length) return;
@@ -63,6 +103,8 @@ export const ObjectiveReview: React.FC<ObjectiveReviewProps> = ({
       }
     });
   };
+
+  const hasFilter = topicFilter !== 'all' || search.trim().length > 0;
 
   return (
     <div className="panel">
@@ -112,6 +154,16 @@ export const ObjectiveReview: React.FC<ObjectiveReviewProps> = ({
           />
         </div>
         <div className="review-toolbar-actions">
+          {sessionItems.length > 0 ? (
+            <button
+              type="button"
+              className={`btn ${revealAll ? 'btn-secondary' : 'btn-outline'} btn-sm`}
+              aria-pressed={revealAll}
+              onClick={() => setRevealAll((v) => !v)}
+            >
+              {revealAll ? 'Ẩn tất cả đáp án' : 'Hiện tất cả đáp án'}
+            </button>
+          ) : null}
           <button
             type="button"
             className="btn btn-primary"
@@ -132,34 +184,128 @@ export const ObjectiveReview: React.FC<ObjectiveReviewProps> = ({
       </div>
 
       {!sessionItems.length ? (
-        <p className="muted mt-16">
-          {activeTab === 'wrong'
-            ? 'Tuyệt vời! Bạn hiện chưa có câu nào làm sai trong bộ lọc này.'
-            : 'Chưa có câu hỏi nào được đánh dấu sao.'}
-        </p>
-      ) : (
-        <div className="review-cards-list">
-          {sessionItems.map((it, idx) => {
-            const prog = st.progress[it.q.id];
-            const ansVal = prog?.type === 'true_false_group' ? prog.lastChoiceTF : prog?.lastChoiceOrig;
-            return (
-              <QuestionCard
-                key={it.q.id}
-                items={sessionItems}
-                index={idx}
-                answers={ansVal !== undefined ? { [it.q.id]: ansVal } : {}}
-                instantMode={false}
-                submitted
-                subject={subject}
-                readingLayout="vertical"
-                onChangeReadingLayout={setReadingLayout}
-                onJump={() => {}}
-                onChooseMcq={() => {}}
-                onChooseTF={() => {}}
-              />
-            );
-          })}
+        <div className="empty-state-box mt-16">
+          <p className="muted">
+            {hasFilter
+              ? 'Không có câu hỏi nào khớp với bộ lọc hiện tại.'
+              : (activeTab === 'wrong'
+                ? 'Tuyệt vời! Bạn hiện chưa có câu nào làm sai.'
+                : 'Chưa có câu hỏi nào được đánh dấu sao.')}
+          </p>
+          <div className="empty-state-actions">
+            {hasFilter ? (
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => { setTopicFilter('all'); setSearch(''); }}
+              >
+                Xóa bộ lọc
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => navigateHash(`#/${subject.id}/practice`)}
+              >
+                Vào luyện tập ngay →
+              </button>
+            )}
+          </div>
         </div>
+      ) : (
+        <>
+          <div className="review-meta-count muted">
+            Đang hiển thị {progressive.visibleCount} / {progressive.totalCount} câu
+            {!revealAll ? ' · Bấm chọn phương án để tự kiểm tra hoặc nhấn "Hiện đáp án"' : ''}
+          </div>
+          <div className="review-cards-list">
+            {progressive.visibleItems.map((it, idx) => {
+              const qid = it.q.id;
+              const isRevealed = revealAll || revealedIds.has(qid);
+              const prog = st.progress[qid];
+              const savedAns = prog?.type === 'true_false_group' ? prog.lastChoiceTF : prog?.lastChoiceOrig;
+              const currentAns = trialAnswers[qid] !== undefined
+                ? trialAnswers[qid]
+                : (isRevealed ? savedAns : undefined);
+              const isStar = st.starred.includes(qid);
+
+              return (
+                <div key={qid} className="review-card-shell">
+                  <QuestionCard
+                    items={sessionItems}
+                    index={idx}
+                    answers={currentAns !== undefined ? { [qid]: currentAns } : {}}
+                    instantMode={!isRevealed}
+                    submitted={isRevealed}
+                    isStarred={isStar}
+                    onToggleStar={() => toggleStar(qid)}
+                    subject={subject}
+                    readingLayout="vertical"
+                    onChangeReadingLayout={setReadingLayout}
+                    onJump={() => {}}
+                    onChooseMcq={(di) => {
+                      if (isRevealed) return;
+                      setTrialAnswers((prev) => ({ ...prev, [qid]: di }));
+                    }}
+                    onChooseTF={(stKey, boolVal) => {
+                      if (isRevealed) return;
+                      setTrialAnswers((prev) => {
+                        const curMap = (prev[qid] && typeof prev[qid] === 'object')
+                          ? { ...(prev[qid] as Record<string, boolean>) }
+                          : {};
+                        curMap[stKey] = boolVal;
+                        return { ...prev, [qid]: curMap };
+                      });
+                    }}
+                  />
+                  {!revealAll ? (
+                    <div className="review-card-reveal-bar">
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        aria-expanded={isRevealed}
+                        onClick={() => toggleRevealCard(qid)}
+                      >
+                        {isRevealed ? 'Ẩn đáp án & giải thích' : 'Hiện đáp án & giải thích'}
+                      </button>
+                      {trialAnswers[qid] !== undefined ? (
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm"
+                          onClick={() => {
+                            setTrialAnswers((prev) => {
+                              const next = { ...prev };
+                              delete next[qid];
+                              return next;
+                            });
+                            setRevealedIds((prev) => {
+                              const next = new Set(prev);
+                              next.delete(qid);
+                              return next;
+                            });
+                          }}
+                        >
+                          Làm lại câu này
+                        </button>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+          {progressive.hasMore ? (
+            <div className="progressive-load-more" ref={progressive.sentinelRef}>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={progressive.loadMore}
+              >
+                Tải thêm {Math.min(20, progressive.totalCount - progressive.visibleCount)} câu ({progressive.totalCount - progressive.visibleCount} câu còn lại)
+              </button>
+            </div>
+          ) : null}
+        </>
       )}
     </div>
   );

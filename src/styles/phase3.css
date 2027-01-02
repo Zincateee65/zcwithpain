@@ -487,3 +487,72 @@
   border-color: var(--primary);
   color: var(--on-primary);
 }
+
+/* Progressive list loading & content-visibility scroll smoothness */
+.review-cards-list > *,
+.review-stack > *,
+.mp-cards-stack > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+.progressive-load-more {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-4) 0 var(--space-2);
+}
+
+.review-card-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.review-card-reveal-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.review-meta-count {
+  margin-bottom: var(--space-3);
+  font-size: 0.88rem;
+}
+
+.empty-state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+}
+
+.empty-state-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mp-callout-title {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.mp-rubric-check-label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.mp-rubric-check-label input[type="checkbox"] {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
