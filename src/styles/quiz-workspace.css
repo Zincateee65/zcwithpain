@@ -2731,3 +2731,407 @@ body.theme-kyoto {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   GROUP D: MOBILE 360PX ZERO-OVERFLOW, >= 44PX TOUCH TARGETS & STICKY BARS
+   ========================================================================== */
+
+/* Desktop & Mobile: compact linear telemetry bar hidden on desktop */
+.telemetry-mobile-progress {
+  display: none;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+}
+
+.telemetry-mobile-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry-mobile-track {
+  flex: 1 1 auto;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.telemetry-mobile-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 180ms ease;
+}
+
+/* Sticky exam topbar on desktop & mobile */
+.exam-topbar {
+  position: sticky;
+  top: calc(var(--topbar-offset) - 8px);
+  z-index: var(--z-sticky, 40);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 1024px) {
+  .exam-topbar {
+    top: 0;
+    z-index: 45;
+  }
+}
+
+/* Safe wrapping for headers, filters & segmented controls */
+.topbar,
+.topbar-inner,
+.main-container,
+.view,
+.quiz-workspace,
+.quiz-layout,
+.quiz-main,
+.question-card,
+.panel,
+.essay-toolbar-panel,
+.essay-view-root,
+.mp-view-root {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Ensure >= 44px touch targets on tablets & phones */
+@media (max-width: 768px) {
+  .q-icon-btn,
+  .opt-elim-btn {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .opt-elim-btn {
+    right: 6px;
+  }
+
+  .option-item.has-elim .option-btn {
+    padding-right: 54px;
+  }
+
+  .pal-btn,
+  .essay-pal-btn,
+  .btn,
+  .btn-sm,
+  .icon-btn,
+  .telemetry-back-btn,
+  .toggle-chip-btn,
+  .diag-tab-btn,
+  .cluster-tab-btn,
+  .layout-switch-btn,
+  .diag-requeue-btn,
+  .qps-filter-btn,
+  .font-controls .icon-btn {
+    min-height: 44px;
+  }
+
+  .q-brush-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Sticky bottom Prev/Next footer in thumb reach */
+  .quiz-nav-footer,
+  .quiz-nav-footer.qf-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 42;
+    background: var(--surface);
+    border-top: 1px solid var(--border-strong);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+    margin-top: 12px;
+    box-shadow: 0 -6px 18px rgba(15, 23, 32, 0.12);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .quiz-nav-footer .quiz-kbd-hints {
+    display: none;
+  }
+
+  .quiz-nav-footer .footer-nav-pair {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .quiz-nav-footer .footer-mid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .quiz-nav-footer .btn {
+    width: 100%;
+    justify-content: center;
+    padding-inline: 10px;
+    font-size: 0.88rem;
+  }
+
+  .diag-compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Strict 360px zero-overflow layout */
+@media (max-width: 640px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .topbar-left {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    gap: 6px;
+  }
+
+  .brand {
+    padding: 2px 4px;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .brand-title {
+    font-size: 0.96rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .brand-course {
+    font-size: 0.72rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-actions {
+    width: auto;
+    flex-shrink: 0;
+    gap: 4px;
+  }
+
+  .topbar-back-btn {
+    padding: 6px 8px;
+    min-height: 44px;
+    font-size: 0.78rem;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    overflow-x: visible;
+  }
+
+  .main-nav .nav-btn {
+    min-width: 0;
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+
+  .main-nav .nav-btn > span:not(.nav-badge) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Compact Practice Telemetry Bar at 360px */
+  .quiz-telemetry-bar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .telemetry-back-btn {
+    max-width: 100%;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .telemetry-segments {
+    display: none;
+  }
+
+  .telemetry-mobile-progress {
+    display: flex;
+  }
+
+  .telemetry-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .focus-toggle-btn .inline-kbd {
+    display: none;
+  }
+
+  .q-meta-row {
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .q-meta-left {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .q-topic-pill {
+    max-width: 100%;
+  }
+
+  .q-meta-right {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Compact sticky Exam Topbar on 360px */
+  .exam-topbar {
+    padding: 10px 12px;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .exam-topbar-row {
+    gap: 8px;
+    align-items: center;
+  }
+
+  .exam-timer-box .timer-value {
+    font-size: 1.2rem;
+  }
+
+  .exam-progress-box .progress-value {
+    font-size: 1.05rem;
+  }
+
+  .exam-top-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .exam-top-actions .btn {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+
+  .exam-setup-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .exam-setup-actions .btn {
+    width: 100%;
+  }
+
+  /* Lobby KPI clean wrapping instead of single-letter truncation */
+  .kpi-cell-action .kpi-action-value {
+    white-space: normal;
+    line-height: 1.25;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+  }
+
+  .kpi-action-title {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+  }
+
+  .kpi-action-sub {
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  /* Essay & Math Proof toolbar wrapping */
+  .essay-filter-row,
+  .review-toolbar,
+  .review-filter-field,
+  .review-search-field {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .essay-palette-grid {
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: 6px;
+  }
+
+  .palette-grid,
+  .palette-grid.exam-palette {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .mp-card-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mp-pillar-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .history-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .breakdown-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .q-prompt,
+  .question-stem,
+  .option-text,
+  .tf-text,
+  .mp-ex-statement,
+  .essay-structured-html,
+  .diag-full-body {
+    overflow-wrap: anywhere;
+  }
+
+  .tg-first-hint-close {
+    width: 28px;
+    height: 28px;
+  }
+}

@@ -949,6 +949,15 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
         </div>
 
         <div className="telemetry-center" role="navigation" aria-label="Tiến độ từng câu hỏi">
+          <div className="telemetry-mobile-progress" aria-hidden="true">
+            <span className="telemetry-mobile-label">Câu {session.index + 1} / {session.items.length}</span>
+            <div className="telemetry-mobile-track">
+              <div
+                className="telemetry-mobile-fill"
+                style={{ width: `${Math.round(((session.index + 1) / Math.max(1, session.items.length)) * 100)}%` }}
+              />
+            </div>
+          </div>
           <div className="telemetry-segments">
             {session.items.map((it, idx) => {
               const st = itemStatuses[idx];

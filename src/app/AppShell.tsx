@@ -334,7 +334,7 @@ export const AppShell: React.FC = () => {
                     <circle cx="6.2" cy="11.4" r="1.1" fill="currentColor" stroke="none" />
                   </svg>
                 </button>
-                {showThemeHint ? (
+                {showThemeHint && routeView === 'subjects' ? (
                   <div className="tg-first-hint" id="themeFirstVisitHint" role="status">
                     <span>Bạn có thể đổi chủ đề giao diện ở đây</span>
                     <button

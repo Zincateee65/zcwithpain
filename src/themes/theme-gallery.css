@@ -654,14 +654,14 @@ body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet) .tg-scene-stage .tg-sce
   }
 
   .tg-first-hint {
-    right: auto;
-    left: 0;
-    max-width: calc(100vw - 24px);
+    right: 0;
+    left: auto;
+    max-width: min(250px, calc(100vw - 24px));
     white-space: normal;
   }
 
   .tg-first-hint::before {
-    right: auto;
-    left: 16px;
+    right: 16px;
+    left: auto;
   }
 }
