@@ -208,11 +208,14 @@
   max-width: 62ch;
 }
 
-/* Reserve desktop hero banner height for lazy-loaded themed packs to prevent CLS */
+/* Reserve desktop hero banner height for lazy-loaded themed packs to prevent CLS.
+   Use :where() so theme pack display:none and print rules always take precedence once mounted. */
 @media (min-width: 769px) {
-  html[data-theme-pack="atmosphere"]:not([data-effect-level="off"]) #view-subjects .lobby-masthead-top,
-  html[data-theme-pack="xmas"]:not([data-effect-level="off"]) #view-subjects .lobby-masthead-top,
-  html[data-theme-pack="kyoto-spring"]:not([data-effect-level="off"]) #view-subjects .lobby-masthead-top {
+  :where(
+    html[data-theme-pack="atmosphere"]:not([data-effect-level="off"]) body:not(.atmo-active),
+    html[data-theme-pack="xmas"]:not([data-effect-level="off"]) body:not(.theme-xmas),
+    html[data-theme-pack="kyoto-spring"]:not([data-effect-level="off"]) body:not(.theme-kyoto)
+  ) #view-subjects .lobby-masthead-top {
     aspect-ratio: 3.5 / 1;
     min-height: 280px;
     max-height: 368px;
