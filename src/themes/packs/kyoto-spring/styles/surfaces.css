@@ -57,14 +57,21 @@ body.theme-kyoto .subject-card {
   border-radius: 15px;
   background-color: #FAF5EC;
   background-image:
-    linear-gradient(172deg, rgba(255, 253, 249, 0.96) 0%, rgba(248, 242, 231, 0.94) 62%, rgba(241, 232, 218, 0.96) 100%),
+    radial-gradient(ellipse 68% 48% at 10% 8%, rgba(242, 200, 178, 0.34), transparent 70%),
+    radial-gradient(ellipse 62% 52% at 94% 90%, rgba(182, 212, 200, 0.28), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='36' viewBox='0 0 64 36'%3E%3Cg fill='none' stroke='%23B98A46' stroke-width='0.75' opacity='0.14'%3E%3Cpath d='M-16 36 A32 28 0 0 1 48 36 M-6 36 A22 19 0 0 1 38 36 M4 36 A12 10 0 0 1 28 36'/%3E%3Cpath d='M16 36 A32 28 0 0 1 80 36 M26 36 A22 19 0 0 1 70 36 M36 36 A12 10 0 0 1 60 36'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(170deg, rgba(255, 253, 249, 0.96) 0%, rgba(248, 241, 229, 0.93) 60%, rgba(240, 230, 214, 0.96) 100%),
     var(--kyoto-washi-light-url, none);
-  background-size: 100% 100%, 256px 256px;
-  border: 1.25px solid rgba(154, 126, 94, 0.34);
+  background-size: 100% 100%, 100% 100%, 64px 36px, 100% 100%, 256px 256px;
+  background-position: top left, bottom right, bottom center, center, center;
+  background-repeat: no-repeat, no-repeat, repeat-x, no-repeat, repeat;
+  background-clip: padding-box;
+  border: 1.25px solid rgba(154, 126, 94, 0.36);
   box-shadow:
     0 2px 4px rgba(58, 45, 32, 0.055),
-    0 10px 26px rgba(68, 50, 34, 0.085),
-    inset 0 1px 0 rgba(255, 254, 250, 0.92);
+    0 12px 28px rgba(68, 50, 34, 0.095),
+    inset 0 1px 0 rgba(255, 254, 250, 0.94),
+    inset 0 -1px 0 rgba(185, 138, 70, 0.14);
   transition:
     transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 220ms ease,
@@ -74,14 +81,21 @@ body.theme-kyoto .subject-card {
 [data-theme="dark"] body.theme-kyoto .subject-card {
   background-color: #111B31;
   background-image:
-    linear-gradient(168deg, rgba(24, 36, 64, 0.96) 0%, rgba(17, 26, 46, 0.95) 62%, rgba(12, 19, 34, 0.98) 100%),
+    radial-gradient(ellipse 68% 48% at 12% 10%, rgba(216, 155, 87, 0.16), transparent 68%),
+    radial-gradient(ellipse 62% 52% at 92% 88%, rgba(102, 114, 178, 0.18), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='36' viewBox='0 0 64 36'%3E%3Cg fill='none' stroke='%23C7A56C' stroke-width='0.75' opacity='0.16'%3E%3Cpath d='M-16 36 A32 28 0 0 1 48 36 M-6 36 A22 19 0 0 1 38 36 M4 36 A12 10 0 0 1 28 36'/%3E%3Cpath d='M16 36 A32 28 0 0 1 80 36 M26 36 A22 19 0 0 1 70 36 M36 36 A12 10 0 0 1 60 36'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(168deg, rgba(24, 37, 66, 0.96) 0%, rgba(17, 26, 46, 0.95) 62%, rgba(11, 18, 33, 0.98) 100%),
     var(--kyoto-washi-dark-url, none);
-  background-size: 100% 100%, 256px 256px;
-  border-color: rgba(199, 165, 108, 0.28);
+  background-size: 100% 100%, 100% 100%, 64px 36px, 100% 100%, 256px 256px;
+  background-position: top left, bottom right, bottom center, center, center;
+  background-repeat: no-repeat, no-repeat, repeat-x, no-repeat, repeat;
+  background-clip: padding-box;
+  border-color: rgba(199, 165, 108, 0.30);
   box-shadow:
-    0 4px 10px rgba(3, 6, 14, 0.42),
-    0 14px 32px rgba(4, 8, 18, 0.48),
-    inset 0 1px 0 rgba(218, 224, 240, 0.12);
+    0 4px 10px rgba(3, 6, 14, 0.44),
+    0 16px 34px rgba(4, 8, 18, 0.50),
+    inset 0 1px 0 rgba(236, 212, 168, 0.14),
+    inset 0 -1px 0 rgba(199, 165, 108, 0.12);
 }
 
 /* Subtle diagonal Kintsugi specular sweep on hover */
@@ -321,76 +335,101 @@ body.theme-kyoto .syllabus-num {
 body.theme-kyoto .topic-card {
   position: relative;
   overflow: hidden;
-  border-radius: 13px;
+  border-radius: 14px;
   background-color: #FAF5EC;
   background-image:
-    linear-gradient(170deg, rgba(255, 253, 249, 0.96) 0%, rgba(246, 239, 226, 0.94) 100%),
+    radial-gradient(ellipse 72% 58% at 0% 0%, color-mix(in srgb, var(--topic-bar, var(--primary)) 10%, transparent), transparent 72%),
+    radial-gradient(ellipse 56% 50% at 100% 100%, rgba(240, 206, 186, 0.24), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M18 0 L36 18 L18 36 L0 18 Z M18 0 L18 36 M0 18 L36 18' fill='none' stroke='%23B98A46' stroke-width='0.6' opacity='0.075'/%3E%3C/svg%3E"),
+    linear-gradient(170deg, rgba(255, 253, 249, 0.96) 0%, rgba(246, 238, 224, 0.94) 100%),
     var(--kyoto-washi-light-url, none);
-  background-size: 100% 100%, 256px 256px;
-  border: 1px solid rgba(154, 126, 94, 0.30);
-  border-top: 1px solid rgba(154, 126, 94, 0.30);
-  border-left: 1px solid rgba(154, 126, 94, 0.30);
-  box-shadow: var(--ky-shadow-rest);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 100% 100%, 256px 256px;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat, repeat;
+  border: 1px solid rgba(154, 126, 94, 0.32);
+  border-top: 1px solid rgba(154, 126, 94, 0.32);
+  border-left: 1px solid rgba(154, 126, 94, 0.32);
+  box-shadow:
+    var(--ky-shadow-rest),
+    inset 0 1px 0 rgba(255, 254, 250, 0.90);
   transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 220ms ease;
 }
 
 [data-theme="dark"] body.theme-kyoto .topic-card {
   background-color: #111B31;
   background-image:
-    linear-gradient(168deg, rgba(22, 34, 61, 0.96) 0%, rgba(15, 24, 44, 0.96) 100%),
+    radial-gradient(ellipse 74% 58% at 0% 0%, color-mix(in srgb, var(--topic-bar, var(--primary)) 16%, transparent), transparent 72%),
+    radial-gradient(ellipse 56% 50% at 100% 100%, rgba(216, 155, 87, 0.12), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M18 0 L36 18 L18 36 L0 18 Z M18 0 L18 36 M0 18 L36 18' fill='none' stroke='%23C7A56C' stroke-width='0.6' opacity='0.095'/%3E%3C/svg%3E"),
+    linear-gradient(168deg, rgba(23, 36, 65, 0.96) 0%, rgba(14, 23, 42, 0.96) 100%),
     var(--kyoto-washi-dark-url, none);
-  background-size: 100% 100%, 256px 256px;
-  border-color: rgba(199, 165, 108, 0.24);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 100% 100%, 256px 256px;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat, repeat;
+  border-color: rgba(199, 165, 108, 0.27);
+  box-shadow:
+    var(--ky-shadow-rest),
+    inset 0 1px 0 rgba(236, 212, 168, 0.10);
 }
 
-/* Sleek horizontal top pigment-to-gold inlay flush to rounded card edge */
+/* Sleek horizontal top pigment-to-gold lacquer inlay flush to rounded card edge */
 body.theme-kyoto .topic-card::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 2.5px;
+  height: 3px;
   background: linear-gradient(
     90deg,
     var(--topic-bar, var(--primary)) 0%,
-    color-mix(in srgb, var(--ky-gold) 72%, transparent) 64%,
+    color-mix(in srgb, var(--ky-gold) 78%, transparent) 62%,
     transparent 100%
   );
   pointer-events: none;
   z-index: 2;
 }
 
-/* Delicate top-right Kumiko architectural corner tracery */
+/* Enlarged top-right Kumiko corner joinery with sakura sprig (Light) / star-diamond filigree (Dark) */
 body.theme-kyoto .topic-card::after {
   content: "";
   position: absolute;
   top: 0;
   right: 0;
-  width: 44px;
-  height: 44px;
+  width: 84px;
+  height: 84px;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.42;
+  opacity: 0.54;
   background-repeat: no-repeat;
   background-position: top right;
   background-size: contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M10 4 H40 V34' fill='none' stroke='%23B98A46' stroke-width='0.95'/%3E%3Cpath d='M22 4 L40 22' fill='none' stroke='%23B98A46' stroke-width='0.7' opacity='0.65'/%3E%3Cpath d='M32 9 L35 12 L32 15 L29 12 Z' fill='%23B94E3E' opacity='0.7'/%3E%3C/svg%3E");
+  transition: opacity 240ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23B98A46'%3E%3Cpath d='M16 5 H79 V68' stroke-width='0.95' opacity='0.78'/%3E%3Cpath d='M30 10 H74 V54' stroke-width='0.6' opacity='0.52'/%3E%3Cpath d='M42 5 L79 42 M58 5 L79 26' stroke-width='0.65' opacity='0.44'/%3E%3C/g%3E%3Cpath d='M82 14 Q62 24 44 42' fill='none' stroke='%237D5B47' stroke-width='1.05' stroke-linecap='round' opacity='0.55'/%3E%3Cg fill='%23E8A4AF'%3E%3Ccircle cx='66' cy='21' r='4.2' opacity='0.82'/%3E%3Ccircle cx='71' cy='25' r='3.6' opacity='0.74'/%3E%3Ccircle cx='61' cy='25' r='3.4' opacity='0.76'/%3E%3Ccircle cx='66' cy='28' r='3.2' opacity='0.70'/%3E%3Ccircle cx='50' cy='35' r='2.8' opacity='0.68'/%3E%3C/g%3E%3Ccircle cx='66' cy='24.5' r='1.7' fill='%23C9783E' opacity='0.85'/%3E%3Cellipse cx='42' cy='49' rx='2.6' ry='1.4' transform='rotate(-26 42 49)' fill='%23F2BAC4' opacity='0.78'/%3E%3Cpath d='M71 10 L74 13 L71 16 L68 13 Z' fill='%23B94E3E' opacity='0.74'/%3E%3C/svg%3E");
 }
 
 [data-theme="dark"] body.theme-kyoto .topic-card::after {
-  opacity: 0.50;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M10 4 H40 V34' fill='none' stroke='%23C7A56C' stroke-width='0.95'/%3E%3Cpath d='M22 4 L40 22' fill='none' stroke='%23C7A56C' stroke-width='0.7' opacity='0.62'/%3E%3Cpath d='M32 9 L35 12 L32 15 L29 12 Z' fill='%23D89B57' opacity='0.8'/%3E%3C/svg%3E");
+  opacity: 0.62;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23C7A56C'%3E%3Cpath d='M16 5 H79 V68' stroke-width='0.95' opacity='0.78'/%3E%3Cpath d='M30 10 H74 V54' stroke-width='0.65' opacity='0.54'/%3E%3Cpath d='M42 5 L79 42 M58 5 L79 26' stroke-width='0.65' opacity='0.44'/%3E%3C/g%3E%3Cpath d='M62 18 L64.2 23.8 L70 26 L64.2 28.2 L62 34 L59.8 28.2 L54 26 L59.8 23.8 Z' fill='%23ECC27A' opacity='0.82'/%3E%3Ccircle cx='62' cy='26' r='9' fill='%23D89B57' opacity='0.14'/%3E%3Cpath d='M45 14 L46.2 17 L49.2 18.2 L46.2 19.4 L45 22.4 L43.8 19.4 L40.8 18.2 L43.8 17 Z' fill='%23C7A56C' opacity='0.72'/%3E%3Ccircle cx='71' cy='46' r='1.8' fill='%23F4D492' opacity='0.78'/%3E%3Ccircle cx='52' cy='38' r='1.2' fill='%23ECC27A' opacity='0.60'/%3E%3C/svg%3E");
 }
 
 body.theme-kyoto .topic-card:hover {
   transform: translateY(-2px);
   border-color: var(--ky-edge-accent);
-  box-shadow: var(--ky-shadow-hover);
+  box-shadow:
+    var(--ky-shadow-hover),
+    inset 0 1px 0 rgba(255, 252, 244, 0.96),
+    0 0 0 1px color-mix(in srgb, var(--ky-gold) 22%, transparent);
+}
+
+[data-theme="dark"] body.theme-kyoto .topic-card:hover {
+  box-shadow:
+    var(--ky-shadow-hover),
+    inset 0 1px 0 rgba(236, 212, 168, 0.22),
+    0 0 0 1px rgba(199, 165, 108, 0.28);
 }
 
 body.theme-kyoto .topic-card:hover::after {
-  opacity: 0.78;
+  opacity: 0.90;
+  transform: scale(1.03);
 }
 
 body.theme-kyoto .topic-code,
@@ -415,8 +454,7 @@ body.theme-kyoto .kpi-cell-action {
   transition: background 220ms ease, box-shadow 220ms ease;
 }
 
-body.theme-kyoto .kpi-cell-action::before,
-body.theme-kyoto .resume-banner::before {
+body.theme-kyoto .kpi-cell-action::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -427,8 +465,7 @@ body.theme-kyoto .resume-banner::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 0 L32 16 L16 32 L0 16 Z M16 0 L16 32 M0 16 L32 16' fill='none' stroke='%23B96C56' stroke-width='0.75'/%3E%3C/svg%3E");
 }
 
-[data-theme="dark"] body.theme-kyoto .kpi-cell-action::before,
-[data-theme="dark"] body.theme-kyoto .resume-banner::before {
+[data-theme="dark"] body.theme-kyoto .kpi-cell-action::before {
   opacity: 0.10;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 0 L32 16 L16 32 L0 16 Z M16 0 L16 32 M0 16 L32 16' fill='none' stroke='%23C7A56C' stroke-width='0.75'/%3E%3C/svg%3E");
 }
@@ -493,22 +530,130 @@ body.theme-kyoto .kpi-cell-action:focus-visible {
   outline-offset: -2px;
 }
 
-body.theme-kyoto .resume-banner {
+/* Byōbu Kozo Washi (Light) & Midnight Urushi Chōchin (Dark) Resume Banners */
+@keyframes kyotoCardAmbientBreath {
+  0%, 100% { opacity: 0.78; }
+  50% { opacity: 0.96; }
+}
+
+body.theme-kyoto .resume-banner,
+body.theme-kyoto .resume-session-banner {
   position: relative;
   overflow: hidden;
-  background: var(--ky-surface-featured);
-  border: 1px solid rgba(185, 108, 86, 0.34);
-  border-radius: 13px;
-  box-shadow: inset 0 2px 0 var(--primary), var(--ky-shadow-rest);
+  border-radius: 14px;
+  background-color: #FAF3E8;
+  background-image:
+    radial-gradient(ellipse 48% 120% at 8% 16%, rgba(242, 198, 178, 0.44), transparent 70%),
+    radial-gradient(ellipse 44% 115% at 92% 84%, rgba(182, 212, 200, 0.34), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 0 L32 16 L16 32 L0 16 Z M16 0 L16 32 M0 16 L32 16' fill='none' stroke='%23B96C56' stroke-width='0.65' opacity='0.095'/%3E%3C/svg%3E"),
+    linear-gradient(112deg, rgba(255, 251, 245, 0.96) 0%, rgba(247, 238, 224, 0.94) 56%, rgba(241, 233, 218, 0.96) 100%),
+    var(--kyoto-washi-light-url, none);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 100% 100%, 256px 256px;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat, repeat;
+  border: 1px solid rgba(185, 108, 86, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 254, 250, 0.95),
+    inset 0 -1px 0 rgba(185, 138, 70, 0.16),
+    0 10px 26px rgba(96, 56, 38, 0.09);
+  transition: border-color 220ms ease, box-shadow 240ms ease;
 }
 
-body.theme-kyoto .resume-banner > * {
+[data-theme="dark"] body.theme-kyoto .resume-banner,
+[data-theme="dark"] body.theme-kyoto .resume-session-banner {
+  background-color: #101A2F;
+  background-image:
+    radial-gradient(ellipse 46% 135% at 10% 24%, rgba(216, 155, 87, 0.20), transparent 68%),
+    radial-gradient(ellipse 46% 125% at 90% 78%, rgba(102, 114, 178, 0.20), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 0 L32 16 L16 32 L0 16 Z M16 0 L16 32 M0 16 L32 16' fill='none' stroke='%23C7A56C' stroke-width='0.65' opacity='0.11'/%3E%3C/svg%3E"),
+    linear-gradient(112deg, rgba(24, 37, 66, 0.96) 0%, rgba(16, 26, 48, 0.95) 54%, rgba(11, 19, 35, 0.98) 100%),
+    var(--kyoto-washi-dark-url, none);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 100% 100%, 256px 256px;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat, repeat;
+  border-color: rgba(199, 165, 108, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(236, 212, 168, 0.20),
+    inset 0 -1px 0 rgba(199, 165, 108, 0.14),
+    0 14px 30px rgba(3, 6, 14, 0.50);
+}
+
+/* Crown bar (3px) + Seigaiha wave crest (bottom-left) + Sakura bough (Light) / Mini Chōchin & Kumiko (Dark) */
+body.theme-kyoto .resume-banner::before,
+body.theme-kyoto .resume-session-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.86;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position: top center, top center, bottom left, top right;
+  background-size: 100% 3px, 18px 10px, 152px 58px, 196px 104px;
+  background-image:
+    linear-gradient(90deg, rgba(185, 78, 62, 0.45) 0%, #B94E3E 28%, #C99748 50%, #B94E3E 72%, rgba(185, 78, 62, 0.45) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10' viewBox='0 0 18 10'%3E%3Cpath d='M9 0 L14 5 L9 9.5 L4 5 Z' fill='%23C99748' stroke='%23FFF8EB' stroke-width='0.9'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='152' height='58' viewBox='0 0 152 58'%3E%3Cg fill='none' stroke='%23B98A46' stroke-width='0.85' opacity='0.28'%3E%3Cpath d='M-12 58 A36 30 0 0 1 60 58 M-2 58 A26 21 0 0 1 50 58 M8 58 A16 13 0 0 1 40 58'/%3E%3Cpath d='M36 58 A36 30 0 0 1 108 58 M46 58 A26 21 0 0 1 98 58 M56 58 A16 13 0 0 1 88 58'/%3E%3Cpath d='M84 58 A32 24 0 0 1 148 58 M94 58 A22 16 0 0 1 138 58'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='196' height='104' viewBox='0 0 196 104'%3E%3Cpath d='M196 10 Q148 22 104 48 M168 18 Q152 38 140 62 M138 28 Q112 28 92 22' fill='none' stroke='%237A5542' stroke-width='1.5' stroke-linecap='round' opacity='0.44'/%3E%3Cg fill='%23E79AA8'%3E%3Ccircle cx='164' cy='21' r='5.8' opacity='0.78'/%3E%3Ccircle cx='171' cy='26' r='5.0' opacity='0.70'/%3E%3Ccircle cx='157' cy='27' r='4.6' opacity='0.72'/%3E%3Ccircle cx='164' cy='31' r='4.4' opacity='0.64'/%3E%3Ccircle cx='126' cy='32' r='4.8' opacity='0.74'/%3E%3Ccircle cx='132' cy='37' r='4.0' opacity='0.66'/%3E%3Ccircle cx='120' cy='38' r='3.8' opacity='0.68'/%3E%3Ccircle cx='144' cy='50' r='3.8' opacity='0.68'/%3E%3Ccircle cx='104' cy='46' r='3.4' opacity='0.60'/%3E%3C/g%3E%3Cg fill='%23C9783E' opacity='0.82'%3E%3Ccircle cx='164' cy='26' r='2.0'/%3E%3Ccircle cx='126' cy='36' r='1.7'/%3E%3C/g%3E%3Cg fill='%23F1BAC4' opacity='0.76'%3E%3Cellipse cx='84' cy='38' rx='3.2' ry='1.7' transform='rotate(-28 84 38)'/%3E%3Cellipse cx='112' cy='70' rx='2.8' ry='1.5' transform='rotate(24 112 70)'/%3E%3Cellipse cx='156' cy='76' rx='2.6' ry='1.4' transform='rotate(-18 156 76)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] body.theme-kyoto .resume-banner::before,
+[data-theme="dark"] body.theme-kyoto .resume-session-banner::before {
+  opacity: 0.90;
+  background-image:
+    linear-gradient(90deg, rgba(199, 165, 108, 0.32) 0%, #D89B57 28%, #F2CF86 50%, #D89B57 72%, rgba(199, 165, 108, 0.32) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10' viewBox='0 0 18 10'%3E%3Cpath d='M9 0 L14 5 L9 9.5 L4 5 Z' fill='%23F2CF86' stroke='%23111B31' stroke-width='0.9'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='152' height='58' viewBox='0 0 152 58'%3E%3Cg fill='none' stroke='%23C7A56C' stroke-width='0.85' opacity='0.28'%3E%3Cpath d='M-12 58 A36 30 0 0 1 60 58 M-2 58 A26 21 0 0 1 50 58 M8 58 A16 13 0 0 1 40 58'/%3E%3Cpath d='M36 58 A36 30 0 0 1 108 58 M46 58 A26 21 0 0 1 98 58 M56 58 A16 13 0 0 1 88 58'/%3E%3Cpath d='M84 58 A32 24 0 0 1 148 58 M94 58 A22 16 0 0 1 138 58'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='196' height='104' viewBox='0 0 196 104'%3E%3Cg fill='none' stroke='%23C7A56C'%3E%3Cpath d='M104 6 H190 V80' stroke-width='0.9' opacity='0.44'/%3E%3Cpath d='M132 6 L190 64 M156 6 L190 40' stroke-width='0.6' opacity='0.28'/%3E%3Cpath d='M160 6 V22' stroke-width='0.9' opacity='0.72'/%3E%3C/g%3E%3Ccircle cx='160' cy='38' r='22' fill='%23D89B57' opacity='0.14'/%3E%3Cellipse cx='160' cy='38' rx='9.5' ry='12.5' fill='%23F4B464' fill-opacity='0.76' stroke='%23C97236' stroke-width='0.9'/%3E%3Cpath d='M151 34 H169 M150 39 H170 M152 44 H168' stroke='%239A4A20' stroke-width='0.6' opacity='0.52'/%3E%3Crect x='155' y='24' width='10' height='3' rx='1' fill='%234A2D1C'/%3E%3Crect x='155' y='49.5' width='10' height='3' rx='1' fill='%234A2D1C'/%3E%3Cpath d='M160 52.5 V62' stroke='%23D89B57' stroke-width='1.1' opacity='0.76'/%3E%3Cpath d='M140 16 Q116 26 94 42' fill='none' stroke='%23C7A56C' stroke-width='1.0' opacity='0.34'/%3E%3Cg fill='%23E5A6B4' opacity='0.42'%3E%3Ccircle cx='120' cy='26' r='3.6'/%3E%3Ccircle cx='126' cy='31' r='3.0'/%3E%3Ccircle cx='115' cy='32' r='2.8'/%3E%3C/g%3E%3Cg fill='%23F6D690'%3E%3Ccircle cx='122' cy='58' r='1.7' opacity='0.74'/%3E%3Ccircle cx='138' cy='72' r='1.3' opacity='0.62'/%3E%3Ccircle cx='98' cy='24' r='1.4' opacity='0.58'/%3E%3Ccircle cx='180' cy='70' r='1.6' opacity='0.68'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Kintsugi hover sweep */
+body.theme-kyoto .resume-banner::after,
+body.theme-kyoto .resume-session-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    114deg,
+    transparent 20%,
+    rgba(255, 248, 230, 0.42) 48%,
+    rgba(218, 174, 108, 0.18) 58%,
+    transparent 80%
+  );
+  background-size: 240% 100%;
+  background-position: 145% 0;
+  opacity: 0;
+  transition: background-position 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+}
+
+[data-theme="dark"] body.theme-kyoto .resume-banner::after,
+[data-theme="dark"] body.theme-kyoto .resume-session-banner::after {
+  background: linear-gradient(
+    114deg,
+    transparent 20%,
+    rgba(216, 155, 87, 0.20) 48%,
+    rgba(244, 212, 146, 0.12) 58%,
+    transparent 80%
+  );
+  background-size: 240% 100%;
+  background-position: 145% 0;
+}
+
+body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet) .resume-banner::before,
+body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet) .resume-session-banner::before {
+  animation: kyotoCardAmbientBreath 9s ease-in-out infinite;
+}
+
+body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet) .resume-banner:hover::after,
+body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet) .resume-session-banner:hover::after {
+  opacity: 1;
+  background-position: -45% 0;
+}
+
+body.theme-kyoto .resume-banner > *,
+body.theme-kyoto .resume-session-banner > * {
   position: relative;
   z-index: 2;
-}
-
-[data-theme="dark"] body.theme-kyoto .resume-banner {
-  border-color: rgba(199, 165, 108, 0.34);
 }
 
 /* --------------------------------------------------------------------------
@@ -537,32 +682,80 @@ body.theme-kyoto .stat-tile::after {
   position: absolute;
   right: 8px;
   bottom: 8px;
-  width: 7px;
-  height: 7px;
-  border-right: 1px solid rgba(185, 138, 70, 0.42);
-  border-bottom: 1px solid rgba(185, 138, 70, 0.42);
+  width: 9px;
+  height: 9px;
+  border-right: 1.25px solid rgba(185, 138, 70, 0.56);
+  border-bottom: 1.25px solid rgba(185, 138, 70, 0.56);
   pointer-events: none;
 }
 
 [data-theme="dark"] body.theme-kyoto #lobbyStats .kpi-cell:not(.kpi-cell-action)::after,
 [data-theme="dark"] body.theme-kyoto .stat-tile::after {
-  border-color: rgba(199, 165, 108, 0.34);
+  border-color: rgba(216, 172, 102, 0.52);
 }
 
 body.theme-kyoto .hero-stats {
-  background: var(--ky-hairline);
-  border: 1px solid var(--ky-hairline);
-  border-radius: 12px;
+  background: rgba(185, 138, 70, 0.24);
+  border: 1px solid rgba(185, 138, 70, 0.36);
+  border-radius: 13px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 244, 0.72),
+    0 6px 16px rgba(72, 50, 32, 0.06);
+  overflow: hidden;
+}
+
+[data-theme="dark"] body.theme-kyoto .hero-stats {
+  background: rgba(199, 165, 108, 0.20);
+  border-color: rgba(199, 165, 108, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(236, 212, 168, 0.14),
+    0 8px 20px rgba(3, 6, 14, 0.36);
 }
 
 body.theme-kyoto .stat-tile {
   position: relative;
-  background: var(--ky-surface-nested);
-  transition: background-color 180ms ease;
+  background-color: rgba(252, 247, 238, 0.90);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(255, 254, 250, 0.65), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='28' viewBox='0 0 52 28'%3E%3Cg fill='none' stroke='%23B98A46' stroke-width='0.7' opacity='0.14'%3E%3Cpath d='M0 28 A26 22 0 0 1 52 28 M10 28 A16 14 0 0 1 42 28 M20 28 A6 6 0 0 1 32 28'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: top center, bottom right;
+  background-size: 100% 100%, 52px 28px;
+  box-shadow: inset 0 1px 0 rgba(255, 254, 250, 0.85);
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
+[data-theme="dark"] body.theme-kyoto .stat-tile {
+  background-color: rgba(16, 25, 45, 0.86);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(216, 155, 87, 0.08), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='28' viewBox='0 0 52 28'%3E%3Cg fill='none' stroke='%23C7A56C' stroke-width='0.7' opacity='0.16'%3E%3Cpath d='M0 28 A26 22 0 0 1 52 28 M10 28 A16 14 0 0 1 42 28 M20 28 A6 6 0 0 1 32 28'/%3E%3C/g%3E%3C/svg%3E");
+  box-shadow: inset 0 1px 0 rgba(236, 212, 168, 0.10);
+}
+
+body.theme-kyoto .stat-tile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(185, 78, 62, 0.56), rgba(185, 138, 70, 0.72), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+[data-theme="dark"] body.theme-kyoto .stat-tile::before {
+  background: linear-gradient(90deg, transparent, rgba(216, 155, 87, 0.72), rgba(242, 207, 134, 0.80), transparent);
 }
 
 body.theme-kyoto .stat-tile:hover {
-  background: color-mix(in srgb, var(--primary-soft) 45%, var(--surface-2));
+  background-color: color-mix(in srgb, var(--primary-soft) 52%, var(--surface-2));
+}
+
+body.theme-kyoto .stat-tile:hover::before {
+  opacity: 1;
 }
 
 body.theme-kyoto .kpi-value,
@@ -577,30 +770,46 @@ body.theme-kyoto #lobbyStats .kpi-mini-progress-fill {
 
 /* --------------------------------------------------------------------------
    VARIANT 5 — Dashboard Masthead / Hero Card (.hero-card, .author-seal-badge)
-   Elevated showcase panel + clean vertical inset bar + Kumiko top-right joinery.
+   Byōbu folding-screen Uji hills & Torii/pagoda horizon (Light) / Midnight
+   Urushi lacquer + golden Seigaiha & hanging mini Chōchin lantern (Dark).
    -------------------------------------------------------------------------- */
 body.theme-kyoto .hero-card {
   position: relative;
   overflow: hidden;
   background-color: #FAF5EC;
   background-image:
-    linear-gradient(172deg, rgba(255, 253, 249, 0.98) 0%, rgba(246, 239, 227, 0.95) 100%),
+    radial-gradient(ellipse 52% 62% at 6% 4%, rgba(245, 206, 174, 0.42), transparent 68%),
+    radial-gradient(ellipse 48% 58% at 96% 12%, rgba(235, 192, 200, 0.32), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 920 220' preserveAspectRatio='xMaxYMax slice'%3E%3Cpath d='M0 220 L0 164 Q140 124 270 154 T560 132 T820 112 L920 126 L920 220 Z' fill='%23C89A74' opacity='0.14'/%3E%3Cpath d='M0 220 L0 182 Q190 152 360 174 T700 144 T920 156 L920 220 Z' fill='%23B9785C' opacity='0.13'/%3E%3Cg transform='translate(756,66)' fill='%23A84C3C' opacity='0.18'%3E%3Cpath d='M0 24 H64 L60 28 H4 Z M8 14 H56 L58 18 H6 Z'/%3E%3Crect x='14' y='28' width='6' height='58'/%3E%3Crect x='44' y='28' width='6' height='58'/%3E%3Crect x='29' y='18' width='6' height='10'/%3E%3C/g%3E%3Cg fill='none' stroke='%23B98A46' stroke-width='0.9' opacity='0.16'%3E%3Cpath d='M560 220 A64 52 0 0 1 688 220 M578 220 A46 38 0 0 1 670 220'/%3E%3Cpath d='M690 220 A70 54 0 0 1 830 220 M708 220 A52 40 0 0 1 812 220'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(172deg, rgba(255, 253, 249, 0.96) 0%, rgba(246, 238, 224, 0.94) 100%),
     var(--kyoto-washi-light-url, none);
-  background-size: 100% 100%, 256px 256px;
-  border: 1px solid rgba(154, 126, 94, 0.32);
-  border-top: 1px solid rgba(154, 126, 94, 0.32);
-  border-left: 1px solid rgba(154, 126, 94, 0.32);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 256px 256px;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  border: 1px solid rgba(154, 126, 94, 0.36);
+  border-top: 1px solid rgba(154, 126, 94, 0.36);
+  border-left: 1px solid rgba(154, 126, 94, 0.36);
   border-radius: 16px;
-  box-shadow: var(--ky-shadow-elevated);
+  box-shadow:
+    var(--ky-shadow-elevated),
+    inset 0 1px 0 rgba(255, 254, 250, 0.95),
+    inset 0 -1px 0 rgba(185, 138, 70, 0.14);
 }
 
 [data-theme="dark"] body.theme-kyoto .hero-card {
   background-color: #111B31;
   background-image:
-    linear-gradient(168deg, rgba(24, 36, 64, 0.98) 0%, rgba(15, 24, 44, 0.97) 100%),
+    radial-gradient(ellipse 52% 64% at 8% 6%, rgba(216, 155, 87, 0.18), transparent 66%),
+    radial-gradient(ellipse 48% 58% at 94% 16%, rgba(102, 118, 190, 0.22), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 920 220' preserveAspectRatio='xMaxYMax slice'%3E%3Cpath d='M0 220 L0 166 Q160 128 310 156 T620 128 T920 118 L920 220 Z' fill='%232D3F68' opacity='0.34'/%3E%3Cpath d='M0 220 L0 184 Q200 154 380 176 T720 146 T920 158 L920 220 Z' fill='%231C2A4A' opacity='0.44'/%3E%3Ccircle cx='782' cy='58' r='26' fill='%23F2D79A' opacity='0.14'/%3E%3Ccircle cx='782' cy='58' r='13' fill='%23F6E2B0' opacity='0.22'/%3E%3Cg transform='translate(700,72)' fill='%230D1628' opacity='0.60'%3E%3Cpath d='M22 0 L28 18 H16 Z M12 18 H32 L36 25 H8 Z M14 25 H30 L34 38 H10 Z M10 38 H34 L40 46 H4 Z M12 46 H32 L38 66 H6 Z M4 66 H40 L44 74 H0 Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23C7A56C' stroke-width='0.95' opacity='0.22'%3E%3Cpath d='M-20 220 A72 54 0 0 1 124 220 M-2 220 A54 40 0 0 1 106 220 M16 220 A36 26 0 0 1 88 220'/%3E%3Cpath d='M100 220 A72 54 0 0 1 244 220 M118 220 A54 40 0 0 1 226 220'/%3E%3Cpath d='M600 220 A76 58 0 0 1 752 220 M618 220 A58 44 0 0 1 734 220'/%3E%3Cpath d='M728 220 A76 58 0 0 1 880 220 M746 220 A58 44 0 0 1 862 220'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(168deg, rgba(24, 37, 66, 0.96) 0%, rgba(14, 22, 42, 0.97) 100%),
     var(--kyoto-washi-dark-url, none);
-  background-size: 100% 100%, 256px 256px;
-  border-color: rgba(199, 165, 108, 0.28);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 256px 256px;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  border-color: rgba(199, 165, 108, 0.34);
+  box-shadow:
+    var(--ky-shadow-elevated),
+    inset 0 1px 0 rgba(236, 212, 168, 0.16),
+    inset 0 -1px 0 rgba(199, 165, 108, 0.14);
 }
 
 body.theme-kyoto .hero-card::before {
@@ -609,16 +818,19 @@ body.theme-kyoto .hero-card::before {
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--primary) 22%,
-    var(--ky-gold) 68%,
-    transparent 100%
-  );
+  height: 3.5px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='4' viewBox='0 0 20 4'%3E%3Cpath d='M10 0 L15 2 L10 4 L5 2 Z' fill='%23FFF5DC'/%3E%3C/svg%3E") center / 20px 4px no-repeat,
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--primary) 18%,
+      var(--ky-gold) 50%,
+      var(--primary) 82%,
+      transparent 100%
+    );
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
 }
 
 body.theme-kyoto .hero-card::after {
@@ -626,20 +838,20 @@ body.theme-kyoto .hero-card::after {
   position: absolute;
   top: 0;
   right: 0;
-  width: 68px;
-  height: 68px;
+  width: 148px;
+  height: 112px;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.42;
+  opacity: 0.64;
   background-repeat: no-repeat;
   background-position: top right;
   background-size: contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'%3E%3Cpath d='M12 6 H62 V56' fill='none' stroke='%23B98A46' stroke-width='1.0'/%3E%3Cpath d='M28 6 L62 40 M44 6 L62 24' fill='none' stroke='%23B98A46' stroke-width='0.7' opacity='0.58'/%3E%3Cpath d='M50 14 L54 18 L50 22 L46 18 Z' fill='%23B94E3E' opacity='0.72'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 148 112'%3E%3Cg fill='none' stroke='%23B98A46'%3E%3Cpath d='M18 7 H141 V98' stroke-width='1.15' opacity='0.82'/%3E%3Cpath d='M36 13 H135 V82' stroke-width='0.7' opacity='0.52'/%3E%3Cpath d='M58 7 L141 90 M84 7 L141 64 M110 7 L141 38' stroke-width='0.7' opacity='0.44'/%3E%3C/g%3E%3Cpath d='M146 22 Q112 34 78 62 M116 36 Q104 56 96 76' fill='none' stroke='%237A5542' stroke-width='1.3' stroke-linecap='round' opacity='0.54'/%3E%3Cg fill='%23E79AA8'%3E%3Ccircle cx='120' cy='28' r='5.6' opacity='0.84'/%3E%3Ccircle cx='127' cy='33' r='4.8' opacity='0.74'/%3E%3Ccircle cx='113' cy='34' r='4.4' opacity='0.78'/%3E%3Ccircle cx='120' cy='38' r='4.2' opacity='0.70'/%3E%3Ccircle cx='96' cy='46' r='4.2' opacity='0.74'/%3E%3Ccircle cx='102' cy='51' r='3.6' opacity='0.66'/%3E%3Ccircle cx='98' cy='68' r='3.2' opacity='0.68'/%3E%3C/g%3E%3Ccircle cx='120' cy='33' r='2.1' fill='%23C9783E' opacity='0.88'/%3E%3Cellipse cx='72' cy='72' rx='3.1' ry='1.6' transform='rotate(-26 72 72)' fill='%23F1BAC4' opacity='0.82'/%3E%3Cpath d='M129 14 L133 18 L129 22 L125 18 Z' fill='%23B94E3E' opacity='0.80'/%3E%3C/svg%3E");
 }
 
 [data-theme="dark"] body.theme-kyoto .hero-card::after {
-  opacity: 0.48;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'%3E%3Cpath d='M12 6 H62 V56' fill='none' stroke='%23C7A56C' stroke-width='1.0'/%3E%3Cpath d='M28 6 L62 40 M44 6 L62 24' fill='none' stroke='%23C7A56C' stroke-width='0.7' opacity='0.58'/%3E%3Cpath d='M50 14 L54 18 L50 22 L46 18 Z' fill='%23D89B57' opacity='0.82'/%3E%3C/svg%3E");
+  opacity: 0.72;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 148 112'%3E%3Cg fill='none' stroke='%23C7A56C'%3E%3Cpath d='M18 7 H141 V98' stroke-width='1.15' opacity='0.82'/%3E%3Cpath d='M36 13 H135 V82' stroke-width='0.7' opacity='0.52'/%3E%3Cpath d='M58 7 L141 90 M84 7 L141 64 M110 7 L141 38' stroke-width='0.7' opacity='0.44'/%3E%3Cpath d='M114 7 V28' stroke-width='1.0' opacity='0.85'/%3E%3C/g%3E%3Ccircle cx='114' cy='46' r='24' fill='%23D89B57' opacity='0.16'/%3E%3Cellipse cx='114' cy='46' rx='10.5' ry='14' fill='%23F4B464' fill-opacity='0.82' stroke='%23C97236' stroke-width='1'/%3E%3Cpath d='M104 41 H124 M103 46 H125 M105 51 H123' stroke='%239A4A20' stroke-width='0.65' opacity='0.58'/%3E%3Crect x='109' y='29' width='10' height='3.2' rx='1' fill='%234A2D1C'/%3E%3Crect x='109' y='59.5' width='10' height='3.2' rx='1' fill='%234A2D1C'/%3E%3Cpath d='M114 63 V76' stroke='%23D89B57' stroke-width='1.2' opacity='0.84'/%3E%3Cpath d='M129 14 L133 18 L129 22 L125 18 Z' fill='%23F2CF86' opacity='0.88'/%3E%3Cpath d='M86 20 L87.8 24.2 L92 26 L87.8 27.8 L86 32 L84.2 27.8 L80 26 L84.2 24.2 Z' fill='%23ECC27A' opacity='0.78'/%3E%3Ccircle cx='78' cy='58' r='1.7' fill='%23F6D690' opacity='0.72'/%3E%3Ccircle cx='132' cy='76' r='1.5' fill='%23F6D690' opacity='0.68'/%3E%3C/svg%3E");
 }
 
 body.theme-kyoto .hero-card > * {
