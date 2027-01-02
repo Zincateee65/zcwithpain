@@ -211,6 +211,19 @@ body.theme-kyoto .kyoto-topbar-pendant {
 body.theme-kyoto .kyoto-topbar-pendant.is-left { left: 2px; }
 body.theme-kyoto .kyoto-topbar-pendant.is-right { right: 2px; }
 
+/* Keep full 84x108 corner pendants on Lobby & ultrawide; scale slightly and add
+   inner gutter on study routes at 1025-1560px so pendants never cover controls. */
+@media (min-width: 1025px) and (max-width: 1560px) {
+  html:not([data-route-view="subjects"]) body.theme-kyoto .kyoto-topbar-pendant {
+    width: 46px;
+    height: 60px;
+    top: calc(100% - 4px);
+  }
+  html:not([data-route-view="subjects"]) body.theme-kyoto .main-container {
+    padding-inline: max(var(--container-pad), 52px);
+  }
+}
+
 /* GPU-only transform & opacity motion (stopped automatically under reduced-motion) */
 @keyframes kyotoTbSwayL {
   0%, 100% { transform: rotate(-2.2deg); }

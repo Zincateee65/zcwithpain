@@ -752,6 +752,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [themePack, themeMode, theme, routeView, activeSubjectId, reducedMotion, pageTransitions, catalogReady]);
 
   useEffect(() => {
+    document.documentElement.setAttribute('data-route-view', routeView);
     const gw = window as unknown as WindowBridge;
     if (gw.ZINCATE_MOTION?.syncFocusMode) {
       gw.ZINCATE_MOTION.syncFocusMode(routeView);
