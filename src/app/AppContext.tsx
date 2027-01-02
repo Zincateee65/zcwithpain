@@ -87,6 +87,11 @@ export type ShareLaunchRequest =
     kind: 'topic';
     subjectId: string;
     topicId: string;
+  }
+  | {
+    kind: 'quick-exam';
+    subjectId: string;
+    minutes: 10 | 15;
   };
 
 export interface ConfirmModalConfig {
@@ -145,6 +150,7 @@ export interface AppContextValue {
   closeThemeGallery: () => void;
 
   stateVersion: number;
+  resetSeq: number;
   bumpStateVersion: () => void;
 
   navigateHash: (hash: string) => void;
@@ -255,6 +261,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [themeGalleryOpen, setThemeGalleryOpen] = useState(false);
 
   const [stateVersion, setStateVersion] = useState(0);
+  const [resetSeq, setResetSeq] = useState(0);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [srStatus, setSrStatus] = useState('');
 
@@ -599,6 +606,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const subj = getSubjectById(activeSubjectIdRef.current);
     if (!subj) return;
     engineRegistry.getEngineForSubject(subj).resetState(subj.id, subj);
+    setResetSeq((n) => n + 1);
     bumpStateVersion();
     showToast(`Đã đặt lại tiến độ môn ${subj.code}.`);
   }, [bumpStateVersion, showToast]);
@@ -606,6 +614,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const resetAllSubjectsProgress = useCallback(() => {
     stopAllTimers();
     clearAllData();
+    setResetSeq((n) => n + 1);
     bumpStateVersion();
     showToast('Đã đặt lại toàn bộ tiến độ tất cả các môn.');
   }, [bumpStateVersion, showToast]);
@@ -786,6 +795,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     closeThemeGallery: () => setThemeGalleryOpen(false),
 
     stateVersion,
+    resetSeq,
     bumpStateVersion,
 
     navigateHash,
@@ -814,7 +824,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     routeView, activeSubjectId, activeSubject, loadingSubject, loadError, shareToken, pendingLaunch,
     theme, fontScale, readingLayout, reducedMotion, themePack, themeMode, pageTransitions, loadingThemePackId, themeGalleryOpen,
     setTheme, toggleTheme, setFontScale, setReadingLayout, setReducedMotion, selectThemePack, setThemeMode, setPageTransitions,
-    stateVersion, bumpStateVersion,
+    stateVersion, resetSeq, bumpStateVersion,
     navigateHash, resetActiveSubjectProgress, resetAllSubjectsProgress,
     toasts, showToast, announceSR, srStatus,
     backupOpen, shortcutsOpen, confirmConfig, examPdfConfig

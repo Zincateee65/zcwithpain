@@ -197,7 +197,7 @@ export const Palette: React.FC<PaletteProps> = React.memo(({
     return (
       <div className="palette-container" id={id}>
         {sections.map((sec, si) => {
-          const alreadyHasPts = /\d+[.,]?\d*\s*đ\b/i.test(sec.title);
+          const alreadyHasPts = /\d+[.,]?\d*\s*đ(?:\)|$|\s|•)/i.test(sec.title);
           return (
             <div key={si} className="palette-section">
               <div className="palette-section-title">

@@ -681,6 +681,105 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [session.active, setSession]);
 
+  // Accuracy & per-item telemetry statuses (memoized — MUST run before early return)
+  const { itemStatuses, accuracyPct, batchSummary } = useMemo(() => {
+    if (!session.active) {
+      return { itemStatuses: [] as ReturnType<typeof getSessionItemStatus>[], accuracyPct: null as number | null, batchSummary: null as { score: number; maxScore: number; right: number; cmds: number } | null };
+    }
+    const statuses = session.items.map((it) =>
+      getSessionItemStatus(it, session.items, session.answers, session.instant, session.submitted)
+    );
+    let gradedCommands = 0;
+    let correctCommands = 0;
+    session.items.forEach((it, idx) => {
+      const st = statuses[idx];
+      if (st === 'correct' || st === 'wrong' || st === 'partial') {
+        gradedCommands += getItemCommandCount(it);
+        correctCommands += getItemCorrectCommandCount(it, session.answers[getSessionItemKey(it)]);
+      }
+    });
+    const acc = gradedCommands > 0 ? Math.round((correctCommands / gradedCommands) * 100) : null;
+    let summary: { score: number; maxScore: number; right: number; cmds: number } | null = null;
+    if (session.submitted) {
+      let score = 0; let maxScore = 0; let right = 0; let cmds = 0;
+      session.items.forEach((it) => {
+        const k = getSessionItemKey(it);
+        score += calcItemScore(it, session.answers[k], subject);
+        maxScore += getItemMaxScore(it, subject);
+        right += getItemCorrectCommandCount(it, session.answers[k]);
+        cmds += getItemCommandCount(it);
+      });
+      summary = { score, maxScore, right, cmds };
+    }
+    return { itemStatuses: statuses, accuracyPct: acc, batchSummary: summary };
+  }, [session.active, session.items, session.answers, session.instant, session.submitted, subject]);
+
+  const handleSelectPaletteIndex = useCallback((i: number) => {
+    setSession((p) => ({ ...p, index: i }));
+  }, [setSession]);
+
+  const handleShareSingleQuestion = useCallback(async (qid: string) => {
+    const enc = encodeSharePayload(buildSharedQuestionPayload(subject.id, qid));
+    if (!enc.ok) {
+      showToast('Không thể tạo liên kết cho câu hỏi này.', 'warning');
+      return;
+    }
+    const outcome = await shareOrCopyUrl({
+      url: enc.url,
+      title: `Câu hỏi ${subject.code} · ${qid}`,
+      text: `Thử sức với câu hỏi ${qid} môn ${subject.title}!`
+    });
+    if (outcome === 'copied') showToast(`Đã sao chép link câu hỏi ${qid}!`);
+    else if (outcome === 'shared') showToast('Đã chia sẻ câu hỏi.');
+    else if (outcome === 'failed') showToast('Không thể sao chép liên kết.', 'warning');
+  }, [showToast, subject.code, subject.id, subject.title]);
+
+  const handleShareFilterSet = useCallback(async () => {
+    const topicObj = bank?.topicMap.get(filters.topic);
+    const title = topicObj ? `${topicObj.code} — ${topicObj.shortTitle}` : `Luyện tập ${subject.code}`;
+    // If personal status filter is active, encode explicit matched IDs so recipient gets exact same questions
+    const useExplicit = filters.status !== 'all' || (matched.length > 0 && matched.length <= 80);
+    if (useExplicit && matched.length > 0) {
+      const enc = encodeSharePayload(buildSharedPracticeListPayload(subject.id, title, matched.map((q) => q.id)));
+      if (enc.ok) {
+        const outcome = await shareOrCopyUrl({ url: enc.url, title: `Phần luyện ${subject.code}`, text: `${title} (${matched.length} câu)` });
+        if (outcome === 'copied') showToast(`Đã sao chép link bộ ${matched.length} câu!`);
+        else if (outcome === 'shared') showToast('Đã chia sẻ phần luyện.');
+        return;
+      }
+      if (filters.status !== 'all') {
+        showToast(`Danh sách quá lớn (${matched.length} câu, tối đa ~${enc.maxApproxItems} câu/link). Hãy lọc bớt theo chương trước khi chia sẻ.`, 'warning');
+        return;
+      }
+    }
+    const encFilter = encodeSharePayload(buildSharedPracticeFilterPayload(subject.id, title, filters, limit));
+    if (!encFilter.ok) {
+      showToast('Bộ lọc quá dài để nén vào liên kết.', 'warning');
+      return;
+    }
+    const outcome = await shareOrCopyUrl({ url: encFilter.url, title: `Phần luyện ${subject.code}`, text: title });
+    if (outcome === 'copied') showToast('Đã sao chép link bộ lọc luyện tập!');
+    else if (outcome === 'shared') showToast('Đã chia sẻ bộ lọc luyện tập.');
+  }, [bank, filters, limit, matched, showToast, subject.code, subject.id]);
+
+  const handleShareActiveSession = useCallback(async () => {
+    const uniqueIds = session.items.filter((it) => !it.isRequeued).map((it) => it.q.id);
+    if (!uniqueIds.length) return;
+    const enc = encodeSharePayload(buildSharedPracticeListPayload(subject.id, session.title, uniqueIds));
+    if (!enc.ok) {
+      showToast(`Bộ câu quá lớn để nén vào liên kết (${uniqueIds.length} câu, tối đa ~${enc.maxApproxItems} câu/link).`, 'warning');
+      return;
+    }
+    const outcome = await shareOrCopyUrl({
+      url: enc.url,
+      title: `Phần luyện ${subject.code}: ${session.title}`,
+      text: `Luyện tập cùng bộ ${uniqueIds.length} câu.`
+    });
+    if (outcome === 'copied') showToast(`Đã sao chép link bộ ${uniqueIds.length} câu luyện tập!`);
+    else if (outcome === 'shared') showToast('Đã chia sẻ bộ câu luyện tập.');
+    else if (outcome === 'failed') showToast('Không thể sao chép liên kết.', 'warning');
+  }, [session.items, session.title, showToast, subject.code, subject.id]);
+
   if (!session.active) {
     const qTypes = Array.isArray(subject.questionTypes) ? subject.questionTypes : ['mcq'];
     const resumableDraft = getExistingDraftInfo();
@@ -910,102 +1009,6 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
   const currentKey = getSessionItemKey(currentItem);
   const isStarred = currentItem ? currentSt.starred.includes(currentItem.q.id) : false;
   const isFlagged = currentItem ? session.flagged.has(currentItem.q.id) : false;
-
-  // Accuracy & per-item telemetry statuses (memoized)
-  const { itemStatuses, accuracyPct, batchSummary } = useMemo(() => {
-    const statuses = session.items.map((it) =>
-      getSessionItemStatus(it, session.items, session.answers, session.instant, session.submitted)
-    );
-    let gradedCommands = 0;
-    let correctCommands = 0;
-    session.items.forEach((it, idx) => {
-      const st = statuses[idx];
-      if (st === 'correct' || st === 'wrong' || st === 'partial') {
-        gradedCommands += getItemCommandCount(it);
-        correctCommands += getItemCorrectCommandCount(it, session.answers[getSessionItemKey(it)]);
-      }
-    });
-    const acc = gradedCommands > 0 ? Math.round((correctCommands / gradedCommands) * 100) : null;
-    let summary: { score: number; maxScore: number; right: number; cmds: number } | null = null;
-    if (session.submitted) {
-      let score = 0; let maxScore = 0; let right = 0; let cmds = 0;
-      session.items.forEach((it) => {
-        const k = getSessionItemKey(it);
-        score += calcItemScore(it, session.answers[k], subject);
-        maxScore += getItemMaxScore(it, subject);
-        right += getItemCorrectCommandCount(it, session.answers[k]);
-        cmds += getItemCommandCount(it);
-      });
-      summary = { score, maxScore, right, cmds };
-    }
-    return { itemStatuses: statuses, accuracyPct: acc, batchSummary: summary };
-  }, [session.items, session.answers, session.instant, session.submitted, subject]);
-
-  const handleSelectPaletteIndex = useCallback((i: number) => {
-    setSession((p) => ({ ...p, index: i }));
-  }, [setSession]);
-
-  const handleShareSingleQuestion = useCallback(async (qid: string) => {
-    const enc = encodeSharePayload(buildSharedQuestionPayload(subject.id, qid));
-    if (!enc.ok) {
-      showToast('Không thể tạo liên kết cho câu hỏi này.', 'warning');
-      return;
-    }
-    const outcome = await shareOrCopyUrl({
-      url: enc.url,
-      title: `Câu hỏi ${subject.code} · ${qid}`,
-      text: `Thử sức với câu hỏi ${qid} môn ${subject.title}!`
-    });
-    if (outcome === 'copied') showToast(`Đã sao chép link câu hỏi ${qid}!`);
-    else if (outcome === 'shared') showToast('Đã chia sẻ câu hỏi.');
-    else if (outcome === 'failed') showToast('Không thể sao chép liên kết.', 'warning');
-  }, [showToast, subject.code, subject.id, subject.title]);
-
-  const handleShareFilterSet = useCallback(async () => {
-    const topicObj = bank?.topicMap.get(filters.topic);
-    const title = topicObj ? `${topicObj.code} — ${topicObj.shortTitle}` : `Luyện tập ${subject.code}`;
-    // If personal status filter is active, encode explicit matched IDs so recipient gets exact same questions
-    const useExplicit = filters.status !== 'all' || (matched.length > 0 && matched.length <= 80);
-    if (useExplicit && matched.length > 0) {
-      const enc = encodeSharePayload(buildSharedPracticeListPayload(subject.id, title, matched.map((q) => q.id)));
-      if (enc.ok) {
-        const outcome = await shareOrCopyUrl({ url: enc.url, title: `Phần luyện ${subject.code}`, text: `${title} (${matched.length} câu)` });
-        if (outcome === 'copied') showToast(`Đã sao chép link bộ ${matched.length} câu!`);
-        else if (outcome === 'shared') showToast('Đã chia sẻ phần luyện.');
-        return;
-      }
-      if (filters.status !== 'all') {
-        showToast(`Danh sách quá lớn (${matched.length} câu, tối đa ~${enc.maxApproxItems} câu/link). Hãy lọc bớt theo chương trước khi chia sẻ.`, 'warning');
-        return;
-      }
-    }
-    const encFilter = encodeSharePayload(buildSharedPracticeFilterPayload(subject.id, title, filters, limit));
-    if (!encFilter.ok) {
-      showToast('Bộ lọc quá dài để nén vào liên kết.', 'warning');
-      return;
-    }
-    const outcome = await shareOrCopyUrl({ url: encFilter.url, title: `Phần luyện ${subject.code}`, text: title });
-    if (outcome === 'copied') showToast('Đã sao chép link bộ lọc luyện tập!');
-    else if (outcome === 'shared') showToast('Đã chia sẻ bộ lọc luyện tập.');
-  }, [bank, filters, limit, matched, showToast, subject.code, subject.id]);
-
-  const handleShareActiveSession = useCallback(async () => {
-    const uniqueIds = session.items.filter((it) => !it.isRequeued).map((it) => it.q.id);
-    if (!uniqueIds.length) return;
-    const enc = encodeSharePayload(buildSharedPracticeListPayload(subject.id, session.title, uniqueIds));
-    if (!enc.ok) {
-      showToast(`Bộ câu quá lớn để nén vào liên kết (${uniqueIds.length} câu, tối đa ~${enc.maxApproxItems} câu/link).`, 'warning');
-      return;
-    }
-    const outcome = await shareOrCopyUrl({
-      url: enc.url,
-      title: `Phần luyện ${subject.code}: ${session.title}`,
-      text: `Luyện tập cùng bộ ${uniqueIds.length} câu.`
-    });
-    if (outcome === 'copied') showToast(`Đã sao chép link bộ ${uniqueIds.length} câu luyện tập!`);
-    else if (outcome === 'shared') showToast('Đã chia sẻ bộ câu luyện tập.');
-    else if (outcome === 'failed') showToast('Không thể sao chép liên kết.', 'warning');
-  }, [session.items, session.title, showToast, subject.code, subject.id]);
 
   return (
     <div className={`quiz-workspace${focusMode ? ' is-focus-mode' : ''}`} id="practiceWorkspace">

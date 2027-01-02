@@ -98,8 +98,9 @@ function buildInitialExamSession(subject: SubjectMeta): ExamSessionState {
 }
 
 export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view }) => {
-  const { navigateHash, stateVersion, pendingLaunch, clearPendingLaunch } = useApp();
+  const { navigateHash, stateVersion, resetSeq, pendingLaunch, setPendingLaunch, clearPendingLaunch } = useApp();
   const prevSubjectIdRef = useRef(subject.id);
+  const prevResetSeqRef = useRef(resetSeq);
 
   useLayoutEffect(() => {
     themeManager.reconcileDom();
@@ -120,6 +121,14 @@ export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view 
     setPracticeSession(buildInitialPracticeSession(subject.id));
     setExamSession(buildInitialExamSession(subject));
   }, [subject]);
+
+  // Reset in-memory sessions when user resets progress from BackupModal
+  useEffect(() => {
+    if (prevResetSeqRef.current === resetSeq) return;
+    prevResetSeqRef.current = resetSeq;
+    setPracticeSession(buildInitialPracticeSession(subject.id));
+    setExamSession(buildInitialExamSession(subject));
+  }, [resetSeq, subject]);
 
   const [initialTopic, setInitialTopic] = useState<string | null>(null);
   const [reviewTab, setReviewTab] = useState<'wrong' | 'starred'>('wrong');
@@ -164,8 +173,11 @@ export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view 
     } else if (pendingLaunch.kind === 'topic') {
       setInitialTopic(pendingLaunch.topicId);
       clearPendingLaunch();
+    } else if (pendingLaunch.kind === 'quick-exam' && view === 'exam') {
+      setPendingQuickMin(pendingLaunch.minutes);
+      clearPendingLaunch();
     }
-  }, [pendingLaunch, subject.id, clearPendingLaunch]);
+  }, [pendingLaunch, subject.id, view, clearPendingLaunch]);
 
   if (view === 'dashboard') {
     return (
@@ -194,7 +206,7 @@ export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view 
           navigateHash(`#/${subject.id}/practice`);
         }}
         onStartQuickExam={(minutes) => {
-          setPendingQuickMin(minutes);
+          setPendingLaunch({ kind: 'quick-exam', subjectId: subject.id, minutes });
           navigateHash(`#/${subject.id}/exam`);
         }}
         onOpenReviewTab={(tab) => {
