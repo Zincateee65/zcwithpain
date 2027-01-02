@@ -144,7 +144,7 @@ export interface QuestionCardProps {
   onChooseTF: (stKey: string, boolVal: boolean) => void;
 }
 
-export const QuestionCard: React.FC<QuestionCardProps> = ({
+export const QuestionCard: React.FC<QuestionCardProps> = React.memo(({
   items,
   index,
   answers,
@@ -1012,4 +1012,5 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       )}
     </article>
   );
-};
+});
+QuestionCard.displayName = 'QuestionCard';

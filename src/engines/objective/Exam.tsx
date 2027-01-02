@@ -5,6 +5,7 @@
    ========================================================================== */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Palette, type PaletteSection } from '../../components/Palette';
+import { ExamCountdownDisplay } from '../../components/SessionTimer';
 import { QuestionCard } from './QuestionCard';
 import { useSessionAnnotations } from '../../hooks/useSessionAnnotations';
 import { useApp } from '../../app/AppContext';
@@ -29,7 +30,6 @@ import {
   serializeObjectiveItems
 } from '../../services/active-session-store';
 import { generateExamCode } from '../../services/pdf-export/format-helpers';
-import { registerTimerStopper } from '../../core/engine-registry';
 import {
   computeElapsedSec,
   computeRemainingSec,
@@ -83,6 +83,7 @@ export const ObjectiveExam: React.FC<{
     setReadingLayout,
     showToast,
     announceSR,
+    stateVersion,
     bumpStateVersion,
     openConfirmModal,
     closeConfirmModal,
@@ -104,6 +105,8 @@ export const ObjectiveExam: React.FC<{
   );
   const sessionAnn = useSessionAnnotations(session.items, hydratedExam?.persisted.annotationsByQuestion);
   const submittedIdsRef = useRef<Set<string>>(new Set());
+  const remainingSecRef = useRef<number>(session.remainingSec);
+  remainingSecRef.current = session.endsAtMs ? computeRemainingSec(session.endsAtMs) : session.remainingSec;
 
   const examSnapRef = useRef({
     session,
@@ -126,7 +129,7 @@ export const ObjectiveExam: React.FC<{
 
     const nowMs = Date.now();
     const liveRemaining = cur.durationSec > 0
-      ? (cur.endsAtMs ? computeRemainingSec(cur.endsAtMs, nowMs) : Math.max(0, cur.remainingSec))
+      ? (cur.endsAtMs ? computeRemainingSec(cur.endsAtMs, nowMs) : Math.max(0, remainingSecRef.current))
       : 0;
     const liveElapsed = computeElapsedSec(cur.durationSec, cur.startedAtMs, liveRemaining, nowMs);
     const derivedRemaining = cur.durationSec > 0
@@ -164,42 +167,14 @@ export const ObjectiveExam: React.FC<{
     );
   }, [bumpStateVersion, closeConfirmModal, setSession, showToast, subject]);
 
-  // Wall-clock countdown timer (handles tab close, phone lock & background throttling)
-  useEffect(() => {
-    if (session.status !== 'active' || session.durationSec <= 0 || !session.endsAtMs) return;
-    const endsAt = session.endsAtMs;
-    const syncClock = () => {
-      const nextRem = computeRemainingSec(endsAt);
-      if (nextRem <= 0) {
-        finishExam(examSnapRef.current.session, 'timeout');
-        return true;
-      }
-      setSession((prev) => {
-        if (prev.status !== 'active' || prev.remainingSec === nextRem) return prev;
-        return { ...prev, remainingSec: nextRem };
-      });
-      return false;
-    };
+  const handleTimerExpire = useCallback(() => {
+    finishExam(examSnapRef.current.session, 'timeout');
+  }, [finishExam]);
 
-    if (syncClock()) return;
-
-    const id = window.setInterval(() => {
-      if (syncClock()) window.clearInterval(id);
-    }, 1000);
-    const onVisible = () => {
-      if (document.visibilityState === 'visible') syncClock();
-    };
-    const onFocus = () => syncClock();
-    document.addEventListener('visibilitychange', onVisible);
-    window.addEventListener('focus', onFocus);
-    const unregister = registerTimerStopper(() => window.clearInterval(id));
-    return () => {
-      window.clearInterval(id);
-      document.removeEventListener('visibilitychange', onVisible);
-      window.removeEventListener('focus', onFocus);
-      unregister();
-    };
-  }, [session.status, session.durationSec, session.endsAtMs, finishExam, setSession]);
+  const subjectSt = useMemo(() => {
+    void stateVersion;
+    return loadSubjectState(subject.id);
+  }, [subject.id, stateVersion]);
 
   const flushExamSnapshot = useCallback(() => {
     const cur = examSnapRef.current;
@@ -258,11 +233,7 @@ export const ObjectiveExam: React.FC<{
     flushExamSnapshot
   ]);
 
-  // Periodically save countdown remainingSec every 5s
-  useEffect(() => {
-    if (session.status !== 'active' || session.durationSec <= 0 || session.remainingSec % 5 !== 0) return;
-    flushExamSnapshot();
-  }, [session.status, session.durationSec, session.remainingSec, flushExamSnapshot]);
+  // Note: wall-clock `endsAtMs` is persisted on every state change & unload, no 5s tick flush needed.
 
   // Flush exam snapshot on beforeunload / pagehide / visibilitychange / unmount
   useEffect(() => {
@@ -281,7 +252,7 @@ export const ObjectiveExam: React.FC<{
     };
   }, [flushExamSnapshot]);
 
-  // Keyboard shortcuts during active exam
+  // Keyboard shortcuts during active exam (stable listener via ref)
   useEffect(() => {
     if (session.status !== 'active') return;
     const onKey = (e: KeyboardEvent) => {
@@ -289,8 +260,9 @@ export const ObjectiveExam: React.FC<{
       const tag = target?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) return;
       if (document.querySelector('.modal-backdrop')) return;
+      const curSession = examSnapRef.current.session;
       const key = e.key.toLowerCase();
-      const cur = session.items[session.index];
+      const cur = curSession.items[curSession.index];
       if (cur && !isTrueFalseItem(cur)) {
         const idx = key === '1' || key === 'a' ? 0
           : key === '2' || key === 'b' ? 1
@@ -303,10 +275,10 @@ export const ObjectiveExam: React.FC<{
           return;
         }
       }
-      if (e.key === 'ArrowLeft' && session.index > 0) {
+      if (e.key === 'ArrowLeft' && curSession.index > 0) {
         e.preventDefault();
         setSession((p) => ({ ...p, index: Math.max(0, p.index - 1) }));
-      } else if (e.key === 'ArrowRight' && session.index < session.items.length - 1) {
+      } else if (e.key === 'ArrowRight' && curSession.index < curSession.items.length - 1) {
         e.preventDefault();
         setSession((p) => ({ ...p, index: Math.min(p.items.length - 1, p.index + 1) }));
       } else if (key === 's' && cur) {
@@ -327,7 +299,7 @@ export const ObjectiveExam: React.FC<{
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [announceSR, bumpStateVersion, session.index, session.items, session.status, setSession, subject.id]);
+  }, [announceSR, bumpStateVersion, session.status, setSession, subject.id]);
 
   const buildFreshExamData = (excludeCode?: string | null): Record<string, unknown> | null => {
     if (!bank) return null;
@@ -583,24 +555,26 @@ export const ObjectiveExam: React.FC<{
   // ACTIVE EXAM
   const total = session.items.length;
   const currentItem = session.items[session.index];
-  const answeredCount = session.items.filter((it) => isItemFullyAnswered(it, session.answers[it.q.id])).length;
+  const answeredCount = useMemo(
+    () => session.items.filter((it) => isItemFullyAnswered(it, session.answers[it.q.id])).length,
+    [session.items, session.answers]
+  );
   const pct = total ? Math.round((answeredCount / total) * 100) : 0;
-  const st = loadSubjectState(subject.id);
-  const isStarred = currentItem ? st.starred.includes(currentItem.q.id) : false;
+  const isStarred = currentItem ? subjectSt.starred.includes(currentItem.q.id) : false;
   const isFlagged = currentItem ? session.flagged.has(currentItem.q.id) : false;
-  const warning = session.durationSec > 0 && session.remainingSec <= 300;
 
   return (
     <div id="examActiveView" className="quiz-layout">
       <div className="quiz-main">
         <div className="exam-topbar" id="examStickyBar">
           <div className="exam-topbar-row">
-            <div className={`exam-timer-box${warning ? ' warning' : ''}`} id="examTimerBox">
-              <span className="timer-label">Thời gian còn lại</span>
-              <strong className="timer-value" id="examTimerDisplay">
-                {session.durationSec > 0 ? fmtTime(session.remainingSec) : 'Tự do'}
-              </strong>
-            </div>
+            <ExamCountdownDisplay
+              active={session.status === 'active'}
+              durationSec={session.durationSec}
+              endsAtMs={session.endsAtMs}
+              remainingRef={remainingSecRef}
+              onExpire={handleTimerExpire}
+            />
             <div className="exam-progress-box">
               <span className="timer-label">Tiến độ làm bài</span>
               <strong className="progress-value">{answeredCount} / {total} câu</strong>

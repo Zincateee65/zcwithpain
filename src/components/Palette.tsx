@@ -134,7 +134,7 @@ function getButtonMeta(
   };
 }
 
-export const Palette: React.FC<PaletteProps> = ({
+export const Palette: React.FC<PaletteProps> = React.memo(({
   id,
   items,
   currentIndex,
@@ -216,4 +216,5 @@ export const Palette: React.FC<PaletteProps> = ({
       {renderSlice(0, items.length)}
     </div>
   );
-};
+});
+Palette.displayName = 'Palette';

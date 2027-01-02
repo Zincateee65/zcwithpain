@@ -60,19 +60,36 @@ export interface KatexSpanProps {
   fallback?: string;
 }
 
+const KATEX_CACHE_LIMIT = 1500;
+const katexRenderCache = new Map<string, string>();
+
 export const KatexSpan: React.FC<KatexSpanProps> = React.memo(({ tex, display = false, fallback }) => {
   const ready = useKatexReady();
   const rendered = useMemo(() => {
     if (!ready) return null;
+    const cacheKey = `${display ? 'D' : 'I'}:${tex}`;
+    const cached = katexRenderCache.get(cacheKey);
+    if (cached !== undefined) {
+      // Refresh LRU position
+      katexRenderCache.delete(cacheKey);
+      katexRenderCache.set(cacheKey, cached);
+      return cached;
+    }
     const k = getKatex();
     if (!k) return null;
     try {
-      return k.renderToString(tex, {
+      const html = k.renderToString(tex, {
         displayMode: display,
         throwOnError: false,
         strict: false,
         trust: false
       });
+      if (katexRenderCache.size >= KATEX_CACHE_LIMIT) {
+        const oldest = katexRenderCache.keys().next().value;
+        if (oldest !== undefined) katexRenderCache.delete(oldest);
+      }
+      katexRenderCache.set(cacheKey, html);
+      return html;
     } catch {
       return null;
     }
@@ -537,7 +554,7 @@ function applyAnnotationsToNodes(
   return walk(nodes);
 }
 
-export const MathText: React.FC<MathTextProps> = ({
+export const MathText: React.FC<MathTextProps> = React.memo(({
   text,
   className,
   inline = false,
@@ -557,6 +574,7 @@ export const MathText: React.FC<MathTextProps> = ({
   }, [clozeMode, text]);
 
   const raw = text == null ? '' : String(text);
+  const blocks = useMemo(() => (inline || !raw ? [] : parseBlocks(raw)), [inline, raw]);
   if (!raw) return null;
 
   const opts = {
@@ -585,7 +603,6 @@ export const MathText: React.FC<MathTextProps> = ({
     return className ? <span className={className}>{content}</span> : <>{content}</>;
   }
 
-  const blocks = parseBlocks(raw);
   const children = blocks.map((blk, bi) => {
     if (blk.kind === 'table') {
       return (
@@ -626,7 +643,8 @@ export const MathText: React.FC<MathTextProps> = ({
     ? applyAnnotationsToNodes(children, annotations, onAnnotationClick)
     : children;
   return className ? <div className={className}>{finalChildren}</div> : <>{finalChildren}</>;
-};
+});
+MathText.displayName = 'MathText';
 
 /* -------------------- ALLOWLISTED STRUCTURED HTML / SVG RENDERER -------------------- */
 const ALLOWED_TAGS = new Set([

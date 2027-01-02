@@ -91,7 +91,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
   externalCustomSet,
   onConsumeCustomSet
 }) => {
-  const { readingLayout, setReadingLayout, showToast, announceSR, bumpStateVersion, openConfirmModal, navigateHash } = useApp();
+  const { readingLayout, setReadingLayout, showToast, announceSR, stateVersion, bumpStateVersion, openConfirmModal, navigateHash } = useApp();
   const bank = getSubjectBank(subject.id);
 
   const hydratedOnMount = useMemo(() => loadHydratedPracticeSession(subject.id), [subject.id]);
@@ -110,7 +110,8 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
 
   // Active workspace UI states (hydrated from persisted v3 session if present)
   const [focusMode, setFocusMode] = useState(false);
-  const [elapsedSec, setElapsedSec] = useState(() => Number(hydratedOnMount?.persisted.elapsedSeconds) || 0);
+  const [initialElapsedSec, setInitialElapsedSec] = useState(() => Number(hydratedOnMount?.persisted.elapsedSeconds) || 0);
+  const elapsedSecRef = useRef<number>(Number(hydratedOnMount?.persisted.elapsedSeconds) || 0);
   const [eliminatedMap, setEliminatedMap] = useState<Record<string, number[]>>(
     () => (hydratedOnMount?.persisted.eliminatedByQuestion ? { ...hydratedOnMount.persisted.eliminatedByQuestion } : {})
   );
@@ -118,15 +119,6 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     () => new Set(hydratedOnMount?.persisted.requeuedKeys || [])
   );
   const sessionAnn = useSessionAnnotations(session.items, hydratedOnMount?.persisted.annotationsByQuestion);
-
-  // Session elapsed timer
-  useEffect(() => {
-    if (!session.active) return;
-    const id = window.setInterval(() => {
-      setElapsedSec((s) => s + 1);
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [session.active]);
 
   // Reset focus mode when exiting session
   useEffect(() => {
@@ -164,7 +156,8 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
       shouldShuffle: shufflePractice,
       isCustomSet: true
     });
-    setElapsedSec(0);
+    elapsedSecRef.current = 0;
+    setInitialElapsedSec(0);
     setEliminatedMap({});
     setRequeuedKeys(new Set());
     sessionAnn.resetAllAnnotations();
@@ -184,7 +177,6 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
   // Keep latest mutable ref for zero-loss flush on beforeunload / unmount / temp exit
   const snapshotRef = useRef({
     session,
-    elapsedSec,
     filters,
     limit,
     eliminatedMap,
@@ -193,7 +185,6 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
   });
   snapshotRef.current = {
     session,
-    elapsedSec,
     filters,
     limit,
     eliminatedMap,
@@ -216,7 +207,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
       itemRefs,
       currentIndex: cur.session.index,
       answers: cur.session.answers,
-      elapsedSeconds: cur.elapsedSec,
+      elapsedSeconds: elapsedSecRef.current || 0,
       instant: cur.session.instant,
       submitted: cur.session.submitted,
       filters: cur.filters,
@@ -256,27 +247,29 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     bumpStateVersion
   ]);
 
-  // Periodically persist elapsedSec (every 5s) so F5 preserves timer accurately
+  // Flush before browser reload/close/pagehide/hidden and on component unmount
   useEffect(() => {
-    if (!session.active || session.submitted || elapsedSec <= 0 || elapsedSec % 5 !== 0) return;
-    flushPracticeSnapshot();
-  }, [elapsedSec, session.active, session.submitted, flushPracticeSnapshot]);
-
-  // Flush before browser reload/close and on component unmount (tab switch / Lobby exit)
-  useEffect(() => {
-    const onBeforeUnload = () => flushPracticeSnapshot();
-    window.addEventListener('beforeunload', onBeforeUnload);
+    const onFlush = () => flushPracticeSnapshot();
+    const onVis = () => { if (document.visibilityState === 'hidden') flushPracticeSnapshot(); };
+    window.addEventListener('beforeunload', onFlush);
+    window.addEventListener('pagehide', onFlush);
+    document.addEventListener('visibilitychange', onVis);
     return () => {
-      window.removeEventListener('beforeunload', onBeforeUnload);
+      window.removeEventListener('beforeunload', onFlush);
+      window.removeEventListener('pagehide', onFlush);
+      document.removeEventListener('visibilitychange', onVis);
       flushPracticeSnapshot();
     };
   }, [flushPracticeSnapshot]);
 
-  const currentSt = loadSubjectState(subject.id);
+  const currentSt = useMemo(() => {
+    void stateVersion;
+    return loadSubjectState(subject.id);
+  }, [subject.id, stateVersion]);
+
   const matched = useMemo(
-    () => filterObjectiveQuestions(bank, currentSt, filters),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [bank, filters, session.active]
+    () => (session.active ? [] : filterObjectiveQuestions(bank, currentSt, filters)),
+    [bank, currentSt, filters, session.active]
   );
 
   const advancedActiveCount = useMemo(() => {
@@ -317,7 +310,8 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     const topicObj = bank?.topicMap.get(filters.topic);
     const title = topicObj ? `${topicObj.code} — ${topicObj.shortTitle}` : 'Luyện tập tổng hợp';
     clearActivePracticeSession(subject.id);
-    setElapsedSec(0);
+    elapsedSecRef.current = 0;
+    setInitialElapsedSec(0);
     setEliminatedMap({});
     setRequeuedKeys(new Set());
     sessionAnn.resetAllAnnotations();
@@ -366,7 +360,9 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     }
     const hydrated = loadHydratedPracticeSession(subject.id);
     if (!hydrated) return;
-    setElapsedSec(Number(hydrated.persisted.elapsedSeconds) || 0);
+    const savedSec = Number(hydrated.persisted.elapsedSeconds) || 0;
+    elapsedSecRef.current = savedSec;
+    setInitialElapsedSec(savedSec);
     setEliminatedMap(hydrated.persisted.eliminatedByQuestion ? { ...hydrated.persisted.eliminatedByQuestion } : {});
     setRequeuedKeys(new Set(hydrated.persisted.requeuedKeys || []));
     sessionAnn.replaceAllAnnotations(hydrated.persisted.annotationsByQuestion || {});
@@ -392,7 +388,8 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     const info = getExistingDraftInfo();
     const doClear = () => {
       clearActivePracticeSession(subject.id);
-      setElapsedSec(0);
+      elapsedSecRef.current = 0;
+      setInitialElapsedSec(0);
       setEliminatedMap({});
       setRequeuedKeys(new Set());
       sessionAnn.resetAllAnnotations();
@@ -585,6 +582,21 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     });
   };
 
+  const keyHandlersRef = useRef({
+    session,
+    handleChooseMcq,
+    handleToggleEliminate,
+    toggleStar,
+    toggleFlag
+  });
+  keyHandlersRef.current = {
+    session,
+    handleChooseMcq,
+    handleToggleEliminate,
+    toggleStar,
+    toggleFlag
+  };
+
   // Keyboard shortcuts (1-4, Shift+1-4, ←/→, Enter when answered, S, F, Z)
   useEffect(() => {
     if (!session.active) return;
@@ -595,8 +607,9 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
       if (document.querySelector('.modal-backdrop')) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
 
+      const { session: curSession, handleChooseMcq: choose, handleToggleEliminate: elim, toggleStar: star, toggleFlag: flag } = keyHandlersRef.current;
       const key = e.key.toLowerCase();
-      const currentItem = session.items[session.index];
+      const currentItem = curSession.items[curSession.index];
 
       // Shift + 1..4 => Toggle elimination
       if (e.shiftKey && currentItem && !isTrueFalseItem(currentItem)) {
@@ -606,7 +619,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
               : e.code === 'Digit4' || e.key === '$' ? 3 : -1;
         if (elimIdx !== -1) {
           e.preventDefault();
-          handleToggleEliminate(elimIdx);
+          elim(elimIdx);
           return;
         }
       }
@@ -619,26 +632,26 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
               : key === '4' || key === 'd' ? 3 : -1;
         if (idx !== -1) {
           e.preventDefault();
-          handleChooseMcq(idx);
+          choose(idx);
           return;
         }
       }
 
-      if (e.key === 'ArrowLeft' && session.index > 0) {
+      if (e.key === 'ArrowLeft' && curSession.index > 0) {
         e.preventDefault();
         setSession((p) => ({ ...p, index: Math.max(0, p.index - 1) }));
-      } else if (e.key === 'ArrowRight' && session.index < session.items.length - 1) {
+      } else if (e.key === 'ArrowRight' && curSession.index < curSession.items.length - 1) {
         e.preventDefault();
         setSession((p) => ({ ...p, index: Math.min(p.items.length - 1, p.index + 1) }));
-      } else if (e.key === 'Enter' && tag !== 'button' && tag !== 'a' && currentItem && session.index < session.items.length - 1) {
+      } else if (e.key === 'Enter' && tag !== 'button' && tag !== 'a' && currentItem && curSession.index < curSession.items.length - 1) {
         const curKey = getSessionItemKey(currentItem);
-        const curAns = session.answers[curKey];
-        const isRev = session.submitted || (
-          session.instant && (
+        const curAns = curSession.answers[curKey];
+        const isRev = curSession.submitted || (
+          curSession.instant && (
             isTrueFalseItem(currentItem)
-              ? isTrueFalseRevealed(currentItem, curAns, session.instant, session.submitted)
+              ? isTrueFalseRevealed(currentItem, curAns, curSession.instant, curSession.submitted)
               : (isPassageItem(currentItem)
-                ? isClusterRevealed(session.items, currentItem, session.answers, session.instant, session.submitted)
+                ? isClusterRevealed(curSession.items, currentItem, curSession.answers, curSession.instant, curSession.submitted)
                 : typeof curAns === 'number')
           )
         );
@@ -648,10 +661,10 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
         }
       } else if (key === 's' && !e.shiftKey) {
         e.preventDefault();
-        toggleStar();
+        star();
       } else if (key === 'f' && !e.shiftKey) {
         e.preventDefault();
-        toggleFlag();
+        flag();
       } else if (key === 'z' && !e.shiftKey) {
         e.preventDefault();
         setFocusMode((v) => !v);
@@ -659,7 +672,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  });
+  }, [session.active, setSession]);
 
   if (!session.active) {
     const qTypes = Array.isArray(subject.questionTypes) ? subject.questionTypes : ['mcq'];
@@ -881,33 +894,39 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
   const isStarred = currentItem ? currentSt.starred.includes(currentItem.q.id) : false;
   const isFlagged = currentItem ? session.flagged.has(currentItem.q.id) : false;
 
-  // Accuracy & per-item telemetry statuses
-  const itemStatuses = session.items.map((it) =>
-    getSessionItemStatus(it, session.items, session.answers, session.instant, session.submitted)
-  );
-  let gradedCommands = 0;
-  let correctCommands = 0;
-  session.items.forEach((it, idx) => {
-    const st = itemStatuses[idx];
-    if (st === 'correct' || st === 'wrong' || st === 'partial') {
-      gradedCommands += getItemCommandCount(it);
-      correctCommands += getItemCorrectCommandCount(it, session.answers[getSessionItemKey(it)]);
-    }
-  });
-  const accuracyPct = gradedCommands > 0 ? Math.round((correctCommands / gradedCommands) * 100) : null;
-
-  let batchSummary: { score: number; maxScore: number; right: number; cmds: number } | null = null;
-  if (session.submitted) {
-    let score = 0; let maxScore = 0; let right = 0; let cmds = 0;
-    session.items.forEach((it) => {
-      const k = getSessionItemKey(it);
-      score += calcItemScore(it, session.answers[k], subject);
-      maxScore += getItemMaxScore(it, subject);
-      right += getItemCorrectCommandCount(it, session.answers[k]);
-      cmds += getItemCommandCount(it);
+  // Accuracy & per-item telemetry statuses (memoized)
+  const { itemStatuses, accuracyPct, batchSummary } = useMemo(() => {
+    const statuses = session.items.map((it) =>
+      getSessionItemStatus(it, session.items, session.answers, session.instant, session.submitted)
+    );
+    let gradedCommands = 0;
+    let correctCommands = 0;
+    session.items.forEach((it, idx) => {
+      const st = statuses[idx];
+      if (st === 'correct' || st === 'wrong' || st === 'partial') {
+        gradedCommands += getItemCommandCount(it);
+        correctCommands += getItemCorrectCommandCount(it, session.answers[getSessionItemKey(it)]);
+      }
     });
-    batchSummary = { score, maxScore, right, cmds };
-  }
+    const acc = gradedCommands > 0 ? Math.round((correctCommands / gradedCommands) * 100) : null;
+    let summary: { score: number; maxScore: number; right: number; cmds: number } | null = null;
+    if (session.submitted) {
+      let score = 0; let maxScore = 0; let right = 0; let cmds = 0;
+      session.items.forEach((it) => {
+        const k = getSessionItemKey(it);
+        score += calcItemScore(it, session.answers[k], subject);
+        maxScore += getItemMaxScore(it, subject);
+        right += getItemCorrectCommandCount(it, session.answers[k]);
+        cmds += getItemCommandCount(it);
+      });
+      summary = { score, maxScore, right, cmds };
+    }
+    return { itemStatuses: statuses, accuracyPct: acc, batchSummary: summary };
+  }, [session.items, session.answers, session.instant, session.submitted, subject]);
+
+  const handleSelectPaletteIndex = useCallback((i: number) => {
+    setSession((p) => ({ ...p, index: i }));
+  }, [setSession]);
 
   return (
     <div className={`quiz-workspace${focusMode ? ' is-focus-mode' : ''}`} id="practiceWorkspace">
@@ -1076,8 +1095,11 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
             flagged={session.flagged}
             instant={session.instant}
             submitted={session.submitted}
-            elapsedSec={elapsedSec}
-            onSelect={(i) => setSession((p) => ({ ...p, index: i }))}
+            initialElapsedSec={initialElapsedSec}
+            elapsedRef={elapsedSecRef}
+            timerActive={session.active && !session.submitted}
+            onPeriodicFlush={flushPracticeSnapshot}
+            onSelect={handleSelectPaletteIndex}
           />
         ) : null}
       </div>

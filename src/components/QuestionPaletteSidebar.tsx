@@ -1,13 +1,11 @@
 /* ==========================================================================
-   Zincate QuestionPaletteSidebar — Clean Practice Sidebar (No Radar Chart)
-   - Header: "Bảng câu hỏi" + session timer pill (⏱ MM:SS) + "X/N đã làm"
-   - Thin progress bar
-   - 3 Mini Scorecards: Đúng (teal/green) | Sai (red) | Còn lại (neutral)
-   - 1-click Filter: Tất cả | Sai (N) | Gắn cờ
-   - 5-column Question Grid + 4-item compact legend
+   Zincate QuestionPaletteSidebar — Clean Practice Sidebar (Memoized)
+   - Header: "Bảng câu hỏi" + isolated session timer pill + "X/N đã làm"
+   - Zero 1s parent re-renders thanks to <PracticeElapsedBadge>
    ========================================================================== */
 import React, { useMemo, useState } from 'react';
 import { Palette, getSessionItemStatus, type PaletteFilterMode } from './Palette';
+import { PracticeElapsedBadge } from './SessionTimer';
 import { isItemFullyAnswered } from '../services/data-service';
 import { getSessionItemKey, type ObjectiveSessionItem } from '../engines/objective/objective-logic';
 
@@ -18,25 +16,24 @@ export interface QuestionPaletteSidebarProps {
   flagged: Set<string>;
   instant: boolean;
   submitted: boolean;
-  elapsedSec: number;
+  initialElapsedSec: number;
+  elapsedRef: React.MutableRefObject<number>;
+  timerActive: boolean;
+  onPeriodicFlush?: () => void;
   onSelect: (index: number) => void;
 }
 
-function formatTimer(sec: number): string {
-  const s = Math.max(0, Math.floor(sec || 0));
-  const m = Math.floor(s / 60);
-  const r = s % 60;
-  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
-}
-
-export const QuestionPaletteSidebar: React.FC<QuestionPaletteSidebarProps> = ({
+export const QuestionPaletteSidebar: React.FC<QuestionPaletteSidebarProps> = React.memo(({
   items,
   currentIndex,
   answers,
   flagged,
   instant,
   submitted,
-  elapsedSec,
+  initialElapsedSec,
+  elapsedRef,
+  timerActive,
+  onPeriodicFlush,
   onSelect
 }) => {
   const [filterMode, setFilterMode] = useState<PaletteFilterMode>('all');
@@ -70,13 +67,12 @@ export const QuestionPaletteSidebar: React.FC<QuestionPaletteSidebarProps> = ({
           <div className="qps-header-top">
             <h3 className="qps-title">Bảng câu hỏi</h3>
             <div className="qps-header-meta">
-              <span className="qps-timer-pill" aria-label={`Thời gian phiên học ${formatTimer(elapsedSec)}`}>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" />
-                  <polyline points="12 7 12 12 15 14" />
-                </svg>
-                <span>{formatTimer(elapsedSec)}</span>
-              </span>
+              <PracticeElapsedBadge
+                initialSec={initialElapsedSec}
+                elapsedRef={elapsedRef}
+                active={timerActive}
+                onPeriodicFlush={onPeriodicFlush}
+              />
               <span className="qps-done-count">{stats.answered}/{stats.total} đã làm</span>
             </div>
           </div>
@@ -169,4 +165,5 @@ export const QuestionPaletteSidebar: React.FC<QuestionPaletteSidebarProps> = ({
       </div>
     </aside>
   );
-};
+});
+QuestionPaletteSidebar.displayName = 'QuestionPaletteSidebar';

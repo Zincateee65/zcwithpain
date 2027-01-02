@@ -5,8 +5,8 @@
    ========================================================================== */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { MathText, SafeStructuredContent } from '../../components/MathText';
+import { ExamCountdownDisplay } from '../../components/SessionTimer';
 import { useApp } from '../../app/AppContext';
-import { registerTimerStopper } from '../../core/engine-registry';
 import { generateExamCode } from '../../services/pdf-export/format-helpers';
 import {
   clearSubjectSession,
@@ -109,6 +109,8 @@ export const EssayExamView: React.FC<EssayExamViewProps> = ({ subject, bank, onU
   const [startedAtMs, setStartedAtMs] = useState<number | null>(init.current.startedAtMs);
   const [endsAtMs, setEndsAtMs] = useState<number | null>(init.current.endsAtMs);
   const [remainingSec, setRemainingSec] = useState<number>(init.current.remainingSec);
+  const remainingRef = useRef<number>(init.current.remainingSec);
+  remainingRef.current = endsAtMs ? computeRemainingSec(endsAtMs) : remainingSec;
   const [drafts, setDrafts] = useState<Record<number, string>>(init.current.drafts);
   const [scores, setScores] = useState<Record<number, number>>(init.current.scores);
   const savedInstanceRef = useRef<Set<string>>(new Set());
@@ -167,35 +169,11 @@ export const EssayExamView: React.FC<EssayExamViewProps> = ({ subject, bank, onU
     };
   }, [flushDraft]);
 
-  // Wall-clock countdown timer
-  useEffect(() => {
-    if (phase !== 'active' || !activeExam || activeExam.durationSec <= 0 || !endsAtMs) return;
-    const syncClock = () => {
-      const rem = computeRemainingSec(endsAtMs);
-      setRemainingSec((prev) => (prev === rem ? prev : rem));
-      if (rem <= 0) {
-        setPhase('grading');
-        showToast('Hết giờ làm bài! Chuyển sang chế độ tự chấm điểm.');
-        return true;
-      }
-      return false;
-    };
-    if (syncClock()) return;
-    const id = window.setInterval(() => {
-      if (syncClock()) window.clearInterval(id);
-    }, 1000);
-    const onVis = () => { if (document.visibilityState === 'visible') syncClock(); };
-    const onFocus = () => syncClock();
-    document.addEventListener('visibilitychange', onVis);
-    window.addEventListener('focus', onFocus);
-    const unreg = registerTimerStopper(() => window.clearInterval(id));
-    return () => {
-      window.clearInterval(id);
-      document.removeEventListener('visibilitychange', onVis);
-      window.removeEventListener('focus', onFocus);
-      unreg();
-    };
-  }, [phase, activeExam, endsAtMs, showToast]);
+  const handleTimerExpire = useCallback(() => {
+    setPhase('grading');
+    setRemainingSec(0);
+    showToast('Hết giờ làm bài! Chuyển sang chế độ tự chấm điểm.');
+  }, [showToast]);
 
   const startExam = (bp: EssayExamBlueprint) => {
     const withCode: EssayExamBlueprint = { ...bp, examCode: generateExamCode() };
@@ -344,10 +322,20 @@ export const EssayExamView: React.FC<EssayExamViewProps> = ({ subject, bank, onU
     <div id="essayExamRoot" className="essay-view-root">
       <div className="exam-topbar">
         <div className="exam-topbar-row">
-          <div className={`exam-timer-box${phase === 'active' && activeExam.durationSec > 0 && remainingSec <= 300 ? ' warning' : ''}`}>
-            <span className="timer-label">{phase === 'active' ? 'Thời gian còn lại' : 'Chế độ tự chấm'}</span>
-            <strong className="timer-value">{activeExam.durationSec > 0 ? formatEssayTimer(remainingSec) : 'Tự do'}</strong>
-          </div>
+          {phase === 'active' ? (
+            <ExamCountdownDisplay
+              active
+              durationSec={activeExam.durationSec}
+              endsAtMs={endsAtMs}
+              remainingRef={remainingRef}
+              onExpire={handleTimerExpire}
+            />
+          ) : (
+            <div className="exam-timer-box">
+              <span className="timer-label">Chế độ tự chấm</span>
+              <strong className="timer-value">{activeExam.durationSec > 0 ? formatEssayTimer(remainingRef.current) : 'Tự do'}</strong>
+            </div>
+          )}
           <div className="exam-top-actions">
             <button
               type="button"

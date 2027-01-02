@@ -5,8 +5,8 @@
    ========================================================================== */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MathText } from '../../components/MathText';
+import { ExamCountdownDisplay } from '../../components/SessionTimer';
 import { useApp } from '../../app/AppContext';
-import { registerTimerStopper } from '../../core/engine-registry';
 import { generateExamCode } from '../../services/pdf-export/format-helpers';
 import {
   clearSubjectSession,
@@ -23,10 +23,6 @@ import {
 import { generateClcExam, type MathProofExamBlueprint, type MathProofExamDraft } from './math-proof-logic';
 import type { MathProofBank, MathProofSubjectState, SubjectMeta } from '../../types/schema';
 
-const fmtTime = (sec: number): string => {
-  const s = Math.max(0, Math.floor(sec || 0));
-  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-};
 const fmtScore = (val: number): string => Number(val || 0).toFixed(2).replace('.', ',');
 
 interface HydratedMathProofExam {
@@ -90,6 +86,8 @@ export const MathProofExamView: React.FC<{
   const [startedAtMs, setStartedAtMs] = useState<number | null>(init.current.startedAtMs);
   const [endsAtMs, setEndsAtMs] = useState<number | null>(init.current.endsAtMs);
   const [remainingSec, setRemainingSec] = useState<number>(init.current.remainingSec);
+  const remainingRef = useRef<number>(init.current.remainingSec);
+  remainingRef.current = endsAtMs ? computeRemainingSec(endsAtMs) : remainingSec;
   const [notes, setNotes] = useState<Record<string, string>>(init.current.notes);
   const [rubricChecks, setRubricChecks] = useState<Record<string, boolean>>(init.current.rubricChecks);
   const [showHints, setShowHints] = useState(init.current.phase === 'grading');
@@ -137,35 +135,12 @@ export const MathProofExamView: React.FC<{
     };
   }, [flushDraft]);
 
-  useEffect(() => {
-    if (phase !== 'active' || !activeExam || !endsAtMs) return;
-    const syncClock = () => {
-      const rem = computeRemainingSec(endsAtMs);
-      setRemainingSec((prev) => (prev === rem ? prev : rem));
-      if (rem <= 0) {
-        setPhase('grading');
-        setShowHints(true);
-        showToast('Hết giờ làm bài! Chuyển sang chế độ tự chấm Rubric.');
-        return true;
-      }
-      return false;
-    };
-    if (syncClock()) return;
-    const id = window.setInterval(() => {
-      if (syncClock()) window.clearInterval(id);
-    }, 1000);
-    const onVis = () => { if (document.visibilityState === 'visible') syncClock(); };
-    const onFocus = () => syncClock();
-    document.addEventListener('visibilitychange', onVis);
-    window.addEventListener('focus', onFocus);
-    const unreg = registerTimerStopper(() => window.clearInterval(id));
-    return () => {
-      window.clearInterval(id);
-      document.removeEventListener('visibilitychange', onVis);
-      window.removeEventListener('focus', onFocus);
-      unreg();
-    };
-  }, [phase, activeExam, endsAtMs, showToast]);
+  const handleTimerExpire = useCallback(() => {
+    setPhase('grading');
+    setShowHints(true);
+    setRemainingSec(0);
+    showToast('Hết giờ làm bài! Chuyển sang chế độ tự chấm Rubric.');
+  }, [showToast]);
 
   const selfScore = useMemo(() => {
     if (!activeExam) return 0;
@@ -316,10 +291,20 @@ export const MathProofExamView: React.FC<{
     <div id="essayExamRoot" className="mp-view-root">
       <div className="exam-topbar">
         <div className="exam-topbar-row">
-          <div className={`exam-timer-box${phase === 'active' && remainingSec <= 300 ? ' warning' : ''}`}>
-            <span className="timer-label">{phase === 'active' ? 'Thời gian còn lại' : 'Tự chấm Rubric'}</span>
-            <strong className="timer-value">{phase === 'active' ? fmtTime(remainingSec) : `${fmtScore(selfScore)} / ${fmtScore(activeExam.totalPoints || 10)}đ`}</strong>
-          </div>
+          {phase === 'active' ? (
+            <ExamCountdownDisplay
+              active
+              durationSec={(activeExam.durationMin || 120) * 60}
+              endsAtMs={endsAtMs}
+              remainingRef={remainingRef}
+              onExpire={handleTimerExpire}
+            />
+          ) : (
+            <div className="exam-timer-box">
+              <span className="timer-label">Tự chấm Rubric</span>
+              <strong className="timer-value">{fmtScore(selfScore)} / {fmtScore(activeExam.totalPoints || 10)}đ</strong>
+            </div>
+          )}
           <div className="exam-top-actions">
             <button
               type="button"
