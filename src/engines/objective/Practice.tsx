@@ -46,6 +46,13 @@ import {
   type ObjectiveSessionItem,
   type PracticeFilterCriteria
 } from './objective-logic';
+import {
+  buildSharedPracticeFilterPayload,
+  buildSharedPracticeListPayload,
+  buildSharedQuestionPayload,
+  encodeSharePayload,
+  shareOrCopyUrl
+} from '../../services/share-codec';
 import type { NormalizedObjectiveQuestion, SubjectMeta } from '../../types/schema';
 
 const fmtScore = (val: number): string => Number(val || 0).toFixed(2).replace('.', ',');
@@ -773,14 +780,24 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
             </select>
           </div>
           <div className="field field-action">
-            <button
-              type="button"
-              className="btn btn-primary btn-block"
-              id="btnStartPracticeSession"
-              onClick={startSession}
-            >
-              Bắt đầu phiên luyện
-            </button>
+            <div className="practice-start-actions">
+              <button
+                type="button"
+                className="btn btn-primary btn-block"
+                id="btnStartPracticeSession"
+                onClick={startSession}
+              >
+                Bắt đầu phiên luyện
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm btn-block"
+                disabled={!matched.length}
+                onClick={() => void handleShareFilterSet()}
+              >
+                Chia sẻ bộ câu ({matched.length})
+              </button>
+            </div>
           </div>
         </div>
 
@@ -928,6 +945,68 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     setSession((p) => ({ ...p, index: i }));
   }, [setSession]);
 
+  const handleShareSingleQuestion = useCallback(async (qid: string) => {
+    const enc = encodeSharePayload(buildSharedQuestionPayload(subject.id, qid));
+    if (!enc.ok) {
+      showToast('Không thể tạo liên kết cho câu hỏi này.', 'warning');
+      return;
+    }
+    const outcome = await shareOrCopyUrl({
+      url: enc.url,
+      title: `Câu hỏi ${subject.code} · ${qid}`,
+      text: `Thử sức với câu hỏi ${qid} môn ${subject.title}!`
+    });
+    if (outcome === 'copied') showToast(`Đã sao chép link câu hỏi ${qid}!`);
+    else if (outcome === 'shared') showToast('Đã chia sẻ câu hỏi.');
+    else if (outcome === 'failed') showToast('Không thể sao chép liên kết.', 'warning');
+  }, [showToast, subject.code, subject.id, subject.title]);
+
+  const handleShareFilterSet = useCallback(async () => {
+    const topicObj = bank?.topicMap.get(filters.topic);
+    const title = topicObj ? `${topicObj.code} — ${topicObj.shortTitle}` : `Luyện tập ${subject.code}`;
+    // If personal status filter is active, encode explicit matched IDs so recipient gets exact same questions
+    const useExplicit = filters.status !== 'all' || (matched.length > 0 && matched.length <= 80);
+    if (useExplicit && matched.length > 0) {
+      const enc = encodeSharePayload(buildSharedPracticeListPayload(subject.id, title, matched.map((q) => q.id)));
+      if (enc.ok) {
+        const outcome = await shareOrCopyUrl({ url: enc.url, title: `Phần luyện ${subject.code}`, text: `${title} (${matched.length} câu)` });
+        if (outcome === 'copied') showToast(`Đã sao chép link bộ ${matched.length} câu!`);
+        else if (outcome === 'shared') showToast('Đã chia sẻ phần luyện.');
+        return;
+      }
+      if (filters.status !== 'all') {
+        showToast(`Danh sách quá lớn (${matched.length} câu, tối đa ~${enc.maxApproxItems} câu/link). Hãy lọc bớt theo chương trước khi chia sẻ.`, 'warning');
+        return;
+      }
+    }
+    const encFilter = encodeSharePayload(buildSharedPracticeFilterPayload(subject.id, title, filters, limit));
+    if (!encFilter.ok) {
+      showToast('Bộ lọc quá dài để nén vào liên kết.', 'warning');
+      return;
+    }
+    const outcome = await shareOrCopyUrl({ url: encFilter.url, title: `Phần luyện ${subject.code}`, text: title });
+    if (outcome === 'copied') showToast('Đã sao chép link bộ lọc luyện tập!');
+    else if (outcome === 'shared') showToast('Đã chia sẻ bộ lọc luyện tập.');
+  }, [bank, filters, limit, matched, showToast, subject.code, subject.id]);
+
+  const handleShareActiveSession = useCallback(async () => {
+    const uniqueIds = session.items.filter((it) => !it.isRequeued).map((it) => it.q.id);
+    if (!uniqueIds.length) return;
+    const enc = encodeSharePayload(buildSharedPracticeListPayload(subject.id, session.title, uniqueIds));
+    if (!enc.ok) {
+      showToast(`Bộ câu quá lớn để nén vào liên kết (${uniqueIds.length} câu, tối đa ~${enc.maxApproxItems} câu/link).`, 'warning');
+      return;
+    }
+    const outcome = await shareOrCopyUrl({
+      url: enc.url,
+      title: `Phần luyện ${subject.code}: ${session.title}`,
+      text: `Luyện tập cùng bộ ${uniqueIds.length} câu.`
+    });
+    if (outcome === 'copied') showToast(`Đã sao chép link bộ ${uniqueIds.length} câu luyện tập!`);
+    else if (outcome === 'shared') showToast('Đã chia sẻ bộ câu luyện tập.');
+    else if (outcome === 'failed') showToast('Không thể sao chép liên kết.', 'warning');
+  }, [session.items, session.title, showToast, subject.code, subject.id]);
+
   return (
     <div className={`quiz-workspace${focusMode ? ' is-focus-mode' : ''}`} id="practiceWorkspace">
       {/* 1. Session Telemetry Bar */}
@@ -1012,6 +1091,14 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
 
           <button
             type="button"
+            className="btn btn-outline btn-sm"
+            onClick={() => void handleShareActiveSession()}
+          >
+            Chia sẻ bộ câu
+          </button>
+
+          <button
+            type="button"
             className="btn btn-secondary btn-sm"
             onClick={() => {
               flushPracticeSnapshot();
@@ -1056,6 +1143,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
               onClearAnnotations={(t) => { if (currentItem) sessionAnn.clearAnnotations(currentItem.q.id, t); }}
               onToggleStar={toggleStar}
               onToggleFlag={toggleFlag}
+              onShareQuestion={currentItem ? () => void handleShareSingleQuestion(currentItem.q.id) : undefined}
               onToggleEliminate={handleToggleEliminate}
               onRequeueWrong={handleRequeueWrong}
               onChangeReadingLayout={setReadingLayout}

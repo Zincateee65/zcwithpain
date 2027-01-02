@@ -16,7 +16,8 @@ import {
   loadHydratedExamSession,
   loadHydratedPracticeSession
 } from '../../services/active-session-store';
-import { createExamInstanceId, hydrateExamClock } from '../../utils/exam-timer';
+import { createExamClock, createExamInstanceId, hydrateExamClock } from '../../utils/exam-timer';
+import { generateExamCode } from '../../services/pdf-export/format-helpers';
 import type { NormalizedObjectiveQuestion, SubjectMeta } from '../../types/schema';
 
 export interface ObjectiveEngineProps {
@@ -97,7 +98,7 @@ function buildInitialExamSession(subject: SubjectMeta): ExamSessionState {
 }
 
 export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view }) => {
-  const { navigateHash, stateVersion } = useApp();
+  const { navigateHash, stateVersion, pendingLaunch, clearPendingLaunch } = useApp();
   const prevSubjectIdRef = useRef(subject.id);
 
   useLayoutEffect(() => {
@@ -124,6 +125,47 @@ export const ObjectiveEngine: React.FC<ObjectiveEngineProps> = ({ subject, view 
   const [reviewTab, setReviewTab] = useState<'wrong' | 'starred'>('wrong');
   const [customSet, setCustomSet] = useState<{ questions: NormalizedObjectiveQuestion[]; title: string } | null>(null);
   const [pendingQuickMin, setPendingQuickMin] = useState<10 | 15 | null>(null);
+
+  // Consume shared-link launch requests (exam, practice, or topic jump)
+  useEffect(() => {
+    if (!pendingLaunch || pendingLaunch.subjectId !== subject.id) return;
+    if (pendingLaunch.kind === 'exam') {
+      const clock = createExamClock(pendingLaunch.durationSec);
+      setExamSession({
+        status: 'active',
+        examInstanceId: createExamInstanceId(`${subject.id}_shared`),
+        examCode: pendingLaunch.examCode || generateExamCode(),
+        mixMode: pendingLaunch.mixMode || 'matrix',
+        isQuickExam: Boolean(pendingLaunch.isQuickExam),
+        quickDurationMin: pendingLaunch.quickDurationMin,
+        items: pendingLaunch.items,
+        index: 0,
+        answers: {},
+        flagged: new Set(),
+        durationSec: pendingLaunch.durationSec,
+        remainingSec: pendingLaunch.durationSec,
+        startedAtMs: clock.startedAtMs,
+        endsAtMs: clock.endsAtMs,
+        result: null
+      });
+      clearPendingLaunch();
+    } else if (pendingLaunch.kind === 'practice') {
+      setPracticeSession({
+        active: true,
+        items: pendingLaunch.items,
+        index: 0,
+        answers: {},
+        flagged: new Set(),
+        instant: true,
+        submitted: false,
+        title: pendingLaunch.title
+      });
+      clearPendingLaunch();
+    } else if (pendingLaunch.kind === 'topic') {
+      setInitialTopic(pendingLaunch.topicId);
+      clearPendingLaunch();
+    }
+  }, [pendingLaunch, subject.id, clearPendingLaunch]);
 
   if (view === 'dashboard') {
     return (

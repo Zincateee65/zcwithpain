@@ -12,6 +12,12 @@ import { useProgressiveList } from '../../hooks/useProgressiveList';
 import { getSubjectBank } from '../../services/data-service';
 import { loadSubjectState, saveSubjectState } from '../../services/storage-service';
 import { buildSessionItem, matchesSearchQuery, stripVietnamese } from './objective-logic';
+import {
+  buildSharedPracticeListPayload,
+  buildSharedQuestionPayload,
+  encodeSharePayload,
+  shareOrCopyUrl
+} from '../../services/share-codec';
 import type { NormalizedObjectiveQuestion, SubjectMeta } from '../../types/schema';
 
 export interface ObjectiveReviewProps {
@@ -85,6 +91,35 @@ export const ObjectiveReview: React.FC<ObjectiveReviewProps> = ({
     else next.starred.push(qid);
     saveSubjectState(subject.id, next);
     bumpStateVersion();
+  };
+
+  const shareQuestion = async (qid: string) => {
+    const enc = encodeSharePayload(buildSharedQuestionPayload(subject.id, qid));
+    if (!enc.ok) return;
+    const outcome = await shareOrCopyUrl({
+      url: enc.url,
+      title: `Câu hỏi ${subject.code} · ${qid}`,
+      text: `Thử sức với câu hỏi ${qid} môn ${subject.title}!`
+    });
+    if (outcome === 'copied') showToast(`Đã sao chép link câu hỏi ${qid}!`);
+    else if (outcome === 'shared') showToast('Đã chia sẻ câu hỏi.');
+  };
+
+  const shareList = async () => {
+    if (!items.length) return;
+    const title = activeTab === 'wrong' ? `Câu làm sai · ${subject.code}` : `Đánh dấu sao · ${subject.code}`;
+    const enc = encodeSharePayload(buildSharedPracticeListPayload(subject.id, title, items.map((q) => q.id)));
+    if (!enc.ok) {
+      showToast(`Danh sách quá lớn (${items.length} câu, tối đa ~${enc.maxApproxItems} câu/link). Hãy lọc theo chương trước khi chia sẻ.`, 'warning');
+      return;
+    }
+    const outcome = await shareOrCopyUrl({
+      url: enc.url,
+      title,
+      text: `Luyện tập cùng ${items.length} câu hỏi.`
+    });
+    if (outcome === 'copied') showToast(`Đã sao chép link ${items.length} câu!`);
+    else if (outcome === 'shared') showToast('Đã chia sẻ danh sách.');
   };
 
   const clearCurrent = () => {
@@ -174,6 +209,14 @@ export const ObjectiveReview: React.FC<ObjectiveReviewProps> = ({
           </button>
           <button
             type="button"
+            className="btn btn-secondary btn-sm"
+            disabled={!items.length}
+            onClick={() => void shareList()}
+          >
+            Chia sẻ ({items.length})
+          </button>
+          <button
+            type="button"
             className="btn btn-outline btn-sm"
             disabled={!items.length}
             onClick={clearCurrent}
@@ -239,6 +282,7 @@ export const ObjectiveReview: React.FC<ObjectiveReviewProps> = ({
                     submitted={isRevealed}
                     isStarred={isStar}
                     onToggleStar={() => toggleStar(qid)}
+                    onShareQuestion={() => void shareQuestion(qid)}
                     subject={subject}
                     readingLayout="vertical"
                     onChangeReadingLayout={setReadingLayout}

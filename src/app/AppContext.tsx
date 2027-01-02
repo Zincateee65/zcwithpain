@@ -38,6 +38,8 @@ import {
 } from '../services/storage-service';
 import { engineRegistry, stopAllTimers } from '../core/engine-registry';
 import { themeManager } from '../themes/ThemeManager';
+import { decodeShareToken } from '../services/share-codec';
+import type { ObjectiveSessionItem } from '../engines/objective/objective-logic';
 import type {
   EffectIntensity,
   GlobalSettings,
@@ -55,18 +57,47 @@ export type RouteView =
   | 'exam'
   | 'review'
   | 'preview'
+  | 'share'
   | 'loading';
 
 export interface ParsedRoute {
   view: Exclude<RouteView, 'loading'>;
   subjectId: string | null;
+  shareToken?: string | null;
 }
+
+export type ShareLaunchRequest =
+  | {
+    kind: 'exam';
+    subjectId: string;
+    durationSec: number;
+    mixMode: string;
+    isQuickExam?: boolean;
+    quickDurationMin?: number;
+    examCode?: string | null;
+    items: ObjectiveSessionItem[];
+  }
+  | {
+    kind: 'practice';
+    subjectId: string;
+    title: string;
+    items: ObjectiveSessionItem[];
+  }
+  | {
+    kind: 'topic';
+    subjectId: string;
+    topicId: string;
+  };
 
 export interface ConfirmModalConfig {
   title: string;
   message: React.ReactNode;
   confirmLabel?: string;
   cancelLabel?: string;
+  secondaryAction?: {
+    label: string;
+    onClick: () => void;
+  };
   onConfirm: () => void;
 }
 
@@ -88,6 +119,10 @@ export interface AppContextValue {
   activeSubject: SubjectMeta | null;
   loadingSubject: SubjectMeta | null;
   loadError: { title: string; message: string; retry: () => void; showBack: boolean } | null;
+  shareToken: string | null;
+  pendingLaunch: ShareLaunchRequest | null;
+  setPendingLaunch: (req: ShareLaunchRequest | null) => void;
+  clearPendingLaunch: () => void;
 
   theme: ThemeMode;
   fontScale: number;
@@ -147,6 +182,9 @@ function parseHashRoute(): ParsedRoute {
   const raw = (typeof window !== 'undefined' ? window.location.hash : '') || '';
   const cleaned = raw.replace(/^#\/?/, '').trim();
   if (!cleaned) return { view: 'subjects', subjectId: null };
+  if (cleaned.startsWith('s/')) {
+    return { view: 'share', subjectId: null, shareToken: cleaned.slice(2) };
+  }
   const parts = cleaned.split('/').filter(Boolean);
   if (parts[0] === 'preview' && parts[1]) {
     return { view: 'preview', subjectId: parts[1] };
@@ -203,6 +241,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [activeSubjectId, setActiveSubjectId] = useState<string | null>(null);
   const [loadingSubject, setLoadingSubject] = useState<SubjectMeta | null>(null);
   const [loadError, setLoadError] = useState<AppContextValue['loadError']>(null);
+  const [shareToken, setShareToken] = useState<string | null>(null);
+  const [pendingLaunch, setPendingLaunch] = useState<ShareLaunchRequest | null>(null);
 
   const [theme, setThemeState] = useState<ThemeMode>(initialGlobal.theme);
   const [fontScale, setFontScaleState] = useState<number>(initialGlobal.fontScale);
@@ -393,10 +433,63 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const parsed = parseHashRoute();
     setLoadError(null);
 
+    if (parsed.view === 'share') {
+      stopAllTimers();
+      const token = parsed.shareToken || '';
+      setShareToken(token);
+      const dec = decodeShareToken(token);
+      if (!dec.ok) {
+        setActiveSubjectId(null);
+        setLoadingSubject(null);
+        setRouteView('share');
+        window.scrollTo({ top: 0 });
+        return;
+      }
+      const subj = getSubjectById(dec.payload.sid);
+      if (!subj || !isSubjectReady(subj)) {
+        setActiveSubjectId(null);
+        setLoadingSubject(null);
+        setRouteView('share');
+        window.scrollTo({ top: 0 });
+        return;
+      }
+      if (isSubjectDataLoaded(subj.id)) {
+        setActiveSubjectId(subj.id);
+        setLoadingSubject(null);
+        setRouteView('share');
+        window.scrollTo({ top: 0 });
+        return;
+      }
+      setActiveSubjectId(subj.id);
+      setLoadingSubject(subj);
+      setRouteView('loading');
+      ensureSubjectDataLoaded(subj.id)
+        .then(() => {
+          if (seq !== routeSeqRef.current) return;
+          setLoadingSubject(null);
+          setRouteView('share');
+          bumpStateVersion();
+          window.scrollTo({ top: 0 });
+        })
+        .catch((err) => {
+          if (seq !== routeSeqRef.current) return;
+          setLoadingSubject(null);
+          setLoadError({
+            title: `Không thể tải ${subj.title}`,
+            message: (err && err.message) || 'Lỗi mạng khi nạp ngân hàng câu hỏi cho link chia sẻ.',
+            retry: () => resolveRoute(),
+            showBack: true
+          });
+          setRouteView('loading');
+        });
+      return;
+    }
+
     if (parsed.view === 'subjects' || !parsed.subjectId) {
       stopAllTimers();
       setActiveSubjectId(null);
       setLoadingSubject(null);
+      setShareToken(null);
       setRouteView('subjects');
       window.scrollTo({ top: 0 });
       return;
@@ -664,6 +757,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     activeSubject,
     loadingSubject,
     loadError,
+    shareToken,
+    pendingLaunch,
+    setPendingLaunch,
+    clearPendingLaunch: () => setPendingLaunch(null),
 
     theme,
     fontScale,
@@ -711,7 +808,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     closeExamPdfModal: () => setExamPdfConfig(null)
   }), [
     currentSubjects, catalogReady, catalogError, loadCatalogSafe,
-    routeView, activeSubjectId, activeSubject, loadingSubject, loadError,
+    routeView, activeSubjectId, activeSubject, loadingSubject, loadError, shareToken, pendingLaunch,
     theme, fontScale, readingLayout, reducedMotion, themePack, themeMode, pageTransitions, loadingThemePackId, themeGalleryOpen,
     setTheme, toggleTheme, setFontScale, setReadingLayout, setReducedMotion, selectThemePack, setThemeMode, setPageTransitions,
     stateVersion, bumpStateVersion,

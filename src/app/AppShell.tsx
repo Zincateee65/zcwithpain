@@ -19,6 +19,7 @@ const ObjectiveEngine = React.lazy(() => import('../engines/objective/ObjectiveE
 const EssayEngine = React.lazy(() => import('../engines/essay/EssayEngine'));
 const MathProofEngine = React.lazy(() => import('../engines/math-proof/MathProofEngine'));
 const PreviewView = React.lazy(() => import('../engines/objective/PreviewView'));
+const ShareView = React.lazy(() => import('../components/ShareView'));
 
 export const AppShell: React.FC = () => {
   const {
@@ -451,6 +452,14 @@ export const AppShell: React.FC = () => {
           {routeView === 'preview' && activeSubject ? (
             <Suspense fallback={<LoadingSkeleton code={activeSubject.code} title="Đang mở chế độ xem trước..." />}>
               <PreviewView subject={activeSubject} />
+            </Suspense>
+          ) : null}
+        </section>
+
+        <section className={`view${routeView === 'share' ? ' active' : ''}`} id="view-share" aria-label="Nội dung được chia sẻ">
+          {routeView === 'share' ? (
+            <Suspense fallback={<LoadingSkeleton title="Đang mở liên kết chia sẻ..." />}>
+              <ShareView />
             </Suspense>
           ) : null}
         </section>
