@@ -44,6 +44,68 @@ const LEGACY_THEME_HINT_KEY = 'zincate_theme_hint_seen_v1';
 const MAX_RECENT_EXAM_IDS_DEFAULT = 200;
 let lastQuotaToastAt = 0;
 
+// In-memory raw JSON cache for subject state & session keys so hot UI paths
+// avoid repeated synchronous localStorage IPC and legacy-key fallback scans.
+const stateRawCache = new Map<string, string | null>();
+const sessionRawCache = new Map<string, string | null>();
+const legacyStateChecked = new Set<string>();
+const legacySessionChecked = new Set<string>();
+let storageEventWired = false;
+
+function clearStorageCaches(): void {
+  stateRawCache.clear();
+  sessionRawCache.clear();
+  legacyStateChecked.clear();
+  legacySessionChecked.clear();
+}
+
+function syncCacheOnSet(key: string, value: string): void {
+  if (key.startsWith('zincate_v3_state_')) {
+    stateRawCache.set(key, value);
+    return;
+  }
+  if (key.startsWith('zincate_v3_session_')) {
+    sessionRawCache.set(key, value);
+    return;
+  }
+  if (key.startsWith('zincate_quiz_')) {
+    legacyStateChecked.clear();
+    legacySessionChecked.clear();
+  }
+}
+
+function syncCacheOnRemove(key: string): void {
+  if (key.startsWith('zincate_v3_state_')) {
+    const sid = key.slice('zincate_v3_state_'.length);
+    stateRawCache.delete(key);
+    legacyStateChecked.delete(sid);
+    return;
+  }
+  if (key.startsWith('zincate_v3_session_')) {
+    const sid = key.slice('zincate_v3_session_'.length);
+    sessionRawCache.delete(key);
+    legacySessionChecked.delete(sid);
+    return;
+  }
+  if (key.startsWith('zincate_quiz_')) {
+    legacyStateChecked.clear();
+    legacySessionChecked.clear();
+  }
+}
+
+function ensureStorageEventListener(): void {
+  if (storageEventWired) return;
+  if (typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
+  storageEventWired = true;
+  window.addEventListener('storage', (ev) => {
+    if (!ev.key) {
+      clearStorageCaches();
+    } else {
+      syncCacheOnRemove(ev.key);
+    }
+  });
+}
+
 interface ZincateWindow {
   Zincate?: {
     Config?: { MAX_RECENT_EXAM_IDS?: number };
@@ -213,6 +275,7 @@ function reclaimStorageSpace(preserveSubjectId?: string | null): void {
     keysToDelete.forEach((k) => {
       try {
         localStorage.removeItem(k);
+        syncCacheOnRemove(k);
       } catch { /* ignore */ }
     });
   } catch { /* ignore */ }
@@ -230,17 +293,20 @@ export function safeRemoveItem(key: string): void {
   try {
     localStorage.removeItem(key);
   } catch { /* ignore */ }
+  syncCacheOnRemove(key);
 }
 
 export function safeSetItem(key: string, value: string, opts?: { preserveSubjectId?: string | null; silent?: boolean }): boolean {
   try {
     localStorage.setItem(key, value);
+    syncCacheOnSet(key, value);
     return true;
   } catch (err) {
     if (isQuotaExceededError(err)) {
       reclaimStorageSpace(opts?.preserveSubjectId ?? getState().activeSubjectId);
       try {
         localStorage.setItem(key, value);
+        syncCacheOnSet(key, value);
         return true;
       } catch (retryErr) {
         console.warn('QuotaExceededError persisting key:', key, retryErr);
@@ -325,33 +391,55 @@ export function normalizeBySubject(subjectId: string, rawObj: unknown): UserSubj
 
 export function readSubjectStateRaw(subjectId: string): Record<string, unknown> | null {
   if (!subjectId) return null;
+  ensureStorageEventListener();
   const subj = getSubjectById(subjectId);
   const canonicalKey = stateStorageKey(subjectId);
-  const canonicalParsed = safeParseJson(safeGetItem(canonicalKey));
+  let canonicalRaw: string | null;
+  if (stateRawCache.has(canonicalKey)) {
+    canonicalRaw = stateRawCache.get(canonicalKey) ?? null;
+  } else {
+    canonicalRaw = safeGetItem(canonicalKey);
+    stateRawCache.set(canonicalKey, canonicalRaw);
+  }
+  const canonicalParsed = safeParseJson(canonicalRaw);
 
   if (canonicalParsed && defaultHasMeaningfulState(subj, canonicalParsed)) {
     return canonicalParsed;
   }
 
+  if (legacyStateChecked.has(subjectId)) {
+    return canonicalParsed;
+  }
+
   const legacyKeys = getLegacyStateKeys(subjectId);
   for (let i = 0; i < legacyKeys.length; i++) {
-    const legacyParsed = safeParseJson(safeGetItem(legacyKeys[i]));
+    const legacyRaw = safeGetItem(legacyKeys[i]);
+    const legacyParsed = safeParseJson(legacyRaw);
     if (legacyParsed && defaultHasMeaningfulState(subj, legacyParsed)) {
-      safeSetItem(canonicalKey, JSON.stringify(legacyParsed), { preserveSubjectId: subjectId, silent: true });
+      const serialized = JSON.stringify(legacyParsed);
+      safeSetItem(canonicalKey, serialized, { preserveSubjectId: subjectId, silent: true });
+      legacyStateChecked.add(subjectId);
       return legacyParsed;
     }
   }
 
-  if (canonicalParsed) return canonicalParsed;
+  if (canonicalParsed) {
+    legacyStateChecked.add(subjectId);
+    return canonicalParsed;
+  }
 
   for (let i = 0; i < legacyKeys.length; i++) {
-    const legacyParsed = safeParseJson(safeGetItem(legacyKeys[i]));
+    const legacyRaw = safeGetItem(legacyKeys[i]);
+    const legacyParsed = safeParseJson(legacyRaw);
     if (legacyParsed) {
-      safeSetItem(canonicalKey, JSON.stringify(legacyParsed), { preserveSubjectId: subjectId, silent: true });
+      const serialized = JSON.stringify(legacyParsed);
+      safeSetItem(canonicalKey, serialized, { preserveSubjectId: subjectId, silent: true });
+      legacyStateChecked.add(subjectId);
       return legacyParsed;
     }
   }
 
+  legacyStateChecked.add(subjectId);
   return null;
 }
 
@@ -367,18 +455,33 @@ export function writeSubjectStateRaw(
 
 export function readSubjectSessionRaw(subjectId: string): Record<string, unknown> | null {
   if (!subjectId) return null;
+  ensureStorageEventListener();
   const canonicalKey = sessionStorageKey(subjectId);
-  const canonicalParsed = safeParseJson(safeGetItem(canonicalKey));
+  let canonicalRaw: string | null;
+  if (sessionRawCache.has(canonicalKey)) {
+    canonicalRaw = sessionRawCache.get(canonicalKey) ?? null;
+  } else {
+    canonicalRaw = safeGetItem(canonicalKey);
+    sessionRawCache.set(canonicalKey, canonicalRaw);
+  }
+  const canonicalParsed = safeParseJson(canonicalRaw);
   if (canonicalParsed) return canonicalParsed;
+
+  if (legacySessionChecked.has(subjectId)) {
+    return null;
+  }
 
   const legacyKeys = getLegacySessionKeys(subjectId);
   for (let i = 0; i < legacyKeys.length; i++) {
-    const legacyParsed = safeParseJson(safeGetItem(legacyKeys[i]));
+    const legacyRaw = safeGetItem(legacyKeys[i]);
+    const legacyParsed = safeParseJson(legacyRaw);
     if (legacyParsed) {
       safeSetItem(canonicalKey, JSON.stringify(legacyParsed), { preserveSubjectId: subjectId, silent: true });
+      legacySessionChecked.add(subjectId);
       return legacyParsed;
     }
   }
+  legacySessionChecked.add(subjectId);
   return null;
 }
 
@@ -401,12 +504,18 @@ export function clearSubjectSession(subjectId: string): void {
   getAllSessionKeys(subjectId).forEach((k) => safeRemoveItem(k));
   safeRemoveItem(`zincate_active_session_v3_${subjectId}_practice`);
   safeRemoveItem(`zincate_active_session_v3_${subjectId}_exam`);
+  sessionRawCache.delete(sessionStorageKey(subjectId));
+  legacySessionChecked.delete(subjectId);
 }
 
 export function clearSubjectData(subjectId: string): void {
   if (!subjectId) return;
   const all = Array.from(new Set([...getAllStateKeys(subjectId), ...getAllSessionKeys(subjectId)]));
   all.forEach((k) => safeRemoveItem(k));
+  stateRawCache.delete(stateStorageKey(subjectId));
+  sessionRawCache.delete(sessionStorageKey(subjectId));
+  legacyStateChecked.delete(subjectId);
+  legacySessionChecked.delete(subjectId);
 }
 
 export function clearAllData(): void {
@@ -421,6 +530,7 @@ export function clearAllData(): void {
     }
     keys.forEach((k) => safeRemoveItem(k));
   } catch { /* ignore */ }
+  clearStorageCaches();
 }
 
 export function recordQuestionAttempt(

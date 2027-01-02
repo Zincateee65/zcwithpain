@@ -5,7 +5,7 @@
 import React from 'react';
 import { hasPreviewSamples, isSubjectOfflineCached, isSubjectReady } from '../services/data-service';
 import { engineRegistry } from '../core/engine-registry';
-import type { SubjectMeta } from '../types/schema';
+import type { LobbySubjectSummary, SubjectMeta } from '../types/schema';
 
 function SubjectIcon({ name }: { name?: string }) {
   switch (name) {
@@ -74,13 +74,13 @@ function SubjectIcon({ name }: { name?: string }) {
 
 export interface SubjectCardProps {
   subject: SubjectMeta;
+  summary?: LobbySubjectSummary;
   onOpen: (hash: string) => void;
 }
 
-export const SubjectCard: React.FC<SubjectCardProps> = ({ subject, onOpen }) => {
+export const SubjectCard: React.FC<SubjectCardProps> = React.memo(({ subject, summary: summaryProp, onOpen }) => {
   const ready = isSubjectReady(subject);
-  const engine = engineRegistry.getEngineForSubject(subject);
-  const summary = engine.getLobbySummary(subject);
+  const summary = summaryProp ?? engineRegistry.getEngineForSubject(subject).getLobbySummary(subject);
   const topics = Array.isArray(subject.topics) ? subject.topics : [];
   const visibleTopics = topics.slice(0, 3);
   const hiddenCount = Math.max(0, topics.length - 3);
@@ -202,4 +202,4 @@ export const SubjectCard: React.FC<SubjectCardProps> = ({ subject, onOpen }) => 
       </div>
     </article>
   );
-};
+});

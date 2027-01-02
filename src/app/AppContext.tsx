@@ -732,6 +732,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   // Sync lazy Theme Pack lifecycle with React state (zero MutationObservers)
+  const stateVersionRef = useRef(stateVersion);
+  stateVersionRef.current = stateVersion;
   useEffect(() => {
     const effectivePack: ThemePackId = themeMode === 'off' ? 'clean' : themePack;
     document.documentElement.setAttribute('data-theme-pack', effectivePack);
@@ -744,10 +746,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       activeSubjectId,
       reducedMotion,
       pageTransitions,
-      stateVersion,
+      stateVersion: stateVersionRef.current,
       catalogReady
     });
-  }, [themePack, themeMode, theme, routeView, activeSubjectId, reducedMotion, pageTransitions, stateVersion, catalogReady]);
+  }, [themePack, themeMode, theme, routeView, activeSubjectId, reducedMotion, pageTransitions, catalogReady]);
 
   useEffect(() => {
     const gw = window as unknown as WindowBridge;

@@ -9,22 +9,56 @@ import { useApp } from '../app/AppContext';
 import { isSubjectReady } from '../services/data-service';
 import { engineRegistry } from '../core/engine-registry';
 import { themeManager } from '../themes/ThemeManager';
-import type { SubjectDraftSummary, SubjectMeta } from '../types/schema';
+import type { LobbySubjectSummary, SubjectDraftSummary, SubjectMeta } from '../types/schema';
 
 type GroupFilter = 'all' | 'general' | 'major';
+
+interface LobbyStats {
+  readyCount: number;
+  totalItems: number;
+  doneItems: number;
+  pct: number;
+  generalCount: number;
+  majorCount: number;
+  totalChapters: number;
+  totalReviewCount: number;
+  topReviewSubject: SubjectMeta | null;
+  activeDraft: { subject: SubjectMeta; draft: SubjectDraftSummary } | null;
+  firstReadySubject: SubjectMeta | null;
+  summaries: Record<string, LobbySubjectSummary>;
+}
+
+const EMPTY_LOBBY_STATS: LobbyStats = {
+  readyCount: 0,
+  totalItems: 0,
+  doneItems: 0,
+  pct: 0,
+  generalCount: 0,
+  majorCount: 0,
+  totalChapters: 0,
+  totalReviewCount: 0,
+  topReviewSubject: null,
+  activeDraft: null,
+  firstReadySubject: null,
+  summaries: {}
+};
 
 export const LobbyView: React.FC = () => {
   const { subjects, navigateHash, stateVersion, routeView, themePack, themeMode, theme } = useApp();
   const [groupFilter, setGroupFilter] = useState<GroupFilter>('all');
   const mastheadRef = useRef<HTMLDivElement | null>(null);
+  const lastStatsRef = useRef<LobbyStats | null>(null);
 
   useLayoutEffect(() => {
     if (mastheadRef.current && routeView === 'subjects') {
       themeManager.reconcileDom();
     }
-  }, [routeView, groupFilter, subjects.length, themePack, themeMode, theme, stateVersion]);
+  }, [routeView, groupFilter, subjects.length, themePack, themeMode, theme]);
 
-  const stats = useMemo(() => {
+  const stats = useMemo<LobbyStats>(() => {
+    if (routeView !== 'subjects') {
+      return lastStatsRef.current ?? EMPTY_LOBBY_STATS;
+    }
     void stateVersion;
     let readyCount = 0;
     let totalItems = 0;
@@ -37,6 +71,7 @@ export const LobbyView: React.FC = () => {
     let topReviewSubject: SubjectMeta | null = null;
     let activeDraft: { subject: SubjectMeta; draft: SubjectDraftSummary } | null = null;
     let firstReadySubject: SubjectMeta | null = null;
+    const summaries: Record<string, LobbySubjectSummary> = {};
 
     subjects.forEach((s) => {
       const ready = isSubjectReady(s);
@@ -50,6 +85,7 @@ export const LobbyView: React.FC = () => {
 
       const engine = engineRegistry.getEngineForSubject(s);
       const sum = engine.getLobbySummary(s);
+      summaries[s.id] = sum;
       totalItems += sum.totalItems;
       doneItems += sum.completedItems;
 
@@ -68,7 +104,7 @@ export const LobbyView: React.FC = () => {
     });
 
     const pct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
-    return {
+    const nextStats: LobbyStats = {
       readyCount,
       totalItems,
       doneItems,
@@ -79,9 +115,12 @@ export const LobbyView: React.FC = () => {
       totalReviewCount,
       topReviewSubject: topReviewSubject as SubjectMeta | null,
       activeDraft: activeDraft as { subject: SubjectMeta; draft: SubjectDraftSummary } | null,
-      firstReadySubject: firstReadySubject as SubjectMeta | null
+      firstReadySubject: firstReadySubject as SubjectMeta | null,
+      summaries
     };
-  }, [subjects, stateVersion]);
+    lastStatsRef.current = nextStats;
+    return nextStats;
+  }, [subjects, stateVersion, routeView]);
 
   const filteredSubjects = useMemo(() => {
     if (groupFilter === 'all') return subjects;
@@ -192,7 +231,12 @@ export const LobbyView: React.FC = () => {
 
       <div className="subjects-grid" id="subjectsGrid">
         {filteredSubjects.map((subj) => (
-          <SubjectCard key={subj.id} subject={subj} onOpen={navigateHash} />
+          <SubjectCard
+            key={subj.id}
+            subject={subj}
+            summary={stats.summaries[subj.id]}
+            onOpen={navigateHash}
+          />
         ))}
       </div>
     </>
