@@ -1274,31 +1274,43 @@ html.motion-reduced body.theme-xmas .xmas-win-frost-glint {
 
 /* ---- Surface System 2.0: Subtle Hearth-Light & Frost Shimmer ---- */
 @keyframes xmasFairyRimPulse {
-  0%, 100% { opacity: 0.76; }
+  0%, 100% { opacity: 0.78; }
   50% { opacity: 0.96; }
 }
 
-@keyframes xmasFrostBloomGlisten {
-  0%, 100% { opacity: 0.62; }
-  52% { opacity: 0.80; }
+@keyframes xmasCardSparkle {
+  0%, 100% { opacity: 0.68; }
+  52% { opacity: 0.88; }
 }
 
-body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .resume-banner::before {
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .resume-banner::before,
+body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .resume-session-banner::before {
   animation: xmasFairyRimPulse 7.3s ease-in-out infinite;
 }
 
 body.theme-xmas.xmas-mode-full:not(.xmas-study-quiet) .hero-card::after {
-  animation: xmasFrostBloomGlisten 11.1s ease-in-out -2.4s infinite;
+  animation: xmasCardSparkle 10.6s ease-in-out -2.4s infinite;
+}
+
+body.theme-xmas.xmas-mode-static .resume-banner::before,
+body.theme-xmas.xmas-mode-static .resume-session-banner::before,
+body.theme-xmas.xmas-mode-static .hero-card::after,
+body.theme-xmas.xmas-study-quiet .resume-banner::before,
+body.theme-xmas.xmas-study-quiet .resume-session-banner::before,
+body.theme-xmas.xmas-study-quiet .hero-card::after {
+  animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   body.theme-xmas .resume-banner::before,
+  body.theme-xmas .resume-session-banner::before,
   body.theme-xmas .hero-card::after {
     animation: none !important;
   }
 }
 
 html.motion-reduced body.theme-xmas .resume-banner::before,
+html.motion-reduced body.theme-xmas .resume-session-banner::before,
 html.motion-reduced body.theme-xmas .hero-card::after {
   animation: none !important;
 }

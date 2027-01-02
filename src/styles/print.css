@@ -206,6 +206,73 @@
     border-top-color: #CCCCCC !important;
     margin-top: 16px !important;
   }
+
+  /* Clear decorative Surface System 2.0 backgrounds & pseudo-elements across all themes */
+  body.theme-kyoto .hero-card,
+  body.theme-kyoto .resume-banner,
+  body.theme-kyoto .resume-session-banner,
+  body.theme-kyoto .subject-card,
+  body.theme-kyoto .topic-card,
+  body.theme-kyoto .stat-tile,
+  body.atmo-active .hero-card,
+  body.atmo-active .resume-banner,
+  body.atmo-active .resume-session-banner,
+  body.atmo-active .subject-card,
+  body.atmo-active .topic-card,
+  body.atmo-active .stat-tile,
+  body.theme-xmas .hero-card,
+  body.theme-xmas .resume-banner,
+  body.theme-xmas .resume-session-banner,
+  body.theme-xmas .subject-card,
+  body.theme-xmas .topic-card,
+  body.theme-xmas .stat-tile {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  body.theme-kyoto .hero-card::before,
+  body.theme-kyoto .hero-card::after,
+  body.theme-kyoto .resume-banner::before,
+  body.theme-kyoto .resume-banner::after,
+  body.theme-kyoto .resume-session-banner::before,
+  body.theme-kyoto .resume-session-banner::after,
+  body.theme-kyoto .subject-card::before,
+  body.theme-kyoto .subject-card::after,
+  body.theme-kyoto .topic-card::before,
+  body.theme-kyoto .topic-card::after,
+  body.theme-kyoto .stat-tile::before,
+  body.theme-kyoto .stat-tile::after,
+  body.atmo-active .hero-card::before,
+  body.atmo-active .hero-card::after,
+  body.atmo-active .resume-banner::before,
+  body.atmo-active .resume-banner::after,
+  body.atmo-active .resume-session-banner::before,
+  body.atmo-active .resume-session-banner::after,
+  body.atmo-active .subject-card::before,
+  body.atmo-active .subject-card::after,
+  body.atmo-active .topic-card::before,
+  body.atmo-active .topic-card::after,
+  body.atmo-active .stat-tile::before,
+  body.atmo-active .stat-tile::after,
+  body.theme-xmas .hero-card::before,
+  body.theme-xmas .hero-card::after,
+  body.theme-xmas .resume-banner::before,
+  body.theme-xmas .resume-banner::after,
+  body.theme-xmas .resume-session-banner::before,
+  body.theme-xmas .resume-session-banner::after,
+  body.theme-xmas .subject-card::before,
+  body.theme-xmas .subject-card::after,
+  body.theme-xmas .topic-card::before,
+  body.theme-xmas .topic-card::after,
+  body.theme-xmas .stat-tile::before,
+  body.theme-xmas .stat-tile::after {
+    display: none !important;
+    content: none !important;
+  }
 }
 
 /* Extracted from styles/features/essay.css */
