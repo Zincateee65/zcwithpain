@@ -784,7 +784,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
       };
     }
     const statuses = session.items.map((it) =>
-      getSessionItemStatus(it, session.items, session.answers, session.instant, session.submitted)
+      getSessionItemStatus(it, session.items, session.answers, session.instant, session.instant ? false : session.submitted)
     );
     let gradedCommands = 0;
     let correctCommands = 0;
@@ -797,13 +797,14 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
     const wrongQs: NormalizedObjectiveQuestion[] = [];
     session.items.forEach((it, idx) => {
       const k = getSessionItemKey(it);
-      if (isItemFullyAnswered(it, session.answers[k])) answeredCnt++;
+      const answered = isItemFullyAnswered(it, session.answers[k]);
+      if (answered) answeredCnt++;
       const st = statuses[idx];
       if (st === 'correct') correctCnt++;
       else if (st === 'wrong') wrongCnt++;
       else if (st === 'partial') partialCnt++;
       else if (st === 'answered') pendingCnt++;
-      if ((st === 'wrong' || st === 'partial') && !wrongSeen.has(it.q.id)) {
+      if (answered && (st === 'wrong' || st === 'partial') && !wrongSeen.has(it.q.id)) {
         wrongSeen.add(it.q.id);
         wrongQs.push(it.q);
       }
@@ -818,6 +819,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
       let score = 0; let maxScore = 0; let right = 0; let cmds = 0;
       session.items.forEach((it) => {
         const k = getSessionItemKey(it);
+        if (session.instant && !isItemFullyAnswered(it, session.answers[k])) return;
         score += calcItemScore(it, session.answers[k], subject);
         maxScore += getItemMaxScore(it, subject);
         right += getItemCorrectCommandCount(it, session.answers[k]);
@@ -1397,7 +1399,7 @@ export const ObjectivePractice: React.FC<ObjectivePracticeProps> = ({
             answers={session.answers}
             flagged={session.flagged}
             instant={session.instant}
-            submitted={session.submitted}
+            submitted={session.instant ? false : session.submitted}
             initialElapsedSec={initialElapsedSec}
             elapsedRef={elapsedSecRef}
             timerActive={session.active && !session.submitted}
