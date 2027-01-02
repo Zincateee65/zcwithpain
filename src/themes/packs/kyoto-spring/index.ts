@@ -256,12 +256,6 @@ function syncState(snap: ThemeHostSnapshot): void {
   const quiet = isQuietFocus(snap);
   const isDark = snap.colorMode === 'dark';
 
-  const rootStyle = document.documentElement?.style;
-  if (rootStyle) {
-    rootStyle.removeProperty('--kyoto-washi-light-url');
-    rootStyle.removeProperty('--kyoto-washi-dark-url');
-  }
-
   if (document.body) {
     document.body.classList.add('theme-kyoto');
     document.body.classList.toggle('kyoto-mode-full', mode === 'full');
