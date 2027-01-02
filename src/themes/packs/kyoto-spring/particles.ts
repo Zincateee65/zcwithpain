@@ -134,6 +134,7 @@ export class KyotoParticleEngine {
   private lightHero = new LightHeroRenderer();
 
   private frameSamples = new Float32Array(FRAME_WINDOW);
+  private frameSortBuf = new Float32Array(FRAME_WINDOW);
   private frameSampleHead = 0;
   private frameSampleCount = 0;
   private totalFrames = 0;
@@ -584,11 +585,14 @@ export class KyotoParticleEngine {
     this.frameSampleHead = (this.frameSampleHead + 1) % FRAME_WINDOW;
     if (this.frameSampleCount < FRAME_WINDOW) this.frameSampleCount++;
 
-    if (this.totalFrames >= WARMUP_FRAMES && this.frameSampleCount >= 48 && this.qualityTier !== 'low') {
+    if (this.totalFrames >= WARMUP_FRAMES && this.totalFrames % 30 === 0 && this.frameSampleCount >= 48 && this.qualityTier !== 'low') {
       const now = performance.now();
       if (now - this.lastStepDownMs < STEPDOWN_COOLDOWN_MS) return;
-      const sorted = Array.from(this.frameSamples.subarray(0, this.frameSampleCount)).sort((a, b) => a - b);
-      const p95 = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))];
+      const n = this.frameSampleCount;
+      this.frameSortBuf.set(this.frameSamples.subarray(0, n));
+      const sorted = this.frameSortBuf.subarray(0, n);
+      sorted.sort();
+      const p95 = sorted[Math.min(n - 1, Math.floor(n * 0.95))];
       if (p95 > STEPDOWN_P95_MS) {
         const idx = KYOTO_TIER_ORDER.indexOf(this.qualityTier);
         if (idx >= 0 && idx < KYOTO_TIER_ORDER.length - 1) {

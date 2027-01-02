@@ -122,6 +122,12 @@
       global.clearTimeout(cleanupTimer);
       cleanupTimer = 0;
     }
+    if (pulseTimer) {
+      global.clearTimeout(pulseTimer);
+      pulseTimer = 0;
+      var btn = document.getElementById('btnThemeToggle');
+      if (btn) btn.classList.remove('is-atmo-pulsing');
+    }
     clearMorphClasses();
     busy = false;
   }

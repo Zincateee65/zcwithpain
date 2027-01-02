@@ -181,6 +181,12 @@ export class KyotoTransitionController {
     return this.state !== 'IDLE' || this.lantern.busy;
   }
 
+  resize(): void {
+    if (this.isRouteBusy()) {
+      this.resizeRouteCanvas();
+    }
+  }
+
   isThemeBusy(): boolean {
     return this.morphBusy;
   }

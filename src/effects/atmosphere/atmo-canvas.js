@@ -157,6 +157,7 @@
     lastCelebrationSource: '',
 
     frameSamples: new Float32Array(FRAME_WINDOW),
+    frameSortBuf: new Float32Array(FRAME_WINDOW),
     frameSampleHead: 0,
     frameSampleCount: 0,
     totalFrames: 0,
@@ -520,14 +521,19 @@
   function computeFramePercentiles() {
     var n = state.frameSampleCount;
     if (!n) return { avg: 0, p50: 0, p95: 0 };
-    var arr = new Array(n);
+    var buf = state.frameSortBuf;
     var sum = 0;
-    for (var i = 0; i < n; i++) { arr[i] = state.frameSamples[i]; sum += arr[i]; }
-    arr.sort(function (a, b) { return a - b; });
+    for (var i = 0; i < n; i++) {
+      var v = state.frameSamples[i];
+      buf[i] = v;
+      sum += v;
+    }
+    var view = buf.subarray(0, n);
+    view.sort();
     return {
       avg: sum / n,
-      p50: arr[Math.min(n - 1, Math.floor((n - 1) * 0.5))],
-      p95: arr[Math.min(n - 1, Math.floor((n - 1) * 0.95))]
+      p50: view[Math.min(n - 1, Math.floor((n - 1) * 0.5))],
+      p95: view[Math.min(n - 1, Math.floor((n - 1) * 0.95))]
     };
   }
 
@@ -551,7 +557,7 @@
     state.frameSamples[state.frameSampleHead] = dtMs;
     state.frameSampleHead = (state.frameSampleHead + 1) % FRAME_WINDOW;
     if (state.frameSampleCount < FRAME_WINDOW) state.frameSampleCount += 1;
-    if (state.totalFrames >= WARMUP_FRAMES && state.frameSampleCount >= 48 && state.qualityTier !== 'low') {
+    if (state.totalFrames >= WARMUP_FRAMES && state.totalFrames % 30 === 0 && state.frameSampleCount >= 48 && state.qualityTier !== 'low') {
       var now = performance.now ? performance.now() : Date.now();
       if (now - state.lastStepDownMs >= STEPDOWN_COOLDOWN_MS && computeFramePercentiles().p95 > STEPDOWN_P95_MS) {
         stepDownTier(now);

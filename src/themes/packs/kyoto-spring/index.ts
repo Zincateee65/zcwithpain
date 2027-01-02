@@ -347,6 +347,7 @@ const kyotoSpringPack: ThemeRuntimeModule = {
         if (!mounted) return;
         syncKyotoHeroViewBox({ isDark: Boolean(currentSnap?.colorMode === 'dark') });
         particles.resize();
+        transitions.resize();
       }, 120);
     };
 

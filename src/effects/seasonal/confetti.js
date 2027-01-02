@@ -15,13 +15,25 @@
   var confettiParticles = [];
   var confettiRafId = null;
   var confettiStartTs = 0;
+  var confettiResizeBound = false;
   var CONFETTI_MAX_MS = 3500;
+
+  function resizeConfettiCanvas() {
+    if (!confettiCanvas || !confettiCtx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    confettiCanvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+    confettiCanvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+    confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
 
   /* ----------------------------------------------------------------------
      2. SHORT CONFETTI CELEBRATION (< 3.5s, dedicated canvas)
      ---------------------------------------------------------------------- */
   function ensureConfettiCanvas() {
-    if (confettiCanvas && confettiCanvas.parentNode) return confettiCanvas;
+    if (confettiCanvas && confettiCanvas.parentNode) {
+      resizeConfettiCanvas();
+      return confettiCanvas;
+    }
     confettiCanvas = document.getElementById('xmasConfettiCanvas');
     if (!confettiCanvas) {
       confettiCanvas = document.createElement('canvas');
@@ -30,10 +42,11 @@
       document.body.appendChild(confettiCanvas);
     }
     confettiCtx = confettiCanvas.getContext('2d');
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    confettiCanvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
-    confettiCanvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
-    confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    resizeConfettiCanvas();
+    if (!confettiResizeBound) {
+      confettiResizeBound = true;
+      window.addEventListener('resize', resizeConfettiCanvas, { passive: true });
+    }
     return confettiCanvas;
   }
 
@@ -132,6 +145,10 @@
 
   function destroy() {
     stopConfetti();
+    if (confettiResizeBound) {
+      confettiResizeBound = false;
+      window.removeEventListener('resize', resizeConfettiCanvas);
+    }
     if (confettiCanvas && confettiCanvas.parentNode) confettiCanvas.parentNode.removeChild(confettiCanvas);
     confettiCanvas = null;
     confettiCtx = null;

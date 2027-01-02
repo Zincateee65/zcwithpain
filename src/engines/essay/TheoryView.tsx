@@ -3,7 +3,7 @@
    Supports Active Recall (R), Cloze (C), Answer Mode Quick/Outline (D),
    Mastery rating (1/2/3), Star (S), and Personal Notes.
    ========================================================================== */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { MathText, SafeStructuredContent } from '../../components/MathText';
 import { useApp } from '../../app/AppContext';
 import { copyQuestionText, formatEssayTheoryForReport } from '../../utils/copy-question';
@@ -97,43 +97,46 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
   };
 
   // Keyboard shortcuts: 1/2/3 mastery, R reveal, C cloze, D mode, S star, ←/→ nav
+  const onKeyRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  onKeyRef.current = (e: KeyboardEvent) => {
+    const target = e.target as HTMLElement | null;
+    const tag = target?.tagName?.toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) return;
+    if (document.querySelector('.modal-backdrop')) return;
+    const key = e.key.toLowerCase();
+    if (key === '1') { e.preventDefault(); setMastery('none'); }
+    else if (key === '2') { e.preventDefault(); setMastery('frame'); }
+    else if (key === '3') { e.preventDefault(); setMastery('mastered'); }
+    else if (key === 'r') {
+      e.preventDefault();
+      if (prefs.activeRecall) setRevealed((v) => !v);
+      else onUpdateState((p) => ({ ...p, prefs: { ...p.prefs, activeRecall: true } }));
+    } else if (key === 'c') {
+      e.preventDefault();
+      onUpdateState((p) => ({ ...p, prefs: { ...p.prefs, cloze: !p.prefs.cloze } }));
+    } else if (key === 'd') {
+      e.preventDefault();
+      onUpdateState((p) => ({
+        ...p,
+        prefs: { ...p.prefs, answerMode: p.prefs.answerMode === 'quick' ? 'essay' : 'quick' }
+      }));
+    } else if (key === 's') {
+      e.preventDefault();
+      toggleStar();
+    } else if (e.key === 'ArrowLeft' && safeIdx > 0) {
+      e.preventDefault();
+      setActiveIdx((i) => Math.max(0, i - 1));
+    } else if (e.key === 'ArrowRight' && safeIdx < filtered.length - 1) {
+      e.preventDefault();
+      setActiveIdx((i) => Math.min(filtered.length - 1, i + 1));
+    }
+  };
+
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const tag = target?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) return;
-      if (document.querySelector('.modal-backdrop')) return;
-      const key = e.key.toLowerCase();
-      if (key === '1') { e.preventDefault(); setMastery('none'); }
-      else if (key === '2') { e.preventDefault(); setMastery('frame'); }
-      else if (key === '3') { e.preventDefault(); setMastery('mastered'); }
-      else if (key === 'r') {
-        e.preventDefault();
-        if (prefs.activeRecall) setRevealed((v) => !v);
-        else onUpdateState((p) => ({ ...p, prefs: { ...p.prefs, activeRecall: true } }));
-      } else if (key === 'c') {
-        e.preventDefault();
-        onUpdateState((p) => ({ ...p, prefs: { ...p.prefs, cloze: !p.prefs.cloze } }));
-      } else if (key === 'd') {
-        e.preventDefault();
-        onUpdateState((p) => ({
-          ...p,
-          prefs: { ...p.prefs, answerMode: p.prefs.answerMode === 'quick' ? 'essay' : 'quick' }
-        }));
-      } else if (key === 's') {
-        e.preventDefault();
-        toggleStar();
-      } else if (e.key === 'ArrowLeft' && safeIdx > 0) {
-        e.preventDefault();
-        setActiveIdx((i) => Math.max(0, i - 1));
-      } else if (e.key === 'ArrowRight' && safeIdx < filtered.length - 1) {
-        e.preventDefault();
-        setActiveIdx((i) => Math.min(filtered.length - 1, i + 1));
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  });
+    const listener = (e: KeyboardEvent) => onKeyRef.current(e);
+    window.addEventListener('keydown', listener);
+    return () => window.removeEventListener('keydown', listener);
+  }, []);
 
   const curMastery = current ? (state.mastery[current.id] || 'none') : 'none';
   const curStarred = current ? state.starred.includes(current.id) : false;
