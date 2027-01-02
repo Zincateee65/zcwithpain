@@ -1382,6 +1382,20 @@ body.atmo-active .atmo-topbar-pendant {
 body.atmo-active .atmo-topbar-pendant.is-left { left: 4px; }
 body.atmo-active .atmo-topbar-pendant.is-right { right: 4px; }
 
+/* Keep full 84x90 corner pendants on Lobby & ultrawide; scale slightly and add
+   inner gutter on study routes at 1025-1560px so pendants never cover banner text. */
+@media (min-width: 1025px) and (max-width: 1560px) {
+  html:not([data-route-view="subjects"]) body.atmo-active .atmo-topbar-pendant,
+  html:not([data-route-view="subjects"])[data-theme="dark"] body.atmo-active .atmo-topbar-pendant {
+    width: 46px;
+    height: 50px;
+    top: calc(100% - 2px);
+  }
+  html:not([data-route-view="subjects"]) body.atmo-active .main-container {
+    padding-inline: max(var(--container-pad), 52px);
+  }
+}
+
 /* Study Quiet Mode: softly dim Topbar & Footer decorations (0.35) */
 body.atmo-active.atmo-study-quiet .atmo-topbar-decor,
 body.atmo-active.atmo-study-ambient .atmo-topbar-decor,
@@ -1530,7 +1544,6 @@ body.atmo-active .atmo-card-scene-svg.is-hero {
   inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
   opacity: 0.40;
   -webkit-mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.28) 34%, rgba(0, 0, 0, 0.88) 70%, #000 100%);
   mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.28) 34%, rgba(0, 0, 0, 0.88) 70%, #000 100%);
@@ -2717,8 +2730,6 @@ body.atmo-active .resume-session-banner {
   backdrop-filter: blur(14px) saturate(1.10);
 }
 
-body.atmo-active .resume-banner > *,
-body.atmo-active .resume-session-banner > *,
 body.atmo-active .kpi-cell-action > * {
   position: relative;
   z-index: 2;

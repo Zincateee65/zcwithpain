@@ -797,12 +797,6 @@ html:not(.motion-reduced) body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quie
   background-position: -45% 0;
 }
 
-body.theme-kyoto .resume-banner > *,
-body.theme-kyoto .resume-session-banner > * {
-  position: relative;
-  z-index: 2;
-}
-
 /* --------------------------------------------------------------------------
    VARIANT 4 — Statistics & Data Ledger (#lobbyStats, .kpi-cell, .hero-stats)
    Clean tabular typography + delicate bottom-right 8px ink corner tick.
@@ -985,11 +979,6 @@ body.theme-kyoto .hero-card::after,
 [data-theme="dark"] body.theme-kyoto .hero-card::after {
   content: none;
   display: none;
-}
-
-body.theme-kyoto .hero-card > * {
-  position: relative;
-  z-index: 2;
 }
 
 body.theme-kyoto .hero-eyebrow {

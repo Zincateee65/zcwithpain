@@ -1101,6 +1101,11 @@ body.theme-xmas .subject-card:hover {
 }
 
 /* Live Festive Village & Fireplace Card Art Layers */
+body.theme-xmas .xmas-decor-light { display: block; }
+body.theme-xmas .xmas-decor-dark { display: none; }
+[data-theme="dark"] body.theme-xmas .xmas-decor-light { display: none; }
+[data-theme="dark"] body.theme-xmas .xmas-decor-dark { display: block; }
+
 body.theme-xmas .xmas-block-art,
 body.theme-xmas .xmas-subject-scene {
   position: absolute;
@@ -1116,7 +1121,6 @@ body.theme-xmas .xmas-card-scene-svg.is-hero {
   inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
   opacity: 0.34;
   -webkit-mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.24) 34%, rgba(0, 0, 0, 0.86) 72%, #000 100%);
   mask-image: linear-gradient(96deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.24) 34%, rgba(0, 0, 0, 0.86) 72%, #000 100%);
@@ -2043,8 +2047,6 @@ body.theme-xmas .resume-session-banner {
   backdrop-filter: blur(14px) saturate(1.14);
 }
 
-body.theme-xmas .resume-banner > *,
-body.theme-xmas .resume-session-banner > *,
 body.theme-xmas .kpi-cell-action > * {
   position: relative;
   z-index: 2;
@@ -2176,11 +2178,6 @@ body.theme-xmas .hero-card {
     0 16px 36px rgba(2, 8, 18, 0.54);
   -webkit-backdrop-filter: blur(14px) saturate(1.14);
   backdrop-filter: blur(14px) saturate(1.14);
-}
-
-body.theme-xmas .hero-card > * {
-  position: relative;
-  z-index: 2;
 }
 
 body.theme-xmas .hero-card::before {
