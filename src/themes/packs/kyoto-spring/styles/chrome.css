@@ -405,6 +405,12 @@ body.theme-kyoto .nav-btn.active::after {
   background: var(--primary);
 }
 
+@media (max-width: 768px) {
+  body.theme-kyoto .nav-btn.active::after {
+    display: none;
+  }
+}
+
 body.theme-kyoto .nav-btn.active .ui-icon {
   color: var(--primary-text);
 }

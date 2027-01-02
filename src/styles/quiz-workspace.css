@@ -2864,6 +2864,15 @@ body.theme-kyoto {
   }
 
   /* Sticky bottom Prev/Next footer in thumb reach */
+  .question-stage {
+    padding-bottom: 12px;
+  }
+
+  .question-stage .option-btn,
+  .question-stage .tf-statement-row {
+    scroll-margin-bottom: 120px;
+  }
+
   .quiz-nav-footer,
   .quiz-nav-footer.qf-bar {
     position: sticky;

@@ -477,8 +477,8 @@
   }
 }
 
-/* Medium Desktop / Tablet Landscape (961px - 1359px) */
-@media (min-width: 1280px) {
+/* Medium Desktop / Tablet Landscape (1025px - 1279px) */
+@media (min-width: 1025px) and (max-width: 1279px) {
   .essay-workspace-grid {
     grid-template-columns: minmax(0, 1fr) 276px;
     gap: var(--space-4);

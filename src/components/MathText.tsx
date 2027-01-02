@@ -365,6 +365,32 @@ function renderInlineNodes(input: string, keyPrefix: string, opts?: ClauseOption
       }
     }
 
+    // Italic *...* (single asterisk; skips **bold**, math, and spaced multiplication)
+    if (s[i] === '*' && s[i - 1] !== '*' && s[i + 1] !== undefined && s[i + 1] !== '*' && !/\s/.test(s[i + 1])) {
+      let end = -1;
+      for (let j = i + 1; j < s.length; j++) {
+        if (s[j] === '\n' && s[j + 1] === '\n') break;
+        if (s[j] === '*' && !isEscapedAt(s, j)) {
+          if (s[j + 1] === '*') {
+            j++;
+            continue;
+          }
+          if (!/\s/.test(s[j - 1])) {
+            end = j;
+            break;
+          }
+        }
+      }
+      if (end !== -1 && end > i + 1) {
+        flush();
+        const inner = s.slice(i + 1, end);
+        const nodeId = `${keyPrefix}-em-${seq++}`;
+        out.push(<em key={nodeId}>{renderInlineNodes(inner, `${nodeId}-i`, { ...opts, cloze: false })}</em>);
+        i = end + 1;
+        continue;
+      }
+    }
+
     // Inline code `...`
     if (s[i] === '`') {
       const end = s.indexOf('`', i + 1);
