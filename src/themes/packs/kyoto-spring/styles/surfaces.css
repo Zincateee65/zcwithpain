@@ -639,13 +639,20 @@ body.theme-kyoto .resume-session-banner::after {
   background-position: 145% 0;
 }
 
-body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet) .resume-banner::before,
-body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet) .resume-session-banner::before {
+html:not(.motion-reduced) body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet) .resume-banner::before,
+html:not(.motion-reduced) body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet) .resume-session-banner::before {
   animation: kyotoCardAmbientBreath 9s ease-in-out infinite;
 }
 
-body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet) .resume-banner:hover::after,
-body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet) .resume-session-banner:hover::after {
+@media (prefers-reduced-motion: reduce) {
+  body.theme-kyoto .resume-banner::before,
+  body.theme-kyoto .resume-session-banner::before {
+    animation: none;
+  }
+}
+
+html:not(.motion-reduced) body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet) .resume-banner:hover::after,
+html:not(.motion-reduced) body.theme-kyoto.kyoto-mode-full:not(.kyoto-study-quiet) .resume-session-banner:hover::after {
   opacity: 1;
   background-position: -45% 0;
 }
